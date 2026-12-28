@@ -1,2 +1,56 @@
-# all_the_way_to_omega
-A self-study book from first proofs to topos theory: proofs, algebra, linear algebra, topology, categories, logic, toposes and sheaves. Nine Books and a Companion, 1,944 pages, 875 drawings, exercises with answers. LaTeX source. Written with Claude (AI).
+# All the Way to Ω
+
+*From proofs to topos theory, step by step*
+
+**Authors:** [ifupauline](https://github.com/ifupauline) and Claude (AI model by Anthropic)
+
+## What this book is
+
+This is a self-study book in plain English. It starts with the first proofs and ends with the reading of research papers in topos theory.
+
+Many good books cover one part of this road. This one tries to cover the whole road, with one notation, one style, and links between the parts. It is for a reader who works alone and wants to be able to *read* the literature on toposes.
+
+In every topos there is an object called **Ω**, the object of truth values. For ordinary sets it has two elements, true and false; in other toposes it can have more. Ω is also the last letter of the Greek alphabet. So the title means: all the way to the end.
+
+- nine Books, numbered 0 to VIII, and a Companion: 1,944 pages
+- about 875 drawings
+- each section goes from the question and the idea to the definitions, a proof step by step, an example and the common mistakes
+- 15 exercises in most sections, with hints and with all the answers
+- one route through all the Books, in thirteen stages; every section is marked *core*, *when needed* or *optional*
+
+You do not have to start at the beginning. Every Book after Book 0 opens with a short self-test, "Am I ready?".
+
+## The books it is based on
+
+Each Book follows one or two published books in the choice and the order of topics. The text is in its own words. Theorems carry the number they have in the source, and exercises taken from or modelled on a source are marked "cf.".
+
+| Book | Topic | Based on |
+| --- | --- | --- |
+| 0 | Before We Start: school algebra | written from scratch |
+| I | Thinking Like a Mathematician | Kevin Houston, *How to Think Like a Mathematician*, Cambridge University Press, 2009 |
+| II | Abstract Algebra | Charles C. Pinter, *A Book of Abstract Algebra*, 2nd ed., McGraw-Hill, 1990 (Dover, 2010) |
+| III | Linear Algebra | Sheldon Axler, *Linear Algebra Done Right*, 4th ed., Springer, 2024, chapters 1–3 ([free PDF](https://linear.axler.net)) |
+| IV | Topology | James R. Munkres, *Topology*, 2nd ed., Prentice Hall, 2000 |
+| V | Categories | Tom Leinster, *Basic Category Theory*, Cambridge University Press, 2014 ([free on arXiv](https://arxiv.org/abs/1612.09375)); Emily Riehl, *Category Theory in Context*, Dover, 2016 |
+| VI | Logic | Dirk van Dalen, *Logic and Structure*, 5th ed., Springer, 2013 |
+| VII | Toposes and Logic | Robert Goldblatt, *Topoi: The Categorial Analysis of Logic*, North-Holland, 1979 (revised 1984; Dover, 2006) |
+| VIII | Sheaves, Geometry and Logic | Saunders Mac Lane and Ieke Moerdijk, *Sheaves in Geometry and Logic*, Springer, 1992 |
+
+The **Companion** has the map of the Books, the ideas that return in several of them, a collection of examples, and a guided reading of four papers:
+
+- R. Diaconescu, "Axiom of choice and complementation" (1975)
+- S. Abramsky and A. Brandenburger, "The sheaf-theoretic structure of non-locality and contextuality" (2011)
+- L. Birkedal, R. E. Møgelberg, J. Schwinghammer and K. Støvring, "First steps in synthetic guarded domain theory" (2012)
+- O. Caramello, "Atomic toposes and countable categoricity" (2012)
+
+These books and papers are the real references. This book does not replace them: please read them, and buy them if you can. Their authors and publishers have no part in this project and have not approved it.
+
+## How it was made
+
+ifupauline had the idea, chose the goal, the sources, the design and what to keep, and directed the work. Claude wrote the text, the drawings, the exercises and the LaTeX.
+
+**Read it with a critical eye.** Several rounds of independent AI reviews checked proofs, exercises, references and drawings, but no mathematician has refereed the book. In a text of this length, some errors surely remain. If you find one, please open an issue with the Book, the section and the page.
+
+## Licence
+
+No licence has been chosen yet, so all rights are reserved: you can read the book here, but not reuse or redistribute it.
