@@ -53,4 +53,6 @@ ifupauline had the idea, chose the goal, the sources, the design and what to kee
 
 ## Licence
 
-No licence has been chosen yet, so all rights are reserved: you can read the book here, but not reuse or redistribute it.
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): you may share and adapt this book if you name the authors and say what you changed, make no commercial use of it, and publish your version under the same licence. The full text is in [`LICENSE`](LICENSE).
+
+The licence covers only what is ours in this book. It gives no rights in the published books it is based on: these belong to their authors and publishers.
