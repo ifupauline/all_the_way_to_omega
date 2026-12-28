@@ -1,0 +1,24 @@
+% Section II.9
+\newcommand{\figIInineClock}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \k/\l in {0/{e = a^6},1/a,2/{a^2},3/{a^3},4/{a^4},5/{a^5}} \node[pt,label={60*\k}:{$\l$}] (p\k) at (60*\k:1.15) {}; \node[hot] at (0:1.15) {};
+\foreach \a/\b in {0/1,1/2,2/3,3/4,4/5,5/0} \draw[act] (p\a) to[bend right=22] (p\b);
+\node[font=\small] at (0,-2.1) {order $6$};
+\begin{scope}[xshift=4.6cm]\foreach \k/\l in {0/{a^{-2}},1/{a^{-1}},2/e,3/a,4/{a^2},5/{a^3}} \node[pt,label=below:{$\l$}] (q\k) at (\k*1.15,0) {}; \node[hot] at (2.3,0) {};
+\foreach \a/\b in {0/1,1/2,2/3,3/4,4/5} \draw[act] (q\a) to[bend left=30] (q\b); \node at (-.6,0) {$\cdots$}; \node at (6.35,0) {$\cdots$}; \node[font=\small] at (2.87,-2.1) {infinite order};\end{scope}
+\end{tikzpicture}}{\lab{A circle or a line.} Each arrow is one multiplication by $a$. Either you come back to $e$, and the number of steps is the order; or you never come back, and all powers are different.}}
+
+\newcommand{\figIInineJump}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ln,line width=.6pt] (0,0) circle (1.4);
+\foreach \k/\l in {1/a,3/{a^3},5/{a^5},7/{a^7},9/{a^9}} \node[circle,draw=gr!70,fill=white,line width=.6pt,inner sep=1.3pt,label={90-36*\k}:{\small$\l$}] at (90-36*\k:1.4) {};
+\foreach \k/\l in {0/e,2/{a^2},4/{a^4},6/{a^6},8/{a^8}} \node[hot,label={90-36*\k}:{\small$\l$}] (p\k) at (90-36*\k:1.4) {};
+\foreach \a/\b in {0/4,4/8,8/2,2/6,6/0} \draw[act] (p\a) -- (p\b);
+\node[right,font=\small,align=left] at (2.9,0) {$\operatorname{ord}(a) = 10$, \ $k = 4$, \ $\gcd(10, 4) = 2$\\[4pt]$\operatorname{ord}(a^4) = 10/2 = 5$};
+\end{tikzpicture}}{\lab{Jumping four at a time.} The powers of $a^4$ meet only every second point of the circle. After five jumps you are back at $e$.}}
+
+\newcommand{\figIInineLcm}{\drawing{\begin{tikzpicture}[x=.95cm,y=.75cm]
+\foreach \t in {0,...,6} {\node[font=\small,text=gr] at (\t,1.75) {$\t$}; \draw[ln,line width=.5pt] (\t,1.4) -- (\t,-.35);}
+\foreach \t in {1,3,5} \node[circle,draw=gr!80,fill=white,line width=.7pt,inner sep=1.6pt] at (\t,1) {}; \foreach \t in {0,2,4,6} \node[hot] at (\t,1) {};
+\foreach \t in {1,2,4,5} \node[circle,draw=gr!80,fill=white,line width=.7pt,inner sep=1.6pt] at (\t,0) {}; \foreach \t in {0,3,6} \node[hot] at (\t,0) {};
+\draw[ac,line width=.8pt,rounded corners=4pt] (5.72,-.35) rectangle (6.28,1.35);
+\node[left,font=\small] at (-.5,1.75) {$t$}; \node[left,font=\small] at (-.5,1) {$a^t$, order $2$}; \node[left,font=\small] at (-.5,0) {$b^t$, order $3$};
+\end{tikzpicture}}{\lab{Both at $e$ together.} A full point means that the power is $e$. After the start, both rows are full for the first time at $t = 6 = \operatorname{lcm}(2, 3)$, and this is the order of $(a, b)$.}}

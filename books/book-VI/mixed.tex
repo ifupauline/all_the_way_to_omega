@@ -1,0 +1,214 @@
+\specialpage{mixed}{Mixed problems}
+
+These problems come in no particular order, and none of them says which
+method to use. Part of each problem is deciding what kind of question it
+is: a question about all valuations or all structures (truth tables,
+satisfaction, compactness), a question about derivations (natural
+deduction, classical or intuitionistic), or a question that asks for a
+counter-model (a valuation, a Kripke model or a Heyting algebra). If you
+are stuck, the hint names the method and the first step.
+
+\exerciseheadplain{Problems}
+
+\exercise{M1}{}{}{Decide, with a truth table or a shorter argument, whether (a)
+\(\{p → q, q → r, ¬r\} ⊨ ¬p\) and (b) \(\{p ∨ q, p → r\} ⊨ r\).}
+\exercise{M2}{}{}{Let \(H\) be a Heyting algebra.
+
+(a) Prove that \(¬(a ∨ b) = ¬a ∧ ¬b\) for all \(a\), \(b ∈ H\).
+
+(b) Show that \(¬(a ∧ b) = ¬a ∨ ¬b\) can fail, using the up-sets of the
+poset \(\{0, 1, 2\}\) with \(0 < 1\) and \(0 < 2\) (and 1, 2
+incomparable).
+
+(c) What do (a) and (b) say about derivability in intuitionistic logic?}
+\exercise{M3}{}{}{Let \(φ\) be a propositional formula built from atoms and \(⊥\) using
+only the binary connectives \(∧\), \(∨\) and \(→\). Prove that the
+number of occurrences of atoms and \(⊥\) in \(φ\) is one more than the
+number of occurrences of connectives. Does this stay true if \(¬\) is
+allowed as a unary connective?}
+\exercise{M4}{}{}{Work in the first-order language whose only symbol is \(=\), so that a
+structure is just a non-empty set. Prove that there is no set \(Σ\) of
+sentences whose models are exactly the finite non-empty sets.}
+\exercise{M5}{}{}{Give a natural deduction derivation of
+\((φ → (ψ → σ)) → ((φ ∧ ψ) → σ)\). Is it an intuitionistic derivation?}
+\exercise{M6}{}{}{In the language with one binary relation symbol \(<\), let \(σ_{1}\) be
+\(∀x∀y\,(x < y → ∃z\,(x < z ∧ z < y))\) and \(σ_{2}\) be
+\(∀x∃y\,(x < y ∧ ∀z\,¬(x < z ∧ z < y))\). Decide which of \(σ_{1}\),
+\(σ_{2}\) are true in \((ℤ, < )\) and in \((ℚ, < )\), and deduce that
+the two structures are not isomorphic.}
+\exercise{M7}{}{}{Prove, without the axiom of choice, that if a set \(A\) has a
+well-ordering, then every surjection \(f\;{:}\;A → B\) has a section.}
+\exercise{M8}{}{}{(a) Give a natural deduction derivation of Peirce's law
+\(((φ → ψ) → φ) → φ\), and mark where RAA is used.
+
+(b) Show by a Kripke model that \(((p → q) → p) → p\) is not derivable
+in intuitionistic logic, for atoms \(p\) and \(q\).}
+\exercise{M9}{}{}{Use the Heyting algebra of open sets of \(ℝ\) to show that the weak law
+of excluded middle, \(¬p ∨ ¬¬p\), is not derivable in intuitionistic
+logic. Is it derivable in classical logic?}
+\exercise{M10}{}{}{A graph on the vertex set \(ℕ\) is a set \(E\) of two-element subsets
+\(\{v, w\}\) of \(ℕ\), the edges. It is \emph{3-colourable} if there is
+a function \(c\;{:}\;ℕ → \{1, 2, 3\}\) with \(c(v) ≠ c(w)\) for every
+edge \(\{v, w\}\). Suppose that for every finite set \(F ⊆ ℕ\) the edges
+with both ends in \(F\) form a 3-colourable graph on \(F\). Use the
+compactness theorem for propositional logic to prove that the whole
+graph is 3-colourable.}
+\exercise{M11}{}{}{Let \(φ\) be a formula built from atoms using only \(∧\) and \(∨\) (no
+\(⊥\), \(→\) or \(¬\)).
+
+(a) Prove: if \(v\) and \(w\) are valuations with \(v(p) ≤ w(p)\) for
+every atom \(p\), then \(v(φ) ≤ w(φ)\).
+
+(b) Deduce that no such \(φ\) is equivalent to \(¬p\). So \(\{∧, ∨ \}\)
+is not functionally complete.}
+\exercise{M12}{}{}{Give an intuitionistic derivation of \(¬¬(φ ∨ ¬φ)\). What does the
+result say about the law of excluded middle in intuitionistic logic?}
+\exercise{M13}{}{}{Let \(P\) be a unary relation symbol.
+
+(a) Prove that \(∃x\,(P(x) → ∀y\,P(y))\) is true in every structure.
+
+(b) Show by a Kripke model that it is not derivable in intuitionistic
+logic.}
+\exercise{M14}{}{}{Let \(Γ\) be a set of propositional formulas such that every valuation
+makes at least one formula of \(Γ\) true. Prove that there are
+\(φ_{1}\), \(\ldots\), \(φ_{n} ∈ Γ\), with \(n ≥ 1\), such that
+\(⊢ φ_{1} ∨ \cdots ∨ φ_{n}\).}
+\exercise{M15}{}{}{Let \(H\) be the set of up-sets of the chain \(0 < 1 < 2\), ordered by
+\(⊆\).
+
+(a) List \(H\) and show that it is a chain.
+
+(b) Show that in a Heyting algebra that is a chain, \(a ⇒ b = ⊤\) if
+\(a ≤ b\) and \(a ⇒ b = b\) otherwise.
+
+(c) Deduce that \((φ → ψ) ∨ (ψ → φ)\) has the value \(⊤\) under every
+valuation in \(H\), but \(¬¬p → p\) does not.
+
+(d) What does (c) say about Kripke models whose nodes form the chain
+\(0 < 1 < 2\)?}
+
+\hinthead
+
+\hint{M1}{Consequence: work backwards from a valuation that makes the premises
+true. For (b), try to make \(r\) false.}
+\hint{M2}{Heyting algebra: two elements are equal when the same \(c\) lie below
+both, and \(c ≤ ¬x\) means \(c ∧ x ≤ ⊥\). For (b), take \(a = \{1\}\)
+and \(b = \{2\}\).}
+\hint{M3}{Induction on formulas: check atoms and \(⊥\), then the step
+\((φ\,□\,ψ)\).}
+\hint{M4}{Compactness: add the sentences ``there are at least \(n\) elements'',
+for every \(n\), to \(Σ\).}
+\hint{M5}{Natural deduction: assume \(φ → (ψ → σ)\) and \(φ ∧ ψ\), take \(φ ∧ ψ\)
+apart with \({∧}\mathrm{E}\), and apply \({→}\mathrm{E}\) twice.}
+\hint{M6}{Satisfaction: \(σ_{1}\) says the order is dense, and \(σ_{2}\) says
+every element has an immediate successor. Isomorphic structures satisfy
+the same sentences.}
+\hint{M7}{Choice from an order: send \(b\) to the least element of
+\(f^{-1}(\{b\})\).}
+\hint{M8}{For (a), assume \(¬φ\) and aim for \(⊥\); to use the hypothesis
+\((φ → ψ) → φ\) you need \(φ → ψ\), which ex falso gives. For (b), two
+nodes are enough.}
+\hint{M9}{Algebraic semantics: let \(p\) have the value \((0, ∞)\), and compute
+\(¬U\) as the interior of the complement.}
+\hint{M10}{Compactness: one atom \(p(v, i)\) for each vertex \(v\) and colour
+\(i\), read ``\(v\) has colour \(i\)''. Write down what a colouring must
+satisfy, as a set of formulas.}
+\hint{M11}{Induction on formulas, using that the truth tables of \(∧\) and \(∨\)
+are monotone. For (b), compare the valuation that makes every atom 0
+with the one that makes every atom 1.}
+\hint{M12}{Intuitionistic derivation: assume \(¬(φ ∨ ¬φ)\). Derive \(¬φ\) from it,
+and then use it twice.}
+\hint{M13}{For (a), split into cases: either every element satisfies \(P\) or some
+element does not. For (b), let the domain grow: a node with one element,
+and a later node with a new element that fails \(P\).}
+\hint{M14}{Compactness and completeness: the set \(\{¬φ\;{:}\;φ ∈ Γ\}\) has no
+valuation that makes all of it true.}
+\hint{M15}{Heyting algebra of a chain: \(a ⇒ b\) is the largest \(c\) with
+\(c ∧ a ≤ b\), and in a chain \(c ∧ a\) is the smaller of \(c\) and
+\(a\). For (c), consider the cases \(a ≤ b\) and \(b ≤ a\).}
+
+\head{Bridge to Book VII}
+
+These three problems preview the logic of a topos using only the tools
+of this Book. In a topos, a property of the elements of an object has a
+\emph{truth value}, which is a subobject of that object; the truth
+values form a Heyting algebra; and they are classified by maps into an
+object \(Ω\) of truth values (Book VII). Here we see the three simplest
+cases: sets, where the logic is classical; the arrow category, where
+truth comes in three values; and the Sierpiński space, which is the same
+three values seen through topology.
+
+\exerciseheadplain{Problems}
+
+\exercise{B1}{}{}{Let \(X\) be a non-empty set.
+
+(a) Show that the power set \(𝒫(X)\), ordered by \(⊆\), is a Heyting
+algebra with \(A ∧ B = A ∩ B\), \(A ∨ B = A ∪ B\),
+\(A ⇒ B = (X ∖ A) ∪ B\), \(⊥ = ∅\) and \(⊤ = X\), and that it is a
+Boolean algebra.
+
+(b) Let \(𝔄\) be a structure with universe \(X\). For a formula \(φ\)
+with one free variable \(x\), let \(⟦φ⟧\) be the set of \(a ∈ X\) such
+that \(φ(\bar{a})\) is true in \(𝔄\). Show that \(⟦φ ∧ ψ⟧ = ⟦φ⟧ ∩ ⟦ψ⟧\),
+\(⟦φ → ψ⟧ = ⟦φ⟧ ⇒ ⟦ψ⟧\) and \(⟦¬φ⟧ = X ∖ ⟦φ⟧\), and that
+\(⟦∃y\,φ(x, y)⟧\) is the union, and \(⟦∀y\,φ(x, y)⟧\) the intersection,
+of the sets \(⟦φ(x, \bar{b})⟧\) over \(b ∈ X\).
+
+(c) Let \(χ_{A}\;{:}\;X → \{0, 1\}\) be the characteristic function of
+\(A ⊆ X\). Show that the characteristic function of \(A ∩ B\) sends
+\(a\) to \(χ_{A}(a) ∧ χ_{B}(a)\), computed with the truth table of
+\(∧\), and similarly for \(→\), \(∨\) and \(¬\).
+
+(d) Let \(f\;{:}\;Y → X\) be a function. Show that
+\(f^{-1}\;{:}\;𝒫(X) → 𝒫(Y)\) preserves \(∩\), \(∪\), \(⇒\) and \(¬\),
+and that the characteristic function of \(f^{-1}(A)\) is \(χ_{A} ∘ f\).}
+\exercise{B2}{}{}{Let 2 be the poset \(\{0, 1\}\) with \(0 < 1\).
+
+(a) List the up-sets of 2, show that they form a chain of three elements
+\(⊥ < m < ⊤\), and write the tables of \(⇒\) and \(¬\).
+
+(b) Show that \(p ∨ ¬p\) and \(¬¬p → p\) do not have the value \(⊤\)
+when \(p\) has the value \(m\). Describe the Kripke model on 2 that
+corresponds to this valuation.
+
+(c) The \emph{arrow category} has as objects the functions
+\(f\;{:}\;A_{0} → A_{1}\) (an element \(a\) at stage 0 becomes \(f(a)\)
+at stage 1). A \emph{sub-object} of \(f\) is a pair of subsets
+\(S_{0} ⊆ A_{0}\) and \(S_{1} ⊆ A_{1}\) with \(f(S_{0}) ⊆ S_{1}\). Show
+that the object \(1 =\) (the identity of a one-point set \(\{∗\}\)) has
+exactly three sub-objects, that they are ordered as a chain, and that
+\((S_{0}, S_{1}) ↦ \{i\;{:}\;S_{i} ≠ ∅\}\) matches them with the up-sets
+of (a).
+
+(d) For an object \(f\;{:}\;A_{0} → A_{1}\), a sub-object
+\((S_{0}, S_{1})\) and an element \(a ∈ A_{0}\), show that the set
+\{\(i\) : the stage-\(i\) version of \(a\) lies in \(S_{i}\)\} (with
+stage-0 version \(a\) and stage-1 version \(f(a)\)) is always an up-set
+of 2.}
+\exercise{B3}{}{}{Let \(S = \{0, 1\}\) be the Sierpiński space, whose open sets are \(∅\),
+\(\{1\}\) and \(S\) (\xref{sec-IV-11}{Book IV, section 11}).
+
+(a) Show that the open sets of \(S\) are exactly the up-sets of the
+poset 2 of B2, so that \(𝒪(S)\) is the Heyting algebra of B2.
+
+(b) Give \(p\) the value \(\{1\}\) in \(𝒪(S)\) and compute the values of
+\(p ∨ ¬p\), \(¬¬p → p\) and \((p → q) ∨ (q → p)\) (for every value of
+\(q\)). Which of these formulas does \(𝒪(S)\) show to be not
+intuitionistically derivable?
+
+(c) The one-point space 1 has only two open sets, and \(𝒪(1)\) is
+Boolean. Use \xref{it-IV-11.9}{Book IV, Theorem 11.9} to explain where
+the third truth value of \(𝒪(S)\) comes from: list the continuous maps
+\(S → S\), and say which open set of \(S\) each one corresponds to.}
+
+\hinthead
+
+\hint{B1}{For (a), check \(C ∩ A ⊆ B\) if and only if \(C ⊆ (X ∖ A) ∪ B\) by
+chasing an element of \(C\). For (b), use the definition of satisfaction
+(\xref{sec-VI-6}{section 6}) clause by clause.}
+\hint{B2}{For (a), \(a ⇒ b\) is the largest up-set \(c\) with \(c ∩ a ⊆ b\). For
+(c), a sub-object of 1 is a pair of subsets of \(\{∗\}\); only one of
+the four pairs breaks the condition.}
+\hint{B3}{For (a), list the up-sets of 2. For (c),
+\xref{it-IV-11.9}{Book IV, Theorem 11.9} matches open sets of \(X\) with
+continuous maps \(X → S\).}

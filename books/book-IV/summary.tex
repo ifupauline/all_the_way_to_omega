@@ -1,0 +1,62 @@
+\specialpage{summary}{Summary sheet}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.676\hsize\raggedright\arraybackslash}X>{\hsize=1.260\hsize\raggedright\arraybackslash}X>{\hsize=1.063\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Section} & \leavevmode{\sffamily\bfseries\color{ac} Key statement} & \leavevmode{\sffamily\bfseries\color{ac} Typical move} \\\midrule
+1 -- Topological spaces & On a finite set, topologies are preorders: the open sets are the up-sets
+of the specialisation preorder (\xref{it-IV-1.10}{Theorem 1.10}) & Show a set is open by finding a neighbourhood inside it around each
+point (\xref{it-IV-1.7}{Proposition 1.7}) \\
+2 -- Bases and the order topology & The open sets are exactly the unions of basis elements
+(\xref{it-IV-2.3}{Lemma 2.3}) & Compare two topologies basis element by basis element
+(\xref{it-IV-2.10}{Lemma 2.10}) \\
+3 -- Subspaces and products & Subspace and product topologies are the coarsest making the inclusion
+and the projections continuous (\xref{it-IV-3.9}{Theorem 3.9}) & Test a map into a product one component at a time \\
+4 -- Closed sets, closure, Hausdorff & \(x ∈ \overline{A}\) iff every neighbourhood of \(x\) meets \(A\)
+(\xref{it-IV-4.6}{Theorem 4.6}); in a Hausdorff space points are closed
+and limits unique (\xref{it-IV-4.14}{Theorem 4.14}) & Turn statements about closed sets into statements about open complements
+(\xref{it-IV-4.5}{Proposition 4.5}) \\
+5 -- Continuous maps & A map into a product is continuous iff its components are
+(\xref{it-IV-5.10}{Theorem 5.10}) & Check preimages of basis elements only
+(\xref{it-IV-5.2}{Proposition 5.2}) \\
+6 -- Metric spaces & In a metric space continuity is \(ε\)--\(δ\) continuity
+(\xref{it-IV-6.10}{Theorem 6.10}), and closure is tested by sequences
+(\xref{it-IV-6.11}{Lemma 6.11}) & Fit a small ball inside a bigger one (\xref{it-IV-6.3}{Lemma 6.3}) \\
+7 -- Quotient spaces & A map out of a quotient is continuous iff its composite with the
+quotient map is (\xref{it-IV-7.9}{Theorem 7.9}) & Define a map on \(X\), check it is constant on classes, and let it
+descend \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.680\hsize\raggedright\arraybackslash}X>{\hsize=1.282\hsize\raggedright\arraybackslash}X>{\hsize=1.038\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Section} & \leavevmode{\sffamily\bfseries\color{ac} Key statement} & \leavevmode{\sffamily\bfseries\color{ac} Typical move} \\\midrule
+8 -- Connected spaces & The connected subsets of \(ℝ\) are exactly the intervals
+(\xref{it-IV-8.9}{Theorem 8.9}); continuous images of connected spaces
+are connected (\xref{it-IV-8.6}{Theorem 8.6}) & Assume a separation and derive a contradiction, often with a supremum \\
+9 -- Compact spaces & \([a, b]\) is compact (\xref{it-IV-9.9}{Theorem 9.9}); a continuous
+bijection from a compact space to a Hausdorff space is a homeomorphism
+(\xref{it-IV-9.5}{Theorem 9.5}) & Cover by open sets, take a finite subcover, and work with the finitely
+many pieces \\
+10 -- Zorn's lemma & Choice, well-ordering, the maximal principle and Zorn's lemma are
+equivalent (\xref{it-IV-10.4}{Theorem 10.4}); every filter extends to an
+ultrafilter (\xref{it-IV-10.7}{Theorem 10.7}) & Order partial objects by inclusion, take the union of a chain, show a
+maximal one is complete \\
+11 -- Open sets as truth values & \(𝒪(X)\) is a frame and a Heyting algebra with \(¬U = (X ∖ U)\)°
+(\xref{it-IV-11.2}{Theorems 11.2} and \xref{it-IV-11.5}{11.5}); open
+sets of \(X\) are continuous maps \(X → S\)
+(\xref{it-IV-11.9}{Theorem 11.9}) & Compare two open sets by testing which open sets lie below them
+(\xref{it-IV-11.5}{Theorem 11.5}) \\
+12 -- Sober spaces, local homeomorphisms & Points of \(𝒪(X)\) are the irreducible closed sets
+(\xref{it-IV-12.6}{Theorem 12.6}); Hausdorff implies sober
+(\xref{it-IV-12.13}{Theorem 12.13}); sections restrict and glue
+(\xref{it-IV-12.14}{Theorem 12.14}) & Read a point as the set of open sets that are ``true'' at it \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\textbf{The common thread.} A topology is a choice of open sets, and
+everything in this Book is said through them: closure, continuity,
+connectedness and compactness are all statements about open sets and
+their preimages. Subspaces, products and quotients each carry the
+topology that makes one universal property hold, and Book V turns such
+properties into the definitions of limits and colimits. Part IV then
+reverses the point of view. The open sets form a frame whose logic is
+intuitionistic, an open set is a map to the Sierpiński space, and for
+sober spaces the frame even remembers the points and the continuous
+maps. Data on the open sets that restricts and glues is a sheaf. Books
+VII and VIII are built on these last three facts.

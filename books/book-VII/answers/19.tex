@@ -1,0 +1,149 @@
+\answerhead{sec-\bookid-19}{19}{Partial elements, $Ω$-sets and higher-order logic}
+
+\answer{19.1}{}{Partial functions from \(D\) to \(A\) correspond to functions
+\(D → A + \{∗\}\), so there are \((n + 1)^{m}\) of them. For
+\(D = \{x, y\}\) and \(A = \{a\}\) there are \(2^{2} = 4\): the empty
+one, the one defined only at \(x\), the one defined only at \(y\), and
+the total one.}
+\answer{19.2}{}{\([x ≡ y] = (⊥ ∨ ⊥) ⇒ [x ≈ y] = ⊥ ⇒ [x ≈ y] = ⊤\), since \(c ≤ (⊥ ⇒ b)\)
+holds for every \(c\) \((c ∧ ⊥ = ⊥ ≤ b)\). ∎}
+\answer{19.3}{}{\(\operatorname{dom}s ∩ \operatorname{dom}t = \{1, 2\}\); \(s\) and
+\(t\) differ at 1 \((a_{1} ≠ b_{1})\) and agree at 2. So
+\([s ≈ t] = \{2\}\), \(E(s) = \{1, 2\}\) and \(E(t) = \{1, 2, 3\}\).}
+\answer{19.4}{}{Symmetry is clear. If \(i ∈ [s ≈ t] ∩ [t ≈ u]\), then \(s\), \(t\) and
+\(u\) are defined at \(i\) and \(s(i) = t(i) = u(i)\), so
+\(i ∈ [s ≈ u]\); this is transitivity, since \(∧\) in \(𝒫(I)\) is \(∩\).
+Finally
+\(E(s) = \{i ∈ \operatorname{dom}s\;{:}\;s(i) = s(i)\} = \operatorname{dom}s\).
+∎}
+\answer{19.5}{}{\(f\) and \(g\) agree where \(x = x^{2}\), that is on \(\{0, 1\}\). Its
+interior is \(∅\), so \([f ≈ g] = ∅\): \(f\) and \(g\) are equal
+nowhere, to the extent of a truth value.}
+\answer{19.6}{}{The subobject \(1_{1}\;{:}\;1 → 1\) has character true, since the
+pullback of true along true is 1 (\xref{sec-VII-2}{section 2}). If
+\(χ_{u} = \operatorname{true}\), then \(u\) and \(1_{1}\) have the same
+character, so \(u ≃ 1_{1}\) by the uniqueness in the \(Ω\)-axiom: \(u\)
+is an isomorphism. Conversely, if \(u\) is an isomorphism, then
+\(u ≃ 1_{1}\) and \(χ_{u} = \operatorname{true}\). In that case
+\(x ∘ u^{-1}\;{:}\;1 → a\) is an element, and \((u, x)\) is the same
+partial element as \((1_{1}, x ∘ u^{-1})\), in the sense of
+\xref{it-VII-19.2}{Definition 19.2}. ∎}
+\answer{19.7}{}{\(E(f) = [f ≈ f]\) is the interior of
+\(\{i ∈ \operatorname{dom}f\;{:}\;f(i) = f(i)\} = \operatorname{dom}f\),
+and \(\operatorname{dom}f\) is open, so \(E(f) = \operatorname{dom}f\).
+∎}
+\answer{19.8}{}{\([x ≈ y] = [y ≈ x]\) is clear. If \([x ≈ y] ∧ [y ≈ z] = ⊥\) there is
+nothing to prove. Otherwise both values are \(⊤\), so \(x = y = z\) and
+\([x ≈ z] = ⊤\). So it is an \(Ω\)-set, and \(E(x) = ⊤\) for every
+\(x\): every element exists fully. ∎}
+\answer{19.9}{List the four subsets of \(I\) and ask, for each, which sections exist
+over it.}{The terminal object of \(\mathbf{Bn}(I)\) is the identity of \(I\). An
+element of \((A, p)\) is a function \(s\;{:}\;I → A\) with
+\(p(s(i)) = i\) for \(i = 0\), 1; but no point of \(A\) lies over 1, so
+there is none. The initial object is \(∅ → I\), and \(A\) is not empty,
+so \((A, p)\) is not initial. The subobjects of 1 are the subsets
+\(D ⊆ I\), and a partial element over \(D\) is a section over \(D\).
+
+Over \(∅\) there is the empty section (extent \(∅\)). Over \(\{0\}\)
+there are two, \(0 ↦ a\) and \(0 ↦ b\) (extent \(\{0\}\)). Over
+\(\{1\}\) and over \(I\) there are none. So there are exactly three
+partial elements. ∎}
+\answer{19.10}{In the two-valued case each axiom becomes a statement about a relation;
+\xref{it-VII-19.9}{Proposition 19.9} then says where that relation
+lives.}{Put \(x ∼ y\) if and only if \([x ≈ y] = ⊤\). With only two values,
+\([x ≈ y] = [y ≈ x]\) says that \(∼\) is symmetric, and
+\([x ≈ y] ∧ [y ≈ z] ≤ [x ≈ z]\) says: if \(x ∼ y\) and \(y ∼ z\), then
+\(x ∼ z\). Conversely, a symmetric and transitive relation defines such
+a function. Let \(A_{0} = \{x\;{:}\;E(x) = ⊤\} = \{x\;{:}\;x ∼ x\}\). On
+\(A_{0}\), \(∼\) is reflexive, hence an equivalence relation, and
+\(A_{0}/{∼}\) is an ordinary set.
+
+By \xref{it-VII-19.9}{Proposition 19.9}, \(x ∼ y\) implies \(x\),
+\(y ∈ A_{0}\), so the elements outside \(A_{0}\) are related to nothing:
+they are the ``non-existent'' elements. ∎}
+\answer{19.11}{Copy the proof for \(\mathbf{Set}\) stalk by stalk: each stalk gets its
+own point \(∗\).}{Let \((D, r)\) be a bundle, \(D^{\prime} ⊆ D\) a sub-bundle (a subset,
+with \(r\) restricted) and \(g\;{:}\;D^{\prime} → A\) an arrow of
+\(\mathbf{Bn}(I)\), so \(p(g(x)) = r(x)\) for \(x ∈ D^{\prime}\). Define
+\(k\;{:}\;D → A + I\) by \(k(x) = g(x)\) for \(x ∈ D^{\prime}\) and
+\(k(x) = r(x) ∈ I\) for \(x ∉ D^{\prime}\). Then \(q(k(x)) = r(x)\) for
+all \(x\), so \(k\) is an arrow of \(\mathbf{Bn}(I)\).
+
+Pullbacks in \(\mathbf{Bn}(I)\) are computed as in \(\mathbf{Set}\), and
+the preimage of \(A\) under \(k\) is \(D^{\prime}\), on which \(k\) is
+\(g\); so the square is a pullback. If \(k^{\prime}\) also works, then
+\(k^{\prime} = g\) on \(D^{\prime}\) and \(k^{\prime}(x) ∉ A\) for
+\(x ∉ D^{\prime}\), so \(k^{\prime}(x) ∈ I\) with
+\(q(k^{\prime}(x)) = r(x)\), that is \(k^{\prime}(x) = r(x)\). So
+\(k^{\prime} = k\). ∎
+
+The new point over \(i\) is \(i\) itself; \(A + I\) is the coproduct of
+\((A, p)\) and the terminal bundle, as \xref{it-VII-19.6}{Theorem 19.6}
+predicts for the Boolean topos \(\mathbf{Bn}(I)\).}
+\answer{19.12}{This is the usual argument that a universal property determines an
+object up to a unique isomorphism; the only work is to choose the right
+partial arrows.}{\(η^{\prime}\) is monic, so \((η^{\prime}, 1_{a})\) is a partial arrow
+from \(\tilde{a}^{\prime}\) to \(a\). Let
+\(k\;{:}\;\tilde{a}^{\prime} → \tilde{a}\) be the arrow that classifies
+it in \(\tilde{a}\): the square with top \(1_{a}\), sides \(η^{\prime}\)
+and \(η\), and bottom \(k\) is a pullback; in particular
+\(k ∘ η^{\prime} = η\). In the same way let
+\(k^{\prime}\;{:}\;\tilde{a} → \tilde{a}^{\prime}\) classify
+\((η, 1_{a})\) in \(\tilde{a}^{\prime}\), so
+\(k^{\prime} ∘ η = η^{\prime}\).
+
+Pasting the two pullback squares (\xref{sec-VII-1}{section 1}) shows
+that \(k ∘ k^{\prime}\) classifies \((η, 1_{a})\) in \(\tilde{a}\). So
+does \(1_{\tilde{a}}\), because the square with top \(1_{a}\), sides
+\(η\) and \(η\) and bottom \(1_{\tilde{a}}\) is a pullback (\(η\) is
+monic). By uniqueness \(k ∘ k^{\prime} = 1_{\tilde{a}}\), and likewise
+\(k^{\prime} ∘ k = 1\).
+
+If \(h\;{:}\;\tilde{a}^{\prime} → \tilde{a}\) is any isomorphism with
+\(h ∘ η^{\prime} = η\), then the square with sides \(η^{\prime}\), \(η\)
+and bottom \(h\) is a pullback (the pullback along an isomorphism of
+\(η\) is \(h^{-1} ∘ η = η^{\prime}\)), so \(h\) classifies
+\((η^{\prime}, 1_{a})\) and \(h = k\). ∎}
+\answer{19.13}{}{Symmetry is clear. For transitivity:
+\((p ⇒ q) ∧ (q ⇒ r) ∧ p ≤ q ∧ (q ⇒ r) ≤ r\), since \(a ∧ (a ⇒ b) ≤ b\);
+so \((p ⇒ q) ∧ (q ⇒ r) ≤ (p ⇒ r)\). The same with \(r\) and \(p\)
+exchanged gives \((r ⇒ q) ∧ (q ⇒ p) ≤ (r ⇒ p)\), and the two together
+give \([p ≈ q] ∧ [q ≈ r] ≤ [p ≈ r]\).
+
+Next, \(p ⇒ p = ⊤\), so \(E(p) = ⊤\). Then
+\([p ≈ ⊤] = (p ⇒ ⊤) ∧ (⊤ ⇒ p) = ⊤ ∧ p = p\), because \(c ≤ (⊤ ⇒ p)\) if
+and only if \(c ∧ ⊤ ≤ p\), that is \(c ≤ p\). And
+\([p ≈ ⊥] = (p ⇒ ⊥) ∧ (⊥ ⇒ p) = ¬p ∧ ⊤ = ¬p\). ∎
+
+So ``\(p\) equals true'' has truth value \(p\), and ``\(p\) equals
+false'' has truth value \(¬p\).}
+\answer{19.14}{``The set of \(x\) with \(φ(x)\)'' is the subobject of \(a\) with
+character \(⟦φ⟧\), and the element of \(Ω^{a}\) that names a subobject
+is the name of its character.}{Let \(X = ⌜⟦φ⟧⌝\;{:}\;1 → Ω^{a}\) be the exponential adjoint of
+\(⟦φ⟧ ∘ \operatorname{pr}_{2}\;{:}\;1 × a → Ω\), so
+\({\operatorname{ev}} ∘ (X × 1_{a}) = ⟦φ⟧ ∘ \operatorname{pr}_{2}\)
+(\xref{it-V-17.4}{Book V, Definition 17.4}). Compose with
+\(⟨{!}_{a}, 1_{a}⟩\;{:}\;a → 1 × a\): since
+\((X × 1_{a}) ∘ ⟨{!}_{a}, 1_{a}⟩ = ⟨X ∘ {!}_{a}, 1_{a}⟩\) and
+\({\operatorname{pr}_{2}} ∘ ⟨{!}_{a}, 1_{a}⟩ = 1_{a}\), we get
+\({\operatorname{ev}} ∘ ⟨X ∘ {!}_{a}, 1_{a}⟩ = ⟦φ⟧\).
+
+Interpreting \(x ∈ X\) by ev, with this \(X\) the formula
+\(x ∈ X ⟺ φ(x)\) gets the value \({∧} ∘ ⟨h, h⟩\) with
+\(h = {⇒} ∘ ⟨⟦φ⟧, ⟦φ⟧⟩\). Now \(h = \operatorname{true}_{a}\), because
+\({⇒} ∘ ⟨χ_{f}, χ_{g}⟩ = \operatorname{true}_{a}\) exactly when
+\(f ⊆ g\) (\xref{it-VII-12.3}{Theorem 12.3} (2)), and here \(f = g\); so
+the value is
+\({∧} ∘ ⟨\operatorname{true}_{a}, \operatorname{true}_{a}⟩ = \operatorname{true}_{a}\).
+
+So \(∀x\,(x ∈ X ⟺ φ(x))\) is true for this \(X\), and an actual witness
+\(X\) makes the existential sentence true. ∎}
+\answer{19.15}{The formula says ``equal \(=\) equivalent and both exist''; the first
+inequality is \xref{it-VII-19.9}{Proposition 19.9}, and the second is
+modus ponens \(a ∧ (a ⇒ b) ≤ b\) in the Heyting algebra.}{By \xref{it-VII-19.9}{Proposition 19.9}, \([x ≈ y] ≤ E(x) ∧ E(y)\). Also
+\([x ≈ y] ≤ (c ⇒ [x ≈ y])\) for every \(c\), since
+\([x ≈ y] ∧ c ≤ [x ≈ y]\); with \(c = E(x) ∨ E(y)\) this says
+\([x ≈ y] ≤ [x ≡ y]\). So \([x ≈ y] ≤ [x ≡ y] ∧ E(x) ∧ E(y)\).
+
+Conversely, let \(c = E(x) ∨ E(y)\). Then \(E(x) ∧ E(y) ≤ c\), so
+\([x ≡ y] ∧ E(x) ∧ E(y) ≤ (c ⇒ [x ≈ y]) ∧ c ≤ [x ≈ y]\). ∎}

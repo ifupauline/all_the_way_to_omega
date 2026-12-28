@@ -1,0 +1,22 @@
+% Section II.3
+\newcommand{\figIIthreeSocks}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,bx/.style={draw=gr!60,fill=bg,line width=.6pt,minimum height=.75cm,minimum width=2.1cm,font=\small}]
+\node[bx] (f) at (0,0) {bare foot}; \node[bx] (s) at (4.5,0) {sock on}; \node[bx] (t) at (9,0) {shoe on};
+\draw[act] ([yshift=5pt]f.east) -- node[above,font=\small,text=black] {$b$: put on sock} ([yshift=5pt]s.west);
+\draw[act] ([yshift=5pt]s.east) -- node[above,font=\small,text=black] {$a$: put on shoe} ([yshift=5pt]t.west);
+\draw[go] ([yshift=-5pt]t.west) -- node[below,font=\small,text=black] {$a^{-1}$: shoe off} ([yshift=-5pt]s.east);
+\draw[go] ([yshift=-5pt]s.west) -- node[below,font=\small,text=black] {$b^{-1}$: sock off} ([yshift=-5pt]f.east);
+\end{tikzpicture}}{\lab{Socks and shoes.} There: first $b$, then $a$, which is the product $ab$. Back: first $a^{-1}$, then $b^{-1}$, which is the product $b^{-1}a^{-1}$.}}
+
+\newcommand{\figIIthreeRows}{\drawing{\begin{tikzpicture}[x=.92cm,y=.62cm]
+\foreach \v [count=\k] in {e,r,r^2,r^3,s,rs,r^2s,r^3s} \node[IIhd] at (\k,0) {$\v$};
+\foreach \v [count=\k] in {r,r^2,r^3,e,rs,r^2s,r^3s,s} \node[IIcell] at (\k,-1) {$\v$};
+\foreach \v [count=\k] in {r,r^2,r^3,e,r^3s,s,rs,r^2s} \node[IIcell] at (\k,-2) {$\v$};
+\node[IIhot] at (8,-1) {$s$}; \node[IIhot] at (6,-2) {$s$};
+\node[IIhd] at (0,0) {$x$}; \node[IIhd] at (0,-1) {$rx$}; \node[IIhd] at (0,-2) {$xr$};
+\end{tikzpicture}}{\lab{Two equations, two answers.} In the row $rx$ the element $s$ stands under $x = r^3s$, in the row $xr$ it stands under $x = rs$. In each row it appears exactly once.}}
+
+\newcommand{\figIIthreeProduct}{\drawing{\begin{tikzpicture}[x=1.25cm,y=.62cm,k/.style={IIcell,minimum width=1.25cm},kh/.style={IIhd,minimum width=1.25cm},kt/.style={IIhot,minimum width=1.25cm}]
+\node[kh] at (0,0) {$+$};
+\foreach \v [count=\k] in {{(0,0)},{(1,0)},{(0,1)},{(1,1)}} {\node[kh] at (\k,0) {$\v$}; \node[kh] at (0,-\k) {$\v$}; \node[kt] at (\k,-\k) {$(0,0)$};}
+\foreach \r/\c/\v in {1/2/{(1,0)},1/3/{(0,1)},1/4/{(1,1)},2/1/{(1,0)},2/3/{(1,1)},2/4/{(0,1)},3/1/{(0,1)},3/2/{(1,1)},3/4/{(1,0)},4/1/{(1,1)},4/2/{(0,1)},4/3/{(1,0)}} \node[k] at (\c,-\r) {$\v$};
+\end{tikzpicture}}{\lab{The table of $\mathbb Z_2 \times \mathbb Z_2$.} Add the first coordinates and the second coordinates, each modulo $2$. The identity $(0,0)$ fills the diagonal: every element is its own inverse.}}

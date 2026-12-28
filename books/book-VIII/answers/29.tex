@@ -1,0 +1,200 @@
+\answerhead{sec-\bookid-29}{29}{Arguing inside a topos: the internal language in practice}
+
+\answer{29.1}{}{The formula is \(∀b ∈ R\,(ab = 0 ⇒ b = 0)\). It says that the geometric
+sequent \(ab = 0 ⊢ b = 0\), in the variable \(b\), is valid. So by
+\xref{it-VIII-29.3}{Proposition 29.3} it holds in
+\(\operatorname{Sh}(X)\) if and only if no \(a_{x}\) is a zero divisor
+in \(R_{x}\). For \(t\): let \(tb = 0\) on an open set \(V\). Then
+\(b = 0\) on \(V ∖ \{0\}\), and by continuity \(b = 0\) on \(V\). So
+\(t\) is not a zero divisor.}
+\answer{29.2}{}{(a) No: this shows \(¬¬\operatorname{inv}(a)\).
+
+(b) Yes.
+
+(c) Yes: three applications of the rule for \(∃\).
+
+(d) No: this is the axiom of choice.
+
+(e) Yes: unique choice.
+
+(f) No: excluded middle; a function may be 0 on one part of the space
+only.}
+\answer{29.3}{}{(a) Assume \(φ ⇒ ¬¬ψ\), \(¬¬φ\) and \(¬ψ\). If \(φ\), then \(¬¬ψ\), a
+contradiction. So \(¬φ\), a contradiction. Hence \(¬¬ψ\).
+
+(b) Assume \(¬¬φ\), \(¬¬ψ\) and \(¬(φ ∧ ψ)\). If \(φ\), then \(ψ\) leads
+to a contradiction, so \(¬ψ\), a contradiction. So \(¬φ\), a
+contradiction. ∎
+
+\emph{Outside.} In \(\operatorname{Sh}(X)\), (b) says that the
+intersection of two dense open sets is dense. For (a), let \(W_{1}\) be
+the largest open set forcing \(φ\) and \(W_{2}\) the one forcing \(ψ\).
+If \(W_{1}\) is dense and \(W_{2} ∩ W_{1}\) is dense in \(W_{1}\), then
+\(W_{2}\) is dense: a dense open subset of a dense open set is dense.}
+\answer{29.4}{}{By \xref{ex-VIII-14.8}{exercise 14.8}, \(F\) is inhabited if and only if
+\(X\) has a cover \((U_{i})\) with \(F(U_{i}) ≠ ∅\), that is, all stalks
+are non-empty. By \xref{it-VIII-29.2}{Proposition 29.2} (d), \(F\) is
+not empty if and only if the stalks are non-empty on a dense open set.
+The open set \(ℝ ∖ \{0\}\), as a subsheaf of 1, has an empty stalk at 0
+and satisfies only the second.}
+\answer{29.5}{}{By clauses (f) and (c) of \xref{it-VIII-14.4}{Theorem 14.4} the formula
+says: for all \(U\) and \(a ∈ R(U)\), \(a^{2} = 0\) implies \(a = 0\).
+If \(a^{k} = 0\) with \(k ≥ 2\) minimal, then \(b = a^{k-1}\) satisfies
+\(b^{2} = a^{2k-2} = 0\) since \(2k − 2 ≥ k\), so \(b = 0\), against
+minimality. So this is the first condition. The formula is a geometric
+sequent, and \xref{it-VIII-29.3}{Proposition 29.3} gives the second. ∎}
+\answer{29.6}{}{If \((ab)c = 1\), then \(a(bc) = 1\). If \(v(a + b) = 1\), then \(va\)
+or \(1-va=vb\) is invertible, since \(R\) is local; so \(a\) or \(b\) is
+invertible. Outside: if \(a + b\) has no zero on \(U\), then \(U\) is
+the union of the open sets where \(a ≠ 0\) and where \(b ≠ 0\). ∎}
+\answer{29.7}{}{By \xref{ex-VIII-14.9}{exercise 14.9} it is enough to check
+\(C ⊩ m = n ∨ ¬(m = n)\) for \(m\), \(n ∈ ℕ\) and objects \(C\). If
+\(m = n\), the first alternative holds. If \(m ≠ n\), suppose
+\(D ⊩ m = n\) for some \(D → C\). \(N\) is the coproduct of copies of 1,
+and coproducts are disjoint, so the empty family covers \(D\). So
+\(C ⊩ ¬(m = n)\). ∎}
+\answer{29.8}{}{By clauses (g) and (f) of \xref{it-VIII-14.3}{Theorem 14.3}, the first
+statement says that \(\{x \mid ∃y\,(x, y) ∈ A\}\), the image of
+\(A → X\), is \(X\). So \(A → X\) is epic. In \(ℰ/X\) the object
+\(A → X\) is inhabited if and only if its arrow to the terminal object
+\(1_{X}\) is epic. This arrow is \(A → X\), and epics in \(ℰ/X\) are
+those of \(ℰ\) (\xref{ex-VIII-9.4}{exercise 9.4}). ∎}
+\answer{29.9}{The classical proof chooses preimages of basis elements. Here they are
+finitely many, so no choice is needed.}{Let \(e_{1}\), \(\ldots\), \(e_{n}\) be the standard basis. As \(f\) is
+surjective, there are \(m_{1}\), \(\ldots\), \(m_{n} ∈ M\) with
+\(f(m_{i}) = e_{i}\). Let
+\(s(a_{1}, \ldots, a_{n}) = a_{1}m_{1} + \cdots + a_{n}m_{n}\). It is
+linear, and \(f(s(a)) = a\). \emph{Outside:} an epic of sheaves of
+modules onto a locally free sheaf of finite rank has \emph{locally} a
+right inverse. In general there is no global one, because ``there are
+\(m_{i}\)'' gives sections only on a cover. ∎}
+\answer{29.10}{``The diagonal has a complement'' says that \(E → E ×_{X} E\) is open
+and closed, and closed diagonals mean Hausdorff.}{For \(s\), \(t ∈ F(U)\) let \(D = \{x ∈ U\;{:}\;s_{x} = t_{x}\}\), the
+largest open set forcing \(s = t\). The largest open set forcing
+\(¬(s = t)\) is the interior of \(U ∖ D\). So \(F\) is decidable if and
+only if \(U\) is the union of the two for all such \(U\), \(s\), \(t\),
+that is, \(D\) is always closed in \(U\).
+
+Let \(E\) be Hausdorff. \(D\) is the set where the continuous maps
+\(s\), \(t\;{:}\;U → E\) agree, so it is closed in \(U\).
+
+Conversely let all \(D\) be closed, and let \(e ≠ e^{\prime}\) in \(E\).
+If they lie over different points, separate these in \(X\). If both lie
+over \(x\), choose sections \(s\), \(t\) over some \(U ∋ x\) through
+\(e\) and \(e^{\prime}\). Then \(x ∉ D\), and \(V = U ∖ D\) is open. The
+images \(s(V)\) and \(t(V)\) are open in \(E\)
+(\xref{sec-VIII-3}{section 3}) and disjoint, and they contain \(e\) and
+\(e^{\prime}\).
+
+The sheaf of continuous functions on \(ℝ\) is not decidable: for
+\(s = 0\) and \(t(x) = \operatorname{max}(x, 0)\) on \(ℝ\),
+\(D = ({−}∞, 0)\) is not closed. ∎}
+\answer{29.11}{A least element decides whether \(0 ∈ A\), so one looks for a set \(A\)
+for which this question is as hard as possible.}{\emph{Only if.} Argue internally. Let \(p ∈ Ω\) and
+\(A = \{n ∈ N \mid n = 1 ∨ (n = 0 ∧ p)\}\). Then \(1 ∈ A\), so \(A\) has
+a least element \(m\), and \(m = 0\) or \(m = 1\), as \(m ∈ A\). If
+\(m = 0\), then \(0 ∈ A\), so \(p\) holds, since \(0 ≠ 1\). If
+\(m = 1\), then \(p\) would give \(0 ∈ A\) and \(1 ≤ 0\), a
+contradiction; so \(¬p\). Hence \(p ∨ ¬p\) for all \(p\), and \(ℰ\) is
+Boolean (\xref{ex-VIII-13.10}{exercise 13.10}).
+
+\emph{If.} In a Boolean topos excluded middle is valid, and the usual
+proof works: if \(A\) has no least element, then by induction on \(n\)
+no \(k ≤ n\) lies in \(A\), so \(A\) is empty. ∎}
+\answer{29.12}{Negation at a stalk speaks about one point, and negation in
+\(\operatorname{Sh}(X)\) about all points nearby.}{In a stalk, a ring in \(\mathbf{Set}\), \(a = 0\) or \(a ≠ 0\). In
+\(\operatorname{Sh}(ℝ)\), let \(ℝ ⊩ t^{+} = 0 ∨ ¬(t^{+} = 0)\) for
+\(t^{+}(x) = \operatorname{max}(x, 0)\). Then some neighbourhood \(V\)
+of 0 forces \(t^{+} = 0\), or no non-empty open subset of \(V\) does.
+Both are false.
+
+The second formula is valid by the Example of
+\xref{sec-VIII-14}{section 14}. In the stalk at 0 the germ of \(t\) is
+not invertible and not 0.
+
+There is no contradiction, because neither formula is a geometric
+sequent: \(¬(a = 0)\) and \(¬\operatorname{inv}(a)\) contain an
+implication inside the formula. ∎}
+\answer{29.13}{The sentence is about \emph{local} right inverses, and every \(G\)-set
+becomes free on a cover. Compare \xref{ex-VIII-13.13}{exercise 13.13}.}{\emph{Translation.} For every object \(V\), every epic \(f\;{:}\;A → B\)
+of the slice over \(V\) has, after pulling back along some epic
+\(W → V\), a right inverse.
+
+\emph{Valid in} \(BG\). Let \(V\) be a right \(G\)-set and \(W = V × G\)
+with the action \((v, h)·g = (v·g, hg)\). The projection \(W → V\) is
+epic. The category \(BG/G\) is equivalent to \(\mathbf{Set}\), by
+\(X → G ↦\) the fibre over 1: this is
+\xref{ex-VIII-11.13}{exercise 11.13} for right actions.
+
+So the slice over \(W\) is equivalent to \(\mathbf{Set}/S\), for \(S\)
+the fibre of \(W → G\) over 1. In \(\mathbf{Set}/S\) every epic has a
+right inverse, by the axiom of choice in \(\mathbf{Set}\), and
+equivalences preserve this.
+
+\emph{Not every epic splits.} \(G → 1\) is epic, and a right inverse is
+a fixed point of right multiplication, which exists only if \(G = 1\). ∎}
+\answer{29.14}{A statement at one point extends to a neighbourhood if it is geometric.
+``Generate'' contains ``for all \(m ∈ M\)'', which is not, but finite
+generation reduces it to finitely many geometric statements.}{(a) \(J\) is an ideal. Let \(a\), \(a^{\prime} ∈ J\). Then
+\(1 − aa^{\prime\prime}b\) is invertible for all \(b\), so
+\(aa^{\prime\prime} ∈ J\) for every \(a^{\prime\prime} ∈ R\). And
+
+\display{1 - (a + a')b = (1 - ab)\big(1 - a' b (1 - ab)^{-1}\big)}
+
+is invertible, so \(a + a^{\prime} ∈ J\).
+
+Let \(x_{1}\), \(\ldots\), \(x_{n}\) generate \(M\), and use induction
+on \(n\). For \(n = 0\), \(M = 0\). Let \(n ≥ 1\). By hypothesis
+\(x_{n}\) is a finite sum of elements \(am\) with \(a ∈ J\). Write each
+\(m\) in terms of the generators. As \(J\) is an ideal,
+\(x_{n} = a_{1}x_{1} + \cdots + a_{n}x_{n}\) with \(a_{i} ∈ J\). So
+\((1 − a_{n})x_{n} = a_{1}x_{1} + \cdots + a_{n-1}x_{n-1}\). Since
+\(1 − a_{n}\) is invertible, \(x_{1}\), \(\ldots\), \(x_{n-1}\) generate
+\(M\). By induction \(M = 0\). ∎
+
+(b) In \(R_{x}\), every \(a ∈ 𝔪\) satisfies the condition for \(J\),
+since \(1 − ab ∉ 𝔪\).
+
+Let \(N\) be the quotient of \(M_{x}\) by the submodule generated by the
+\(s_{i}\). It is finitely generated, and \(N = 𝔪N\) by hypothesis. By
+(a), applied in \(\mathbf{Set}\), \(N = 0\). So the germs of the
+\(s_{i}\) generate \(M_{x}\).
+
+Let \(m_{1}\), \(\ldots\), \(m_{n}\) generate \(M\) on a neighbourhood
+of \(x\). For each \(j\) the formula
+\(∃a_{1}\ldots∃a_{k}\,(m_{j} = a_{1}s_{1} + \cdots + a_{k}s_{k})\) is
+geometric and holds at \(x\). By \xref{it-VIII-29.3}{Proposition 29.3}
+it is forced by some neighbourhood \(V_{j}\) of \(x\).
+
+On the intersection \(V\) of the finitely many \(V_{j}\) the \(s_{i}\)
+generate all \(m_{j}\), hence \(M\). ∎}
+\answer{29.15}{The generator \(x_{1}\) is 0 on an open set and not 0 at a boundary
+point, so ``is \(x_{1} = 0\)?'' cannot be decided. For a quotient by
+finitely many relations this question becomes one about the
+coefficients, and these are decidable.}{(a) Induction on \(m\). For \(m = 0\) the quotient is 0. Let \(m ≥ 1\).
+Each of the finitely many entries is 0 or invertible. So either all are
+0, and the quotient is \(R^{m}\), or some entry is invertible.
+
+In the second case exchange rows and columns to move it to the first
+place, multiply the first column by its inverse, and subtract multiples
+of the first row and column from the others. These operations change the
+bases of \(R^{m}\) and \(R^{n}\), so the quotient changes only up to
+isomorphism.
+
+The matrix now has 1 in the first place and 0 elsewhere in the first row
+and column. So the quotient is that of \(R^{m-1}\) by the columns of an
+\((m − 1) × (n − 1)\) matrix, and the induction hypothesis applies. ∎
+
+(b) The stalks of \(R\) are \(ℚ\). The hypothesis consists of geometric
+sequents: \(0 = 1 ⊢ ⊥\) and \(⊤ ⊢ a = 0 ∨ ∃b\,(ab = 1)\). They hold in
+\(ℚ\), so they are valid.
+
+\(I\) is a sheaf of ideals with \(I_{0} = 0\) and \(I_{x} = ℚ\) for
+\(x ≠ 0\). So \(M_{0} = ℚ\) and \(M_{x} = 0\) for \(x ≠ 0\). \(M\) is
+generated by the class of 1. If \(M\) were isomorphic to \(R^{k}\) near
+0, all stalks near 0 would have dimension \(k\). But they have the
+dimensions 1 and 0.
+
+Part (a) does not apply, because \(M\) is not, near 0, the quotient of
+some \(R^{m}\) by the submodule generated by finitely many elements: by
+(a) it would be locally free. ∎}

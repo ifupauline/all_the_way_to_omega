@@ -1,0 +1,132 @@
+\answerhead{sec-\bookid-18}{18}{Soundness, Kripke models and completeness}
+
+\answer{18.1}{}{On \(P = \{p\}\), the only stage \(q ≥ p\) is \(p\), and \(A_{pp}\) is
+the identity. So the clauses for \(∼\), \(⊃\) and \(∀\) become: \(φ\)
+fails at \(p\); \(φ\) at \(p\) implies \(ψ\) at \(p\); \(φ\) holds at
+\(p\) for every value \(a ∈ A_{p}\) of \(v_{i}\). These are Tarski's
+clauses for \(𝔄_{p}\), so \(𝔄 ⊨_{p} φ[x]\) iff \(𝔄_{p} ⊨ φ[x]\). ∎}
+\answer{18.2}{}{At stage 0, \(b ≠ c\) in \(A_{0}\), so \(v_{1} ≈ c\) fails. At stage 1,
+the transported value is \(b|1 = c\), so \(v_{1} ≈ c\) holds.
+\({∼}(v_{1} ≈ c)\) at stage 0 would need \(v_{1} ≈ c\) to fail at every
+stage \(≥ 0\) with the transported value, but it holds at stage 1. ∎}
+\answer{18.3}{}{At stage 0, with \(v_{1} ↦ b\), neither \(v_{1} ≈ c\) nor
+\({∼}(v_{1} ≈ c)\) holds (\xref{ex-VII-18.2}{exercise 18.2}), so the
+disjunction fails there, and the model does not satisfy the formula. ∎}
+\answer{18.4}{}{\(∀v_{1}\,(v_{1} ≈ c)\) fails at stage 1, because \(d ∈ A_{1}\) and
+\(d ≠ c\), and so it fails at stage 0 too (the clause for \(∀\) at 0
+looks at stage 1). So \(∀v_{1}\,(v_{1} ≈ c)\) holds at no stage, and
+\({∼}∀v_{1}\,(v_{1} ≈ c)\) holds at stage 0. But
+\(∃v_{1} ∼ (v_{1} ≈ c)\) at stage 0 needs a witness in
+\(A_{0} = \{c\}\), and \({∼}(c ≈ c)\) fails. So the implication fails at
+stage 0. ∎}
+\answer{18.5}{}{The identity axiom gives \(c ≈ c\), and existential generalisation with
+\(φ = (v_{1} ≈ c)\) and \(t = c\) gives
+\((c ≈ c) ⊃ ∃v_{1}\,(v_{1} ≈ c)\). Detachment gives
+\(∃v_{1}\,(v_{1} ≈ c)\), without axiom XII. By
+\xref{it-VII-18.2}{Theorem 18.2} it is valid in every topos. In a Kripke
+model, \(c_{p} ∈ A_{p}\) is a witness at every stage \(p\).}
+\answer{18.6}{}{\(⟦t⟧_{m}\) is an arrow \(a^{m} → a\), and
+\(⟦t ≈ t⟧_{m} = δ_{a} ∘ ⟨⟦t⟧_{m}, ⟦t⟧_{m}⟩ = δ_{a} ∘ ⟨1_{a}, 1_{a}⟩ ∘ ⟦t⟧_{m}\).
+Since \(δ_{a}\) is the character of the diagonal,
+\(δ_{a} ∘ ⟨1_{a}, 1_{a}⟩ = {\operatorname{true}} ∘ {!}_{a}\), so
+\(⟦t ≈ t⟧_{m} = {\operatorname{true}} ∘ {!}_{}\). ∎}
+\answer{18.7}{}{In a Boolean topos every \(\operatorname{Sub}(a^{m})\) is a Boolean
+algebra. The extension of \(φ ∨ {∼}φ\) is \(f ∪ {−}f\), where \(f\) is
+the extension of \(φ\) (\xref{ex-VII-17.6}{exercise 17.6} and the
+definition of \(∪\)). By \xref{it-VII-13.4}{Theorem 13.4} (b), \({−}f\)
+is the pseudo-complement of \(f\), which in a Boolean algebra is the
+complement; so \(f ∪ {−}f\) is the whole of \(a^{m}\) and the model
+satisfies \(φ ∨ {∼}φ\). ∎}
+\answer{18.8}{}{By \xref{it-VII-18.5}{Theorem 18.5}, (ii) and (iv) are both equivalent
+to (i): validity in every topos and truth in every Kripke model both
+mean intuitionistic derivability. The direction from (ii) to (iv) is
+easy: Kripke models are models in toposes \(\mathbf{Set}^{P}\)
+(\xref{it-VII-18.4}{Theorem 18.4}). The converse needs the completeness
+theorem for Kripke models, followed by soundness.}
+\answer{18.9}{A witness is an individual, and individuals move forward along
+transition maps.}{Suppose \(𝔄 ⊨_{p} ∃v_{i}\,φ[x]\), with witness \(a ∈ A_{p}\):
+\(𝔄 ⊨_{p} φ[x(i/a)]\). Let \(q ≥ p\). By persistence for \(φ\),
+\(𝔄 ⊨_{q} φ[(x(i/a))|q]\), and \((x(i/a))|q = x|q(i/a|q)\). So
+\(a|q ∈ A_{q}\) is a witness at \(q\): \(𝔄 ⊨_{q} ∃v_{i}\,φ[x|q]\). ∎}
+\answer{18.10}{Write out what an arrow into \(Ω\) of \(\mathbf{Set}^{P}\) is
+(\xref{it-VII-15.6}{Theorem 15.6}), then check each condition against
+the properties of a Kripke model.}{\emph{\(r\) is well defined.} \(r_{p}(x, y) ⊆ [p)\), and it is
+hereditary: if \((x|q, y|q) ∈ R_{q}\) and \(q ≤ s\), then
+\(x|s = A_{qs}(x|q)\) and \(y|s = A_{qs}(y|q)\), and \(A_{qs}\) maps
+\(R_{q}\) into \(R_{s}\). So \(r_{p}(x, y) ∈ Ω_{p}\).
+
+\emph{\(r\) is natural.} For \(p ≤ q\),
+\(r_{q}(x|q, y|q) = \{s ≥ q\;{:}\;(x|s, y|s) ∈ R_{s}\} = r_{p}(x, y) ∩ [q) = Ω_{pq}(r_{p}(x, y))\),
+using \((x|q)|s = x|s\).
+
+\emph{\(c\) is natural.} \(A_{pq}(c_{p}) = c_{q}\). Also \(A\) has the
+element \(c\), so it is non-empty. ∎}
+\answer{18.11}{Unwind the clauses for \(⊃\) and \(∀\); the hypothesis must be used at
+the later stage \(r\) with the new individual \(a\), which persistence
+and the variable condition allow.}{Suppose \(𝔄 ⊨ φ ⊃ ψ\), with \(v_{i}\) not free in \(φ\). Let \(p\) be a
+stage, \(x\) a valuation in \(A_{p}\), and \(q ≥ p\) with
+\(𝔄 ⊨_{q} φ[x|q]\). Let \(r ≥ q\) and \(a ∈ A_{r}\). By persistence
+\(𝔄 ⊨_{r} φ[x|r]\), and since \(v_{i}\) is not free in \(φ\), also
+\(𝔄 ⊨_{r} φ[x|r(i/a)]\) (truth only depends on the values of the free
+variables, by induction on \(φ\)). As \(φ ⊃ ψ\) holds at \(r\) under
+\(x|r(i/a)\), so does \(ψ\).
+
+Hence \(𝔄 ⊨_{q} ∀v_{i}\,ψ[x|q]\), and \(𝔄 ⊨_{p} (φ ⊃ ∀v_{i}\,ψ)[x]\). ∎}
+\answer{18.12}{The new clause ignores individuals that appear later, so let one appear.}{Take the model of \xref{ex-VII-18.4}{exercise 18.4} and the sentence
+\(∀v_{1}\,(v_{1} ≈ c)\). With the new clause, it holds at stage 0, since
+the only individual of \(A_{0}\) is \(c\); it fails at stage 1, because
+of \(d\). So truth would not persist from 0 to 1. With the correct
+clause it fails at both stages. ∎}
+\answer{18.13}{A sentence only sees truth values, and \(M_{2}\) has only two; an open
+formula sees generalised elements of \(Ω\).}{\emph{Sentences.} By \xref{it-VII-17.6}{Proposition 17.6} (b), a
+sentence \(φ\) has a truth value \(τ = ⟦φ⟧\;{:}\;1 → Ω\) with
+\(⟦φ⟧_{m} = τ ∘ {!}_{}\), and then
+\(⟦φ ∨ {∼}φ⟧_{m} = ({∨} ∘ ⟨τ, ¬ ∘ τ⟩) ∘ {!}_{}\). \(M_{2}\) is bivalent,
+so \(τ\) is true or false, and by the truth tables
+(\xref{it-VII-9.9}{Theorem 9.9})
+\({∨} ∘ ⟨τ, ¬ ∘ τ⟩ = \operatorname{true}\) in both cases.
+
+\emph{Open formulas.} \(M_{2}\) is not Boolean
+(\xref{ex-VII-13.10}{exercise 13.10}), so by
+\xref{it-VII-18.6}{Theorem 18.6} some model in \(M_{2}\) does not
+satisfy \(φ ∨ {∼}φ\) for some formula \(φ\). The walkthrough even names
+one: the carrier \(Ω\) with \(c\) interpreted as true, and
+\(φ = (v_{1} ≈ c)\). ∎}
+\answer{18.14}{To test excluded middle on an arbitrary truth value, build a model in
+which an atomic sentence has that value; the one-point carrier makes
+this easy.}{\emph{Only if.} The truth values form a Heyting algebra isomorphic to
+\(\operatorname{Sub}(1)\) (\xref{it-VII-13.4}{Theorem 13.4} (c)). If it
+is Boolean, then for a sentence \(φ\) with truth value \(τ\),
+\(⟦φ ∨ {∼}φ⟧ = τ ∨ ¬τ = \operatorname{true}\).
+
+\emph{If.} Let \(τ\;{:}\;1 → Ω\) be any truth value, and take the model
+with carrier 1, \(r = τ ∘ {!}\;{:}\;1 × 1 → Ω\) and \(c = 1_{1}\). The
+sentence \(c\,R\,c\) has no variables, so \(m = 0\) is appropriate, and
+\(⟦c\,R\,c⟧_{0} = r ∘ ⟨c, c⟩ = τ\). By hypothesis
+\(τ ∨ ¬τ = \operatorname{true}\).
+
+So \(x ∨ ¬x = 1\) for every element of the Heyting algebra of truth
+values, which is therefore a Boolean algebra
+(\xref{it-VI-11.5}{Book VI, Proposition 11.5} (a)), and so is
+\(\operatorname{Sub}(1)\). ∎}
+\answer{18.15}{Make each individual eventually satisfy the property, but keep
+introducing new individuals that do not satisfy it yet.}{\emph{A Kripke model.} The transition maps are inclusions, they preserve
+\(c = 0\), and if \(k < n ≤ n^{\prime}\) then
+\((k, k) ∈ R_{n^{\prime}}\), so they preserve \(R\).
+
+\emph{\(∀v_{1} ∼ {∼}(v_{1}\,R\,v_{1})\) holds at stage 0.} Let \(m ≥ 0\)
+and \(k ∈ A_{m}\). For every \(n ≥ m\), the stage
+\(s = \operatorname{max}(n, k + 1)\) satisfies \(s ≥ n\) and \(k < s\),
+so \(k\,R_{s}\,k\). So no stage \(≥ m\) satisfies
+\({∼}(v_{1}\,R\,v_{1})\) at \(k\), and \({∼}{∼}(v_{1}\,R\,v_{1})\) holds
+at \(m\) with \(v_{1} ↦ k\).
+
+\emph{\({∼}{∼}∀v_{1}\,(v_{1}\,R\,v_{1})\) fails at stage 0.}
+\(∀v_{1}\,(v_{1}\,R\,v_{1})\) holds at no stage \(n\), because
+\(n ∈ A_{n}\) and \((n, n) ∉ R_{n}\). So
+\({∼}∀v_{1}\,(v_{1}\,R\,v_{1})\) holds at every stage, and
+\({∼}{∼}∀v_{1}\,(v_{1}\,R\,v_{1})\) at none.
+
+Hence the implication fails at stage 0, the model does not satisfy it,
+and by \xref{it-VII-18.4}{Theorem 18.4} the corresponding model in
+\(\mathbf{Set}^{ω}\) does not satisfy it either. ∎}

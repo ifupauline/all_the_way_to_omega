@@ -1,0 +1,141 @@
+\specialpage{words}{Words you will meet}
+
+\setlength{\parskip}{4pt plus 1pt}
+
+These words are common in papers, and the Books do not define them, or
+only in passing. Each entry gives the meaning, an example, and the place
+in this book that is closest. You need not learn them. Come back when a
+paper uses one.
+
+\head{Categories with less than a topos}
+
+\emph{Regular category.} A category with finite limits in which every
+arrow factors as a \emph{regular epic} (an arrow that is a coequaliser)
+followed by a monic, and in which regular epics are stable under
+pullback. This is exactly what is needed to interpret \(∧\) and \(∃\).
+\emph{Example:} groups; sets; every topos. \(\mathbf{Top}\) is not
+regular. \emph{See} \xref{it-VIII-9.3}{Corollary 9.3}.
+
+\emph{Exact category} (in the sense of Barr). A regular category in
+which every equivalence relation is a kernel pair. \emph{Example:}
+groups; every topos. The torsion-free abelian groups are regular and not
+exact. \emph{See} \xref{it-VIII-9.11}{Theorem 9.11}.
+
+\emph{Coherent category.} A regular category in which each
+\(\operatorname{Sub}(A)\) has finite unions, stable under pullback. It
+interprets \(⊤\), \(∧\), \(⊥\), \(∨\) and \(∃\): the finitary geometric
+formulas. \emph{Example:} every topos. \emph{See}
+\xref{sec-VIII-23}{section 23}.
+
+\emph{Pretopos.} A coherent category that is exact and has finite
+coproducts that are disjoint and stable. In short: what remains of a
+topos when power objects are taken away. \emph{Example:} the countable
+sets. They form no topos, because the power set of \(ℕ\) is not
+countable. \emph{See} \xref{sec-VIII-25}{section 25}.
+
+\head{Sites and theories}
+
+\emph{Coverage.} A weaker way to give a site. Each object \(U\) has a
+set of covering families, with one condition only: if \((U_{i} → U)\)
+covers and \(V → U\) is an arrow, then \(V\) has a covering family whose
+members, composed with \(V → U\), factor through some \(U_{i}\). The
+sheaves are the same as for the Grothendieck topology that the coverage
+generates. \emph{See} \xref{sec-VIII-5}{section 5}.
+
+\emph{Karoubi envelope}, or \emph{idempotent completion}, or
+\emph{Cauchy completion.} The category obtained from \(𝒞\) by adding an
+object for the image of every idempotent \(e = e ∘ e\). It has the same
+presheaves as \(𝒞\). Two small categories have equivalent presheaf
+toposes if and only if their Karoubi envelopes are equivalent.
+\emph{Example:} for the monoid \(\{1, e\}\) with \(e ∘ e = e\), one adds
+one object, the image of \(e\).
+
+\emph{Theory of presheaf type.} A geometric theory whose classifying
+topos is a presheaf topos. \emph{Example:} the theory of rings, the
+theory of objects (\xref{it-VIII-18.7}{Theorem 18.7}), and every other
+algebraic theory. \emph{See} \xref{sec-VIII-24}{section 24}.
+
+\emph{Morita equivalent theories.} Two geometric theories with
+equivalent classifying toposes. They have the same models in every
+Grothendieck topos, although their languages may look quite different.
+\emph{See} \xref{sec-VIII-24}{section 24}.
+
+\emph{Coend.} For a functor
+\(H\;{:}\;𝒞^{\mathrm{op}} × 𝒞 → \mathbf{Set}\), the coend is the
+quotient of the disjoint union of all \(H(C, C)\) by the relation that
+identifies \(H(f, 1)(x)\) with \(H(1, f)(x)\), for each
+\(f\;{:}\;C → D\) and \(x ∈ H(D, C)\). It is written with an integral
+sign:
+
+\nopagebreak
+
+\display{\int^{C} P(C)\times A(C) \;=\; P\otimes_{\mathcal{C}} A .}
+
+So the tensor product of \xref{sec-VIII-15}{section 15} is a coend. The
+dual notion, the \emph{end}, is a set of families: natural
+transformations \(P → Q\) form the end of the sets
+\(\mathbf{Set}(P(C), Q(C))\).
+
+\head{Kinds of geometric morphisms}
+
+Let \(f\;{:}\;ℱ → ℰ\) be a geometric morphism.
+
+\emph{Bounded.} There is one object \(B\) of \(ℱ\) such that every
+object of \(ℱ\) is a quotient of a subobject of some \(f^{*}(E) × B\).
+The bounded morphisms into \(\mathbf{Set}\) come exactly from the
+Grothendieck toposes. This is why papers over a base topos \(𝒮\) say
+``bounded \(𝒮\)-topos'' for ``Grothendieck topos''. \emph{See}
+\xref{sec-VIII-25}{section 25}.
+
+\emph{Hyperconnected.} \(f^{*}\) is full and faithful, and its image is
+closed under subobjects and quotients. Every geometric morphism is a
+hyperconnected one followed by a \emph{localic} one. Over
+\(\mathbf{Set}\) this is \(ℰ → \operatorname{Sh}\)(Loc \(ℰ\))
+\(→ \mathbf{Set}\), for a Grothendieck topos \(ℰ\)
+(\xref{it-VIII-21.3}{Theorem 21.3}). \emph{Example:}
+\(\operatorname{PSh}(M) → \mathbf{Set}\) for a monoid \(M\). \emph{See}
+\xref{sec-VIII-21}{section 21}.
+
+\emph{Essential.} \(f^{*}\) has also a left adjoint \(f_{!}\).
+\emph{Example:} the morphism of presheaf toposes induced by a functor.
+\emph{See} \xref{it-VIII-15.6}{Theorem 15.6}.
+
+\emph{Locally connected.} For \(ℰ = \mathbf{Set}\): the same as
+essential. The left adjoint sends an object to its set of connected
+components. \emph{Example:} \(\operatorname{Sh}(X)\) for a locally
+connected space \(X\). \emph{See} \xref{ex-VIII-6.15}{exercise 6.15}.
+
+\emph{Atomic.} \(f^{*}\) preserves exponentials and \(Ω\).
+\emph{Example:} \(BG\) \(→ \mathbf{Set}\); the continuous \(G\)-sets
+(\xref{it-VIII-7.9}{Theorem 7.9}).
+
+\head{Special toposes}
+
+\emph{Étendue.} A topos \(ℰ\) with an object \(U\) such that \(U → 1\)
+is epic and \(ℰ/U\) is localic: it is a space locally, but not globally.
+\emph{Example:} the topos of right \(G\)-sets for a group \(G\). Take
+\(U = G\). Then the slice is equivalent to \(\mathbf{Set}\), the sheaves
+on a point. \emph{See} \xref{sec-VIII-21}{section 21}.
+
+\emph{Tripos.} A family of ordered sets \(P(I)\) of ``predicates'' on
+each set \(I\), with the operations of intuitionistic logic,
+quantifiers, and one generic predicate. From a tripos one builds a
+topos, whose objects are sets with an equality that takes its values in
+\(P\). \emph{Example:} \(P(I) =\) the functions \(I → H\), for a
+complete Heyting algebra \(H\). This gives the \(H\)-sets of
+\xref{sec-VII-26}{Book VII, section 26}, and the topos
+\(\operatorname{Sh}(H)\).
+
+\emph{Realizability topos}, \emph{effective topos.} The topos of a
+tripos whose truth values are sets of numbers, read as sets of programs.
+A program in the set is a reason why the statement is true. In the
+effective topos every function \(N → N\) is computable. It is an
+elementary topos and not a Grothendieck topos.
+
+\emph{Higher topos}, \emph{\(∞\)-topos.} The same idea with spaces up to
+homotopy in place of sets. Sheaves become families of spaces that glue
+up to homotopy, and \(Ω\) classifies only the monics. There are also
+classifiers for all families that are not too large. \emph{See}
+\xref{sec-VIII-28}{section 28} for the first step, stacks.
+
+\setlength{\parskip}{7pt plus 2pt}

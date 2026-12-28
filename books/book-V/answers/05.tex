@@ -1,0 +1,76 @@
+\answerhead{sec-\bookid-5}{5}{Units and counits}
+
+\answer{5.1}{}{\(η_{S}\) sends \(s\) to the one-letter word \(s\) in the free group.
+\(ε_{G}\;{:}\;F(U(G)) → G\) evaluates a word in elements of \(G\) and
+their inverses as their product in \(G\).}
+\answer{5.2}{}{\(η_{A}(a) = (b ↦ (a, b))\) and \(ε_{C}(h, b) = h(b)\). Second triangle
+identity: \(h ∈ C^{B}\) goes to the function \(b ↦ (h, b)\), and then to
+\(b ↦ h(b)\), which is \(h\). ∎}
+\answer{5.3}{}{\(η_{S}\;{:}\;S → U(D(S))\) and \(ε_{X}\;{:}\;D(U(X)) → X\) are both
+identity functions; the second is continuous because \(D(U(X))\) is
+discrete.}
+\answer{5.4}{To prove an equality in an ordered set, prove \(≤\) both ways; the unit
+and the counit each give one of them.}{The unit is the transpose of \(f(p) ≤ f(p)\), which gives \(p ≤ gf(p)\);
+the counit is the transpose of \(g(q) ≤ g(q)\), which gives
+\(fg(q) ≤ q\). Applying the order-preserving \(f\) to the unit gives
+\(f(p) ≤ fgf(p)\), and the counit at \(f(p)\) gives \(fgf(p) ≤ f(p)\).
+So \(fgf = f\) by antisymmetry, and dually \(gfg = g\). ∎}
+\answer{5.5}{}{\(gf\) is a composite of order-preserving maps, \(p ≤ gf(p)\) by
+\xref{ex-V-5.4}{exercise 5.4}, and \(gf(gf(p)) = g(fgf(p)) = gf(p)\)
+since \(fgf = f\). ∎}
+\answer{5.6}{}{\(ε_{V}\) sends \(Σ\,a_{v}δ_{v}\) to \(Σ\,a_{v}v\); it is onto, since
+\(δ_{v} ↦ v\). \(η_{S}(s) = δ_{s}\), and different points give different
+basis vectors. ∎}
+\answer{5.7}{}{Use the second naturality equation of \xref{it-V-4.1}{Definition 4.1}
+with \(g = ε_{B}\;{:}\;F(G(B)) → B\) and \(a = f\;{:}\;A → G(B)\): the
+transpose of \(ε_{B} ∘ F(f)\) is
+$(\text{transpose of }\varepsilon_B)\circ f=1_{GB}\circ f=f$, since
+\(ε_{B}\) is the transpose of \(1_{GB}\). Transposing both sides,
+\(\bar{f} = ε_{B} ∘ F(f)\). ∎}
+\answer{5.8}{}{\(η_{G}\;{:}\;G → G/G^{\prime}\) is the quotient map. For an abelian
+group \(A\), \(A^{\prime} = \{e\}\), so
+\(ε_{A}\;{:}\;A/A^{\prime} → A\), \(A^{\prime}a ↦ a\), is an
+isomorphism.}
+\answer{5.9}{}{This is the definition of an equivalence
+(\xref{it-V-3.5}{Definition 3.5}): functors \(F\) and \(G\) with natural
+isomorphisms \(1 ≅ GF\) and \(FG ≅ 1\). ∎}
+\answer{5.10}{}{The unit \(η_{A}\;{:}\;A → A × A\) is the diagonal \(a ↦ (a, a)\); the
+counit at \((X, Y)\) is the pair of projections
+\((X × Y, X × Y) → (X, Y)\).}
+\answer{5.11}{}{The unit \((A, B) → (A ⊔ B, A ⊔ B)\) is the pair of inclusions; the
+counit \(C ⊔ C → C\) is the ``fold'' map, the identity on each copy of
+\(C\).}
+\answer{5.12}{}{\(𝒞(F^{\prime}F(A), C) ≅ ℬ(F(A), G^{\prime}(C)) ≅ 𝒜(A, GG^{\prime}(C))\),
+and a composite of bijections natural in \(A\) and \(C\) is natural in
+\(A\) and \(C\). ∎}
+\answer{5.13}{}{Write \(f(S) = S^{0}\) and \(g(T) = N(T)\). The unit says
+\(S ⊆ N(S^{0})\): every functional that vanishes on \(S\) vanishes on
+every vector of \(S\). The counit, in the reversed order, says
+\(N(T)^{0} ⊇ T\): every \(φ ∈ T\) vanishes on \(N(T)\). The equations of
+\xref{ex-V-5.4}{exercise 5.4} say \(N(S^{0})^{0} = S^{0}\) and
+\(N(N(T)^{0}) = N(T)\). (For finite-dimensional \(V\) one can show that
+\(N(S^{0})\) is the span of \(S\), so the sets with \(S = N(S^{0})\) are
+exactly the subspaces.)}
+\answer{5.14}{}{\(F(η_{S})\) sends \(δ_{s}\) to the basis vector of \(F(U(F(S)))\)
+indexed by the vector \(δ_{s}\), and \(ε\) then evaluates that basis
+vector to \(δ_{s}\). So the composite is the identity on the basis,
+hence everywhere. ∎}
+\answer{5.15}{To prove that a map is an isomorphism without knowing its inverse, show
+that composing with it is a bijection on maps, and then produce the
+inverse from that bijection; this is the Yoneda idea of
+\xref{sec-V-11}{section 11} (\xref{it-V-11.5}{Corollary 11.5}).}{For \(g\;{:}\;B → B^{\prime}\), the transpose of
+\(G(g)\;{:}\;G(B) → G(B^{\prime})\) is \(ε_{B^{\prime}} ∘ FG(g)\)
+(\xref{it-V-5.2}{Lemma 5.2}), which is \(g ∘ ε_{B}\) by naturality of
+\(ε\).
+
+So \(g ↦ g ∘ ε_{B}\) is the composite of \(g ↦ G(g)\), a bijection
+\(ℬ(B, B^{\prime}) → 𝒜(G(B), G(B^{\prime}))\) because \(G\) is full and
+faithful, and of transposition, a bijection
+\(𝒜(G(B), G(B^{\prime})) → ℬ(F(G(B)), B^{\prime})\). Hence it is a
+bijection for every \(B^{\prime}\).
+
+With \(B^{\prime} = F(G(B))\), surjectivity gives
+\(h\;{:}\;B → F(G(B))\) with \(h ∘ ε_{B} = 1\). Then
+\((ε_{B} ∘ h) ∘ ε_{B} = ε_{B} = 1 ∘ ε_{B}\), and injectivity, with
+\(B^{\prime} = B\), gives \(ε_{B} ∘ h = 1\). So \(ε_{B}\) is an
+isomorphism. ∎}

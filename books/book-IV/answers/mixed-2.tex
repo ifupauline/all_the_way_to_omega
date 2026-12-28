@@ -1,0 +1,104 @@
+\answerhead{special-\bookid-mixed}{}{Bridge to Book V}
+
+\answer{B1}{}{(a) If \(π_{1}\) and \(π_{2}\) are continuous for a topology \(𝒯\) on
+\(X × Y\), then \(𝒯\) contains \(π_{1}^{-1}(U) = U × Y\) and
+\(π_{2}^{-1}(V) = X × V\) for all open \(U\), \(V\), hence their
+intersections \(U × V\), hence all unions of such sets: the whole
+product topology (\xref{it-IV-3.5}{Definition 3.5}). And the product
+topology makes the projections continuous
+(\xref{it-IV-3.7}{Theorem 3.7}). So it is the coarsest such topology;
+this is \xref{it-IV-3.9}{Theorem 3.9} (b).
+
+(b) If \(h\) exists, then \(h(z)\) has first coordinate \(f(z)\) and
+second coordinate \(g(z)\), so \(h(z) = (f(z), g(z))\): there is at most
+one such \(h\). This \(h\) is continuous because its components \(f\)
+and \(g\) are (\xref{it-IV-3.9}{Theorem 3.9}).
+
+(c) By the property of \(X × Y\) applied to \(p_{1}\), \(p_{2}\), there
+is a continuous \(φ\;{:}\;P → X × Y\) with \(π_{i} ∘ φ = p_{i}\). By the
+property of \(P\) applied to \(π_{1}\), \(π_{2}\), there is a continuous
+\(ψ\;{:}\;X × Y → P\) with \(p_{i} ∘ ψ = π_{i}\).
+
+Then \(p_{i} ∘ (ψ ∘ φ) = π_{i} ∘ φ = p_{i}\) for \(i = 1\), 2, and the
+identity of \(P\) has the same property. By the uniqueness in P's
+property (with \(Z = P\), \(f = p_{1}\), \(g = p_{2}\)),
+\(ψ ∘ φ = \operatorname{id}_{P}\). In the same way, using the uniqueness
+in (b), \(φ ∘ ψ = \operatorname{id}\). So \(φ\) is a homeomorphism with
+inverse \(ψ\). ∎
+
+The property in (b) is the definition of a product in any category
+(\xref{sec-V-12}{Book V, section 12}), and (c) shows that it fixes the
+product up to a unique isomorphism compatible with the projections.
+Nothing in the argument of (c) used topology.}
+\answer{B2}{}{(a) A functor \(F\) sends each object \(p\) to an object \(F(p)\), and
+the arrow \(p → q\) to an arrow \(F(p) → F(q)\). So \(p ≤ q\) must imply
+\(F(p) ≤ F(q)\): \(F\) is order-preserving. Conversely, an
+order-preserving map sends each arrow \(p → q\) to the unique arrow
+\(F(p) → F(q)\), and composition and identities are preserved
+automatically, since between two objects there is at most one arrow.
+
+(b) \(f^{-1}\) preserves \(⊆\), so by (a) it is a functor from \(𝒪(Y)\)
+to \(𝒪(X)\).
+
+By \xref{it-IV-11.8}{Theorem 11.8}, \((g ∘ f)^{-1} = f^{-1} ∘ g^{-1}\)
+and the identity of \(X\) gives the identity of \(𝒪(X)\). So
+\(X ↦ 𝒪(X)\), \(f ↦ f^{-1}\) behaves like a functor, except that an
+arrow \(X → Y\) gives an arrow \(𝒪(Y) → 𝒪(X)\) in the opposite
+direction: it is a \emph{contravariant} functor from spaces to frames
+(\xref{sec-V-2}{Book V, section 2}), the first step towards locales
+(Book VIII).
+
+(c) If \(f(U) ⊆ V\) and \(x ∈ U\), then \(f(x) ∈ V\), so
+\(x ∈ f^{-1}(V)\). Conversely, if \(U ⊆ f^{-1}(V)\) and \(y = f(x)\)
+with \(x ∈ U\), then \(f(x) ∈ V\). ∎
+
+In the language of \xref{sec-V-4}{Book V, section 4}, this says that
+direct image is left adjoint to preimage between the ordered sets of all
+subsets of \(X\) and of \(Y\); \xref{ex-IV-11.13}{exercise 11.13} gives
+a right adjoint of \(f^{-1}\) on open sets.
+
+(d) Suppose \(f(x) ≠ g(x)\) for some \(x\). As \(Y\) is \(T_{0}\)
+(\xref{it-IV-11.10}{Definition 11.10}), some open \(V\) contains exactly
+one of \(f(x)\) and \(g(x)\). Then \(x\) lies in exactly one of
+\(f^{-1}(V)\) and \(g^{-1}(V)\), so these differ. ∎
+
+For an example, let \(Y = \{u, v\}\) with only \(∅\) and \(Y\) open,
+\(X\) a one-point space, \(f\) the map to \(u\) and \(g\) the map to
+\(v\). Then \(f^{-1}(∅) = g^{-1}(∅) = ∅\) and
+\(f^{-1}(Y) = g^{-1}(Y) = X\), but \(f ≠ g\).
+
+In Book V's words, the functor \(𝒪\) is faithful on maps into \(T_{0}\)
+spaces; for sober spaces, \xref{it-IV-12.8}{Theorem 12.8} says much
+more.}
+\answer{B3}{}{(a) \(q^{-1}(∅) = ∅\) and \(q^{-1}(Y) = X\) are open, and \(q^{-1}\)
+turns unions into unions and intersections into intersections
+(\xref{it-I-2.6}{Book I, Theorem 2.6}), so \(𝒯_{q}\) is closed under all
+unions and finite intersections: it is a topology. \(q\) is continuous
+for \(𝒯_{q}\) by definition.
+
+If \(q\) is continuous for a topology \(𝒯\) on \(Y\), every \(V ∈ 𝒯\)
+has \(q^{-1}(V)\) open, so \(V ∈ 𝒯_{q}\): \(𝒯 ⊆ 𝒯_{q}\). So \(𝒯_{q}\) is
+the finest such topology (this is \xref{it-IV-7.7}{Proposition 7.7} and
+\xref{ex-IV-7.9}{exercise 7.9}).
+
+(b) If \(g\) is continuous, so is \(g ∘ q\). Conversely, if \(g ∘ q\) is
+continuous and \(W\) is open in \(Z\), then
+\(q^{-1}(g^{-1}(W)) = (g ∘ q)^{-1}(W)\) is open in \(X\), so
+\(g^{-1}(W) ∈ 𝒯_{q}\). ∎
+
+(c) For \(y ∈ Y\) choose \(x\) with \(q(x) = y\) (\(q\) is onto) and put
+\(g(y) = f(x)\); another choice \(x^{\prime}\) has
+\(q(x^{\prime}) = y = q(x)\), so \(f(x^{\prime}) = f(x)\), and \(g\) is
+well defined. Then \(g ∘ q = f\), and \(g\) is the only function with
+this property because \(q\) is onto. It is continuous by (b). ∎
+
+This is \xref{it-IV-7.9}{Theorem 7.9}, and it is the universal property
+of a \emph{coequaliser}, a colimit
+(\xref{sec-V-13}{Book V, section 13}).
+
+(d) The product topology is the coarsest making the maps \emph{out of}
+\(X × Y\) continuous, and the quotient topology is the finest making the
+map \emph{into} \(Y\) continuous. The two universal properties mirror
+each other: one is about maps into a product, the other about maps out
+of a quotient. Book V makes this precise: reversing all arrows turns
+limits into colimits.}

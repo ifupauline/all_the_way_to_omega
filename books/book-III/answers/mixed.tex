@@ -1,0 +1,335 @@
+\answerhead{special-\bookid-mixed}{}{Mixed problems}
+
+\answer{M1}{Try \(n = 2\) {}\((w_{1} = w_{2})\), \(n = 3\) (independent) and
+\(n = 4\) (the alternating sum vanishes). The pattern is a sign that has
+to come back to itself after going once around.}{Exactly for odd \(n\), and then the list spans
+\(\operatorname{span}(v_{1}, \ldots, v_{n})\).
+
+Suppose \(a_{1}w_{1} + \cdots + a_{n}w_{n} = 0\). The vector \(v_{1}\)
+appears in \(w_{1}\) and \(w_{n}\), and \(v_{k}\), for \(k ≥ 2\),
+appears in \(w_{k-1}\) and \(w_{k}\). So the relation reads
+\((a_{1} + a_{n})v_{1} + (a_{1} + a_{2})v_{2} + \cdots + (a_{n-1} + a_{n})v_{n} = 0\),
+and by the independence of the \(v_{k}\) every coefficient is 0.
+
+From \(a_{k} = {−}a_{k-1}\) for \(k = 2\), \(\ldots\), \(n\) we get
+\(a_{k} = ({−}1)^{k-1}a_{1}\), and then \(a_{1} + a_{n} = 0\) says
+\(a_{1} + ({−}1)^{n-1}a_{1} = 0\). If \(n\) is odd, this is
+\(2a_{1} = 0\), so \(a_{1} = 0\) and all \(a_{k} = 0\): the list is
+independent. If \(n\) is even, \(a_{k} = ({−}1)^{k}\) satisfies all the
+equations, so \(w_{1} − w_{2} + w_{3} − \cdots − w_{n} = 0\) and the
+list is dependent.
+
+For odd \(n\), \(w_{1}\), \(\ldots\), \(w_{n}\) is an independent list
+of length \(n\) in \(\operatorname{span}(v_{1}, \ldots, v_{n})\), which
+has dimension \(n\), so it is a basis of that span and spans it.}
+\answer{M2}{To prove that a quotient is isomorphic to something, look for an onto
+linear map with the right null space. Here the only natural map
+\(V/U → V/W\) is ``forget more'', \(v + U ↦ v + W\), and the inclusion
+\(U ⊆ W\) is exactly what makes it well defined.}{\(W/U\) contains \(0 + U\), and
+\((w + U) + (w^{\prime} + U) = (w + w^{\prime}) + U\) and
+\(λ(w + U) = λw + U\) stay in \(W/U\), since \(W\) is a subspace: so
+\(W/U\) is a subspace of \(V/U\).
+
+Define \(T\;{:}\;V/U → V/W\) by \(T(v + U) = v + W\). It is well
+defined: if \(v + U = v^{\prime} + U\), then \(v − v^{\prime} ∈ U ⊆ W\),
+so \(v + W = v^{\prime} + W\). It is linear, because both operations are
+computed on representatives, and onto, because every \(v + W\) is
+\(T(v + U)\).
+
+Its null space: \(v + W = 0 + W ⟺ v ∈ W\). If \(v ∈ W\), then
+\(v + U ∈ W/U\); conversely, if \(v + U = w + U\) with \(w ∈ W\), then
+\(v − w ∈ U ⊆ W\), so \(v ∈ W\). Hence null \(T = W/U\), and
+\xref{sec-III-10}{section 10} gives
+\((V/U)/(W/U) ≅ \operatorname{range}T = V/W\). ∎
+
+Dimensions:
+\((\operatorname{dim}V − \operatorname{dim}U) − (\operatorname{dim}W − \operatorname{dim}U) = \operatorname{dim}V − \operatorname{dim}W\).
+This is the vector-space version of the third isomorphism theorem
+(\xref{it-II-15.5}{Book II, Theorem 15.5}).}
+\answer{M3}{Null spaces are found by solving equations, and ranges are then counted
+by the fundamental theorem; only one of the two needs a computation.}{\(Tx = 0\) means \(x_{1} + 2x_{2} + x_{3} = 0\),
+\(2x_{1} + 4x_{2} + 3x_{3} + x_{4} = 0\) and
+\(x_{1} + 2x_{2} + cx_{3} + x_{4} = 0\). Subtracting twice the first
+equation from the second, and the first from the third, gives
+\(x_{3} + x_{4} = 0\) and \((c − 1)x_{3} + x_{4} = 0\); subtracting
+these two gives \((c − 2)x_{3} = 0\).
+
+If \(c ≠ 2\), then \(x_{3} = 0\), \(x_{4} = 0\) and
+\(x_{1} = {−}2x_{2}\), so null
+\(T = \operatorname{span}(({−}2, 1, 0, 0))\) has dimension 1, and dim
+range \(T = 4 − 1 = 3\): range \(T = ℝ^{3}\).
+
+If \(c = 2\), the equations reduce to \(x_{4} = {−}x_{3}\) and
+\(x_{1} = {−}2x_{2} − x_{3}\), with \(x_{2}\) and \(x_{3}\) free, so
+null \(T\) has basis \(({−}2, 1, 0, 0)\), \(({−}1, 0, 1, {−}1)\) and
+dimension 2, and dim range \(T = 4 − 2 = 2\), the smallest value.
+
+range \(T\) is spanned by the images of the standard basis vectors,
+\((1, 2, 1)\), \((2, 4, 2)\), \((1, 3, 2)\), \((0, 1, 1)\)
+(\xref{ex-III-8.8}{exercise 8.8}). The first and third are not multiples
+of each other, so they are independent, and they form a basis of the
+2-dimensional range \(T\): \((1, 2, 1)\), \((1, 3, 2)\).}
+\answer{M4}{The condition \(φ_{j}(p_{k}) = 0\) for \(j ≠ k\) says that \(p_{k}\) has
+two prescribed roots, so \(p_{k}\) is a multiple of the product of the
+two linear factors, and the condition \(φ_{k}(p_{k}) = 1\) fixes the
+multiple.}{Put \(p_{0} = (x − 1)(x − 2)/2\), \(p_{1} = {−}x(x − 2)\) and
+\(p_{2} = x(x − 1)/2\). Then \(p_{0}(0) = 1\) and
+\(p_{0}(1) = p_{0}(2) = 0\); \(p_{1}(1) = 1\) and
+\(p_{1}(0) = p_{1}(2) = 0\); \(p_{2}(2) = 1\) and
+\(p_{2}(0) = p_{2}(1) = 0\). That is, \(φ_{j}(p_{k}) = 1\) if \(j = k\)
+and 0 otherwise.
+
+The list \(p_{0}\), \(p_{1}\), \(p_{2}\) is independent: if
+\(a_{0}p_{0} + a_{1}p_{1} + a_{2}p_{2} = 0\), applying \(φ_{j}\) gives
+\(a_{j} = 0\). Three independent vectors in the 3-dimensional
+\(𝒫_{2}(ℝ)\) form a basis, and the equations \(φ_{j}(p_{k})\) say
+exactly that \(φ_{0}\), \(φ_{1}\), \(φ_{2}\) is its dual basis. A dual
+basis is a basis of the dual space (\xref{sec-III-11}{section 11}).
+
+Finally, the dual basis gives coordinates: every \(p ∈ 𝒫_{2}(ℝ)\) is
+\(p = p(0)p_{0} + p(1)p_{1} + p(2)p_{2}\). So the polynomial with values
+\(a\), \(b\), \(c\) at 0, 1, 2 must be \(ap_{0} + bp_{1} + cp_{2}\), and
+this one has those values. ∎
+
+This is \emph{Lagrange interpolation}.}
+\answer{M5}{}{(a) Yes, dimension 3. It is the null space of the linear map
+\(p ↦ p(1) − p(0)\) from \(𝒫_{3}(ℝ)\) to \(ℝ\), which is onto
+\((x ↦ 1)\), so its dimension is \(4 − 1 = 3\); a basis is 1,
+\(x^{2} − x\), \(x^{3} − x\).
+
+(b) No: \(x\) and \(x − 1\) are in the set, but their sum \(2x − 1\) has
+\(p(0)p(1) = ({−}1) · 1 ≠ 0\).
+
+(c) No: it does not contain 0.
+
+(d) Yes, dimension 2. The conditions are preserved by sums and scalar
+multiples, and 0 satisfies them. Write \(t = x − 1/2\), so that
+\(1 − x = 1/2 − t\). Every \(p ∈ 𝒫_{3}(ℝ)\) is
+\(c_{0} + c_{1}t + c_{2}t^{2} + c_{3}t^{3}\) (the list 1, \(t\),
+\(t^{2}\), \(t^{3}\) has degrees 0, 1, 2, 3, so it is a basis of
+\(𝒫_{3}(ℝ)\)), and
+\(p(1 − x) = c_{0} − c_{1}t + c_{2}t^{2} − c_{3}t^{3}\). So
+\(p(x) = p(1 − x)\) for all \(x\) exactly when \(c_{1} = c_{3} = 0\),
+and the subspace has basis 1, \(t^{2} = x^{2} − x + 1/4\), or
+equivalently 1, \(x^{2} − x\).}
+\answer{M6}{\(V/U\) only remembers the translate of \(v\); to rebuild \(v\) you also
+need its ``position'' inside the translate. A fixed choice \(L\) of one
+vector in each translate gives a reference point, and
+\(v − L(π(v)) ∈ U\) is the position.}{Let \(v_{1} + U\), \(\ldots\), \(v_{m} + U\) be a basis of \(V/U\). By
+the linear map lemma there is a linear \(L\;{:}\;V/U → V\) with
+\(L(v_{k} + U) = v_{k}\). Then \(π ∘ L\), where \(π\;{:}\;V → V/U\) is
+the quotient map, sends each \(v_{k} + U\) to itself, so \(π ∘ L = I\).
+Define \(Φ\;{:}\;U × (V/U) → V\) by \(Φ(u, x) = u + L(x)\); it is
+linear.
+
+Injective: if \(u + L(x) = 0\), apply \(π\):
+\(π(u) + π(L(x)) = 0 + x = x\), so \(x = 0 + U\), and then
+\(u = {−}L(0 + U) = 0\).
+
+Onto: for \(v ∈ V\), let \(x = π(v)\); then \(π(v − L(x)) = x − x = 0\),
+so \(v − L(x) ∈ U\), and \(v = Φ(v − L(x), x)\). So \(Φ\) is an
+isomorphism. ∎
+
+When \(V\) is finite-dimensional there is a shorter proof: both sides
+have dimension
+\(\operatorname{dim}U + (\operatorname{dim}V − \operatorname{dim}U) = \operatorname{dim}V\)
+(\xref{sec-III-10}{section 10}), and spaces of the same finite dimension
+are isomorphic (\xref{sec-III-9}{section 9}).
+
+Either way, the isomorphism depends on a choice: here the choice of
+\(L\), that is, of one vector in each translate \(v_{k} + U\).}
+\answer{M7}{}{(a) A functional \(φ(x) = ax_{1} + bx_{2} + cx_{3} + dx_{4}\) lies in
+\(U^{0}\) when \(φ(1, 2, 0, 1) = a + 2b + d = 0\) and
+\(φ(0, 1, 1, 1) = b + c + d = 0\). With \(c\) and \(d\) free,
+\(b = {−}c − d\) and \(a = {−}2b − d = 2c + d\). So \(U^{0}\) has basis
+\(φ = 2ψ_{1} − ψ_{2} + ψ_{3}\) and \(χ = ψ_{1} − ψ_{2} + ψ_{4}\), where
+\(ψ_{1}\), \(\ldots\), \(ψ_{4}\) is the dual basis of the standard
+basis, that is, \(φ(x) = 2x_{1} − x_{2} + x_{3}\) and
+\(χ(x) = x_{1} − x_{2} + x_{4}\).
+
+They are independent (look at the coefficients of \(ψ_{3}\) and
+\(ψ_{4}\)), and \(\operatorname{dim}U^{0} = 4 − 2 = 2\), since the two
+vectors spanning \(U\) are not multiples of each other.
+
+(b) Let \(T(x) = (φ(x), χ(x))\), a linear map \(ℝ^{4} → ℝ^{2}\). The set
+in (b) is null \(T\), and it contains \(U\) because \(φ\) and \(χ\)
+vanish on \(U\). \(T\) is onto, since \(T(0, 0, 1, 0) = (1, 0)\) and
+\(T(0, 0, 0, 1) = (0, 1)\). So dim null
+\(T = 4 − 2 = 2 = \operatorname{dim}U\), and a subspace of the same
+finite dimension is the whole space: null \(T = U\).
+
+(c) \(\operatorname{dim}ℝ^{4}/U = 4 − 2 = 2\), and
+\(x + U ↦ (2x_{1} − x_{2} + x_{3}, x_{1} − x_{2} + x_{4})\), the map
+\(\tilde{T}\) of \xref{sec-III-10}{section 10}, is an isomorphism onto
+\(ℝ^{2}\).}
+\answer{M8}{}{Exactly for \(n ≥ 4\). The proposed null space \(N\) consists of the
+vectors \((s, s, s, t, t, t)\), so it has basis \((1, 1, 1, 0, 0, 0)\),
+\((0, 0, 0, 1, 1, 1)\) and dimension 2. If null \(T = N\), the
+fundamental theorem of linear maps gives dim range \(T = 6 − 2 = 4\),
+which is impossible when \(n < 4\), since range \(T ⊆ ℝ^{n}\).
+
+For \(n ≥ 4\), let
+\(T(x) = (x_{1} − x_{2}, x_{2} − x_{3}, x_{4} − x_{5}, x_{5} − x_{6}, 0, \ldots, 0)\)
+(with \(n − 4\) zeros). It is linear, and \(T(x) = 0\) exactly when
+\(x_{1} = x_{2} = x_{3}\) and \(x_{4} = x_{5} = x_{6}\).}
+\answer{M9}{Every element of \(V_{1} × V_{2}\) is the sum of one in the first slot
+and one in the second, so a linear map on the product is fixed by what
+it does on each slot, and these two pieces can be chosen freely. In the
+language of Book V, this says that \(V_{1} × V_{2}\) is also a
+coproduct.}{(a) Let \(ι_{1}(v_{1}) = (v_{1}, 0)\) and \(ι_{2}(v_{2}) = (0, v_{2})\);
+these are linear maps \(V_{1} → V_{1} × V_{2}\) and
+\(V_{2} → V_{1} × V_{2}\). Define \(Φ(S) = (S ∘ ι_{1}, S ∘ ι_{2})\).
+\(Φ\) is linear, since
+\((S + S^{\prime}) ∘ ι_{k} = S ∘ ι_{k} + S^{\prime} ∘ ι_{k}\) and
+\((λS) ∘ ι_{k} = λ(S ∘ ι_{k})\).
+
+Injective: if \(S ∘ ι_{1} = 0\) and \(S ∘ ι_{2} = 0\), then
+\(S(v_{1}, v_{2}) = S(ι_{1}v_{1} + ι_{2}v_{2}) = 0\) for every
+\((v_{1}, v_{2})\), so \(S = 0\).
+
+Onto: given \(A ∈ ℒ(V_{1}, W)\) and \(B ∈ ℒ(V_{2}, W)\), the map
+\(S(v_{1}, v_{2}) = Av_{1} + Bv_{2}\) is linear, and \(S ∘ ι_{1} = A\),
+\(S ∘ ι_{2} = B\). So \(Φ\) is an isomorphism. ∎
+
+(b) Take \(W = 𝐅\): \(ℒ(V_{1} × V_{2}, 𝐅) = (V_{1} × V_{2})^{\prime}\)
+and \(ℒ(V_{k}, 𝐅) = V_{k}^{\prime}\).
+
+(c) With \(\operatorname{dim}V_{1} = n_{1}\),
+\(\operatorname{dim}V_{2} = n_{2}\) and \(\operatorname{dim}W = m\): the
+left side has dimension \((n_{1} + n_{2})m\) and the right side
+\(n_{1}m + n_{2}m\).}
+\answer{M10}{\(T − I\) lowers the degree by exactly one on non-constant polynomials,
+so it kills only constants; the fundamental theorem then counts the
+range, and the null space describes how far a solution is from unique.}{(a) \(T\) is linear: \((p + q)(x + 1) = p(x + 1) + q(x + 1)\) and
+\((λp)(x + 1) = λp(x + 1)\), and it maps \(𝒫_{3}(ℝ)\) to itself since
+\(p(x + 1)\) has the same degree as \(p\). Let \((Sp)(x) = p(x − 1)\).
+Then \((TSp)(x) = (Sp)(x + 1) = p(x)\) and
+\((STp)(x) = (Tp)(x − 1) = p(x)\), so \(TS = ST = I\) and
+\(T^{-1} = S\).
+
+(b) If \(p\) has degree \(k ≥ 1\) and leading coefficient \(a ≠ 0\),
+then \(p(x + 1) − p(x)\) has degree \(k − 1\) and leading coefficient
+\(ka ≠ 0\), because the \(x^{k}\) terms cancel and the \(x^{k-1}\) term
+of \(a(x + 1)^{k}\) is \(kax^{k-1}\). Constants are sent to 0. So null
+\((T − I)\) is the space of constant polynomials, of dimension 1. Then
+dim range \((T − I) = 4 − 1 = 3\), and range \((T − I) ⊆ 𝒫_{2}(ℝ)\),
+which has dimension 3, so range \((T − I) = 𝒫_{2}(ℝ)\).
+
+(c) The equation says \((T − I)p = q\), and
+\(q ∈ 𝒫_{2}(ℝ) = \operatorname{range}(T − I)\), so a solution \(p_{0}\)
+exists. If \(p\) is another solution, then
+\((T − I)(p − p_{0}) = q − q = 0\), so \(p − p_{0}\) is a constant. So
+the solutions are exactly the polynomials \(p_{0} + c\) with \(c ∈ ℝ\).
+For instance, \(q = 1\) gives \(p = x + c\).}
+\answer{M11}{(ii) is a statement about vectors that lie in range \(T\) and are killed
+by \(T\), that is, vectors $Tv$ with \(T(Tv) = 0\); this is exactly what
+null \(T^{2}\) measures beyond null \(T\).}{(i) \(⟹\) (ii): a sum of two subspaces is direct exactly when their
+intersection is \(\{0\}\) (\xref{sec-III-3}{section 3}).
+
+(ii) \(⟹\) (i): by (ii) the sum null \(T + \operatorname{range}T\) is
+direct, and its dimension is dim null \(T + \operatorname{dim}\) range
+\(T − \operatorname{dim}\)(null \(T ∩ \operatorname{range}T\))
+\(= \operatorname{dim}\) null \(T + \operatorname{dim}\) range
+\(T = \operatorname{dim}V\), by the fundamental theorem of linear maps.
+A subspace of dimension \(\operatorname{dim}V\) is \(V\) itself, so
+\(V = \operatorname{null}T ⊕ \operatorname{range}T\).
+
+(ii) \(⟹\) (iii): always null \(T ⊆ \operatorname{null}T^{2}\), since
+\(Tv = 0\) gives \(T^{2}v = 0\). If \(T^{2}v = 0\), then $Tv$ lies in
+range \(T\) and in null \(T\), so \(Tv = 0\) by (ii): null
+\(T^{2} ⊆ \operatorname{null}T\).
+
+(iii) \(⟹\) (ii): if
+\(w ∈ \operatorname{null}T ∩ \operatorname{range}T\), write \(w = Tv\).
+Then \(T^{2}v = Tw = 0\), so
+\(v ∈ \operatorname{null}T^{2} = \operatorname{null}T\), and
+\(w = Tv = 0\). ∎
+
+Example: \(T(x, y) = (y, 0)\) on \(ℝ^{2}\). Then null
+\(T = \operatorname{range}T =\) the \(x\)-axis, \(T^{2} = 0\) and null
+\(T^{2} = ℝ^{2}\).
+
+The finite dimension is used only in (ii) \(⟹\) (i): on \(𝐅^{∞}\) the
+forward shift \((x_{1}, x_{2}, \ldots) ↦ (0, x_{1}, x_{2}, \ldots)\) of
+\xref{ex-III-9.2}{exercise 9.2} has null space \(\{0\}\), so (ii) and
+(iii) hold, but its range is not all of \(𝐅^{∞}\).}
+\answer{M12}{The identities that define an inverse, \(ST = I\) and \(TS = I\), are
+equations between composites, and duality turns composites into
+composites in the opposite order; so the dual of the inverse is the
+inverse of the dual.}{(a) First, the dual of the identity of \(V\) is the identity of
+\(V^{\prime}\), since \(I^{\prime}(φ) = φ ∘ I = φ\). If \(T\) is
+invertible with inverse \(S ∈ ℒ(W, V)\), then \(ST\) is the identity of
+\(V\) and \(TS\) the identity of $W$. Duality reverses composition, so
+\(T^{\prime}S^{\prime} = (ST)^{\prime}\) is the identity of
+\(V^{\prime}\) and \(S^{\prime}T^{\prime} = (TS)^{\prime}\) the identity
+of \(W^{\prime}\). So \(T^{\prime}\) is invertible with inverse
+\(S^{\prime} = (T^{-1})^{\prime}\).
+
+Conversely, if \(T^{\prime}\) is invertible, it is injective and
+surjective, so \(T\) is surjective and injective
+(\xref{sec-III-11}{section 11}, using finite dimensions), hence
+invertible. ∎
+
+(b) \(T^{-1}(x, y) = (x − 2y, y)\). \(T^{\prime}(φ_{1}) = φ_{1} ∘ T\) is
+\((x, y) ↦ x + 2y\), that is \(φ_{1} + 2φ_{2}\), and
+\(T^{\prime}(φ_{2}) = φ_{2} ∘ T = φ_{2}\). Likewise
+\((T^{-1})^{\prime}(φ_{1}) = φ_{1} ∘ T^{-1} = φ_{1} − 2φ_{2}\) and
+\((T^{-1})^{\prime}(φ_{2}) = φ_{2}\). Then
+\(T^{\prime}((T^{-1})^{\prime}(φ_{1})) = T^{\prime}(φ_{1}) − 2T^{\prime}(φ_{2}) = φ_{1} + 2φ_{2} − 2φ_{2} = φ_{1}\)
+and
+\(T^{\prime}((T^{-1})^{\prime}(φ_{2})) = T^{\prime}(φ_{2}) = φ_{2}\). A
+linear map that fixes a basis is the identity, so
+\(T^{\prime}(T^{-1})^{\prime} = I\).}
+\answer{M13}{}{(a) \(T(p) = (p(1), p({−}1))\) is a linear map \(𝒫_{4}(ℝ) → ℝ^{2}\) with
+null space \(U\). It is onto: \(T(1) = (1, 1)\) and \(T(x) = (1, {−}1)\)
+are independent, so they span \(ℝ^{2}\). By the fundamental theorem of
+linear maps, \(\operatorname{dim}U = 5 − 2 = 3\). The polynomials
+\(x^{2} − 1\), \(x(x^{2} − 1)\) and \(x^{2}(x^{2} − 1)\) vanish at 1 and
+\({−}1\), and they are independent because their degrees 2, 3, 4 are
+different. So they form a basis of \(U\).
+
+(b) By \xref{sec-III-10}{section 10}, \(𝒫_{4}(ℝ)/U = 𝒫_{4}(ℝ)/\)(null
+\(T\)) \(≅ \operatorname{range}T = ℝ^{2}\).
+
+(c) \(W = 𝒫_{1}(ℝ) = \operatorname{span}(1, x)\). If \(a + bx ∈ U\),
+then \(a + b = 0\) and \(a − b = 0\), so \(a = b = 0\):
+\(U ∩ W = \{0\}\). The sum \(U + W\) is direct and has dimension
+\(3 + 2 = 5\), so it is \(𝒫_{4}(ℝ)\). (\xref{sec-III-10}{Section 10}
+also gives \(W ≅ 𝒫_{4}(ℝ)/U\), as in (b).)}
+\answer{M14}{If \(v = v_{+} + v_{-}\), then \(Rv = v_{+} − v_{-}\); solving these two
+equations for \(v_{+}\) and \(v_{-}\) gives the formulas. In (c) they
+are the even part \(\tfrac12(p(x) + p({−}x))\) and the odd part
+\(\tfrac12(p(x) − p({−}x))\) of \(p\).}{(a) \(R^{2} = I\) says \(R · R = I\) on both sides, so \(R\) is
+invertible and \(R^{-1} = R\).
+
+(b) \(V_{+} = \operatorname{null}(R − I)\) and
+\(V_{-} = \operatorname{null}(R + I)\), so both are subspaces. For
+\(v ∈ V\), put \(v_{+} = \tfrac12(v + Rv)\) and
+\(v_{-} = \tfrac12(v − Rv)\). Then
+\(Rv_{+} = \tfrac12(Rv + R^{2}v) = \tfrac12(Rv + v) = v_{+}\) and
+\(Rv_{-} = \tfrac12(Rv − v) = {−}v_{-}\), so \(v_{+} ∈ V_{+}\),
+\(v_{-} ∈ V_{-}\), and \(v = v_{+} + v_{-}\).
+
+If \(v ∈ V_{+} ∩ V_{-}\), then \(v = Rv = {−}v\), so \(2v = 0\) and
+\(v = 0\). Hence \(V = V_{+} ⊕ V_{-}\). ∎
+
+(c) Here \((R^{2}p)(x) = (Rp)({−}x) = p(x)\), so \(R^{2} = I\). Write
+\(p = a + bx + cx^{2} + dx^{3}\); then
+\((Rp)(x) = a − bx + cx^{2} − dx^{3}\).
+
+So \(Rp = p\) exactly when \(b = d = 0\), and \(Rp = {−}p\) exactly when
+\(a = c = 0\): \(V_{+}\) has basis 1, \(x^{2}\) (the even polynomials)
+and \(V_{-}\) has basis \(x\), \(x^{3}\) (the odd polynomials). The
+dimensions add up: \(2 + 2 = 4 = \operatorname{dim}𝒫_{3}(ℝ)\).}
+\answer{M15}{The condition \(Tv = 0\) is linear in \(T\), so \(E\) is the null space
+of a linear map defined on \(ℒ(V, W)\), and the fundamental theorem
+turns the question into ``what is the range?''.}{Let \(Φ\;{:}\;ℒ(V, W) → W\) be \(Φ(T) = Tv\). It is linear:
+\((S + T)v = Sv + Tv\) and \((λT)v = λ(Tv)\). Its null space is \(E\),
+so \(E\) is a subspace. \(Φ\) is onto: since \(v ≠ 0\), extend \(v\) to
+a basis \(v\), \(v_{2}\), \(\ldots\), \(v_{n}\) of \(V\); for \(w ∈ W\),
+the linear map lemma gives \(T\) with \(Tv = w\) and \(Tv_{k} = 0\) for
+\(k ≥ 2\).
+
+Since \(\operatorname{dim}ℒ(V, W) = nm\) (\xref{sec-III-9}{section 9}),
+the fundamental theorem of linear maps gives
+\(\operatorname{dim}E = nm − m = (n − 1)m\).}

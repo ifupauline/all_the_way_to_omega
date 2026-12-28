@@ -1,0 +1,119 @@
+\answerhead{sec-\bookid-17}{17}{First-order languages and models in a topos}
+
+\answer{17.1}{}{\(A^{2} = \{(0, 0), (0, 1), (1, 0), (1, 1)\}\). The formula
+\(v_{1}\,R\,v_{2} ⊃ v_{2}\,R\,v_{1}\) fails only where
+\(v_{1}\,R\,v_{2}\) holds and \(v_{2}\,R\,v_{1}\) does not, that is at
+\((0, 1)\). So \(⟦v_{1}\,R\,v_{2} ⊃ v_{2}\,R\,v_{1}⟧_{2}\) is 0 at
+\((0, 1)\) and 1 elsewhere, and \(𝔄\) does not satisfy it.
+\(⟦∃v_{2}\,(v_{1}\,R\,v_{2})⟧_{2}(x_{1}, x_{2}) = 1\) iff some \(y\) has
+\((x_{1}, y) ∈ R\), iff \(x_{1} = 0\); so it is 1 at \((0, 0)\) and
+\((0, 1)\), 0 at \((1, 0)\) and \((1, 1)\), and \(𝔄\) does not satisfy
+it either.}
+\answer{17.2}{}{\(δ_{A}\) is the characteristic function of the diagonal
+\(\{(x, x)\;{:}\;x ∈ A\}\), so \(δ_{A}(x, y) = 1\) iff \(x = y\). ∎}
+\answer{17.3}{}{\(\operatorname{true}_{A}\;{:}\;A → 2\) is the constant function with
+value 1, the characteristic function of \(A\) itself. Its name picks
+this function in \(2^{A}\) and so corresponds to \(A ∈ 𝒫(A)\).}
+\answer{17.4}{}{By \xref{ex-VII-17.3}{exercise 17.3}, \(⌜\operatorname{true}_{A}⌝\) is
+the one-element subset \(\{A\}\) of \(𝒫(A)\), and its character is the
+characteristic function of \(\{A\}\): \(B ↦ 1\) iff \(B = A\). ∎}
+\answer{17.5}{}{\(⟦v_{1}⟧_{1} = 1_{a}\) and \(⟦c⟧_{1} = c ∘ {!}_{a}\), so
+\(⟦v_{1}\,R\,c⟧_{1} = r ∘ ⟨1_{a}, c ∘ {!}_{a}⟩\;{:}\;a → a × a → Ω\).}
+\answer{17.6}{}{By definition \(⟦φ ∧ ψ⟧_{m} = {∧} ∘ ⟨⟦φ⟧_{m}, ⟦ψ⟧_{m}⟩\), and \(f ∩ g\)
+is defined as the subobject with character \({∧} ∘ ⟨χ_{f}, χ_{g}⟩\)
+(\xref{sec-VII-10}{section 10}), where \(χ_{f} = ⟦φ⟧_{m}\) and
+\(χ_{g} = ⟦ψ⟧_{m}\). Likewise \(⟦{∼}φ⟧_{m} = ¬ ∘ χ_{f}\) is the
+character of \({−}f\). ∎}
+\answer{17.7}{}{\(\mathbf{Set}^{2}\) is \(\mathbf{Set}^{I}\) for \(I\) discrete with two
+elements, so by the Example a model is a pair of classical models
+\((A_{1}, R_{1}, c_{1})\) and \((A_{2}, R_{2}, c_{2})\) with non-empty
+carriers, the truth value of a sentence is the pair of its two classical
+truth values, and the model satisfies a sentence iff both classical
+models do.}
+\answer{17.8}{}{By the Example, \(⟦φ ∨ {∼}φ⟧_{m}\) has at each index \(i\) the classical
+\(⟦φ ∨ {∼}φ⟧_{m}\) of \(𝔄_{i}\), which is constantly 1 because \(𝔄_{i}\)
+is a classical model (\xref{it-VII-17.7}{Theorem 17.7}). So
+\(⟦φ ∨ {∼}φ⟧_{m} = \operatorname{true}\) at every index: the model
+satisfies \(φ ∨ {∼}φ\). ∎}
+\answer{17.9}{The identity axiom replaces \(t\) by \(u\) inside a formula; choose the
+formula so that replacing the first \(t\) turns \(t ≈ t\) into
+\(u ≈ t\).}{Let \(v\) be a variable not occurring in \(t\) or \(u\), and
+\(φ(v) = (v ≈ t)\). Then \(φ(v/t)\) is \(t ≈ t\) and \(φ(v/u)\) is
+\(u ≈ t\), so the second identity axiom gives
+\((t ≈ u) ∧ (t ≈ t) ⊃ (u ≈ t)\). The first identity axiom gives
+\(t ≈ t\).
+
+The propositional sentence \(β ⊃ (((α ∧ β) ⊃ γ) ⊃ (α ⊃ γ))\) is valid in
+every Heyting algebra, since \(a ∧ b ∧ ((a ∧ b) ⇒ c) ≤ c\); so it is an
+IL-theorem (\xref{it-VII-13.2}{Theorem 13.2}). Replacing its letters by
+formulas of \(ℒ\) throughout an IL-derivation gives a derivation without
+axiom XII, and two detachments give \(t ≈ u ⊃ u ≈ t\). ∎}
+\answer{17.10}{Look for a formula that is true ``for every value'' only because there
+are no values, and an existential consequence.}{An open formula is true in a model when every valuation satisfies it.
+The empty carrier has no valuations, so \(v_{1} ≈ v_{1}\) and
+\((v_{1} ≈ v_{1}) ⊃ ∃v_{1}\,(v_{1} ≈ v_{1})\) are vacuously true. But
+\(∃v_{1}\,(v_{1} ≈ v_{1})\) is a sentence: its truth is defined without
+a valuation (\xref{it-VI-6.2}{Book VI, Definition 6.2}), and it needs a
+witness in the carrier, so it is false. Detaching from the first two
+formulas gives the third, so detachment would not preserve truth. ∎}
+\answer{17.11}{``\(f(x) = g(x)\)'' means ``\((f(x), g(x))\) lies on the diagonal'';
+that is a pullback.}{Let \(e\;{:}\;E ↣ b\) be the pullback of \(⟨1_{a}, 1_{a}⟩\) along
+\(⟨f, g⟩\). An arrow \(x\;{:}\;d → b\) factors through \(e\) iff
+\(⟨f, g⟩ ∘ x\) factors through the diagonal, that is
+\(⟨f ∘ x, g ∘ x⟩ = ⟨y, y⟩\) for some \(y\;{:}\;d → a\), that is
+\(f ∘ x = g ∘ x\); and the factorisation is unique because \(e\) is
+monic. So \(e\) has the universal property of the equaliser of \(f\) and
+\(g\). By pasting pullbacks, its character is \(δ_{a} ∘ ⟨f, g⟩\). ∎}
+\answer{17.12}{\(∀_{a}\) is a character, and a character equals true on an element
+exactly when the element lies in the subobject.}{An arrow \(x\;{:}\;d → Ω^{a}\) factors through a subobject \(m\) iff
+\(χ_{m} ∘ x = \operatorname{true}_{d}\), by the pullback property of the
+\(Ω\)-axiom. Apply this with \(d = 1\),
+\(m = ⌜\operatorname{true}_{a}⌝\) (monic, as every arrow out of 1 is)
+and \(χ_{m} = ∀_{a}\): \(∀_{a} ∘ ⌜χ⌝ = \operatorname{true}\) iff
+\(⌜χ⌝ = ⌜\operatorname{true}_{a}⌝ ∘ h\) for some \(h\;{:}\;1 → 1\), that
+is \(⌜χ⌝ = ⌜\operatorname{true}_{a}⌝\). Exponential transposition is a
+bijection, so this holds iff \(χ = \operatorname{true}_{a}\). ∎}
+\answer{17.13}{``There is a value of \(v_{2}\)'' is ``forget \(v_{2}\) and ask whether
+the rest comes from \(E\)'', which is an image under \(p\).}{\(E = \{(x_{1}, x_{2}, x_{3})\;{:}\;𝔄 ⊨ φ[x_{1}, x_{2}, x_{3}]\}\). A
+triple \((x_{1}, x_{2}, x_{3})\) satisfies \(∃v_{2}\,φ\) iff
+\((x_{1}, x, x_{3}) ∈ E\) for some \(x ∈ A\), iff
+\(p(x_{1}, x_{2}, x_{3}) = (x_{1}, x_{3})\) lies in \(p(E)\), iff
+\((x_{1}, x_{2}, x_{3}) ∈ p^{-1}(p(E))\). ∎}
+\answer{17.14}{This is \(∃v\,φ ⟺ {∼}∀v ∼ φ\), written with arrows.}{In \(\mathbf{Set}\), \(¬^{A}\) sends \(χ\) to \(¬ ∘ χ\), that is \(B\)
+to \(A ∖ B\). By \xref{ex-VII-17.4}{exercise 17.4}, \(∀_{A}(A ∖ B) = 1\)
+iff \(A ∖ B = A\) iff \(B = ∅\). So \(¬ ∘ ∀_{A} ∘ ¬^{A}\) sends \(B\) to
+1 iff \(B ≠ ∅\), which is \(∃_{A}\) by
+\xref{it-VII-17.8}{Proposition 17.8}. ∎}
+\answer{17.15}{The formula is \(∃v\,φ ⟺ {∼}∀v ∼ φ\), which is not intuitionistic; test
+it on the simplest object, \(a = 1\), where quantifying over a
+one-element domain does nothing and only the double negation is left.}{Take \(a = 1\), and let \(θ =\)
+$\mathrm{ev} \circ \langle 1, {!}\rangle : \Omega^1 \to \Omega$. It is
+an isomorphism: arrows \(c → Ω^{1}\) correspond to arrows \(c × 1 → Ω\),
+and \(c × 1 ≅ c\), naturally in \(c\), so \(Ω^{1} ≅ Ω\) by the Yoneda
+lemma, and \(θ\) is the resulting isomorphism.
+
+For \(f\;{:}\;1 → Ω\),
+\(θ ∘ ⌜f⌝ = {\operatorname{ev}} ∘ ⟨⌜f⌝, 1_{1}⟩ = f\), by the definition
+of names.
+
+\emph{\(∀_{1}\).}
+\(θ ∘ ⌜\operatorname{true}_{1}⌝ = \operatorname{true}\), so
+\(⌜\operatorname{true}_{1}⌝ = θ^{-1} ∘ \operatorname{true}\) is the
+pullback of true along \(θ\); its character is \(θ\). So \(∀_{1} = θ\).
+
+\emph{\(∃_{1}\).} \({∈_{1}}\) is the pullback of true along ev; composed
+with the projection \(Ω^{1} × 1 → Ω^{1}\) (an isomorphism) it stays
+monic, so its image is itself, the pullback of true along
+$\mathrm{ev} \circ \langle 1, {!}\rangle$ \(= θ\). So \(∃_{1} = θ\).
+
+\emph{Negation.} \(θ ∘ ¬^{1} =\)
+$\mathrm{ev} \circ (\neg^1 \times 1) \circ \langle 1, {!}\rangle$
+\(= ¬ ∘{}\) $\mathrm{ev} \circ \langle 1, {!}\rangle$ \(= ¬ ∘ θ\).
+
+Now the hypothesis for \(a = 1\) reads
+\(θ = ¬ ∘ θ ∘ ¬^{1} = ¬ ∘ ¬ ∘ θ\). Since \(θ\) is an isomorphism,
+\(¬ ∘ ¬ = 1_{Ω}\), and \(ℰ\) is Boolean by
+\xref{it-VII-13.7}{Theorem 13.7}. \(\mathbf{Set}^{→}\) is not Boolean
+(\(\operatorname{Sub}(1)\) is the chain \(0 < m < 1\), which is not a
+Boolean algebra; \xref{sec-VII-13}{section 13}), so the formula fails
+there. ∎}

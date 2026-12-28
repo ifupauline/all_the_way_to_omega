@@ -1,0 +1,185 @@
+\answerhead{sec-\bookid-6}{6}{Semantics of predicate logic}
+
+\answer{6.1}{}{(a) \(S(S(S(0)))\) and \(S(0) + S(S(0))\), for instance.
+
+(b) Induction on \(n\). \(S^{0}(0) = 0\) has value 0. If \(S^{n}(0)\)
+has value \(n\), then \(S^{n+1}(0) = S(S^{n}(0))\) has value
+\(S^{𝔑}(n) = n + 1\). ∎}
+\answer{6.2}{}{\(⟨ℕ, < ⟩\): \(σ_{1}\) true (0 is least), \(σ_{2}\) false (nothing lies
+between 0 and 1), \(σ_{3}\) false (nothing is below 0). \(⟨ℤ, < ⟩\):
+\(σ_{1}\) false (\(a − 1 < a\) for every \(a\)), \(σ_{2}\) false,
+\(σ_{3}\) true. \(⟨ℚ, < ⟩\): \(σ_{1}\) false, \(σ_{2}\) true (take
+\((a + b)/2\)), \(σ_{3}\) true. So \(σ_{1}\) (or \(σ_{3}\))
+distinguishes \(ℕ\) from \(ℤ\), and \(σ_{2}\) distinguishes \(ℤ\) from
+\(ℚ\).}
+\answer{6.3}{}{\(ℤ/4ℤ\): \(τ_{1}\) false \((1 + 1 = 2 ≠ 0)\), \(τ_{2}\) true
+\((2 + 2 = 0)\), \(τ_{3}\) true. \(ℤ/2ℤ × ℤ/2ℤ\): all three true. \(ℤ\):
+\(τ_{1}\) false, \(τ_{2}\) false (\(a + a = 0\) only for \(a = 0\)),
+\(τ_{3}\) true.}
+\answer{6.4}{}{(a) Write \(𝔄\) for \(⟨ℤ, < , + , {−}, 0⟩\). By
+\xref{it-VI-6.3}{Definition 6.3}, \(𝔄 ⊨ x = 0\) would mean \(∀x(x = 0)\)
+true in \(𝔄\), which fails at 1; \(𝔄 ⊨ ¬(x = 0)\) would mean
+\(∀x\,¬(x = 0)\) true, which fails at 0.
+
+(b) \(σ \mathrel{:=} ∀x∀y(x · y = y · x)\). It is true in the group
+\(ℤ\) and false in the symmetric group \(S_{3}\)
+(\xref{sec-II-6}{Book II, section 6}), so \(⊭ σ\) and \(⊭ ¬σ\).}
+\answer{6.5}{}{(a) \(∃y(x = y + y)\).
+
+(b) \(∃z(x + z = y)\).
+
+(c) \(x = S(0)\).
+
+(d) \(∃y∃z(x = y · y + z · z)\).}
+\answer{6.6}{}{(a) Universes are non-empty: take any \(a\); \(\bar{a} = \bar{a}\) is
+true.
+
+(b) Given \(a\), take \(y\) to be \(a\).
+
+(c) Fix values for the other free variables and let \(a ∈ | 𝔄|\). If
+\(𝔄 ⊨ φ(\bar{a})\), then \(b = a\) gives
+\(𝔄 ⊨ \bar{a} = \bar{a} ∧ φ(\bar{a})\), so the right side holds
+(\(φ(y)\) is \(φ[y/x]\), and \(y\) is free for \(x\) because \(y\) does
+not occur in \(φ(x)\)). Conversely, if
+\(𝔄 ⊨ \bar{a} = \bar{b} ∧ φ(\bar{b})\) for some \(b\), then \(a = b\),
+so \(\bar{b}\) is the name \(\bar{a}\) and \(𝔄 ⊨ φ(\bar{a})\). ∎}
+\answer{6.7}{}{Fix the other free variables as in the proof of (v). \(𝔄 ⊨ ∀x(φ ∧ ψ)\)
+iff for every \(a\), \(𝔄 ⊨ φ[\bar{a}/x]\) and \(𝔄 ⊨ ψ[\bar{a}/x]\), iff
+(for every \(a\), \(𝔄 ⊨ φ[\bar{a}/x]\)) and (for every \(a\),
+\(𝔄 ⊨ ψ[\bar{a}/x]\)), iff \(𝔄 ⊨ ∀x\,φ ∧ ∀x\,ψ\). Similarly
+\(𝔄 ⊨ ∃x(φ ∨ ψ)\) iff for some \(a\), \(φ[\bar{a}/x]\) or
+\(ψ[\bar{a}/x]\) is true, iff some \emph{\(a\)} makes \(φ[\bar{a}/x]\)
+true or some \emph{\(a\)} makes \(ψ[\bar{a}/x]\) true, iff
+\(𝔄 ⊨ ∃x\,φ ∨ ∃x\,ψ\). ∎
+
+``For every'' commutes with ``and'', and ``for some'' with ``or''.}
+\answer{6.8}{}{Fix the other free variables; since \(x ∉ \operatorname{FV}(ψ)\),
+\((φ → ψ)[\bar{a}/x] = φ[\bar{a}/x] → ψ\). Suppose \(𝔄 ⊨ ∃x\,φ → ψ\),
+and let \(a ∈ | 𝔄|\). If \(𝔄 ⊨ φ[\bar{a}/x]\), then \(𝔄 ⊨ ∃x\,φ\), so
+\(𝔄 ⊨ ψ\); so \(𝔄 ⊨ φ[\bar{a}/x] → ψ\) for every \(a\). Conversely,
+suppose \(𝔄 ⊨ φ[\bar{a}/x] → ψ\) for every \(a\), and \(𝔄 ⊨ ∃x\,φ\).
+Take \(a\) with \(𝔄 ⊨ φ[\bar{a}/x]\); then \(𝔄 ⊨ ψ\). ∎
+
+Without the condition: let \(φ = ψ = P(x)\), and \(𝔄\) have universe
+\(\{0, 1\}\) and \(P^{𝔄} = \{0\}\). Then \(∀x(P(x) → P(x))\) is valid,
+but \(∃x\,P(x) → P(x)\) is false in \(𝔄\) under \(x ↦ 1\), because
+\(∃x\,P(x)\) is true and \(P(\bar{1})\) is false. So the equivalence
+fails.}
+\answer{6.9}{Each formula pulls a quantifier through a connective or another
+quantifier in the forbidden direction, so let different elements be the
+witnesses for different parts.}{Universe \(\{0, 1\}\), \(P = \{0\}\), \(Q = \{1\}\). Every element is in
+\(P\) or \(Q\), but neither \(∀x\,P(x)\) nor \(∀x\,Q(x)\) holds: the
+first formula fails. Both \(∃x\,P(x)\) and \(∃x\,Q(x)\) hold, but no
+element is in both: the second fails. For the third, universe
+\(\{0, 1\}\) and \(R = \{(0, 1), (1, 0)\}\): every \(x\) has a \(y\)
+with \(R(x, y)\), but no \(y\) has \(R(x, y)\) for both \(x = 0\) and
+\(x = 1\) (it would need \((y, y) ∈ R\)).}
+\answer{6.10}{The formula says ``there is someone such that, if he drinks, everybody
+drinks''; try the obvious two cases on whether everybody drinks.}{If \(𝔄 ⊨ ∀y\,P(y)\), pick any \(a ∈ | 𝔄|\), which exists since the
+universe is non-empty. Then \(P(\bar{a}) → ∀y\,P(y)\) is true, because
+its consequent is true. If \(𝔄 ⊭ ∀y\,P(y)\), there is \(a\) with
+\(𝔄 ⊭ P(\bar{a})\), and then \(P(\bar{a}) → ∀y\,P(y)\) is true because
+its antecedent is false. In both cases \(𝔄 ⊨ ∃x(P(x) → ∀y\,P(y))\). ∎
+
+Non-emptiness is used in the first case. The proof does not say
+\emph{which} \emph{\(a\)} works, so it is not acceptable in
+intuitionistic logic (\xref{sec-VI-9}{section 9});
+\xref{ex-VI-10.7}{exercise 10.7} shows this for the similar witness
+formula of \xref{it-VI-7.7}{Theorem 7.7}.}
+\answer{6.11}{The only element we know anything about is the supposed barber \(b\);
+apply the definition to him.}{Suppose \(𝔄 ⊨ ∃y∀x(S(y, x) ↔ ¬S(x, x))\), and take \(b\) with
+\(𝔄 ⊨ ∀x(S(\bar{b}, x) ↔ ¬S(x, x))\). The instance \(x = b\) gives
+\(𝔄 ⊨ S(\bar{b}, \bar{b}) ↔ ¬S(\bar{b}, \bar{b})\), which is false
+whatever the truth value of \(S(\bar{b}, \bar{b})\) is. So the
+existential sentence is false in every \(𝔄\), and its negation is valid.
+∎
+
+With \(S(y, x)\) read as ``\(y\) shaves \(x\)'' this is Russell's
+barber: no barber shaves exactly those who do not shave themselves.}
+\answer{6.12}{Make all bound variables distinct first; then every pulling-out step
+meets its side condition automatically.}{(a) By the first law of \xref{it-VI-6.5}{Theorem 6.5} (vi)
+\((x ∉ \operatorname{FV}(∃y\,Q(y)))\): \(∃x(P(x) → ∃y\,Q(y))\). By the
+fourth law of (vi) \((y ∉ \operatorname{FV}(P(x)))\) and
+\xref{it-VI-6.6}{Theorem 6.6} (b) inside \(∃x\): \(∃x∃y(P(x) → Q(y))\).
+
+(b) Write it as \((∃x\,P(x) → ∀x\,Q(x)) ∧ (∀x\,Q(x) → ∃x\,P(x))\) and
+rename apart: \(A ∧ B\) with \(A \mathrel{:=} ∃x\,P(x) → ∀y\,Q(y)\) and
+\(B \mathrel{:=} ∀z\,Q(z) → ∃w\,P(w)\). By (vi) (second and third laws),
+\(A\) is equivalent to \(∀x∀y(P(x) → Q(y))\); by (vi) (first and fourth
+laws), \(B\) is equivalent to \(∃z∃w(Q(z) → P(w))\).
+
+Next, \(∀x\,φ ∧ ψ ↔ ∀x(φ ∧ ψ)\) when \(x ∉ \operatorname{FV}(ψ)\)
+follows from (iv) and (iii), and \(∃z(φ ∧ ψ) ↔ φ ∧ ∃z\,ψ\) when
+\(z ∉ \operatorname{FV}(φ)\) is (v). Using these four times:
+\(∀x∀y∃z∃w((P(x) → Q(y)) ∧ (Q(z) → P(w)))\). Other orders of the
+quantifiers are also correct.}
+\answer{6.13}{``If \(x\) is 0 then \(x\) is 0'' says nothing about other values of
+\(x\); the free \(x\) in \(Γ\) pins \(x\) down.}{First, \(Γ ⊨ ∀x\,φ\) always implies \(Γ ⊨ φ\): if \(Γ[a]\) is true, so
+is \((∀x\,φ)[a]\), whose instance at the value \(a_{x}\) that \(a\)
+gives to \(x\) is \(φ[a]\).
+
+Now suppose \(x\) is not free in \(Γ\) and \(Γ ⊨ φ\). Let \(a\) be an
+assignment with \(Γ[a]\) true and let \(b ∈ | 𝔄|\). Let \(a^{\prime}\)
+be \(a\) with the value of \(x\) changed to \(b\). Then
+\(Γ[a^{\prime}] = Γ[a]\), because \(x\) is not free in \(Γ\), so
+\(φ[a^{\prime}]\) is true. But \(φ[a^{\prime}]\) is \(φ\) with the other
+free variables replaced as in \(a\) and \(x\) replaced by \(\bar{b}\).
+As \(b\) was arbitrary, \((∀x\,φ)[a]\) is true. ∎
+
+Example: in the language with one constant 0, let \(Γ = \{x = 0\}\) and
+\(φ = (x = 0)\). Then \(Γ ⊨ φ\) trivially. But in a structure with
+universe \(\{0, 1\}\), the assignment \(x ↦ 0\) makes \(Γ\) true and
+\(∀x(x = 0)\) false, so \(Γ ⊭ ∀x\,φ\).}
+\answer{6.14}{Relativising just restricts every quantifier to \(B\), and atoms only
+involve elements of \(B\).}{Induction on the number of connectives and quantifiers of \(σ\), for all
+sentences of \(L(𝔅)\) at once. Atoms:
+\(σ = R(\bar{b}_{1}, \ldots, \bar{b}_{k})\) or
+\(\bar{b}_{1} = \bar{b}_{2}\) with all \(b_{i} ∈ B\); it is unchanged by
+relativisation, and it is true in \(𝔄\) iff true in \(𝔅\), because the
+relations of \(𝔅\) are those of \(𝔄\) restricted to \(B\). Connectives:
+relativisation commutes with them, and the induction hypothesis applies
+to the parts.
+
+Quantifiers: \((∀x\,τ)^{P} = ∀x(P(x) → τ^{P})\). This is true in \(𝔄\)
+iff for every \(a ∈ | 𝔄|\) with \(a ∈ B\), \(𝔄 ⊨ τ^{P}[\bar{a}/x]\).
+Relativisation does not touch names, so
+\(τ^{P}[\bar{a}/x] = (τ[\bar{a}/x])^{P}\), and by the induction
+hypothesis this is true in \(𝔄\) iff \(𝔅 ⊨ τ[\bar{a}/x]\). So the
+condition says \(𝔅 ⊨ τ[\bar{a}/x]\) for every \(a ∈ B\), that is,
+\(𝔅 ⊨ ∀x\,τ\). The case \(∃\) is the same with \(P(x) ∧ \ldots\) . ∎
+
+A function of \(𝔄\) need not map \(B\) into \(B\), and a constant need
+not lie in \(B\); then \(𝔅\) would not be a structure of the same type.}
+\answer{6.15}{A formula can only use what the structure provides, and an isomorphism
+transports all of it; for definability, look for an automorphism that
+moves the set.}{For a closed term \(t\) of \(L(𝔄)\), let \(t^{h}\) be \(t\) with every
+name \(\bar{a}\) replaced by the name of \(h(a)\), a closed term of
+\(L(𝔅)\); then \((t^{h})^{𝔅} = h(t^{𝔄})\), by induction on \(t\), using
+that \(h\) preserves the functions and constants. Likewise \(σ^{h}\) for
+sentences.
+
+We prove \(𝔄 ⊨ σ\) iff \(𝔅 ⊨ σ^{h}\) for every sentence \(σ\) of
+\(L(𝔄)\), by induction on the number of connectives and quantifiers.
+Atoms: \((t_{1}^{𝔄}, \ldots, t_{k}^{𝔄}) ∈ P^{𝔄}\) iff
+\((h(t_{1}^{𝔄}), \ldots, h(t_{k}^{𝔄})) ∈ P^{𝔅}\), by the definition of
+isomorphism, and \(t^{𝔄} = s^{𝔄}\) iff \(h(t^{𝔄}) = h(s^{𝔄})\), as \(h\)
+is injective; \(⊥\) is false in both. Connectives commute with
+\({}^{h}\).
+
+Quantifiers: \(𝔅 ⊨ (∀x\,τ)^{h}\) iff \(𝔅 ⊨ τ^{h}[\bar{b}/x]\) for every
+\(b ∈ | 𝔅|\). As \(h\) is surjective, every \(b\) is \(h(c)\) for some
+\(c ∈ | 𝔄|\), and then \(τ^{h}[\bar{b}/x] = (τ[\bar{c}/x])^{h}\), so by
+the induction hypothesis the condition says \(𝔄 ⊨ τ[\bar{c}/x]\) for
+every \(c\), that is, \(𝔄 ⊨ ∀x\,τ\). The case \(∃\) is the same with
+``some''.
+
+Applying this to \(σ = φ(\bar{a}_{1}, \ldots, \bar{a}_{k})\), whose
+\(σ^{h}\) is \(φ(\bar{b}_{1}, \ldots, \bar{b}_{k})\), gives the claim.
+If \(h\) is an automorphism and \(φ\) defines \(D\), then \(a ∈ D\) iff
+\(𝔄 ⊨ φ(\bar{a})\) iff \(𝔄 ⊨ φ(\bar{b})\) for \(b = h(a)\) iff
+\(h(a) ∈ D\); so \(h(D) ⊆ D\), and the same for \(h^{-1}\) gives
+\(h(D) = D\).
+
+In \(⟨ℤ, < ⟩\), \(h(a) = a + 1\) is an automorphism (a bijection with
+\(a < b\) iff \(a + 1 < b + 1\)). It maps the even integers onto the odd
+ones, so the set of even integers is not definable. ∎}

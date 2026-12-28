@@ -1,0 +1,235 @@
+\gdef\seclabel{When needed}\sectionpage{14}{Divisors and primes}{after Houston, chapters 27--28\par\lab{You need} \xref{sec-I-9}{Sections 9} (reading a definition), \xref{sec-I-11}{11}
+(cases), \xref{sec-I-12}{12} (contradiction) and \xref{sec-I-13}{13}
+(well-ordering)\par\lab{When needed:} for divisibility and primes, before \xref{sec-I-16}{section 16}.}
+
+\head{The question}
+
+When does one integer divide another, what is left over when it does
+not, and which numbers are the building blocks of all the others?
+
+\head{The idea}
+
+Divisibility is a relation between integers, and on \(ℕ\) it is a
+partial order (\xref{ex-I-9.9}{exercise 9.9}). Division with remainder
+is the engine of the arithmetic in Part V: the Euclidean algorithm,
+modular arithmetic and the classes of integers modulo \(n\)
+(\xref{sec-I-18}{section 18}) all start from it.
+
+\figIfourteenJumps
+
+Primes are the atoms of multiplication: every integer \(n ≥ 2\) is built
+from them in exactly one way.
+
+\figIfourteenTree
+
+\head{Divisors}
+
+\nexttarget{it-\bookid-14.1}\statement{Definition 14.1}{Divisor}{Houston, Definition 27.1}{Let \(a\), \(b ∈ ℤ\). We say that \(a\) \emph{divides} \(b\), and write
+\(a \mid b\), if \(b = ak\) for some \(k ∈ ℤ\). Then \(a\) is a
+\emph{divisor} of \(b\), and \(b\) is a \emph{multiple} of \(a\). If
+\(a\) does not divide \(b\), we write \(a ∤ b\).
+
+\display{a \mid b \iff b = ak \text{ for some } k \in \mathbb{Z}}}
+
+Read the definition of \(a \mid b\) with the checklist of
+\xref{sec-I-9}{section 9}. Trivial cases: every integer divides 0; 1 and
+\({−}1\) divide everything; and 0 divides only 0. Test claims with
+negative numbers too; it is tempting to try only positive ones.
+
+\nexttarget{it-\bookid-14.2}\statement{Proposition 14.2}{}{Houston, Theorems 27.5 and 27.9}{Let \(a\), \(b\), \(c ∈ ℤ\).
+
+(i) If \(a \mid b\) and \(b \mid c\), then \(a \mid c\).
+
+(ii) If \(a \mid b\) and \(a \mid c\), then \(a \mid (bx + cy)\) for all
+\(x\), \(y ∈ ℤ\).
+
+(iii) If \(a \mid b\) and \(b \mid a\), then \(a = b\) or \(a = {−}b\).}
+
+The proofs are \xref{ex-I-10.3}{exercises 10.3}, \xref{ex-I-14.4}{14.4}
+and \xref{ex-I-14.5}{14.5}. Taking \(y = 0\) in (ii): if \(a \mid b\),
+then \(a\) divides every multiple of \(b\).
+
+Most proofs here follow one questioning routine: what do I know, and
+what does it mean by definition? What do I want, and what does that
+mean? For example, \(a \mid b\) and \(a \mid c\) mean \(b = ak\) and
+\(c = al\); you want \(bx + cy = a \times \text{(something)}\), and the
+calculation gives it.
+
+\head{Division with remainder}
+
+\nexttarget{it-\bookid-14.3}\statement{Theorem 14.3}{Division theorem}{Houston, Lemma 28.1}{Let \(a\), \(b ∈ ℤ\) with \(b ≥ 1\). There are unique integers \(q\) and
+\(r\) with \(a = qb + r\) and \(0 ≤ r < b\). We call \(q\) the
+\emph{quotient} and \(r\) the \emph{remainder} of \(a\) on division by
+\(b\).
+
+\display{a = qb + r, \qquad 0 \leq r < b}}
+
+The uniqueness half of \xref{it-I-14.3}{Theorem 14.3} matters as much as
+existence. It is what makes ``the remainder of \(a\) on division by
+\(b\)'' a single, well-defined number. When we show that \(n^{2}\)
+leaves remainder 1 on division by 3, uniqueness is what rules out
+remainder 0 (see the example of a remainder argument below).
+
+\head{Proof, step by step: the division theorem (Theorem 14.3)}
+
+\begin{steps}
+\step{Collect the candidates.}{The remainder we want has the form \(a − qb\) and is non-negative; we
+look for the smallest such number.}{Let \(S\) be the set of all numbers \(a − sb\), for \(s ∈ ℤ\), that are
+\(≥ 0\).}
+\step{There is at least one.}{\(b ≥ 1\), so \(| a|b ≥ | a|\). Well-ordering needs a non-empty set.}{\(S\) is not empty: for \(s = {−}|a|\) we get
+\(a + | a|b ≥ a + | a| ≥ 0\).}
+\step{Take the smallest.}{This is the only place where something must be found rather than
+computed.}{\(S ⊆ ℕ\), so by well-ordering it has a least element \(r\). Write
+\(r = a − qb\). Then \(a = qb + r\) and \(r ≥ 0\).}
+\step{It is smaller than \(b\).}{This uses that \(r\) is the least element of \(S\). Existence is proved.}{\(r < b\). Otherwise \(r − b = a − (q + 1)b\) would be \(≥ 0\), so it
+would lie in \(S\) and be smaller than \(r\).}
+\step{Two solutions, one equation.}{To prove uniqueness, assume two solutions and show that they agree.}{Uniqueness: suppose also \(a = q^{\prime}b + r^{\prime}\) with
+\(0 ≤ r^{\prime} < b\). Subtracting,
+\((q − q^{\prime})b = r^{\prime} − r\).}
+\step{The two solutions agree.}{A non-zero multiple \(kb\) has \(| kb| ≥ b\).}{Since \(0 ≤ r\), \(r^{\prime} < b\), we have
+\({−}b < r^{\prime} − r < b\). The only multiple of \(b\) strictly
+between \({−}b\) and \(b\) is 0. So \(r^{\prime} = r\), and then
+\((q − q^{\prime})b = 0\) with \(b ≠ 0\) gives \(q = q^{\prime}\). ∎}
+\end{steps}
+
+\head{Example: a remainder argument}
+
+\emph{Claim:} for every integer \(n\), if \(3 \mid n^{2}\), then
+\(3 \mid n\).
+
+We prove the contrapositive: if \(3 ∤ n\), then \(3 ∤ n^{2}\). By
+\xref{it-I-14.3}{Theorem 14.3}, \(n = 3k + r\) with \(r ∈ \{0, 1, 2\}\),
+and \(3 ∤ n\) means \(r = 1\) or \(r = 2\).
+
+\begin{itemize}
+\tightlist
+\item
+  \(r = 1\): \(n^{2} = 9k^{2} + 6k + 1 = 3(3k^{2} + 2k) + 1\).
+\item
+  \(r = 2\): \(n^{2} = 9k^{2} + 12k + 4 = 3(3k^{2} + 4k + 1) + 1\).
+\end{itemize}
+
+In both cases \(n^{2}\) leaves remainder 1. By the uniqueness part of
+\xref{it-I-14.3}{Theorem 14.3}, the remainder is not 0, so
+\(3 ∤ n^{2}\). ∎
+
+The same pattern, ``split by the remainder, then compute'', proves
+\xref{ex-I-14.9}{exercises 14.9} and \xref{ex-I-14.13}{14.13}.
+
+\head{Primes}
+
+\nexttarget{it-\bookid-14.4}\statement{Definition 14.4}{Prime}{}{An integer \(p ≥ 2\) is \emph{prime} if its only positive divisors are 1
+and \(p\). An integer \(n ≥ 2\) that is not prime is \emph{composite};
+then \(n = ab\) for some integers \(a\), \(b\) with \(1 < a\),
+\(b < n\).}
+
+\nexttarget{it-\bookid-14.5}\statement{Lemma 14.5}{}{}{Every integer \(n ≥ 2\) has a prime divisor.}
+
+\xref{it-I-14.5}{Lemma 14.5} rests on well-ordering, as the division
+theorem does: the smallest divisor above 1 is always prime.
+
+\emph{Proof.} The set of divisors \(d ≥ 2\) of \(n\) contains \(n\), so
+by well-ordering (\xref{sec-I-13}{section 13}) it has a least element
+\(p\). If \(p\) had a divisor \(e\) with \(1 < e < p\), then
+\(e \mid n\) by \xref{it-I-14.2}{Proposition 14.2} (i), and \(e\) would
+be a smaller element of the set. So \(p\) is prime. ∎
+
+\nexttarget{it-\bookid-14.6}\statement{Theorem 14.6}{Fundamental theorem of arithmetic}{}{Every integer \(n ≥ 2\) is a product of primes,
+\(n = p_{1}p_{2}\cdots p_{k}\) with \(k ≥ 1\), and this product is
+unique up to the order of the factors.}
+
+Existence is \xref{ex-I-13.8}{exercise 13.8}. Uniqueness needs Euclid's
+lemma and is proved in \xref{sec-I-15}{section 15}
+(\xref{it-I-15.8}{Theorem 15.8}).
+
+\head{There are infinitely many primes}
+
+\nexttarget{it-\bookid-14.7}\statement{Theorem 14.7}{Infinitely many primes}{}{There are infinitely many primes. (Euclid; Houston, Theorem 27.15)}
+
+\emph{Proof.} Suppose, for contradiction, that \(p_{1}\), \(\ldots\),
+\(p_{k}\) are all the primes. Let \(N = p_{1}p_{2}\cdots p_{k} + 1\).
+Since \(N ≥ 2\), it has a prime divisor \(p\)
+(\xref{it-I-14.5}{Lemma 14.5}), and \(p\) must be one of the \(p_{i}\).
+
+Then \(p\) divides both \(N\) and \(p_{1}\cdots p_{k}\), so \(p\)
+divides their difference, 1 (\xref{it-I-14.2}{Proposition 14.2} (ii)).
+That is impossible, since \(p ≥ 2\). ∎
+
+Note that \(N\) itself need not be prime:
+\(2 · 3 · 5 · 7 · 11 · 13 + 1 = 30\) \(031 = 59 · 509\).
+
+\begin{mistakes}
+\mistake{\emph{``If \(n \mid ab\), then \(n \mid a\) or \(n \mid b\).''} False:
+\(6 \mid 36 = 4 × 9\), but 6 divides neither 4 nor 9.}{This holds when \(n\) is prime (Euclid's lemma,
+\xref{it-I-15.6}{Corollary 15.6}), or use \xref{it-I-15.5}{Lemma 15.5}
+when \(\operatorname{gcd}(n, a) = 1\).}
+\mistake{\emph{Negative remainders.} \({−}17 = ({−}3) · 5 − 2\) is not a division
+in the sense of \xref{it-I-14.3}{Theorem 14.3}.}{The remainder satisfies \(0 ≤ r < b\), so \({−}17 = ({−}4) · 5 + 3\).}
+\mistake{\emph{Confusing \(a \mid b\) with \(a/b\).} ``\(3 \mid 12\)'' is a
+statement, true or false; ``\(12/3\)'' is a number.}{Write \(a \mid b\) only for the statement ``\(b = ak\) for some integer
+\(k\)'', and never compute with it.}
+\mistake{\emph{Treating 1 as a prime.}}{Primes are at least 2. If 1 were prime, factorisations would not be
+unique: \(6 = 2 · 3 = 1 · 2 · 3\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+In the group of integers under addition, the subgroups are exactly the
+sets \(nℤ\) of multiples of \(n\), and the proof is the division theorem
+(\xref{sec-II-10}{Book II, section 10}). The ideals of \(ℤ\) have the
+same description, since every ideal is in particular a subgroup
+(\xref{sec-II-17}{Book II, section 17}). In the integers modulo \(n\),
+the possible orders of elements are the divisors of \(n\), an early case
+of Lagrange's theorem (\xref{sec-II-12}{Book II, section 12}).
+
+\takeaway{Divisibility is about writing \(b = ak\). Division with a unique
+remainder and prime factorisation are the two basic tools.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-14.4}{14.4},
+\xref{ex-\bookid-14.5}{14.5}, \xref{ex-\bookid-14.8}{14.8},
+\xref{ex-\bookid-14.10}{14.10}, \xref{ex-\bookid-14.15}{14.15}.
+
+\exercise{14.1}{}{}{Show that \(a \mid b\) implies \(a \mid b^{2}\). Is the converse true?}
+\exercise{14.2}{}{}{Find the prime factorisations of 360 and 1001.}
+\exercise{14.3}{}{}{Find \(q\) and \(r\) with \(a = qb + r\) and \(0 ≤ r < b\) for:
+\(a = 100\), \(b = 7\); and \(a = {−}17\), \(b = 5\).}
+\exercise{14.4}{}{}{Prove that if \(a \mid b\) and \(a \mid c\), then \(a \mid (bx + cy)\)
+for all integers \(x\), \(y\).}
+\exercise{14.5}{◆}{}{Prove that if \(a \mid b\) and \(b \mid a\) for integers \(a\), \(b\),
+then \(a = b\) or \(a = {−}b\).}
+\exercise{14.6}{}{}{Is 221 prime? Explain why it is enough to test prime divisors up to
+\(\sqrt{221}\).}
+\exercise{14.7}{}{}{Prove that \(n\) and \(n + 1\) have no common divisor greater than 1.}
+\exercise{14.8}{}{}{How many positive divisors does \(2^{3} · 3^{2} · 5\) have? Explain
+using the fundamental theorem.}
+\exercise{14.9}{}{}{Prove that every prime greater than 3 is of the form \(6k + 1\) or
+\(6k + 5\).}
+\exercise{14.10}{◆}{}{Prove that for every \(n ∈ ℕ\) there are \(n\) consecutive composite
+numbers.}
+\exercise{14.11}{◆}{cf. Houston, ch. 28}{Let \(a\), \(b ∈ ℤ\) with \(b ≠ 0\), possibly negative. Prove that there
+are unique integers \(q\), \(r\) with \(a = qb + r\) and
+\(0 ≤ r < | b|\).}
+\exercise{14.12}{◆}{cf. Houston, ch. 27}{Prove that if \(n ≥ 5\) is composite, then \(n \mid (n − 1)!\). What
+happens for \(n = 4\)?}
+\exercise{14.13}{◆}{cf. Houston, ch. 27}{Prove that \(3 \mid x^{3} − x\) for every integer \(x\).}
+\exercise{14.14}{★}{}{Let \(n ≥ 2\). Prove that if \(2^{n} − 1\) is prime, then \(n\) is
+prime. Is the converse true?}
+\exercise{14.15}{★}{}{Prove that there are infinitely many primes of the form \(4k + 3\).}
+
+\hinthead
+
+\hint{14.5}{Write \(b = ak\) and \(a = bl\), substitute one into the other, and
+treat \(a = 0\) separately.}
+\hint{14.10}{Which small numbers divide \((n + 1)! + j\)?}
+\hint{14.11}{For \(b < 0\), apply \xref{it-I-14.3}{Theorem 14.3} to \({−}b\). For
+uniqueness, reuse steps 5 and 6 of the walkthrough.}
+\hint{14.12}{Write \(n = ab\) with \(1 < a ≤ b < n\), and treat \(a < b\) and
+\(a = b\) separately.}
+\hint{14.13}{Factor \(x^{3} − x\), then look at the remainder of \(x\) on division by
+3.}
+\hint{14.14}{If \(n = ab\) with \(1 < a < n\), put \(x = 2^{a}\) and factor
+\(x^{b} − 1\).}
+\hint{14.15}{Copy Euclid's proof with \(N = 4p_{1}\cdots p_{k} − 1\). First show that
+a product of numbers of the form \(4m + 1\) again has that form.}

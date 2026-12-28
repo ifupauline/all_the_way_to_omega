@@ -1,0 +1,790 @@
+\gdef\seclabel{Core}\sectionpage{11}{Heyting algebras and algebraic semantics}{after Troelstra and van Dalen, ch. 13; Goldblatt, ch. 8\par\lab{You need} \xref{sec-VI-9}{Sections 9} (intuitionistic derivability) and
+\xref{sec-VI-10}{10} (Kripke models);
+\xref{sec-IV-11}{Book IV, section 11} (lattices, the open sets of a
+space); \xref{sec-V-4}{Book V, section 4} (adjunctions)}
+
+\head{The question}
+
+In classical logic a valuation sends each formula to one of two truth
+values (\xref{sec-VI-2}{section 2}). For intuitionistic logic we replace
+\(\{0, 1\}\) by an ordered set of truth values.
+\xref{sec-IV-11}{Book IV, section 11} met the main example, the open
+sets of a space.
+
+Which ordered sets can play this part, and do they capture
+intuitionistic derivability exactly? In this section formulas are
+propositional, except in the paragraph on quantifiers.
+
+\head{The idea}
+
+A Heyting algebra is a set of truth values with enough structure to
+interpret the connectives. The meet and join are ``and'' and ``or''.
+Implication \(a ⇒ b\) is the weakest truth value which, together with
+\(a\), gives \(b\): the best approximation from below to ``if \(a\) then
+\(b\)''.
+
+Negation \(¬a\) is the weakest truth value incompatible with \(a\).
+Excluded middle \(a ∨ ¬a = ⊤\) may fail, because between \(a\) and
+\(¬a\) there may be a gap, such as the point 0 in
+\xref{it-VI-11.10}{Proposition 11.10}.
+
+\figVIelevenGap
+
+We shall meet three examples. The three examples are three faces of the
+same structure.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Open sets of a space} are truth values that are stable under
+  small changes of the point.
+\item
+  \emph{Up-sets of a poset} are truth values that are stable under
+  growth of knowledge, and \xref{it-VI-11.7}{Theorem 11.7} says that
+  Kripke models are exactly valuations in them.
+\item
+  \emph{The Lindenbaum--Tarski algebra} is made of the formulas
+  themselves: two formulas are the same truth value if they are
+  interderivable.
+\end{itemize}
+
+\head{What a Heyting algebra is}
+
+\nexttarget{it-\bookid-11.1}\statement{Definition 11.1}{Heyting algebra}{}{A \emph{lattice} is a partially ordered set in which any two elements
+\(a\), \(b\) have a meet \(a ∧ b\) and a join \(a ∨ b\)
+(\xref{it-IV-11.1}{Book IV, Definition 11.1}). A \emph{Heyting algebra}
+is a lattice \(H\) with a least element \(⊥\), a greatest element \(⊤\),
+and an operation \(⇒\) such that for all \(a\), \(b\), \(c ∈ H\)
+
+\display{c \wedge a \le b \iff c \le (a \Rightarrow b)}
+
+Its \emph{negation} is \(¬a = a ⇒ ⊥\). This is
+\xref{it-IV-11.6}{Book IV, Definition 11.6}.}
+
+\figVIelevenImplies
+
+The defining condition is an adjunction. Fix \(a\). The maps
+\(c ↦ c ∧ a\) and \(b ↦ a ⇒ b\) from \(H\) to \(H\) preserve order (for
+the second, see \xref{it-VI-11.2}{Proposition 11.2} (a)), and the
+condition says \(c ∧ a ≤ b ⟺ c ≤ (a ⇒ b)\): the first is left adjoint to
+the second, \(({−}) ∧ a ⊣ a ⇒ ({−})\), in the sense of
+\xref{sec-V-4}{Book V, section 4} (for ordered sets,
+\xref{ex-V-4.5}{Book V, exercise 4.5}).
+
+That this best approximation always exists is the adjunction
+\(({−}) ∧ a ⊣ a ⇒ ({−})\), and almost every law of
+\xref{it-VI-11.2}{Proposition 11.2} is a formal consequence of it.
+
+Seen as a category, with one arrow \(c → b\) when \(c ≤ b\), a lattice
+with \(⊤\) has finite products (\(∧\) and \(⊤\)), and the condition says
+that \(a ⇒ b\) is the exponential: a Heyting algebra is a cartesian
+closed partially ordered set (\xref{it-V-17.4}{Book V, Definition 17.4})
+with finite joins.
+
+\head{The laws}
+
+\nexttarget{it-\bookid-11.2}\statement{Proposition 11.2}{Laws of Heyting algebras}{}{In a Heyting algebra, for all \(a\), \(b\), \(c\):
+
+\nopagebreak
+
+(a) \(a ⇒ b\) is the largest \(c\) with \(c ∧ a ≤ b\). So \(⇒\) is
+determined by the order; and if \(b ≤ b^{\prime}\), then
+\(a ⇒ b ≤ a ⇒ b^{\prime}\).
+
+(b) \(a ∧ (a ⇒ b) ≤ b\), and \(b ≤ a ⇒ b\).
+
+(c) \(a ≤ b\) if and only if \(a ⇒ b = ⊤\).
+
+(d) \(a ∧ ¬a = ⊥\); \(a ≤ ¬¬a\); if \(a ≤ b\), then \(¬b ≤ ¬a\); and
+\(¬¬¬a = ¬a\).
+
+(e) \(a ∧ (b ∨ c) = (a ∧ b) ∨ (a ∧ c)\): every Heyting algebra is a
+distributive lattice.
+
+(f) \(¬(a ∨ b) = ¬a ∧ ¬b\).}
+
+\head{Proof of Proposition 11.2}
+
+(a) Taking \(c = a ⇒ b\) in the definition gives \((a ⇒ b) ∧ a ≤ b\),
+and every \(c\) with \(c ∧ a ≤ b\) satisfies \(c ≤ a ⇒ b\). If
+\(b ≤ b^{\prime}\), then \((a ⇒ b) ∧ a ≤ b ≤ b^{\prime}\), so
+\(a ⇒ b ≤ a ⇒ b^{\prime}\).
+
+(b) The first inequality was just shown, and \(b ∧ a ≤ b\) gives
+\(b ≤ a ⇒ b\).
+
+(c) \(⊤ ≤ (a ⇒ b)\) iff \(⊤ ∧ a ≤ b\) iff \(a ≤ b\).
+
+(d) By (b) with \(b = ⊥\), \(a ∧ ¬a ≤ ⊥\). Next, \(a ≤ ¬a ⇒ ⊥\) iff
+\(a ∧ ¬a ≤ ⊥\), which holds. If \(a ≤ b\), then \(¬b ∧ a ≤ ¬b ∧ b = ⊥\),
+so \(¬b ≤ ¬a\). Finally \(¬a ≤ ¬¬(¬a)\) by the second law, and
+\(a ≤ ¬¬a\) gives \(¬¬¬a ≤ ¬a\) by the third.
+
+(e) The right side is \(≤\) the left side in any lattice. Let
+\(d = (a ∧ b) ∨ (a ∧ c)\). Then \(b ∧ a ≤ d\) and \(c ∧ a ≤ d\), so
+\(b ≤ a ⇒ d\) and \(c ≤ a ⇒ d\), hence \(b ∨ c ≤ a ⇒ d\), that is
+\((b ∨ c) ∧ a ≤ d\).
+
+(f) For every \(c\): \(c ≤ ¬(a ∨ b)\) iff \(c ∧ (a ∨ b) ≤ ⊥\) iff
+\((c ∧ a) ∨ (c ∧ b) ≤ ⊥\), by (e), iff \(c ∧ a ≤ ⊥\) and \(c ∧ b ≤ ⊥\)
+iff \(c ≤ ¬a ∧ ¬b\). Two elements with the same elements below them are
+equal. ∎
+
+The method of (f) is worth remembering: to prove \(x = y\) in a Heyting
+algebra, show that \(c ≤ x\) iff \(c ≤ y\) for every \(c\), translating
+each side with the adjunction.
+
+\head{Example: the up-sets of a poset}
+
+\nexttarget{it-\bookid-11.3}\statement{Proposition 11.3}{The Heyting algebra of up-sets}{}{Let \((K, ≤ )\) be a partially ordered set, and let Up\((K)\) be the set
+of its up-sets (\xref{it-IV-1.8}{Book IV, Definition 1.8}), ordered by
+\(⊆\). Then Up\((K)\) is a Heyting algebra with \(U ∧ V = U ∩ V\),
+\(U ∨ V = U ∪ V\), \(⊥ = ∅\), \(⊤ = K\), and
+
+\display{\begin{aligned} U \Rightarrow V &= \{\, k \in K : \text{for every } l \ge k,\ l \in U \text{ implies } l \in V \,\} \\ \neg U &= \{\, k \in K : \text{no } l \ge k \text{ lies in } U \,\} \end{aligned}}
+
+Moreover every family of up-sets has a join (its union) and a meet (its
+intersection).}
+
+\emph{Proof.} Unions and intersections of up-sets are up-sets, so they
+are the joins and meets. \(U ⇒ V\) is an up-set, by transitivity of
+\(≤\). Let \(W\) be an up-set. If \(W ⊆ U ⇒ V\) and \(k ∈ W ∩ U\), take
+\(l = k\): \(k ∈ V\).
+
+Conversely, if \(W ∩ U ⊆ V\), \(k ∈ W\), \(l ≥ k\) and \(l ∈ U\), then
+\(l ∈ W\) because \(W\) is an up-set, so \(l ∈ W ∩ U ⊆ V\); hence
+\(k ∈ U ⇒ V\). Taking \(V = ∅\) gives the formula for \(¬U\). ∎
+
+\figVIelevenUpsets
+
+By \xref{it-IV-1.10}{Book IV, Theorem 1.10}, the up-sets of \(K\) are
+the open sets of a topology on \(K\), and Up\((K)\) is its algebra of
+open sets; so \xref{it-VI-11.3}{Proposition 11.3} is a case of
+\xref{it-IV-11.5}{Book IV, Theorem 11.5}. The formula for \(U ⇒ V\) is
+the clause for \(→\) in \xref{it-VI-10.2}{Definition 10.2}, and this is
+no accident (\xref{it-VI-11.7}{Theorem 11.7}).
+
+\head{Boolean algebras}
+
+\nexttarget{it-\bookid-11.4}\statement{Definition 11.4}{Boolean algebra}{}{A \emph{Boolean algebra} is a Heyting algebra in which \(¬¬a = a\) for
+every \(a\).}
+
+Boolean algebras are the Heyting algebras without gaps.
+
+\nexttarget{it-\bookid-11.5}\statement{Proposition 11.5}{Boolean algebras}{}{(a) A Heyting algebra is Boolean if and only if \(a ∨ ¬a = ⊤\) for every
+\(a\). So \xref{it-VI-11.4}{Definition 11.4} agrees with
+\xref{it-IV-11.6}{Book IV, Definition 11.6}.
+
+(b) In a Boolean algebra, \(a ⇒ b = ¬a ∨ b\).
+
+(c) For every set \(X\), the power set \(𝒫(X)\), ordered by \(⊆\), is a
+Boolean algebra, with \(¬A = X ∖ A\). In particular the two-element
+algebra \(2 = \{⊥, ⊤\}\), the power set of a one-point set, is Boolean.}
+
+\head{Proof of Proposition 11.5}
+
+(a) Suppose \(a ∨ ¬a = ⊤\). Then
+\(¬¬a = ¬¬a ∧ (a ∨ ¬a) = (¬¬a ∧ a) ∨ (¬¬a ∧ ¬a) = (¬¬a ∧ a) ∨ ⊥ ≤ a\),
+by \xref{it-VI-11.2}{Proposition 11.2} (e) and (d), and \(a ≤ ¬¬a\)
+always.
+
+Conversely, suppose \(¬¬x = x\) for all \(x\). By
+\xref{it-VI-11.2}{Proposition 11.2} (f) and (d),
+\(¬(a ∨ ¬a) = ¬a ∧ ¬¬a = ⊥\), so \(a ∨ ¬a = ¬¬(a ∨ ¬a) = ¬⊥ = ⊤\)
+(\(¬⊥ = ⊤\) because \(c ∧ ⊥ ≤ ⊥\) for every \(c\)).
+
+(b) \(¬a ≤ a ⇒ b\), since \(¬a ∧ a = ⊥ ≤ b\), and \(b ≤ a ⇒ b\); so
+\(¬a ∨ b ≤ a ⇒ b\). Conversely, by (a) and distributivity,
+\(a ⇒ b = (a ⇒ b) ∧ (a ∨ ¬a) = ((a ⇒ b) ∧ a) ∨ ((a ⇒ b) ∧ ¬a) ≤ b ∨ ¬a\).
+
+(c) \(𝒫(X) =\) Up\((X)\) for the order in which \(x ≤ y\) only when
+\(x = y\), so it is a Heyting algebra by
+\xref{it-VI-11.3}{Proposition 11.3}, with
+\(¬A = \{x\;{:}\;x ∉ A\} = X ∖ A\), and \(A ∪ ¬A = X\). ∎
+
+\Needspace{14\baselineskip}
+
+\head{Formulas take values}
+
+\nexttarget{it-\bookid-11.6}\statement{Definition 11.6}{Valuation and validity}{}{Let \(H\) be a Heyting algebra. A \emph{valuation} in \(H\) is a map
+\(v\) from the atoms to \(H\). It extends to all formulas by
+
+\display{\begin{aligned} v(\bot) &= \bot & v(\varphi \wedge \psi) &= v(\varphi) \wedge v(\psi) \\ v(\varphi \vee \psi) &= v(\varphi) \vee v(\psi) & \qquad v(\varphi \to \psi) &= v(\varphi) \Rightarrow v(\psi) \end{aligned}}
+
+so that \(v(¬φ) = ¬v(φ)\). A formula \(φ\) is \emph{valid in \(H\)} if
+\(v(φ) = ⊤\) for every valuation \(v\) in \(H\).
+
+For a set \(Γ\) of formulas, \(φ\) \emph{follows from \(Γ\) in \(H\)} if
+for every valuation \(v\) in \(H\) and every \(c ∈ H\): if \(c ≤ v(ψ)\)
+for every \(ψ ∈ Γ\), then \(c ≤ v(φ)\).}
+
+For a finite set \(Γ = \{ψ_{1}, \ldots, ψ_{n}\}\), \(φ\) follows from
+\(Γ\) in \(H\) iff \(v(ψ_{1}) ∧ \cdots ∧ v(ψ_{n}) ≤ v(φ)\) for every
+\(v\) (take \(c\) to be the meet). For \(Γ = ∅\) it means that \(φ\) is
+valid in \(H\).
+
+In \(H = 2\), a valuation is a valuation in the sense of
+\xref{sec-VI-2}{section 2}, with \(⊤\) for ``true'', and the operations
+are the truth tables, so ``valid in 2'' means ``tautology''
+(\xref{ex-VI-11.9}{exercise 11.9}).
+
+\head{Kripke models are valuations}
+
+\nexttarget{it-\bookid-11.7}\statement{Theorem 11.7}{Kripke models are valuations in Up\((K)\)}{}{Let \((K, ≤ )\) be a non-empty partially ordered set.
+
+(a) Given a propositional Kripke model on \(K\), put
+\(⟦φ⟧ = \{k ∈ K\;{:}\;k ⊩ φ\}\). Then \(⟦φ⟧ ∈\) Up\((K)\) for every
+\(φ\), and \(φ ↦ ⟦φ⟧\) is the valuation in Up\((K)\) determined by the
+atoms: \(⟦⊥⟧ = ∅\), \(⟦φ ∧ ψ⟧ = ⟦φ⟧ ∩ ⟦ψ⟧\), \(⟦φ ∨ ψ⟧ = ⟦φ⟧ ∪ ⟦ψ⟧\) and
+\(⟦φ → ψ⟧ = ⟦φ⟧ ⇒ ⟦ψ⟧\).
+
+(b) Conversely, for every valuation \(v\) in Up\((K)\) there is exactly
+one Kripke model on \(K\) with \(⟦p⟧ = v(p)\) for every atom, namely
+\(k ⊩ p\) iff \(k ∈ v(p)\); and then \(⟦φ⟧ = v(φ)\) for every formula
+\(φ\).
+
+(c) Hence \(φ\) is forced at every node of every Kripke model on \(K\)
+if and only if \(φ\) is valid in Up\((K)\); and in the models on \(K\),
+every node forcing all of \(Γ\) forces \(φ\) if and only if \(φ\)
+follows from \(Γ\) in Up\((K)\).}
+
+\figVIelevenTruthSet
+
+\head{Proof of Theorem 11.7}
+
+(a) \(⟦φ⟧\) is an up-set by persistence (\xref{it-VI-10.3}{Lemma 10.3}).
+The clauses of \xref{it-VI-10.2}{Definition 10.2} for \(⊥\), \(∧\) and
+\(∨\) say \(⟦⊥⟧ = ∅\), \(⟦φ ∧ ψ⟧ = ⟦φ⟧ ∩ ⟦ψ⟧\) and
+\(⟦φ ∨ ψ⟧ = ⟦φ⟧ ∪ ⟦ψ⟧\). The clause for \(→\) says that \(k ∈ ⟦φ → ψ⟧\)
+iff every \(l ≥ k\) in \(⟦φ⟧\) is in \(⟦ψ⟧\), which is \(k ∈ ⟦φ⟧ ⇒ ⟦ψ⟧\)
+by \xref{it-VI-11.3}{Proposition 11.3}.
+
+(b) The persistence condition of \xref{it-VI-10.1}{Definition 10.1} says
+exactly that each \(v(p)\) is an up-set, and the forcing of atoms is
+fixed by \(v\). Two valuations that agree on the atoms agree on all
+formulas (induction on the formula), so \(⟦φ⟧ = v(φ)\) by (a).
+
+(c) The first statement is (a) and (b), since \(⟦φ⟧ = K = ⊤\) says that
+every node forces \(φ\). For the second, if \(φ\) follows from \(Γ\) in
+Up\((K)\) and \(k\) forces all of \(Γ\), take \(c = {↑}k\): then
+\({↑}k ⊆ ⟦φ⟧\), so \(k ⊩ φ\). Conversely, if every node forcing \(Γ\)
+forces \(φ\) and \(c\) is an up-set contained in every \(⟦ψ⟧\),
+\(ψ ∈ Γ\), then every \(k ∈ c\) forces \(Γ\), so \(c ⊆ ⟦φ⟧\). ∎
+
+So a Kripke model on \(K\) \emph{is} a valuation in Up\((K)\). In the
+language of Book IV, Up\((K)\) is the frame of open sets of \(K\), and a
+Kripke model on \(K\) is a way of giving each atom an open truth value.
+
+\head{Soundness}
+
+\nexttarget{it-\bookid-11.8}\statement{Theorem 11.8}{Algebraic soundness}{}{If \(Γ ⊢_{i} φ\), then \(φ\) follows from \(Γ\) in every Heyting
+algebra. If \(H\) is a Boolean algebra, then \(Γ ⊢ φ\) (classical
+derivability) implies that \(φ\) follows from \(Γ\) in \(H\).}
+
+The walkthrough below proves it. As in \xref{sec-VI-10}{section 10}, the
+main use is negative: if \(φ\) is not valid in some Heyting algebra,
+then \(⊬_{i} φ\).
+
+\head{Proof, step by step: algebraic soundness (Theorem 11.8)}
+
+Fix a Heyting algebra \(H\) and a valuation \(v\). By induction on
+derivations we prove: if \(𝒟\) derives \(φ\) from uncancelled hypotheses
+in \(Γ\), then for every \(c ∈ H\) with \(c ≤ v(ψ)\) for all \(ψ ∈ Γ\),
+we have \(c ≤ v(φ)\). Write ``\(c\) satisfies \(Γ\)'' for the
+hypothesis.
+
+\begin{steps}
+\step{Hypotheses, \(∧\) and \({∨}\mathrm{I}\).}{Meets and joins are greatest lower and least upper bounds.}{If \(φ ∈ Γ\), then \(c ≤ v(φ)\) is part of the hypothesis. For
+\({∧}\mathrm{I}\) and \({∧}\mathrm{E}\), \(c ≤ v(φ) ∧ v(ψ)\) iff
+\(c ≤ v(φ)\) and \(c ≤ v(ψ)\). For \({∨}\mathrm{I}\),
+\(v(φ) ≤ v(φ) ∨ v(ψ)\).}
+\step{\({→}\mathrm{E}\).}{This is modus ponens in algebraic form.}{If \(c ≤ v(φ)\) and \(c ≤ v(φ) ⇒ v(ψ)\), then
+\(c ≤ v(φ) ∧ (v(φ) ⇒ v(ψ)) ≤ v(ψ)\), by
+\xref{it-VI-11.2}{Proposition 11.2} (b).}
+\step{\({→}\mathrm{I}\).}{This is the adjunction of \xref{it-VI-11.1}{Definition 11.1}, read from
+left to right. It is also why the statement quantifies over all \(c\):
+the induction hypothesis is used for the smaller element \(c ∧ v(φ)\),
+just as in \xref{sec-VI-10}{section 10} it is used at a later node.}{Here \(𝒟\) derives \(ψ\) from \(Γ\) and \(φ\). Let \(c\) satisfy \(Γ\).
+Then \(c ∧ v(φ)\) satisfies \(Γ\) and is \(≤ v(φ)\), so the induction
+hypothesis gives \(c ∧ v(φ) ≤ v(ψ)\). By the definition of \(⇒\),
+\(c ≤ v(φ) ⇒ v(ψ) = v(φ → ψ)\).}
+\step{\({∨}\mathrm{E}\).}{Distributivity splits \(c\) into the part where \(φ\) holds and the part
+where \(ψ\) holds.}{Let \(c\) satisfy \(Γ\), so \(c ≤ v(φ) ∨ v(ψ)\) by the induction
+hypothesis. Then \(c = c ∧ (v(φ) ∨ v(ψ)) = (c ∧ v(φ)) ∨ (c ∧ v(ψ))\), by
+\xref{it-VI-11.2}{Proposition 11.2} (e). The element \(c ∧ v(φ)\)
+satisfies \(Γ\) and \(φ\), so it is \(≤ v(σ)\) by the induction
+hypothesis for the derivation of \(σ\) from \(Γ\) and \(φ\); likewise
+\(c ∧ v(ψ) ≤ v(σ)\). Hence \(c ≤ v(σ)\).}
+\step{\(Ex\) falso.}{\(⊥\) is the least element.}{If \(c ≤ v(⊥) = ⊥\), then \(c = ⊥ ≤ v(φ)\) for every \(φ\).}
+\step{RAA, in a Boolean algebra.}{RAA is sound exactly where \(¬¬a ≤ a\); in a general Heyting algebra the
+argument stops at \(c ≤ ¬¬v(φ)\).}{Here \(𝒟\) derives \(⊥\) from \(Γ\) and \(¬φ\). Let \(c\) satisfy \(Γ\).
+Then \(c ∧ ¬v(φ)\) satisfies \(Γ\) and \(¬φ\), so \(c ∧ ¬v(φ) ≤ ⊥\),
+that is \(c ≤ ¬¬v(φ)\). If \(H\) is Boolean, \(¬¬v(φ) = v(φ)\). ∎}
+\end{steps}
+
+For \(Γ = ∅\), take \(c = ⊤\): a derivable formula has value \(⊤\) under
+every valuation.
+
+\head{An algebra made of formulas}
+
+\nexttarget{it-\bookid-11.9}\statement{Definition 11.9}{Lindenbaum--Tarski algebra}{}{Let \(Γ\) be a set of formulas. For formulas \(φ\), \(ψ\) put \(φ ≡ ψ\)
+if \(Γ\), \(φ ⊢_{i} ψ\) and \(Γ\), \(ψ ⊢_{i} φ\) (equivalently,
+\(Γ ⊢_{i} φ ↔ ψ\)). This is an equivalence relation: reflexive because
+\(φ ⊢_{i} φ\), symmetric by definition, and transitive by cut.
+
+Write \([φ]\) for the class of \(φ\), and \(L(Γ)\) for the set of
+classes, ordered by \([φ] ≤ [ψ]\) if and only if \(Γ\), \(φ ⊢_{i} ψ\).
+The order does not depend on the representatives, by cut. \(L(Γ)\) is
+the \emph{Lindenbaum--Tarski algebra} of \(Γ\).}
+
+\xref{it-VI-11.12}{Theorem 11.12} below shows that \(L(Γ)\) is a Heyting
+algebra, and what it is good for.
+
+\head{Counter-models on the real line}
+
+\nexttarget{it-\bookid-11.10}\statement{Proposition 11.10}{Counter-models in the open sets of \(ℝ\)}{}{In the Heyting algebra \(𝒪(ℝ)\) of open subsets of \(ℝ\)
+(\xref{sec-IV-11}{Book IV, section 11}):
+
+\nopagebreak
+
+(a) with \(v(p) = ℝ ∖ \{0\}\), we get \(v(p ∨ ¬p) = ℝ ∖ \{0\}\) and
+\(v(¬¬p → p) = ℝ ∖ \{0\}\);
+
+(b) with \(v(p) = (0, ∞)\) and \(v(q) = ({−}∞, 0)\), we get
+\(v((p → q) ∨ (q → p)) = ℝ ∖ \{0\}\).}
+
+None of these values is \(ℝ\), so by \xref{it-VI-11.8}{Theorem 11.8},
+none of \(p ∨ ¬p\), \(¬¬p → p\) and \((p → q) ∨ (q → p)\) is
+intuitionistically derivable.
+
+\emph{Proof.} Recall \(U ⇒ V = ((ℝ ∖ U) ∪ V)^{∘}\) and
+\(¬U = (ℝ ∖ U)^{∘}\), where \(S^{∘}\) is the interior of \(S\)
+(\xref{it-IV-11.4}{Book IV, Definition 11.4}); this ° has nothing to do
+with the translation of \xref{sec-VI-9}{section 9}.
+
+(a) \(¬(ℝ ∖ \{0\}) = \{0\}^{∘} = ∅\) and \(¬∅ = ℝ\)
+(\xref{it-IV-11.7}{Book IV, Proposition 11.7}). So
+\(v(p ∨ ¬p) = ℝ ∖ \{0\}\), and
+\(v(¬¬p → p) = ℝ ⇒ (ℝ ∖ \{0\}) = (ℝ ∖ \{0\})^{∘} = ℝ ∖ \{0\}\).
+
+(b) \((0, ∞) ⇒ ({−}∞, 0) = (({−}∞, 0] ∪ ({−}∞, 0))^{∘} = ({−}∞, 0)\),
+and \(({−}∞, 0) ⇒ (0, ∞) = ([0, ∞) ∪ (0, ∞))^{∘} = (0, ∞)\). Their union
+is \(ℝ ∖ \{0\}\). ∎
+
+In all three cases the point 0 is to blame, a boundary point where
+neither alternative holds on a whole neighbourhood. Conversely, Tarski
+proved in 1938 that a propositional formula is intuitionistically
+derivable if and only if it is valid in \(𝒪(ℝ)\). We do not prove this.
+
+\head{Quantifiers as meets and joins}
+
+\nexttarget{it-\bookid-11.11}\statement{Definition 11.11}{Complete Heyting algebra}{}{A Heyting algebra is \emph{complete} if every family \((a_{i})\) of
+elements has a join \(⋁_{i}a_{i}\) and a meet \(⋀_{i}a_{i}\). The
+complete Heyting algebras are exactly the frames of
+\xref{it-IV-11.3}{Book IV, Definition 11.3}
+(\xref{ex-IV-11.14}{Book IV, exercise 11.14}, and
+\xref{ex-VI-11.12}{exercise 11.12} here). \(𝒪(X)\), Up\((K)\) and
+\(𝒫(X)\) are complete.}
+
+Complete Heyting algebras also interpret predicate logic. Let \(H\) be
+complete. An \emph{\(H\)-valued structure} consists of a non-empty set
+\(D\), an element of \(D\) for each constant, and for each \(n\)-ary
+relation symbol \(R\) a map that gives each \(R(a_{1}, \ldots, a_{n})\),
+with \(a_{1}\), \(\ldots\), \(a_{n} ∈ D\), a truth value
+\(⟦R(a_{1}, \ldots, a_{n})⟧ ∈ H\). Extend \(⟦·⟧\) to all sentences with
+parameters in \(D\) by the clauses of \xref{it-VI-11.6}{Definition 11.6}
+and
+
+\display{[\![\forall x\, \varphi(x)]\!] = \bigwedge_{a \in D} [\![\varphi(a)]\!] \qquad [\![\exists x\, \varphi(x)]\!] = \bigvee_{a \in D} [\![\varphi(a)]\!]}
+
+``For all'' is a meet and ``there exists'' is a join. Soundness
+(\xref{it-VI-11.8}{Theorem 11.8}) extends to predicate logic: the rules
+for \(∀\) hold because \(⋀\) is a greatest lower bound, and those for
+\(∃\) because \(⋁\) is a least upper bound together with the infinite
+distributive law \(c ∧ ⋁_{i}a_{i} = ⋁_{i}(c ∧ a_{i})\), which plays the
+part that \xref{it-VI-11.2}{Proposition 11.2} (e) plays for
+\({∨}\mathrm{E}\). Conversely, intuitionistic predicate logic is
+complete for these semantics (a theorem of Rasiowa and Sikorski, which
+we do not prove).
+
+For example, a Kripke model whose domains are all equal to one set \(D\)
+is an Up\((K)\)-valued structure: by persistence, \(k ⊩ ∀x\,φ(x)\) iff
+\(k ⊩ φ(a)\) for every \(a ∈ D\), so \(⟦∀x\,φ(x)⟧\) is the intersection
+of the \(⟦φ(a)⟧\), and \(⟦∃x\,φ(x)⟧\) is their union.
+
+In \(𝒪(ℝ)\), with \(D = ℤ_{+}\) and \(⟦P(n)⟧ = ({−}1/n, 1/n)\), the
+value of \(∀x\,P(x)\) is the interior of \(\{0\}\), which is \(∅\),
+although every \(⟦P(n)⟧\) contains 0
+(\xref{sec-IV-11}{Book IV, section 11}). Kripke models with growing
+domains do not fit into one set \(D\); Book VII handles them with
+presheaves.
+
+\Needspace{14\baselineskip}
+
+\head{Completeness: one algebra is enough}
+
+\nexttarget{it-\bookid-11.12}\statement{Theorem 11.12}{The Lindenbaum--Tarski algebra}{}{Let \(Γ\) be a set of formulas.
+
+(a) \(L(Γ)\) is a Heyting algebra, with \([φ] ∧ [ψ] = [φ ∧ ψ]\),
+\([φ] ∨ [ψ] = [φ ∨ ψ]\), \([φ] ⇒ [ψ] = [φ → ψ]\), \(⊥ = [⊥]\) and
+\(⊤ = [⊥ → ⊥]\).
+
+(b) For the valuation \(v(p) = [p]\), \(v(φ) = [φ]\) for every formula
+\(φ\).
+
+(c) \(Γ ⊢_{i} φ\) if and only if \([φ] = ⊤\).
+
+(d) (Completeness.) \(Γ ⊢_{i} φ\) if and only if \(φ\) follows from
+\(Γ\) in every Heyting algebra, if and only if \(φ\) follows from \(Γ\)
+in \(L(Γ)\).}
+
+Soundness (\xref{it-VI-11.8}{Theorem 11.8}) and completeness
+(\xref{it-VI-11.12}{Theorem 11.12}) say that Heyting algebras are
+exactly the right notion: a formula is intuitionistically derivable if
+and only if it is valid in every Heyting algebra, and the
+Lindenbaum--Tarski algebra \(L(∅)\) is a single algebra that is enough.
+
+\head{Proof of Theorem 11.12}
+
+\begin{steps}
+\step{Order, meets and joins.}{}{(a) The order of \xref{it-VI-11.9}{Definition 11.9} is reflexive and
+transitive (by cut), and antisymmetric on classes by the definition of
+\(≡\). Let \(χ\) be any formula. By \({∧}\mathrm{I}\) and
+\({∧}\mathrm{E}\), \(Γ\), \(χ ⊢_{i} φ ∧ ψ\) iff \(Γ\), \(χ ⊢_{i} φ\) and
+\(Γ\), \(χ ⊢_{i} ψ\); so \([φ ∧ ψ]\) is the greatest lower bound of
+\([φ]\) and \([ψ]\). By \({∨}\mathrm{I}\), \({∨}\mathrm{E}\) and cut,
+\(Γ\), \(φ ∨ ψ ⊢_{i} χ\) iff \(Γ\), \(φ ⊢_{i} χ\) and \(Γ\),
+\(ψ ⊢_{i} χ\); so \([φ ∨ ψ]\) is the least upper bound.}
+\step{Least and greatest element.}{}{By ex falso, \([⊥] ≤ [φ]\) for every \(φ\); and \(Γ\), \(φ ⊢_{i} ⊥ → ⊥\)
+(\({→}\mathrm{I}\) on the hypothesis \(⊥\)), so \([⊥ → ⊥]\) is the
+greatest element.}
+\step{Implication.}{}{Finally,
+
+\display{\begin{aligned} [\chi] \le [\varphi \to \psi] &\iff \Gamma, \chi \vdash_i \varphi \to \psi \iff \Gamma, \chi, \varphi \vdash_i \psi \\ &\iff \Gamma, \chi \wedge \varphi \vdash_i \psi \iff [\chi] \wedge [\varphi] \le [\psi] \end{aligned}}
+
+by \({→}\mathrm{I}\) and \({→}\mathrm{E}\), then \({∧}\mathrm{I}\) and
+\({∧}\mathrm{E}\). So \([φ → ψ]\) satisfies the condition of
+\xref{it-VI-11.1}{Definition 11.1} for \([φ] ⇒ [ψ]\). Since meets, joins
+and \(⇒\) are determined by the order
+(\xref{it-VI-11.2}{Proposition 11.2} (a)), these classes depend only on
+\([φ]\) and \([ψ]\), not on the representatives. This proves (a).}
+\step{The value of \(φ\) is its class.}{}{(b) Induction on \(φ\), using (a) at each step: for instance
+\(v(φ → ψ) = v(φ) ⇒ v(ψ) = [φ] ⇒ [ψ] = [φ → ψ]\).}
+\step{Derivable means top.}{}{(c) \([φ] = ⊤\) iff \([⊥ → ⊥] ≤ [φ]\) iff \(Γ\), \(⊥ → ⊥ ⊢_{i} φ\) iff
+\(Γ ⊢_{i} φ\), by cut, since \(⊢_{i} ⊥ → ⊥\).}
+\step{Completeness.}{}{(d) If \(Γ ⊢_{i} φ\), \xref{it-VI-11.8}{Theorem 11.8} applies.
+Conversely, suppose \(φ\) follows from \(Γ\) in \(L(Γ)\). Take the
+valuation of (b) and \(c = ⊤\). For \(ψ ∈ Γ\), \(Γ ⊢_{i} ψ\), so
+\(⊤ = [ψ] = v(ψ)\) by (b) and (c). Hence \(⊤ ≤ v(φ) = [φ]\), and
+\(Γ ⊢_{i} φ\) by (c). ∎}
+\end{steps}
+
+Compare with \xref{it-VI-10.12}{Lemma 10.12}: there the counter-model
+was built from prime theories, here from the formulas themselves. The
+algebraic proof is shorter because it does not need primeness. The price
+is that \(L(Γ)\) is a large and abstract algebra; Kripke models and open
+sets give small, concrete counter-models.
+
+\head{Regular elements: the Boolean algebra inside}
+
+Is there a Boolean algebra inside every Heyting algebra?
+\xref{it-VI-11.13}{Proposition 11.13} shows that every Heyting algebra
+contains one: its regular elements, those with \(¬¬a = a\). Passing from
+\(a\) to \(¬¬a\) fills the gaps, and it respects \(∧\), \(⇒\) and \(⊥\).
+
+\figVIelevenRegular
+
+\nexttarget{it-\bookid-11.13}\statement{Proposition 11.13}{Regular elements}{}{Let \(H\) be a Heyting algebra, and call \(a ∈ H\) \emph{regular} if
+\(¬¬a = a\). Let \(\operatorname{Reg}(H)\) be the set of regular
+elements.
+
+(a) For all \(a\), \(b ∈ H\): \(¬¬a\) is regular,
+\(¬¬(a ∧ b) = ¬¬a ∧ ¬¬b\), and \(¬¬(a ⇒ b) = ¬¬a ⇒ ¬¬b\).
+
+(b) \(\operatorname{Reg}(H)\), with the order of \(H\), is a Boolean
+algebra. Its \(⊥\), \(⊤\), \(∧\) and \(⇒\) are those of \(H\), and its
+join is \(a ⊔ b = ¬¬(a ∨ b)\).
+
+(c) The map \(r\;{:}\;H → \operatorname{Reg}(H)\), \(r(a) = ¬¬a\), is
+onto, preserves \(⊥\), \(⊤\), \(∧\) and \(⇒\), and satisfies
+\(r(a ∨ b) = r(a) ⊔ r(b)\).}
+
+This is the algebra behind the double negation translations of
+\xref{sec-VI-9}{section 9}, and behind Glivenko's theorem
+(\xref{ex-VI-11.15}{exercise 11.15}).
+
+\head{Proof of Proposition 11.13}
+
+We use \xref{it-VI-11.2}{Proposition 11.2} (d) and (f) throughout, and
+\(¬⊥ = ⊤\), \(¬⊤ = ⊥\) (\(c ≤ ¬⊤\) iff \(c ∧ ⊤ ≤ ⊥\) iff \(c ≤ ⊥\)).
+Note that \(a ≤ b\) implies \(¬¬a ≤ ¬¬b\), applying the third law of (d)
+twice.
+
+\begin{steps}
+\step{(a), regular elements.}{}{\(¬¬(¬¬a) = ¬(¬¬¬a) = ¬¬a\), since \(¬¬¬a = ¬a\).}
+\step{(a), meets.}{\(x ∧ y ≤ ⊥\) means \(x ≤ ¬y\). We move \(a\) and \(b\) across, one at a
+time, and each comes back with two negations.}{\(¬¬(a ∧ b) ≤ ¬¬a ∧ ¬¬b\) by monotonicity. For the converse,
+\(¬(a ∧ b) ∧ a ∧ b ≤ ⊥\) gives \(¬(a ∧ b) ∧ a ≤ ¬b\); so
+\(¬(a ∧ b) ∧ a ∧ ¬¬b ≤ ¬b ∧ ¬¬b = ⊥\), which gives
+\(¬(a ∧ b) ∧ ¬¬b ≤ ¬a\); so \(¬(a ∧ b) ∧ ¬¬b ∧ ¬¬a ≤ ¬a ∧ ¬¬a = ⊥\).
+Hence \(¬¬a ∧ ¬¬b ≤ ¬¬(a ∧ b)\).}
+\step{(a), implications.}{}{First, \(¬¬(a ⇒ b) ∧ ¬¬a = ¬¬((a ⇒ b) ∧ a) ≤ ¬¬b\), by the case of meets
+and \((a ⇒ b) ∧ a ≤ b\); so \(¬¬(a ⇒ b) ≤ ¬¬a ⇒ ¬¬b\).
+
+Conversely, let \(c = ¬¬a ⇒ ¬¬b\). Since \(b ≤ a ⇒ b\),
+\(¬(a ⇒ b) ≤ ¬b\). Since \(¬a ∧ a = ⊥ ≤ b\), \(¬a ≤ a ⇒ b\), and so
+\(¬(a ⇒ b) ≤ ¬¬a\). Hence
+\(c ∧ ¬(a ⇒ b) ≤ c ∧ ¬¬a ∧ ¬b ≤ ¬¬b ∧ ¬b = ⊥\), and \(c ≤ ¬¬(a ⇒ b)\).}
+\step{(b), what \(\operatorname{Reg}(H)\) contains.}{}{\(⊥\) and \(⊤\) are regular, since \(¬¬⊥ = ¬⊤ = ⊥\) and
+\(¬¬⊤ = ¬⊥ = ⊤\). If \(a\) and \(b\) are regular, then by (a)
+\(¬¬(a ∧ b) = a ∧ b\) and \(¬¬(a ⇒ b) = a ⇒ b\), so \(a ∧ b\) and
+\(a ⇒ b\) are regular. The meet \(a ∧ b\) in \(H\) is then also the meet
+in \(\operatorname{Reg}(H)\).}
+\step{(b), the join.}{}{The element \(¬¬(a ∨ b)\) is regular, lies above \(a ∨ b\) and so above
+\(a\) and \(b\); and if \(c\) is regular with \(a\), \(b ≤ c\), then
+\(a ∨ b ≤ c\) and \(¬¬(a ∨ b) ≤ ¬¬c = c\). So it is the join in
+\(\operatorname{Reg}(H)\).}
+\step{(b), \(\operatorname{Reg}(H)\) is Boolean.}{}{The condition of \xref{it-VI-11.1}{Definition 11.1} holds in
+\(\operatorname{Reg}(H)\) because it holds in \(H\). So
+\(\operatorname{Reg}(H)\) is a Heyting algebra; its negation is
+\(a ⇒ ⊥ = ¬a\), and every element satisfies \(¬¬a = a\). So it is
+Boolean.}
+\step{(c), the map \(r\).}{}{\(r(a)\) is regular by (a), and \(r(a) = a\) for regular \(a\), so \(r\)
+is onto. It preserves \(∧\) and \(⇒\) by (a), and \(⊥\) and \(⊤\) by the
+computation in (b). Finally, by \xref{it-VI-11.2}{Proposition 11.2} (f),
+\(¬(¬¬a ∨ ¬¬b) = ¬¬¬a ∧ ¬¬¬b = ¬a ∧ ¬b = ¬(a ∨ b)\). Negating once more
+gives \(r(a) ⊔ r(b) = ¬¬(¬¬a ∨ ¬¬b) = ¬¬(a ∨ b) = r(a ∨ b)\). ∎}
+\end{steps}
+
+In \(𝒪(X)\), \(¬¬U\) is the interior of the closure of \(U\)
+(\xref{ex-IV-11.10}{Book IV, exercise 11.10}), so the regular elements
+are the \emph{regular open sets}, the open sets equal to the interior of
+their closure. In \(𝒪(ℝ)\), \((0, 1)\) is regular, but
+\((0, 1) ∪ (1, 2)\) is not: its double negation is \((0, 2)\)
+(\xref{ex-VI-11.13}{exercise 11.13}).
+
+\head{Example: the ``\(V\)'' as a Kripke model and as a Heyting algebra}
+
+Take Model B of \xref{sec-VI-10}{section 10}, with names chosen to match
+\xref{sec-IV-11}{Book IV, section 11}:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(k_{0}\) (the point \(c\) of Book IV): forces no atom.
+\item
+  \(k_{1}\) (the point \(a\)), above \(k_{0}\): forces \(p\).
+\item
+  \(k_{2}\) (the point \(b\)), above \(k_{0}\): forces \(q\).
+\end{itemize}
+
+\emph{The algebra.} The up-sets of \(K = \{k_{0}, k_{1}, k_{2}\}\) are
+\(∅\), \(\{k_{1}\}\), \(\{k_{2}\}\), \(\{k_{1}, k_{2}\}\) and \(K\).
+These are exactly the open sets of the three-point space of
+\xref{sec-IV-11}{Book IV, section 11}, with its specialisation order. So
+Up\((K)\) is that five-element Heyting algebra.
+
+\figVIelevenVee
+
+\emph{The valuation.} By \xref{it-VI-11.7}{Theorem 11.7},
+\(⟦p⟧ = \{k_{1}\}\) and \(⟦q⟧ = \{k_{2}\}\), and every other value is
+computed with \xref{it-VI-11.3}{Proposition 11.3}:
+
+\nopagebreak
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}llllllll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} formula} & \leavevmode{\sffamily\bfseries\color{ac} \(p\)} & \leavevmode{\sffamily\bfseries\color{ac} \(¬p\)} & \leavevmode{\sffamily\bfseries\color{ac} \(¬¬p\)} & \leavevmode{\sffamily\bfseries\color{ac} \(p ∨ ¬p\)} & \leavevmode{\sffamily\bfseries\color{ac} \(p → q\)} & \leavevmode{\sffamily\bfseries\color{ac} \(q → p\)} & \leavevmode{\sffamily\bfseries\color{ac} \((p → q) ∨ (q → p)\)} \\\midrule
+value & \(\{k_{1}\}\) & \(\{k_{2}\}\) & \(\{k_{1}\}\) & \(\{k_{1}, k_{2}\}\) & \(\{k_{2}\}\) & \(\{k_{1}\}\) & \(\{k_{1}, k_{2}\}\) \\
+\bottomrule\end{tabular}}\par\vspace{8pt}
+
+For instance \(¬p =\) \{\(k\) : no \(l ≥ k\) lies in \(\{k_{1}\}\)\}:
+\(k_{0}\) fails \((k_{1} ≥ k_{0})\), \(k_{1}\) fails, \(k_{2}\) passes.
+And \(p → q =\) \{\(k\) : every \(l ≥ k\) in \(\{k_{1}\}\) lies in
+\(\{k_{2}\}\)\}: only \(k_{2}\) passes, because \({↑}k_{2} = \{k_{2}\}\)
+misses \(\{k_{1}\}\). These agree with Book IV\textquotesingle s table,
+\(¬\{a\} = \{b\}\) and \(¬¬\{a\} = \{a\}\).
+
+\emph{Reading it.} Neither \(p ∨ ¬p\) nor \((p → q) ∨ (q → p)\) has
+value \(⊤ = K\): the missing node in both is \(k_{0}\), which is exactly
+where \xref{sec-VI-10}{section 10} found these formulas not forced.
+
+Also \(⟦¬(p ∧ q)⟧ = ¬∅ = K\), while
+\(⟦¬p ∨ ¬q⟧ = \{k_{2}\} ∪ \{k_{1}\} = \{k_{1}, k_{2}\}\). So
+\(¬(p ∧ q) → (¬p ∨ ¬q)\) has value
+\(K ⇒ \{k_{1}, k_{2}\} = \{k_{1}, k_{2}\} ≠ K\), which is
+\xref{ex-VI-10.2}{exercise 10.2} again, now as a computation in an
+algebra. The two methods are one method.
+
+\emph{Regular elements.} \(¬¬\) sends \(∅\), \(\{k_{1}\}\),
+\(\{k_{2}\}\) to themselves and \(\{k_{1}, k_{2}\}\), \(K\) to \(K\)
+(since \(¬\{k_{1}, k_{2}\} = ∅\)). So \(\operatorname{Reg}\)(Up\((K)\))
+\(= \{∅, \{k_{1}\}, \{k_{2}\}, K\}\), a four-element Boolean algebra,
+isomorphic to the power set of \(\{k_{1}, k_{2}\}\) (send \(K\) to
+\(\{k_{1}, k_{2}\}\)). In it
+\(\{k_{1}\} ⊔ \{k_{2}\} = ¬¬\{k_{1}, k_{2}\} = K\): excluded middle
+holds there.
+
+\begin{mistakes}
+\mistake{Computing \(a ⇒ b\) as \(¬a ∨ b\).}{\(¬a ∨ b ≤ a ⇒ b\), with equality in Boolean algebras
+(\xref{it-VI-11.5}{Proposition 11.5} (b)); in \(𝒪(ℝ)\), with
+\(a = b = (0, ∞)\), \(a ⇒ b = ℝ\) but \(¬a ∨ b = ℝ ∖ \{0\}\).}
+\mistake{Testing intuitionistic validity in the two-element algebra.}{2 is Boolean, so \(p ∨ ¬p\) is valid in it; intuitionistic derivability
+needs all Heyting algebras, or a single algebra known to be enough, such
+as \(L(∅)\) (\xref{it-VI-11.12}{Theorem 11.12}) or \(𝒪(ℝ)\) (Tarski).}
+\mistake{Taking the join in \(\operatorname{Reg}(H)\) to be the join in \(H\).}{It is \(¬¬(a ∨ b)\); the union of the regular open sets \((0, 1)\) and
+\((1, 2)\) is not regular, and their join in
+\(\operatorname{Reg}(𝒪(ℝ))\) is \((0, 2)\).}
+\mistake{Reading \([φ] = [ψ]\) in \(L(Γ)\) as ``the same formula''.}{It means that \(φ\) and \(ψ\) are interderivable from \(Γ\); for example
+\([p ∧ q] = [q ∧ p]\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Book VII shows that the subobjects of any object in a topos form a
+Heyting algebra, and that the subobject classifier \(Ω\) is a Heyting
+algebra inside the topos; so the logic of a topos is intuitionistic,
+with the Kripke models of \xref{sec-VI-10}{section 10} (presheaves on a
+poset) and the open sets of a space (sheaves) as the main examples.
+
+The quantifiers of a topos are the adjoints of pulling back, as \(∃\)
+and \(∀\) are the two adjoints of inverse image in
+\xref{ex-V-15.15}{Book V, exercise 15.15}; the formulas with \(⋀\) and
+\(⋁\) above are the special case of a complete Heyting algebra. Complete
+Heyting algebras, under the name \emph{locales}, are the spaces of Book
+VIII.
+
+Regular elements return twice: Cohen's forcing in
+\xref{sec-VI-12}{section 12} lives in the Boolean algebra of regular
+up-sets of a poset of conditions, and Book VIII redoes it with the
+\emph{double negation topology}, whose sheaves form a Boolean topos.
+
+\takeaway{A Heyting algebra is a lattice with \(⊥\) and \(⊤\) in which implication
+is right adjoint to meet; intuitionistic propositional logic is sound
+and complete for Heyting algebras, with the Lindenbaum--Tarski algebra
+as the universal example. Open sets of a space, up-sets of a poset (that
+is, Kripke models) and complete Heyting algebras with quantifiers as
+meets and joins are the forms in which this logic reaches toposes.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-11.1}{11.1},
+\xref{ex-\bookid-11.3}{11.3}, \xref{ex-\bookid-11.6}{11.6},
+\xref{ex-\bookid-11.12}{11.12}, \xref{ex-\bookid-11.14}{11.14}.
+
+\exercise{11.1}{}{}{Let \(C = \{0, \tfrac12, 1\}\) be the chain \(0 < \tfrac12 < 1\). Write
+the \(3 × 3\) table of \(a ⇒ b\), where \(a ⇒ b = 1\) if \(a ≤ b\) and
+\(a ⇒ b = b\) otherwise, compute \(¬a\) for each \(a\), and check that
+\(¬¬\tfrac12 ≠ \tfrac12\) and \(\tfrac12 ∨ ¬\tfrac12 ≠ 1\). (That \(C\)
+is a Heyting algebra follows from \xref{ex-VI-11.4}{exercise 11.4}, or
+from \xref{ex-VI-11.10}{exercise 11.10}, since a chain is a distributive
+lattice.)}
+\exercise{11.2}{}{}{In a Heyting algebra, show that \(¬⊥ = ⊤\), \(¬⊤ = ⊥\), \(a ⇒ a = ⊤\),
+\(⊤ ⇒ a = a\), and \(¬¬(a ∨ ¬a) = ⊤\).}
+\exercise{11.3}{}{}{In a Heyting algebra, show that \((a ∨ b) ⇒ c = (a ⇒ c) ∧ (b ⇒ c)\) and
+\(a ⇒ (b ∧ c) = (a ⇒ b) ∧ (a ⇒ c)\).}
+\exercise{11.4}{}{}{List Up\((K)\) for (a) the two-node chain \(k_{0} ≤ k_{1}\), (b) the
+two-point poset in which neither point lies below the other, (c) the
+``\(V\)'' of the Example. Which of the three Heyting algebras are
+Boolean?}
+\exercise{11.5}{}{}{In Model A (\(k_{0} ≤ k_{1}\), \(p\) forced at \(k_{1}\) only), compute
+\(⟦p⟧\), \(⟦¬p⟧\), \(⟦¬¬p⟧\), \(⟦p ∨ ¬p⟧\) and \(⟦¬¬p → p⟧\) in
+Up\((K)\) with \xref{it-VI-11.3}{Proposition 11.3}, and compare with
+\xref{ex-VI-10.1}{exercise 10.1}.}
+\exercise{11.6}{}{}{In \(𝒪(ℝ)\), with \(v(p) = (0, ∞)\) and \(v(q) = ({−}∞, 0)\), compute
+\(v(¬p)\), \(v(¬¬p)\), \(v(¬p ∨ ¬¬p)\), \(v(¬(p ∧ q))\) and
+\(v(¬p ∨ ¬q)\). Conclude that \(¬p ∨ ¬¬p\) and \(¬(p ∧ q) → (¬p ∨ ¬q)\)
+are not intuitionistically derivable.}
+\exercise{11.7}{}{}{Show that \(¬a ∨ b ≤ a ⇒ b\) in every Heyting algebra, and find open
+sets \(a\), \(b\) of \(ℝ\) for which the inequality is strict.}
+\exercise{11.8}{}{}{In the Lindenbaum--Tarski algebra \(L(Γ)\), show directly, by
+derivations, that if \(φ ≡ φ^{\prime}\) and \(ψ ≡ ψ^{\prime}\), then
+\((φ → ψ) ≡ (φ^{\prime} → ψ^{\prime})\).}
+\exercise{11.9}{}{}{Show that in the two-element Boolean algebra \(2 = \{⊥ < ⊤\}\), the
+operations \(∧\), \(∨\), \(⇒\) and \(¬\) are the truth tables of
+\xref{sec-VI-2}{section 2} (with \(⊤\) for ``true''), and that a formula
+is valid in 2 if and only if it is a tautology. Deduce that a formula
+valid in every Heyting algebra is a tautology, and explain why validity
+in 2 alone does not imply intuitionistic derivability.}
+\exercise{11.10}{◆}{}{Let \(L\) be a non-empty finite lattice that is distributive:
+\(a ∧ (b ∨ c) = (a ∧ b) ∨ (a ∧ c)\) for all \(a\), \(b\), \(c\). Show
+that \(L\) has a least and a greatest element and is a Heyting algebra,
+with \(a ⇒ b\) the join of all \(c\) such that \(c ∧ a ≤ b\). Deduce
+that a finite lattice is a Heyting algebra if and only if it is
+distributive.}
+\exercise{11.11}{◆}{}{Show that every Heyting algebra satisfies the second distributive law
+\(a ∨ (b ∧ c) = (a ∨ b) ∧ (a ∨ c)\). (Compare
+\xref{ex-IV-11.9}{Book IV, exercise 11.9}, where the infinite version
+fails.)}
+\exercise{11.12}{◆}{}{Let \(H\) be a complete Heyting algebra. Show that
+\(a ∧ ⋁_{i}b_{i} = ⋁_{i}(a ∧ b_{i})\) for every \(a\) and every family
+\((b_{i})\), so that \(H\) is a frame
+(\xref{it-IV-11.3}{Book IV, Definition 11.3}).}
+\exercise{11.13}{◆}{}{In \(𝒪(ℝ)\), show that \((0, 1)\) is regular and that
+\(U = (0, 1) ∪ (1, 2)\) is not. In the Boolean algebra
+\(\operatorname{Reg}(𝒪(ℝ))\) of \xref{it-VI-11.13}{Proposition 11.13},
+compute \((0, 1) ⊔ (1, 2)\), the negation of \((0, 1)\), and
+\((0, 1) ⊔ ¬(0, 1)\).}
+\exercise{11.14}{◆}{}{Let \(f\;{:}\;K → K^{\prime}\) be an order-preserving map between
+partially ordered sets.
+
+(a) Show that \(U ↦ f^{-1}(U)\) maps Up\((K^{\prime})\) to Up\((K)\) and
+preserves all unions and intersections.
+
+(b) Show that it also preserves \(⇒\) if \(f\) has the \emph{lifting
+property}: whenever \(f(k) ≤ l^{\prime}\), there is \(l ≥ k\) with
+\(f(l) = l^{\prime}\).
+
+(c) Give an order-preserving \(f\) for which \(f^{-1}\) does not
+preserve \(¬\). (Compare \xref{it-IV-11.8}{Book IV, Theorem 11.8}.)}
+\exercise{11.15}{★}{}{Prove Glivenko's theorem (\xref{it-VI-9.7}{Theorem 9.7}): for a
+propositional formula \(φ\), if \(⊢ φ\) then \(⊢_{i} ¬¬φ\). Use the
+Boolean algebra \(\operatorname{Reg}(L(∅))\) of
+\xref{it-VI-11.13}{Proposition 11.13}.}
+
+\hinthead
+
+\hint{11.10}{Show first that the distributive law extends to finite joins,
+\(a ∧ (c_{1} ∨ \cdots ∨ c_{n}) = (a ∧ c_{1}) ∨ \cdots ∨ (a ∧ c_{n})\).}
+\hint{11.11}{Expand \((a ∨ b) ∧ (a ∨ c)\) with \xref{it-VI-11.2}{Proposition 11.2}
+(e), twice.}
+\hint{11.12}{The map \(x ↦ a ∧ x\) is a left adjoint. To show \(a ∧ ⋁_{i}b_{i} ≤ d\)
+for \(d = ⋁_{i}(a ∧ b_{i})\), transpose: show each \(b_{i} ≤ a ⇒ d\).}
+\hint{11.13}{\xref{ex-IV-11.2}{Book IV, exercise 11.2} computes \(¬U\) and \(¬¬U\).}
+\hint{11.14}{For (b), to show \(f^{-1}(U) ⇒ f^{-1}(V) ⊆ f^{-1}(U ⇒ V)\), use the
+lifting property to turn a node \(l^{\prime} ≥ f(k)\) into a node
+\(l ≥ k\).}
+\hint{11.15}{Apply \xref{it-VI-11.8}{Theorem 11.8} to the Boolean algebra
+\(\operatorname{Reg}(L(∅))\) with the valuation \(p ↦ ¬¬[p]\), and use
+\xref{it-VI-11.13}{Proposition 11.13} (c) and
+\xref{it-VI-11.12}{Theorem 11.12}.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  \(⊢_{i}¬¬(φ → ψ) ↔ (¬¬φ → ¬¬ψ)\), and RAA, excluded middle and double
+  negation elimination are equivalent additions to intuitionistic logic
+  (\xref{it-VI-9.4}{Proposition 9.4} (c) and
+  \xref{it-VI-9.8}{Proposition 9.8}).
+\item
+  Soundness of Kripke semantics, with the cases \({→}\mathrm{I}\),
+  \({∨}\mathrm{E}\) and \({∀}\mathrm{I}\) in full
+  (\xref{it-VI-10.7}{Theorem 10.7}).
+\item
+  Counter-models for \(p ∨ ¬p\), \(¬¬p → p\), \((p → q) ∨ (q → p)\) and
+  \(¬∀x\,P(x) → ∃x\,¬P(x)\) (\xref{it-VI-10.8}{Proposition 10.8}).
+\item
+  The disjunction property for propositional logic, from completeness
+  and \xref{it-VI-10.9}{Lemma 10.9} (\xref{it-VI-10.13}{Theorem 10.13}).
+\item
+  The Lindenbaum--Tarski algebra is a Heyting algebra, and
+  intuitionistic propositional logic is complete for Heyting algebras
+  (\xref{it-VI-11.12}{Theorem 11.12}).
+\item
+  The regular elements of a Heyting algebra form a Boolean algebra, and
+  \(¬¬\) preserves \(∧\) and \(⇒\)
+  (\xref{it-VI-11.13}{Proposition 11.13}).
+\end{enumerate}}

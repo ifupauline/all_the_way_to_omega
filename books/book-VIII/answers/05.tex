@@ -1,0 +1,178 @@
+\answerhead{sec-\bookid-5}{5}{Grothendieck topologies and the Zariski site}
+
+\answer{5.1}{}{(i) The maximal sieve on \(U\) contains \(U\).
+
+(ii) Let \(S\) cover \(U\) and \(V ⊆ U\). The members of \(S\) contained
+in \(V\) include \(V ∩ W\) for each \(W ∈ S\), and the union of these is
+\(V ∩ U = V\).
+
+(iii) Let \(S\) cover \(U\), and for each \(W ∈ S\) let the members of
+\(R\) contained in \(W\) cover \(W\). Then every point of \(U\) lies in
+some \(W ∈ S\), hence in some member of \(R\). ∎}
+\answer{5.2}{}{\emph{Trivial:}
+
+(i) is clear;
+
+(ii) \(h^{*}(t_{C}) = t_{D}\);
+
+(iii) the only \(S\) is \(t_{C}\), and it contains \(1_{C}\), so
+\(R = (1_{C})^{*}(R)\) is maximal.
+
+\emph{All sieves:} nothing to check. \emph{Empty sieve:} every sieve on
+\(C\) contains \(∅\), so it covers by
+\xref{it-VIII-5.7}{Proposition 5.7} (a). ∎}
+\answer{5.3}{}{Write \(J\) for the intersection.
+
+(i) \(t_{C}\) is in every \(J_{α}(C)\).
+
+(ii) If \(S ∈ J(C)\), then \(h^{*}(S)\) is in every \(J_{α}(D)\).
+
+(iii) If \(S ∈ J(C)\) and \(h^{*}(R) ∈ J(D)\) for all \(h ∈ S\), the
+hypotheses hold for each \(J_{α}\), so \(R ∈ J_{α}(C)\) for all \(α\).
+The smallest topology in which given sieves cover is the intersection of
+all topologies in which they cover; there is at least one, in which all
+sieves cover. ∎}
+\answer{5.4}{}{If \(f\;{:}\;D → C\) is in \(S\), then \(f^{*}(S) = t_{D}\) covers
+\(D\). If \(f^{*}(S)\) covers \(D\) and \(g\;{:}\;E → D\), then
+\((f ∘ g)^{*}(S) = g^{*}(f^{*}(S))\) covers \(E\) by (ii). For the last
+one, let \(g ∈ f^{*}(S)\). Then \(f ∘ g ∈ S\), so \(R\) covers
+\(f ∘ g\), that is \(g^{*}(f^{*}(R)) = (f ∘ g)^{*}(R)\) covers. This
+holds for all \(g\) in the covering sieve \(f^{*}(S)\), so \(f^{*}(R)\)
+covers \(D\) by (iii). ∎}
+\answer{5.5}{}{\(A[a^{-1}]\) is zero if and only if \(1/1 = 0/1\), that is
+\(a^{t} = 0\) for some \(t\): \(a\) is nilpotent. A nilpotent element
+lies in every prime ideal, so \(D(a)\) is empty: a nilpotent function is
+zero at every point, even when it is not the zero element. ∎}
+\answer{5.6}{}{\(1 = x + (1 − x)\). The ideal (x) of \(k[x]\) consists of the
+polynomials with constant term 0, so it does not contain 1, and
+inverting \(x\) alone is not a basic cover; it does not generate a
+covering sieve either, by \xref{ex-VIII-5.14}{exercise 5.14}. The two
+pieces are the line without the point 0 and the line without the point
+1. The overlap is \(k[x]\) with \(x\) and \(1 − x\) inverted, the
+functions on the line without 0 and 1.}
+\answer{5.7}{}{By the pushout square in the proof of \xref{it-VIII-5.6}{Theorem 5.6} it
+is \((ℤ/6)[2^{-1}]\). There \(2 · 3 = 0\) and 2 is invertible, so
+\(3 = 0\). The ring \(ℤ/3\) is a quotient of \(ℤ/6\) in which 2 is
+invertible, and any homomorphism from \(ℤ/6\) that inverts 2 sends 3 to
+0. So the pushout is \(ℤ/3\).}
+\answer{5.8}{}{(a) Yes: every string \(r\) has the extension \(r101\).
+
+(b) Yes: extend \(r\) by enough 1s.
+
+(c) Yes: the set contains every string with at least one 0, and every
+string can be extended by 0.}
+\answer{5.9}{Each axiom relates \(J(1)\) to \(J(0)\) through the single non-identity
+arrow; go through the two cases for \(J(0)\).}{Write \(0 → 1\) for the arrow. The sieves on 0 are \(∅\) and \(t_{0}\);
+those on 1 are \(∅\), \(S = \{0 → 1\}\) and \(t_{1}\). Pulling back
+along \(0 → 1\) sends \(∅\) to \(∅\), and \(S\) and \(t_{1}\) to
+\(t_{0}\). \(J(0)\) contains \(t_{0}\) and \(J(1)\) contains \(t_{1}\).
+
+\emph{If \(∅\) does not cover 0:} by stability \(∅\) does not cover 1.
+Then \(J(1)\) is \(\{t_{1}\}\) or \(\{S, t_{1}\}\). Both work: for (iii)
+with \(S\) covering, \(R\) must satisfy \(R ∩ \{0 → 1\} ≠ ∅\), so
+\(R ⊇ S\).
+
+\emph{If \(∅\) covers 0:} if \(S\) covers 1, then \(∅\) covers 1 by
+(iii), since the pullback of \(∅\) along the only arrow of \(S\) is
+\(∅ ∈ J(0)\). So \(J(1)\) is \(\{t_{1}\}\) or \(\{∅, S, t_{1}\}\) (by
+\xref{it-VIII-5.7}{Proposition 5.7} (a), \(J(1)\) cannot contain \(∅\)
+without \(S\)). Both work. So there are four topologies. ∎}
+\answer{5.10}{Write stability with meets; it is the distributive law for elements
+below the join.}{\((\mathrm{i}')\) holds because the only isomorphisms are identities.
+\((\mathrm{iii}')\) holds in every complete lattice: if
+\(a_{i} = ⋁_{j}b_{ij}\) and \(c = ⋁a_{i}\), then \(c\) is the join of
+all \(b_{ij}\). The pullback of \(a_{i} ≤ c\) along \(b ≤ c\) is
+\(b ∧ a_{i}\). So \((\mathrm{ii}')\) says: if \(⋁a_{i} = c\) and
+\(b ≤ c\), then \(⋁(b ∧ a_{i}) = b\).
+
+\emph{If the law holds}, \(⋁(b ∧ a_{i}) = b ∧ c = b\).
+
+\emph{If \((\mathrm{ii}')\) holds}, let \(b\) and \((a_{i})\) be
+arbitrary, \(c = ⋁a_{i}\) and \(b^{\prime} = b ∧ c ≤ c\). Then
+\(b ∧ c = b^{\prime} = ⋁(b^{\prime} ∧ a_{i}) = ⋁(b ∧ a_{i})\), since
+\(a_{i} ≤ c\). A complete lattice with this law is a frame, and a frame
+is a complete Heyting algebra
+(\xref{ex-IV-11.14}{Book IV, exercise 11.14}). ∎}
+\answer{5.11}{``No common zero'' fails exactly when there is a common zero, and
+maximal ideals are the points that always exist.}{If a prime ideal \(P\) contains all \(a_{i}\), it contains the ideal
+they generate. Since \(P ≠ A\), \(1 ∉ P\), so 1 is not in that ideal.
+
+Conversely, suppose that 1 is not in \(I = (a_{1}, \ldots, a_{n})\).
+Then \(I\) is a proper ideal, contained in a maximal ideal \(M\)
+(\xref{it-IV-10.9}{Book IV, Theorem 10.9}). \(M\) is prime: let
+\(ab ∈ M\) and \(a ∉ M\). The ideal generated by \(M\) and \(a\) is
+\(A\), so \(1 = m + ca\) with \(m ∈ M\), and \(b = mb + cab ∈ M\). So
+\(M\) is a prime ideal in no \(D(a_{i})\). ∎}
+\answer{5.12}{An étale map has local sections, and a sieve that contains \(f\)
+contains everything that factors through \(f\).}{\emph{Basis.} Homeomorphisms are étale. Pullbacks of étale maps are
+étale (\xref{ex-VII-28.9}{Book VII, exercise 28.9}), and they still
+cover: a point \(d ∈ D\) with \(g(d) = f_{i}(y)\) is the image of
+\((d, y)\). Composites of local homeomorphisms are local homeomorphisms,
+and the images still cover.
+
+\emph{Same topology.} An open cover is a jointly surjective étale
+family. So every open-cover sieve is a covering sieve for the étale
+basis. Conversely, let \(\{f_{i}\}\) be an étale family that covers
+\(X\), \(S\) the sieve it generates and \(x ∈ X\). Choose \(i\) and
+\(y\) with \(f_{i}(y) = x\), and an open \(N ∋ y\) that \(f_{i}\) maps
+homeomorphically onto an open \(V ∋ x\). The inverse gives a continuous
+map \(V → Y_{i}\) whose composite with \(f_{i}\) is the inclusion
+\(V → X\). So this inclusion is in \(S\). These sets \(V\), one for each
+\(x\), cover \(X\), so \(S\) contains an open cover. ∎}
+\answer{5.13}{In \xref{it-VIII-5.3}{Proposition 5.3} the pullback was used only
+through the fact that \(g ∘ p_{i}\) factors through \(f_{i}\).}{(i) \(t_{C}\) contains \(\{1_{C}\}\).
+
+(ii) Let \(S\) contain \(\{f_{i}\} ∈ K(C)\) and \(g\;{:}\;D → C\). Take
+\(\{h_{j}\}\) as in \((\mathrm{ii}'')\). Then \(g ∘ h_{j}\) factors
+through some \(f_{i} ∈ S\), so \(g ∘ h_{j} ∈ S\) and
+\(h_{j} ∈ g^{*}(S)\). So \(g^{*}(S)\) contains a family in \(K(D)\).
+
+(iii) The proof of \xref{it-VIII-5.3}{Proposition 5.3} used only
+\((\mathrm{iii}')\). ∎}
+\answer{5.14}{Translate ``\(D(b) ⊆ D(a)\)'' into algebra: a becomes invertible once
+\(b\) is, so a power of \(b\) is a multiple of \(a\).}{\emph{If.} If the ideal generated by \(E\) is \(A\), then
+\(1 = ∑d_{i}a_{i}\) for finitely many \(a_{i} ∈ E\). The corresponding
+finite family is a basic cover contained in the sieve.
+
+\emph{Only if.} Suppose the sieve contains the basic cover given by
+\(b_{1}\), \(\ldots\), \(b_{n}\) with \(1 ∈ (b_{1}, \ldots, b_{n})\).
+(This says for the opposite category that each \(A → A[b_{j}^{-1}]\)
+factors through \(A → A[a^{-1}]\) for some \(a ∈ E\).) Then \(a\) is
+invertible in \(A[b_{j}^{-1}]\): \(1 = a·(c/b_{j}^{r})\) for some
+\(c ∈ A\). So \(b_{j}^{t}\,(b_{j}^{r} − ac) = 0\) for some \(t\), and a
+power of \(b_{j}\) is a multiple of \(a\).
+
+So for some \(m\), all \(b_{j}^{m}\) lie in the ideal generated by
+\(E\). By step 4 of the walkthrough, 1 lies in the ideal generated by
+the \(b_{j}^{m}\), hence in the ideal generated by \(E\). The finite
+cover was found in the first part. ∎}
+\answer{5.15}{An open surjection covers for the old topology only if it has continuous
+local sections; look for an open map that is not a local homeomorphism
+at some point.}{\emph{Basis.} Homeomorphisms are open and surjective. Composites of open
+maps are open, and images still cover.
+
+\emph{Pullback.} Let \(f\;{:}\;Y → X\) be open and \(g\;{:}\;D → X\)
+continuous. The projection \(p\;{:}\;D ×_{X} Y → D\) is open: for
+\(A ⊆ D\) and \(B ⊆ Y\) open,
+\(p((A × B) ∩ (D ×_{X} Y)) = \{d ∈ A\;{:}\;g(d) ∈ f(B)\} = A ∩ g^{-1}(f(B))\),
+which is open, and \(p\) commutes with unions. The projections still
+cover, as in \xref{ex-VIII-5.12}{exercise 5.12}.
+
+\emph{Larger.} Inclusions of open sets are open maps, so every open
+cover is an open surjective family.
+
+\emph{Strictly larger.} The map \(q\;{:}\;ℂ → ℂ\), \(z ↦ z^{2}\), is
+surjective. It is open: near a point \(z ≠ 0\) it is a local
+homeomorphism, and it maps the disc \(| z| < r\) onto the disc
+\(| z| < r^{2}\). So \(\{q\}\) is an open surjective family. Suppose the
+sieve it generates covered \(ℂ\) for open covers. Then it would contain
+the inclusion of some open \(V ∋ 0\), so there would be a continuous
+\(s\;{:}\;V → ℂ\) with \(s(z)^{2} = z\).
+
+Choose \(r > 0\) with the circle \(| z| = r^{2}\) in \(V\). For
+\(t ∈ [0, 1]\) let \(z(t) = r\)(cos \(πt + i\) sin \(πt\)), so that
+\(z(t)^{2}\) runs once around that circle. Then
+\(u(t) = s(z(t)^{2})/z(t)\) is continuous with \(u(t)^{2} = 1\). So
+\(u\) is constant, because \([0, 1]\) is connected. But
+\(z(0)^{2} = z(1)^{2} = r^{2}\), while \(z(0) = r\) and \(z(1) = {−}r\).
+So \(u(1) = {−}u(0)\), a contradiction. ∎}

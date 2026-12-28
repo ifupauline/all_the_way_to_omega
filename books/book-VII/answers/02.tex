@@ -1,0 +1,126 @@
+\answerhead{sec-\bookid-2}{2}{Subobjects and the subobject classifier}
+
+\answer{2.1}{}{\(f = f ∘ 1_{a}\), so \(f ⊆ f\). If \(f = g ∘ h\) and
+\(g = k ∘ h^{\prime}\), then \(f = k ∘ (h^{\prime} ∘ h)\), so \(f ⊆ k\).
+∎}
+\answer{2.2}{}{If \(h ∘ x = h ∘ y\), then \(f ∘ x = g ∘ h ∘ x = g ∘ h ∘ y = f ∘ y\), so
+\(x = y\) since \(f\) is monic. If also \(f = g ∘ h^{\prime}\), then
+\(g ∘ h = g ∘ h^{\prime}\), so \(h = h^{\prime}\) since \(g\) is monic.
+∎}
+\answer{2.3}{}{\(f = g ∘ h = f ∘ k ∘ h\), so \(k ∘ h = 1\) because \(f\) is monic;
+\(g = f ∘ k = g ∘ h ∘ k\), so \(h ∘ k = 1\) because \(g\) is monic. ∎}
+\answer{2.4}{}{A monic into \(D\) is an injection \(f\;{:}\;A → D\), and \(f ≃\) the
+inclusion of its image \(f(A)\), the iso being \(f\) viewed as a
+bijection \(A → f(A)\). For two subsets, the inclusion of \(A\) factors
+through the inclusion of \(B\) exactly when \(A ⊆ B\); and two different
+subsets are not \(≃\), since an iso over \(D\) between inclusions would
+have to be the identity. So \([f] ↦ f(A)\) is an order isomorphism
+\(\operatorname{Sub}(D) → 𝒫(D)\). ∎}
+\answer{2.5}{}{Monics are the injective homomorphisms, and such an \(f\;{:}\;H → G\) is
+\(≃\) the inclusion of the subgroup \(f(H)\). As in
+\xref{ex-VII-2.4}{exercise 2.4}, different subgroups give different
+subobjects. So \(\operatorname{Sub}(G)\) is in bijection with the
+subgroups of \(G\). ∎}
+\answer{2.6}{}{The square with sides \(1_{d}\), \({!}_{d}\), true and
+\(\operatorname{true}_{d}\) commutes, and if
+\({\operatorname{true}_{d}} ∘ s = {\operatorname{true}} ∘ t\), then
+\(s\) factors through \(1_{d}\) as \(s\) itself, uniquely. So it is a
+pullback, and the character of \(1_{d}\) is \(\operatorname{true}_{d}\).
+∎}
+\answer{2.7}{}{\({\operatorname{true}_{b}} ∘ f = {\operatorname{true}} ∘ {!}_{b} ∘ f = {\operatorname{true}} ∘ {!}_{a}\),
+because \({!}_{b} ∘ f\) and \({!}_{a}\) are both arrows \(a → 1\). ∎}
+\answer{2.8}{}{\((A, ∅)\) has character (constant 1 on \(A\), constant 0 on \(B\)). The
+subobject \((A, B)\) of itself has character (constant 1, constant 1)
+\(= \operatorname{true}\) on both components, which is
+\(\operatorname{true}_{d}\) for \(d = (A, B)\), in line with
+\xref{ex-VII-2.6}{exercise 2.6}.}
+\answer{2.9}{``\(f\) is everything'' should mean ``\(f\) is the same subobject as
+\(1_{d}\)'', and \xref{it-VII-2.7}{Theorem 2.7} (a) translates that into
+characters.}{If \(1_{Ω} ∘ s = {\operatorname{true}} ∘ t\) with \(t\;{:}\;z → 1\),
+then \(s = {\operatorname{true}} ∘ t\) factors through true, via \(t\),
+uniquely since there is one arrow \(z → 1\). So the square with sides
+\(1_{1}\), true, true and \(1_{Ω}\) is a pullback, and \(χ\) of true is
+\(1_{Ω}\).
+
+For the second part: \(χ_{f} = {\operatorname{true}_{d}} = χ\) of
+\(1_{d}\) (\xref{ex-VII-2.6}{exercise 2.6}) if and only if \(f ≃ 1_{d}\)
+(\xref{it-VII-2.7}{Theorem 2.7} (a)), that is \(f = 1_{d} ∘ h\) with
+\(h\) an iso, that is \(f\) is an iso. ∎}
+\answer{2.10}{}{If \(x = f ∘ k\), then
+\(χ_{f} ∘ x = χ_{f} ∘ f ∘ k = {\operatorname{true}} ∘ {!}_{a} ∘ k = \operatorname{true}\),
+since \({!}_{a} ∘ k\) is the only arrow \(1 → 1\). Conversely, if
+\(χ_{f} ∘ x = {\operatorname{true}} = {\operatorname{true}} ∘ 1_{1}\),
+then \(x\) and \(1_{1}\) form a commuting square over the pullback
+square of \(f\), so \(x\) factors through \(f\). ∎}
+\answer{2.11}{}{If \(x = f ∘ k\) and \(f = g ∘ h\), then \(x = g ∘ (h ∘ k)\). In
+\(\mathbf{Set}^{2}\), \((∅, \{0\})\) has no elements at all
+(\xref{ex-VII-1.1}{exercise 1.1}), so both of its subobjects \((∅, ∅)\)
+and \((∅, \{0\})\) have no members; they are different, since they are
+not even isomorphic. ∎}
+\answer{2.12}{In \(\mathbf{Set}\) the pullback of \(B ⊆ D\) along \(A ⊆ D\) is
+\(A ∩ B ⊆ A\), and \(A ⊆ B\) says exactly that \(A ∩ B\) is all of
+\(A\).}{Let \(g^{\prime}\;{:}\;c → a\) and \(g^{\prime\prime}\;{:}\;c → b\) form
+a pullback of \(g\;{:}\;b ↣ d\) along \(f\;{:}\;a ↣ d\), so
+\(f ∘ g^{\prime} = g ∘ g^{\prime\prime}\). If \(g^{\prime}\) is an iso,
+then \(f = g ∘ g^{\prime\prime} ∘ g^{\prime -1}\), so \(f ⊆ g\).
+
+Conversely, if \(f = g ∘ h\), then \(1_{a}\) and \(h\) form a commuting
+square \((f ∘ 1_{a} = g ∘ h)\), so \(1_{a} = g^{\prime} ∘ k\) for some
+\(k\). Then \(g^{\prime} ∘ k = 1_{a}\), and
+\(g^{\prime} ∘ k ∘ g^{\prime} = g^{\prime} = g^{\prime} ∘ 1_{c}\), so
+\(k ∘ g^{\prime} = 1_{c}\) because \(g^{\prime}\) is monic
+(\xref{it-VII-1.6}{Proposition 1.6} (d)). So \(g^{\prime}\) is an iso. ∎}
+\answer{2.13}{Count. A classifier makes \(\operatorname{Sub}(p)\) and \(𝒞(p, Ω)\) the
+same size, and posets have very few arrows.}{In a poset every arrow is monic and two parallel arrows are equal, so
+\(\operatorname{Sub}(p)\) is the set \(\{q\;{:}\;q ≤ p\}\) (two elements
+\(q ≤ p\) and \(q^{\prime} ≤ p\) are \(≃\) only if
+\(q ≤ q^{\prime} ≤ q\)), and \(𝒞(p, Ω)\) has at most one element.
+
+If \(Ω\) exists, \(f ↦ χ_{f}\) is injective on \(\operatorname{Sub}(p)\)
+(\xref{it-VII-2.7}{Theorem 2.7} (a); its proof uses only the
+\(Ω\)-axiom, not pullbacks, which \(P\) need not have), so
+\(\operatorname{Sub}(p)\) has at most one element for every \(p\). Take
+\(p = ⊤\), the greatest element: then every element of \(P\) lies below
+\(⊤\), so \(P\) has exactly one element (it is non-empty, since it has
+\(⊤\)). The poset \(\mathbf{2}\) has two elements, so it has no
+subobject classifier. ∎}
+\answer{2.14}{In \(\mathbf{Grp}\) the only element of any group is its identity, so
+``true'' must be the identity element, and inverse images of the
+identity are kernels.}{Suppose (\(Ω\), true) is a subobject classifier in \(\mathbf{Grp}\). The
+terminal group is trivial, so true picks out the identity element of
+\(Ω\). Pullbacks in \(\mathbf{Grp}\) are computed as in
+\(\mathbf{Set}\), so the pullback of true along a homomorphism
+\(χ\;{:}\;G → Ω\) is \(\{g\;{:}\;χ(g) = e\}\), the kernel of \(χ\), a
+normal subgroup.
+
+Then every subgroup of every group would be a normal subgroup. But
+\{\(e\), (1 2)\} is not normal in \(S_{3}\), since (1
+3)\((1\,2)(1\,3) =\) (2 3). ∎}
+\answer{2.15}{In \(\mathbf{Pt}\) the base point is in every subobject, so a classifier
+only has to record ``in \(A\)'' or ``not in \(A\)'' for the other
+points, and two values suffice. The \(Ω\)-axiom alone does not make a
+category look like \(\mathbf{Set}\); \xref{sec-VII-3}{section 3} adds
+cartesian closedness.}{\emph{Monics and pullbacks.} An injective pointed map is monic.
+Conversely, a monic \(f\) is injective: the pointed maps from
+(\(\{0, 1\}\), 0) to the domain correspond to its elements, as maps
+sending 1 anywhere, so the argument of
+\xref{ex-V-12.10}{Book V, exercise 12.10} works. Pullbacks are computed
+as in \(\mathbf{Set}\), with the pair of base points as base point. So
+the subobjects of \((D, d_{0})\) are the subsets \(A ⊆ D\) with
+\(d_{0} ∈ A\). The terminal object is a one-point set \(\{∗\}\).
+
+\emph{The classifier.} Let \(Ω = \{⊤, ⊥\}\) with base point \(⊤\), and
+true : \(\{∗\} → Ω\) the only pointed map. For a pointed map
+\(χ\;{:}\;(D, d_{0}) → Ω\), the pullback of true along \(χ\) is
+\(χ^{-1}(⊤)\), which contains \(d_{0}\). For a subobject \(A ∋ d_{0}\),
+the map \(χ_{A}\) with \(χ_{A}(x) = ⊤\) for \(x ∈ A\) and \(⊥\)
+otherwise is pointed, and its pullback of true is \(A\).
+
+It is the only one: a map with \(χ^{-1}(⊤) = A\) must send the points
+outside \(A\) to \(⊥\). So (\(Ω\), true) is a subobject classifier.
+
+\emph{Not cartesian closed.} The one-point set is both terminal and
+initial (a pointed map from it must send \(∗\) to the base point). If
+\(\mathbf{Pt}\) were cartesian closed, \xref{it-VII-1.7}{Theorem 1.7}
+(c) would make all pointed sets isomorphic; but (\(\{0, 1\}\), 0) is not
+isomorphic to the one-point set. ∎}

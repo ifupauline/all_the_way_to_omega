@@ -1,0 +1,249 @@
+\gdef\seclabel{When needed}\sectionpage{3}{Reading and writing mathematics}{after Houston, chapters 2--4\par\lab{When needed:} if you have not read or written proofs before.}
+
+\head{The question}
+
+How do you read a page of mathematics so that you really understand it?
+And how do you write an argument that somebody else can check?
+
+\head{The idea}
+
+A proof is a text written to convince a sceptical, intelligent reader. A
+chain of symbols with no words is not an argument: the reader cannot
+tell which lines are assumptions, which are consequences, and why.
+
+The most common writing error is to start from what you want to prove
+and manipulate it until you reach something true. That shows the goal
+implies a true statement, which proves nothing about the goal. The fix
+is to reverse the order: start from what is known.
+
+\figIthreeDirection
+
+\head{Rules for reading}
+
+Reading mathematics is slow by design. An hour for a single page of a
+dense text is not unusual.
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Read with a purpose.} Decide what you want from the text
+  before you start.
+\item
+  \textbf{Skim first.} Find the main points and the result the text is
+  leading up to.
+\item
+  \textbf{Ask questions.} Why this definition? Why does the theory hinge
+  on this theorem?
+\item
+  \textbf{Read carefully, pen in hand.} Know the meaning of every word
+  and symbol. Do every calculation the author calls ``straightforward'',
+  and test every claim on an example.
+\item
+  \textbf{Notice what lets you calculate.} Formulas and theorems that
+  compute something are the quickest way into a new subject.
+\item
+  \textbf{Statements first, proofs later} if you wish, but always come
+  back to the proofs.
+\item
+  \textbf{Do the exercises.} If you cannot do them, you do not yet
+  understand the topic.
+\item
+  \textbf{When stuck, do not reread the same page endlessly.} Do an
+  exercise, try another book, or move on and come back later.
+\item
+  \textbf{Reflect and summarise} in your own words: what does this let
+  me do that I could not do before?
+\end{enumerate}
+
+\head{Rules for writing}
+
+\begin{enumerate}
+\tightlist
+\item
+  \textbf{Write in sentences}, with punctuation, even when a sentence
+  ends in a formula.
+\item
+  \textbf{Say what you are doing.} Announce what you will prove, and say
+  when it is proved.
+\item
+  \textbf{Justify assertions} with ``because'', ``since'', ``by Theorem
+  4''.
+\item
+  \textbf{Be explicit about quantifiers:} ``\(f(x) = 5\) for some
+  \(x\)'' or ``for all \(x\)'', never a bare ``\(f(x) = 5\)''.
+\item
+  \textbf{Prefer words to symbols} in running text: ``therefore'', not
+  \(∴\). Never start a sentence with a symbol: ``The set \(X\) is
+  finite'', not ``\(X\) is finite''.
+\item
+  \textbf{Equals means equals.} Both sides are the same object, of the
+  same type. Write \(π ≈ 3.14\), never \(π = 3.14\), and never use \(=\)
+  to mean ``next step''.
+\item
+  \textbf{Use \(⇒\) only between statements}, and read it aloud as
+  ``implies'' to check it.
+\item
+  \textbf{If you write ``if'', write ``then''.}
+\item
+  \textbf{Define every symbol} before using it, and call things by their
+  names: an expression, an equation and a formula are different, and so
+  are \(f\) and \(f(x)\). Replace ``it'' by what you mean.
+\item
+  \textbf{Use connecting words} (hence, so, therefore, since) so the
+  reader can tell assumptions from deductions.
+\item
+  \textbf{Label equations} and refer to the labels instead of drawing
+  arrows. In a chain of equalities, give each reason at the end of its
+  line.
+\item
+  \textbf{Proofread one aspect at a time:} first truth, then spelling
+  and brackets, then flow. Then reread after a pause, asking what can be
+  cut and what needs an example.
+\end{enumerate}
+
+These rules are for the final write-up. While you are exploring a
+problem, break them all. Finding a solution and presenting it are two
+different jobs, and the responsibility for being understood always lies
+with the writer.
+
+\head{Proof, step by step: reading a short proof with the checklist}
+
+\emph{Claim:} for every real number \(x\), if \(x^{2} − 3x + 2 < 0\),
+then \(1 < x < 2\).
+
+\emph{The text's proof:} ``We have \(x^{2} − 3x + 2 = (x − 1)(x − 2)\).
+A product of two real numbers is negative only when one factor is
+positive and the other negative. Since \(x − 1 > x − 2\), we get
+\(x − 1 > 0 > x − 2\), so \(1 < x < 2\).'' ∎
+
+Here is how to read it.
+
+\begin{steps}
+\step{Find the start and the end.}{You cannot follow a proof without knowing where it starts and where it
+must end.}{Find the hypothesis and the conclusion: \(x\) is real with
+\(x^{2} − 3x + 2 < 0\); we must reach \(1 < x < 2\).}
+\step{Do the calculation.}{Reading rule 4: do every calculation yourself.}{Check the factorisation:
+\((x − 1)(x − 2) = x^{2} − 2x − x + 2 = x^{2} − 3x + 2\).}
+\step{Question the sign fact.}{Reading rule 3: a phrase like ``only when'' hides a small argument, and
+you supply it.}{Ask why the sign fact holds. If both factors were \(≥ 0\), or both
+\(≤ 0\), the product would be \(≥ 0\); so a negative product needs one
+factor of each sign.}
+\step{Question the word ``since''.}{The word ``since'' announces a reason, and a reason is there to be
+checked.}{Ask why \(x − 1\) is the positive factor. The difference
+\((x − 1) − (x − 2)\) is \(1 > 0\), so \(x − 1\) is the larger factor,
+and of a positive and a negative number the larger is the positive one.}
+\step{Test on examples.}{Examples show that the statement is not empty and that the hypothesis
+matters.}{For \(x = 1.5\) the hypothesis holds \((2.25 − 4.5 + 2 = {−}0.25 < 0)\)
+and indeed \(1 < 1.5 < 2\). For \(x = 3\) the hypothesis fails
+\((9 − 9 + 2 = 2)\), and the claim says nothing.}
+\step{Summarise and reflect.}{Reading rule 9: a one-line summary and a question about the converse are
+what you will remember.}{In one line: a product of two factors is negative exactly when 0 lies
+strictly between them. Is the converse true? Yes: if \(1 < x < 2\), then
+\(x − 1 > 0 > x − 2\), so the product is negative.}
+\end{steps}
+
+A picture is another way to check a proof. This one shows the whole
+argument at once.
+
+\figIthreeSigns
+
+\head{Example: the same solution, written twice}
+
+\emph{A poor solution:} ``\(x^{2} − 5x + 6 = 0\),
+\((x − 2)(x − 3) = 0\), \(x = 2\), 3.''
+
+\emph{A good one:} ``Suppose \(x\) is a real number with
+\(x^{2} − 5x + 6 = 0\). Factorising gives \((x − 2)(x − 3) = 0\). A
+product of real numbers is zero only if one factor is zero, so \(x = 2\)
+or \(x = 3\). Conversely, both values satisfy the equation. Hence the
+solutions are exactly 2 and 3.''
+
+The second version states the assumption, justifies the key step, checks
+the converse and states the conclusion.
+
+\begin{mistakes}
+\mistake{Starting from the goal.}{``\(x^{2} + 1 ≥ 2x ⇒ (x − 1)^{2} ≥ 0\), which is true'' proves nothing
+(\xref{ex-I-3.2}{exercise 3.2}). Start from what is known and end at the
+goal; or, if every step can be reversed, say so and write \(⇔\).}
+\mistake{Squaring and not checking.}{From \(\sqrt{x} = x − 2\), squaring gives \(x = x^{2} − 4x + 4\), so
+\(x^{2} − 5x + 4 = 0\) and \(x = 1\) or \(x = 4\). But \(x = 1\) gives
+\(\sqrt{1} = 1\), while \(x − 2 = {−}1\). Squaring is only ``\(⇒\)'', so
+substitute every candidate back: only \(x = 4\) is a solution.}
+\mistake{Using \(=\) or \(⇒\) to mean ``and the next step is''.}{Write \(=\) only between equal objects and \(⇒\) only between
+statements; use words otherwise.}
+\mistake{Hiding a step behind ``clearly''.}{If a step is clear, it takes one line to write; if you cannot write that
+line, it was not clear.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+The first proofs in Book II are often only three to five lines, but
+almost every step uses one specific axiom. In
+\xref{sec-II-3}{Book II, section 3}, for example, cancellation
+(\(ab = ac\) implies \(b = c\)) is proved by multiplying by \(a^{-1}\)
+and then using associativity, the inverse axiom and the identity axiom,
+one per step. Writing the reason next to each step, such as ``by
+associativity'', is the best training for that style.
+
+\takeaway{Read actively, and write so that a sceptical classmate could check every
+step.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-3.3}{3.3},
+\xref{ex-\bookid-3.5}{3.5}, \xref{ex-\bookid-3.10}{3.10},
+\xref{ex-\bookid-3.12}{3.12}, \xref{ex-\bookid-3.14}{3.14}.
+
+\exercise{3.1}{}{}{Rewrite in full sentences: ``\(n\) even
+\(⇒ n = 2k ⇒ n^{2} = 4k^{2} ⇒ n^{2}\) even.''}
+\exercise{3.2}{◆}{cf. Houston, ch. 21}{What is wrong with this proof that \(x^{2} + 1 ≥ 2x\)?
+``\(x^{2} + 1 ≥ 2x ⇒ x^{2} − 2x + 1 ≥ 0 ⇒ (x − 1)^{2} ≥ 0\), which is
+true.'' Write a correct version.}
+\exercise{3.3}{}{cf. Houston, ch. 21}{Find the error: ``Let \(a = b\). Then \(a^{2} = ab\), so
+\(a^{2} − b^{2} = ab − b^{2}\), so \((a + b)(a − b) = b(a − b)\), so
+\(a + b = b\), so \(2b = b\), so \(2 = 1\).''}
+\exercise{3.4}{}{}{What is wrong with the line ``\(x^{2} − 1 = (x − 1)(x + 1) = 0 = x = 1\)
+or \({−}1\)''? Rewrite it.}
+\exercise{3.5}{◆}{}{What are the two possible meanings of ``If \(a > 0\), \(b > 0\),
+\(a + b > 0\)''? Rewrite each one unambiguously, and say which is true.}
+\exercise{3.6}{}{}{Write the sentence ``the square of an odd number is odd'' precisely,
+with a variable and its domain.}
+\exercise{3.7}{}{}{A proof says: ``Since \(n\) is odd, \(n^{2} = 4k^{2} + 4k + 1\).'' What
+is missing?}
+\exercise{3.8}{}{}{Which is better, and why?
+
+(a) ``Clearly \(f(x) = 2x + 3\) is injective.''
+
+(b) ``If \(f(a) = f(b)\), then \(2a + 3 = 2b + 3\), so \(a = b\). Hence
+\(f\) is injective.''}
+\exercise{3.9}{}{}{Test the claim ``\(x + 1/x ≥ 2\) for all \(x > 0\)'' on three values:
+one near 0, one equal to 1, one large. What do you notice?}
+\exercise{3.10}{}{}{Write a complete proof that \(x + 1/x ≥ 2\) for all \(x > 0\), following
+the rules above.}
+\exercise{3.11}{◆}{cf. Houston, ch. 21}{A student solves \(\sqrt{2x + 7} = x + 2\) like this: ``Squaring,
+\(2x + 7 = x^{2} + 4x + 4\), so \(x^{2} + 2x − 3 = 0\), so
+\((x + 3)(x − 1) = 0\), so \(x = {−}3\) or \(x = 1\).'' What is wrong?
+Find the correct set of solutions.}
+\exercise{3.12}{◆}{cf. Houston, ch. 21}{What is wrong with this argument? ``\(2 = 4 ⇒ 0 · 2 = 0 · 4 ⇒ 0 = 0\).
+Since \(0 = 0\) is true, \(2 = 4\).'' Which implication cannot be
+reversed?}
+\exercise{3.13}{}{}{Rewrite following the rules of this section, saying what \(x\) is and
+giving the reason: ``\(x > 2 \;\therefore\; x^2 > 4\).''}
+\exercise{3.14}{◆}{}{Find the error in this ``proof'' that the product of two odd integers is
+a perfect square: ``Let \(m\) and \(n\) be odd. Then \(m = 2k + 1\) and
+\(n = 2k + 1\) for some integer \(k\), so \(mn = (2k + 1)^{2}\), a
+perfect square.''}
+\exercise{3.15}{★}{cf. Houston, ch. 5}{Prove that \((a + b)/2 ≥ \sqrt{ab}\) for all positive real numbers \(a\)
+and \(b\), and find when equality holds. Find the proof by working
+backwards, then write it forwards following the rules of this section.}
+
+\hinthead
+
+\hint{3.2}{Which way do the arrows point? Which direction would you need to
+conclude \(x^{2} + 1 ≥ 2x\)?}
+\hint{3.5}{Where could the missing word ``then'' go?}
+\hint{3.11}{Substitute each candidate into the original equation.}
+\hint{3.12}{Can you get from \(0 · 2 = 0 · 4\) back to \(2 = 4\)?}
+\hint{3.14}{Test the claim on two different odd numbers. Then look at the letters.}
+\hint{3.15}{Write \(a = (\sqrt{a})^{2}\) and \(b = (\sqrt{b})^{2}\). What does
+\(a + b − 2\sqrt{ab}\) then look like?}

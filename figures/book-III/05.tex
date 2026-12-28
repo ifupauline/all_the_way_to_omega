@@ -1,0 +1,20 @@
+% Section III.5
+\newcommand{\figIIIfiveGrid}{\drawing{\begin{tikzpicture}[x=1.15cm,y=1.15cm]
+\begin{scope}\clip (-1.3,-.75) rectangle (4.9,2.75);
+\foreach \k in {-4,...,6} {\draw[IIIgrid] ({\k*1.5-.5*4},{\k*.25-4}) -- ({\k*1.5+.5*4},{\k*.25+4}); \draw[IIIgrid] ({\k*.5-1.5*5},{\k-.25*5}) -- ({\k*.5+1.5*5},{\k+.25*5});}\end{scope}
+\draw[gr,dashed,line width=.7pt] (3,.5) -- (3.5,1.5) -- (.5,1);
+\draw[act] (0,0) -- (3,.5); \draw[act,line width=1.3pt] (0,0) -- (1.5,.25); \draw[act,line width=1.3pt] (0,0) -- (.5,1); \draw[go,line width=1.1pt] (0,0) -- (3.5,1.5);
+\node[pt] at (0,0) {}; \node[below=2pt,fill=white,inner sep=1.5pt] at (0,0) {$0$}; \node[below,fill=white,inner sep=1.5pt] at (1.55,.12) {$v_1$}; \node[below,fill=white,inner sep=1.5pt] at (3.1,.38) {$2v_1$}; \node[left=2pt,fill=white,inner sep=1.5pt] at (.45,1.05) {$v_2$}; \node[right=2pt,fill=white,inner sep=1.5pt] at (3.5,1.6) {$v=2v_1+v_2$};
+\end{tikzpicture}}{\lab{A basis is a coordinate system.} The vectors $v_1, v_2$ need not be perpendicular or of length $1$. They draw a grid, and $v$ has the coordinates $(2, 1)$ in it.}}
+
+\newcommand{\figIIIfiveTwoWays}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,b/.style={draw=gr!60,fill=white,minimum width=.62cm,minimum height=.55cm},h/.style={b,draw=ac,fill=ac!12}]
+\foreach \k in {0,1} \node[b] at (.7*\k,0) {}; \foreach \k in {0,1,2} \node[h] at (4.9+.7*\k,0) {}; \foreach \k in {0,1,2,3,4} \node[b] at (9.8+.7*\k,0) {};
+\draw[go] (1.3,0) -- node[above,text=black,font=\small] {add vectors} (4.3,0); \draw[go] (9.25,0) -- node[above,text=black,font=\small] {remove vectors} (6.85,0);
+\node[font=\small] at (.35,-.7) {independent list}; \node[font=\small] at (5.6,-.7) {basis}; \node[font=\small] at (11.2,-.7) {spanning list};
+\end{tikzpicture}}{\lab{Two ways to a basis.} An independent list may be too short, and a spanning list may be too long. A basis lies in between.}}
+
+\newcommand{\figIIIfiveComplements}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \a in {25,60,95,130} \draw[bl,line width=.8pt,dashed] (\a:-1.35) -- (\a:1.6);
+\draw[ac,line width=1.3pt] (-10:-2.4) -- (-10:2.5) node[right,text=black] {$U$}; \node[pt] at (0,0) {};
+\node[right] at (25:1.65) {$W_1$}; \node[above right=-2pt] at (60:1.62) {$W_2$}; \node[above] at (95:1.62) {$W_3$}; \node[above left=-2pt] at (130:1.62) {$W_4$};
+\end{tikzpicture}}{\lab{Many complements.} Each dashed line meets $U$ only in $0$, and together with $U$ it spans the plane. So each one is a complement of $U$, and none is better than the others.}}

@@ -1,0 +1,427 @@
+\gdef\seclabel{Core}\sectionpage{7}{Quotient spaces}{after Munkres, §22\par\lab{You need} \xref{sec-IV-1}{Sections 1} (finer and coarser topologies),
+\xref{sec-IV-3}{3} (open subspaces) and \xref{sec-IV-5}{5} (continuity,
+homeomorphisms); \xref{sec-I-18}{Book I, section 18} (equivalence
+relations); \xref{sec-II-14}{Book II, section 14} (maps out of a
+quotient group)}
+
+\head{The question}
+
+How can we make a new space by gluing together points of an old one?
+Which sets of the new space should be open, and what are the continuous
+maps out of it?
+
+\head{The idea}
+
+A quotient space is a space built by gluing. Take \([0, 1]\) and declare
+\(0 ∼ 1\): the two ends of the segment are glued, and the result looks
+like a circle (\xref{ex-IV-7.8}{exercises 7.8} and
+\xref{ex-IV-7.11}{7.11}).
+
+\figIVsevenCircle
+
+Take the square \([0, 1] × [0, 1]\) and glue each point of the left edge
+to the point at the same height on the right edge, and each point of the
+bottom edge to the point above it on the top edge: the result is a
+torus, the surface of a doughnut, which
+\xref{ex-II-11.10}{Book II, exercise 11.10} met as \(ℝ^{2}/ℤ^{2}\).
+Gluing only the left and right edges would give a cylinder, and gluing
+them after a half-turn a Möbius band.
+
+\figIVsevenSurfaces
+
+Collapse the boundary circle of a disc to a single point, and you get a
+sphere (Munkres, §22, Example 4, where this is stated without proof).
+
+\head{Quotient maps}
+
+\nexttarget{it-\bookid-7.1}\statement{Definition 7.1}{Quotient map}{Munkres, §22}{A surjective map \(p\;{:}\;X → Y\) between spaces is a \emph{quotient
+map} if, for every subset \(U\) of \(Y\), \(U\) is open in \(Y\) if and
+only if \(p^{-1}(U)\) is open in \(X\). Since
+\(p^{-1}(Y ∖ U) = X ∖ p^{-1}(U)\), this is the same as: \(C\) is closed
+in \(Y\) if and only if \(p^{-1}(C)\) is closed in \(X\).}
+
+``If'' is the new part: ``only if'' just says that \(p\) is continuous.
+
+\nexttarget{it-\bookid-7.2}\statement{Definition 7.2}{Saturated set}{}{Let \(p\;{:}\;X → Y\) be surjective. A subset \(C\) of \(X\) is
+\emph{saturated} if \(C = p^{-1}(p(C))\). Equivalently,
+\(C = p^{-1}(B)\) for some \(B ⊆ Y\); or again, whenever \(x ∈ C\) and
+\(p(x^{\prime}) = p(x)\), also \(x^{\prime} ∈ C\). The sets
+\(p^{-1}(\{y\})\) are the \emph{fibres} of \(p\), and a saturated set is
+a union of fibres.}
+
+\nexttarget{it-\bookid-7.3}\statement{Proposition 7.3}{}{}{A continuous surjection \(p\;{:}\;X → Y\) is a quotient map if and only
+if \(p(C)\) is open in \(Y\) for every saturated open set \(C\) of
+\(X\).}
+
+\emph{Proof.} If \(p\) is a quotient map and \(C\) is saturated and
+open, then \(p^{-1}(p(C)) = C\) is open, so \(p(C)\) is open.
+Conversely, let \(U ⊆ Y\) with \(p^{-1}(U)\) open. The set \(p^{-1}(U)\)
+is saturated, and \(p(p^{-1}(U)) = U\) because \(p\) is surjective; so
+\(U\) is open. ∎
+
+\head{Open maps and closed maps}
+
+\nexttarget{it-\bookid-7.4}\statement{Definition 7.4}{Open and closed maps}{}{A map \(f\;{:}\;X → Y\) is \emph{open} if \(f(U)\) is open in \(Y\) for
+every open \(U\) of \(X\), and \emph{closed} if \(f(C)\) is closed in
+\(Y\) for every closed \(C\) of \(X\).}
+
+\nexttarget{it-\bookid-7.5}\statement{Proposition 7.5}{}{}{A continuous surjection that is open, or closed, is a quotient map.}
+
+\emph{Proof.} Let \(p^{-1}(U)\) be open. If \(p\) is open,
+\(U = p(p^{-1}(U))\) is open. If \(p\) is closed,
+\(X ∖ p^{-1}(U) = p^{-1}(Y ∖ U)\) is closed, so its image \(Y ∖ U\) is
+closed, and \(U\) is open. (Both times we used \(p(p^{-1}(B)) = B\),
+which holds because \(p\) is surjective.) ∎
+
+The projection \(π_{1}\;{:}\;ℝ × ℝ → ℝ\) is open but not closed
+(\xref{ex-IV-7.4}{exercise 7.4}). There are quotient maps that are
+neither open nor closed (Munkres, §22, ex. 3).
+
+\nexttarget{it-\bookid-7.6}\statement{Proposition 7.6}{}{}{A composite of two quotient maps is a quotient map
+(\xref{ex-IV-7.3}{exercise 7.3}).}
+
+\head{The quotient topology}
+
+So far \(Y\) was given with its topology. Now we start from a set of
+glued points, and look for the right topology on it.
+
+\nexttarget{it-\bookid-7.7}\statement{Proposition 7.7}{Quotient topology}{}{Let \(X\) be a space, \(A\) a set and \(p\;{:}\;X → A\) a surjective
+function. Then
+
+\display{\mathcal{T}_p = \{\, U \subseteq A : p^{-1}(U) \text{ is open in } X \,\}}
+
+is a topology on \(A\), and it is the only topology on \(A\) for which
+\(p\) is a quotient map. It is called the \emph{quotient topology}
+induced by \(p\).}
+
+\emph{Proof.} \(p^{-1}(∅) = ∅\) and \(p^{-1}(A) = X\) are open.
+Preimages preserve unions and intersections of any family of sets (the
+proof of \xref{it-I-2.6}{Book I, Theorem 2.6} works for families), so
+\(p^{-1}\) of a union of sets of \(𝒯_{p}\) is a union of open sets, and
+\(p^{-1}\) of a finite intersection is a finite intersection of open
+sets. So \(𝒯_{p}\) is a topology. By \xref{it-IV-7.1}{Definition 7.1},
+\(p\) is a quotient map for a topology \(𝒯\) exactly when \(𝒯 = 𝒯_{p}\).
+∎
+
+\nexttarget{it-\bookid-7.8}\statement{Definition 7.8}{Quotient space}{}{Let \(∼\) be an equivalence relation on a space \(X\)
+(\xref{sec-I-18}{Book I, section 18}), \(X/{∼}\) the set of its classes
+\([x]\), and \(p\;{:}\;X → X/{∼}\), \(p(x) = [x]\), the surjection that
+sends each point to its class. The set \(X/{∼}\) with the quotient
+topology induced by \(p\) is the \emph{quotient space} of \(X\) by
+\(∼\), and \(p\) is its \emph{quotient map}. So a set of classes is open
+in \(X/{∼}\) exactly when the union of these classes is open in \(X\).}
+
+The quotient topology is the finest topology on \(X/{∼}\) for which
+\(p\) is continuous (\xref{ex-IV-7.9}{exercise 7.9}): a set of glued
+points is open as soon as the points it contains, taken together in
+\(X\), form an open set. Open sets of \(X\) that are not saturated do
+not count.
+
+In \([0, 1]/(0 ∼ 1)\), the image of \([0, 1/2)\) is not open, because
+its preimage \([0, 1/2) ∪ \{1\}\) is not open in \([0, 1]\): half of the
+glued point is missing.
+
+\figIVsevenSaturated
+
+Equivalence relations on \(X\) and partitions of \(X\) are the same
+thing (\xref{sec-II-11}{Book II, section 11}); Munkres describes
+quotient spaces through partitions. When all points of a subset \(A\)
+are identified with each other and nothing else is identified, we write
+\(X/A\), and call it \(X\) with \(A\) \emph{collapsed to a point}.
+
+\head{Maps out of a quotient}
+
+\nexttarget{it-\bookid-7.9}\statement{Theorem 7.9}{Maps out of a quotient}{Munkres, Theorem 22.2}{Let \(p\;{:}\;X → Y\) be a quotient map, \(Z\) a space, and
+\(g\;{:}\;X → Z\) a function that is constant on each fibre of \(p\):
+\(p(x) = p(x^{\prime})\) implies \(g(x) = g(x^{\prime})\). Then there is
+exactly one function \(f\;{:}\;Y → Z\) with \(f ∘ p = g\). Moreover,
+\(f\) is continuous if and only if \(g\) is continuous, and \(f\) is a
+quotient map if and only if \(g\) is a quotient map.}
+
+\figIVsevenFactor
+
+\xref{it-IV-7.9}{Theorem 7.9} is the reason quotients are useful. To
+define a continuous map out of \(X/{∼}\), define a continuous map out of
+\(X\) and check that it gives equivalent points the same value. This is
+the same check as for functions on cosets in
+\xref{sec-II-14}{Book II, section 14}, and continuity comes for free.
+
+For a quotient space \(X/{∼}\) this says: the continuous maps
+\(X/{{∼}} → Z\) are exactly the maps induced by the continuous maps
+\(X → Z\) that are constant on each class. In symbols, \(f ↦ f ∘ p\) is
+a bijection
+
+\display{\{\text{continuous } f : X/{\sim} \to Z\} \;\longleftrightarrow\; \{\text{continuous } g : X \to Z \text{ with } g(x) = g(x') \text{ whenever } x \sim x'\}}
+
+\xref{it-IV-7.10}{Corollary 7.10} below applies this to the fibres of a
+single map.
+
+\head{Proof, step by step: maps out of a quotient (Theorem 7.9)}
+
+\begin{steps}
+\step{The function \(f\) exists and is unique.}{\(p\) is surjective, so such an \(x\) exists; \(g\) is constant on the
+fibre \(p^{-1}(\{y\})\), so \(f(y)\) does not depend on the choice of
+\(x\). Any \(f\) with \(f ∘ p = g\) must satisfy \(f(p(x)) = g(x)\), so
+it is this one.}{For \(y ∈ Y\), choose \(x\) with \(p(x) = y\) and set \(f(y) = g(x)\).}
+\step{If \(f\) is continuous, so is \(g\).}{A quotient map is continuous, and composites of continuous maps are
+continuous (\xref{it-IV-5.8}{Theorem 5.8} (c)).}{\(g = f ∘ p\).}
+\step{If \(g\) is continuous, so is \(f\).}{This is the ``if'' half of \xref{it-IV-7.1}{Definition 7.1}, the half
+that makes a quotient map more than a continuous map.}{Let \(V\) be open in \(Z\). Then
+\(p^{-1}(f^{-1}(V)) = (f ∘ p)^{-1}(V) = g^{-1}(V)\) is open in \(X\), so
+\(f^{-1}(V)\) is open in \(Y\).}
+\step{If \(f\) is a quotient map, so is \(g\).}{\xref{it-IV-7.6}{Proposition 7.6}.}{\(g = f ∘ p\) is a composite of two quotient maps.}
+\step{If \(g\) is a quotient map, so is \(f\).}{This checks \xref{it-IV-7.1}{Definition 7.1} for \(f\) directly.}{\(f\) is surjective because \(g\) is, and \(f\) is continuous by step 3.
+If \(f^{-1}(V)\) is open in \(Y\), then
+\(g^{-1}(V) = p^{-1}(f^{-1}(V))\) is open in \(X\), because \(p\) is
+continuous; so \(V\) is open in \(Z\), because \(g\) is a quotient map.
+∎}
+\end{steps}
+
+Step 3 is the heart of the theorem: it uses exactly what distinguishes a
+quotient map from an arbitrary continuous surjection, and nothing else.
+
+\head{The induced bijection}
+
+\nexttarget{it-\bookid-7.10}\statement{Corollary 7.10}{The induced bijection}{Munkres, Corollary 22.3}{Let \(g\;{:}\;X → Z\) be a continuous surjection, and let \(∼\) be the
+equivalence relation \(x ∼ x^{\prime}\) if and only if
+\(g(x) = g(x^{\prime})\), whose classes are the fibres of \(g\). Then:
+
+\nopagebreak
+
+(a) \(g\) induces a continuous bijection \(f\;{:}\;X/{{∼}} → Z\) with
+\(f([x]) = g(x)\), and \(f\) is a homeomorphism if and only if \(g\) is
+a quotient map;
+
+(b) if \(Z\) is Hausdorff, so is \(X/{∼}\).}
+
+\emph{Proof.} (a) \(g\) is constant on each class, so
+\xref{it-IV-7.9}{Theorem 7.9} gives a continuous \(f\) with
+\(f ∘ p = g\). It is surjective because \(g\) is, and injective because
+\(f([x]) = f([x^{\prime}])\) means \(g(x) = g(x^{\prime})\), that is,
+\([x] = [x^{\prime}]\).
+
+If \(g\) is a quotient map, so is \(f\), by
+\xref{it-IV-7.9}{Theorem 7.9}. A bijective quotient map is a
+homeomorphism: for \(U\) open in \(X/{∼}\), \(U = f^{-1}(f(U))\) is
+open, so \(f(U)\) is open, and \xref{it-IV-5.6}{Proposition 5.6}
+applies. Conversely, if \(f\) is a homeomorphism, it is a quotient map
+(\(U\) is open exactly when \(f^{-1}(U)\) is), and \(g = f ∘ p\) is a
+quotient map by \xref{it-IV-7.6}{Proposition 7.6}.
+
+(b) Let \([x] ≠ [x^{\prime}]\). Then \(f([x]) ≠ f([x^{\prime}])\), and
+since \(Z\) is Hausdorff there are disjoint open sets \(U ∋ f([x])\) and
+\(V ∋ f([x^{\prime}])\). Then \(f^{-1}(U)\) and \(f^{-1}(V)\) are
+disjoint open sets of \(X/{∼}\) containing \([x]\) and \([x^{\prime}]\).
+∎
+
+Compare the fundamental homomorphism theorem
+(\xref{sec-II-15}{Book II, section 15}): a surjective homomorphism
+\(G → H\) induces an isomorphism \(G/K ≅ H\). Here the induced map is
+always a continuous bijection, but it is a homeomorphism only when \(g\)
+is a quotient map.
+
+Two warnings. A quotient of a Hausdorff space need not be Hausdorff:
+collapse the open interval \((0, 1)\) in \(ℝ\) to a point, and that
+point cannot be separated from 0 (\xref{ex-IV-7.12}{exercise 7.12}). And
+a continuous surjection need not be a quotient map: the bijection \(f\)
+of the Example in \xref{sec-IV-5}{section 5} is continuous but not a
+quotient map (\xref{ex-IV-7.7}{exercise 7.7}).
+
+\head{Example: collapsing the line onto three points}
+
+(cf. Munkres, §22, Example 3.) Let \(p\;{:}\;ℝ → A = \{a, b, c\}\) send
+every \(x > 0\) to \(a\), every \(x < 0\) to \(b\), and 0 to \(c\). The
+quotient topology consists of the sets \(U ⊆ A\) with \(p^{-1}(U)\)
+open:
+
+\nopagebreak
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}lll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} \(U\)} & \leavevmode{\sffamily\bfseries\color{ac} \(p^{-1}(U)\)} & \leavevmode{\sffamily\bfseries\color{ac} open?} \\\midrule
+\(\{a\}\) & \((0, ∞)\) & yes \\
+\(\{b\}\) & \(({−}∞, 0)\) & yes \\
+\(\{a, b\}\) & \(ℝ ∖ \{0\}\) & yes \\
+\(\{c\}\) & \(\{0\}\) & no \\
+\(\{a, c\}\) & \([0, ∞)\) & no \\
+\(\{b, c\}\) & \(({−}∞, 0]\) & no \\
+\bottomrule\end{tabular}}\par\vspace{8pt}
+
+together with \(∅\) and \(A\). So the open sets are \(∅\), \(\{a\}\),
+\(\{b\}\), \(\{a, b\}\) and \(A\).
+
+\figIVsevenThree
+
+\emph{\(A\) is not Hausdorff.} The only open set containing \(c\) is
+\(A\) itself, so \(c\) cannot be separated from \(a\). The subspace
+\(\{a, c\}\) has the open sets \(∅\), \(\{a\}\) and \(\{a, c\}\): it is
+the Sierpiński space, with \(a\) as the open point 1 and \(c\) as 0.
+Gluing the line has produced the space of truth values of
+\xref{sec-IV-11}{section 11}.
+
+\emph{Every continuous map \(A → ℝ\) is constant.} By
+\xref{it-IV-7.9}{Theorem 7.9}, a continuous \(f\;{:}\;A → ℝ\) is the
+same as a continuous \(g = f ∘ p\;{:}\;ℝ → ℝ\) that is constant on
+\((0, ∞)\), constant on \(({−}∞, 0)\), and arbitrary at 0. Since
+\(1/n → 0\), \xref{it-IV-6.14}{Theorem 6.14} (a) gives
+\(g(1/n) → g(0)\); but \(g(1/n) = f(a)\) for every \(n\), so
+\(f(a) = f(c)\) by uniqueness of limits (\xref{it-IV-4.14}{Theorem 4.14}
+(b)).
+
+In the same way \(g({−}1/n) → g(0)\) gives \(f(b) = f(c)\). So \(f\) is
+constant. Conversely, constant maps are continuous. Continuous real
+functions cannot tell the three points apart, although the points are
+different and \(A\) has five open sets.
+
+\head{In practice: periodic boundary conditions}
+
+A computer simulation of a liquid can follow only some thousands of
+molecules. Walls around them would distort the result, so simulation
+programs use \emph{periodic boundary conditions}: the molecules live in
+a box \([0, L) × [0, L) × [0, L)\), and a molecule that leaves through
+one face comes back through the opposite face.
+
+\figIVsevenPeriodic
+
+Mathematically, the molecules live in the quotient \(ℝ^{3}/{∼}\), where
+\(x ∼ y\) when every coordinate of \(x − y\) is a multiple of \(L\): a
+three-dimensional torus. Positions are stored as representatives in the
+box, and the distance between two molecules is computed as the shortest
+distance between their classes (the ``minimum image convention'').
+
+A molecule crossing a face jumps in its stored coordinates, but it moves
+continuously in the quotient, and that is the space the physics happens
+in. The screen of the old arcade game \emph{Asteroids} is the
+two-dimensional version.
+
+\begin{mistakes}
+\mistake{Thinking that every continuous surjection is a quotient map.}{The ``if'' half of \xref{it-IV-7.1}{Definition 7.1} must be checked; the
+bijection of the Example in \xref{sec-IV-5}{section 5} fails it
+(\xref{ex-IV-7.7}{exercise 7.7}).}
+\mistake{Defining a map on \(X/{∼}\) by a formula in a representative without
+checking that equivalent points give the same value.}{\xref{it-IV-7.9}{Theorem 7.9} needs \(g\) constant on classes; this is
+the well-definedness check of \xref{sec-II-14}{Book II, section 14}.}
+\mistake{Assuming that a quotient of a Hausdorff space is Hausdorff.}{It can fail (\xref{ex-IV-7.12}{exercise 7.12});
+\xref{it-IV-7.10}{Corollary 7.10} (b) gives one way to prove it, by
+finding a continuous map into a Hausdorff space that separates the
+classes.}
+\mistake{Thinking that a quotient map sends open sets to open sets.}{It does for saturated open sets (\xref{it-IV-7.3}{Proposition 7.3}), and
+for all open sets only if it is an open map. In \([0, 1]/(0 ∼ 1)\), the
+image of \([0, 1/2)\) is not open.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{it-IV-7.9}{Theorem 7.9} is the definition of a colimit in
+disguise. Let \(R = \{(x, x^{\prime})\;{:}\;x ∼ x^{\prime}\} ⊆ X × X\),
+with its two projections \(R → X\). A continuous map out of \(X/{∼}\) is
+the same as a continuous map out of \(X\) that gives the two ends of
+every pair in \(R\) the same value. In
+\xref{sec-V-13}{Book V, section 13} (colimits), this says that
+\(p\;{:}\;X → X/{∼}\) is the \emph{coequaliser} of the two projections
+in \(\mathbf{Top}\).
+
+\xref{sec-IV-9}{Section 9} proves that the continuous bijection
+\([0, 1]/(0 ∼ 1) → S^{1}\) of \xref{ex-IV-7.8}{exercise 7.8} is a
+homeomorphism, because \([0, 1]\) is compact and \(S^{1}\) is Hausdorff
+(\xref{it-IV-9.5}{Theorem 9.5}). \xref{sec-IV-12}{Section 12} uses the
+map \(ℝ → S^{1}\), \(t ↦\) (cos \(2πt\), sin \(2πt\)), which identifies
+points that differ by an integer, as an example of a local
+homeomorphism.
+
+\takeaway{A quotient space glues points of \(X\) together and gives the result the
+finest topology for which the gluing map is continuous; continuous maps
+out of \(X/{∼}\) are exactly the continuous maps out of \(X\) that are
+constant on the classes.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-7.1}{7.1},
+\xref{ex-\bookid-7.4}{7.4}, \xref{ex-\bookid-7.10}{7.10},
+\xref{ex-\bookid-7.12}{7.12}, \xref{ex-\bookid-7.13}{7.13}.
+
+\exercise{7.1}{}{}{Let \(p\;{:}\;ℝ → \{a, b\}\) send \(x > 0\) to \(a\) and \(x ≤ 0\) to
+\(b\). Find the quotient topology on \(\{a, b\}\). Which space is it?}
+\exercise{7.2}{}{}{Let \(p\;{:}\;ℝ → \{0, 1\}\) send rational numbers to 0 and irrational
+numbers to 1. Find the quotient topology.}
+\exercise{7.3}{}{}{Prove \xref{it-IV-7.6}{Proposition 7.6}: if \(p\;{:}\;X → Y\) and
+\(q\;{:}\;Y → Z\) are quotient maps, so is \(q ∘ p\).}
+\exercise{7.4}{}{cf. Munkres, §22, Example 2}{Show that the projection \(π_{1}\;{:}\;ℝ × ℝ → ℝ\) is an open map, hence
+a quotient map, but not a closed map.}
+\exercise{7.5}{}{}{Show that a bijective quotient map is a homeomorphism.}
+\exercise{7.6}{}{}{On \(ℝ\) let \(x ∼ y\) when \(x − y ∈ ℤ\), and let \(p\;{:}\;ℝ → ℝ/{∼}\)
+be the quotient map. Describe the saturated set \(p^{-1}(p((0, 1/2)))\),
+and show that \(p\) is an open map.}
+\exercise{7.7}{}{}{Show that the continuous bijection \(f\) of the Example in
+\xref{sec-IV-5}{section 5} is not a quotient map.}
+\exercise{7.8}{}{}{On \([0, 1]\) let \(∼\) identify 0 with 1, and nothing else. Assuming
+that cos and sin are continuous, show that \(g(t) =\) (cos \(2πt\), sin
+\(2πt\)) induces a continuous bijection \([0, 1]/{{∼}} → S^{1}\).}
+\exercise{7.9}{}{}{Let \(p\;{:}\;X → A\) be a surjection from a space onto a set. Show that
+the quotient topology \(𝒯_{p}\) contains every topology on \(A\) for
+which \(p\) is continuous.}
+\exercise{7.10}{◆}{cf. Munkres, §22, ex. 2}{Let \(p\;{:}\;X → Y\) be continuous, and suppose there is a continuous
+\(s\;{:}\;Y → X\) with \(p ∘ s\) equal to the identity of \(Y\). Show
+that \(p\) is a quotient map. Deduce that a \emph{retraction}, a
+continuous map \(r\;{:}\;X → A\) onto a subspace \(A\) with \(r(a) = a\)
+for every \(a ∈ A\), is a quotient map.}
+\exercise{7.11}{◆}{}{Let \(Y = [0, 1]/{∼}\) be the space of \xref{ex-IV-7.8}{exercise 7.8}.
+Describe the open sets of \(Y\) in terms of the open sets of \([0, 1]\),
+and prove that \(Y\) is Hausdorff.}
+\exercise{7.12}{◆}{}{Let \(Y = ℝ/(0, 1)\) be \(ℝ\) with the open interval \((0, 1)\)
+collapsed to a point \(⋆\). Show that every open set of \(Y\) containing
+the class of 0 contains \(⋆\), so that \(Y\) is not Hausdorff. Is
+\(\{⋆\}\) closed in \(Y\)?}
+\exercise{7.13}{◆}{cf. Munkres, §22, ex. 4}{On \(ℝ^{2}\) let \((x, y) ∼ (x^{\prime}, y^{\prime})\) when
+\(x + y^{2} = x^{\prime} + y^{\prime 2}\). Show that \(ℝ^{2}/{∼}\) is
+homeomorphic to \(ℝ\).}
+\exercise{7.14}{◆}{cf. Munkres, Theorem 22.1}{Let \(p\;{:}\;X → Y\) be a quotient map and \(A\) a saturated open
+subset of \(X\). Show that the restriction \(q\;{:}\;A → p(A)\) is a
+quotient map.}
+\exercise{7.15}{★}{}{Let \(p\;{:}\;X → Y\) be a continuous surjection, and \(S\) the
+Sierpiński space. Prove that the following are equivalent:
+
+(i) \(p\) is a quotient map;
+
+(ii) for every space \(Z\), a function \(f\;{:}\;Y → Z\) is continuous
+whenever \(f ∘ p\) is continuous;
+
+(iii) a function \(f\;{:}\;Y → S\) is continuous whenever \(f ∘ p\) is
+continuous.}
+
+\hinthead
+
+\hint{7.10}{If \(p^{-1}(U)\) is open, pull it back once more along \(s\).}
+\hint{7.11}{The sets \(p^{-1}(V)\) are the subsets of \([0, 1]\) that contain both 0
+and 1 or neither. For the class of 0 and 1, use a set of the form
+\([0, r) ∪ (1 − r, 1]\).}
+\hint{7.12}{If \(V\) is open and contains the class of 0, then \(p^{-1}(V)\) is open
+in \(ℝ\) and contains 0.}
+\hint{7.13}{Use \(g(x, y) = x + y^{2}\) and \xref{ex-IV-7.10}{exercise 7.10}, then
+\xref{it-IV-7.10}{Corollary 7.10}.}
+\hint{7.14}{Since \(A\) is saturated, \(p^{-1}(V) ⊆ A\) for every \(V ⊆ p(A)\).}
+\hint{7.15}{For (iii) \(⇒\) (i), given \(U\) with \(p^{-1}(U)\) open, consider the
+function \(Y → S\) that is 1 exactly on \(U\).}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  The four forms of continuity are equivalent
+  (\xref{it-IV-5.4}{Theorem 5.4}).
+\item
+  A map into a product is continuous if and only if its components are
+  (\xref{it-IV-5.10}{Theorem 5.10}).
+\item
+  The metrics \(d_{1}\), \(d_{2}\) and \(d_{∞}\) on \(ℝ^{2}\) give the
+  same topology, the product topology (\xref{it-IV-6.7}{Theorem 6.7}).
+\item
+  The sequence lemma, and: in a metric space continuity can be tested
+  with sequences (\xref{it-IV-6.11}{Lemma 6.11} and
+  \xref{it-IV-6.14}{Theorem 6.14}).
+\item
+  Maps out of a quotient (\xref{it-IV-7.9}{Theorem 7.9}).
+\item
+  The induced bijection is a homeomorphism exactly when \(g\) is a
+  quotient map (\xref{it-IV-7.10}{Corollary 7.10}).
+\end{enumerate}}

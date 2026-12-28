@@ -1,0 +1,419 @@
+\gdef\seclabel{Optional}\sectionpage{22}{Formal set theory and toposes}{after Goldblatt, §12.3--12.6\par\lab{You need} \xref{sec-VII-3}{Sections 3} (Set is a topos), \xref{sec-VII-8}{8}
+(well-pointed toposes), \xref{sec-VII-20}{20} (ES and AC) and
+\xref{sec-VII-21}{21} (natural numbers objects);
+\xref{sec-VI-12}{Book VI, section 12} (the axioms of set theory)\par\lab{What you miss:} how a topos and a formal set theory translate into each other.}
+
+\head{The question}
+
+How does a model of set theory give a topos, and how does a topos give a
+model of set theory?
+
+\head{The idea}
+
+Topos theory can serve as a foundation of mathematics instead of set
+theory. From a model of a weak form of Zermelo set theory, the sets and
+functions form a well-pointed topos: \xref{it-VII-22.3}{Theorem 22.3} is
+the precise form of ``\(\mathbf{Set}\) is a topos'', and it shows that
+bounded separation is enough to build it.
+
+From a well-pointed topos one can rebuild a membership relation, by
+placing objects inside ``transitive'' objects, whose elements are
+subsets of the object itself.
+
+With the right extra axioms, the two constructions are inverse. So ``a
+well-pointed topos with a natural numbers object and choice'' and ``a
+model of bounded Zermelo set theory with Infinity, choice and these
+extra axioms'' describe the same thing; the first is Lawvere's
+\emph{elementary theory of the category of sets} (ETCS).
+
+\figVIItwentytwoBridge
+
+The two foundations see sets differently. In ZF a set is a node in a
+tree of membership: \(2 = \{∅, \{∅\}\}\) has members, which have
+members. In a well-pointed topos the elements of an object \(a\) are
+arrows \(1 → a\) with no inner structure at all; a set is a bare
+collection of points, and structure lives in the arrows.
+
+\figVIItwentytwoViews
+
+Osius's transitive set objects translate back: the membership tree
+becomes an arrow \(r\;{:}\;a → Ω^{a}\), which says, for each point,
+which points are its members. Recursion along \(r\) replaces
+\(∈\)-induction.
+
+\head{Bounded set theory}
+
+\xref{sec-VI-12}{Book VI, section 12} states the axioms of ZF and ZFC in
+the first-order language whose only non-logical symbol is \(∈\)
+(\xref{it-VI-12.1}{Book VI, Definitions 12.1} and
+\xref{it-VI-12.2}{12.2}). Here we write \(≈\) for formal equality and
+\(⊃\) for implication, as in \xref{sec-VII-17}{section 17}, and
+\(φ ⟺ ψ\) for \((φ ⊃ ψ) ∧ (ψ ⊃ φ)\), as in
+\xref{sec-VII-19}{section 19}.
+
+\nexttarget{it-\bookid-22.1}\statement{Definition 22.1}{Bounded formula; \(Z_{0}\)}{Goldblatt, §12.3}{A quantifier is \emph{bounded} if it has the form \(∀v\,(v ∈ t ⊃ φ)\) or
+\(∃v\,(v ∈ t ∧ φ)\), with \(t\) a variable different from \(v\); we
+write \(∀v ∈ t\,φ\) and \(∃v ∈ t\,φ\). A formula is \emph{bounded} if
+all its quantifiers are bounded. The theory \emph{\(Z_{0}\)} has the
+axioms
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Extensionality, Null set, Pairs, Unions} and \emph{Power sets},
+  as in \xref{it-VI-12.2}{Book VI, Definition 12.2} (where they are
+  called Extensionality, Empty set, Pairing, Union and Power set);
+\item
+  \emph{Bounded Separation}: for every bounded formula \(φ(y)\),
+  possibly with further free variables (parameters) other than \(z\),
+  \(∀x\,∃z\,∀y\,(y ∈ z ⟺ (y ∈ x ∧ φ(y)))\).
+\end{itemize}}
+
+Further axioms are \emph{Infinity} (Inf), \emph{Choice} (AC),
+\emph{Regularity} (Reg: every non-empty set \(x\) has a member disjoint
+from \(x\); Book VI calls it Foundation) and \emph{Replacement}. ZF
+contains \(Z_{0}\), since Bounded Separation is a special case of
+Separation.
+
+\head{From a model of set theory to a topos}
+
+The objects of \(\mathbf{Set}\) are all sets; a model of \(Z_{0}\) is a
+single set whose elements play the part of sets. We take these elements
+as the objects of a category, and the functions between them, as the
+model sees them, as its arrows.
+
+\nexttarget{it-\bookid-22.2}\statement{Definition 22.2}{The category \(𝒞(𝔄)\)}{Goldblatt, §12.3}{Let \(𝔄 = (A, E)\) be a model of \(Z_{0}\): a non-empty set \(A\) with a
+relation \(E ⊆ A × A\) that interprets \(∈\).
+
+The elements of \(A\) are the \emph{\(𝔄\)-sets}, and the
+\emph{\(𝔄\)-members} of \(a\) are the \(x\) with \(x\,E\,a\). Inside
+\(𝔄\) one forms ordered pairs and products as usual (see the
+walkthrough).
+
+An \emph{\(𝔄\)-function} from \(a\) to \(b\) is a triple \((a, f, b)\)
+of \(𝔄\)-sets such that \(𝔄\) satisfies ``\(f\) is a subset of \(a × b\)
+containing exactly one pair \((u, v)\) for each \(u ∈ a\)''. Composition
+and identities are computed inside \(𝔄\). This gives a category
+\(𝒞(𝔄)\).}
+
+If \(𝔄\) is the universe of all sets, \(𝒞(𝔄)\) is \(\mathbf{Set}\). In
+general \(𝔄\) may be a strange model, and its ``members'' are members
+only in the sense of \(E\).
+
+\nexttarget{it-\bookid-22.3}\statement{Theorem 22.3}{}{Goldblatt, Theorem 12.3.1}{If \(𝔄\) is a model of \(Z_{0}\), then \(𝒞(𝔄)\) is a well-pointed topos.
+If moreover \(𝔄\) satisfies Inf, then \(𝒞(𝔄)\) has a natural numbers
+object; if \(𝔄\) satisfies AC, then \(𝒞(𝔄)\) satisfies AC
+(\xref{sec-VII-20}{section 20}).}
+
+The walkthrough below sketches the proof.
+
+\head{Proof, step by step: a model of $Z_{0}$ gives a well-pointed topos (sketch) (Theorem 22.3)}
+
+We work inside a model \(𝔄\) of \(Z_{0}\) and say ``set'' for \(𝔄\)-set.
+We show that each construction a topos needs exists, using only bounded
+formulas; the universal properties are then checked as in
+\(\mathbf{Set}\), and we omit these checks.
+
+\begin{steps}
+\step{Pairs and products.}{``\(z\) is the pair \((u, v)\)'' can be written with bounded quantifiers
+(\xref{ex-VII-22.9}{exercise 22.9}).}{Pairs gives \(\{u\}\) and \(\{u, v\}\), so the ordered pair
+\((u, v) = \{\{u\}, \{u, v\}\}\) exists. If \(u ∈ A\) and \(v ∈ B\),
+then \((u, v) ∈ 𝒫(𝒫(A ∪ B))\) (\xref{ex-VII-22.3}{exercise 22.3}), so
+\(A × B =\) \{\(z ∈ 𝒫(𝒫(A ∪ B))\;{:}\;∃u ∈ A\,∃v ∈ B\) (\(z\) is the
+pair \((u, v)\))\} exists by Bounded Separation.}
+\step{Functions and composition.}{Every quantifier ranges over a set already built.}{``\(F\) is a function from \(A\) to \(B\)'' is bounded once \(A × B\) is
+given (\xref{ex-VII-22.4}{exercise 22.4}). The composite of
+\((A, F, B)\) and \((B, G, C)\) is
+\{\(z ∈ A × C\;{:}\;∃u ∈ A\,∃v ∈ B\,∃w ∈ C\) (\(z = (u, w)\),
+\((u, v) ∈ F\) and \((v, w) ∈ G\))\}, again by Bounded Separation.}
+\step{Limits.}{``\(F(u) = G(u)\)'' says \(∃v ∈ B\) (\((u, v) ∈ F\) and \((u, v) ∈ G\)),
+a bounded formula.}{The terminal object is \(\{∅\}\), the initial object is \(∅\), and the
+equaliser of \(F\), \(G\;{:}\;A → B\) is
+\(\{u ∈ A\;{:}\;F(u) = G(u)\}\). With products this gives all finite
+limits.}
+\step{Colimits.}{Quantifying over the members of a set that already exists, here
+\(𝒫(B × B)\), is bounded.}{The coproduct is \((A × \{∅\}) ∪ (B × \{\{∅\}\})\). The coequaliser of
+\(F\), \(G\;{:}\;A → B\) is the set of classes of the smallest
+equivalence relation on \(B\) containing all \((F(u), G(u))\); this
+relation is the intersection of all such equivalence relations, cut out
+of \(B × B\) by a formula quantifying over \(𝒫(B × B)\), and the classes
+form a subset of \(𝒫(B)\).}
+\step{Exponentials and \(Ω\).}{This is the construction of \(\mathbf{Set}\)
+(\xref{sec-VII-3}{section 3}), and each set involved is cut out of a
+known one.}{\(B^{A} =\) \{\(F ∈ 𝒫(A × B)\;{:}\;F\) is a function from \(A\) to
+\(B\)\}, with evaluation \(\operatorname{ev}(F, u) = F(u)\). Put
+\(Ω = 2 = \{∅, \{∅\}\}\) and let true : \(1 → Ω\) pick \(\{∅\}\). A
+subset \(X ⊆ A\) has the character \(χ(u) = \{∅\}\) for \(u ∈ X\) and
+\(χ(u) = ∅\) otherwise, which exists by Bounded Separation; it is the
+only character of \(X\), by Extensionality.}
+\step{Well-pointed.}{This is extensionality for functions
+(\xref{ex-VII-22.11}{exercise 22.11}).}{\(\{∅\} ≇ ∅\), since there is no function \(\{∅\} → ∅\), so \(𝒞(𝔄)\) is
+not degenerate. An element \(1 → A\) picks one member of \(A\), and two
+functions that take the same value at every member have the same pairs,
+so they are equal by Extensionality.}
+\step{Infinity and choice.}{Recursion on \(ω\) and choosing sections are carried out inside \(𝔄\),
+as in \xref{sec-VI-12}{Book VI, section 12}.}{If \(𝔄\) satisfies Inf, the set \(ω\) of finite ordinals, with \(0 = ∅\)
+and \(s(n) = n ∪ \{n\}\), is an NNO, by recursion as in
+\(\mathbf{Set}\). If \(𝔄\) satisfies AC, every surjection of \(𝒞(𝔄)\)
+has a section, so ES holds, and AC follows by
+\xref{it-VII-20.9}{Theorem 20.9}, since \(𝒞(𝔄)\) is well-pointed. ∎}
+\end{steps}
+
+\head{Transitive sets}
+
+\nexttarget{it-\bookid-22.4}\statement{Definition 22.4}{Transitive set; transitive closure; TA}{Goldblatt, §12.4}{A set \(A\) is \emph{transitive} if every member of \(A\) is a subset of
+\(A\): \(x ∈ A\) implies \(x ⊆ A\). The \emph{transitive closure}
+$\mathrm{TC}(B)$ of a set \(B\) is the smallest transitive set \(T\)
+with \(B ⊆ T\) (\xref{it-VII-22.8}{Proposition 22.8} shows that it
+exists). The axiom \emph{TA} says: every set is a subset of some
+transitive set.}
+
+\figVIItwentytwoClosure
+
+In ZF, $\mathrm{TC}(B)$ consists of the members of \(B\), the members of
+members, and so on; with Replacement and Infinity it is
+\(B ∪ ⋃B ∪ ⋃⋃B ∪ \cdots\). Without Replacement this union may not exist,
+which is why \(Z_{0}\) needs TA.
+
+\nexttarget{it-\bookid-22.5}\statement{Definition 22.5}{Well-founded; extensional; ATR}{Goldblatt, §12.4 and §12.6}{A relation \(R\) on a set \(X\) is \emph{well-founded} if every
+non-empty \(Y ⊆ X\) has an \(R\)-minimal member, a \(y ∈ Y\) such that
+no \(z ∈ Y\) has \(z\,R\,y\); it is \emph{extensional} if any two
+elements of \(X\) with the same \(R\)-predecessors are equal. The axiom
+\emph{ATR} (transitive representation) says: for every well-founded
+extensional relation \(R\) on a set \(X\) there are a transitive set
+\(T\) and a bijection \(f\;{:}\;X → T\) with \(x\,R\,y\) if and only if
+\(f(x) ∈ f(y)\).}
+
+On a transitive set \(T\), the relation \(∈\) is extensional (by
+Extensionality, since members of members of \(T\) lie in \(T\)), and
+with Reg it is well-founded. ATR says that every well-founded
+extensional relation looks like this. In ZF, ATR is a theorem,
+Mostowski's collapsing lemma, proved with Replacement; over
+$Z_0 + \mathrm{Reg} + \mathrm{TA}$ it is a genuine extra axiom.
+
+\head{From a topos back to sets}
+
+For an arrow \(f\;{:}\;a → b\) of a topos, let
+\(𝒫f\;{:}\;Ω^{a} → Ω^{b}\) be the arrow that takes images along \(f\);
+in \(\mathbf{Set}\), \(𝒫f(C) = f[C] = \{f(y)\;{:}\;y ∈ C\}\).
+
+\nexttarget{it-\bookid-22.6}\statement{Definition 22.6}{Transitive set object; set-object; Osius}{Goldblatt, §12.5}{A \emph{transitive set object} \((tso)\) in a topos \(ℰ\) is an arrow
+\(r\;{:}\;a → Ω^{a}\) that is
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{extensional}: \(r\) is monic, and
+\item
+  \emph{recursive}: for every arrow \(g\;{:}\;Ω^{b} → b\) there is
+  exactly one \(f\;{:}\;a → b\) with \(f = g ∘ 𝒫f ∘ r\).
+\end{itemize}
+
+A \emph{set-object} is a pair \((m, r)\) of a tso \(r\;{:}\;a → Ω^{a}\)
+and a subobject \(m\;{:}\;b ↣ a\).}
+
+\figVIItwentytwoRecursive
+
+In \(\mathbf{Set}\), a transitive set \(A\) gives a tso
+\(r\;{:}\;A → 𝒫(A)\), \(r(x) = x\): each member \(x\) of \(A\) is sent
+to the set of its members, which is a subset of \(A\).
+
+The map \(r\) is injective, and it is recursive:
+\(f(x) = g(\{f(y)\;{:}\;y ∈ x\})\) defines \(f\) by \(∈\)-recursion,
+which uses Regularity (Goldblatt, §12.4). Reading \(x\,R\,y\) as
+``\(x ∈ r(y)\)'', the two conditions on a tso say exactly that \(R\) is
+extensional and well-founded.
+
+A set-object \((m, r)\) stands for ``a subset of a transitive set''.
+
+\nexttarget{it-\bookid-22.7}\statement{Theorem 22.7}{Osius}{Goldblatt, Theorem 12.5.3}{If \(ℰ\) is a well-pointed topos, the set-objects of \(ℰ\), with a
+membership relation defined from the tsos, form a model \(𝔐(ℰ)\) of
+$Z_0 + \mathrm{Reg} + \mathrm{TA}$. If \(ℰ\) has a natural numbers
+object, \(𝔐(ℰ)\) satisfies Inf; if \(ℰ\) satisfies ES, \(𝔐(ℰ)\)
+satisfies AC.}
+
+\head{When the two constructions are inverse}
+
+(Goldblatt, §12.6.) Let
+$Z = Z_0 + \mathrm{Reg} + \mathrm{TA} + \mathrm{ATR}$. Goldblatt shows
+that the constructions \(𝔄 ↦ 𝒞(𝔄)\) and \(ℰ ↦ 𝔐(ℰ)\) are inverse to each
+other, up to isomorphism of models and equivalence of toposes, between
+the models of \(Z\) and the well-pointed toposes in which every object
+is a subobject of the domain of some tso.
+
+He adds that this last condition holds by itself when \(ℰ\) satisfies
+ES, so the models of \(Z + \mathrm{AC}\) correspond to the well-pointed
+toposes that satisfy ES.
+
+We do not prove \xref{it-VII-22.7}{Theorem 22.7} or the equivalence.
+
+\head{The transitive closure exists}
+
+\nexttarget{it-\bookid-22.8}\statement{Proposition 22.8}{Transitive closure}{Goldblatt, §12.4}{Assume $Z_0 + \mathrm{TA}$. For every set \(B\) there is a transitive
+set \(T\) with \(B ⊆ T\) such that \(T ⊆ A^{\prime}\) for every
+transitive set \(A^{\prime}\) with \(B ⊆ A^{\prime}\). This \(T\) is
+unique; it is $\mathrm{TC}(B)$.}
+
+\emph{Proof.} By TA, choose a transitive set \(A\) with \(B ⊆ A\). By
+Power sets and Bounded Separation, let
+
+\display{T = \{\, x \in A : \forall S \in \mathcal{P}(A)\; (S \text{ is transitive and } B \subseteq S \;\supset\; x \in S) \,\}}
+
+The formula is bounded: ``\(S\) is transitive'' is \(∀y ∈ S\,∀w ∈ y\)
+\((w ∈ S)\), and ``\(B ⊆ S\)'' is \(∀y ∈ B\) \((y ∈ S)\). So \(T\) is
+the intersection of all transitive subsets of \(A\) that contain \(B\).
+
+\emph{\(T\) contains \(B\):} every \(y ∈ B\) lies in \(A\) and in every
+such \(S\).
+
+\emph{\(T\) is transitive:} let \(x ∈ T\) and \(w ∈ x\). Then \(w ∈ A\),
+because \(A\) is transitive. For every transitive \(S ⊆ A\) with
+\(B ⊆ S\) we have \(x ∈ S\), hence \(w ∈ S\), as \(S\) is transitive. So
+\(w ∈ T\).
+
+\emph{\(T\) is the smallest:} let \(A^{\prime}\) be transitive with
+\(B ⊆ A^{\prime}\). Then \(S = A ∩ A^{\prime}\) is a subset of \(A\), it
+contains \(B\), and it is transitive: if \(x ∈ S\) and \(w ∈ x\), then
+\(w ∈ A\) and \(w ∈ A^{\prime}\). So \(T ⊆ S ⊆ A^{\prime}\).
+
+\emph{Uniqueness:} two sets with these properties are each contained in
+the other, so they are equal by Extensionality. ∎
+
+\head{Example: two views of the set 2}
+
+In ZF, \(2 = \{0, 1\}\) with \(0 = ∅\) and \(1 = \{0\}\): the element 1
+has the member 0. In a well-pointed topos the object \(1 + 1\) has two
+elements and nothing else; it does not ``know'' that one of them is a
+member of the other. Osius's construction adds this knowledge as an
+arrow. Take \(a = \{0, 1\}\) in \(\mathbf{Set}\) and
+\(r\;{:}\;a → 𝒫(a)\) with \(r(0) = ∅\) and \(r(1) = \{0\}\).
+
+\figVIItwentytwoTwo
+
+\emph{Extensional:} \(r(0) ≠ r(1)\), so \(r\) is monic.
+
+\emph{Recursive:} for \(g\;{:}\;𝒫(b) → b\), the equation
+\(f = g ∘ 𝒫f ∘ r\) says \(f(0) = g(f[∅]) = g(∅)\) and
+\(f(1) = g(f[\{0\}]) = g(\{f(0)\}) = g(\{g(∅)\})\). So \(f\) exists and
+is unique: first \(f(0)\), then \(f(1)\).
+
+So \(r\) is a tso, and it represents the transitive set 2: ``\(0 ∈ 1\)''
+is now the statement \(0 ∈ r(1)\), a fact about an arrow. The set-object
+\((m, r)\) with \(m\) the inclusion of \(\{1\}\) represents the set
+\(\{1\} = \{\{∅\}\}\), a subset of a transitive set that is not itself
+transitive.
+
+\begin{mistakes}
+\mistake{Thinking a topos-theoretic foundation needs all of ZF.}{Bounded Separation suffices to build the topos \(𝒞(𝔄)\)
+(\xref{it-VII-22.3}{Theorem 22.3}), and the matching set theory is
+$Z = Z_0 + \mathrm{Reg} + \mathrm{TA} + \mathrm{ATR}$, which is weaker
+than ZF.}
+\mistake{Thinking well-pointed toposes model only set theory with choice.}{Choice corresponds to ES, an extra axiom; \(𝔐(ℰ)\) satisfies AC when
+\(ℰ\) satisfies ES.}
+\mistake{Confusing the symbol \(∈\) of the theory with membership in the world we
+reason in.}{In a model \(𝔄 = (A, E)\), ``\(x ∈ a\)'' means \(x\,E\,a\); the
+\(𝔄\)-members of a need not be the members of \(a\) as a set, and \(𝔄\)
+may contain ``sets'' that are not sets at all.}
+\mistake{Assuming that the transitive closure exists in \(Z_{0}\).}{Without Replacement the union \(B ∪ ⋃B ∪ ⋃⋃B ∪ \cdots\) need not exist;
+TA is assumed, and \xref{it-VII-22.8}{Proposition 22.8} then gives
+$\mathrm{TC}(B)$.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Lawvere's ETCS takes ``well-pointed topos with a natural numbers object
+and choice'' as the axioms for the category of sets; Mac Lane and
+Moerdijk, chapter VI, compare it with bounded Zermelo set theory. The
+same ideas build a \emph{cumulative hierarchy} inside a topos that is
+not well-pointed, which gives sheaf and realisability models of
+intuitionistic set theory; the sheaves of \xref{sec-VII-24}{section 24},
+with forcing conditions as the site, turn Cohen's forcing
+(\xref{sec-VI-12}{Book VI, section 12}) into topos theory.
+
+\takeaway{Models of bounded Zermelo set theory give well-pointed toposes, and
+well-pointed toposes give back models of set theory through transitive
+set objects; between the models of
+$Z = Z_0 + \mathrm{Reg} + \mathrm{TA} + \mathrm{ATR}$ and the
+well-pointed toposes in which every object lies inside a transitive set
+object, the two constructions are inverse. Topos theory is an
+alternative foundation, equivalent to a weak form of set theory.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-22.7}{22.7},
+\xref{ex-\bookid-22.8}{22.8}, \xref{ex-\bookid-22.9}{22.9},
+\xref{ex-\bookid-22.12}{22.12}, \xref{ex-\bookid-22.13}{22.13}.
+
+\exercise{22.1}{}{}{Write the axiom Pairs as a sentence in the language with \(∈\) and
+\(≈\).}
+\exercise{22.2}{}{}{Show, using Extensionality, that the set \(z\) given by an instance of
+Bounded Separation is unique.}
+\exercise{22.3}{}{}{Show that \((u, v) ∈ 𝒫(𝒫(A ∪ B))\) whenever \(u ∈ A\) and \(v ∈ B\).}
+\exercise{22.4}{}{}{Write ``\(F\) is a function from \(A\) to \(B\)'' as a bounded formula,
+with the set \(A × B\) and the formula ``\(z\) is the pair \((u, v)\)''
+available.}
+\exercise{22.5}{}{}{Work in \(Z_{0}\). Show that \(⋃𝒫(A) = A\) and \(A ⊆ 𝒫(⋃A)\) for every
+set \(A\), and find a set \(A\) with \(A ≠ 𝒫(⋃A)\).}
+\exercise{22.6}{}{}{Show that each finite ordinal \(n = \{0, 1, \ldots, n − 1\}\) is
+transitive, and so is the set \(ω\) of all of them.}
+\exercise{22.7}{}{}{Show that the union and the intersection of two transitive sets are
+transitive.}
+\exercise{22.8}{}{}{Compute the transitive closure of \(\{\{\{∅\}\}\}\).}
+\exercise{22.9}{◆}{}{Write ``\(z\) is the ordered pair \((u, v)\)'' as a bounded formula, and
+deduce that ``\(z ∈ A × B\)'' is bounded in \(z\), \(A\) and \(B\).}
+\exercise{22.10}{◆}{}{Show that in \(Z_{0}\) there is no set of which every set is a member.}
+\exercise{22.11}{◆}{}{Show that \(𝒞(𝔄)\) is well-pointed.}
+\exercise{22.12}{◆}{}{In \(\mathbf{Set}\), show that false : \(1 → Ω\), viewed as
+\(r\;{:}\;1 → 𝒫(1)\) with \(r(∗) = ∅\), is a transitive set object, and
+say which transitive set it represents.}
+\exercise{22.13}{◆}{}{In \(\mathbf{Set}\), let \(a = \{0, 1\}\) and \(r(0) = \{1\}\),
+\(r(1) = \{0\}\). Show that \(r\;{:}\;a → 𝒫(a)\) is monic but not
+recursive.}
+\exercise{22.14}{◆}{}{Show that Regularity implies that no set \(x\) satisfies \(x ∈ x\), and
+that no sets \(x\), \(y\) satisfy \(x ∈ y\) and \(y ∈ x\).}
+\exercise{22.15}{★}{}{Work in ZF. Let \(A\) and \(B\) be transitive sets and \(f\;{:}\;A → B\)
+a bijection with \(x ∈ y\) if and only if \(f(x) ∈ f(y)\). Show that
+\(f\) is the identity and \(A = B\) (cf. Goldblatt, §12.4).}
+
+\hinthead
+
+\hint{22.9}{\(z = \{\{u\}, \{u, v\}\}\) says three things: every member of \(z\) is
+\(\{u\}\) or \(\{u, v\}\), and both occur. Write ``\(w = \{u\}\)'' and
+``\(w = \{u, v\}\)'' with quantifiers bounded by \(w\).}
+\hint{22.10}{Apply Bounded Separation to the formula \({∼}(x ∈ x)\).}
+\hint{22.11}{For non-degeneracy, look for a function from \(\{∅\}\) to \(∅\); for
+extensionality, compare two functions as sets of pairs.}
+\hint{22.12}{The recursion equation reads \(f(∗) = g(f[∅])\).}
+\hint{22.13}{Take \(b = \{0, 1\}\) and a \(g\) that sends each singleton
+\(\{b^{\prime}\}\) to \(b^{\prime}\); count the solutions \(f\).}
+\hint{22.14}{Apply Regularity to \(\{x\}\), and to \(\{x, y\}\).}
+\hint{22.15}{Let \(C\) be the set of \(x ∈ A\) with \(f(x) ≠ x\), and suppose
+\(C ≠ ∅\); take an \(∈\)-minimal member of \(C\) and compute the members
+of its image.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  Diaconescu's theorem: if every epic splits, then every subobject has a
+  complement, with the steps of the walkthrough and the facts about
+  toposes they use (\xref{it-VII-20.10}{Theorem 20.10}).
+\item
+  AC implies NE, ES and bivalence (\xref{it-VII-20.12}{Theorem 20.12}).
+\item
+  A topos satisfies NE if and only if it is bivalent and satisfies SS
+  (\xref{it-VII-20.4}{Theorem 20.4}).
+\item
+  Every topos \(\mathbf{Set}^{𝒞}\) has a natural numbers object, and
+  natural numbers objects are unique up to a unique isomorphism
+  (\xref{it-VII-21.4}{Theorem 21.4} and
+  \xref{it-VII-21.3}{Proposition 21.3}).
+\item
+  Induction: a subobject of \(N\) that contains 0 and is closed under
+  \(s\) is all of \(N\) (\xref{it-VII-21.5}{Theorem 21.5}).
+\item
+  In \(Z_{0} + \mathrm{TA}\), every set has a transitive closure, the
+  smallest transitive set containing it
+  (\xref{it-VII-22.8}{Proposition 22.8}).
+\end{enumerate}}

@@ -1,0 +1,64 @@
+\answerhead{sec-\bookid-5}{5}{Functions}
+
+\answer{5.1}{}{\(2x + 1\): bijective (the inverse is \(y ↦ (y − 1)/2\)). \(x^{2}\):
+neither (\(f({−}1) = f(1)\); \({−}1\) is never reached). \(e^{x}\):
+injective, not surjective (no value \(≤ 0\)). \(x^{3} − x\): surjective
+(it is continuous and takes arbitrarily large positive and negative
+values, so it takes every value) but not injective (0, 1 and \({−}1\)
+all map to 0).}
+\answer{5.2}{}{\(y = ax^{-1}\) holds exactly when \(yx = a\), that is, \(x = y^{-1}a\).
+So every \(y ∈ G\) comes from exactly one \(x\), and \(f\) is a
+bijection. Next, \(f(f(x)) = a(ax^{-1})^{-1} = a(xa^{-1}) = axa^{-1}\).
+So \(f\) is its own inverse exactly when \(axa^{-1} = x\) for all \(x\),
+that is, when \(a\) is in the centre of \(G\). For \(a = e\), \(f\) is
+inversion \(x ↦ x^{-1}\). ∎}
+\answer{5.3}{}{If \(axa^{-1} = aya^{-1}\), cancelling gives \(x = y\). Given \(y\), the
+element \(x =\) $a^{-1}ya$ satisfies \(axa^{-1} = y\). So the map is
+injective and surjective; its inverse is \(x ↦\) $a^{-1}xa$. ∎}
+\answer{5.4}{}{If \(f(x) = f(y)\), then \(g(f(x)) = g(f(y))\), so \(x = y\) because
+\(g ∘ f\) is injective. If \(g ∘ f\) is surjective, every \(z\) is
+\(g(f(x))\) for some \(x\), so \(z\) is a value of \(g\). ∎}
+\answer{5.5}{}{\(n!\) bijections (\(n\) choices for the image of 1, then \(n − 1\) for
+the image of 2, and so on). Injections from 3 elements into 4:
+\(4 × 3 × 2 = 24\).}
+\answer{5.6}{}{\(f(n) = n + 1\), and \(g(n) = n − 1\) for \(n ≥ 1\) with \(g(0) = 0\).
+Then \(g(f(n)) = n\) for all \(n\), but \(f(g(0)) = 1 ≠ 0\).}
+\answer{5.7}{}{If \(f\) is injective, its image has \(| A|\) elements, so it is all of
+\(A\). If \(f\) is surjective but \(f(x) = f(y)\) with \(x ≠ y\), the
+image would have fewer than \(| A|\) elements, which is impossible. ∎}
+\answer{5.8}{}{On \(ℤ_{5}\), \(x ↦ 2x\) is a bijection (its inverse is \(x ↦ 3x\),
+since \(6 = 1\) in \(ℤ_{5}\)). On \(ℤ_{6}\) it is not injective: 0 and 3
+both map to 0.}
+\answer{5.9}{}{Let \(x ∈ A\) and put \(y = f(x)\). The hypothesis, read from left to
+right, gives \(x = g(y)\), so \(g(f(x)) = x\). Let \(y ∈ B\) and put
+\(x = g(y)\). Read from right to left, the hypothesis gives
+\(y = f(x)\), so \(f(g(y)) = y\). Hence
+\(g ∘ f = \operatorname{id}_{A}\) and \(f ∘ g = \operatorname{id}_{B}\):
+\(g\) is an inverse of \(f\), so \(f\) is bijective
+(\xref{it-II-5.4}{Theorem 5.4}) and \(g = f^{-1}\). ∎}
+\answer{5.10}{}{First, \(f(x) ≠ 1\), since \((x + 1)/(x − 1) = 1\) would give
+\(x + 1 = x − 1\); so \(f\) maps \(ℝ ∖ \{1\}\) to itself. Then
+\(f(x) + 1 = 2x/(x − 1)\) and \(f(x) − 1 = 2/(x − 1)\), so
+\(f(f(x)) = (2x/(x − 1))/(2/(x − 1)) = x\). Since
+\(f ∘ f = \operatorname{id}\), \(f\) is its own inverse, hence a
+bijection, and \(f^{-1} = f\).}
+\answer{5.11}{}{\(g(m) = m/2\) if \(m\) is even, and \(g(m) = 0\) (say) if \(m\) is odd.
+Then \(g(f(n)) = g(2n) = n\). It is not unique: the odd numbers can be
+sent anywhere.}
+\answer{5.12}{}{\(g = g ∘ {\operatorname{id}_{B}} = g ∘ (f ∘ h) = (g ∘ f) ∘ h = {\operatorname{id}_{A}} ∘ h = h\).
+So \(g\) is an inverse of \(f\), and \(f\) is bijective by
+\xref{it-II-5.4}{Theorem 5.4}. ∎}
+\answer{5.13}{}{The image \(f(A)\) has at most \(| B| < | A|\) elements, so two elements
+of \(A\) must share an image (pigeonhole principle). ∎}
+\answer{5.14}{}{\(f\) is injective and \(g\) is surjective
+(\xref{ex-II-5.4}{exercise 5.4}). Example: \(A = C = \{1\}\),
+\(B = \{1, 2\}\), \(f(1) = 1\), \(g(1) = g(2) = 1\). Then
+\(g ∘ f = \operatorname{id}\), but \(f\) misses 2 and \(g\) is not
+injective.}
+\answer{5.15}{To build a subset that differs from every \(f(x)\), let it disagree with
+\(f(x)\) at one point you control for each \(x\), namely \(x\) itself.
+This is Cantor's diagonal argument.}{Let \(D = \{x ∈ A\;{:}\;x ∉ f(x)\}\). If \(D = f(d)\) for some
+\(d ∈ A\), then \(d ∈ D ⇔ d ∉ f(d) = D\), a contradiction. So \(D\) is
+not a value of \(f\). ∎
+
+(This is why \(𝒫(ℕ)\) is uncountable.)}

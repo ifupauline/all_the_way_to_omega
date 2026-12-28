@@ -1,0 +1,184 @@
+\gdef\seclabel{Core}\sectionpage{8}{Isomorphism}{after Pinter, chapter 9\par\lab{You need} \xref{sec-II-3}{Sections 3} (inverses, \xref{it-II-3.2}{Theorem 3.2}),
+\xref{sec-II-4}{4} (cyclic groups) and \xref{sec-II-6}{6} (\(S_{A}\),
+the group of all permutations of a set)}
+
+\head{The question}
+
+Two groups can look different and still work in the same way. When
+should we call them the same, and how do we show that they are not?
+
+\head{The idea}
+
+Isomorphic groups are the same group with the elements renamed: an
+isomorphism turns the table of one into the table of the other.
+
+\figIIeightRename
+
+Names of elements never count. What counts is the pattern of the table.
+
+\head{What an isomorphism is}
+
+\nexttarget{it-\bookid-8.1}\statement{Definition 8.1}{Isomorphism}{}{An \emph{isomorphism} from a group \(G_{1}\) to a group \(G_{2}\) is a
+bijection \(f\;{:}\;G_{1} → G_{2}\) such that \(f(ab) = f(a)f(b)\) for
+all \(a\), \(b ∈ G_{1}\). \(G_{1}\) and \(G_{2}\) are \emph{isomorphic},
+written \(G_{1} ≅ G_{2}\), if there is an isomorphism from \(G_{1}\) to
+\(G_{2}\).
+
+\display{f(ab) = f(a)\,f(b) \quad \text{for all } a, b \in G_1 \qquad G_1 \cong G_2 \text{ when an isomorphism exists}}}
+
+\figIIeightSquare
+
+Note that \(f(ab) = f(a)f(b)\) uses each group's own operation; for
+example, \(f(x) = e^{x}\) is an isomorphism from \(⟨ℝ, + ⟩\) to
+$\langle\mathbb{R}_{\mathrm{pos}}, \cdot\rangle$, the positive reals
+under multiplication, because \(e^{a+b} = e^{a}e^{b}\).
+
+\head{Cayley's theorem}
+
+Cayley's theorem says that, up to isomorphism, groups of permutations
+are all the groups there are: every group acts on itself by left
+multiplication.
+
+\nexttarget{it-\bookid-8.2}\statement{Theorem 8.2}{Cayley's theorem}{Pinter, ch. 9}{Every group \(G\) is isomorphic to a group of permutations, namely
+\(G^{*} = \{π_{a}\;{:}\;a ∈ G\} ⊆ S_{G}\), where \(π_{a}(x) = ax\).}
+
+\head{Proof, step by step: Cayley's theorem (Theorem 8.2)}
+
+\begin{steps}
+\step{Turn each element into a function.}{The idea is to replace \(a\) by what it does to the other elements.}{For each \(a ∈ G\), define \(π_{a}\;{:}\;G → G\) by \(π_{a}(x) = ax\).}
+\step{Each of these functions is a permutation.}{A function with an inverse is a bijection
+(\xref{it-II-5.4}{Theorem 5.4}).}{\(π_{a}\) is a permutation: $\pi_{a^{-1}}$ undoes it, since
+\(a^{-1}(ax) = x\) and \(a(a^{-1}x) = x\).}
+\step{Products become composites.}{This is exactly associativity.}{$\pi_a \circ \pi_b = \pi_{ab}$, because
+\(π_{a}(π_{b}(x)) = a(bx) = (ab)x\).
+
+\figIIeightCayley}
+\step{These permutations form a group.}{This is the definition of a subgroup (\xref{it-II-4.1}{Definition 4.1}).}{By step 3, \(G^{*}\) is closed under composition; it contains
+\(π_{e} = \operatorname{id}\) and, with each \(π_{a}\), its inverse
+$\pi_{a^{-1}}$. So \(G^{*}\) is a subgroup of \(S_{G}\).}
+\step{\(G\) and this group are isomorphic.}{These are the two conditions of \xref{it-II-8.1}{Definition 8.1}.}{\(φ(a) = π_{a}\) maps \(G\) onto \(G^{*}\), by the definition of
+\(G^{*}\). It is injective: \(π_{a} = π_{b}\) gives
+\(π_{a}(e) = π_{b}(e)\), that is \(a = b\). And \(φ(ab) = φ(a) ∘ φ(b)\)
+is step 3. So \(φ\) is an isomorphism. ∎}
+\end{steps}
+
+\head{Properties that survive a renaming}
+
+The \emph{order} of an element \(a\), written \(\operatorname{ord}(a)\),
+is the least \(n ≥ 1\) with \(a^{n} = e\), if there is one.
+
+\nexttarget{it-\bookid-8.3}\statement{Theorem 8.3}{What an isomorphism preserves}{}{Let \(f\;{:}\;G → H\) be an isomorphism. Then \(f(e) = e\),
+\(f(a^{-1}) = f(a)^{-1}\) and
+$\operatorname{ord} f(a) = \operatorname{ord}(a)$ for every \(a ∈ G\)
+(orders are defined in \xref{sec-II-9}{section 9}), so \(f\) maps the
+elements of each order bijectively onto the elements of that order.
+\(G\) is abelian if and only if \(H\) is, and \(G\) is cyclic if and
+only if \(H\) is.
+
+Being isomorphic is reflexive, symmetric and transitive.}
+
+\emph{Proof.} \emph{Orders.} \(f(e) = e\) and \(f(a^{-1}) = f(a)^{-1}\)
+are \xref{ex-II-8.5}{exercise 8.5}. For \(n ≥ 1\),
+\(f(a)^{n} = f(a^{n})\), and \(f(a^{n}) = e\) exactly when
+\(a^{n} = e\), since \(f\) is injective and \(f(e) = e\); so \(a\) and
+\(f(a)\) have the same order.
+
+\emph{Abelian and cyclic groups.} If \(G\) is abelian, so is \(H\)
+(\xref{ex-II-8.6}{exercise 8.6}). If \(G = ⟨a⟩\), every element of \(H\)
+is \(f(a^{n}) = f(a)^{n}\), so \(H = ⟨f(a)⟩\). The inverse
+\(f^{-1}\;{:}\;H → G\) is an isomorphism
+(\xref{ex-II-8.4}{exercise 8.4}), which gives the converses and
+symmetry.
+
+\emph{Reflexive and transitive.} The identity map is an isomorphism
+(reflexivity). If \(g\;{:}\;H → K\) is another isomorphism, then
+\(g ∘ f\) is a bijection (\xref{it-II-5.5}{Proposition 5.5}) and
+\(g(f(ab)) = g(f(a)f(b)) = g(f(a))g(f(b))\) (transitivity). ∎
+
+\head{How to decide}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{To prove \(G_{1} ≅ G_{2}\):} guess a function, check it is
+  bijective, check \(f(ab) = f(a)f(b)\).
+\item
+  \emph{To prove \(G_{1} ≇ G_{2}\):} find a structural property one has
+  and the other lacks: different sizes, abelian or not, the number of
+  elements of each order, being cyclic (\xref{it-II-8.3}{Theorem 8.3}).
+\end{itemize}
+
+\head{Example: two groups with four elements}
+
+Inside the square, compare the rotations \(R = \{e, r, r^{2}, r^{3}\}\)
+with \(V = \{e, r^{2}, s, r^{2}s\}\). Both have 4 elements and both are
+abelian. But \(r\) has order 4, while every element of \(V\) satisfies
+\(x^{2} = e\). An isomorphism preserves \(x^{2} = e\), so \(R ≇ V\).
+
+\figIIeightCompare
+
+In fact \(R ≅ ℤ_{4}\) by \(k ↦ r^{k}\), while \(V ≅ ℤ_{2} × ℤ_{2}\).
+
+\begin{mistakes}
+\mistake{Checking only that a map is a bijection.}{Without \(f(ab) = f(a)f(b)\), it is just a renaming of sets, not of
+groups. Check both conditions of \xref{it-II-8.1}{Definition 8.1}.}
+\mistake{Using invariants to prove isomorphism.}{Same size, same orders of some elements: in general, these can only
+disprove isomorphism. To prove it, exhibit the map.}
+\mistake{Forgetting that \(f(ab) = f(a)f(b)\) uses each group's own operation.}{The product on the left is computed in \(G_{1}\), the one on the right
+in \(G_{2}\); for \(e^{x}\), addition becomes multiplication.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+An isomorphism is simply an invertible arrow
+(\xref{sec-V-1}{Book V, section 1}). The guiding principle of category
+theory is that isomorphic objects have exactly the same properties, as
+long as those properties are expressed through the structure.
+
+Cayley's theorem is the simplest case of the \emph{Yoneda lemma}
+(\xref{sec-V-10}{Book V, section 10}): an object is faithfully
+represented by how things act on it.
+
+\takeaway{Isomorphic means ``the same up to renaming''; prove it with an explicit
+map, disprove it with a structural invariant.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-8.4}{8.4},
+\xref{ex-\bookid-8.9}{8.9}, \xref{ex-\bookid-8.11}{8.11},
+\xref{ex-\bookid-8.12}{8.12}, \xref{ex-\bookid-8.13}{8.13}.
+
+\exercise{8.1}{}{cf. Pinter, ch. 9}{Show that \(ℤ_{2} × ℤ_{2}\) and \(ℤ_{4}\) are not isomorphic.}
+\exercise{8.2}{}{cf. Pinter, ch. 9}{Show that \(f(n) = 2n\) is an isomorphism from \(⟨ℤ, + ⟩\) to
+\(⟨2ℤ, + ⟩\).}
+\exercise{8.3}{}{}{Give an explicit isomorphism from \(ℤ_{4}\) to the rotation group
+\(\{e, r, r^{2}, r^{3}\}\) of the square.}
+\exercise{8.4}{◆}{cf. Pinter, ch. 9}{Prove that the inverse of an isomorphism is an isomorphism.}
+\exercise{8.5}{}{cf. Pinter, ch. 9}{If \(f\;{:}\;G → H\) is an isomorphism, prove that \(f(e) = e\) and
+\(f(a^{-1}) = f(a)^{-1}\).}
+\exercise{8.6}{}{}{Prove that an isomorphism preserves the order of each element, and that
+if \(G\) is abelian and \(f\;{:}\;G → H\) is an isomorphism, then \(H\)
+is abelian.}
+\exercise{8.7}{}{}{Is \(S_{3}\) isomorphic to \(ℤ_{6}\)?}
+\exercise{8.8}{◆}{cf. Pinter, ch. 9}{Prove that \(x ↦ x^{-1}\) is an isomorphism from \(G\) to itself if and
+only if \(G\) is abelian.}
+\exercise{8.9}{}{cf. Pinter, ch. 9}{Apply Cayley's construction to \(ℤ_{3}\): write the permutations
+\(π_{0}\), \(π_{1}\), \(π_{2}\) of \(\{0, 1, 2\}\), where
+\(π_{a}(x) = a + x\), as cycles.}
+\exercise{8.10}{◆}{cf. Pinter, ch. 9}{Show that \(⟨ℝ, + ⟩\) and \(⟨ℝ^{*}, · ⟩\) are not isomorphic.}
+\exercise{8.11}{}{}{Give an explicit isomorphism from \(ℤ_{6}\) to \(ℤ_{2} × ℤ_{3}\).}
+\exercise{8.12}{◆}{cf. Pinter, ch. 9}{Show that \(⟨ℤ, + ⟩\) and \(⟨ℚ, + ⟩\) are not isomorphic.}
+\exercise{8.13}{}{cf. Pinter, ch. 9}{For a fixed \(a ∈ G\), show that \(x ↦ axa^{-1}\) is an isomorphism from
+\(G\) to \(G\) (an \emph{inner automorphism}).}
+\exercise{8.14}{◆}{}{Show that every group with 3 elements is isomorphic to \(ℤ_{3}\).}
+\exercise{8.15}{★}{cf. Pinter, ch. 9}{Show that \(⟨ℚ, + ⟩\) is not isomorphic to the positive rationals under
+multiplication.}
+
+\hinthead
+
+\hint{8.4}{Write \(x = f(a)\), \(y = f(b)\).}
+\hint{8.8}{Expand $(ab)^{-1}$.}
+\hint{8.10}{Look for an element of order 2.}
+\hint{8.12}{One of them is cyclic.}
+\hint{8.14}{\xref{ex-II-2.6}{Exercise 2.6} forces the table.}
+\hint{8.15}{Suppose \(f(x) = 2\). What is \(f(x/2)\)?}

@@ -1,0 +1,162 @@
+\answerhead{sec-\bookid-6}{6}{Metric spaces}
+
+\answer{6.1}{}{Axioms 1 and 2 are clear. For the triangle inequality, if \(x = z\) the
+left side is 0. If \(x ≠ z\), then \(y\) differs from \(x\) or from
+\(z\), so the right side is at least \(1 = d(x, z)\).
+\(B(x, 1) = \{x\}\), so every one-point set is open, and hence every
+subset, a union of one-point sets, is open. ∎}
+\answer{6.2}{}{By \xref{ex-III-B3}{Book III, bridge problem B3} (b), there is a
+constant \(C\) with \(‖ Tu − Tv‖_{1} ≤ C‖u − v‖_{1}\). If \(C = 0\),
+\(T\) is constant. Otherwise \(δ = ε/C\) gives the \(ε\)--\(δ\)
+condition of \xref{it-IV-6.10}{Theorem 6.10} for the metric \(d_{1}\),
+on both sides. By \xref{it-IV-6.7}{Theorem 6.7}, \(d_{1}\) gives the
+standard topology of \(ℝ^{2}\), so \(T\) is continuous. ∎}
+\answer{6.3}{}{The axioms of a metric hold for points of \(A\) because they hold in
+\(X\). The balls of the restricted metric are \(B(a, ε) ∩ A\). If \(U\)
+is open in the subspace, \(U = V ∩ A\) with \(V\) open in \(X\); for
+\(a ∈ U\) there is a ball \(B(a, δ) ⊆ V\), so \(B(a, δ) ∩ A ⊆ U\), and
+\(U\) is open for the restricted metric (\xref{it-IV-6.4}{Theorem 6.4}).
+
+Conversely, let \(W\) be open for the restricted metric. For each
+\(a ∈ W\) choose \(δ_{a} > 0\) with \(B(a, δ_{a}) ∩ A ⊆ W\), and let
+\(V\) be the union of the balls \(B(a, δ_{a})\). Then \(V\) is open in
+\(X\) and \(V ∩ A = W\). So \(W\) is open in the subspace. ∎}
+\answer{6.4}{}{Let \(X\) be finite with a metric \(d\), and \(x ∈ X\). If
+\(X = \{x\}\), then \(\{x\} = X\) is open. Otherwise
+\(r = \operatorname{min}\{d(x, y)\;{:}\;y ≠ x\}\) is a minimum of
+finitely many positive numbers, so \(r > 0\), and \(B(x, r) = \{x\}\).
+So every one-point set is open, and \(X\) is discrete. ∎
+
+A finite metrisable space therefore has the discrete topology. The
+Sierpiński space is finite and not discrete (\(\{0\}\) is not open), so
+it is not metrisable.}
+\answer{6.5}{}{Given \(ε > 0\), choose an integer \(N > 1/ε\). For \(n ≥ N\),
+\(| 1/n − 0| = 1/n ≤ 1/N < ε\). So \(1/n → 0\)
+(\xref{it-IV-6.9}{Proposition 6.9}). Suppose \(({−}1)^{n} → L\). With
+\(ε = 1\), there is \(N\) such that \(| ({−}1)^{n} − L| < 1\) for
+\(n ≥ N\); taking one even and one odd \(n ≥ N\) gives \(| 1 − L| < 1\)
+and \(| {−}1 − L| < 1\). Then
+\(2 = | 1 − ({−}1)| ≤ | 1 − L| + | L + 1| < 2\), a contradiction. ∎}
+\answer{6.6}{}{Use \(d_{∞}\) (\xref{it-IV-6.7}{Theorem 6.7}).
+\(d_{∞}((x_{n}, y_{n}), (a, b)) < ε\) means \(| x_{n} − a| < ε\) and
+\(| y_{n} − b| < ε\). If \((x_{n}, y_{n}) → (a, b)\), the \(N\) given by
+\xref{it-IV-6.9}{Proposition 6.9} works for both coordinates.
+Conversely, if \(N_{1}\) works for \(x_{n}\) and \(N_{2}\) for
+\(y_{n}\), then \(N = \operatorname{max}(N_{1}, N_{2})\) works for
+\((x_{n}, y_{n})\). ∎}
+\answer{6.7}{}{The only open set containing a point \(x\) is \(X\) itself, which
+contains every term of every sequence. So every sequence converges to
+every point. ∎
+
+In the Sierpiński space, the open sets containing 0 are just \(S\), and
+those containing 1 are \(\{1\}\) and \(S\). The sequence 1, 1, 1,
+\(\ldots\) converges to 1 and to 0. The sequence 0, 0, 0, \(\ldots\)
+converges to 0, but not to 1, because the open set \(\{1\}\) contains
+none of its terms. Neither space is Hausdorff (when \(X\) has at least
+two points), as \xref{it-IV-4.14}{Theorem 4.14} (b) requires.}
+\answer{6.8}{}{Use the metric \(| x − y|\) on the subspace \(ℝ ∖ \{0\}\)
+(\xref{ex-IV-6.3}{exercise 6.3}). Fix \(x_{0} ≠ 0\) and \(ε > 0\), and
+let \(δ = \operatorname{min}(|x_{0}|/2, εx_{0}^{2}/2)\). If
+\(| x − x_{0}| < δ\), then
+\(| x| ≥ | x_{0}| − | x − x_{0}| > | x_{0}|/\){}2, so
+\(| 1/x − 1/x_{0}| = | x − x_{0}|/(|x| | x_{0}|) ≤ 2|x − x_{0}|/x_{0}^{2} < 2δ/x_{0}^{2} ≤ ε\).
+By \xref{it-IV-6.10}{Theorem 6.10}, \(x ↦ 1/x\) is continuous. ∎}
+\answer{6.9}{}{\(q(x, y) = x^{2} + y^{2}\) is continuous on \(ℝ^{2}\) by
+\xref{it-IV-6.13}{Theorem 6.13}. The set \(\{1\}\) and the interval
+\(({−}∞, 1]\) are closed in \(ℝ\), and \(({−}∞, 1)\) is open. So
+\(S^{1} = q^{-1}(\{1\})\) and the closed disc \(q^{-1}(({−}∞, 1])\) are
+closed (\xref{it-IV-5.4}{Theorem 5.4} (3)), and the open disc
+\(q^{-1}(({−}∞, 1))\) is open. ∎}
+\answer{6.10}{Split the difference into pieces that each contain a small factor
+\(x − x_{0}\) or \(y − y_{0}\); the product of two small factors is
+handled by keeping \(δ ≤ 1\).}{Use \(d_{∞}\) on \(ℝ × ℝ\). Fix \((x_{0}, y_{0})\) and \(ε > 0\), and
+let \(δ = \operatorname{min}(1, ε/(|x_{0}| + | y_{0}| + 1))\). The
+identity in the hint can be checked by expanding the right side.
+
+If \(| x − x_{0}| < δ\) and \(| y − y_{0}| < δ\), then, since \(δ ≤ 1\),
+\(| xy − x_{0}y_{0}| ≤ | x_{0}| | y − y_{0}| + | y_{0}| | x − x_{0}| + | x − x_{0}| | y − y_{0}| < δ|x_{0}| + δ|y_{0}| + δ = δ(|x_{0}| + | y_{0}| + 1) ≤ ε\).
+So multiplication is continuous by \xref{it-IV-6.10}{Theorem 6.10}. ∎}
+\answer{6.11}{Open sets only care about small balls, so changing a metric at large
+distances does not change the topology.}{Axioms 1 and 2 hold for \(d^{\prime}\) because they hold for \(d\).
+Triangle inequality: if \(d(x, y) ≥ 1\) or \(d(y, z) ≥ 1\), then
+\(d^{\prime}(x, y) + d^{\prime}(y, z) ≥ 1 ≥ d^{\prime}(x, z)\).
+Otherwise
+\(d^{\prime}(x, z) ≤ d(x, z) ≤ d(x, y) + d(y, z) = d^{\prime}(x, y) + d^{\prime}(y, z)\).
+
+For \(ε ≤ 1\) the balls of \(d\) and \(d^{\prime}\) of radius \(ε\)
+about \(x\) are the same set. So in \xref{it-IV-6.6}{Lemma 6.6}, in both
+directions, \(δ = \operatorname{min}(ε, 1)\) works, and the two
+topologies are equal. ∎
+
+\(ℝ\) is not bounded for \(| x − y|\), but it is bounded for
+\(d^{\prime}\) (take \(M = 1\)), and both metrics give the same
+topology. So boundedness depends on the metric, not only on the
+topology.}
+\answer{6.12}{This is steps 4 and 5 of the walkthrough of
+\xref{it-IV-6.7}{Theorem 6.7}, with \(d_{∞}\) replaced by \(ρ\).}{Axioms 1 and 2 hold coordinatewise. For the triangle inequality,
+\(d_{X}(x, x^{\prime\prime}) ≤ d_{X}(x, x^{\prime}) + d_{X}(x^{\prime}, x^{\prime\prime}) ≤ ρ(p, p^{\prime}) + ρ(p^{\prime}, p^{\prime\prime})\)
+for points \(p = (x, y)\), \(p^{\prime} = (x^{\prime}, y^{\prime})\),
+\(p^{\prime\prime} = (x^{\prime\prime}, y^{\prime\prime})\), and
+likewise for the second coordinate, so the maximum
+\(ρ(p, p^{\prime\prime})\) is at most
+\(ρ(p, p^{\prime}) + ρ(p^{\prime}, p^{\prime\prime})\).
+
+The \(ρ\)-ball of radius \(ε\) about \((x, y)\) is
+\(B(x, ε) × B(y, ε)\), a basis element of the product topology, so every
+\(ρ\)-open set is open in \(X × Y\).
+
+Conversely, if \(W\) is open in \(X × Y\) and \((x, y) ∈ W\), then
+\((x, y) ∈ U × V ⊆ W\) with \(U\) and \(V\) open, there are balls
+\(B(x, ε_{1}) ⊆ U\) and \(B(y, ε_{2}) ⊆ V\), and the \(ρ\)-ball of
+radius \(\operatorname{min}(ε_{1}, ε_{2})\) lies in \(W\). So \(W\) is
+\(ρ\)-open by \xref{it-IV-6.4}{Theorem 6.4}. ∎}
+\answer{6.13}{}{By the triangle inequality,
+\(d(x, y) ≤ d(x, x_{0}) + d(x_{0}, y_{0}) + d(y_{0}, y)\), and
+symmetrically \(d(x_{0}, y_{0}) ≤ d(x_{0}, x) + d(x, y) + d(y, y_{0})\).
+So
+\(| d(x, y) − d(x_{0}, y_{0})| ≤ d(x, x_{0}) + d(y, y_{0}) ≤ 2ρ((x, y), (x_{0}, y_{0}))\),
+with \(ρ\) the metric of \xref{ex-IV-6.12}{exercise 6.12}, which gives
+the product topology. Given \(ε\), \(δ = ε/2\) works in
+\xref{it-IV-6.10}{Theorem 6.10}. ∎}
+\answer{6.14}{Continuity in each variable only tests the two axes through a point; a
+path along another direction, here the diagonal, can still approach with
+a different value.}{For \(y_{0} ≠ 0\), \(x ↦ xy_{0}/(x^{2} + y_{0}^{2})\) is a quotient of
+polynomials with non-vanishing denominator, continuous by
+\xref{it-IV-6.13}{Theorem 6.13}. For \(y_{0} = 0\), \(F(x, 0) = 0\) for
+every \(x\) (including \(x = 0\)), a constant map. The same holds with
+the roles of \(x\) and \(y\) exchanged.
+
+But \(F(1/n, 1/n) = (1/n^{2})/(2/n^{2}) = 1/2\) for every \(n\), while
+\((1/n, 1/n) → (0, 0)\) and \(F(0, 0) = 0\). By
+\xref{it-IV-6.14}{Theorem 6.14} (a) and the uniqueness of limits, \(F\)
+is not continuous at \((0, 0)\). ∎}
+\answer{6.15}{The three norms of \xref{it-IV-6.7}{Theorem 6.7} compared with constants
+in both directions; to see that constants are not needed, distort the
+line by a homeomorphism that stretches near infinity and squeezes near
+0.}{\emph{Metric.} \(h(x) = x^{3}\) is strictly increasing, so
+\(h(x) = h(y)\) only when \(x = y\); hence
+\(d^{\prime}(x, y) = | h(x) − h(y)|\) satisfies axiom 1. Axioms 2 and 3
+follow from those of \(| ·|\).
+
+\emph{Topology.} \(h\) is a strictly increasing bijection of \(ℝ\)
+(every real number has a cube root), so it is a homeomorphism by
+\xref{ex-IV-5.12}{exercise 5.12}. Its \(d^{\prime}\)-balls are
+\(B^{\prime}(x, r) = \{y\;{:}\; | y^{3} − x^{3}| < r\} = h^{-1}((x^{3} − r, x^{3} + r))\),
+which are open in the standard topology; so every \(d^{\prime}\)-open
+set is open.
+
+Conversely, for an open \(U ⊆ ℝ\), \(h(U)\) is open, hence a union of
+intervals \((c − r, c + r)\); and
+\(h^{-1}((c − r, c + r)) = B^{\prime}(c^{\prime}, r)\), where
+\(c^{\prime}\) is the cube root of \(c\). So \(U = h^{-1}(h(U))\) is a
+union of \(d^{\prime}\)-balls, hence \(d^{\prime}\)-open.
+
+\emph{No constants.} Take \(y = 0\). If \(| x| ≤ C|x^{3}|\) for all
+\(x\), then \(x = 1/n\) gives \(1/n ≤ C/n^{3}\), so \(n^{2} ≤ C\) for
+every \(n ≥ 1\), which is impossible. If \(| x^{3}| ≤ C|x|\) for all
+\(x\), then \(x = n\) gives \(n^{3} ≤ Cn\), so again \(n^{2} ≤ C\) for
+every \(n\). ∎
+
+So \xref{it-IV-6.6}{Lemma 6.6} can hold with a \(δ\) that depends on the
+point \(x\), as here, without any single constant comparing the two
+metrics.}

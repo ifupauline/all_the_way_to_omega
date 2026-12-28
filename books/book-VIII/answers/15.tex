@@ -1,0 +1,162 @@
+\answerhead{sec-\bookid-15}{15}{Geometric morphisms, tensor products and group actions}
+
+\answer{15.1}{}{\(f_{!} = Σ\) sends \(X → B\) to \(X\). \(f^{*}(E)\) is \(E × B → B\).
+In \(\mathbf{Set}\), \(f_{*}\) sends \(p\;{:}\;X → B\) to the set of
+sections of \(p\), the product of its fibres
+(\xref{it-V-18.7}{Book V, Theorem 18.7} and
+\xref{sec-V-18}{section 18}).}
+\answer{15.2}{}{The inverse images are \(l^{*} ∘ k^{*}\) and \((k ∘ l)^{*}\), which are
+isomorphic by the pullback lemma. Direct images are right adjoints of
+these, so they are isomorphic too. ∎}
+\answer{15.3}{}{\(φ^{*}(S)\) is the constant presheaf with value \(S\). A natural
+transformation \(P → φ^{*}(S)\) is a cocone from \(P\) to \(S\), so
+\(φ_{!}(P)\) is the colimit. A natural transformation \(φ^{*}(S) → P\)
+is a cone on \(P\) with vertex \(S\), so \(φ_{*}(P)\) is the limit.
+(Also \(φ_{!}(P) = P ⊗_{𝒞} 1\), the set of all pairs modulo
+\(p·u ∼ p\).) ∎}
+\answer{15.4}{}{For \(p ∈ P(D)\) and \(u\;{:}\;C → D\), send \(p ⊗ u\) to
+\(p·u ∈ P(C)\). It is well defined: for \(v\;{:}\;D → D^{\prime}\) and
+\(p ∈ P(D^{\prime})\), \((p·v) ⊗ u\) and \(p ⊗ (v ∘ u)\) both go to
+\(p·(v ∘ u)\). The inverse is \(x ↦ x ⊗ 1_{C}\): one composite is
+\(x·1_{C} = x\), and the other sends \(p ⊗ u\) to
+\((p·u) ⊗ 1_{C} = p ⊗ (u ∘ 1_{C}) = p ⊗ u\). ∎}
+\answer{15.5}{}{There are six pairs. The relation \((x·g, a) ∼ (x, g·a)\) says that
+\((x, a) ∼ (x·g, g·a)\), because \(g·g = 1\). So \(1 ⊗ a = 2 ⊗ b\),
+\(1 ⊗ b = 2 ⊗ a\) and \(3 ⊗ a = 3 ⊗ b\). There are three elements. This
+agrees with \xref{ex-VIII-15.4}{exercise 15.4}: \(A\) is isomorphic to
+\(G\), so \(X ⊗_{G} A ≅ X\).}
+\answer{15.6}{}{\(φ^{*}\) has a left and a right adjoint
+(\xref{it-VIII-15.6}{Theorem 15.6}), so it preserves limits and
+colimits. Epics and monics are described by pushouts and pullbacks. For
+the NNO use \xref{it-VIII-12.1}{Proposition 12.1}, since
+\(φ^{*}(1) = 1\); or note that \(φ^{*}\) of a constant presheaf is
+constant. ∎}
+\answer{15.7}{}{Let \(φ\;{:}\;\mathbf{1} → 𝒞\) have value \(C\). Under
+\(\operatorname{PSh}(\mathbf{1}) ≅ \mathbf{Set}\), \(φ^{*}(P) = P(C)\),
+so \xref{it-VIII-15.6}{Theorem 15.6} applies. For a set \(S\), maps from
+the coproduct of \(S\) copies of \(y(C)\) to \(P\) are families of \(S\)
+elements of \(P(C)\), by the Yoneda lemma, that is functions
+\(S → P(C)\). So this coproduct is \(φ_{!}(S)\). ∎}
+\answer{15.8}{}{Every \(g ∈ G\) is \(hr\) for exactly one \(h ∈ H\) and one
+representative \(r\). So \(x ⊗ g = x ⊗ hr = x·h ⊗ r\). The function
+\(X × G → X ×{}\) \{representatives\}, \((x, hr) ↦ (x·h, r)\), respects
+the relation \((x·k, g) ∼ (x, kg)\) for \(k ∈ H\), since both sides go
+to \((x·kh, r)\). So it is defined on \(X ⊗_{H} G\), and it shows that
+\(x\) and \(r\) are determined by \(x ⊗ r\). For \(X = 1\), \(φ_{!}(1)\)
+is the set of cosets \(Hr\) with \(G\) acting by right multiplication. ∎}
+\answer{15.9}{A natural transformation between colimit-preserving functors is
+determined by its values on generators, and here the generators are open
+sets, where there is nothing to choose.}{\emph{At most one.} Let \(θ\;{:}\;φ^{*} → ψ^{*}\). For an open set
+\(V ⊆ Y\), seen as a sheaf, \(θ_{V}\) is an arrow
+\(φ^{-1}(V) → ψ^{-1}(V)\) between subobjects of 1. There is at most one,
+and it exists if and only if \(φ^{-1}(V) ⊆ ψ^{-1}(V)\). Every sheaf on
+\(Y\) is a colimit of open sets \(V\), being the sheafification of a
+colimit of representables, and \(φ^{*}\) preserves colimits. So \(θ\) is
+determined by the \(θ_{V}\), and the condition is necessary.
+
+\emph{Existence.} If \(φ^{-1}(V) ⊆ ψ^{-1}(V)\) for all \(V\), the
+restrictions \(E(ψ^{-1}(V)) → E(φ^{-1}(V))\) are natural in \(V\) and
+\(E\). They form a natural transformation \(ψ_{*} → φ_{*}\), which
+corresponds to one \(φ^{*} → ψ^{*}\) by
+\xref{ex-VIII-15.10}{exercise 15.10}. ∎}
+\answer{15.10}{An adjunction says that \(f^{*}\) and \(f_{*}\) carry the same
+information, once covariantly and once contravariantly.}{Let \(α\;{:}\;f^{*} → g^{*}\). Composition with \(α_{E}\) gives
+functions, natural in \(E\) and \(F\):
+
+\display{\mathcal{E}(E, g_*F) \cong \mathcal{F}(g^*E, F) \longrightarrow \mathcal{F}(f^*E, F) \cong \mathcal{E}(E, f_*F).}
+
+By the Yoneda lemma (in \(E\)) they are given by composition with an
+arrow \(β_{F}\;{:}\;g_{*}(F) → f_{*}(F)\), and naturality in \(F\) makes
+\(β\) natural. Conversely, \(β\) gives a function in the middle, natural
+in \(F\), and the Yoneda lemma (in \(F\)) gives arrows
+\(f^{*}(E) → g^{*}(E)\), natural in \(E\). The two constructions are
+inverse to each other, since each determines and is determined by the
+middle function. ∎}
+\answer{15.11}{Finite limits are preserved, so try an infinite one; germs do not see an
+intersection of infinitely many neighbourhoods.}{Let \(x = 0\); the general case is the same. The inverse image is the
+stalk functor \(F ↦ F_{0}\). If it had a left adjoint, it would preserve
+all products. For \(n ≥ 1\) let \(V_{n} = ({−}1/n, 1/n)\), seen as a
+sheaf, a subobject of 1. Its stalk at 0 is a one-point set, so the
+product of the stalks has one element. The product of the \(V_{n}\) in
+\(\operatorname{Sh}(ℝ)\) is the largest open set contained in all
+\(V_{n}\), which is \(∅\). The stalk of \(∅\) at 0 is empty. So the
+stalk functor does not preserve this product. ∎}
+\answer{15.12}{Left adjoints are computed on generators; the generators of
+\(\operatorname{PSh}(𝒞)\) are the representables.}{For \(Q\) in \(\operatorname{PSh}(𝒟)\),
+\(\operatorname{Hom}(φ_{!}(y(C)), Q) ≅ \operatorname{Hom}(y(C), φ^{*}(Q)) ≅ φ^{*}(Q)(C) = Q(φ(C)) ≅ \operatorname{Hom}(y(φ(C)), Q)\),
+naturally in \(Q\) and \(C\). By the Yoneda lemma
+\(φ_{!}(y(C)) ≅ y(φ(C))\), naturally in \(C\). As a left adjoint,
+\(φ_{!}\) preserves colimits. If \(M\) preserves colimits and
+\(M ∘ y ≅ y ∘ φ\), then by \xref{it-VIII-15.5}{Theorem 15.5}
+\(M ≅ {−} ⊗_{𝒞} (y ∘ φ) ≅ φ_{!}\). ∎}
+\answer{15.13}{Construct the adjoint without the topology, then cut down to the part
+where the action is continuous; this is what the comonad \(W\) is for.}{\emph{Restriction is defined.} Let \(Y\) be a continuous right
+\(H\)-set. The isotropy subgroup of \(y ∈ Y\) for the \(G\)-action
+\(y·g = y·φ(g)\) is the inverse image under \(φ\) of its isotropy
+subgroup in \(H\). So it is open, and \(φ^{*}(Y)\) is continuous.
+
+\emph{Left exact.} Finite limits of continuous actions are computed on
+underlying sets (\xref{ex-VIII-11.10}{exercise 11.10} and
+\xref{it-VIII-11.9}{Theorem 11.9}), so \(φ^{*}\) preserves them.
+
+\emph{Right adjoint.} Let \(X\) be a continuous right \(G\)-set. Let
+\(φ_{*}(X)\) be the \(H\)-set of \xref{it-VIII-15.8}{Theorem 15.8} for
+the groups without topology, and \(W\) the functor of
+\xref{ex-VIII-11.10}{exercise 11.10} for \(H\). If \(Y\) is a continuous
+\(H\)-set, every \(H\)-map \(Y → φ_{*}(X)\) sends \(y\) to an element
+whose isotropy subgroup contains that of \(y\), so is open. So it lands
+in \(W(φ_{*}(X))\). Hence
+
+\display{\mathrm{Hom}_H\big(Y, W(\varphi_*(X))\big) = \mathrm{Hom}_H\big(Y, \varphi_*(X)\big) \cong \mathrm{Hom}_G\big(\varphi^*(Y), X\big),}
+
+and \(X ↦ W(φ_{*}(X))\) is right adjoint to restriction. ∎}
+\answer{15.14}{An adjoint is full and faithful when a unit or counit is invertible; for
+\(φ_{!}\) it can be computed, and for \(φ_{*}\) it follows from
+\(φ_{!}\) by passing to adjoints.}{\emph{\(φ_{!}\).} By \xref{it-VIII-15.6}{Theorem 15.6}, and since \(φ\)
+is full and faithful,
+
+\display{\varphi^*(\varphi_!(P))(C) = P \otimes_{\mathcal{C}} \mathcal{D}(\varphi(C), \varphi -) \cong P \otimes_{\mathcal{C}} \mathcal{C}(C, -) \cong P(C),}
+
+by \xref{ex-VIII-15.4}{exercise 15.4}. The unit \(P → φ^{*}(φ_{!}(P))\)
+sends \(p ∈ P(C)\) to \(p ⊗ 1\) with 1 the identity of \(φ(C)\), which
+corresponds to \(p·1_{C} = p\). So the unit is an isomorphism. Then
+\(\operatorname{Hom}(φ_{!}(P), φ_{!}(P^{\prime})) ≅ \operatorname{Hom}(P, φ^{*}(φ_{!}(P^{\prime}))) ≅ \operatorname{Hom}(P, P^{\prime})\),
+and under this bijection a map \(s\;{:}\;P → P^{\prime}\) corresponds to
+\(φ_{!}(s)\). So \(φ_{!}\) is full and faithful.
+
+\emph{\(φ_{*}\).} For presheaves \(Q\) and \(P\) on \(𝒞\),
+
+\display{\mathrm{Hom}(Q, \varphi^*\varphi_* P) \cong \mathrm{Hom}(\varphi_! Q, \varphi_* P) \cong \mathrm{Hom}(\varphi^*\varphi_! Q, P) \cong \mathrm{Hom}(Q, P),}
+
+where the last bijection is composition with the unit of
+\(φ_{!} ⊣ φ^{*}\). Take \(Q = φ^{*}(φ_{*}(P))\) and follow the identity.
+It goes to the counit \(φ_{!}(Q) → φ_{*}(P)\) of the first adjunction,
+then to \(φ^{*}\) of this counit followed by the counit
+\(ε\;{:}\;φ^{*}(φ_{*}(P)) → P\) of the second. Composed with the unit of
+the first adjunction this gives \(ε\), by a triangle identity.
+
+By naturality in \(Q\) the composite bijection is then composition with
+\(ε\). So \(ε\) is an isomorphism by the Yoneda lemma, and
+\(\operatorname{Hom}(φ_{*}(P), φ_{*}(P^{\prime})) ≅ \operatorname{Hom}(φ^{*}(φ_{*}(P)), P^{\prime}) ≅ \operatorname{Hom}(P, P^{\prime})\)
+shows, as before, that \(φ_{*}\) is full and faithful. ∎}
+\answer{15.15}{A transformation between functors out of \(B(H)\) is determined by what
+it does to the representing object \(H\), and there it is multiplication
+by one element.}{Let \(U\) be the functor sending a right \(H\)-set to its underlying
+set. A natural transformation \(θ\;{:}\;φ^{*} → ψ^{*}\) has components
+that are functions on underlying sets, so it is a natural transformation
+\(θ\;{:}\;U → U\) with the extra property that each \(θ_{Y}\) is a
+\(G\)-map \(φ^{*}(Y) → ψ^{*}(Y)\). An element \(y ∈ U(Y)\) is the same
+as an \(H\)-map \(H → Y\), \(k ↦ y·k\).
+
+By naturality \(θ_{Y}(y) = y·h\), where \(h = θ_{H}(1)\). Conversely,
+for each \(h ∈ H\) the functions \(y ↦ y·h\) are natural in \(Y\), since
+\(H\)-maps commute with the action of \(h\).
+
+The function \(y ↦ y·h\) is a \(G\)-map \(φ^{*}(Y) → ψ^{*}(Y)\) if and
+only if \((y·φ(g))·h = (y·h)·ψ(g)\) for all \(y\) and \(g\). This holds
+for all \(Y\) if and only if \(φ(g)h = hψ(g)\) for all \(g\): take
+\(Y = H\) and \(y = 1\). So the arrows \(φ ⇒ ψ\) correspond to the
+\(h ∈ H\) with this property. For such \(h\), multiplying by \(h^{-1}\)
+on both sides gives \(ψ(g)h^{-1} = h^{-1}φ(g)\), so \(h^{-1}\) gives an
+inverse arrow. An arrow exists if and only if \(ψ(g) = h^{-1}φ(g)h\) for
+some \(h\) and all \(g\), that is, \(φ\) and \(ψ\) are conjugate. ∎}

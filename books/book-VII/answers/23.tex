@@ -1,0 +1,102 @@
+\answerhead{sec-\bookid-23}{23}{Presheaves and sheaves on a space}
+
+\answer{23.1}{}{If \(s\) is a section over \(V\) and \(U ⊆ V\) is open, then \(s\)
+restricted to \(U\) is continuous and \(f(s(i)) = i\) for \(i ∈ U\), so
+\(s|U ∈ F_{f}(U)\). Clearly \(s|V = s\) and \((s|U)|W = s|W\). ∎}
+\answer{23.2}{}{Over any cover, the only family is the one with every \(s_{x} = 0\); it
+is compatible, and \(0 ∈ 1(V)\) is the unique element restricting to it.
+∎}
+\answer{23.3}{}{A restriction of a differentiable function to a smaller open set is
+differentiable, so this is a presheaf. Let \(\{V_{x}\}\) cover \(V\) and
+let \(s_{x}\) be differentiable on \(V_{x}\), compatible. They define
+one function \(s\) on \(V\), the only possible gluing. Each \(i ∈ V\)
+lies in some \(V_{x}\), on which \(s = s_{x}\); differentiability at
+\(i\) only depends on the values near \(i\), so \(s\) is differentiable
+at \(i\). ∎}
+\answer{23.4}{}{By \xref{it-VII-23.10}{Proposition 23.10}, \(j_{V}(C) = {↓}(⋃C)\), which
+is closed under open subsets. Each \(W ∈ C\) satisfies \(W ⊆ ⋃C\), so
+\(C ⊆ j_{V}(C)\). ∎}
+\answer{23.5}{}{The union of all open subsets of \(⋃C\) is \(⋃C\), so
+\(j_{V}(j_{V}(C)) = {↓}(⋃C) = j_{V}(C)\). Next,
+\(⋃(C ∩ D) = (⋃C) ∩ (⋃D)\): if \(i ∈ W ∈ C\) and \(i ∈ W^{\prime} ∈ D\),
+then \(i ∈ W ∩ W^{\prime}\), which lies in \(C\) and in \(D\), because
+both are closed under open subsets; the other inclusion is clear. Hence
+\(j_{V}(C ∩ D) = {↓}((⋃C) ∩ (⋃D)) = {↓}(⋃C) ∩ {↓}(⋃D) = j_{V}(C) ∩ j_{V}(D)\).
+∎}
+\answer{23.6}{}{On a non-empty connected \(V\) a locally constant function is constant
+(as in \xref{ex-VII-21.12}{exercise 21.12}), so the elements over \(V\)
+are the numbers in \(ℕ\). On \((0, 1) ∪ (2, 3)\) they are the pairs
+\((m, n)\), one constant on each of the two intervals.}
+\answer{23.7}{}{Let \(V = V_{1} ∪ V_{2}\) with \(V_{1}\), \(V_{2}\) disjoint, open and
+non-empty. The constants 0 on \(V_{1}\) and 1 on \(V_{2}\) are
+compatible, since the overlap is empty (both restrict to the empty
+function). A constant function on \(V\) cannot restrict to both. So COM
+fails. ∎}
+\answer{23.8}{}{The four functions \(I → \{a, b\}\): \((a, a)\), \((a, b)\), \((b, a)\)
+and \((b, b)\), listing the values at 0 and at 1. On a discrete space
+every function is locally constant.}
+\answer{23.9}{}{The empty family of open sets covers \(∅\), and the empty family of
+elements is compatible (there are no conditions). COM gives exactly one
+\(s ∈ F(∅)\) with no conditions on it. So \(F(∅)\) has exactly one
+element. ∎}
+\answer{23.10}{}{A restriction of a bounded function is bounded, so this is a presheaf.
+The functions \(x ↦ x\) on the intervals \((n − 1, n + 1)\), \(n ∈ ℤ\),
+are bounded and compatible, and they cover \(ℝ\); but their only
+possible gluing, \(x ↦ x\) on \(ℝ\), is unbounded. So COM fails. ∎}
+\answer{23.11}{Write down the implication of down-sets, then notice that the empty open
+set is below everything.}{\(A\) $V$-crible is a down-closed subset of the poset \(({↓}V, ⊆ )\),
+that is an up-set of the opposite poset; so the \(V\)-cribles form a
+Heyting algebra (\xref{it-VI-11.3}{Book VI, Proposition 11.3}), with
+\(∩\) and \(∪\) as meet and join. Its implication is \(C ⇒ D =\)
+\{\(U ∈ {↓}V\) : every open \(W ⊆ U\) that lies in \(C\) lies in
+\(D\)\}: this set is down-closed, it meets \(C\) inside \(D\), and every
+crible \(E\) with \(E ∩ C ⊆ D\) is contained in it.
+
+Hence \(¬C = C ⇒ ∅\) is the set of \(U\) with no open subset in \(C\).
+If \(C ≠ ∅\), then \(∅ ∈ C\) (\(C\) is closed under open subsets), and
+\(∅ ⊆ U\) for every \(U\), so \(¬C = ∅\). If \(C = ∅\), then
+\(¬C = {↓}V\). ∎}
+\answer{23.12}{The obvious candidate is the union; the work is to show that \(x\) is in
+\(F\) there, which is what gluing in \(F\) gives.}{Let \(U_{0}\) be the union of all open \(U ⊆ V\) with \(x|U ∈ F(U)\).
+The elements \(x|U\) of \(F\) are compatible, since they are
+restrictions of one element \(x\) of \(G\). By COM for \(F\) they glue
+to some \(y ∈ F(U_{0})\). In \(G\), \(y\) and \(x|U_{0}\) have the same
+restrictions to the sets \(U\), which cover \(U_{0}\), so
+\(y = x|U_{0}\) by uniqueness in COM for \(G\). Hence
+\(x|U_{0} ∈ F(U_{0})\), and \(U_{0}\) is the largest such open set. ∎}
+\answer{23.13}{}{By \xref{it-VII-23.5}{Theorem 23.5},
+\(χ_{V}(x) = \{U ⊆ V\;{:}\;x|U ∈ F(U)\}\), and by
+\xref{it-VII-23.10}{Proposition 23.10},
+\(j_{V}(χ_{V}(x)) = {↓}(⋃χ_{V}(x))\). This equals
+\({↓}V = \operatorname{true}_{V}\) if and only if the \(U\) with
+\(x|U ∈ F(U)\) cover \(V\). So
+\(j ∘ χ = {\operatorname{true}} ∘ {!}_{G}\) (at every \(V\) and every
+\(x\)) if and only if \(F\) is dense. ∎}
+\answer{23.14}{}{Let \(g_{1}\), \(g_{2}\;{:}\;G → H\) extend \(σ\;{:}\;F → H\), and let
+\(x ∈ G(V)\). The open \(U ⊆ V\) with \(x|U ∈ F(U)\) cover \(V\), and
+for each of them
+\(g_{1}(x)|U = g_{1}(x|U) = σ(x|U) = g_{2}(x|U) = g_{2}(x)|U\), by
+naturality. By uniqueness in COM for \(H\), \(g_{1}(x) = g_{2}(x)\). ∎}
+\answer{23.15}{Injectivity is the uniqueness half of COM, surjectivity the existence
+half; the topology on germs is designed so that a continuous section is
+locally the section of an element.}{\emph{Injective:} if \(s\), \(t ∈ F(V)\) have the same germ at every
+\(i ∈ V\), each \(i\) has an open neighbourhood \(W_{i} ⊆ V\) with
+\(s|W_{i} = t|W_{i}\). The \(W_{i}\) cover \(V\), so \(s = t\) by
+uniqueness in COM.
+
+\emph{Surjective:} let \(σ\) be a continuous section of \(p_{F}\) over
+\(V\) and \(i ∈ V\). Then \(σ(i) = \mathrm{germ}_{i}(t)\) for some
+\(t ∈ F(U)\) with \(i ∈ U\). The basic open set \(N(t, U)\) contains
+\(σ(i)\), so by continuity there is an open \(W\) with \(i ∈ W ⊆ U ∩ V\)
+and \(σ(W) ⊆ N(t, U)\). For \(i^{\prime} ∈ W\), \(σ(i^{\prime})\) is a
+germ at \(i^{\prime}\) (\(σ\) is a section) lying in \(N(t, U)\), so
+\(σ(i^{\prime}) = \mathrm{germ}_{i^{\prime}}(t)\).
+
+So we get a cover \(\{W_{x}\}\) of \(V\) and elements
+\(t_{x} ∈ F(W_{x})\) with
+\(σ(i^{\prime}) = \mathrm{germ}_{i^{\prime}}(t_{x})\) for
+\(i^{\prime} ∈ W_{x}\). On \(W_{x} ∩ W_{y}\), \(t_{x}\) and \(t_{y}\)
+have the same germ at every point, so they agree there, by injectivity
+over \(W_{x} ∩ W_{y}\). By COM they glue to \(s ∈ F(V)\), and
+\(\mathrm{germ}_{i^{\prime}}(s) = \mathrm{germ}_{i^{\prime}}(t_{x}) = σ(i^{\prime})\)
+for \(i^{\prime} ∈ W_{x}\). So \(σ\) is the section of \(s\). ∎}

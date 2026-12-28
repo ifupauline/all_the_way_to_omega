@@ -1,0 +1,109 @@
+\answerhead{sec-\bookid-10}{10}{The Yoneda lemma}
+
+\answer{10.1}{}{By \xref{it-V-10.2}{Corollary 10.2} with \(X = H^{B}\), natural
+transformations \(H^{A} ⇒ H^{B}\) correspond to \(H^{B}(A) = 𝒜(B, A)\).
+The transformation corresponding to \(f\;{:}\;B → A\) sends
+\(p\;{:}\;A → C\) to \(H^{B}(p)(f) = p ∘ f\): it is \(H^{f}\). Note the
+reversal: maps \(H^{A} ⇒ H^{B}\) come from maps \(B → A\).}
+\answer{10.2}{}{For \(b\;{:}\;B^{\prime} → B\) and \(f\;{:}\;B → A\):
+\(\tilde{x}_{B^{\prime}}(H_{A}(b)(f)) = \tilde{x}_{B^{\prime}}(f ∘ b) = X(f ∘ b)(x) = (X\,b)((X\,f)(x)) = (X\,b)(\tilde{x}_{B}(f))\),
+using \(X(f ∘ b) = X\,b ∘ X\,f\). This says
+\(\tilde{x}_{B^{\prime}} ∘ H_{A}(b) = X\,b ∘ \tilde{x}_{B}\), the
+naturality square at \(b\). ∎}
+\answer{10.3}{}{By the Yoneda lemma, there are as many as elements of \(X(A)\) and of
+\(X(B)\): 3 and 2.
+
+Directly: \(H_{A}(A) = \{1_{A}\}\) and \(H_{A}(B) = 𝒜(B, A) = ∅\). So a
+natural transformation \(α\;{:}\;H_{A} ⇒ X\) is the choice of
+\(α_{A}(1_{A}) ∈ X(A)\), and naturality adds no condition: 3 choices.
+
+Next, \(H_{B}(A) = \{f\}\) and \(H_{B}(B) = \{1_{B}\}\). For
+\(β\;{:}\;H_{B} ⇒ X\), choose \(β_{B}(1_{B}) ∈ \{u, v\}\). Naturality
+for \(f\) gives \(β_{A}(f) = (X\,f)(β_{B}(1_{B})) = 1\). So \(β\) is
+fixed by the choice: 2 choices.}
+\answer{10.4}{}{A presheaf \(X\) on \(P\) gives a set \(X(q)\) for each \(q\) and a
+restriction map \(X(q^{\prime}) → X(q)\) whenever \(q ≤ q^{\prime}\).
+\(H_{p}\) is a one-element set on the down-set of \(p\) and \(∅\)
+elsewhere. A natural transformation \(H_{p} ⇒ X\) chooses an element of
+\(X(q)\) for each \(q ≤ p\), compatibly with the restriction maps. The
+lemma says that it is determined by its element of \(X(p)\), and that
+any element of \(X(p)\) will do: the others are its restrictions.}
+\answer{10.5}{Write down what each symbol of \xref{it-V-10.1}{Theorem 10.1} becomes
+when \(𝒜\) is replaced by \(𝒜^{\mathrm{op}}\); nothing else is needed.}{A functor \(X\;{:}\;𝒜 → \mathbf{Set}\) is a presheaf on
+\(𝒜^{\mathrm{op}}\), since \((𝒜^{\mathrm{op}})^{\mathrm{op}} = 𝒜\). The
+representable presheaf of \(A\) on \(𝒜^{\mathrm{op}}\) is
+\(𝒜^{\mathrm{op}}({−}, A) = 𝒜(A, {−}) = H^{A}\).
+\xref{it-V-10.1}{Theorem 10.1} for the category \(𝒜^{\mathrm{op}}\)
+gives \([𝒜, \mathbf{Set}](H^{A}, X) ≅ X(A)\) by \(α ↦ α_{A}(1_{A})\),
+and the inverse formula becomes \(\tilde{x}_{B}(f) = (X\,f)(x)\) for
+\(f\;{:}\;A → B\) in \(𝒜\). ∎}
+\answer{10.6}{The formula \(\tilde{x}_{B}(f) = (X\,f)(x)\) does all the work; one only
+has to remember that \(𝒫\) acts on maps by inverse image.}{By \xref{it-V-10.1}{Theorem 10.1}, the natural transformations
+\(H_{A} ⇒ 𝒫\) correspond to the elements of \(𝒫(A)\), the subsets
+\(U ⊆ A\). The transformation for \(U\) sends \(f\;{:}\;B → A\) to
+\(𝒫(f)(U) = f^{-1}(U)\). So every natural way of turning maps into \(A\)
+into subsets of their domain is ``pull back a fixed subset \(U\) of
+\(A\)''.}
+\answer{10.7}{}{\(U ≅ H^{ℤ}\), so by \xref{it-V-10.2}{Corollary 10.2} the
+transformations \(U ⇒ U\) correspond to \(U(ℤ) = ℤ\). The element \(n\)
+corresponds to \(φ ↦ φ(n) = φ(1)^{n}\) on \(H^{ℤ}\), that is, to
+\(g ↦ g^{n}\) on \(U\). So they are \(g ↦ g^{n}\), one for each
+\(n ∈ ℤ\). In \xref{ex-V-3.15}{exercise 3.15} the components had to be
+homomorphisms, which left only \(n = 0\) and \(n = 1\); here they are
+mere functions, so every \(n\) works.}
+\answer{10.8}{}{\(U × U\) is a functor \(\mathbf{Grp} → \mathbf{Set}\), and by
+\xref{it-V-10.2}{Corollary 10.2} the transformations correspond to
+\((U × U)(ℤ) = ℤ^{2}\): they are \(g ↦ (g^{m}, g^{n})\), for \(m\),
+\(n ∈ ℤ\).}
+\answer{10.9}{Replace the source \(U × U\) by the representable it is isomorphic to,
+then read off the answer from \xref{it-V-10.2}{Corollary 10.2}.}{\(U × U ≅ H^{F(2)}\), with \(F(2)\) free on \(\{a, b\}\)
+(\xref{ex-V-9.6}{exercise 9.6}). By \xref{it-V-10.2}{Corollary 10.2},
+transformations \(U × U ⇒ U\) correspond to the elements of \(U(F(2))\),
+the reduced words in \(a\), \(b\), \(a^{-1}\), \(b^{-1}\). The word
+\(w\) gives \((g, h) ↦ w(g, h)\), obtained by substituting \(g\) for
+\(a\) and \(h\) for \(b\). ∎}
+\answer{10.10}{Every element \(g\) of \(G\) is reached from \(e\), as \(g = e · g\),
+just as every element of \(H_{A}\) comes from \(1_{A}\).}{A presheaf on \(G\) is a right \(G\)-set, and \(H_{⋆}\) is \(G\) acting
+on itself on the right. For an equivariant \(α\),
+\(α(g) = α(e · g) = α(e) · g\), so \(α\) is determined by \(α(e)\).
+Conversely, for any \(x ∈ X\), \(α(g) = x · g\) is equivariant, since
+\(α(gh) = x · (gh) = (x · g) · h = α(g) · h\), and \(α(e) = x\). This is
+the Yoneda lemma for \(G\). ∎}
+\answer{10.11}{}{With \(X = G\): \(α(x) = α(e)x\), so \(α\) is left multiplication by
+\(a = α(e)\); and each left multiplication is equivariant, since
+\(a(xg) = (ax)g\). ∎}
+\answer{10.12}{}{\(𝒫 ≅ H_{2}\) (\xref{it-V-7.6}{Proposition 7.6}), so transformations
+\(𝒫 ⇒ 𝒫\) correspond to transformations \(H_{2} ⇒ H_{2}\), that is, to
+maps \(t\;{:}\;2 → 2\) (\xref{it-V-10.3}{Corollary 10.3}), acting on
+characteristic functions by \(χ ↦ t ∘ χ\). The four are: \(U ↦ U\),
+\(U ↦ A ∖ U\), \(U ↦ ∅\) and \(U ↦ A\).}
+\answer{10.13}{}{\(U ≅ H^{ℤ}\) on \(\mathbf{Ab}\) too, so by
+\xref{ex-V-10.1}{exercise 10.1} the transformations correspond to
+\(\mathbf{Ab}(ℤ, ℤ) ≅ ℤ\): they are \(a ↦ na\), for \(n ∈ ℤ\).}
+\answer{10.14}{A natural construction on pairs \((x, y)\) is known as soon as we know
+what it does to the two different points of 2.}{An element of \(A\) is a map \(1 → A\), and a pair of elements of \(A\)
+is a map \(2 → A\). So \(I ≅ H^{1}\) and \(I × I ≅ H^{2}\), where 1 and
+2 are sets with one and two elements. By the covariant Yoneda lemma
+(\xref{it-V-10.2}{Corollary 10.2}), the natural transformations
+correspond to the elements of \(I(2)\), of \(S(1)\) and of \(S(2)\).
+
+\(I × I ⇒ I\): the set \(I(2) = 2\) has two elements, which give the two
+projections \((x, y) ↦ x\) and \((x, y) ↦ y\).
+
+\(I ⇒ S\): the set \(𝒫(1)\) has two elements, which give \(x ↦ ∅\) and
+\(x ↦ \{x\}\).
+
+\(I × I ⇒ S\): the set \(𝒫(2)\) has four elements, which give
+\((x, y) ↦ ∅\), \(\{x\}\), \(\{y\}\) and \(\{x, y\}\). ∎}
+\answer{10.15}{(ii) speaks of maps into \(X\), and (i) of elements of \(X(A)\). The
+Yoneda lemma says that the elements of \(X(A)\) are the maps into \(X\)
+from one particular presheaf, \(H_{A}\).}{(i) \(⇒\) (ii): suppose \(θ ∘ α = θ ∘ β\). For every object \(A\) and
+every \(w ∈ W(A)\), \(θ_{A}(α_{A}(w)) = θ_{A}(β_{A}(w))\). Since
+\(θ_{A}\) is injective, \(α_{A}(w) = β_{A}(w)\). So \(α = β\).
+
+(ii) \(⇒\) (i): let \(x\), \(y ∈ X(A)\) with \(θ_{A}(x) = θ_{A}(y)\). By
+the Yoneda lemma, \(x = α_{A}(1_{A})\) and \(y = β_{A}(1_{A})\) for some
+\(α\), \(β\;{:}\;H_{A} ⇒ X\). The bijection is natural in \(X\), so
+\(θ ∘ α\) corresponds to \(θ_{A}(x)\) and \(θ ∘ β\) corresponds to
+\(θ_{A}(y)\). These are equal elements of \(X^{\prime}(A)\), so
+\(θ ∘ α = θ ∘ β\). By (ii), \(α = β\), so \(x = y\). ∎}

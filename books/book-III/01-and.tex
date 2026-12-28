@@ -1,0 +1,200 @@
+\gdef\bmplain{1 – ℝⁿ and ℂⁿ}\gdef\seclabel{When needed}\sectionpage{1}{$ℝ^{n}$ and $ℂ^{n}$}{after Axler, section 1A\par\lab{You need} \xref{sec-II-16}{Book II, section 16} (fields)\par\lab{When needed:} if you have never computed with lists of numbers.}
+
+\head{The question}
+
+Which numbers does linear algebra use, how do we compute with lists of
+them, and which rules do these computations obey?
+
+\head{The idea}
+
+A point of the plane is a list of two numbers, its coordinates; a point
+of space is a list of three. Linear algebra uses lists of any length,
+and the numbers in them may be real or complex. Two lists are added
+coordinate by coordinate, and a list is multiplied by a number
+coordinate by coordinate.
+
+\figIIIoneAdd
+
+So there are two things to prepare: the complex numbers, and the
+arithmetic of lists.
+
+\head{Complex numbers}
+
+\nexttarget{it-\bookid-1.1}\statement{Definition 1.1}{Complex numbers}{Axler 1.1}{A \emph{complex number} is an expression \(a + bi\) with \(a\),
+\(b ∈ ℝ\) (formally, the ordered pair \((a, b)\)). The set of complex
+numbers is \(ℂ\), with addition and multiplication
+
+\display{(a + bi) + (c + di) = (a + c) + (b + d)i \qquad (a + bi)(c + di) = (ac - bd) + (ad + bc)i}}
+
+We identify the real number \(a\) with \(a + 0i\), so \(ℝ ⊆ ℂ\), and we
+write \(i\) for \(0 + 1i\). Then \(i^{2} = {−}1\), and the product
+formula is what you get by expanding the brackets with the usual rules
+and replacing \(i^{2}\) by \({−}1\).
+
+\nexttarget{it-\bookid-1.2}\statement{Theorem 1.2}{Properties of complex arithmetic}{Axler 1.3}{Addition and multiplication in \(ℂ\) are commutative and associative; 0
+and 1 are identities (\(λ + 0 = λ\) and \(λ1 = λ\)); every \(α\) has a
+unique additive inverse; every \(α ≠ 0\) has a unique multiplicative
+inverse; and \(λ(α + β) = λα + λβ\). In the language of
+\xref{it-II-16.3}{Book II, Definition 16.3}: \(ℂ\) is a field.}
+
+\nexttarget{it-\bookid-1.3}\statement{Definition 1.3}{Subtraction and division}{Axler 1.5}{\({−}α\) is the additive inverse of \(α\), and \(β − α = β + ({−}α)\).
+For \(α ≠ 0\), \(1/α\) is the multiplicative inverse of \(α\), and
+\(β/α = β(1/α)\).}
+
+\head{Proof, step by step: inverses in $ℂ$ (Theorem 1.2)}
+
+\emph{Claim:} every \(α = a + bi ≠ 0\) has exactly one multiplicative
+inverse, namely \((a − bi)/(a^{2} + b^{2})\).
+
+\begin{steps}
+\step{The formula makes sense.}{This is the only place where \(α ≠ 0\) is used.}{Since \(α ≠ 0\), \(a\) and \(b\) are not both 0, so
+\(a^{2} + b^{2} > 0\) and the formula makes sense.}
+\step{Multiply \(α\) by its mirror image.}{The product formula of \xref{it-III-1.1}{Definition 1.1} with \(c = a\)
+and \(d = {−}b\).}{Multiply:
+\((a + bi)(a − bi) = (a^{2} + b^{2}) + ({−}ab + ba)i = a^{2} + b^{2}\).}
+\step{Divide by a real number.}{For a real number \(r\), \(r(c + di) = rc + rdi\), so dividing by a
+non-zero real is done part by part.}{Multiplying both sides by the real number 1\(/(a^{2} + b^{2})\) gives
+\(α · (a − bi)/(a^{2} + b^{2}) = 1\).}
+\step{There is only one inverse.}{Associativity and commutativity of multiplication; this proves
+uniqueness.}{If \(αβ = 1\) and \(αβ^{\prime} = 1\), then
+\(β = β(αβ^{\prime}) = (βα)β^{\prime} = β^{\prime}\). ∎}
+\end{steps}
+
+\figIIIoneInverse
+
+\head{One letter for both: \(𝐅\)}
+
+\emph{Notation (Axler 1.6).} \(𝐅\) stands for \(ℝ\) or \(ℂ\). A
+statement proved for \(𝐅\) therefore holds for both. Elements of \(𝐅\)
+are called \emph{scalars}.
+
+Axler develops linear algebra over \(𝐅\) so that every theorem holds for
+real and complex numbers at once. Almost all that is used about \(𝐅\) is
+that it is a field, in the sense of
+\xref{sec-II-16}{Book II, section 16}; that is why the theory works for
+both. (A few facts also use that \(𝐅\) is infinite, such as
+\xref{ex-III-2.13}{exercise 2.13} and the degree of a polynomial in
+\xref{sec-III-4}{section 4}.)
+
+\head{Lists}
+
+\nexttarget{it-\bookid-1.4}\statement{Definition 1.4}{List}{Axler 1.8}{For \(n ∈ ℕ\), a \emph{list} of length \(n\) is an ordered collection
+\((x_{1}, \ldots, x_{n})\) of \(n\) objects. Two lists are equal if and
+only if they have the same length and the same entries in the same
+order. The list of length 0 is written ( ). A list always has a finite
+length.}
+
+Note the difference between lists and sets: \((1, 1) ≠\) (1), but
+\(\{1, 1\} = \{1\}\); and \((1, 2) ≠ (2, 1)\), but
+\(\{1, 2\} = \{2, 1\}\).
+
+\head{The space \(𝐅^{n}\)}
+
+\nexttarget{it-\bookid-1.5}\statement{Definition 1.5}{\(𝐅^{n}\)}{Axler 1.11, 1.13, 1.18}{Fix an integer \(n ≥ 1\). \(𝐅^{n}\) is the set of lists of length \(n\)
+of elements of \(𝐅\), and \(x_{k}\) is the \emph{\(k\)-th coordinate} of
+\(x = (x_{1}, \ldots, x_{n})\). Addition and scalar multiplication work
+coordinate by coordinate:
+
+\nopagebreak
+
+\display{(x_1, \ldots, x_n) + (y_1, \ldots, y_n) = (x_1 + y_1, \ldots, x_n + y_n) \qquad \lambda (x_1, \ldots, x_n) = (\lambda x_1, \ldots, \lambda x_n)}}
+
+The zero list (0, \(\ldots\), 0) is written 0, and
+\({−}x = ({−}x_{1}, \ldots, {−}x_{n})\) (Axler 1.15, 1.17). For
+\(n = 0\) we put \(𝐅^{0} =\) \{( )\}, whose only element, the empty
+list, is its zero: \(𝐅^{0} = \{0\}\).
+
+Elements of \(𝐅^{n}\) are lists, not arrows. Pictures of arrows help in
+\(ℝ^{2}\) and \(ℝ^{3}\), but \(ℂ^{4}\) cannot be drawn, and the algebra
+does not need a picture.
+
+\nexttarget{it-\bookid-1.6}\statement{Proposition 1.6}{Arithmetic in \(𝐅^{n}\)}{Axler 1.14 and the exercises of section 1A}{For \(x\), \(y\), \(z ∈ 𝐅^{n}\) and \(a\), \(b ∈ 𝐅\): \(x + y = y + x\),
+\((x + y) + z = x + (y + z)\), \(x + 0 = x\), \(x + ({−}x) = 0\),
+\((ab)x = a(bx)\), \(1x = x\), \(a(x + y) = ax + ay\) and
+\((a + b)x = ax + bx\). Each rule holds because it holds in every
+coordinate, by the same rule in \(𝐅\) (\xref{ex-III-1.8}{exercises 1.8}
+and \xref{ex-III-1.9}{1.9}).}
+
+\xref{it-III-1.6}{Proposition 1.6} is the list of eight rules that
+\xref{sec-III-2}{section 2} turns into a definition. Nothing in it
+mentions coordinates, so any set with an addition and a scalar
+multiplication obeying the same rules can be treated in the same way.
+
+\head{Example: computing in \(ℂ\) and in \(ℂ^{3}\)}
+
+In \(ℂ\): \((2 + 3i)(1 − i) = 2 − 2i + 3i − 3i^{2} = 5 + i\), and
+1\(/(1 + 2i) = (1 − 2i)/5\). In \(ℂ^{3}\), with \(x = (1, i, 2 − i)\)
+and \(λ = i\): \(λx = (i, {−}1, 1 + 2i)\), and
+\(x + ({−}x) = (0, 0, 0)\).
+
+\begin{mistakes}
+\mistake{Treating a list as a set.}{Order and repetition matter, so \((1, 2) ≠ (2, 1)\) and \((4, 4) ≠\)
+(4).}
+\mistake{Dividing complex numbers part by part: \((a + bi)/(c + di)\) is not
+\(a/c + (b/d)i\).}{Multiply above and below by \(c − di\), which makes the denominator the
+real number \(c^{2} + d^{2}\).}
+\mistake{Forgetting that \(i^{2} = {−}1\) changes the real part of a product.}{\((a + bi)(c + di)\) has real part \(ac − bd\), not $ac$.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+A list of length \(n\) with entries in \(𝐅\) is a function
+\(\{1, \ldots, n\} → 𝐅\), so \(𝐅^{n}\) is the set of functions from an
+\(n\)-element set to \(𝐅\). It is also the \emph{product} of \(n\)
+copies of \(𝐅\): a list is determined by its \(n\) coordinates, and
+taking the \(k\)-th coordinate is a ``projection''.
+
+The first description is generalised in \xref{sec-III-2}{section 2} (the
+space \(𝐅^{S}\) of all functions \(S → 𝐅\)), the second in
+\xref{sec-III-10}{section 10} (products of vector spaces). In category
+theory both are instances of one notion, the product
+(\xref{sec-V-12}{Book V, section 12}).
+
+\takeaway{\(𝐅\) is \(ℝ\) or \(ℂ\), both fields; \(𝐅^{n}\) is the set of lists of
+length \(n\), with coordinatewise operations that obey the usual rules.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-1.3}{1.3},
+\xref{ex-\bookid-1.7}{1.7}, \xref{ex-\bookid-1.11}{1.11},
+\xref{ex-\bookid-1.12}{1.12}, \xref{ex-\bookid-1.14}{1.14}.
+
+\exercise{1.1}{}{}{Compute \((3 + 2i)(1 − 4i)\) and 1\(/(3 − 4i)\).}
+\exercise{1.2}{}{cf. Axler, 1A}{Show that \(({−}1 + \sqrt{3}\,i)/2\) is a cube root of 1.}
+\exercise{1.3}{}{cf. Axler, 1A}{Find two different square roots of \(i\).}
+\exercise{1.4}{}{cf. Axler, 1A}{Prove from the definition that multiplication in \(ℂ\) is commutative.}
+\exercise{1.5}{◆}{cf. Axler, 1A}{Prove that each \(α ∈ ℂ\) has a unique additive inverse.}
+\exercise{1.6}{}{cf. Axler, 1A}{Find \(x ∈ ℝ^{4}\) such that \((4, {−}3, 1, 7) + 2x = (5, 9, {−}6, 8)\).}
+\exercise{1.7}{◆}{cf. Axler, 1A}{Show that no \(λ ∈ ℂ\) satisfies
+\(λ(2 − 3i, 5 + 4i, {−}6 + 7i) = (12 − 5i, 7 + 22i, {−}32 − 9i)\).}
+\exercise{1.8}{}{cf. Axler, 1A}{Prove that \((x + y) + z = x + (y + z)\) for \(x\), \(y\),
+\(z ∈ 𝐅^{n}\).}
+\exercise{1.9}{}{cf. Axler, 1A}{Prove that \((a + b)x = ax + bx\) and \(a(x + y) = ax + ay\) for \(a\),
+\(b ∈ 𝐅\) and \(x\), \(y ∈ 𝐅^{n}\).}
+\exercise{1.10}{}{}{How many lists of length 3 have entries in \(\{0, 1\}\)? How many of
+them contain both 0 and 1?}
+\exercise{1.11}{◆}{}{An \emph{ordering} of a field \(𝐅\) is a subset \(P\) of \(𝐅\) (the
+``positive'' elements) such that (i) for each \(a ∈ 𝐅\), exactly one of
+\(a ∈ P\), \(a = 0\), \({−}a ∈ P\) holds, and (ii) \(a + b ∈ P\) and
+\(ab ∈ P\) whenever \(a\), \(b ∈ P\). The positive reals are an ordering
+of \(ℝ\). Prove that \(ℂ\) has no ordering.}
+\exercise{1.12}{◆}{}{Show that \(a + bi ↦ (a, b)\) is a bijection from \(ℂ\) to \(ℝ^{2}\)
+that respects addition and multiplication by real numbers. What does
+multiplication by a fixed complex number \(c + di\) become on \(ℝ^{2}\)?}
+\exercise{1.13}{}{}{Find all \(z ∈ ℂ\) with \(z^{2} = {−}5 + 12i\).}
+\exercise{1.14}{◆}{}{Prove that if \(λ ∈ 𝐅\), \(x ∈ 𝐅^{n}\) and \(λx = 0\), then \(λ = 0\) or
+\(x = 0\).}
+\exercise{1.15}{★}{}{Prove that every non-zero complex number has exactly two square roots.}
+
+\hinthead
+
+\hint{1.5}{For uniqueness, compute \(β + (α + β^{\prime})\) in two ways.}
+\hint{1.7}{Find \(λ\) from the first coordinates, then test the others.}
+\hint{1.11}{First show that \(a^{2} ∈ P\) for every \(a ≠ 0\). Then look at
+\(1^{2}\) and \(i^{2}\).}
+\hint{1.12}{Multiplication by \(c + di\) sends \(a + bi\) to
+\((ca − db) + (da + cb)i\).}
+\hint{1.14}{If \(λ ≠ 0\), multiply by \(1/λ\).}
+\hint{1.15}{Write \(z = a + bi\) and \(w = c + di\). Compare real and imaginary
+parts of \(z^{2} = w\), and show that
+\(a^{2} + b^{2} = \sqrt{c^{2} + d^{2}}\).}

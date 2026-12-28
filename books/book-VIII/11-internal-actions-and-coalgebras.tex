@@ -1,0 +1,605 @@
+\gdef\seclabel{When needed}\sectionpage{11}{Internal actions and coalgebras}{after Mac Lane and Moerdijk, §V.5--8\par\lab{You need} \xref{sec-VIII-8}{Sections 8} (coequalisers in a topos) and
+\xref{sec-VIII-9}{9} (slices and change of base);
+\xref{sec-V-20}{Book V, sections 20} (monads and their algebras) and
+\xref{sec-V-21}{21} (comonads and coalgebras)\par\lab{When needed:} for the proofs of the factorisation in \xref{sec-VIII-16}{section 16}.}
+
+\head{The question}
+
+Let \(ℰ\) be a topos. We build new toposes from \(ℰ\): objects of \(ℰ\)
+with an action of a group or a category that lives inside \(ℰ\). One
+theorem on comonads gives them all.
+
+\head{The idea}
+
+A topos behaves like a universe of sets, so it should contain groups,
+categories and actions, and it does. The language of generalised
+elements makes this painless: one writes \(g·(h·a) = (gh)·a\) as for
+sets, and reads the letters as arrows from an arbitrary stage. In
+\(\operatorname{Sh}(X)\), an internal group is a sheaf of groups, and an
+internal action is an action over every open set, compatible with
+restriction.
+
+The surprise is that internal actions form a topos again. For groups one
+can check this by hand (\xref{it-VIII-11.10}{Theorem 11.10}). For
+categories the direct construction of the exponentials is unpleasant,
+and the proof goes around it: it looks at an action in two ways.
+
+Look at the monoid case. A left action of \(M\) on \(A\) is a function
+\(M × A → A\), or a function \(A → A^{M}\) that sends \(a\) to its
+``orbit map'' \(m ↦ m·a\). Both contain the same information, and
+\xref{it-VIII-11.7}{Theorem 11.7} says that the two sets of axioms
+match.
+
+\figVIIIelevenTwoWays
+
+In general, an action \(C_{1} × F → F\) can be curried into an arrow
+from \(F\) into an object of functions on \(C_{1}\). In the first form
+it is an algebra of a monad, in the second a coalgebra of a comonad.
+Limits of coalgebras are easy when the comonad is left exact, and the
+logic of the coalgebras can be cut out of the logic of \(ℰ\) by
+equalisers.
+
+\note{\textbf{Recall.} A monad \(T\) has a unit \(A → TA\) and a
+multiplication \(TTA → TA\); an \emph{algebra} is an arrow \(TA → A\)
+that respects them. A comonad \(W\) has arrows \(WA → A\) and
+\(WA → WWA\); a \emph{coalgebra} is an arrow \(A → WA\)
+(\xref{sec-V-20}{Book V, sections 20} and \xref{sec-V-21}{21}).}
+
+\head{Elements over a stage}
+
+\nexttarget{it-\bookid-11.1}\statement{Definition 11.1}{Generalised element}{Mac Lane and Moerdijk, §V.5}{Let \(A\) and \(X\) be objects of a category. An arrow \(x\;{:}\;X → A\)
+is a \emph{generalised element} of \(A\), \emph{defined over} \(X\), or
+an \emph{\(X\)-based element}. Its \emph{restriction} along
+\(p\;{:}\;Y → X\) is \(x ∘ p\), an element defined over \(Y\). An arrow
+\(f\;{:}\;A → B\) sends \(x\) to \(f(x) = f ∘ x\). The elements
+\(1 → A\) are the \emph{global} ones.}
+
+\figVIIIelevenStages
+
+\nexttarget{it-\bookid-11.2}\statement{Proposition 11.2}{Working with generalised elements}{Mac Lane and Moerdijk, §V.5}{(a) Suppose a rule \(φ\) sends every generalised element
+\(x\;{:}\;X → A\), for every \(X\), to an element \(φ(x)\;{:}\;X → B\),
+with \(φ(x ∘ p) = φ(x) ∘ p\) for all \(p\;{:}\;Y → X\). Then there is
+exactly one arrow \(f\;{:}\;A → B\) with \(φ(x) = f(x)\) for all \(x\).
+
+(b) Two arrows \(f\), \(g\;{:}\;A → B\) are equal if and only if
+\(f(x) = g(x)\) for every generalised element \(x\) of \(A\).
+
+(c) For subobjects \(S\) and \(T\) of \(A\), \(S ⊆ T\) if and only if
+every generalised element of \(A\) that factors through \(S\) factors
+through \(T\).}
+
+\emph{Proof.} (a) Such a rule is a natural transformation
+\(\operatorname{Hom}({−}, A) → \operatorname{Hom}({−}, B)\), so this is
+the Yoneda lemma (\xref{it-V-11.3}{Book V, Corollary 11.3}):
+\(f = φ(1_{A})\), since \(φ(x) = φ(1_{A} ∘ x) = φ(1_{A}) ∘ x\).
+
+(b) Take \(x = 1_{A}\).
+
+(c) Take for \(x\) the monic \(S ↣ A\) itself. ∎
+
+So we may define arrows by formulas with elements and check equations
+with elements, as in \(\mathbf{Set}\), provided that ``for all
+elements'' means ``for all elements defined over all stages \(X\)''.
+
+\head{Groups inside a topos, and their actions}
+
+With generalised elements, the group laws can be written as for sets.
+Only the letters \(g\), \(h\), \(k\) now stand for arrows with the same
+domain.
+
+\nexttarget{it-\bookid-11.3}\statement{Definition 11.3}{Internal group; \(G\)-object}{Mac Lane and Moerdijk, §V.6}{An \emph{internal group}, or \emph{group object}, in \(ℰ\) is an object
+\(G\) with arrows \(e\;{:}\;1 → G\), \(m\;{:}\;G × G → G\) and
+\(i\;{:}\;G → G\) such that, for all generalised elements \(g\), \(h\),
+\(k\) over the same stage, with \(gh = m ∘ ⟨g, h⟩\) and
+\(g^{-1} = i ∘ g\), the group laws hold: \((gh)k = g(hk)\),
+\(eg = g = ge\), \(gg^{-1} = e = g^{-1}g\). (Here \(e\) also denotes the
+composite \(X → 1 → G\).)
+
+A \emph{left \(G\)-object} is an object \(A\) with an arrow
+\(G × A → A\), written \((g, a) ↦ g·a\), such that \(g·(h·a) = (gh)·a\)
+and \(e·a = a\). A \emph{\(G\)-map} \(f\) satisfies \(f(g·a) = g·f(a)\).
+The left \(G\)-objects form a category \(ℰ^{G}\).}
+
+\head{Categories inside a topos}
+
+\nexttarget{it-\bookid-11.4}\statement{Definition 11.4}{Internal category}{Mac Lane and Moerdijk, §V.7}{An \emph{internal category} \(C\) in \(ℰ\) consists of objects \(C_{0}\)
+(of objects) and \(C_{1}\) (of arrows), and arrows \(d_{0}\),
+\(d_{1}\;{:}\;C_{1} → C_{0}\) (domain and codomain),
+\(e\;{:}\;C_{0} → C_{1}\) (identities) and \(m\;{:}\;C_{2} → C_{1}\)
+(composition), where \(C_{2}\) is the pullback of composable pairs:
+
+\nopagebreak
+
+\figVIIIelevenPairs
+
+These data satisfy, for generalised elements, the laws of a category:
+\(d_{0}(e(c)) = c = d_{1}(e(c))\), \(d_{0}(g ∘ f) = d_{0}(f)\),
+\(d_{1}(g ∘ f) = d_{1}(g)\), associativity and the unit laws.}
+
+Exchanging \(d_{0}\) and \(d_{1}\), and with them the order of
+composition, gives the \emph{opposite} internal category
+\(C^{\mathrm{op}}\).
+
+\Needspace{16\baselineskip}
+
+\head{Actions of a category}
+
+\nexttarget{it-\bookid-11.5}\statement{Definition 11.5}{\(C\)-object}{Mac Lane and Moerdijk, §V.7}{A \emph{left \(C\)-object}, or \emph{internal diagram} on \(C\), is an
+arrow \(π\;{:}\;F → C_{0}\) with an \emph{action} \(C_{1} ×_{0} F → F\),
+\((f, a) ↦ f·a\), where \(C_{1} ×_{0} F\) is the pullback of \(d_{0}\)
+and \(π\), so that \(f·a\) is defined when \(d_{0}(f) = π(a)\). It must
+satisfy
+
+\display{\pi(f \cdot a) = d_1(f), \qquad e(\pi(a)) \cdot a = a, \qquad g \cdot (f \cdot a) = (g \circ f) \cdot a .}}
+
+\figVIIIelevenAction
+
+Maps of \(C\)-objects are arrows over \(C_{0}\) that respect the action.
+They form a category \(ℰ^{C}\). A left \(C^{\mathrm{op}}\)-object is an
+\emph{internal presheaf} on \(C\). (It is the same thing as a
+\emph{right \(C\)-object}, with action written \(a·f\), defined when
+\(d_{1}(f) = π(a)\).)
+
+If \(C_{0} = 1\), then \(C\) is an internal monoid, and a group object
+is a monoid with inverses; so \(ℰ^{G}\) is a special case of \(ℰ^{C}\).
+In \(\mathbf{Set}\), \(C\) is a small category, \(π\;{:}\;F → C_{0}\) is
+a family of sets \(F(c)\) indexed by the objects, and
+\(ℰ^{C} ≃ [C, \mathbf{Set}]\) (\xref{ex-VIII-11.3}{exercise 11.3}).
+
+\head{First form: an action is an algebra}
+
+\nexttarget{it-\bookid-11.6}\statement{Theorem 11.6}{\(C\)-objects are algebras}{Mac Lane and Moerdijk, Theorem V.7.2}{Let \(U\;{:}\;ℰ^{C} → ℰ/C_{0}\) forget the action. Then \(U\) has a left
+adjoint and \(ℰ^{C}\) is isomorphic, over \(ℰ/C_{0}\), to the category
+of algebras of a monad \(T\) on \(ℰ/C_{0}\)
+(\xref{it-V-20.3}{Book V, Definition 20.3}). As a functor,
+\(T = Σ_{d_{1}} ∘ d_{0}^{*}\), and \(T\) has the right adjoint
+\(Π_{d_{0}} ∘ d_{1}^{*}\).}
+
+\head{Proof of Theorem 11.6: $C$-objects are algebras}
+
+\begin{steps}
+\step{The functor \(T\): pairs (arrow, element over its domain).}{}{For \(p\;{:}\;X → C_{0}\), the pullback \(d_{0}^{*}(X)\) is
+\(C_{1} ×_{0} X → C_{1}\), and composing with \(d_{1}\) gives
+\(T(X) = C_{1} ×_{0} X\), over \(C_{0}\) by \((f, x) ↦ d_{1}(f)\).
+
+\figVIIIelevenMonad}
+\step{\(T\) is a monad.}{}{The unit is \(x ↦ (e(p(x)), x)\), an arrow over \(C_{0}\), and the
+multiplication is \((g, (f, x)) ↦ (g ∘ f, x)\). The monad laws are the
+unit and associativity laws of \(C\).}
+\step{Its algebras are the \(C\)-objects.}{}{An algebra is an arrow \(T(X) → X\) over \(C_{0}\), that is
+\((f, x) ↦ f·x\) with \(p(f·x) = d_{1}(f)\), and its unit and
+associativity laws are the other two equations of
+\xref{it-VIII-11.5}{Definition 11.5}. So algebras are \(C\)-objects, and
+algebra maps are maps of \(C\)-objects.}
+\step{The adjoints.}{}{The left adjoint is the free algebra functor
+(\xref{it-V-20.8}{Book V, Proposition 20.8}). In a topos
+\(d_{0}^{*} ⊣ Π_{d_{0}}\) and \(Σ_{d_{1}} ⊣ d_{1}^{*}\)
+(\xref{it-VIII-9.2}{Theorem 9.2}), and adjunctions compose. ∎}
+\end{steps}
+
+\head{Second form: an algebra is a coalgebra}
+
+\nexttarget{it-\bookid-11.7}\statement{Theorem 11.7}{Eilenberg and Moore}{Mac Lane and Moerdijk, Theorems V.8.1 and V.8.2}{Let \((T, η, μ)\) be a monad on a category \(𝒜\), and suppose that the
+functor \(T\) has a right adjoint \(W\). Then \(W\) carries a comonad
+structure \((W, ε, δ)\) such that the \(T\)-algebras and the
+\(W\)-coalgebras (\xref{it-V-21.9}{Book V, Definition 21.9}) form
+isomorphic categories over \(𝒜\). Under the isomorphism, a structure map
+\(h\;{:}\;TA → A\) corresponds to its transpose \(A → WA\).}
+
+\head{Proof, step by step: algebras are coalgebras (Theorem 11.7)}
+
+Write \(θ\;{:}\;𝒜(TA, B) ≅ 𝒜(A, WB)\) for the adjunction, natural in
+\(A\) and \(B\), and \(β_{B}\;{:}\;TWB → B\) for its counit. For
+\(h\;{:}\;TA → B\) put \(h^{\prime} = θ(h)\;{:}\;A → WB\), so
+\(h = β_{B} ∘ T(h^{\prime})\). Write
+\(θ^{2}\;{:}\;𝒜(TTA, B) → 𝒜(TA, WB) → 𝒜(A, WWB)\) for \(θ\) applied
+twice.
+
+The whole proof transposes: each law of the monad, moved across the
+adjunction, becomes a law of the comonad.
+
+\begin{steps}
+\step{The structure of \(W\), and the two rules for transposes.}{\(h ∘ η_{A} = β_{B} ∘ T(h^{\prime}) ∘ η_{A} = β_{B} ∘ η_{WB} ∘ h^{\prime}\)
+by naturality of \(η\). In the same way
+\(h ∘ μ_{A} = (β_{B} ∘ μ_{WB}) ∘ TT(h^{\prime})\), and \(θ^{2}\) is
+natural in \(A\).}{Define \(ε_{B} = β_{B} ∘ η_{WB}\;{:}\;WB → B\) and
+\(δ_{B} = θ^{2}(β_{B} ∘ μ_{WB})\;{:}\;WB → WWB\). Then for every
+\(h\;{:}\;TA → B\)
+
+\display{\varepsilon_B \circ h' = h \circ \eta_A, \qquad \delta_B \circ h' = \theta^2(h \circ \mu_A).}}
+\step{Naturality.}{\(ε\) is a composite of natural arrows. For \(b\;{:}\;B → B^{\prime}\)
+put \(k = b ∘ β_{B}\;{:}\;TWB → B^{\prime}\), whose transpose is
+\(W(b)\). By step 1,
+\(δ_{B^{\prime}} ∘ W(b) = θ^{2}(k ∘ μ_{WB}) = θ^{2}(b ∘ β_{B} ∘ μ_{WB}) = WW(b) ∘ δ_{B}\),
+the last step because \(θ^{2}\) is natural in \(B\).}{\(ε\) and \(δ\) are natural in \(B\).}
+\step{Coassociativity:}{Let \(h\;{:}\;TA → B\) and \(k = h ∘ μ_{A}\;{:}\;TTA → B\), so that
+\(θ(θ(k)) = δ_{B} ∘ h^{\prime}\). We transpose the two sides of
+\(k ∘ μ_{TA} = k ∘ T(μ_{A})\), which is associativity of \(μ\), three
+times.
+
+\begin{itemize}
+\tightlist
+\item
+  Step 1 for \(k\;{:}\;T(TA) → B\) gives
+  \(θ^{2}(k ∘ μ_{TA}) = δ_{B} ∘ θ(k)\). One more \(θ\) gives
+  \(W(δ_{B}) ∘ θ(θ(k)) = W(δ_{B}) ∘ δ_{B} ∘ h^{\prime}\).
+\item
+  First \(θ(k ∘ T(μ_{A})) = θ(k) ∘ μ_{A}\). Then step 1 for
+  \(θ(k)\;{:}\;TA → WB\) gives
+  \(θ^{2}(θ(k) ∘ μ_{A}) = δ_{WB} ∘ θ(θ(k)) = δ_{WB} ∘ δ_{B} ∘ h^{\prime}\).
+\end{itemize}
+
+So the two composites agree after every \(h^{\prime}\); take
+\(h^{\prime} = 1_{WB}\), that is \(h = β_{B}\).}{\(δ_{WB} ∘ δ_{B} = W(δ_{B}) ∘ δ_{B}\).}
+\step{Counit laws:}{With \(k\) as in step 3,
+\(ε_{WB} ∘ θ(θ(k)) = θ(k) ∘ η_{A} = θ(k ∘ T(η_{A})) = θ(h) = h^{\prime}\),
+using step 1 and \(μ_{A} ∘ T(η_{A}) = 1\). Also
+\(W(ε_{B}) ∘ θ(θ(k)) = θ(ε_{B} ∘ θ(k)) = θ(k ∘ η_{TA}) = θ(h) = h^{\prime}\),
+using step 1 and \(μ_{A} ∘ η_{TA} = 1\). Again take
+\(h^{\prime} = 1_{WB}\).}{\(ε_{WB} ∘ δ_{B} = 1 = W(ε_{B}) ∘ δ_{B}\).}
+\step{The unit law of an algebra is the counit law of a coalgebra.}{Step 1 says that the left-hand sides are equal.}{Let \(h\;{:}\;TA → A\) and \(s = h^{\prime}\;{:}\;A → WA\). Then
+\(h ∘ η_{A} = 1\) if and only if \(ε_{A} ∘ s = 1\).}
+\step{Associativity is coassociativity.}{\(θ^{2}\) sends the first arrow to \(δ_{A} ∘ s\) by step 1. It sends
+\(h ∘ T(h)\) to \(θ(θ(h) ∘ h) = θ(s ∘ h) = W(s) ∘ s\). And \(θ^{2}\) is
+a bijection.}{Also \(h ∘ μ_{A} = h ∘ T(h)\) if and only if \(δ_{A} ∘ s = W(s) ∘ s\).}
+\step{The two categories are the same.}{\(θ\) sends \(f ∘ h\) to \(W(f) ∘ h^{\prime}\) and \(k ∘ T(f)\) to
+\(k^{\prime} ∘ f\). ∎}{So \(h\) is an algebra structure exactly when \(s\) is a coalgebra
+structure. Moreover \(f\;{:}\;A → B\) is a map of algebras
+\((A, h) → (B, k)\) exactly when it is a map of coalgebras
+\((A, h^{\prime}) → (B, k^{\prime})\).}
+\end{steps}
+
+\head{Actions form a topos}
+
+\nexttarget{it-\bookid-11.8}\statement{Corollary 11.8}{Actions form a topos}{Mac Lane and Moerdijk, Corollary V.8.7 and Theorem V.7.1}{(a) If \(T\) is a monad on a topos \(ℰ\) and the functor \(T\) has a
+right adjoint, then the category \(ℰ^{T}\) of algebras is a topos, and
+the forgetful functor \(ℰ^{T} → ℰ\) has a left and a right adjoint.
+
+(b) For every internal category \(C\) of a topos \(ℰ\), the category
+\(ℰ^{C}\) is a topos, and the forgetful functor \(ℰ^{C} → ℰ/C_{0}\) has
+a left and a right adjoint. In particular \(ℰ^{G}\) is a topos for every
+internal group \(G\).}
+
+\figVIIIelevenRoad
+
+\emph{Proof.} (a) By \xref{it-VIII-11.7}{Theorem 11.7}, \(ℰ^{T}\) is
+isomorphic to the category of coalgebras of a comonad \(W\). Being a
+right adjoint, \(W\) preserves all limits, so it is left exact, and
+\xref{it-VIII-11.9}{Theorem 11.9} below applies. The two adjoints are
+the free algebra and the cofree coalgebra functors.
+
+(b) \(ℰ/C_{0}\) is a topos (\xref{it-VIII-9.2}{Theorem 9.2}). Apply (a)
+to the monad of \xref{it-VIII-11.6}{Theorem 11.6}. ∎
+
+\head{Coalgebras form a topos}
+
+\nexttarget{it-\bookid-11.9}\statement{Theorem 11.9}{Coalgebras form a topos}{Mac Lane and Moerdijk, Theorem V.8.4}{Let \((W, ε, δ)\) be a left exact comonad on a topos \(ℰ\). Then the
+category \(ℰ_{W}\) of coalgebras is a topos.}
+
+The plan: limits are those of \(ℰ\). A subobject of a coalgebra is a
+subobject in \(ℰ\) that is stable under the structure map, and an
+equation on characters expresses this. So \(Ω\) and the exponentials of
+\(ℰ_{W}\) are equalisers of cofree coalgebras.
+
+\head{Proof of Theorem 11.9, step by step}
+
+Let \(V\;{:}\;ℰ_{W} → ℰ\) be the forgetful functor and \(R\) its right
+adjoint, \(R(B) = (WB, δ_{B})\). The transpose of \(h\;{:}\;A → B\), for
+a coalgebra \((A, s)\), is the coalgebra map \(W(h) ∘ s\), and \(h\) is
+recovered from it by composing with \(ε_{B}\).
+
+\begin{steps}
+\step{Finite limits.}{}{Since \(W\) is left exact, \(ℰ_{W}\) has finite limits, built on those
+of \(ℰ\) (\xref{ex-V-21.13}{Book V, exercise 21.13}). So \(V\) preserves
+finite limits and monics. In particular, the structure map of
+\((A, s) × (B, t)\) is \(s × t\) followed by the isomorphism
+\(WA × WB ≅ W(A × B)\).}
+\step{Subcoalgebras.}{}{Let \((A, s)\) be a coalgebra and \(m\;{:}\;D ↣ A\) a subobject in
+\(ℰ\). Suppose that some \(d\;{:}\;D → WD\) satisfies
+\(W(m) ∘ d = s ∘ m\).
+
+\figVIIIelevenSubcoalgebra
+
+Since \(W(m)\) is monic, \(d\) is unique, and \((D, d)\) is a coalgebra.
+Indeed
+
+\display{\begin{aligned}
+m \circ \varepsilon_D \circ d &= \varepsilon_A \circ W(m) \circ d = \varepsilon_A \circ s \circ m = m, \\
+WW(m) \circ \delta_D \circ d &= \delta_A \circ s \circ m = W(s) \circ s \circ m = WW(m) \circ W(d) \circ d,
+\end{aligned}}
+
+and \(m\) and \(WW(m)\) are monic. We then call \(D\) a
+\emph{subcoalgebra}. These are the subobjects of \((A, s)\) in
+\(ℰ_{W}\).}
+\step{Claim: \(D\) is a subcoalgebra if and only if \(D = s^{-1}(WD)\).}{}{If \(D = s^{-1}(WD)\), the pullback projection is a map \(d\) as
+required.
+
+Conversely, let \(d\) be given; \(D ⊆ s^{-1}(WD)\) is clear. If
+\(x\;{:}\;X → A\) has \(s ∘ x = W(m) ∘ y\) for some \(y\), then
+\(x = ε_{A} ∘ s ∘ x = ε_{A} ∘ W(m) ∘ y = m ∘ ε_{D} ∘ y\), so \(x\)
+factors through \(m\). Use \xref{it-VIII-11.2}{Proposition 11.2} (c).}
+\step{Subobject classifier: the condition on characters.}{}{Let \(τ\;{:}\;WΩ → Ω\) be the character of \(W\)(true) : \(W1 ↣ WΩ\). If
+\(h\;{:}\;A → Ω\) is the character of \(m\), the two squares on the
+right are pullbacks, so \(τ ∘ W(h)\) is the character of \(W(m)\).
+
+\figVIIIelevenCharacter
+
+Pulling back along \(s\), the character of \(s^{-1}(WD)\) is
+\(τ ∘ W(h) ∘ s\). By the claim, \(h\) classifies a subcoalgebra if and
+only if \(h = τ ∘ W(h) ∘ s\).}
+\step{Subobject classifier: an equaliser.}{}{Let \(g = W(h) ∘ s\;{:}\;(A, s) → R(Ω)\) be the transpose of \(h\). The
+coalgebra map \(W(τ) ∘ δ_{Ω} ∘ g\) has transpose
+\(ε_{Ω} ∘ W(τ) ∘ δ_{Ω} ∘ g = τ ∘ ε_{WΩ} ∘ δ_{Ω} ∘ g = τ ∘ g\). So
+\(h = τ ∘ g\) if and only if \(g = W(τ) ∘ δ_{Ω} ∘ g\). Let \(Ω_{W}\) be
+the equaliser in \(ℰ_{W}\) of the two maps 1 and
+\(W(τ) ∘ δ_{Ω}\;{:}\;R(Ω) → R(Ω)\).
+
+\figVIIIelevenOmega
+
+We have shown
+
+\display{\mathcal{E}_W\big((A, s), \Omega_W\big) \;\cong\; \{\text{subcoalgebras of } (A, s)\} = \mathrm{Sub}(A, s),}
+
+naturally in \((A, s)\), because pullbacks in \(ℰ_{W}\) are computed in
+\(ℰ\).}
+\step{A representation of Sub is a subobject classifier.}{}{For let \(t\;{:}\;D ↣ Ω_{W}\) be the subobject that corresponds to the
+identity. Every subobject is the pullback of \(t\) along exactly one
+map. An arrow \(A → D\) is the same as an arrow \(A → Ω_{W}\) along
+which \(t\) pulls back to the whole of \(A\), and there is exactly one
+of these; so \(D\) is terminal.}
+\step{Exponentials: the condition on transposes.}{}{Let \((B, t)\) and \((C, u)\) be coalgebras. Let
+\(ρ\;{:}\;W(C^{B}) → (WC)^{B}\) be the transpose of
+
+\display{W(C^B) \times B \xrightarrow{\,1 \times t\,} W(C^B) \times WB \cong W(C^B \times B) \xrightarrow{\,W(\mathrm{ev})\,} WC .}
+
+Let \(f\;{:}\;A × B → C\) be an arrow of \(ℰ\),
+\(f^{\prime}\;{:}\;A → C^{B}\) its transpose, and
+\(g = W(f^{\prime}) ∘ s\;{:}\;(A, s) → R(C^{B})\). The map \(f\) is a
+coalgebra map if and only if \(u ∘ f\) equals the composite
+\(A × B → WA × WB ≅ W(A × B) → WC\) of \(s × t\) and \(W(f)\).
+
+The transposes of these two arrows are \(u^{B} ∘ f^{\prime}\) and
+\(ρ ∘ g\). For the second, note that \(W(f) = W\)(ev)
+\({}∘ W(f^{\prime} × 1)\). So the condition is
+\(u^{B} ∘ f^{\prime} = ρ ∘ g\), an equality of arrows \(A → (WC)^{B}\).}
+\step{Exponentials: an equaliser.}{}{Transpose once more, to maps of coalgebras \((A, s) → R((WC)^{B})\); an
+arrow \(k\) goes to \(W(k) ∘ s\). The left side becomes
+\(W(u^{B}) ∘ W(f^{\prime}) ∘ s = W(u^{B}) ∘ g\). The right side becomes
+\(W(ρ) ∘ W(g) ∘ s = W(ρ) ∘ δ ∘ g\), because \(g\) is a map of
+coalgebras.
+
+So coalgebra maps \((A, s) × (B, t) → (C, u)\) correspond, naturally in
+\((A, s)\), to the maps \(g\) that equalise
+
+\display{W(u^B),\; W(\rho) \circ \delta \;:\; R(C^B) \rightrightarrows R\big((WC)^B\big).}
+
+The equaliser of this pair in \(ℰ_{W}\) is the exponential. ∎}
+\end{steps}
+
+\head{\(G\)-objects, directly}
+
+For a group nothing has to be cut out: the inverses make the
+constructions of \(ℰ\) work as they are.
+
+\nexttarget{it-\bookid-11.10}\statement{Theorem 11.10}{\(G\)-objects, directly}{Mac Lane and Moerdijk, Theorem V.6.1}{Let \(G\) be an internal group of a topos \(ℰ\). Then \(ℰ^{G}\) is a
+topos in which
+
+(a) finite limits are those of \(ℰ\), with \(g·(a, b) = (g·a, g·b)\) on
+a product;
+
+(b) the exponential of \(B\) and \(C\) is \(C^{B}\) with the action
+\((g·t)(b) = g·t(g^{-1}·b)\);
+
+(c) the subobject classifier is \(Ω\) with the trivial action
+\(g·p = p\).}
+
+\figVIIIelevenConjugate
+
+\emph{Proof.} We use generalised elements throughout. (a) is clear,
+since the forgetful functor of algebras creates limits
+(\xref{it-V-21.11}{Book V, Proposition 21.11}).
+
+(b) Unwinding the formula, \(g·(h·t) = (gh)·t\) and \(e·t = t\), so this
+is an action. Let \(f\;{:}\;A × B → C\) be an arrow of \(ℰ\) with
+transpose \(f^{\prime}\), so \(f^{\prime}(a)(b) = f(a, b)\). It is a
+\(G\)-map if and only if \(f(g·a, g·b) = g·f(a, b)\) for all \(g\),
+\(a\), \(b\). Replace \(b\) by \(g^{-1}·b\): this holds for all \(g\),
+\(a\), \(b\) if and only if
+\(f^{\prime}(g·a)(b) = g·f^{\prime}(a)(g^{-1}·b) = (g·f^{\prime}(a))(b)\),
+which says that \(f^{\prime}\) is a \(G\)-map.
+
+(c) Let \(m\;{:}\;D ↣ E\) be a monic \(G\)-map, with character \(χ\) in
+\(ℰ\). We show \(χ(g·x) = χ(x)\) for \(x\;{:}\;X → E\) and
+\(g\;{:}\;X → G\). These are the characters of the subobjects
+\((g·x)^{-1}(D)\) and \(x^{-1}(D)\) of \(X\). For \(p\;{:}\;Y → X\), the
+element \((g·x) ∘ p = (g ∘ p)·(x ∘ p)\) lies in \(D\) if and only if
+\(x ∘ p\) does: act with \(g ∘ p\), or with its inverse, and use that
+\(D\) is closed under the action. By
+\xref{it-VIII-11.2}{Proposition 11.2} (c) the two subobjects are equal.
+
+So \(χ\) is a \(G\)-map into \(Ω\) with the trivial action. Since
+pullbacks are computed in \(ℰ\), \(D\) is the pullback of true along
+\(χ\) in \(ℰ^{G}\), and uniqueness of \(χ\) holds already in \(ℰ\). ∎
+
+For a monoid that is not a group, (b) and (c) fail, and one needs
+\xref{it-VIII-11.8}{Corollary 11.8}.
+
+\head{Example: functions as coalgebras}
+
+Let \(C\) be the category with two objects 0 and 1 and one arrow
+\(0 → 1\) besides the identities, as an internal category of
+\(\mathbf{Set}\). Then \(\mathbf{Set}/C_{0} ≃ \mathbf{Set}^{2}\), and a
+\(C\)-object is a function \(X_{0} → X_{1}\).
+
+\emph{The monad and the comonad.} An element of \(T(X)\) over \(c\) is a
+pair \((f, x)\) with \(f\) an arrow from \(c^{\prime}\) to \(c\) and
+\(x ∈ X_{c^{\prime}}\). So \(T(X_{0}, X_{1}) = (X_{0}, X_{0} + X_{1})\).
+Its right adjoint is \(W(Y_{0}, Y_{1}) = (Y_{0} × Y_{1}, Y_{1})\): a map
+from \(T(X)\) to \(Y\) consists of functions \(X_{0} → Y_{0}\),
+\(X_{0} → Y_{1}\) and \(X_{1} → Y_{1}\). The counit is
+\((y_{0}, y_{1}) ↦ y_{0}\) at 0 and the identity at 1. The
+comultiplication is \((y_{0}, y_{1}) ↦ ((y_{0}, y_{1}), y_{1})\) at 0
+and the identity at 1.
+
+\emph{Coalgebras.} A structure map consists of \(X_{0} → X_{0} × X_{1}\)
+and \(X_{1} → X_{1}\). By the counit law it has the form
+\(x ↦ (x, r(x))\) at 0 and is the identity at 1. So a coalgebra is a
+function \(r\;{:}\;X_{0} → X_{1}\), as promised.
+
+\emph{The subobject classifier.} In \(\mathbf{Set}^{2}\), \(Ω = (2, 2)\)
+and \(WΩ = (2 × 2, 2)\). The subobject \(W\)(true) is (\((1, 1)\), 1),
+so \(τ(p, q) = p ∧ q\) at 0 and \(τ(q) = q\) at 1. At 0, \(W(τ) ∘ δ\)
+sends \((p, q)\) to \((p ∧ q, q)\). The equaliser with the identity is
+the set of \((p, q)\) with \(p ∧ q = p\), that is \(p ≤ q\):
+
+\nopagebreak
+
+\display{\Omega_W = \big(\{(0,0),\ (0,1),\ (1,1)\} \xrightarrow{\ (p,q) \mapsto q\ } \{0, 1\}\big).}
+
+\figVIIIelevenThree
+
+This is the three-valued \(Ω\) of the topos of functions
+(\xref{it-VII-3.6}{Book VII, Theorem 3.6}): an element of \(X_{0}\) is
+not in a subobject, or enters it at stage 1, or is in it from the start.
+
+\begin{mistakes}
+\mistake{Reading ``for all elements'' as ``for all global elements''.}{Equations must hold for elements over every stage \(X\); global elements
+\(1 → A\) are usually too few (\xref{sec-VII-8}{Book VII, section 8}).}
+\mistake{Applying \xref{it-VIII-11.9}{Theorem 11.9} to a comonad that is not left
+exact.}{Left exactness is a hypothesis. Without it the coalgebras may still form
+a topos (\xref{ex-VIII-11.8}{exercise 11.8}) or may not
+(\xref{ex-VIII-11.15}{exercise 11.15}).}
+\mistake{Using the trivial action on \(Ω\) for a monoid.}{This is right for groups only. For a monoid \(M\) in \(\mathbf{Set}\),
+\(Ω\) is the set of left ideals with a non-trivial action
+(\xref{ex-VIII-11.9}{exercise 11.9}).}
+\mistake{Mixing up the two adjoints of the forgetful functor.}{The left adjoint is free, \(X ↦ G × X\); the right adjoint is cofree,
+\(X ↦ X^{G}\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+For a left exact comonad \(W\), the forgetful functor \(ℰ_{W} → ℰ\) is
+the inverse image of a geometric morphism \(ℰ → ℰ_{W}\).
+\xref{sec-VIII-16}{Section 16} proves that, up to equivalence, these are
+exactly the surjections of toposes. \xref{sec-VIII-15}{Section 15}
+studies the functors between categories of \(G\)-objects induced by a
+homomorphism, now for right actions. Internal categories return in
+\xref{sec-VIII-28}{section 28}, with descent and stacks. Internal
+presheaves over a base topos are the starting point of topos theory
+\emph{over a base}, the setting of Part \(B\) of Johnstone's
+\emph{Sketches of an Elephant}.
+
+\takeaway{Generalised elements let us do algebra inside a topos as if it were
+\(\mathbf{Set}\). Actions of an internal category are algebras of a
+monad that has a right adjoint, hence coalgebras of a left exact
+comonad, and the coalgebras of a left exact comonad on a topos form a
+topos.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-11.3}{11.3},
+\xref{ex-\bookid-11.6}{11.6}, \xref{ex-\bookid-11.8}{11.8},
+\xref{ex-\bookid-11.9}{11.9}, \xref{ex-\bookid-11.13}{11.13}.
+
+\exercise{11.1}{}{}{Show that \(X\)-based elements of \(A × B\) are pairs of \(X\)-based
+elements of \(A\) and of \(B\), and that a monic \(m\;{:}\;A ↣ B\) is an
+isomorphism if and only if every generalised element of \(B\) factors
+through \(m\).}
+\exercise{11.2}{}{cf. Mac Lane and Moerdijk, §V.6}{Show that an internal group structure on \(G\) is the same as a group
+structure on each set \(\operatorname{Hom}(X, G)\) such that restriction
+along every \(p\;{:}\;Y → X\) is a homomorphism.}
+\exercise{11.3}{}{}{Show that an internal category \(C\) in \(\mathbf{Set}\) is a small
+category, that \(\mathbf{Set}^{C} ≃ [C, \mathbf{Set}]\), and that
+internal presheaves on \(C\) are presheaves.}
+\exercise{11.4}{}{}{Describe the internal groups \(G\) of \(\operatorname{Sh}(X)\) and the
+objects of \(\operatorname{Sh}(X)^{G}\).}
+\exercise{11.5}{}{}{For an object \(I\) of \(ℰ\), show that \(C_{0} = C_{1} = I\), with all
+structure maps identities, is an internal category, and that
+\(ℰ^{C} ≅ ℰ/I\).}
+\exercise{11.6}{}{}{Let \(M\) be a monoid in \(\mathbf{Set}\) and \(T(A) = M × A\) its
+monad, with \(η(a) = (1, a)\) and \(μ(m, (n, a)) = (mn, a)\). Compute
+the comonad of \xref{it-VIII-11.7}{Theorem 11.7} on \(W(B) = B^{M}\).}
+\exercise{11.7}{}{}{Let \(W\) be a left exact comonad on a topos \(ℰ\). Show that the
+forgetful functor \(V\;{:}\;ℰ_{W} → ℰ\) and its right adjoint \(R\) form
+a geometric morphism \(ℰ → ℰ_{W}\), and that it is surjective in the
+sense of \xref{it-VII-28.5}{Book VII, Definition 28.5}.}
+\exercise{11.8}{}{}{Let \(E\) be an object of \(ℰ\) and \(W = {−} × E\), with \(ε = π_{1}\)
+and \(δ(a, x) = ((a, x), x)\). Show that \(ℰ_{W} ≅ ℰ/E\), and that \(W\)
+is left exact if and only if \(E ≅ 1\). So \(ℰ_{W}\) is a topos even
+when \(W\) is not left exact.}
+\exercise{11.9}{◆}{}{Use the proof of \xref{it-VIII-11.9}{Theorem 11.9} to compute the
+subobject classifier of the topos of left \(M\)-sets from the comonad of
+\xref{ex-VIII-11.6}{exercise 11.6}, and compare with
+\xref{it-VII-5.3}{Book VII, Theorem 5.3}.}
+\exercise{11.10}{◆}{cf. Mac Lane and Moerdijk, ch. V, ex. 6}{Let \(G\) be a topological group and \(G^{d}\) the same group with the
+discrete topology. For a right \(G^{d}\)-set \(X\), let \(W(X)\) be the
+set of \(x ∈ X\) whose isotropy subgroup \(\{g\;{:}\;x·g = x\}\) is
+open. Show that \(W\) is a left exact comonad on the topos of right
+\(G^{d}\)-sets, and that its coalgebras are the continuous right
+\(G\)-sets of \xref{sec-VIII-7}{section 7}. Deduce that these form a
+topos.}
+\exercise{11.11}{◆}{}{Let \(p\;{:}\;E → I\) be a surjective function. Let \(C\) be the
+internal category of \(\mathbf{Set}\) with \(C_{0} = E\),
+\(C_{1} = \{(x, y) ∈ E × E\;{:}\;p(x) = p(y)\}\), \(d_{0}(x, y) = x\)
+and \(d_{1}(x, y) = y\). Show that
+\(\mathbf{Set}^{C} ≃ \mathbf{Set}/I\).}
+\exercise{11.12}{◆}{cf. Mac Lane and Moerdijk, ch. V, ex. 11}{Let \(C\) be an internal category of \(ℰ\). For an object \(S\) of
+\(ℰ\), let \(Δ(S)\) be \(π_{1}\;{:}\;C_{0} × S → C_{0}\) with the action
+\(f·(c, x) = (d_{1}(f), x)\). Show that \(Δ\;{:}\;ℰ → ℰ^{C}\) has a left
+adjoint, which sends \(F\) to the coequaliser of the action and the
+projection \(C_{1} ×_{0} F → F\).}
+\exercise{11.13}{◆}{}{Let \(G\) be an internal group, acting on itself by left multiplication.
+So \(G\) becomes a left \(G\)-object. Show that the slice category of
+\(ℰ^{G}\) over it is equivalent to \(ℰ\).}
+\exercise{11.14}{★}{cf. Mac Lane and Moerdijk, ch. V, ex. 9}{Let \(φ\;{:}\;ℰ → ℱ\) be a left exact functor between toposes. Let
+\(\operatorname{Gl}(\varphi)\) have as objects the triples \((X, Y, a)\)
+with \(X\) in \(ℰ\), \(Y\) in \(ℱ\) and \(a\;{:}\;Y → φ(X)\), and as
+maps the pairs \((f, g)\) with \(a^{\prime} ∘ g = φ(f) ∘ a\). Show that
+\(\operatorname{Gl}(\varphi)\) is a topos.}
+\exercise{11.15}{★}{}{Let \(𝒬\) be the category of sets with an equivalence relation, whose
+maps are the functions that send each class \emph{onto} a class. Show
+that \(𝒬\) is isomorphic to the category of coalgebras of a comonad on
+\(\mathbf{Set}\), and that \(𝒬\) is not a topos.}
+
+\hinthead
+
+\hint{11.9}{\(W(Ω)\) is the set of subsets of \(M\). Find \(τ\), then the subsets
+fixed by \(W(τ) ∘ δ\).}
+\hint{11.10}{\(W(X)\) is a subobject of \(X\). A coalgebra structure is a section of
+a monic.}
+\hint{11.11}{Over each point of \(I\), the category \(C\) is a non-empty set in which
+any two objects are joined by exactly one arrow.}
+\hint{11.12}{A map \(F → C_{0} × S\) over \(C_{0}\) is determined by its second
+component.}
+\hint{11.13}{For a \(G\)-map \(p\;{:}\;A → G\), look at the part of \(A\) that lies
+over \(e\).}
+\hint{11.14}{Consider \(W(X, Y) = (X, Y × φ(X))\) on \(ℰ × ℱ\).}
+\hint{11.15}{Try \(W(A) = \{(a, S)\;{:}\;a ∈ S ⊆ A\}\). For the second part, let
+\(E\) be a two-element set with one class, and look at the coequaliser
+of the swap of \(E\) and the identity, before and after the functor
+\({−} × E\).}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  Every topos has finite colimits, from the monadicity of the power
+  object functor (\xref{sec-VIII-8}{section 8}).
+\item
+  In a topos, pullbacks of epics are epic and the initial object is
+  strict (\xref{sec-VIII-9}{section 9}).
+\item
+  A subobject of a \(j\)-sheaf is a \(j\)-sheaf if and only if it is
+  closed (\xref{sec-VIII-10}{section 10}).
+\item
+  Grothendieck topologies on a small category \(𝒞\) correspond to
+  Lawvere--Tierney topologies on \(\operatorname{PSh}(𝒞)\)
+  (\xref{sec-VIII-10}{section 10}).
+\item
+  If a monad \(T\) has a right adjoint \(W\), then \(T\)-algebras are
+  \(W\)-coalgebras (\xref{it-VIII-11.7}{Theorem 11.7}).
+\item
+  The subobject classifier of the topos of coalgebras of a left exact
+  comonad (\xref{it-VIII-11.9}{Theorem 11.9}).
+\end{enumerate}}

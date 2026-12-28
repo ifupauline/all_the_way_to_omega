@@ -1,0 +1,597 @@
+\gdef\seclabel{Core}\sectionpage{25}{Geometric modality and Kripke–Joyal semantics}{after Goldblatt, §14.5--14.6\par\lab{You need} \xref{sec-VII-13}{Sections 13} (the system IL), \xref{sec-VII-17}{17}
+(models in a topos), \xref{sec-VII-23}{23} (sheaves on a space) and
+\xref{sec-VII-24}{24} (topologies \(j\));
+\xref{sec-VI-10}{Book VI, section 10} (Kripke models)}
+
+\head{The question}
+
+A topology \(j\) says ``locally''. Which laws of logic does this word
+obey? And when is a formula about the elements of a sheaf true over an
+open set?
+
+\head{The idea}
+
+We write \(∇α\) for ``\(α\) holds locally''.
+
+The modal reading turns the three axioms of a topology into three laws
+about ``locally''.
+
+\begin{itemize}
+\tightlist
+\item
+  What is true is locally true \((α ⊃ ∇α)\);
+\item
+  ``locally locally'' is just ``locally'' \((∇∇α ⊃ ∇α)\);
+\item
+  and ``locally \(α\) and \(β\)'' means ``locally \(α\) and locally
+  \(β\)''.
+\end{itemize}
+
+Unlike the necessity of modal logic, \(∇\) \emph{weakens} a statement.
+
+Kripke--Joyal semantics says what it means for a formula about local
+elements to be true over an open set. The clauses for \(∧\), \(⊃\) and
+\(∀\) are Kripke's clauses (\xref{sec-VI-10}{Book VI, section 10}), with
+``every later node'' replaced by ``every smaller open set'': smaller
+open sets carry more information, just as later nodes do.
+
+The new feature is in \(∨\) and \(∃\): they are \emph{local}. ``\(φ\) or
+\(ψ\)'' over \(V\) only says that \(V\) can be covered by open pieces on
+each of which one of them holds; ``there is a \(w\)'' only says that
+witnesses exist on the pieces of a cover, and these local witnesses need
+not glue to a single one (\xref{it-VII-25.10}{Proposition 25.10}).
+
+\figVIItwentyfiveOr
+
+\head{``Locally'' as a connective}
+
+Throughout, \((ℰ, j)\) is an \emph{elementary site}: a topos \(ℰ\) with
+a Lawvere--Tierney topology \(j\;{:}\;Ω → Ω\)
+(\xref{sec-VII-24}{section 24}).
+
+The truth values of \(ℰ\) are the arrows \(1 → Ω\). They form a Heyting
+algebra \(ℰ(1, Ω)\), with \(p ∧ q = {∧} ∘ ⟨p, q⟩\),
+\(p ⇒ q = {⇒} ∘ ⟨p, q⟩\) and so on (\xref{sec-VII-10}{sections 10} and
+\xref{sec-VII-12}{12}). For a truth value \(p\) write \(j(p) = j ∘ p\).
+
+Composing the three axioms of a topology with truth values gives, for
+all \(p\) and \(q\),
+
+\display{p \le j(p), \qquad j(j(p)) = j(p), \qquad j(p \wedge q) = j(p) \wedge j(q)}
+
+The first is the inequality of \xref{sec-VII-24}{section 24}
+(\(j ∘ {\operatorname{true}} = \operatorname{true}\) holds if and only
+if \({∧} ∘ ⟨1_{Ω}, j⟩ = 1_{Ω}\)), composed with \(p\). The third makes
+\(j\) \emph{monotone}: if \(p ≤ q\), then
+\(j(p) = j(p ∧ q) = j(p) ∧ j(q) ≤ j(q)\).
+
+\nexttarget{it-\bookid-25.1}\statement{Definition 25.1}{Modal sentences and their values}{Goldblatt, §14.5}{The \emph{modal sentences} are built like the sentences of
+\xref{sec-VII-9}{section 9}, from the atoms \(π_{0}\), \(π_{1}\),
+\(\ldots\) with \(∼\), \(∧\), \(∨\), \(⊃\), and one more one-place
+connective \(∇\), read ``it is locally the case that''. We write
+\(α ≡ β\) for \((α ⊃ β) ∧ (β ⊃ α)\). An \(ℰ\)-valuation
+\(V\;{:}\;Φ_{0} → ℰ(1, Ω)\) of the atoms (\xref{sec-VII-9}{section 9})
+extends to all modal sentences by the clauses of
+\xref{sec-VII-9}{section 9} and
+
+\display{V(\nabla\alpha) = j \circ V(\alpha)}}
+
+A modal sentence \(α\) is \emph{valid} on \((ℰ, j)\), written
+\((ℰ, j) ⊨ α\), if \(V(α) = \operatorname{true}\) for every
+\(ℰ\)-valuation \(V\).
+
+In a Heyting algebra \(p ⇒ q = \operatorname{true}\) if and only if
+\(p ≤ q\). So \(α ⊃ β\) is valid on \((ℰ, j)\) if and only if
+\(V(α) ≤ V(β)\) for every \(V\), and \(α ≡ β\) is valid if and only if
+\(V(α) = V(β)\) for every \(V\).
+
+\head{The laws of ``locally''}
+
+\nexttarget{it-\bookid-25.2}\statement{Definition 25.2}{The system \(𝒥\)}{Goldblatt, §14.5}{The axioms of \(𝒥\) are all modal instances of the axiom schemata I--XI
+of Goldblatt's intuitionistic system IL (\xref{sec-VII-13}{section 13}),
+together with all instances of
+
+\begin{itemize}
+\tightlist
+\item
+  \(J1\): \((α ⊃ β) ⊃ (∇α ⊃ ∇β)\);
+\item
+  \(J2\): \(∇(α ⊃ α)\);
+\item
+  \(J3\): \(∇∇α ⊃ ∇α\).
+\end{itemize}}
+
+The only rule is Detachment: from \(α\) and \(α ⊃ β\), infer \(β\). We
+write \(𝒥 ⊢ α\) if \(α\) is a theorem. (Goldblatt gives two equivalent
+lists of modal schemata; we use this one.)
+
+A theorem of IL is obtained from instances of I--XI by Detachment.
+Replacing its atoms by modal sentences everywhere turns the derivation
+into one in \(𝒥\). So every modal instance of an IL-theorem is a theorem
+of \(𝒥\).
+
+In particular, if \(𝒥 ⊢ α ⊃ β\) and \(𝒥 ⊢ β ⊃ γ\), then \(𝒥 ⊢ α ⊃ γ\)
+(``chaining''), and the two antecedents of \(α ⊃ (β ⊃ γ)\) may be
+exchanged.
+
+\nexttarget{it-\bookid-25.3}\statement{Proposition 25.3}{The three laws of a topology}{}{For all modal sentences \(α\) and \(β\):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  (a) \(𝒥 ⊢ α ⊃ ∇α\);
+\item
+  (b) \(𝒥 ⊢ ∇∇α ⊃ ∇α\);
+\item
+  (c) \(𝒥 ⊢ ∇(α ∧ β) ≡ (∇α ∧ ∇β)\).
+\end{itemize}}
+
+\emph{Proof.} (b) is \(J3\).
+
+(a) \(J1\), with \(α ⊃ α\) in place of \(α\) and \(α\) in place of
+\(β\), gives \(((α ⊃ α) ⊃ α) ⊃ (∇(α ⊃ α) ⊃ ∇α)\). Chaining with the
+IL-theorem \(α ⊃ ((α ⊃ α) ⊃ α)\) gives \(α ⊃ (∇(α ⊃ α) ⊃ ∇α)\). Exchange
+the antecedents and detach \(J2\): \(α ⊃ ∇α\).
+
+(c) From the IL-theorem \(α ∧ β ⊃ α\), \(J1\) and Detachment give
+\(∇(α ∧ β) ⊃ ∇α\); likewise \(∇(α ∧ β) ⊃ ∇β\); the IL-theorem
+\((γ ⊃ δ) ⊃ ((γ ⊃ ε) ⊃ (γ ⊃ δ ∧ ε))\) combines them into
+\(∇(α ∧ β) ⊃ (∇α ∧ ∇β)\).
+
+Conversely, \(J1\) gives \((α ⊃ α ∧ β) ⊃ (∇α ⊃ ∇(α ∧ β))\). Chaining
+with the IL-theorem \(β ⊃ (α ⊃ α ∧ β)\) and exchanging gives
+\(∇α ⊃ (β ⊃ ∇(α ∧ β))\).
+
+\(J1\) again gives \((β ⊃ ∇(α ∧ β)) ⊃ (∇β ⊃ ∇∇(α ∧ β))\), so
+\(∇α ⊃ (∇β ⊃ ∇∇(α ∧ β))\) by chaining. Using \(J3\) inside (by the
+IL-theorem \((δ ⊃ ε) ⊃ ((γ ⊃ (η ⊃ δ)) ⊃ (γ ⊃ (η ⊃ ε)))\)) we get
+\(∇α ⊃ (∇β ⊃ ∇(α ∧ β))\), and hence \((∇α ∧ ∇β) ⊃ ∇(α ∧ β)\). ∎
+
+The three laws alone, with Detachment as the only rule, are weaker than
+\(𝒥\): they do not derive \(J1\) (\xref{ex-VII-25.15}{exercise 25.15}).
+
+\head{The laws are exactly right}
+
+\nexttarget{it-\bookid-25.4}\statement{Theorem 25.4}{Soundness and completeness of \(𝒥\)}{Goldblatt, §14.5}{A modal sentence \(α\) is a theorem of \(𝒥\) if and only if \(α\) is
+valid on every elementary site.}
+
+The walkthrough proves ``only if'' (soundness). Goldblatt states the
+completeness half without proof; it is proved in his paper
+\emph{Grothendieck topology as geometric modality} (1981).
+
+\head{Proof, step by step: soundness of $𝒥$ (Theorem 25.4)}
+
+Fix an elementary site \((ℰ, j)\) and a valuation \(V\), and write
+\(H = ℰ(1, Ω)\), \(p = V(α)\) and \(q = V(β)\).
+
+\begin{steps}
+\step{What has to be shown.}{\(p ⇒ q = \operatorname{true}\) if and only if \(p ≤ q\), in every
+Heyting algebra.}{Every axiom of \(𝒥\) has value true under \(V\), and Detachment
+preserves ``value true under every valuation''. An implication has value
+true if and only if the value of its antecedent is \(≤\) that of its
+consequent.}
+\step{The intuitionistic axioms.}{The subsentences of an axiom enter its value only through their values
+in \(H\), and the schemata are true for all elements of any Heyting
+algebra.}{A modal instance of one of the schemata I--XI is evaluated exactly as an
+instance in which some atoms happen to have the values \(V(∇γ)\). Every
+instance of I--XI has value true under every valuation in every topos,
+whatever values its atoms get (\xref{sec-VII-13}{section 13}).}
+\step{\(J2\).}{\(p ⇒ p = \operatorname{true}\) in any Heyting algebra, and
+\(j ∘ {\operatorname{true}} = \operatorname{true}\).}{\(V(∇(α ⊃ α)) = j(p ⇒ p) = j\)(true) \(= \operatorname{true}\).}
+\step{\(J3\).}{\(j ∘ j = j\).}{\(V(∇∇α) = j(j(p)) = j(p) = V(∇α)\), so
+\(V(∇∇α ⊃ ∇α) = \operatorname{true}\).}
+\step{\(J1\).}{The inflationary law \(p ≤ j(p)\) and the preservation of \(∧\) combine
+into this ``internal'' monotonicity; monotonicity of \(j\) alone would
+not be enough, since \(p ⇒ q\) need not be true.}{We need \((p ⇒ q) ≤ (j(p) ⇒ j(q))\), that is, \((p ⇒ q) ∧ j(p) ≤ j(q)\).
+Now \(p ⇒ q ≤ j(p ⇒ q)\), so
+\((p ⇒ q) ∧ j(p) ≤ j(p ⇒ q) ∧ j(p) = j((p ⇒ q) ∧ p) ≤ j(q)\), because
+\((p ⇒ q) ∧ p ≤ q\) and \(j\) is monotone.}
+\step{Detachment.}{Step 1.}{If \(V(α) = \operatorname{true}\) and \(V(α ⊃ β) = \operatorname{true}\)
+for every \(V\), then \({\operatorname{true}} ≤ V(β)\), so
+\(V(β) = \operatorname{true}\) for every \(V\).}
+\step{Conclusion.}{}{By induction on the length of a derivation, every theorem of \(𝒥\) has
+value true under every valuation on every elementary site. ∎}
+\end{steps}
+
+\head{Two pictures of ``locally''}
+
+The value \(j ∘ V(α)\) can be read off concretely in two familiar
+toposes.
+
+\xref{it-VII-25.5}{Proposition 25.5} gives the two standard pictures:
+for sheaves on a space, \(∇α\) holds on \(W\) when \(α\) holds on the
+pieces of some open cover of \(W\); for double negation on a poset,
+\(∇α\) holds at \(p\) when \(α\) cannot be ruled out, because from every
+later stage it can still become true.
+
+\figVIItwentyfivePictures
+
+\nexttarget{it-\bookid-25.5}\statement{Proposition 25.5}{\(∇\) as ``true on a cover''}{}{\begin{itemize}
+\tightlist
+\item
+  (a) Let \(ℰ = \mathbf{St}(I)\), the presheaves on the open sets of a
+  space \(I\), and \(j\) the topology of \xref{sec-VII-23}{section 23}
+  whose sheaves are the sheaves on \(I\). A truth value of
+  \(\mathbf{St}(I)\) is a set \(M\) of open subsets of \(I\) closed
+  under taking open subsets (a crible on \(I\),
+  \xref{sec-VII-23}{section 23}); write \(M(α)\) for the one that \(V\)
+  assigns to \(α\). Then an open set \(W\) lies in \(M(∇α)\) if and only
+  if \(W\) is the union of the members of \(M(α)\) contained in \(W\):
+  ``\(α\) holds on the members of an open cover of \(W\)''.
+\item
+  (b) Let \(P\) be a poset, \(ℰ = \mathbf{Set}^{P}\) and \(j = ¬ ∘ ¬\).
+  A truth value is a hereditary subset of \(P\)
+  (\xref{sec-VII-15}{section 15}); write \(M(α)\) for \(V(α)\) and
+  \([p) = \{q\;{:}\;p ≤ q\}\). Then \(p ∈ M(∇α)\) if and only if
+  \(M(α)\) is \emph{cofinal} in \([p)\): every \(q ≥ p\) has some
+  \(r ≥ q\) in \(M(α)\). So \(∇α\) and \({∼}{∼}α\) always have the same
+  value: \(∇\) reads ``cofinally true''.
+\end{itemize}}
+
+\emph{Proof.} (a) An arrow \(σ\;{:}\;1 → Ω\) of \(\mathbf{St}(I)\) has
+components \(σ_{W}\), each a \(W\)-crible, with \(σ_{U} = σ_{W} ∩ {↓}U\)
+for \(U ⊆ W\). Put \(M = \{W\;{:}\;W ∈ σ_{W}\}\); then \(M\) is a crible
+on \(I\) and \(σ_{W} = M ∩ {↓}W\). By \xref{sec-VII-23}{section 23},
+\(j_{W}(C) = {↓}(⋃C)\) for a \(W\)-crible \(C\). So \(W\) lies in the
+crible of \(j ∘ σ\) if and only if \(W ∈ j_{W}(M ∩ {↓}W)\), that is, if
+and only if \(W ⊆ ⋃(M ∩ {↓}W)\).
+
+(b) By \xref{sec-VII-15}{section 15}, for a hereditary \(S\), \(p ∈ ¬S\)
+if and only if no \(q ≥ p\) lies in \(S\). Applying this twice,
+\(p ∈ ¬¬S\) if and only if every \(q ≥ p\) has some \(r ≥ q\) in \(S\).
+∎
+
+\head{Formulas over an open set}
+
+Now first-order formulas. We extend \xref{sec-VII-17}{section 17} a
+little: the language may have several \emph{sorts} of variables,
+operation symbols, and the sentences \(⊤\) (true) and \(⊥\) (false), and
+the objects that interpret the sorts need not have an element.
+
+Let \(𝔄\) be a model of such a language in \(\operatorname{Sh}(I)\).
+Each sort \(σ\) is interpreted as a sheaf \(𝔄(σ)\), each term as an
+arrow, and each formula \(φ(v_{1}, \ldots, v_{n})\), with \(v_{i}\) of
+sort \(σ_{i}\), as a subobject \(𝔄(φ)\) of
+\(F = 𝔄(σ_{1}) × \cdots × 𝔄(σ_{n})\). Subobjects of a sheaf are its
+subsheaves (\xref{sec-VII-23}{section 23}), and
+\(F(V) = 𝔄(σ_{1})(V) × \cdots × 𝔄(σ_{n})(V)\).
+
+\nexttarget{it-\bookid-25.6}\statement{Definition 25.6}{Forcing}{Goldblatt, §14.6}{For an open set \(V ⊆ I\) and \(s = (s_{1}, \ldots, s_{n})\) with
+\(s_{i} ∈ 𝔄(σ_{i})(V)\), we say that \(V\) \emph{forces} \(φ(s)\), and
+write \(V ⊩ φ(s)\), if \(s ∈ 𝔄(φ)(V)\). We call \(s\) a tuple of
+\emph{local elements over \(V\)}. The \emph{truth value} of \(φ(s)\) is
+the union of all open \(U ⊆ V\) with \(U ⊩ φ(s|U)\).}
+
+\nexttarget{it-\bookid-25.7}\statement{Proposition 25.7}{Monotonicity and local character}{}{Let \(φ\) be a formula, \(V\) an open set and \(s\) local elements over
+\(V\).
+
+\begin{itemize}
+\tightlist
+\item
+  (a) If \(V ⊩ φ(s)\) and \(U ⊆ V\) is open, then \(U ⊩ φ(s|U)\).
+\item
+  (b) If \(V = ⋃_{x}V_{x}\) with each \(V_{x}\) open and
+  \(V_{x} ⊩ φ(s|V_{x})\) for every \(x\), then \(V ⊩ φ(s)\).
+\end{itemize}}
+
+So the truth value of \(φ(s)\) is the largest open \(U ⊆ V\) with
+\(U ⊩ φ(s|U)\).
+
+\emph{Proof.} (a) \(𝔄(φ)\) is a subpresheaf of \(F\), so restriction
+sends \(𝔄(φ)(V)\) into \(𝔄(φ)(U)\).
+
+(b) The elements \(s|V_{x}\) lie in \(𝔄(φ)(V_{x})\) and are compatible,
+since they are restrictions of one element. By COM for the sheaf
+\(𝔄(φ)\) they glue to some \(t ∈ 𝔄(φ)(V)\). In \(F\), \(t\) and \(s\)
+have the same restrictions to the cover, so \(t = s\) by the uniqueness
+in COM for \(F\). ∎
+
+Local character (\xref{it-VII-25.7}{Proposition 25.7} (b)) is the sheaf
+condition seen through logic: whatever is forced on the pieces of a
+cover is forced on the whole.
+
+\head{The Kripke--Joyal clauses}
+
+\nexttarget{it-\bookid-25.8}\statement{Theorem 25.8}{Kripke--Joyal clauses in \(\operatorname{Sh}(I)\)}{Goldblatt, §14.6}{For formulas \(φ\), \(ψ\), an open set \(V\) and local elements \(s\)
+over \(V\):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  (a) \(V ⊩ (τ_{1} ≈ τ_{2})(s)\) if and only if the arrows interpreting
+  the terms \(τ_{1}\) and \(τ_{2}\) take the same value at \(s\) (their
+  components at \(V\) send \(s\) to the same element);
+\item
+  (b) \(V ⊩ ⊤(s)\) always, and \(V ⊩ ⊥(s)\) if and only if \(V = ∅\);
+\item
+  (c) \(V ⊩ (φ ∧ ψ)(s)\) if and only if \(V ⊩ φ(s)\) and \(V ⊩ ψ(s)\);
+\item
+  (d) \(V ⊩ (φ ∨ ψ)(s)\) if and only if \(V\) has an open cover
+  \(\{V_{x}\}\) such that, for each \(x\), \(V_{x} ⊩ φ(s|V_{x})\) or
+  \(V_{x} ⊩ ψ(s|V_{x})\);
+\item
+  (e) \(V ⊩ (φ ⊃ ψ)(s)\) if and only if, for every open \(U ⊆ V\),
+  \(U ⊩ φ(s|U)\) implies \(U ⊩ ψ(s|U)\); in particular \(V ⊩ {∼}φ(s)\)
+  if and only if the only open \(U ⊆ V\) with \(U ⊩ φ(s|U)\) is \(∅\);
+\item
+  (f) \(V ⊩ ∃w\,φ(s, w)\) if and only if \(V\) has an open cover
+  \(\{V_{x}\}\) with elements \(t_{x} ∈ 𝔄(σ)(V_{x})\), where \(σ\) is
+  the sort of \(w\), such that \(V_{x} ⊩ φ(s|V_{x}, t_{x})\) for each
+  \(x\);
+\item
+  (g) \(V ⊩ ∀w\,φ(s, w)\) if and only if, for every open \(U ⊆ V\) and
+  every \(t ∈ 𝔄(σ)(U)\), \(U ⊩ φ(s|U, t)\).
+\end{itemize}}
+
+\emph{Proof.} (a) and (c) hold because equalisers and intersections of
+subsheaves are computed at each open set.
+
+(b) \(𝔄(⊤)\) is all of \(F\), and \(𝔄(⊥)\) is the least subsheaf, which
+is empty over every \(V ≠ ∅\) and has one element over \(∅\) (a sheaf
+has one element over \(∅\), \xref{sec-VII-23}{section 23}).
+
+The other clauses describe the operations of \(\operatorname{Sub}(F)\).
+Joins of subsheaves are computed in \xref{ex-VII-25.13}{exercise 25.13},
+which gives (d).
+
+The quantifier \(∃\) is interpreted by the image of \(𝔄(φ)\) under the
+projection that forgets \(w\) (\xref{sec-VII-17}{section 17}; see also
+\xref{sec-VII-27}{section 27}), and \xref{it-VII-25.9}{Theorem 25.9}
+describes images in \(\operatorname{Sh}(I)\), which gives (f).
+
+For (e) and (g), the right-hand sides define subpresheaves of \(F\) that
+are already subsheaves, and one checks that they are the implication in
+\(\operatorname{Sub}(F)\) and the universal quantification along the
+projection; we omit these two checks. ∎
+
+For a presheaf topos \(\mathbf{Set}^{P}\) with only trivial covers,
+nothing is local any more, and the clauses become exactly
+\xref{it-VI-10.2}{Book VI, Definitions 10.2} and
+\xref{it-VI-10.5}{10.5}, with stages of \(P\) as nodes. So Kripke--Joyal
+semantics contains Kripke semantics as the case without covers.
+
+On an arbitrary site (\(𝒞\), Cov) (\xref{sec-VII-24}{section 24})
+Goldblatt states the same clauses for \(\operatorname{Sh}\)(\(𝒞\), Cov):
+open sets \(V\) become objects \(a\) of \(𝒞\), local elements over \(V\)
+become elements of \(F(a)\), open covers become covers
+\(\{f_{x}\;{:}\;a_{x} → a\}\), and restriction to \(U ⊆ V\) becomes
+restriction along an arrow \(g\;{:}\;b → a\).
+
+The condition \(V = ∅\) in clause (b) becomes ``the empty family covers
+\(a\)''.
+
+For instance \(a ⊩ ∃w\,φ(s, w)\) if and only if there are a cover
+\(\{f_{x}\;{:}\;a_{x} → a\}\) and elements \(t_{x}\) with
+\(a_{x} ⊩ φ(s·f_{x}, t_{x})\), where \(s·f_{x}\) is the restriction of
+\(s\) along \(f_{x}\); and \(a ⊩ (φ ⊃ ψ)(s)\) if and only if, for every
+\(g\;{:}\;b → a\), \(b ⊩ φ(s·g)\) implies \(b ⊩ ψ(s·g)\).
+
+\head{Images are local}
+
+\nexttarget{it-\bookid-25.9}\statement{Theorem 25.9}{Images in \(\operatorname{Sh}(I)\) are local}{Goldblatt, §14.6}{Let \(h\;{:}\;F → G\) be an arrow of sheaves on \(I\). The image of
+\(h\) is the subsheaf \(S\) of \(G\) with
+
+\display{S(V) = \{ t \in G(V) : V = \textstyle\bigcup_x V_x \text{ with } V_x \text{ open and } t|V_x = h(s_x) \text{ for some } s_x \in F(V_x) \}}}
+
+\emph{Proof.} Call a subpresheaf \(T\) of \(G\) \emph{local} if
+\(t ∈ G(V)\) lies in \(T(V)\) whenever its restrictions to the members
+of an open cover of \(V\) lie in \(T\). A subsheaf \(T\) of \(G\) is
+local: the restrictions \(t|V_{x}\) are compatible elements of \(T\), so
+they glue in \(T\) to some \(t^{\prime}\), and \(t^{\prime} = t\) by
+uniqueness in \(G\).
+
+Conversely, a local subpresheaf \(T\) of \(G\) is a sheaf: a compatible
+family in \(T\) glues in \(G\) to some \(t\), which lies in \(T(V)\)
+because \(T\) is local, and uniqueness is inherited from \(G\).
+
+\emph{\(S\) is a subsheaf.} \(S\) is a subpresheaf: if \(t ∈ S(V)\) by
+the cover \(\{V_{x}\}\) and the \(s_{x}\), and \(U ⊆ V\), then
+\(\{U ∩ V_{x}\}\) covers \(U\) and
+\(t|(U ∩ V_{x}) = h(s_{x}|(U ∩ V_{x}))\). \(S\) is local: if each
+\(t|W_{k}\) lies in \(S(W_{k})\) for a cover \(\{W_{k}\}\) of \(V\), the
+covers of the \(W_{k}\) together form one cover of \(V\) with the
+required property. So \(S\) is a subsheaf.
+
+\figVIItwentyfiveImage
+
+\emph{\(S\) is the smallest one.} It contains every \(h(s)\),
+\(s ∈ F(V)\) (take the cover \(\{V\}\)), so \(h\) factors through \(S\).
+
+Finally let \(T\) be a subsheaf of \(G\) through which \(h\) factors, so
+that \(h(s) ∈ T(U)\) for all \(s ∈ F(U)\). If \(t ∈ S(V)\), with cover
+\(\{V_{x}\}\), then \(t|V_{x} = h(s_{x}) ∈ T(V_{x})\) for all \(x\), so
+\(t ∈ T(V)\) because \(T\) is local. So \(S\) is the smallest subobject
+of \(G\) through which \(h\) factors, which is the image of \(h\)
+(\xref{it-VII-7.5}{Theorem 7.5}). ∎
+
+\head{A square root that exists only locally}
+
+\nexttarget{it-\bookid-25.10}\statement{Proposition 25.10}{A square root that exists only locally}{}{Let \(I = ℂ ∖ \{0\}\) with its usual topology, and \(C\) the sheaf of
+continuous complex-valued functions on \(I\), with multiplication of
+functions as a binary operation symbol. Let \(t ∈ C(I)\) be
+\(t(z) = z\). Then \(I ⊩ ∃w\,(w · w ≈ t)\), but there is no \(s ∈ C(I)\)
+with \(s · s = t\).}
+
+\figVIItwentyfiveRoot
+
+\emph{Proof.} \emph{Two local roots.} Let \(V_{1} = ℂ ∖ ({−}∞, 0]\) and
+\(V_{2} = ℂ ∖ [0, ∞)\). They are open and cover \(I\). Every
+\(z ∈ V_{1}\) is \(z = r·\operatorname{exp}(iθ)\) for unique \(r > 0\)
+and \(θ ∈ ({−}π, π)\), and \(θ\) depends continuously on \(z\); so
+\(s_{1}(z) = \sqrt{r}·\operatorname{exp}(iθ/2)\) is continuous on
+\(V_{1}\) with \(s_{1}(z)^{2} = z\). In the same way, with
+\(θ ∈ (0, 2π)\), we get \(s_{2}\) on \(V_{2}\). By
+\xref{it-VII-25.8}{Theorem 25.8} (f), \(I ⊩ ∃w\,(w · w ≈ t)\).
+
+\emph{No global root.} Suppose \(s ∈ C(I)\) with \(s(z)^{2} = z\) for
+all \(z\). Put
+\(h(θ) = s(\operatorname{exp}(iθ))·\operatorname{exp}({−}iθ/2)\) for
+\(θ ∈ ℝ\). Then \(h\) is continuous and
+\(h(θ)^{2} = \operatorname{exp}(iθ)·\operatorname{exp}({−}iθ) = 1\), so
+\(h(θ) ∈ \{1, {−}1\}\).
+
+As \(ℝ\) is connected (\xref{it-IV-8.9}{Book IV, Theorem 8.9}), \(h(ℝ)\)
+is a connected subset of the discrete space \(\{1, {−}1\}\)
+(\xref{it-IV-8.6}{Book IV, Theorem 8.6}), so \(h\) is constant. But
+\(h(θ + 2π) = s(\operatorname{exp}(iθ))·\operatorname{exp}({−}iθ/2)·\operatorname{exp}({−}iπ) = {−}h(θ)\),
+since \(\operatorname{exp}(i(θ + 2π)) = \operatorname{exp}(iθ)\) and
+\(\operatorname{exp}({−}iπ) = {−}1\), a contradiction. ∎
+
+\head{Example: excluded middle fails at one point}
+
+Let \(I = ℝ\) and \(C\) the sheaf of continuous real functions
+(\xref{it-IV-12.15}{Book IV, Corollary 12.15}), with a constant 0 for
+the zero function. Let \(t ∈ C(ℝ)\) be
+\(t(x) = \operatorname{max}(x, 0)\). We compute three truth values with
+\xref{it-VII-25.8}{Theorem 25.8}.
+
+\figVIItwentyfiveMiddle
+
+\emph{\(t ≈ 0\).} An open \(V\) forces \(t ≈ 0\) when \(t|V = 0\), that
+is \(V ⊆ ({−}∞, 0]\). An open set inside \(({−}∞, 0]\) cannot contain 0,
+since every neighbourhood of 0 contains positive numbers. So the truth
+value of \(t ≈ 0\) is \(({−}∞, 0)\).
+
+\emph{\({∼}(t ≈ 0)\).} By (e), \(V\) forces \({∼}(t ≈ 0)\) when no
+non-empty open \(U ⊆ V\) has \(t|U = 0\). The set \(V ∩ ({−}∞, 0)\) is
+such a \(U\) unless it is empty, so \(V\) must lie in \([0, ∞)\), hence
+in \((0, ∞)\), as \(V\) is open; conversely \(t\) has no zero in
+\((0, ∞)\). The truth value is \((0, ∞)\)
+(\xref{ex-VII-25.6}{exercise 25.6}).
+
+\emph{\((t ≈ 0) ∨ {∼}(t ≈ 0)\).} By (d), \(V\) forces the disjunction
+when \(V\) is covered by open sets each lying in \(({−}∞, 0)\) or in
+\((0, ∞)\), that is, when \(0 ∉ V\). The truth value is \(ℝ ∖ \{0\}\),
+not \(ℝ\).
+
+So excluded middle holds near every point except 0, where no
+neighbourhood decides whether \(t\) vanishes. This is
+\xref{it-IV-11.7}{Book IV, Proposition 11.7} again, now for a statement
+about a function: the truth value \(ℝ ∖ \{0\}\) has negation \(∅\), so
+the double negation of the disjunction has truth value \(ℝ\), as
+intuitionistic logic predicts.
+
+\begin{mistakes}
+\mistake{Reading ``\(∃w\,φ(w)\) is true'' in a sheaf topos as ``there is a global
+\(w\) with \(φ(w)\)''.}{By \xref{it-VII-25.8}{Theorem 25.8} (f) only local witnesses, on the
+pieces of a cover, are promised; in
+\xref{it-VII-25.10}{Proposition 25.10} they cannot be glued.}
+\mistake{Reading \(∇\) as ``necessarily''.}{\(α ⊃ ∇α\) is valid, so \(∇α\) is weaker than \(α\); \(∇\) means ``on
+the pieces of a cover'' or ``cofinally''.}
+\mistake{Assuming \(∇\) distributes over \(∨\) as it does over \(∧\).}{\(∇(α ∧ β) ≡ (∇α ∧ ∇β)\) is valid, but \(∇(α ∨ β) ⊃ (∇α ∨ ∇β)\) is not
+(\xref{ex-VII-25.10}{exercise 25.10}).}
+\mistake{Reading \(V ⊩ {∼}φ(s)\) as ``\(V\) does not force \(φ(s)\)''.}{It means that no non-empty open subset of \(V\) forces \(φ\); in the
+Example, \(ℝ\) forces neither \(t ≈ 0\) nor \({∼}(t ≈ 0)\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VII-26}{Section 26} describes sheaves on a complete Heyting
+algebra as sets whose elements exist and are equal ``to a degree'', the
+set-like side of the same local truth.
+
+\xref{sec-VII-29}{Section 29} singles out the \emph{geometric} formulas,
+built from \(∧\), \(∨\), \(∃\), \(⊤\), \(⊥\): their forcing is preserved
+by inverse images of geometric morphisms, because \(∧\), \(∨\) and \(∃\)
+are computed from finite limits, unions and images, all of which inverse
+images preserve.
+
+Book VIII (Mac Lane and Moerdijk, chapter VI) develops Kripke--Joyal
+semantics for all toposes and on general sites.
+
+Cohen's forcing relation is a case of it:
+\xref{it-VI-12.9}{Book VI, Proposition 12.9} and
+\xref{ex-VI-12.13}{exercise 12.13} show that \(p ⊩ φ\) holds when every
+extension \(q\) of \(p\) has a further extension forcing \(φ\), which is
+local character for the double-negation topology of
+\xref{it-VII-25.5}{Proposition 25.5} (b).
+
+\takeaway{A topology \(j\) is a modality ``locally'': its axioms are the laws
+\(α ⊃ ∇α\), \(∇∇α ⊃ ∇α\) and \(∇(α ∧ β) ≡ (∇α ∧ ∇β)\), and the system
+\(𝒥\) is sound and complete for elementary sites. In a sheaf topos,
+truth is forcing over open sets: \(∧\), \(⊃\), \(∀\) follow Kripke,
+while \(∨\) and \(∃\) are local, holding on the pieces of a cover.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-25.3}{25.3},
+\xref{ex-\bookid-25.7}{25.7}, \xref{ex-\bookid-25.10}{25.10},
+\xref{ex-\bookid-25.11}{25.11}, \xref{ex-\bookid-25.14}{25.14}.
+
+\exercise{25.1}{}{cf. Goldblatt, §14.5}{Which modal sentences of the form \(∇α\) are valid on \((ℰ, 1_{Ω})\),
+and which on \((ℰ, {\operatorname{true}} ∘ {!})\), where ! is the unique
+arrow \(Ω → 1\)?}
+\exercise{25.2}{}{}{Show directly from the values, without \(𝒥\), that \(α ⊃ ∇α\) and
+\(∇(α ∧ β) ≡ (∇α ∧ ∇β)\) are valid on every elementary site.}
+\exercise{25.3}{}{}{Show that \(∇α ⊃ α\) is valid on \((ℰ, 1_{Ω})\), and
+\(∇(π_{0} ∧ {∼}π_{0})\) on \((ℰ, {\operatorname{true}} ∘ {!})\). Show
+that \(∇(π_{0} ∧ {∼}π_{0})\) is not valid on \((ℰ, 1_{Ω})\) if
+\({\operatorname{true}} ≠ \operatorname{false}\) in \(ℰ\).}
+\exercise{25.4}{}{}{In \(\mathbf{Set}^{ω}\), where \(ω = \{0, 1, 2, \ldots\}\) with its
+usual order (\xref{sec-VII-15}{section 15}), take \(j = ¬ ∘ ¬\). Show
+that for every valuation, \(M(∇π_{0}) = ω\) if \(M(π_{0}) ≠ ∅\), and
+\(M(∇π_{0}) = ∅\) otherwise.}
+\exercise{25.5}{}{}{Let \(F\) be a sheaf on \(I\), and \(s\), \(t ∈ F(V)\). Use
+\xref{it-VII-25.7}{Proposition 25.7} (b), for a language with one sort
+\(F\) and equality, to show: if \(V = ⋃_{x}V_{x}\) with \(V_{x}\) open
+and \(s|V_{x} = t|V_{x}\) for every \(x\), then \(s = t\).}
+\exercise{25.6}{}{}{In the Example, check that the truth value of \({∼}(t ≈ 0)\) is
+\((0, ∞)\).}
+\exercise{25.7}{}{}{In \(\operatorname{Sh}(ℝ)\), with \(C\) and 0 as in the Example, let
+\(u(x) = x\). Find the truth values of \(u ≈ 0\), \({∼}(u ≈ 0)\) and
+\({∼}{∼}(u ≈ 0)\).}
+\exercise{25.8}{◆}{}{Show that \(∇(α ⊃ β) ⊃ (∇α ⊃ ∇β)\) is valid on every elementary site,
+and that it is a theorem of \(𝒥\).}
+\exercise{25.9}{◆}{cf. Goldblatt, §14.5}{Show that \(∇α ≡ {∼}{∼}α\) is valid on \((ℰ, ¬ ∘ ¬)\) for every topos
+\(ℰ\), and that \(∇π_{0} ⊃ π_{0}\) is not valid on
+\((\mathbf{Set}^{→}, ¬ ∘ ¬)\).}
+\exercise{25.10}{◆}{}{Let \(P = \{0, 1, 2\}\) with \(0 ≤ 1\) and \(0 ≤ 2\) (and 1, 2 not
+comparable), and \(j = ¬ ∘ ¬\) on \(\mathbf{Set}^{P}\). Find a valuation
+with \(0 ∈ M(∇(π_{1} ∨ π_{2}))\) but \(0 ∉ M(∇π_{1} ∨ ∇π_{2})\).}
+\exercise{25.11}{◆}{}{In \(\operatorname{Sh}(ℝ)\), let \(C\) be the sheaf of continuous real
+functions, with multiplication, and \(u(x) = x\). Find the truth value
+of \(∃w\,(w · w ≈ u)\).}
+\exercise{25.12}{◆}{}{Let \(φ(v, w)\) be a formula for which
+\xref{it-VII-25.7}{Proposition 25.7} (a) holds. Using only clause (f) of
+\xref{it-VII-25.8}{Theorem 25.8}, show that
+\xref{it-VII-25.7}{Proposition 25.7} (a) and (b) hold for
+\(∃w\,φ(v, w)\).}
+\exercise{25.13}{◆}{}{Let \(A\) and \(B\) be subsheaves of a sheaf \(F\) on \(I\). Show that
+their join \(A ∪ B\) in \(\operatorname{Sub}(F)\) is given by:
+\(s ∈ (A ∪ B)(V)\) if and only if \(V\) has an open cover \(\{V_{x}\}\)
+with \(s|V_{x} ∈ A(V_{x})\) or \(s|V_{x} ∈ B(V_{x})\) for each \(x\).
+Deduce clause (d) of \xref{it-VII-25.8}{Theorem 25.8}.}
+\exercise{25.14}{★}{}{In \(\operatorname{Sh}(ℝ)\), with \(C\) and 0 as in the Example, show
+that the truth value of \(∀w\,(w ≈ 0 ∨ {∼}(w ≈ 0))\) is \(∅\), while
+that of \(∀w ∼ {∼}(w ≈ 0 ∨ {∼}(w ≈ 0))\) is \(ℝ\).}
+\exercise{25.15}{★}{}{Let \(𝒥^{\prime}\) be the system with the same intuitionistic axioms as
+\(𝒥\), the schemata \(α ⊃ ∇α\), \(∇∇α ⊃ ∇α\) and
+\(∇(α ∧ β) ≡ (∇α ∧ ∇β)\), and Detachment as its only rule. Let \(δ\) be
+the sentence \({∼}(π_{0} ⊃ π_{0})\). Show that the instance
+\((δ ⊃ π_{1}) ⊃ (∇δ ⊃ ∇π_{1})\) of \(J1\) is not a theorem of
+\(𝒥^{\prime}\), although it is valid on every elementary site.}
+
+\hinthead
+
+\hint{25.8}{Use \((p ⇒ q) ∧ p ≤ q\) and \(j(x) ∧ j(y) = j(x ∧ y)\). For the
+derivation, start from \xref{it-VII-25.3}{Proposition 25.3} (c).}
+\hint{25.9}{For the counter-model, use the stages \(0 ≤ 1\) of \(\mathbf{Set}^{→}\)
+and let \(π_{0}\) be true only at 1.}
+\hint{25.10}{Make \(π_{1}\) true only at 1 and \(π_{2}\) true only at 2.}
+\hint{25.11}{On an open set \(U\), a continuous square root of \(x\) forces \(x ≥ 0\)
+on \(U\).}
+\hint{25.12}{For (a), intersect the cover with \(U\). For (b), put the covers of the
+pieces together.}
+\hint{25.13}{Show that the set of elements described is a local subpresheaf (as in
+the proof of \xref{it-VII-25.9}{Theorem 25.9}), that it contains \(A\)
+and \(B\), and that it lies in every subsheaf containing both.}
+\hint{25.14}{For a non-empty open \(V\) and \(a ∈ V\), look at
+\(w(x) = \operatorname{max}(x − a, 0)\) on \(V\): near \(a\), neither
+disjunct holds on any neighbourhood.}
+\hint{25.15}{Evaluate sentences in \(\{0, 1\}\) as in classical logic, but let the
+value of \(∇α\) depend on the shape of \(α\) (on the list of its
+conjuncts), not only on the value of \(α\).}

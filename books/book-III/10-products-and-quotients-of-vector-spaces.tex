@@ -1,0 +1,342 @@
+\gdef\seclabel{When needed}\sectionpage{10}{Products and quotients of vector spaces}{after Axler, section 3E\par\lab{You need} \xref{sec-III-3}{Sections 3} (direct sums) and \xref{sec-III-8}{8} (the
+fundamental theorem), and \xref{sec-II-14}{Book II, section 14}
+(quotient groups)\par\lab{When needed:} for quotients of vector spaces, one more example of
+\xref{it-I-18.6}{Book I, Theorem 18.6}.}
+
+\head{The question}
+
+How can we glue vector spaces together, and how can we make a space
+smaller by ignoring some of its vectors?
+
+\head{The idea}
+
+The product glues spaces side by side; it is the \emph{external} version
+of a direct sum. \(ℝ^{2} × ℝ^{3}\) is not literally \(ℝ^{5}\) (its
+elements are pairs of lists, not lists of five numbers), but the two are
+isomorphic (\xref{ex-III-10.11}{exercise 10.11}), and by
+\xref{it-III-10.4}{Theorem 10.4} a direct sum inside \(V\) is ``the
+same'' as a product.
+
+The quotient \(V/U\) is the space you get when you decide that vectors
+of \(U\) do not matter. Its elements are the translates \(v + U\), and
+two vectors give the same element when they differ by something in
+\(U\).
+
+\figIIItenLines
+
+This is the quotient group of \xref{sec-II-14}{Book II, section 14},
+with addition only: every subgroup of an abelian group is normal, so
+every subspace can be divided out.
+
+\head{Products}
+
+\nexttarget{it-\bookid-10.1}\statement{Definition 10.1}{Product of vector spaces}{Axler 3.87}{Let \(V_{1}\), \(\ldots\), \(V_{m}\) be vector spaces over \(𝐅\). Their
+\emph{product} \(V_{1} × \cdots × V_{m}\) is the set of lists
+\((v_{1}, \ldots, v_{m})\) with \(v_{k} ∈ V_{k}\) for each \(k\), with
+the operations taken slot by slot:
+
+\nopagebreak
+
+\display{(u_1, \dots, u_m) + (v_1, \dots, v_m) = (u_1 + v_1, \dots, u_m + v_m) \qquad \lambda (v_1, \dots, v_m) = (\lambda v_1, \dots, \lambda v_m)}}
+
+\nexttarget{it-\bookid-10.2}\statement{Proposition 10.2}{}{Axler 3.89}{\(V_{1} × \cdots × V_{m}\) is a vector space. Its zero is (0,
+\(\ldots\), 0), with the zero of \(V_{k}\) in slot \(k\), and the
+additive inverse of \((v_{1}, \ldots, v_{m})\) is
+\(({−}v_{1}, \ldots, {−}v_{m})\). Each axiom holds because it holds in
+every slot.}
+
+\nexttarget{it-\bookid-10.3}\statement{Theorem 10.3}{Dimension of a product}{Axler 3.92}{If \(V_{1}\), \(\ldots\), \(V_{m}\) are finite-dimensional, then so is
+\(V_{1} × \cdots × V_{m}\), and
+
+\display{\dim (V_1 \times \cdots \times V_m) = \dim V_1 + \cdots + \dim V_m}}
+
+A basis: choose a basis of each \(V_{k}\), and put each of its vectors
+in slot \(k\), with 0 in the other slots.
+
+\head{Products and direct sums}
+
+\nexttarget{it-\bookid-10.4}\statement{Theorem 10.4}{Products and direct sums}{Axler 3.93}{Let \(V_{1}\), \(\ldots\), \(V_{m}\) be subspaces of \(V\), and define
+\(Γ\;{:}\;V_{1} × \cdots × V_{m} → V_{1} + \cdots + V_{m}\) by
+\(Γ(v_{1}, \ldots, v_{m}) = v_{1} + \cdots + v_{m}\). Then \(Γ\) is
+linear and onto, and the sum \(V_{1} + \cdots + V_{m}\) is direct if and
+only if \(Γ\) is injective. Indeed, null \(Γ = \{0\}\) says that the
+only way to write 0 as \(v_{1} + \cdots + v_{m}\) with \(v_{k} ∈ V_{k}\)
+is with every \(v_{k} = 0\), which is the test for a direct sum
+(\xref{it-III-3.6}{Theorem 3.6}).}
+
+\nexttarget{it-\bookid-10.5}\statement{Corollary 10.5}{}{Axler 3.94}{Let \(V\) be finite-dimensional and \(V_{1}\), \(\ldots\), \(V_{m}\)
+subspaces of \(V\). The sum \(V_{1} + \cdots + V_{m}\) is direct if and
+only if
+
+\display{\dim (V_1 + \cdots + V_m) = \dim V_1 + \cdots + \dim V_m}}
+
+To see this, apply the fundamental theorem of linear maps
+(\xref{it-III-8.6}{Theorem 8.6}) to the onto map \(Γ\): it is injective
+exactly when the dimensions of its domain and its range agree, and the
+dimension of the domain is given by \xref{it-III-10.3}{Theorem 10.3}.
+
+\head{Quotients: the elements}
+
+\nexttarget{it-\bookid-10.6}\statement{Definition 10.6}{Translate}{Axler 3.95, 3.97}{For \(v ∈ V\) and a subset \(U ⊆ V\), put
+\(v + U = \{v + u\;{:}\;u ∈ U\}\). A set of this form is a
+\emph{translate} of \(U\).}
+
+\nexttarget{it-\bookid-10.7}\statement{Definition 10.7}{Quotient space}{Axler 3.99}{Let \(U\) be a subspace of \(V\). The \emph{quotient space} \(V/U\) is
+the set of all translates of \(U\):
+
+\nopagebreak
+
+\display{V/U = \{ v + U : v \in V \}}}
+
+\nexttarget{it-\bookid-10.8}\statement{Lemma 10.8}{}{Axler 3.101}{Let \(U\) be a subspace of \(V\) and \(v\), \(w ∈ V\). Then
+
+\display{v - w \in U \iff v + U = w + U \iff (v + U) \cap (w + U) \neq \varnothing}}
+
+So two translates of \(U\) are equal or disjoint, and together they
+cover \(V\): they form a partition of \(V\).
+
+\head{Quotients: the operations}
+
+\nexttarget{it-\bookid-10.9}\statement{Definition 10.9}{Operations on \(V/U\)}{Axler 3.102}{For a subspace \(U\) of \(V\), \(v\), \(w ∈ V\) and \(λ ∈ 𝐅\):
+
+\nopagebreak
+
+\display{(v + U) + (w + U) = (v + w) + U \qquad \lambda (v + U) = (\lambda v) + U}}
+
+\nexttarget{it-\bookid-10.10}\statement{Theorem 10.10}{The quotient is a vector space}{Axler 3.103}{The operations of \xref{it-III-10.9}{Definition 10.9} are well defined,
+and they make \(V/U\) a vector space. Its zero is \(0 + U = U\), and the
+additive inverse of \(v + U\) is \(({−}v) + U\).}
+
+\figIIItenAdd
+
+\emph{Proof.} The danger is that the same translate can be written with
+different vectors. Suppose \(v + U = v^{\prime} + U\) and
+\(w + U = w^{\prime} + U\), that is, \(v − v^{\prime} ∈ U\) and
+\(w − w^{\prime} ∈ U\) (\xref{it-III-10.8}{Lemma 10.8}).
+
+\emph{Sums.} Then
+\((v + w) − (v^{\prime} + w^{\prime}) = (v − v^{\prime}) + (w − w^{\prime}) ∈ U\),
+because \(U\) is closed under addition, so
+\((v + w) + U = (v^{\prime} + w^{\prime}) + U\).
+
+\emph{Scalar multiples.} And
+\(λv − λv^{\prime} = λ(v − v^{\prime}) ∈ U\), because \(U\) is closed
+under scalar multiplication, so \(λv + U = λv^{\prime} + U\). So the
+operations do not depend on the chosen vectors.
+
+\emph{The axioms.} Each axiom for translates is the same axiom for their
+representatives, followed by ``\(+U\)''; for example
+\((v + U) + (0 + U) = (v + 0) + U = v + U\). ∎
+
+\head{The quotient map and the dimension}
+
+\nexttarget{it-\bookid-10.11}\statement{Definition 10.11}{Quotient map}{Axler 3.104}{The \emph{quotient map} \(π\;{:}\;V → V/U\) is \(π(v) = v + U\). It is
+linear (this is \xref{it-III-10.9}{Definition 10.9} read backwards) and
+onto, and its null space is \(U\), because \(v + U = 0 + U\) exactly
+when \(v ∈ U\) (\xref{it-III-10.8}{Lemma 10.8}).}
+
+\nexttarget{it-\bookid-10.12}\statement{Theorem 10.12}{Dimension of a quotient}{Axler 3.105}{If \(V\) is finite-dimensional and \(U\) is a subspace of \(V\), then
+
+\display{\dim V/U = \dim V - \dim U}}
+
+Axler applies the fundamental theorem of linear maps to \(π\), whose
+null space is \(U\) and whose range is \(V/U\).
+\xref{ex-III-10.12}{Exercise 10.12} gives a direct proof with bases.
+
+\head{Dividing by the null space}
+
+\nexttarget{it-\bookid-10.13}\statement{Definition 10.13}{The map \(\tilde{T}\)}{Axler 3.106}{For \(T ∈ ℒ(V, W)\), define \(\tilde{T}\;{:}\;V/\)(null \(T\)) \(→ W\)
+by \(\tilde{T}(v + \operatorname{null}T) = Tv\).}
+
+\nexttarget{it-\bookid-10.14}\statement{Theorem 10.14}{Null space and range of \(\tilde{T}\)}{Axler 3.107}{Let \(T ∈ ℒ(V, W)\) and let \(π\;{:}\;V → V/\)(null \(T\)) be the
+quotient map. Then \(\tilde{T}\) is well defined and linear, and
+
+\begin{enumerate}
+\tightlist
+\item
+  \(\tilde{T} ∘ π = T\);
+\item
+  \(\tilde{T}\) is injective;
+\item
+  range \(\tilde{T} = \operatorname{range}T\);
+\item
+  so \(\tilde{T}\) is an isomorphism from \(V/\)(null \(T\)) onto range
+  \(T\):
+\end{enumerate}
+
+\display{V / (\operatorname{null} T) \cong \operatorname{range} T}}
+
+\figIIItenFactor
+
+\head{Proof, step by step: $V/(\operatorname{null}T) \cong \operatorname{range}T$ (Theorem 10.14)}
+
+\begin{steps}
+\step{Well defined and injective at once.}{The first step is \xref{it-III-10.8}{Lemma 10.8}, the last one is
+linearity of \(T\).}{For \(v\), \(w ∈ V\):
+\(v + \operatorname{null}T = w + \operatorname{null}T ⟺ v − w ∈ \operatorname{null}T ⟺ T(v − w) = 0 ⟺ Tv = Tw\).}
+\step{Read the chain both ways.}{This is exactly the definition of ``well defined'' and of ``injective''
+for \(\tilde{T}\).}{Read from left to right, the chain in step 1 says that
+\(\tilde{T}(v + \operatorname{null}T) = Tv\) does not depend on the
+representative \(v\): \(\tilde{T}\) is well defined. Read from right to
+left, it says that \(\tilde{T}\) takes different values on different
+translates: \(\tilde{T}\) is injective.}
+\step{Linear.}{The operations of \(V/\)(null \(T\)) are computed on representatives
+(\xref{it-III-10.9}{Definition 10.9}), and \(T\) is linear.}{\(\tilde{T}((v + \operatorname{null}T) + (w + \operatorname{null}T)) = \tilde{T}((v + w) + \operatorname{null}T) = T(v + w) = Tv + Tw\),
+and
+\(\tilde{T}(λ(v + \operatorname{null}T)) = \tilde{T}(λv + \operatorname{null}T) =\)
+$\lambda Tv$.}
+\step{Range.}{Every element of \(V/\)(null \(T\)) is some
+\(v + \operatorname{null}T\). An injective linear map is an isomorphism
+onto its range, which gives part 4.}{\(\tilde{T}(π(v)) = \tilde{T}(v + \operatorname{null}T) = Tv\), so
+\(\tilde{T} ∘ π = T\), and the values of \(\tilde{T}\) are exactly the
+values $Tv$: range \(\tilde{T} = \operatorname{range}T\). ∎}
+\end{steps}
+
+The isomorphism \(V/\)(null \(T\)) \(≅ \operatorname{range}T\) is the
+fundamental homomorphism theorem
+(\xref{it-II-15.2}{Book II, Theorem 15.2} and
+\xref{it-II-15.3}{Corollary 15.3}) for vector spaces. Combined with the
+dimension formula of \xref{it-III-10.12}{Theorem 10.12}, it gives back
+the fundamental theorem of linear maps
+(\xref{ex-III-10.12}{exercise 10.12}).
+
+\head{Example: lines of slope 2}
+
+In \(ℝ^{2}\), let \(U = \{(x, 2x)\;{:}\;x ∈ ℝ\}\), the line of slope 2
+through 0 (as in Axler 3.96). The elements of \(ℝ^{2}/U\) are the lines
+of slope 2. The map \(T(x, y) = y − 2x\) has null space \(U\) and range
+\(ℝ\), so \xref{it-III-10.14}{Theorem 10.14} gives \(ℝ^{2}/U ≅ ℝ\): each
+line of slope 2 is labelled by the number \(y − 2x\), which is constant
+along it.
+
+The line through \((0, 3)\) gets the label 3, and the line through
+\((1, 0)\) the label \({−}2\). Check the dimensions: \(2 − 1 = 1\).
+
+\head{The universal property of the quotient}
+
+\nexttarget{it-\bookid-10.15}\statement{Theorem 10.15}{The universal property of the quotient}{}{Let \(U\) be a subspace of \(V\), \(π\;{:}\;V → V/U\) the quotient map
+and \(T ∈ ℒ(V, W)\). If \(U ⊆ \operatorname{null}T\), there is exactly
+one \(S ∈ ℒ(V/U, W)\) with \(S ∘ π = T\), namely \(S(v + U) = Tv\).
+Conversely, if \(T = S ∘ π\) for some \(S ∈ ℒ(V/U, W)\), then
+\(U ⊆ \operatorname{null}T\). (cf. Axler, 3E, exercise 19)}
+
+\figIIItenTriangle
+
+\emph{Proof.} \emph{\(S\) exists.} Let \(U ⊆ \operatorname{null}T\). If
+\(v + U = v^{\prime} + U\), then
+\(v − v^{\prime} ∈ U ⊆ \operatorname{null}T\), so \(Tv = Tv^{\prime}\):
+\(S\) is well defined. It is linear by the computation in the proof of
+\xref{it-III-10.14}{Theorem 10.14}, and \(S(π(v)) = Tv\).
+
+\emph{There is only one.} If also \(S^{\prime} ∘ π = T\), then
+\(S^{\prime}(v + U) = Tv = S(v + U)\) for every \(v\); since \(π\) is
+onto, every element of \(V/U\) is some \(v + U\), so \(S^{\prime} = S\).
+
+\emph{Conversely}, if \(T = S ∘ π\) and \(u ∈ U\), then
+\(Tu = S(u + U) = S(0 + U) = 0\), since \(S\) is linear. ∎
+
+\begin{mistakes}
+\mistake{Treating the elements of \(V/U\) as vectors of \(V\).}{An element of \(V/U\) is a subset of \(V\), a translate \(v + U\), and,
+unless \(U = \{0\}\), many vectors name the same element:
+\(v + U = v^{\prime} + U\) whenever \(v − v^{\prime} ∈ U\).}
+\mistake{Defining a map on \(V/U\) by a formula in \(v\) without checking it.}{Check that replacing \(v\) by \(v + u\), with \(u ∈ U\), does not change
+the value. For \(S(v + U) = Tv\) this is exactly the condition
+\(U ⊆ \operatorname{null}T\) of \xref{it-III-10.15}{Theorem 10.15}.}
+\mistake{Identifying \(V_{1} × V_{2}\) with \(V_{1} + V_{2}\) for subspaces.}{\(Γ\) is always onto, but it is injective only when the sum is direct
+(\xref{it-III-10.4}{Theorem 10.4}). For example, \(U × U\) has dimension
+2 \(\operatorname{dim}U\), while \(U + U = U\).}
+\mistake{Thinking of \(V/U\) as a subspace of \(V\).}{\(V/U\) is a new space. Inside \(V\) there are subspaces \(W\)
+isomorphic to \(V/U\), the complements of \(U\)
+(\xref{ex-III-10.8}{exercise 10.8}), but there are usually many of them
+and none is preferred.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{it-III-10.15}{Theorem 10.15} describes \(V/U\) by the maps
+\emph{out of} it: \(π\) is the most general linear map out of \(V\) that
+kills \(U\). In category theory this is a \emph{colimit}: \(π\) is the
+\emph{coequaliser} of the inclusion \(U → V\) and the zero map
+\(U → V\), also called the \emph{cokernel} of the inclusion
+(\xref{sec-V-13}{Book V, section 13}).
+
+Category theory defines quotients in this way, and building them from
+translates, or from cosets as in \xref{sec-II-14}{Book II, section 14},
+is only one way to construct them.
+
+The product is described by the maps \emph{into} it: a linear map
+\(X → V × W\) is the same as a pair of linear maps \(X → V\) and
+\(X → W\), so \(V × W\) is a \emph{product} in the sense of
+\xref{sec-V-12}{Book V, section 12}.
+
+For vector spaces, the maps \emph{out of} \(V × W\) are also pairs, of
+maps \(V → Y\) and \(W → Y\), so \(V × W\) is at the same time a
+\emph{coproduct} (\xref{sec-V-13}{Book V, section 13}).
+
+An object that is both is called a \emph{biproduct}. Biproducts exist
+for vector spaces and abelian groups, but not for sets or for groups in
+general, and they are one reason why linear algebra is so well behaved.
+\xref{sec-III-11}{Section 11} adds duality, which turns maps around and
+so exchanges these two descriptions.
+
+\takeaway{\(V/U\) collapses \(U\) to 0; linear maps that kill \(U\) pass to
+\(V/U\), and \(V/\)(null \(T\)) \(≅ \operatorname{range}T\).}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-10.3}{10.3},
+\xref{ex-\bookid-10.7}{10.7}, \xref{ex-\bookid-10.8}{10.8},
+\xref{ex-\bookid-10.10}{10.10}, \xref{ex-\bookid-10.14}{10.14}.
+
+\exercise{10.1}{}{cf. Axler 3.91}{Find a basis of \(𝒫_{2}(ℝ) × ℝ^{2}\) and its dimension.}
+\exercise{10.2}{◆}{}{For subspaces \(U\) and \(W\) of \(V\), let
+\(T\;{:}\;V → (V/U) × (V/W)\) be the map \(T(v) = (v + U, v + W)\). Show
+that \(T\) is linear with null \(T = U ∩ W\), and that \(T\) is
+surjective exactly when \(U + W = V\).}
+\exercise{10.3}{}{}{Describe \(ℝ^{3}/U\) for \(U = \operatorname{span}((1, 0, 0))\), and
+give an isomorphism \(ℝ^{3}/U → ℝ^{2}\).}
+\exercise{10.4}{◆}{}{Let \(U\) be a subspace of \(V\) and \(v ∈ V\). Prove that \(v + U\) is
+a subspace of \(V\) if and only if \(v ∈ U\).}
+\exercise{10.5}{}{}{Show that the translates of a subspace \(U\) are the equivalence classes
+of the relation \(v ∼ w ⟺ v − w ∈ U\), and so form a partition of \(V\)
+(\xref{it-II-11.4}{Book II, Theorem 11.4}).}
+\exercise{10.6}{}{}{What is the dimension of \(ℝ^{5}/U\), where
+\(U = \{x ∈ ℝ^{5}\;{:}\;x_{1} = x_{2} = 0\}\)?}
+\exercise{10.7}{}{cf. Axler, 3E}{If \(φ ∈ ℒ(V, 𝐅)\) is non-zero, prove that \(V/\)(null \(φ\)) \(≅ 𝐅\).}
+\exercise{10.8}{◆}{cf. Axler, 3E}{If \(V = U ⊕ W\), prove that \(w ↦ w + U\) is an isomorphism from \(W\)
+onto \(V/U\).}
+\exercise{10.9}{}{}{For \(T(x, y, z) = (x, y)\), from \(ℝ^{3}\) to \(ℝ^{2}\), describe null
+\(T\), \(ℝ^{3}/\)(null \(T\)) and \(\tilde{T}\).}
+\exercise{10.10}{◆}{cf. Axler, 3E}{Let \(U\) be a subspace of \(V\). If \(U\) and \(V/U\) are
+finite-dimensional, prove that \(V\) is finite-dimensional.}
+\exercise{10.11}{}{cf. Axler 3.90}{Show that \(𝐅^{m} × 𝐅^{n} ≅ 𝐅^{m+n}\).}
+\exercise{10.12}{★}{}{Prove \xref{it-III-10.12}{Theorem 10.12} without the fundamental theorem
+of linear maps: extend a basis \(u_{1}\), \(\ldots\), \(u_{m}\) of \(U\)
+to a basis \(u_{1}\), \(\ldots\), \(u_{m}\), \(v_{1}\), \(\ldots\),
+\(v_{n}\) of \(V\), and show that \(v_{1} + U\), \(\ldots\),
+\(v_{n} + U\) is a basis of \(V/U\). Then combine
+\xref{it-III-10.12}{Theorems 10.12} and \xref{it-III-10.14}{10.14} to
+give a new proof of the fundamental theorem of linear maps.}
+\exercise{10.13}{}{}{For \(U = \{(x, x)\;{:}\;x ∈ ℝ\}\) in \(ℝ^{2}\), is
+\((1, 2) + U = (3, 4) + U\)?}
+\exercise{10.14}{◆}{}{Show that \(𝐅^{∞}\) is isomorphic to \(𝐅^{∞} × 𝐅^{∞}\). What does this
+say about ``dimension arithmetic'' in infinite dimensions?}
+\exercise{10.15}{★}{cf. Axler, 3E}{Prove that a non-empty subset \(A\) of \(V\) is a translate of some
+subspace of \(V\) if and only if \(λv + (1 − λ)w ∈ A\) for all \(v\),
+\(w ∈ A\) and all \(λ ∈ 𝐅\).}
+
+\hinthead
+
+\hint{10.2}{For ``surjective'', take a target \((a + U, b + W)\) and write \(a − b\)
+as a sum of a vector of \(U\) and a vector of \(W\).}
+\hint{10.4}{A subspace contains 0.}
+\hint{10.8}{Injective: \(w + U = 0 + U\) means \(w ∈ U ∩ W\). Surjective: write
+\(v = u + w\).}
+\hint{10.10}{Choose a vector in each translate of a basis of \(V/U\), and add a basis
+of \(U\).}
+\hint{10.12}{For independence, \(Σb_{k}(v_{k} + U) = 0 + U\) means that
+\(Σb_{k}v_{k}\) lies in \(U\), so it is a combination of the \(u_{i}\).}
+\hint{10.14}{Split a sequence into its odd-numbered and its even-numbered terms.}
+\hint{10.15}{For the converse, fix \(a ∈ A\) and show that
+\(A − a = \{x − a\;{:}\;x ∈ A\}\) is a subspace; for sums, use
+\(λ = 1/2\).}

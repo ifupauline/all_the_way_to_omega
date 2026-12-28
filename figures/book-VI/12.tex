@@ -1,0 +1,52 @@
+% Section VI.12
+\newcommand{\figVItwelveStages}{\drawing{\begin{tikzpicture}[x=1cm,y=.82cm]
+\fill[bg] (-2.9,4.4) -- (0,0) -- (2.9,4.4) -- cycle; \draw[gr!70,line width=.6pt] (-2.9,4.4) -- (0,0) -- (2.9,4.4);
+\foreach \y/\w in {.75/.494,1.5/.989,2.25/1.483,3/1.977,3.75/2.472} \draw[gr!50,line width=.5pt] (-\w,\y) -- (\w,\y);
+\node[pt,inner sep=1pt] at (0,.5) {};
+\foreach \x in {-.2,.2} \node[pt,inner sep=1pt] at (\x,1.15) {}; \foreach \x in {-.6,-.2,.2,.6} \node[pt,inner sep=1pt] at (\x,1.9) {};
+\foreach \x in {-7.5,-6.5,...,7.5} \node[pt,inner sep=.8pt] at (.145*\x,2.65) {}; \node at (0,3.4) {$\cdots$}; \node at (0,4.1) {$\vdots$};
+\node[right] at (1,.4) {stage 1: $\varnothing$}; \node[right] at (1.5,1.15) {stage 2: $\varnothing,\ \{\varnothing\}$}; \node[right] at (2,1.9) {stage 3: $4$ sets}; \node[right] at (2.5,2.65) {stage 4: $16$ sets}; \node[right] at (3,3.4) {stage 5: $65\,536$ sets};
+\draw[act] (-3.2,.6) -- node[left=2pt,text=black,align=right,font=\small] {each stage: all sets\\made of elements\\of the stage before} (-3.2,3.2);
+\end{tikzpicture}}{\lab{Sets built in stages.} Start with nothing. At each stage take all the sets whose elements were there before. The stages never end, and no stage contains all sets.}}
+
+\newcommand{\figVItwelveChoice}{\drawing{\begin{tikzpicture}[x=1.25cm,y=1cm]
+\foreach \x/\h in {0/1.5,1/1,2/1.9,3/1.2,4/1.6} {\draw[blob] (\x-.28,.55) rectangle (\x+.28,.75+\h); \node[pt] at (\x,0) {};}
+\foreach \x/\y in {0/.8,0/1.95,1/1.5,2/.85,2/1.7,2/2.4,3/.85,4/1.4,4/2.1} \node[pt] at (\x,\y) {};
+\foreach \x/\y in {0/1.4,1/.95,2/2.05,3/1.6,4/.9} {\node[hot] at (\x,\y) {}; \draw[go,dashed,shorten >=2pt,shorten <=2pt] (\x,0) to[bend left=24] (\x,\y);}
+\draw[thinline] (-.5,0) -- (4.5,0); \node[left] at (-.6,0) {$B$}; \node[left] at (-.6,1.6) {$A$};
+\draw[act] (5,1.7) -- node[right,text=black] {$f$} (5,.1); \draw[go,dashed] (5.8,.1) -- node[right,text=black] {$g$} (5.8,1.7);
+\end{tikzpicture}}{\lab{One point in every column.} The column over $b$ is the set of all $a$ with $f(a)=b$, and none is empty. A section $g$ is one choice of a point in each column, all made at once. When there are infinitely many columns and no rule, this is what the axiom provides.}}
+
+\newcommand{\figVItwelveModels}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[bl,dashed,line width=.9pt,fill=bl!6] (0,.3) ellipse (3.7 and 1.75); \draw[blob] (0,0) ellipse (2.6 and 1.2); \draw[ac,line width=.8pt,fill=ac!12] (0,-.25) ellipse (1.35 and .62);
+\node at (0,-.25) {$L$}; \node at (0,.75) {$M$}; \node at (-1.2,1.55) {$M[G]$}; \node[hot,fill=bl,label=right:$G$] at (.7,1.55) {};
+\node[right,align=left] at (4.3,1.5) {Cohen: add a new set,\\with the right poset CH fails}; \draw[thinline] (4.2,1.5) -- (2.6,1.5);
+\node[right,align=left] at (4.3,-.6) {G\"odel: keep only the\\constructible sets, CH holds}; \draw[thinline] (4.2,-.6) -- (1.15,-.45);
+\end{tikzpicture}}{\lab{Two ways to change a world of sets.} Here $M$ is a model of the axioms, $L$ is the part of $M$ made of its constructible sets, and $M[G]$ is a larger model. All three satisfy ZF.}}
+
+\newcommand{\figVItwelveTree}{\drawing{\begin{tikzpicture}[x=.82cm,y=1cm]
+\foreach \d in {0,1} {\pgfmathsetmacro{\xa}{-4+8*\d} \draw[thinline] (0,0) -- (\xa,1); \node[pt,inner sep=1pt] at (\xa,1) {};
+\foreach \e in {0,1} {\pgfmathsetmacro{\xb}{\xa-2+4*\e} \draw[thinline] (\xa,1) -- (\xb,2); \node[pt,inner sep=1pt] at (\xb,2) {};
+\foreach \f in {0,1} {\pgfmathsetmacro{\xc}{\xb-1+2*\f} \draw[thinline] (\xb,2) -- (\xc,3); \node[pt,inner sep=1pt] at (\xc,3) {};
+\foreach \h in {0,1} {\pgfmathsetmacro{\xd}{\xc-.5+1*\h} \draw[thinline] (\xc,3) -- (\xd,3.8);}}}}
+\draw[ac,line width=1.5pt] (0,0) -- (-4,1) -- (-2,2) -- (-3,3) -- (-3.5,3.8); \draw[ac,line width=1.2pt,dashed] (-3.5,3.8) -- (-3.2,4.5);
+\foreach \x/\y in {0/0,-4/1,-2/2,-3/3} \node[hot] at (\x,\y) {};
+\node[below] at (0,-.08) {$\varnothing$: nothing is known}; \node[ac,above] at (-3.1,4.45) {$g$};
+\foreach \x/\y/\t in {-2.3/.8/0,2.3/.8/1,-5.25/1.35/0,-2.75/1.35/1,2.75/1.35/0,5.25/1.35/1} \node[font=\small] at (\x,\y) {$\t$};
+\node[left] at (-7.4,.5) {$g(0)$}; \node[left] at (-7.4,1.5) {$g(1)$}; \node[left] at (-7.4,2.5) {$g(2)$}; \node[left] at (-7.4,3.4) {$g(3)$};
+\end{tikzpicture}}{\lab{A tree of finite information.} Left means $0$ and right means $1$. The tree shows the conditions that fix $g(0), g(1), g(2), \ldots$ in order. Every node is finite information, and a whole infinite path is a function $g$. The red path begins $0,1,0,0$.}}
+
+\newcommand{\figVItwelveFork}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[hot,label=below:$\varnothing$] (r) at (0,0) {}; \node[pt] (a) at (-1.6,1.3) {}; \node[pt] (b) at (1.6,1.3) {};
+\draw[act,shorten <=2pt,shorten >=2pt] (r) -- (a); \draw[act,shorten <=2pt,shorten >=2pt] (r) -- (b);
+\node[left] at (-1.7,1.3) {$\{0\mapsto0\}$ forces $g(0)=0$}; \node[right] at (1.7,1.3) {$\{0\mapsto1\}$ forces $g(0)=1$};
+\node[right,align=left] at (.9,.05) {forces ``$g(0)=0\vee g(0)=1$'',\\but neither of the two};
+\end{tikzpicture}}{\lab{A choice that cannot be avoided.} Every condition can be extended to one that decides $g(0)$. So the disjunction is certain at the root already. In a Kripke model the root would not force it, only its double negation.}}
+
+\newcommand{\figVItwelveChain}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[ac!10] (-1.6,-.9) .. controls (-2.2,.2) and (-1,.55) .. (0,.55) -- (8.3,.55) -- (8.3,-.9) -- cycle; \node at (3.3,-.62) {$G$: everything below the chain};
+\foreach \i/\x in {0/0,1/2,2/4,3/6} \node[hot,label=below:$p_\i$] (p\i) at (\x,.2) {};
+\node (p4) at (8,.2) {$\cdots$};
+\foreach \a/\b in {0/1,1/2,2/3,3/4} \draw[go,shorten <=2pt,shorten >=2pt] (p\a) -- (p\b);
+\foreach \i/\x in {0/2,1/4,2/6} {\draw[bl!70,fill=bl!7,line width=.6pt] (\x,1.55) ellipse (.75 and .38); \node at (\x,1.55) {$D_\i$}; \draw[bl,line width=.6pt,densely dotted] (\x,1.15) -- (\x,.33);}
+\end{tikzpicture}}{\lab{Meeting the requirements one by one.} From $p_n$ go up to some $p_{n+1}$ in $D_n$. This is possible because $D_n$ is dense. Nothing already decided is ever taken back.}}

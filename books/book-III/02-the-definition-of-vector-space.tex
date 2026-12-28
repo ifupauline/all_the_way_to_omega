@@ -1,0 +1,189 @@
+\gdef\seclabel{Core}\sectionpage{2}{The definition of vector space}{after Axler, section 1B\par\lab{You need} \xref{sec-III-1}{Section 1} (\(𝐅^{n}\) and its rules) and
+\xref{sec-II-2}{Book II, section 2} (abelian groups)}
+
+\head{The question}
+
+Lists of numbers can be added and multiplied by a number, and so can
+sequences, functions and polynomials. What do they have in common, and
+what follows from that alone?
+
+\head{The idea}
+
+A vector space is an abelian group
+(\xref{it-II-2.2}{Book II, Definition 2.2}) together with a way of
+multiplying by scalars that is compatible with everything in sight. The
+same definition works over any field.
+
+The axioms say nothing about what vectors \emph{are}: lists, sequences,
+functions and polynomials all qualify. Everything proved from the axioms
+holds for all of them.
+
+\figIIItwoSpaces
+
+\head{The definition}
+
+\nexttarget{it-\bookid-2.1}\statement{Definition 2.1}{Addition, scalar multiplication}{Axler 1.19}{An \emph{addition} on a set \(V\) is a function \(V × V → V\),
+\((u, v) ↦ u + v\). A \emph{scalar multiplication} on \(V\) is a
+function \(𝐅 × V → V\), \((λ, v) ↦ λv\).}
+
+\nexttarget{it-\bookid-2.2}\statement{Definition 2.2}{Vector space}{Axler 1.20}{A \emph{vector space} (over \(𝐅\)) is a set \(V\) with an addition and a
+scalar multiplication such that, for all \(u\), \(v\), \(w ∈ V\) and
+\(a\), \(b ∈ 𝐅\):
+
+\nopagebreak
+
+\display{u + v = v + u \qquad (u + v) + w = u + (v + w) \qquad (ab)v = a(bv)}
+
+\display{\exists\, 0 \in V:\ v + 0 = v \text{ for all } v \qquad \forall v\ \exists\, w:\ v + w = 0 \qquad 1v = v}
+
+\display{a(u + v) = au + av \qquad (a + b)v = av + bv}}
+
+Its elements are \emph{vectors} or \emph{points} (Axler 1.21). A vector
+space over \(ℝ\) is a \emph{real vector space}, one over \(ℂ\) a
+\emph{complex vector space} (Axler 1.22).
+
+\emph{Notation (Axler 1.29).} From now on, \(V\) denotes a vector space
+over \(𝐅\).
+
+\head{Spaces of functions}
+
+\nexttarget{it-\bookid-2.3}\statement{Proposition 2.3}{Spaces of functions}{Axler 1.23--1.25}{For any set \(S\), the set \(𝐅^{S}\) of all functions \(S → 𝐅\) is a
+vector space with the pointwise operations
+
+\display{(f + g)(x) = f(x) + g(x) \qquad (\lambda f)(x) = \lambda f(x)}}
+
+Its zero is the constant function 0, and \({−}f\) is \(x ↦ {−}f(x)\).
+Special cases: \(𝐅^{n}\) {}\((S = \{1, \ldots, n\})\) and \(𝐅^{∞}\), the
+set of sequences \((x_{1}, x_{2}, \ldots)\) of elements of \(𝐅\) with
+coordinatewise operations \((S = ℤ_{+} = \{1, 2, 3, \ldots\})\).
+
+The example \(𝐅^{S}\) unifies the others. With \(S = \{1, \ldots, n\}\)
+it is \(𝐅^{n}\) (a function on \(\{1, \ldots, n\}\) is a list); with
+\(S = ℤ_{+}\) it is \(𝐅^{∞}\); with \(S = [0, 1]\) it is the space of
+\(𝐅\)-valued functions on an interval.
+
+\head{Example: adding two functions}
+
+Let \(V = ℝ^{[0, 1]}\), the real-valued functions on \([0, 1]\). The sum
+of \(f(x) = x^{2}\) and \(g(x) = \operatorname{sin}x\) is the function
+\(x ↦ x^{2} + \operatorname{sin}x\), and \(3f\) is \(x ↦ 3x^{2}\). The
+zero vector is the constant function 0, and the additive inverse of
+\(f\) is \(x ↦ {−}x^{2}\). Every axiom holds because it holds at each
+point \(x\), as an equation between real numbers.
+
+\figIIItwoPointwise
+
+\head{One zero, one inverse}
+
+\nexttarget{it-\bookid-2.4}\statement{Proposition 2.4}{Unique identity and inverses}{Axler 1.26, 1.27}{A vector space has exactly one additive identity, and each vector \(v\)
+has exactly one additive inverse, written \({−}v\). We write \(w − v\)
+for \(w + ({−}v)\) (Axler 1.28).}
+
+\emph{Proof.} If 0 and \(0^{\prime}\) are additive identities, then
+\(0^{\prime} = 0^{\prime} + 0 = 0 + 0^{\prime} = 0\).
+
+If \(w\) and \(w^{\prime}\) are additive inverses of \(v\), then
+\(w = w + 0 = w + (v + w^{\prime}) = (w + v) + w^{\prime} = 0 + w^{\prime} = w^{\prime}\).
+∎
+
+\head{Multiplying by zero and by minus one}
+
+Notice the two different zeros: the scalar \(0 ∈ 𝐅\) and the vector
+\(0 ∈ V\). \xref{it-III-2.5}{Theorem 2.5} connects them.
+
+\nexttarget{it-\bookid-2.5}\statement{Theorem 2.5}{Zero and minus one}{Axler 1.30--1.32}{For every \(v ∈ V\) and \(a ∈ 𝐅\):
+
+\nopagebreak
+
+\display{0v = 0 \qquad a0 = 0 \qquad (-1)v = -v}}
+
+\figIIItwoMultiples
+
+\head{Proof, step by step: multiplying by zero (Theorem 2.5)}
+
+\begin{steps}
+\step{The scalar 0.}{The scalar 0 is defined by addition in \(𝐅\), and the distributive law
+\((a + b)v = av + bv\) is the only axiom that involves addition in
+\(𝐅\), so it must be used.}{\(0v = (0 + 0)v = 0v + 0v\). Adding \({−}(0v)\) to both sides gives
+\(0 = 0v\).}
+\step{The vector 0.}{This time the other distributive law, \(a(u + v) = au + av\), with
+\(u = v = 0\).}{$a0 = a(0 + 0) = a0 + a0$, and the same cancellation gives $a0 = 0$.}
+\step{The scalar \({−}1\).}{The axiom \(1v = v\) turns \(v\) into a scalar multiple, so the
+distributive law applies; step 1 then finishes the computation.}{\(v + ({−}1)v = 1v + ({−}1)v = (1 + ({−}1))v = 0v = 0\), so \(({−}1)v\)
+is an additive inverse of \(v\); by \xref{it-III-2.4}{Proposition 2.4}
+it is \({−}v\). ∎}
+\end{steps}
+
+\begin{mistakes}
+\mistake{Forgetting the axiom \(1v = v\). Without it, the multiplication
+\(av = 0\) for all \(a\) and \(v\) would satisfy every other axiom
+(\xref{ex-III-2.5}{exercise 2.5} gives another such multiplication).}{Check all eight conditions of \xref{it-III-2.2}{Definition 2.2}.}
+\mistake{Confusing the scalar 0 with the vector 0.}{In \(0v = 0\) the left zero is a number and the right zero a vector.}
+\mistake{Assuming every vector space is some \(𝐅^{n}\).}{Spaces of functions such as \(ℝ^{[0, 1]}\) are vector spaces too, and
+many of them turn out not to be finite-dimensional
+(\xref{sec-III-4}{section 4}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\(𝐅^{S}\) is the \emph{product} of \(S\) copies of \(𝐅\): a function is
+determined by its values, one per point of \(S\). The functions
+\(S → 𝐅\) that are non-zero at only finitely many points form a subspace
+(for \(S = ℤ_{+}\) this is \xref{ex-III-3.10}{exercise 3.10}), the
+\emph{free vector space} on \(S\).
+
+In category theory it is the \emph{coproduct} of \(S\) copies of \(𝐅\).
+When \(S\) is finite the two spaces coincide; when \(S\) is infinite
+they differ.
+
+\xref{sec-III-7}{Section 7} shows that a space with a basis is free on
+that basis. Products and coproducts are made precise in
+\xref{sec-V-12}{Book V, sections 12} and \xref{sec-V-13}{13}, and
+``free'' is explained as an adjoint in
+\xref{sec-V-4}{Book V, section 4}.
+
+\takeaway{A vector space is an abelian group with a compatible scalar
+multiplication; the elementary rules \((0v = 0, ({−}1)v = {−}v)\) follow
+from the axioms.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-2.2}{2.2},
+\xref{ex-\bookid-2.5}{2.5}, \xref{ex-\bookid-2.6}{2.6},
+\xref{ex-\bookid-2.10}{2.10}, \xref{ex-\bookid-2.13}{2.13}.
+
+\exercise{2.1}{}{cf. Axler, 1B}{Prove that \({−}({−}v) = v\).}
+\exercise{2.2}{}{cf. Axler, 1B}{Prove that if \(a ∈ 𝐅\), \(v ∈ V\) and \(av = 0\), then \(a = 0\) or
+\(v = 0\).}
+\exercise{2.3}{◆}{cf. Axler, 1B}{Given \(v\), \(w ∈ V\), explain why there is a unique \(x ∈ V\) with
+\(v + 3x = w\).}
+\exercise{2.4}{◆}{cf. Axler, 1B}{The empty set is not a vector space. Which axiom does it fail?}
+\exercise{2.5}{◆}{}{On \(ℝ^{2}\), keep the usual addition but define \(a(x, y) = (ax, 0)\).
+Which axioms hold?}
+\exercise{2.6}{}{}{On the positive reals, define \(x ⊕ y = xy\) and $a \odot x = x^a$. Show
+this is a real vector space. What is its zero vector?}
+\exercise{2.7}{}{}{Prove that \(a(v − w) = av − aw\).}
+\exercise{2.8}{}{}{Let \(S = \{1, 2, 3\}\). Describe the correspondence that makes
+\(𝐅^{S}\) ``the same'' as \(𝐅^{3}\).}
+\exercise{2.9}{}{}{Prove that if \(v + v = 0\), then \(v = 0\).}
+\exercise{2.10}{◆}{}{Show that every complex vector space is also a real vector space. Is
+\(ℝ\) a complex vector space with the usual multiplication?}
+\exercise{2.11}{}{}{Is \(\{0\}\) a vector space?}
+\exercise{2.12}{}{cf. Axler, 1B}{For a vector space \(V\) and a set \(S\), show that \(V^{S}\), the set
+of functions \(S → V\), is a vector space.}
+\exercise{2.13}{◆}{}{Prove that if \(v ≠ 0\), the vectors $av$ \((a ∈ 𝐅)\) are all different.
+Deduce that a vector space other than \(\{0\}\) has infinitely many
+elements.}
+\exercise{2.14}{}{}{Show that the real sequences \((x_{1}, x_{2}, \ldots)\) with
+\(x_{n+2} = x_{n+1} + x_{n}\) for all \(n ≥ 1\) form a vector space
+under the operations of \(ℝ^{∞}\).}
+\exercise{2.15}{★}{}{Show that commutativity of addition follows from the other axioms.}
+
+\hinthead
+
+\hint{2.3}{Subtract \(v\), then multiply by \(1/3\).}
+\hint{2.4}{Look at the axioms that claim that something exists.}
+\hint{2.5}{Check each axiom; only one involves the number 1.}
+\hint{2.10}{Restrict the scalars.}
+\hint{2.13}{\(av = bv\) gives \((a − b)v = 0\).}
+\hint{2.15}{Expand \((1 + 1)(v + w)\) in two ways, using both distributive laws.}

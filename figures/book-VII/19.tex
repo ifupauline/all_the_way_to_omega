@@ -1,0 +1,46 @@
+% Section VII.19
+\newcommand{\figVIInineteenLocal}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,2) ellipse (.42 and .85); \draw[blob] (1.7,2) ellipse (.42 and .85); \draw[blob] (5.1,2) ellipse (.42 and .85); \draw[gr!60,dashed,line width=.6pt] (3.4,2) ellipse (.42 and .85); \node at (3.4,2) {$\emptyset$};
+\foreach \x/\y in {0/1.6,1.7/1.45,1.7/2.05} \node[pt] at (\x,\y) {}; \node[hot] (a) at (0,2.4) {}; \node[hot] (b) at (1.7,2.6) {}; \node[pt] at (5.1,2) {};
+\draw[ac,line width=1.1pt] (a) -- (b);
+\draw[gr!70,line width=.7pt] (-.5,0) -- (5.6,0); \fill[ac!18,rounded corners=5pt] (-.3,-.17) rectangle (2,.17);
+\foreach \x in {0,1.7,3.4,5.1} {\node[pt] at (\x,0) {}; \draw[gr!50,line width=.5pt] (\x,.12) -- (\x,1.08);}
+\node[right] at (5.7,2) {$A$}; \node[right] at (5.7,0) {$I$}; \node[left] at (-.65,2.4) {$s$}; \node[left] at (-.65,0) {extent of $s$};
+\end{tikzpicture}}{\lab{A partial element.} One stalk is empty, so no element can be chosen over all of $I$. The local section $s$ (red) exists over two points only. This part of $I$ is its truth value of existence.}}
+
+\newcommand{\figVIInineteenPartial}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.5 and 1.5); \begin{scope}\clip (0,0) ellipse (1.5 and 1.5); \fill[ac!16] (-2,-.1) rectangle (2,2); \draw[ac!60,line width=.6pt] (-2,-.1) -- (2,-.1);\end{scope}
+\node at (-.75,.4) {$d'$}; \node at (-.75,-.5) {$d$};
+\node[pt] (x) at (.25,1) {}; \node[pt] (y) at (.55,.35) {}; \node[pt] (z) at (.5,-.5) {}; \node[pt] (w) at (.1,-1.05) {};
+\draw[blob,rounded corners=12pt] (4.4,-1.4) rectangle (7.75,1.5); \draw[ac!60,line width=.6pt,fill=ac!16] (6,.6) ellipse (1.1 and .72);
+\node[pt] (a) at (5.55,.8) {}; \node[pt] (b) at (5.8,.3) {}; \node[pt] at (6.5,.45) {}; \node[circle,fill=bl,inner sep=1.7pt,label=right:undefined] (u) at (5.35,-.85) {};
+\node at (6.55,.95) {$a$}; \node[right] at (7.85,0) {$\tilde{a}$};
+\draw[go,shorten <=3pt,shorten >=3pt] (x) -- node[above,text=black] {$g$} (a); \draw[go,shorten <=3pt,shorten >=3pt] (y) -- (b);
+\draw[act,dashed,shorten <=3pt,shorten >=3pt] (z) -- (u); \draw[act,dashed,shorten <=3pt,shorten >=3pt] (w) -- (u);
+\end{tikzpicture}}{\lab{Partial made total, in $\mathbf{Set}$.} The arrow $g$ is only defined on the part $d'$ of $d$. All other points are sent to the new point ``undefined''. The two kinds of arrows together form one total arrow $d \to \tilde{a}$.}}
+
+\newcommand{\figVIInineteenSquare}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.4em,row sep=2.6em]
+d' \arrow[r, "g"] \arrow[d, tail, "m"'] \figVIIcorner \& a \arrow[d, tail, "\eta_a"] \\ d \arrow[r, dashed, "k"'] \& \tilde{a}
+\end{tikzcd}}}
+
+\newcommand{\figVIInineteenTriangle}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.4em,row sep=3em]
+a \arrow[r, tail] \arrow[dr, tail, "\eta_a"'] \& a + 1 \arrow[d, "{[\eta_a,\,0_a]}"{description,fill=bg}] \& 1 \arrow[l, tail] \arrow[dl, tail, "0_a"] \\ \& \tilde{a}
+\end{tikzcd}}}
+
+\newcommand{\figVIInineteenThird}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,.75) ellipse (.8 and 1.3); \draw[blob] (4.4,.75) ellipse (.8 and 1.3);
+\node[pt] (a) at (0,1.5) {}; \node[pt] (b) at (0,0) {}; \node[pt] (A) at (4.4,1.5) {}; \node[hot] at (4.4,.75) {}; \node[pt] (B) at (4.4,0) {};
+\draw[act,shorten <=3pt,shorten >=3pt] (a) -- (A); \draw[act,shorten <=3pt,shorten >=3pt] (b) -- (B);
+\node[above] at (0,2.05) {$1 + 1$}; \node[above] at (4.4,2.05) {$\tilde{1} = \Omega$};
+\node[left] at (-.9,1.5) {defined}; \node[left] at (-.9,0) {undefined};
+\node[right] at (5.3,1.5) {defined now}; \node[right] at (5.3,.75) {defined at stage 1}; \node[right] at (5.3,0) {never defined};
+\end{tikzpicture}}{\lab{A third way to be partial.} The sets at stage 0 of $1 + 1$ and of $\tilde{1}$ in $\mathbf{Set}^{\to}$. The red point is missed: something not yet defined may still become defined.}}
+
+\newcommand{\figVIInineteenAgree}{\drawing{\begin{tikzpicture}[x=.95cm,y=.8cm]
+\draw[->,gr,line width=.6pt] (-2.6,0) -- (2.8,0); \draw[->,gr,line width=.6pt] (0,-1.9) -- (0,2.2);
+\draw[bl,line width=1pt] (-1.8,-1.8) -- (0,0); \draw[black,line width=1pt,dashed] (-1.8,1.8) -- (0,0); \draw[ac,line width=2pt] (0,0) -- (1.9,1.9);
+\node[left] at (-1.75,-1.45) {$f(x) = x$}; \node[left] at (-1.75,1.55) {$g(x) = |x|$}; \node[right] at (1.95,1.75) {$f$ and $g$ agree};
+\draw[gr,line width=.6pt] (-2.6,-2.7) -- (2.8,-2.7); \draw[ac,line width=2.4pt] (.07,-2.7) -- (2.8,-2.7);
+\node[circle,draw=ac,fill=white,line width=.9pt,inner sep=1.7pt,label=below:$0$] at (0,-2.7) {};
+\node[right] at (2.95,-2.7) {$[f \approx g] = (0, \infty)$}; \node[left] at (-2.7,-2.7) {$\mathbb{R}$};
+\end{tikzpicture}}{\lab{A degree of equality.} At $0$ the two values are equal, but not on any open set around $0$. So $0$ does not count.}}

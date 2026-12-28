@@ -1,0 +1,18 @@
+% Section III.11
+\newcommand{\figIIIelevenLevels}{\drawing{\begin{tikzpicture}[x=1.15cm,y=1.15cm]
+\begin{scope}\clip (-2.2,-1.2) rectangle (3.4,2.7);
+\foreach \k in {-1,1,2,3,4} \draw[bl!50,line width=.7pt] (-4,{\k+2}) -- (6,{\k-3}); \draw[ac,line width=1.2pt] (-4,2) -- (6,-3);\end{scope}
+\foreach \x/\y/\k in {-2.2/.1/-1,-2.2/1.1/0,-2.2/2.1/1} \node[left,font=\small] at (\x,\y) {$\varphi=\k$}; \foreach \y/\k in {.3/2,1.3/3,2.3/4} \node[right,font=\small] at (3.4,\y) {$\varphi=\k$};
+\draw[act] (0,0) -- (2,2); \draw[act] (0,0) -- (2,0); \node[pt] at (0,0) {}; \node[below left] at (0,0) {$0$}; \node[above right,fill=white,inner sep=1.5pt] at (2.05,2.03) {$v$}; \node[below right=1pt,fill=white,inner sep=1.5pt] at (2,-.02) {$w$};
+\end{tikzpicture}}{\lab{A linear measurement.} Here $\varphi(x,y)=\frac12x+y$. It has the same value along each line. To read off $\varphi(v)$, look which line $v$ reaches: $\varphi(v)=3$ and $\varphi(w)=1$.}}
+
+\newcommand{\figIIIelevenPull}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4.5em,row sep=2.6em]
+V \arrow[r, "T"] \arrow[dr, dashed, "{T'(\varphi)\,=\,\varphi\circ T}"'{inner sep=5pt}] \& W \arrow[d, "\varphi"] \\ \& \mathbf F
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,column sep=4.5em,row sep=2.6em]
+V \arrow[r, "T"] \& W \\ V' \& W' \arrow[l, "T'"]
+\end{tikzcd}}{\lab{Pulling a measurement back.} Left: to measure a vector of $V$, first apply $T$, then measure in $W$. Right: so $T'$ goes in the opposite direction to $T$.}}
+
+\newcommand{\figIIIelevenDouble}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4em,row sep=2.8em]
+V \arrow[r, "\Lambda_V"] \arrow[d, "T"'] \& V'' \arrow[d, "T''"] \\
+W \arrow[r, "\Lambda_W"'] \& W''
+\end{tikzcd}}{\lab{The maps into the double dual fit together.} For every linear map $T$, both ways from $V$ to $W''$ agree. This is what \emph{natural} means.}}

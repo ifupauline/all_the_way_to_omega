@@ -1,0 +1,59 @@
+% Section VIII.4
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIIfourTruth}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gr!80,line width=.6pt] (0,0) -- (9,0); \node[right,font=\small] at (9.05,0) {$0$};
+\draw[line width=1.1pt] (.4,-.45) .. controls (.8,-.45) and (1,-.2) .. (1.3,0) .. controls (2.2,.95) and (3.4,.95) .. (4.2,0) .. controls (4.6,-.5) and (5.2,-.5) .. (5.6,0) .. controls (6.4,.85) and (7.4,1) .. (8.6,.95); \node[above] at (8.4,1) {$x$};
+\foreach \p in {1.3,4.2,5.6} \draw[gr!70,dashed,line width=.5pt] (\p,0) -- (\p,-2.15);
+\foreach \a/\b/\y in {1.3/2.6/-.85,2.1/3.5/-1.1,3/4.2/-.85,5.6/7.1/-.85,6.4/8.6/-1.1} \draw[bl,line width=1.3pt] (\a+.04,\y) -- (\b-.04,\y);
+\draw[ac,line width=2pt] (1.3,-1.6) -- (4.2,-1.6) (5.6,-1.6) -- (8.6,-1.6); \draw[line width=.8pt] (.4,-2.15) -- (8.6,-2.15);
+\node[left,font=\small] at (.2,-.97) {places where $x$ is in $S$}; \node[left,font=\small] at (.2,-1.6) {their union}; \node[left] at (.2,-2.15) {$U$}; \node[right] at (8.7,-1.6) {$W$};
+\end{tikzpicture}}{\lab{One open set says everything.} Here $S$ is the sheaf of positive functions. The function $x$ is in $S$ on many small open sets (blue). So it is in $S$ on their union $W$ (red), and $W$ is the truth value of ``$x$ is in $S$''.}}
+
+\newcommand{\figVIIIfourPushPull}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\draw[line width=.8pt] (0,1.4) -- (4.6,1.4); \node[left] at (-.05,1.4) {$X$}; \draw[line width=.8pt] (0,-.6) -- (4.6,-.6); \node[left] at (-.05,-.6) {$Y$};
+\draw[ac,line width=2.2pt] (.5,1.4) -- (1.6,1.4) (2.9,1.4) -- (4.1,1.4); \draw[ac,line width=2.2pt] (1.6,-.6) -- (3,-.6); \node[below] at (2.3,-.7) {$V$};
+\draw[bl,line width=1.1pt] (.5,1.9) .. controls (.9,2.2) .. (1.6,2) (2.9,1.95) .. controls (3.4,2.3) .. (4.1,2.1); \node[above] at (2.3,1.95) {$s$};
+\draw[thinline,->] (1.05,1.25) -- (2.1,-.42); \draw[thinline,->] (3.5,1.25) -- (2.5,-.42); \node at (.95,.3) {$f$};
+\node[font=\small] at (2.3,-1.65) {$s\in (f_*F)(V)=F(f^{-1}(V))$};
+\end{scope}
+\begin{scope}[shift={(7,0)}]
+\draw[line width=.8pt] (0,.6) -- (3,.6); \node[left] at (-.05,.6) {$X$}; \draw[line width=.8pt] (4,-.6) -- (6,-.6); \node[right] at (6.05,-.6) {$Y$};
+\foreach \x/\l in {.8/x,2.2/x'} {\node[pt] (\l) at (\x,.6) {}; \node[below left,inner sep=2pt] at (\x,.52) {$\l$}; \draw[gr!70,dashed,line width=.5pt] (\x,.6) -- (\x,2.3); \foreach \y in {1.2,1.7,2.2} \node[hot] at (\x,\y) {};}
+\node[pt] (y) at (5,-.6) {}; \node[below] at (5,-.7) {$y$}; \draw[gr!70,dashed,line width=.5pt] (5,-.6) -- (5,1.1); \foreach \y in {0,.5,1} \node[hot] at (5,\y) {};
+\draw[thinline,->,shorten <=3pt,shorten >=4pt] (x) to[bend right=14] (y); \draw[thinline,->,shorten <=3pt,shorten >=4pt] (x') to[bend right=5] (y); \node[below] at (2.6,-.42) {$f$};
+\node[right] at (5.1,.5) {$G_y$}; \draw[act] (4.75,1.15) to[bend right=14] node[above,text=black] {copy} (2.45,1.95);
+\node[font=\small] at (3,-1.65) {$(f^{*}G)_x\cong (f^{*}G)_{x'}\cong G_y$};
+\end{scope}
+\end{tikzpicture}}{\lab{Two directions.} Left: a section of $f_*F$ over $V$ is a section of $F$ over the whole preimage of $V$ (red). Right: the points $x$ and $x'$ have the same image $y$. In $f^{*}G$ each of them gets a copy of the stalk at $y$.}}
+
+\newcommand{\figVIIIfourGlueArrow}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em,row sep=2.6em]
+P(V) \arrow[r, dashed, "\alpha_V"] \arrow[d, "\text{restrict}"'] \& F(V) \arrow[d, "\text{restrict}"] \\ P(V\cap U_i) \arrow[r, "\alpha_i"'] \& F(V\cap U_i)
+\end{tikzcd}}}
+
+\newcommand{\figVIIIfourClassifier}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.4em,row sep=2.8em]
+S \figVIIcorner \arrow[r] \arrow[d, hook] \& 1 \arrow[d, "\mathrm{true}"] \\ F \arrow[r, dashed, "\chi"'] \& \Omega
+\end{tikzcd}}{\lab{The same square, other truth values.} In $\operatorname{Sh}(X)$ the truth value of ``$x$ is in $S$'' is an open set. It is all of $U$ exactly when $x \in S(U)$.}}
+
+\newcommand{\figVIIIfourPullback}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em,row sep=3em]
+\& \Lambda(f^{*}G) \figVIIcorner \arrow[r] \arrow[d] \& \Lambda(G) \arrow[d, "p"] \\
+U \arrow[r, hook] \arrow[ur, dashed] \arrow[urr, bend left=60, looseness=1.15, "t"] \& X \arrow[r, "f"'] \& Y
+\end{tikzcd}}{\lab{The étale space of the inverse image is a pullback.} A section of the left column over $U$ (dashed) is the same as an arrow $t$ into $\Lambda(G)$ that lies over $f$.}}
+
+\newcommand{\figVIIIfourStalkSquare}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em,row sep=2.6em]
+G(V) \arrow[r, "\tau_V"] \arrow[d, "\text{germ at }f(x)"'] \& F(f^{-1}(V)) \arrow[d, "\text{germ at }x"] \\ G_{f(x)} \arrow[r, dashed, "k_x"'] \& F_x
+\end{tikzcd}}}
+
+\newcommand{\figVIIIfourGeometric}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=7em]
+\operatorname{Sh}(X) \arrow[r, shift right=1.4ex, "f_*"'] \arrow[r, phantom, "\scriptstyle\bot"] \& \operatorname{Sh}(Y) \arrow[l, shift right=1.4ex, "f^{*}"']
+\end{tikzcd}}{\lab{A geometric morphism is a pair of arrows.} It goes in the direction of $f_*$. Its left adjoint $f^{*}$ goes back and preserves finite limits.}}
+
+\newcommand{\figVIIIfourGroup}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em,row sep=2.6em]
+A \arrow[r, "{\langle 1,-\rangle}"] \arrow[d] \& A\times A \arrow[d, "+"] \\ 1 \arrow[r, "0"'] \& A
+\end{tikzcd}}}
+
+\newcommand{\figVIIIfourSierpinski}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\t/\b/\l in {0/F(X)/{F(\{1\})}/F,2.9/S/S/\Delta S,5.1/A/{\{*\}}/i_*A,7.3/A/A/j_*A,9.5/\varnothing/A/{j_!A}} {\node (t) at (\x,1.5) {$\t$}; \node (b) at (\x,0) {$\b$}; \draw[go] (t) -- (b); \node at (\x,2.2) {$\l$};}
+\node[left] at (0,.8) {$r$}; \node[right] at (2.95,.8) {$1$}; \node[right] at (7.35,.8) {$1$}; \draw[gr!60,line width=.5pt] (1.55,-.3) -- (1.55,2.5);
+\node[left,font=\small,gr] at (-1,1.5) {over $X$}; \node[left,font=\small,gr] at (-1,0) {over $\{1\}$};
+\end{tikzpicture}}{\lab{Sheaves on the Sierpiński space are functions.} Left: a general sheaf. Right: the four sheaves that the functors of this example make from one set.}}

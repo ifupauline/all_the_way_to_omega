@@ -1,0 +1,224 @@
+\gdef\seclabel{Core}\sectionpage{12}{Contradiction and contrapositive}{after Houston, chapters 23 and 26\par\lab{You need} \xref{sec-I-5}{Sections 5} (negation, De Morgan's laws),
+\xref{sec-I-6}{6} (the contrapositive of \(P ⇒ Q\)) and
+\xref{sec-I-11}{11} (cases)}
+
+\head{The question}
+
+What can we do when a direct proof does not get started? Sometimes the
+hypothesis \(P\) is hard to use, and sometimes the claim says that
+something does not exist, so there is nothing to compute with.
+
+\head{The idea}
+
+The contrapositive is a direct proof of an equivalent statement. It
+helps when \(¬Q\) gives you something concrete to work with: ``\(n\) is
+odd'' \((n = 2k + 1)\) is easier to use than ``\(n^{2}\) is even''.
+
+\figItwelveOutside
+
+Contradiction is more general. You assume the opposite of what you want,
+and show that this assumption leads to an impossibility.
+
+\figItwelveDeadEnd
+
+It suits statements of the form ``there is no\(\ldots\)'', ``\(\ldots\)
+is irrational'', ``there are infinitely many\(\ldots\)''. The reason: it
+is hard to compute with something that does not exist, but assuming it
+exists hands you material. Assuming \(\sqrt{2}\) is rational gives you
+two integers \(p\) and \(q\) to work with.
+
+\head{Proof by contrapositive}
+
+\emph{Contrapositive.} To prove \(P ⇒ Q\), prove \(¬Q ⇒ ¬P\). This is
+allowed because the two statements are equivalent
+(\xref{sec-I-6}{section 6}).
+
+\display{\text{to prove } P \Rightarrow Q, \text{ prove } \neg Q \Rightarrow \neg P}
+
+\head{Proof by contradiction}
+
+\emph{Contradiction.} To prove \(S\), assume \(¬S\) and deduce a
+statement together with its negation, \(R ∧ ¬R\).
+
+\display{\text{to prove } S, \text{ assume } \neg S \text{ and deduce some } R \wedge \neg R}
+
+To prove \(P ⇒ Q\) this way, assume \(P\) and \(¬Q\) together, since
+that is the negation of \(P ⇒ Q\) (\xref{sec-I-6}{section 6}).
+
+\subhead{Writing a proof by contradiction}
+
+\begin{enumerate}
+\tightlist
+\item
+  Announce it: ``Suppose, for contradiction, that\(\ldots\)''.
+\item
+  Write out the negation of the statement precisely.
+\item
+  Deduce consequences until something impossible appears.
+\item
+  Say what the contradiction is, and conclude.
+\end{enumerate}
+
+\subhead{Which one to choose}
+
+Do not confuse the two methods. The contrapositive has a definite
+target: from \(¬Q\), reach \(¬P\). Contradiction accepts any absurdity,
+so its goal is less clear. Prefer the contrapositive when it works.
+
+\head{Rational and irrational numbers}
+
+\nexttarget{it-\bookid-12.1}\statement{Definition 12.1}{Rational and irrational}{}{A real number \(x\) is \emph{rational} if \(x = p/q\) for some integers
+\(p\) and \(q\) with \(q ≠ 0\), and \emph{irrational} otherwise.}
+
+Every rational number can be written in \emph{lowest terms}: \(x = p/q\)
+with \(q > 0\) and no integer \(d > 1\) dividing both \(p\) and \(q\).
+Indeed, among all ways of writing \(x = p/q\) with \(q > 0\), choose one
+with \(q\) as small as possible (it exists by well-ordering,
+\xref{sec-I-13}{section 13}). If some \(d > 1\) divided both \(p\) and
+\(q\), then \(x = (p/d)/(q/d)\) would have a smaller denominator.
+
+\head{The square root of 2}
+
+\nexttarget{it-\bookid-12.2}\statement{Theorem 12.2}{}{}{Let \(n\) be an integer. If \(n^{2}\) is even, then \(n\) is even.}
+
+\emph{Proof.} We prove the contrapositive: if \(n\) is odd, then
+\(n^{2}\) is odd. That was \xref{ex-I-6.10}{exercise 6.10}. ∎
+
+\nexttarget{it-\bookid-12.3}\statement{Theorem 12.3}{}{Houston, Theorem 23.6}{\(\sqrt{2}\) is irrational.}
+
+\figItwelveDiagonal
+
+\head{Proof, step by step: $\sqrt{2}$ is irrational (Theorem 12.3)}
+
+\begin{steps}
+\step{Announce the contradiction.}{``Irrational'' means ``not rational'', a claim that something does not
+exist; its negation gives us integers to work with.}{Suppose, for contradiction, that \(\sqrt{2}\) is rational.}
+\step{Choose the best fraction.}{\xref{it-I-12.1}{Definition 12.1} and the remark after it. Lowest terms
+is what we will contradict.}{Write \(\sqrt{2} = p/q\) in lowest terms, with \(q > 0\).}
+\step{Remove the root.}{\(2q^{2}\) is 2 times an integer.}{Squaring gives \(2 = p^{2}/q^{2}\), so \(p^{2} = 2q^{2}\). Hence
+\(p^{2}\) is even.}
+\step{\(p\) is even.}{We need \(p\) itself, not \(p^{2}\), to be even.}{By \xref{it-I-12.2}{Theorem 12.2}, \(p\) is even: \(p = 2r\) for some
+integer \(r\).}
+\step{\(q\) is even too.}{The same argument as steps 3--4, now for \(q\).}{Substituting, \(4r^{2} = 2q^{2}\), so \(q^{2} = 2r^{2}\). So \(q^{2}\)
+is even, and by \xref{it-I-12.2}{Theorem 12.2} again, \(q\) is even.}
+\step{Name the contradiction.}{The contradiction uses the assumption of step 2, as it must.}{Then 2 divides both \(p\) and \(q\), which contradicts lowest terms. So
+\(\sqrt{2}\) is irrational. ∎}
+\end{steps}
+
+\head{Example: a polynomial with no rational root}
+
+\emph{Claim:} the equation \(x^{3} + x + 1 = 0\) has no rational
+solution.
+
+\emph{Proof.} Suppose, for contradiction, that \(x = p/q\) is a
+solution, in lowest terms. Multiplying \(p^{3}/q^{3} + p/q + 1 = 0\) by
+\(q^{3}\) gives
+
+\display{p^3 + pq^2 + q^3 = 0.}
+
+Since the fraction is in lowest terms, \(p\) and \(q\) are not both
+even. That leaves three cases.
+
+\begin{itemize}
+\tightlist
+\item
+  \(p\) and \(q\) both odd: the three terms are odd, and a sum of three
+  odd numbers is odd.
+\item
+  \(p\) even, \(q\) odd: \(p^{3}\) and \(pq^{2}\) are even and \(q^{3}\)
+  is odd, so the sum is odd.
+\item
+  \(p\) odd, \(q\) even: \(p^{3}\) is odd, and \(pq^{2}\) and \(q^{3}\)
+  are even, so the sum is odd.
+\end{itemize}
+
+In every case the left side is odd, but 0 is even. This contradiction
+shows that no rational solution exists. ∎
+
+The proof combines three methods: contradiction around the whole, cases
+inside, and the direct facts about even and odd numbers from
+\xref{sec-I-10}{section 10}.
+
+\begin{mistakes}
+\mistake{\emph{Proving the converse instead of the contrapositive.} For ``if
+\(n^{2}\) is even, then \(n\) is even'', proving ``if \(n\) is even,
+then \(n^{2}\) is even'' proves the converse.}{Negate both parts and swap them: ``if \(n\) is odd, then \(n^{2}\) is
+odd''.}
+\mistake{\emph{Negating wrongly.} The negation of ``\(1 < x < 2\)'' is
+``\(x ≤ 1\) or \(x ≥ 2\)'', not ``\(x ≤ 1\) and \(x ≥ 2\)''; the
+negation of ``\(x\) or \(y\) is irrational'' is ``\(x\) and \(y\) are
+both rational''.}{Apply De Morgan's laws (\xref{sec-I-5}{section 5}) to each ``and'' and
+``or''.}
+\mistake{\emph{A contradiction that never uses the assumption.} If the
+impossibility appears without using \(¬S\), it came from elsewhere:
+either there is an error in your argument, or the hypotheses contradict
+each other and the statement is only vacuously true.}{}
+\mistake{\emph{Contradiction as decoration.} ``Suppose \(n\) is odd and \(n^{2}\)
+is even. Then \(n^{2} = 2(2k^{2} + 2k) + 1\) is odd, a contradiction.''
+The assumption ``\(n^{2}\) is even'' did no work: this is a direct proof
+wearing a disguise.}{Write it directly.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+To show two groups are \emph{not} the same (not isomorphic,
+\xref{sec-II-8}{Book II, section 8}), the usual method is contradiction:
+suppose a structure-preserving bijection exists, and derive an
+impossibility. For instance, one group may have an element \(g\) with
+\(g ≠ e\) and \(g^{2} ≠ e\), while in the other every element \(x\)
+satisfies \(x^{2} = e\); the image of \(g\) has nowhere to go.
+
+\takeaway{Use the contrapositive when \(¬Q\) is easier to work with than \(P\),
+and contradiction for claims that something is impossible or does not
+exist.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-12.3}{12.3},
+\xref{ex-\bookid-12.5}{12.5}, \xref{ex-\bookid-12.6}{12.6},
+\xref{ex-\bookid-12.9}{12.9}, \xref{ex-\bookid-12.12}{12.12}.
+
+\exercise{12.1}{}{cf. Houston, ch. 26}{Write the contrapositive of ``if \(x^{2} − 3x + 2 < 0\), then
+\(1 < x < 2\)''.}
+\exercise{12.2}{}{}{Prove by contrapositive: if \(n^{2}\) is odd, then \(n\) is odd.}
+\exercise{12.3}{}{cf. Houston, ch. 26}{Prove by contrapositive: if \(xy\) is irrational, then \(x\) or \(y\) is
+irrational.}
+\exercise{12.4}{}{}{Prove by contradiction that \(\sqrt{3}\) is irrational. You may use: if
+3 divides \(p^{2}\), then 3 divides \(p\) (provable with the cases
+\(p = 3k\), \(3k + 1\), \(3k + 2\)).}
+\exercise{12.5}{◆}{}{Apply the proof that \(\sqrt{2}\) is irrational to \(\sqrt{4}\). Where
+exactly does it break down?}
+\exercise{12.6}{}{}{Prove by contradiction that no integers \(a\), \(b\) satisfy
+\(4a + 6b = 1\).}
+\exercise{12.7}{}{}{Prove that if \(a\) is rational and \(b\) is irrational, then \(a + b\)
+is irrational.}
+\exercise{12.8}{◆}{}{Prove that \(x^{2} − y^{2} = 2\) has no integer solutions.}
+\exercise{12.9}{◆}{cf. Houston, ch. 23}{Prove that \(\operatorname{log}_{2}\) 3 is irrational.}
+\exercise{12.10}{}{}{Find the flaw: ``1 is the largest natural number. Indeed, let \(n\) be
+the largest. Since \(n^{2} ≥ n\) and \(n\) is the largest,
+\(n^{2} = n\), so \(n = 0\) or \(n = 1\). Since \(1 > 0\), \(n = 1\).''}
+\exercise{12.11}{◆}{cf. Houston, ch. 26}{Let \(x > 0\). Prove that if \(x\) is irrational, then \(\sqrt{x}\) is
+irrational. Is the converse true?}
+\exercise{12.12}{◆}{cf. Houston, ch. 23}{Prove or disprove: the product of a rational number and an irrational
+number is irrational. If it is false, repair it and prove the repaired
+version.}
+\exercise{12.13}{◆}{cf. Houston, ch. 23}{Prove that there are no positive integers \(x\), \(y\) with
+\(x^{2} + x + 1 = y^{2}\).}
+\exercise{12.14}{★}{cf. Houston, ch. 23}{Prove that \(\sqrt{2} + \sqrt{3}\) is irrational.}
+\exercise{12.15}{★}{cf. Houston, ch. 23}{Prove that between any two rational numbers \(x < y\) there is an
+irrational number.}
+
+\hinthead
+
+\hint{12.5}{Follow the proof line by line with 4 in place of 2, and find the first
+step that no longer works.}
+\hint{12.8}{Factor the left side. What can you say about the parities of \(x − y\)
+and \(x + y\)?}
+\hint{12.9}{If \(\operatorname{log}_{2}3 = p/q\), then \(2^{p/q} = 3\). Raise both
+sides to the power \(q\).}
+\hint{12.11}{Prove the contrapositive: what follows if \(\sqrt{x}\) is rational?}
+\hint{12.12}{Try the simplest rational number of all.}
+\hint{12.13}{Compare \(x^{2} + x + 1\) with \(x^{2}\) and with \((x + 1)^{2}\).}
+\hint{12.14}{Suppose the sum is a rational \(r\). Isolate \(\sqrt{3}\) and square.}
+\hint{12.15}{Start at \(x\) and move part of the way towards \(y\), by an irrational
+fraction of the gap such as 1\(/\sqrt{2}\).}

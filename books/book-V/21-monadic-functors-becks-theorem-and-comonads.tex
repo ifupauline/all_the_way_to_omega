@@ -1,0 +1,465 @@
+\gdef\seclabel{When needed}\sectionpage{21}{Monadic functors, Beck’s theorem and comonads}{after Riehl, sections 5.1 and 5.3--5.6; Mac Lane, §VI.7\par\lab{You need} \xref{sec-V-5}{Sections 5} (units and counits), \xref{sec-V-13}{13}
+(coequalisers) and \xref{sec-V-20}{20} (monads and algebras)\par\lab{When needed:} for Beck's theorem, before \xref{sec-VIII-8}{Book VIII, section 8}.}
+
+\head{The question}
+
+Every adjunction gives a monad, and the algebras of this monad recover
+something of the hidden side (\xref{sec-V-20}{section 20}). When do they
+recover all of it? And can we see this without computing the algebras?
+
+\head{The idea}
+
+Monadic functors are the forgetful functors of algebra: \(𝒟\) is a
+category of objects of \(𝒞\) with structure, and the structure is a way
+of evaluating \(T\)-terms.
+
+\figVtwentyoneTwo
+
+Groups are of this kind: a group is a set in which one can evaluate
+words. Spaces are not. A topology is not a way of evaluating anything,
+and the monad does not see it.
+
+\head{The comparison functor}
+
+Throughout, \(F\;{:}\;𝒞 → 𝒟\) is left adjoint to \(G\;{:}\;𝒟 → 𝒞\), with
+unit \(η\), counit \(ε\) and monad \(T = G ∘ F\)
+(\xref{it-V-20.2}{Proposition 20.2}).
+
+\nexttarget{it-\bookid-21.1}\statement{Proposition 21.1}{Comparison functor}{Riehl 5.2.13}{For every object \(D\) of \(𝒟\), \((G(D), G(ε_{D}))\) is a
+\(T\)-algebra, and \(K(D) = (G(D), G(ε_{D}))\), \(K(f) = G(f)\) defines
+a functor \(K\;{:}\;𝒟 → 𝒞^{T}\) with \(U^{T} ∘ K = G\) and
+\(K ∘ F = F^{T}\) (\xref{ex-V-21.2}{exercise 21.2}). It is the only
+functor with these two properties.}
+
+\figVtwentyoneComparison
+
+For a group \(H\), the counit \(ε_{H}\) multiplies out the words in the
+elements of \(H\). So \(K(H)\) is the set \(H\) together with the
+evaluation of its words.
+
+\nexttarget{it-\bookid-21.2}\statement{Definition 21.2}{Monadic functor}{Riehl 5.3.1}{\(G\) is \emph{monadic} if \(K\) is an equivalence of categories. Then
+\(𝒟\) ``is'' the category of \(T\)-algebras, and \(G\) ``is'' the
+forgetful functor.}
+
+The forgetful functors to \(\mathbf{Set}\) from \(\mathbf{Grp}\),
+\(\mathbf{Ab}\), \(\mathbf{Mon}\), \(\mathbf{Ring}\), pointed sets and
+compact Hausdorff spaces are monadic (Riehl 5.5.3 and 5.5.6), and so is
+the inclusion of a full subcategory that has a left adjoint
+(\xref{ex-V-21.15}{exercise 21.15}).
+\(U\;{:}\;\mathbf{Top} → \mathbf{Set}\) is not (Example below).
+
+\head{Quotients that split}
+
+Beck's theorem says how to recognise monadic functors without computing
+\(T\). Its condition concerns one kind of quotient, which we describe
+first.
+
+\nexttarget{it-\bookid-21.3}\statement{Definition 21.3}{Split coequaliser}{Riehl 5.4.4}{A \emph{split coequaliser} is a diagram \(f\), \(g\;{:}\;X ⇉ Y\),
+\(h\;{:}\;Y → Z\), together with maps \(s\;{:}\;Z → Y\) and
+\(t\;{:}\;Y → X\), such that
+
+\display{h \circ f = h \circ g, \qquad h \circ s = 1_Z, \qquad g \circ t = 1_Y, \qquad f \circ t = s \circ h}}
+
+\figVtwentyoneSplit
+
+In the drawing, \(h ∘ f = h ∘ g\) says that every arrow stays inside one
+class; \(h ∘ s = 1_{Z}\), that \(s(z)\) lies in the class \(z\); and the
+last two equations, that \(t(y)\) goes from \(y\) to the chosen point
+\(s(h(y))\).
+
+\nexttarget{it-\bookid-21.4}\statement{Lemma 21.4}{}{Riehl 5.4.6}{In a split coequaliser, \(h\) is a coequaliser of \(f\) and \(g\), and
+every functor sends it to a coequaliser.}
+
+\emph{Proof.} If \(k ∘ f = k ∘ g\), then
+
+\display{k = k \circ g \circ t = k \circ f \circ t = k \circ s \circ h,}
+
+so \(k\) factors through \(h\) as \((k ∘ s) ∘ h\); the factorisation is
+unique because \(h ∘ s = 1\) makes \(h\) epic.
+
+A functor sends the four equations to the same four equations, so it
+sends a split coequaliser to a split coequaliser, which is a coequaliser
+by the first part. ∎
+
+\head{Beck's theorem}
+
+\nexttarget{it-\bookid-21.5}\statement{Definition 21.5}{\(G\)-split pairs}{Riehl 5.4.8}{A pair \(f\), \(g\;{:}\;X ⇉ Y\) in \(𝒟\) is \emph{\(G\)-split} if
+\(G(f)\), \(G(g)\) extend to a split coequaliser in \(𝒞\). We say that
+\emph{\(G\) creates coequalisers of \(G\)-split pairs} if for every
+\(G\)-split pair:
+
+\nopagebreak
+
+(i) it has a coequaliser in \(𝒟\);
+
+(ii) \(G\) sends every coequaliser of it to a coequaliser; and
+
+(iii) every map \(h\) with \(h ∘ f = h ∘ g\) that \(G\) sends to a
+coequaliser is a coequaliser.}
+
+A \emph{\(G\)-split} pair is a pair of maps whose quotient in \(𝒞\) is
+``obvious'', because it splits; \(G\) creates its coequaliser when the
+structure passes to that quotient, in exactly one way.
+
+For groups this is true: a group structure descends along a split
+quotient of the underlying sets. For spaces it fails: a quotient set
+carries many topologies, and indeed
+\(U\;{:}\;\mathbf{Top} → \mathbf{Set}\) is not monadic.
+
+\nexttarget{it-\bookid-21.6}\statement{Theorem 21.6}{Beck's monadicity theorem}{Riehl 5.5.1}{A functor \(G\) with a left adjoint is monadic if and only if \(G\)
+creates coequalisers of \(G\)-split pairs.}
+
+The heart of the proof is worth remembering: every algebra is a
+canonical quotient of free algebras, the coequaliser of \(T(a)\),
+\(μ_{A}\;{:}\;T(TA) ⇉ TA\) (step 2 of the walkthrough). A group is the
+free group on its elements, divided by the relations that say how words
+multiply out.
+
+\figVtwentyoneCanonical
+
+To show that \(𝒟 ≃ 𝒞^{T}\), one builds the same quotient in \(𝒟\).
+
+\head{Proof, step by step: Beck’s theorem (Theorem 21.6)}
+
+We give the structure of the proof and prove its key step; the remaining
+checks are in Riehl 5.5.1 and Mac Lane, §VI.7.
+
+\begin{steps}
+\step{Only if.}{A split coequaliser is preserved by every functor, in particular by
+\(T\).}{First, \(U^{T}\) creates coequalisers of \(U^{T}\)-split pairs. Let
+\(f\), \(g\;{:}\;(A, a) ⇉ (B, b)\) be algebra maps with a split
+coequaliser \(h\;{:}\;B → C\) in \(𝒞\).
+
+\figVtwentyoneOnlyIf
+
+By \xref{it-V-21.4}{Lemma 21.4}, \(T\) and \(T^{2}\) preserve it, so
+\(T(h)\) is a coequaliser of \(T(f)\) and \(T(g)\); since
+
+\display{h \circ b \circ T(f) = h \circ f \circ a = h \circ g \circ a = h \circ b \circ T(g),}
+
+there is exactly one \(c\;{:}\;\mathrm{TC} → C\) with
+\(c ∘ T(h) = h ∘ b\). One checks that \((C, c)\) is an algebra and that
+\(h\) is a coequaliser in \(𝒞^{T}\) (Riehl 5.4.10).
+
+An equivalence \(K\) then transfers this to \(G = U^{T} ∘ K\).}
+\step{If, the key step.}{These are the equations of \xref{it-V-21.3}{Definition 21.3} with
+\(f = T(a)\), \(g = μ_{A}\) and \(h = a\).}{For every algebra \((A, a)\), the maps \(T(a)\),
+\(μ_{A}\;{:}\;T(TA) ⇉ TA\) and \(a\;{:}\;TA → A\), with \(s = η_{A}\)
+and \(t = η_{TA}\), form a split coequaliser in \(𝒞\).
+
+\figVtwentyoneKey
+
+The four equations are
+
+\begin{itemize}
+\tightlist
+\item
+  \(a ∘ T(a) = a ∘ μ_{A}\) (associativity of \(a\)),
+\item
+  \(a ∘ η_{A} = 1_{A}\) (unit law of \(a\)),
+\item
+  \(μ_{A} ∘ η_{TA} = 1_{TA}\) (unit law of \(T\)) and
+\item
+  \(T(a) ∘ η_{TA} = η_{A} ∘ a\) (naturality of \(η\)).
+\end{itemize}}
+\step{Build the same quotient in \(𝒟\).}{\(G(F(a)) = T(a)\) and \(G(ε_{FA}) = μ_{A}\) by
+\xref{it-V-20.2}{Proposition 20.2}.}{The pair \(F(a)\), \(ε_{FA}\;{:}\;FGF(A) ⇉ F(A)\) in \(𝒟\) is sent by
+\(G\) to \(T(a)\), \(μ_{A}\), so by step 2 it is \(G\)-split. By
+hypothesis it has a coequaliser, which we call \(L(A, a)\), and \(G\)
+preserves it. A map of algebras induces a map between these
+coequalisers, so \(L\) is a functor \(𝒞^{T} → 𝒟\).}
+\step{\(K ∘ L ≅ 1\).}{Two coequalisers of the same pair are isomorphic.}{\(G\) sends the coequaliser of step 3 to a coequaliser of \(T(a)\) and
+\(μ_{A}\), and \(a\) is one by step 2, so \(G(L(A, a)) ≅ A\); one checks
+that this isomorphism respects the algebra structures.}
+\step{\(L ∘ K ≅ 1\).}{``\(G\) reflects coequalisers of \(G\)-split pairs'' is exactly what
+this step needs.}{For \(D\) in \(𝒟\), the counit \(ε_{D}\;{:}\;FG(D) → D\) satisfies
+\(ε_{D} ∘ FG(ε_{D}) = ε_{D} ∘ ε_{FGD}\) by naturality, and \(G\) sends
+this diagram to the split coequaliser of step 2 for the algebra
+\(K(D)\). By part (iii) of \xref{it-V-21.5}{Definition 21.5}, \(ε_{D}\)
+is a coequaliser of the pair defining \(L(K(D))\), so \(L(K(D)) ≅ D\),
+naturally in \(D\). ∎}
+\end{steps}
+
+\head{Example: groups yes, spaces no}
+
+\emph{Groups.} For the free group adjunction, \(T(A)\) is the set of
+reduced words in the letters \(a\) and \(a^{-1}\) \((a ∈ A)\), and \(K\)
+sends a group \(H\) to (\(H\), evaluation), where a word in the elements
+of \(H\) is evaluated to their product in \(H\). The algebra laws say
+that a one-letter word evaluates to its letter, and that a word of words
+can be evaluated inside first or flattened first.
+
+One checks, as for monoids in \xref{ex-V-20.9}{exercise 20.9}, that
+every algebra \((A, a)\) comes from exactly one group structure, the
+product of \(x\) and \(y\) being the value of \(a\) on the two-letter
+word \emph{\(xy\)}, and that algebra maps are homomorphisms. So \(K\) is
+an isomorphism, and \(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) is monadic.
+Beck's theorem gives the same conclusion without computing \(T\) (Riehl
+5.5.3).
+
+\emph{Spaces.} \(U\;{:}\;\mathbf{Top} → \mathbf{Set}\) has the left
+adjoint \(A ↦\) (\(A\), discrete topology). The monad is
+\(A ↦ U\)(\(A\), discrete) \(= A\), the identity monad, with \(η\) and
+\(μ\) identities. An algebra is \((A, a)\) with \(a ∘ 1 = 1\), so just a
+set, and \(K\;{:}\;\mathbf{Top} → \mathbf{Set}^{T} ≅ \mathbf{Set}\) is
+\(U\) itself.
+
+It is not an equivalence, because it is not full: the identity function
+from a two-point indiscrete space to a two-point discrete space is not
+continuous.
+
+\figVtwentyoneSpaces
+
+In the language of Beck's theorem, \(U\) fails to reflect isomorphisms
+(\xref{ex-V-21.9}{exercise 21.9}): a continuous bijection need not be a
+homeomorphism.
+
+\head{An easier test, and the power set}
+
+\nexttarget{it-\bookid-21.7}\statement{Proposition 21.7}{}{Riehl 5.5.8}{Suppose that \(G\) has a left adjoint, that \(𝒟\) has coequalisers of
+\emph{reflexive pairs} (pairs \(f\), \(g\;{:}\;X ⇉ Y\) with a common
+right inverse \(r\;{:}\;Y → X\), \(f ∘ r = g ∘ r = 1_{Y}\)), that \(G\)
+preserves them, and that \(G\) reflects isomorphisms. Then \(G\) is
+monadic.}
+
+We do not prove this; the proof is a variant of that of
+\xref{it-V-21.6}{Theorem 21.6}, using that the pairs met there are
+reflexive (\xref{ex-V-21.11}{exercise 21.11}; Riehl, ex. 5.5.iii; Mac
+Lane, §VI.7).
+
+\nexttarget{it-\bookid-21.8}\statement{Theorem 21.8}{Paré}{Riehl 5.5.9}{The contravariant power-set functor
+\(𝒫\;{:}\;\mathbf{Set}^{\mathrm{op}} → \mathbf{Set}\), which sends
+\(f\;{:}\;A → B\) to \(f^{-1}\;{:}\;𝒫(B) → 𝒫(A)\), is monadic.}
+
+Its left adjoint is \(𝒫\) itself, seen as a functor
+\(\mathbf{Set} → \mathbf{Set}^{\mathrm{op}}\), because functions
+\(A → 𝒫(B)\) and functions \(B → 𝒫(A)\) both amount to subsets of
+\(A × B\) (\xref{ex-V-21.12}{exercise 21.12}). The monad is
+\(A ↦ 𝒫(𝒫(A))\), with unit \(a ↦ \{U ⊆ A\;{:}\;a ∈ U\}\).
+
+\figVtwentyoneRelation
+
+Riehl proves the theorem with Proposition 21.7, by an argument that
+works in any topos. (The algebras of this monad are the complete atomic
+Boolean algebras, so \(\mathbf{Set}^{\mathrm{op}}\) is equivalent to the
+category of complete atomic Boolean algebras; we do not prove this.)
+
+\head{Comonads and coalgebras}
+
+Comonads are the dual. A coalgebra \(A → WA\) of a comonad \(W\) is an
+object with a ``co-operation'':
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  a map to a fixed set \(E\) (\xref{ex-V-21.6}{exercise 21.6}),
+\item
+  an action of a group (\xref{ex-V-21.14}{exercise 21.14}),
+\item
+  the property of being open (\xref{ex-V-21.7}{exercise 21.7}).
+\end{itemize}
+
+\nexttarget{it-\bookid-21.9}\statement{Definition 21.9}{Comonad and coalgebra}{Riehl 5.1.6}{A \emph{comonad} on \(𝒞\) is a functor \(W\;{:}\;𝒞 → 𝒞\) with natural
+transformations \(ε\;{:}\;W ⇒ 1_{𝒞}\) (the \emph{counit}) and
+\(δ\;{:}\;W ⇒ W ∘ W\) (the \emph{comultiplication}) such that
+
+\display{W(\delta_A) \circ \delta_A = \delta_{WA} \circ \delta_A, \qquad \varepsilon_{WA} \circ \delta_A = 1_{WA} = W(\varepsilon_A) \circ \delta_A}
+
+that is, a monad on \(𝒞^{\mathrm{op}}\).
+
+A \emph{coalgebra} is an object \(A\) with a map \(α\;{:}\;A → WA\) such
+that \(ε_{A} ∘ α = 1_{A}\) and \(W(α) ∘ α = δ_{A} ∘ α\), and a coalgebra
+map \(f\;{:}\;(A, α) → (B, β)\) satisfies \(W(f) ∘ α = β ∘ f\).}
+
+\figVtwentyoneCoalgebra
+
+The adjunction \(F ⊣ G\) gives the comonad \(F ∘ G\) on \(𝒟\), with
+counit \(ε\) and \(δ_{D} = F(η_{GD})\)
+(\xref{ex-V-21.5}{exercise 21.5}). Coalgebras form a category \(𝒞_{W}\),
+whose forgetful functor to \(𝒞\) has the right adjoint
+\(A ↦ (WA, δ_{A})\), the \emph{cofree} coalgebra (dual to
+\xref{it-V-20.8}{Proposition 20.8}). A functor is \emph{comonadic} if
+its opposite is monadic.
+
+\nexttarget{it-\bookid-21.10}\statement{Definition 21.10}{Left exact comonad}{}{Let \(𝒞\) have finite limits. A comonad \((W, ε, δ)\) is \emph{left
+exact} if \(W\) preserves finite limits
+(\xref{it-V-14.1}{Definition 14.1}).}
+
+For example, if \(F ⊣ G\) and \(F\) is left exact, the comonad \(F ∘ G\)
+is left exact, because \(G\), a right adjoint, preserves all limits
+(\xref{it-V-17.1}{Theorem 17.1}). The comonad \(A ↦ A × E\) on
+\(\mathbf{Set}\) is left exact only when \(E\) has exactly one element
+(\xref{ex-V-21.6}{exercise 21.6}). Left exact comonads, whose coalgebras
+keep all finite limits (\xref{ex-V-21.13}{exercise 21.13}), are the ones
+Book VIII needs.
+
+\head{Limits of algebras}
+
+To find the product of two groups, one takes the product of the two
+sets; there is then only one way to multiply. The same is true for every
+limit and every monad.
+
+\nexttarget{it-\bookid-21.11}\statement{Proposition 21.11}{The forgetful functor of algebras creates limits}{}{For every monad \(T\) on \(𝒞\), \(U^{T}\;{:}\;𝒞^{T} → 𝒞\) creates limits
+(Riehl 5.6.5). Consequently, if \(𝒞\) has limits of some shape, so has
+\(𝒞^{T}\), and so has every category with a monadic functor to \(𝒞\),
+since equivalences preserve limits. For instance \(\mathbf{Grp}\) and
+the category of compact Hausdorff spaces have all limits, built on the
+limits of the underlying sets.}
+
+\head{Proof of Proposition 21.11, step by step}
+
+Let \(D\;{:}\;J → 𝒞^{T}\) with \(D(j) = (D_{j}, d_{j})\), and let
+\((L, λ)\) be a limit cone on \(U^{T} ∘ D\) in \(𝒞\).
+
+\begin{steps}
+\step{A cone on the same diagram.}{The second equality holds because \(λ\) is a cone.}{The maps \(d_{j} ∘ T(λ_{j})\;{:}\;TL → D_{j}\) form a cone: for
+\(u\;{:}\;j → j^{\prime}\), \(D(u)\) is an algebra map, so
+
+\display{D(u) \circ d_j \circ T(\lambda_j) = d_{j'} \circ T(D(u) \circ \lambda_j) = d_{j'} \circ T(\lambda_{j'}).}}
+\step{There is only one possible structure.}{This is the universal property of \(L\), applied to the cone of step 1.}{So there is exactly one \(ℓ\;{:}\;TL → L\) with
+\(λ_{j} ∘ ℓ = d_{j} ∘ T(λ_{j})\) for all \(j\), which says exactly that
+every \(λ_{j}\) is an algebra map; so \(ℓ\) is the only possible
+structure.
+
+\figVtwentyoneLimit}
+\step{The unit law.}{The definition of \(ℓ\), naturality of \(η\), and the unit law of
+\(d_{j}\).}{It is an algebra:
+\(λ_{j} ∘ ℓ ∘ η_{L} = d_{j} ∘ T(λ_{j}) ∘ η_{L} = d_{j} ∘ η_{D_{j}} ∘ λ_{j} = λ_{j}\)
+for all \(j\), so \(ℓ ∘ η_{L} = 1_{L}\).}
+\step{Associativity.}{}{And
+
+\display{\begin{aligned} \lambda_j \circ \ell \circ T(\ell) &= d_j \circ T(d_j) \circ T(T(\lambda_j)) = d_j \circ \mu_{D_j} \circ T(T(\lambda_j)) \\ &= d_j \circ T(\lambda_j) \circ \mu_L = \lambda_j \circ \ell \circ \mu_L, \end{aligned}}
+
+so \(ℓ ∘ T(ℓ) = ℓ ∘ μ_{L}\). In both cases we used that maps into \(L\)
+are determined by their composites with the \(λ_{j}\).}
+\step{\((L, ℓ)\) is a limit in \(𝒞^{T}\).}{}{It is a limit cone in \(𝒞^{T}\): for a cone of algebra maps
+\(f_{j}\;{:}\;(B, b) → (D_{j}, d_{j})\), the unique \(f\;{:}\;B → L\)
+with \(λ_{j} ∘ f = f_{j}\) satisfies
+
+\display{\begin{aligned} \lambda_j \circ f \circ b &= f_j \circ b = d_j \circ T(f_j) \\ &= d_j \circ T(\lambda_j) \circ T(f) = \lambda_j \circ \ell \circ T(f), \end{aligned}}
+
+so \(f ∘ b = ℓ ∘ T(f)\): \(f\) is an algebra map, and it is the only
+factorisation because \(U^{T}\) is faithful. ∎}
+\end{steps}
+
+\begin{mistakes}
+\mistake{Thinking that a functor with a left adjoint is monadic.}{The comparison functor \(K\) must be an equivalence;
+\(U\;{:}\;\mathbf{Top} → \mathbf{Set}\) has a left adjoint but is not
+monadic.}
+\mistake{Calling every coequaliser whose map \(h\) has a right inverse a split
+coequaliser.}{The map \(t\) with \(g ∘ t = 1\) and \(f ∘ t = s ∘ h\) is also required;
+it is what makes the coequaliser absolute.}
+\mistake{Thinking that a monadic functor preserves all coequalisers.}{In general only those of \(G\)-split pairs, and of reflexive pairs in
+good cases; \(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) does not preserve
+coequalisers in general (\xref{ex-V-21.10}{exercise 21.10}).}
+\mistake{Putting the monad and the comonad of \(F ⊣ G\) on the wrong categories.}{The monad \(G ∘ F\) lives on the domain of \(F\), the comonad \(F ∘ G\)
+on the domain of \(G\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Book VIII builds finite colimits in a topos with Paré's theorem. The
+power-object functor \(P\;{:}\;ℰ^{\mathrm{op}} → ℰ\) of a topos \(ℰ\) is
+monadic, by \xref{it-V-21.7}{Proposition 21.7} together with a
+``Beck--Chevalley'' property of pulling back subobjects, so
+\(ℰ^{\mathrm{op}}\) is equivalent to a category of algebras over \(ℰ\).
+By \xref{it-V-21.11}{Proposition 21.11}, \(ℰ^{\mathrm{op}}\) then has
+the finite limits of \(ℰ\), and finite limits in \(ℰ^{\mathrm{op}}\) are
+finite colimits in \(ℰ\).
+
+\figVtwentyoneColimits
+
+Book VIII also proves that the coalgebras of a left exact comonad on a
+topos form a topos (\xref{ex-V-21.13}{exercise 21.13} is the first
+step), and uses comonadic functors to describe the surjective geometric
+morphisms.
+
+\takeaway{A right adjoint is monadic when the comparison functor is an equivalence
+from its domain to the category of algebras of its monad, and Beck's
+theorem tests this with \(G\)-split coequalisers.
+
+The domain of a monadic functor to \(𝒞\) has limits of every shape for
+which \(𝒞\) has them, computed in \(𝒞\), and Book VIII uses the
+monadicity of the power object to obtain finite colimits in a topos.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-21.1}{21.1},
+\xref{ex-\bookid-21.6}{21.6}, \xref{ex-\bookid-21.8}{21.8},
+\xref{ex-\bookid-21.10}{21.10}, \xref{ex-\bookid-21.13}{21.13}.
+
+\exercise{21.1}{}{}{Let \(h\;{:}\;Y → Z\) have a right inverse \(s\), so \(h ∘ s = 1_{Z}\).
+Show that \(s ∘ h\), \(1_{Y}\;{:}\;Y ⇉ Y\) and \(h\) form a split
+coequaliser, so that every split epimorphism is a coequaliser preserved
+by every functor.}
+\exercise{21.2}{}{}{Check \xref{it-V-21.1}{Proposition 21.1}, except for the uniqueness:
+\(K(D)\) is an algebra, \(K(f)\) is an algebra map, \(U^{T} ∘ K = G\)
+and \(K ∘ F = F^{T}\).}
+\exercise{21.3}{}{}{Describe the comparison functor for the free--forgetful adjunction
+between \(\mathbf{Set}\) and pointed sets
+(\xref{ex-V-20.12}{exercise 20.12}), and show that it is an isomorphism.}
+\exercise{21.4}{}{}{For any monad \(T\), show that the comparison functor of
+\(F^{T} ⊣ U^{T}\) is the identity of \(𝒞^{T}\), so that \(U^{T}\) is
+monadic.}
+\exercise{21.5}{}{}{Show that an adjunction \(F ⊣ G\) gives a comonad \((F ∘ G, ε, δ)\) on
+\(𝒟\) with \(δ_{D} = F(η_{GD})\).}
+\exercise{21.6}{}{}{For a set \(E\), show that \(A ↦ A × E\), with \(ε(a, e) = a\) and
+\(δ(a, e) = ((a, e), e)\), is a comonad on \(\mathbf{Set}\), that its
+category of coalgebras is isomorphic to \(\mathbf{Set}/E\), and that it
+is left exact if and only if \(E\) has exactly one element.}
+\exercise{21.7}{}{cf. Riehl 5.2.6}{Let \(X\) be a space. Show that the interior, \(U ↦ U\)°, is a comonad
+on the ordered set \(𝒫(X)\), and that its coalgebras are the open sets.}
+\exercise{21.8}{◆}{cf. Riehl 5.6.1}{Show that \(U^{T}\) reflects isomorphisms: if
+\(f\;{:}\;(A, a) → (B, b)\) is an algebra map and \(f\) is an
+isomorphism in \(𝒞\), then \(f^{-1}\) is an algebra map.}
+\exercise{21.9}{◆}{}{Show that if \(G\) creates coequalisers of \(G\)-split pairs, then \(G\)
+reflects isomorphisms. Deduce again that
+\(U\;{:}\;\mathbf{Top} → \mathbf{Set}\) is not monadic.}
+\exercise{21.10}{◆}{}{Let \(d\;{:}\;ℤ → ℤ\) be \(d(n) = 2n\) and 0 the trivial homomorphism.
+Compute the coequaliser of 0 and \(d\) in \(\mathbf{Grp}\) and in
+\(\mathbf{Set}\), and deduce that
+\(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) does not preserve coequalisers.}
+\exercise{21.11}{◆}{}{Show that for every algebra \((A, a)\), the pair \(F(a)\),
+\(ε_{FA}\;{:}\;FGF(A) ⇉ F(A)\) is reflexive, with common right inverse
+\(F(η_{A})\). Why does this matter for
+\xref{it-V-21.7}{Proposition 21.7}?}
+\exercise{21.12}{◆}{}{Show that functions \(A → 𝒫(B)\) correspond to functions \(B → 𝒫(A)\),
+naturally in \(A\) and \(B\), so that
+\(𝒫\;{:}\;\mathbf{Set} → \mathbf{Set}^{\mathrm{op}}\) is left adjoint to
+\(𝒫\;{:}\;\mathbf{Set}^{\mathrm{op}} → \mathbf{Set}\). Show also that
+\(𝒫\;{:}\;\mathbf{Set}^{\mathrm{op}} → \mathbf{Set}\) reflects
+isomorphisms: if \(f^{-1}\;{:}\;𝒫(B) → 𝒫(A)\) is a bijection, then so is
+\(f\).}
+\exercise{21.13}{★}{}{Let \(W\) be a left exact comonad on a category \(𝒞\) with finite
+limits. Show that the category of coalgebras \(𝒞_{W}\) has finite
+limits, built on the limits in \(𝒞\).}
+\exercise{21.14}{★}{}{Let \(H\) be a group. Show that the forgetful functor \(U\) from left
+\(H\)-sets to \(\mathbf{Set}\) has the right adjoint
+\(R(A) = \mathbf{Set}(H, A)\), with \((h · φ)(k) = φ(kh)\). Show that
+the comonad \(U ∘ R\) on \(\mathbf{Set}\) is left exact, and that its
+coalgebras are the left \(H\)-sets.}
+\exercise{21.15}{★}{cf. Riehl 5.3.3}{Let \(𝒟\) be a full subcategory of \(𝒞\) whose inclusion \(i\) has a
+left adjoint. Show that the multiplication of the monad of this
+adjunction is an isomorphism, and that \(i\) is monadic.}
+
+\hinthead
+
+\hint{21.8}{Compose the equation \(f ∘ a = b ∘ T(f)\) with \(f^{-1}\) on the left
+and with \(T(f^{-1})\) on the right.}
+\hint{21.9}{If \(G(h)\) is an isomorphism, the pair \((1_{Y}, 1_{Y})\) is
+\(G\)-split.}
+\hint{21.10}{In \(\mathbf{Grp}\) a homomorphism \(k\) with \(k ∘ 0 = k ∘ d\) kills
+\(2ℤ\); in \(\mathbf{Set}\), take the equivalence relation generated by
+\(0 ∼ 2n\).}
+\hint{21.11}{One equation is the unit law of \(a\), the other a triangle identity.}
+\hint{21.12}{Both kinds of function are subsets of \(A × B\). For the second part,
+look at the inverse images of singletons and of \(∅\).}
+\hint{21.13}{Imitate the proof of \xref{it-V-21.11}{Proposition 21.11}, using that
+\(W\) and \(W ∘ W\) preserve the limit.}
+\hint{21.14}{An \(H\)-map \(\hat{f}\;{:}\;X → R(A)\) corresponds to the function
+\(f\;{:}\;X → A\) given by \(f(x) = \hat{f}(x)(e)\), and
+\(\hat{f}(x)(k) = f(k · x)\).}
+\hint{21.15}{The counit is an isomorphism by \xref{ex-V-5.15}{exercise 5.15}; then
+use \xref{ex-V-20.14}{exercise 20.14}.}

@@ -1,0 +1,198 @@
+\answerhead{special-\bookid-mixed}{}{Bridge to Book VIII}
+
+\answer{B1}{Write down what a sheaf must satisfy; \(\mathbf{a}F\) keeps the data at
+the smallest open sets, the stalks, and defines the rest from them.}{(a) A cover of \(\{1\}\) contains \(\{1\}\) itself, and a cover that
+contains the open set \(V\) itself gives no condition on \(F(V)\): the
+element of \(F(V)\) in the family is the only possible glueing, and by
+compatibility it restricts to the others. So only two kinds of cover
+matter. The empty family covers \(∅\), with one (empty) compatible
+family; so \(F(∅)\) must have exactly one element.
+
+The other covers of \(I\) that do not contain \(I\) are
+\(\{\{1\}, \{2\}\}\) and the same with \(∅\) added. If \(F(∅)\) has one
+element, every pair \((x_{1}, x_{2})\) with \(x_{i} ∈ F(\{i\})\) is
+compatible, and COM says that exactly one \(x ∈ F(I)\) restricts to it.
+That is the stated bijection. ∎
+
+(b) \(\mathbf{a}F\) is a sheaf by (a). Let \(η\) be the identity at
+\(\{1\}\) and \(\{2\}\), \(x ↦ (x|\{1\}, x|\{2\})\) at \(I\), and the
+only map at \(∅\). It is natural.
+
+Let \(G\) be a sheaf and \(τ\;{:}\;F → G\). An arrow
+\(σ\;{:}\;\mathbf{a}F → G\) with \(σ ∘ η = τ\) must be \(τ\) at
+\(\{1\}\) and \(\{2\}\), and the only map to the one-element set
+\(G(∅)\) at \(∅\). At \(I\), naturality says that \(σ(x_{1}, x_{2})\)
+restricts to \(τ(x_{1})\) and \(τ(x_{2})\), and since \(G\) is a sheaf
+there is exactly one such element of \(G(I)\). So there is at most one
+\(σ\), and these components define one: it is natural by construction,
+and at \(I\), \(σ(η(x))\) and \(τ(x)\) have the same restrictions to
+\(\{1\}\) and \(\{2\}\), so they are equal. ∎
+
+(c) By (b), \(\mathbf{a}\) extends to a functor, left adjoint to the
+inclusion of \(\operatorname{Sh}(I)\) in the presheaves
+\(\mathbf{St}(I)\) (\xref{sec-V-6}{Book V, section 6}). For an arrow
+\(τ\), \(\mathbf{a}τ\) is \(τ\) at \(\{1\}\) and \(\{2\}\), \(τ × τ\) at
+\(I\) and the identity at \(∅\).
+
+Limits of presheaves and of sheaves are computed at each open set. If
+\(F\) has one element everywhere, so has \(\mathbf{a}F\). At \(\{1\}\)
+and \(\{2\}\) nothing changes, and at \(∅\) all sets have one element.
+At \(I\),
+\((F × F^{\prime})(\{1\}) × (F × F^{\prime})(\{2\}) ≅ (F(\{1\}) × F(\{2\})) × (F^{\prime}(\{1\}) × F^{\prime}(\{2\}))\),
+and a pair \((x_{1}, x_{2})\) is equalised by \(σ × σ\) and \(τ × τ\) if
+and only if each \(x_{i}\) is equalised by \(σ\) and \(τ\). So products
+and equalisers are preserved, and \(\mathbf{a}\) is left exact. ∎
+
+Hence \(\mathbf{a}\) and the inclusion are the inverse and direct image
+of a geometric morphism \(\operatorname{Sh}(I) → \mathbf{St}(I)\).
+
+(d) \(\mathbf{a}F(I) = \{a, b\} × \{a, b\}\) has four elements: the
+locally constant functions \(I → \{a, b\}\). Here \(η\) sends \(a\) to
+\((a, a)\) and \(b\) to \((b, b)\) over \(I\); it is injective and not
+surjective. If \(F(I)\) has two elements and the three other sets have
+one, \(η\) is surjective over \(I\) and not injective. So \(\mathbf{a}\)
+does two things: it identifies elements that are locally equal, and it
+adds the missing glueings.}
+\answer{B2}{Covering \(\{u\}\) means ``what is known at 0 decides what happens at
+1'', and covering \(∅\) means ``ignore this object''.}{(a) Into 0 there is only \(1_{0}\), so the cribles on 0 are \(∅\) and
+\(\{1_{0}\}\). Into 1 there are \(1_{1}\) and \(u\). A crible containing
+\(1_{1}\) contains \(u = 1_{1} ∘ u\). So the cribles on 1 are \(∅\),
+\(\{u\}\) and \(\{1_{1}, u\}\).
+
+(b) By (i), \(J(0)\) is \(\{\{1_{0}\}\}\) or \(\{∅, \{1_{0}\}\}\), and
+\(\{1_{1}, u\} ∈ J(1)\). In (iii), if \(S\) contains the identity of
+\(c\) then \(R = 1^{*}(R)\) is covering by assumption, so (iii) is
+automatic for the maximal crible \(S\).
+
+\emph{Case \(∅ ∉ J(0)\).} Then \(∅ ∉ J(1)\), since \(u^{*}(∅) = ∅\). So
+\(J(1)\) is \(\{\{1_{1}, u\}\}\) or \(\{\{u\}, \{1_{1}, u\}\}\). Both
+work: \(u^{*}(\{u\}) = \{1_{0}\}\); and in (iii) for \(S = \{u\}\),
+\(u^{*}(R) = \{1_{0}\}\) means \(u ∈ R\), so \(R\) is \(\{u\}\) or
+\(\{1_{1}, u\}\).
+
+\emph{Case \(∅ ∈ J(0)\).} If \(J(1) = \{\{1_{1}, u\}\}\), the conditions
+hold: pulling back gives \(\{1_{0}\}\), and on 0 all cribles are
+covering. If \(\{u\} ∈ J(1)\), then for \(R = ∅\) we have
+\(u^{*}(R) = ∅ ∈ J(0)\), so \(∅ ∈ J(1)\) by (iii). If \(∅ ∈ J(1)\), then
+(iii) with \(S = ∅\) puts every crible in \(J(1)\).
+
+So the only other possibility is that all cribles are covering, which
+satisfies all conditions. There are four topologies:
+
+\(J_{1}\), only maximal cribles; \(J_{2}\), the maximal cribles and
+\(\{u\}\); \(J_{3}\), the maximal cribles and \(∅\) on 0; \(J_{4}\), all
+cribles.
+
+(c) A presheaf is a function \(r = F(u)\;{:}\;F(1) → F(0)\). For a
+maximal crible the condition always holds, with \(x = x(1)\). For \(∅\)
+on \(c\), it says that \(F(c)\) has exactly one element. For \(\{u\}\)
+on 1, a family is one element \(x(u) ∈ F(0)\), and the condition says
+that \(r\) is a bijection.
+
+So the sheaves are: for \(J_{1}\), all presheaves, a category isomorphic
+to \(\mathbf{Set}^{→}\); for \(J_{2}\), the bijections \(r\), a category
+equivalent to \(\mathbf{Set}\); for \(J_{3}\), the presheaves for which
+\(F(0)\) has one element, again equivalent to \(\mathbf{Set}\), by
+\(F ↦ F(1)\); for \(J_{4}\), \(F(0)\) and \(F(1)\) both have one
+element, so the topos is degenerate.
+
+(d) A crible \(S\) on \(c\) is covering for \(¬ ∘ ¬\) if \(¬¬S\) is
+maximal, that is, \(¬S = ∅\), where \(¬S\) is the set of arrows \(f\)
+into \(c\) such that \(f ∘ g ∉ S\) for every \(g\). For \(\{u\}\), both
+\(1_{1} ∘ u\) and \(u ∘ 1_{0}\) lie in \(\{u\}\), so \(¬\{u\} = ∅\) and
+\(\{u\}\) is covering. For \(∅\), \(¬∅\) is maximal, and it is not
+empty, so \(∅\) is not covering. This is \(J_{2}\). ∎
+
+The sheaves for \(J_{2}\) form a Boolean topos, as
+\xref{it-VII-24.7}{Theorem 24.7} says. (\(J_{3}\) is the closed topology
+\(p ↦ p ∨ v\) of \xref{ex-VII-24.13}{exercise 24.13}, where \(v\) is the
+subobject of 1 that is non-empty at 0 only.)}
+\answer{B3}{}{(a) If \(\{V_{x}\}\) is an open cover of \(V\), the sets
+\(φ^{-1}(V_{x})\) are an open cover of \(φ^{-1}(V)\), and
+\(φ^{-1}(V_{x} ∩ V_{y}) = φ^{-1}(V_{x}) ∩ φ^{-1}(V_{y})\). A compatible
+family for \(φ_{*}\,F\) and \(\{V_{x}\}\) is therefore a compatible
+family for \(F\) and \(\{φ^{-1}(V_{x})\}\), and it has exactly one
+glueing. ∎
+
+(b) \emph{From \(k\) to \(τ\).} For \(s ∈ G(V)\) and \(x ∈ φ^{-1}(V)\),
+put \(τ_{V}(s)(x) = k(x, s(φ(x)))\). This is continuous in \(x\), and
+\(q(τ_{V}(s)(x)) = π(x, s(φ(x))) = x\), so \(τ_{V}(s)\) is a section of
+\(q\) over \(φ^{-1}(V)\). Restricting \(s\) to a smaller open set
+restricts \(τ_{V}(s)\), so \(τ\) is natural.
+
+\emph{From \(τ\) to \(k\).} Let \((x, e) ∈ φ^{*}(E)\). As \(p\) is a
+local homeomorphism, there is a section \(s\) of \(p\) over an open
+\(V\) containing \(φ(x) = p(e)\), with \(s(φ(x)) = e\): the inverse of
+\(p\) on a suitable neighbourhood of \(e\). Put
+\(k(x, e) = τ_{V}(s)(x)\). If \(s^{\prime}\), over \(W\), is another
+choice, \(s\) and \(s^{\prime}\) agree at \(φ(x)\), hence on an open
+\(U\) with \(φ(x) ∈ U ⊆ V ∩ W\)
+(\xref{it-IV-12.11}{Book IV, Proposition 12.11}); by naturality
+\(τ_{V}(s)\) and \(τ_{W}(s^{\prime})\) agree on \(φ^{-1}(U)\), which
+contains \(x\). So \(k\) is well defined, and \(q(k(x, e)) = x\).
+
+\emph{\(k\) is continuous.} The set \(s(V)\) is open in \(E\): let \(N\)
+be an open neighbourhood of \(s(y)\) on which \(p\) is injective; then
+every \(n ∈ N\) with \(p(n) ∈ s^{-1}(N)\) equals \(s(p(n))\), because
+both lie in \(N\) and have the same image under \(p\), so the open set
+\(N ∩ p^{-1}(s^{-1}(N))\) contains \(s(y)\) and lies in \(s(V)\). Hence
+\(\{(x^{\prime}, e^{\prime}) ∈ φ^{*}(E)\;{:}\;e^{\prime} ∈ s(V)\}\) is
+open and contains \((x, e)\). For its points,
+\(e^{\prime} = s(φ(x^{\prime}))\), so
+\(k(x^{\prime}, e^{\prime}) = τ_{V}(s)(x^{\prime})\), a continuous
+function of \((x^{\prime}, e^{\prime})\).
+
+\emph{The two constructions are inverse:} starting from \(k\), we get
+back \(τ_{V}(s)(x) = k(x, s(φ(x))) = k(x, e)\); starting from \(τ\), we
+get back \(k(x, s(φ(x))) = τ_{V}(s)(x)\). ∎}
+
+\begin{list}{}{\leftmargin=3.4em \topsep=0pt \partopsep=0pt \parsep=5pt \itemsep=0pt}\item[]\soft
+
+(c) \emph{Terminal object:}
+\(φ^{*}(Y) = \{(x, y)\;{:}\;φ(x) = y\} ≅ X\).
+
+\emph{Products:} the product of \(E\) and \(E^{\prime}\) in
+\(\mathbf{Top}(Y)\) is \(E ×_{Y} E^{\prime}\), because its projection to
+\(E\) is a local homeomorphism (\xref{ex-VII-28.9}{exercise 28.9}), and
+so is the composite to \(Y\). The map
+\((x, (e, e^{\prime})) ↦ ((x, e), (x, e^{\prime}))\) is a homeomorphism
+from \(φ^{*}(E ×_{Y} E^{\prime})\) to
+\(φ^{*}(E) ×_{X} φ^{*}(E^{\prime})\), since it and its inverse are given
+by continuous coordinates.
+
+\emph{Equalisers:} the equaliser of \(k\), \(l\;{:}\;E → E^{\prime}\)
+over \(Y\) is the subspace \(\{e\;{:}\;k(e) = l(e)\}\). It is open in
+\(E\) (compare the sections \(e ↦ (e, k(e))\) and \(e ↦ (e, l(e))\) of
+\(E ×_{Y} E^{\prime} → E\), by the same proposition of Book IV), so
+\(p\) restricted to it is a local homeomorphism. Its inverse image is
+the subspace of pairs \((x, e)\) with \(k(e) = l(e)\), which is the
+equaliser of \(φ^{*}(k)\) and \(φ^{*}(l)\). So \(φ^{*}\) is left exact.
+
+The bijection of (b) is natural in \(E\) and \(A\), so \(φ^{*} ⊣ φ_{*}\)
+under the equivalence of sheaves and local homeomorphisms
+(\xref{it-VII-23.3}{Theorem 23.3}), and \(φ\) induces a geometric
+morphism \(\operatorname{Sh}(X) → \operatorname{Sh}(Y)\). ∎
+
+(d) A sheaf on \(X\) is a pair of sets \((F_{0}, F_{1})\), with
+\(F(X) = F_{0} × F_{1}\) (\xref{ex-VII-B1}{problem B1}). A sheaf \(G\)
+on \(Y\) has one element over \(∅\), and \(Y\) and \(\{1\}\) are covered
+only by families that contain them; so \(G\) is a function
+\(r\;{:}\;G(Y) → G(\{1\})\), and its stalks at 0 and 1 are \(G(Y)\) and
+\(G(\{1\})\). Now \(φ_{*}\,F\) has \((φ_{*}\,F)(Y) = F_{0} × F_{1}\) and
+\((φ_{*}\,F)(\{1\}) = F_{1}\), with the projection as restriction.
+
+The inverse image keeps the fibres: \(φ^{*}(G) = (G(Y), G(\{1\}))\), and
+it forgets the function \(r\). Check of the adjunction: an arrow from
+\(r\) to the projection \(F_{0} × F_{1} → F_{1}\) consists of maps
+\(G(Y) → F_{0} × F_{1}\) and \(G(\{1\}) → F_{1}\) that commute with the
+restrictions, so the second coordinate of the first map is determined,
+and what remains is a pair of maps \(G(Y) → F_{0}\),
+\(G(\{1\}) → F_{1}\), an arrow \(φ^{*}(G) → F\).
+
+Here \(φ^{*}\) is faithful, so the geometric morphism
+\(\mathbf{Set}^{2} → \mathbf{Set}^{→}\) is surjective, and
+\(\mathbf{Set}^{2} ≃ \operatorname{Sh}(B)\) for the complete Boolean
+algebra \(B = 𝒫(\{0, 1\})\). This is Barr's theorem
+(\xref{it-VII-28.9}{Theorem 28.9}) for the topos \(\mathbf{Set}^{→}\).
+
+\reason{How to find it.}{A stalk of $φ^*(E)$ at $x$ should be the stalk of $E$ at $φ(x)$, and the fibre product is the only way to put these fibres together over $X$; for (b), follow one element $e$ through both descriptions.}\end{list}

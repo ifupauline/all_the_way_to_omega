@@ -1,0 +1,63 @@
+% Section IV.12
+\tikzset{ivop/.style={circle,draw=#1,fill=white,line width=.7pt,inner sep=1.3pt}}
+\newcommand{\figIVtwelvePoint}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob,rounded corners=12pt] (0,0) rectangle (5.2,3); \node at (.35,2.65) {$X$};
+\draw[ac,dashed,line width=.8pt] (1.85,1.55) ellipse (1.3 and .95); \draw[ac,dashed,line width=.8pt] (2.95,1.25) ellipse (1.05 and .9); \draw[bl,dashed,line width=.8pt] (4.4,2.05) ellipse (.6 and .7);
+\node at (1.05,1.6) {$U$}; \node at (3.5,.95) {$V$}; \node at (4.45,2.1) {$W$};
+\node[hot,label=below:$x$] at (2.5,1.45) {};
+\draw[go] (5.6,1.5) -- node[above,text=black] {$\varepsilon_x$} (6.8,1.5);
+\foreach \y/\l/\v in {2.75/U/true,2.15/V/true,1.55/{U\cap V}/true,.95/W/false,.35/{U\cup W}/true} {\node[anchor=west] at (7.3,\y) {$\l$}; \node[anchor=west,font=\small] at (9,\y) {\v};}
+\draw[thinline] (8.75,.1) -- (8.75,3);
+\end{tikzpicture}}{\lab{A point answers every open question.} For each open set, is $x$ in it? The answers fit together: $U\cap V$ is true because both $U$ and $V$ are, and $U\cup W$ is true because $U$ is.}}
+
+\newcommand{\figIVtwelveMeets}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[ac!20] (0,0) -- (7,0) -- (7,1) .. controls (5,1.6) and (3,.5) .. (0,1.1) -- cycle;
+\draw[ac,line width=1pt] (7,1) .. controls (5,1.6) and (3,.5) .. (0,1.1);
+\draw[gr,line width=.8pt] (0,0) rectangle (7,3); \node[right] at (7.05,2.75) {$X$};
+\node at (.6,.5) {$F_p$}; \node at (.6,2.5) {$W_p$};
+\foreach \x/\y in {2.2/2.15,3.6/2.35} \draw[bl,dashed,line width=.8pt] (\x,\y) circle (.55);
+\node[font=\small] at (2.2,2.15) {false}; \node[font=\small] at (3.6,2.35) {false};
+\draw[dashed,line width=.8pt] (3.2,.95) circle (.75); \draw[dashed,line width=.8pt] (5.7,1.35) circle (.75); \node[font=\small] at (3.2,1.32) {true}; \node[font=\small] at (5.7,1.72) {true};
+\end{tikzpicture}}{\lab{The answer is a closed set.} The open sets answered “false” together fill $W_p$. An open set is “true” exactly when it meets what is left, the closed set $F_p$. (A sketch: in the plane, only one-point sets are irreducible.)}}
+
+\newcommand{\figIVtwelveHelix}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thinline] plot[domain=-.45:2.95,samples=240,variable=\t] ({1.7*cos(360*\t)},{.5*sin(360*\t)+1.05*\t});
+\foreach \n in {0,1,2} \draw[ac,line width=1.7pt] plot[domain=\n:\n+.5,samples=50,variable=\t] ({1.7*cos(360*\t)},{.5*sin(360*\t)+1.05*\t});
+\draw[thinline] (0,-2.35) ellipse (1.7 and .5); \draw[ac,line width=1.7pt] plot[domain=0:.5,samples=50,variable=\t] ({1.7*cos(360*\t)},{.5*sin(360*\t)-2.35});
+\draw[thinline,dashed] ({1.7*cos(130)},{.5*sin(130)-2.35}) -- ({1.7*cos(130)},3.1);
+\foreach \n in {0,1,2} \node[pt] at ({1.7*cos(130)},{.5*sin(130)+1.05*(\n+130/360)}) {};
+\node[pt] at ({1.7*cos(130)},{.5*sin(130)-2.35}) {};
+\node at (0,3.75) {$\vdots$}; \node at (0,-1.15) {$\vdots$};
+\foreach \n/\l in {0/{(0,\frac12)},1/{(1,\frac32)},2/{(2,\frac52)}} \node[anchor=west,font=\small] at (2,{1.05*\n+.15}) {$\l$};
+\node at (-2.4,1.4) {$\mathbb R$}; \node at (-2.4,-2.35) {$S^1$}; \node[font=\small] at (.55,-1.6) {$H$};
+\draw[go] (3.9,1.2) -- node[right,text=black] {$p$} (3.9,-2.2);
+\end{tikzpicture}}{\lab{The line, wound over the circle.} The number $t$ is drawn at height $t$ above the point $p(t)=(\cos 2\pi t,\ \sin 2\pi t)$ of the circle. Over the open upper half-circle $H$ (thick, at the back) lie separate copies of $H$, one for each interval $(n,n+\frac12)$. The dots on the dashed line form a fibre.}}
+
+\newcommand{\figIVtwelveSection}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4em,row sep=2.4em]
+\& E \arrow[d, "\;p"] \\ U \arrow[ur, "s"] \arrow[r, "\subseteq"'] \& X
+\end{tikzcd}\hspace{2.5em}\raisebox{.2em}{$p(s(x)) = x$ for every $x \in U$}}}
+
+\newcommand{\figIVtwelveSplit}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gr,line width=.8pt] (-.4,-.1) rectangle (7.4,3.1); \node[right] at (7.45,2.85) {$X$};
+\draw[blob,fill=black!7] (3.5,1.5) ellipse (2.9 and .8); \node at (3.5,1.5) {$F$};
+\draw[ac,dashed,line width=.8pt] (1.6,1.5) circle (1.15); \draw[bl,dashed,line width=.8pt] (5.4,1.5) circle (1.15);
+\node[hot,label=below:$x$] at (1.6,1.6) {}; \node[pt,label=below:$y$] at (5.4,1.6) {}; \node at (.35,2.6) {$U$}; \node at (6.65,2.6) {$V$};
+\end{tikzpicture}}{\lab{Two points split a closed set.} The part of $F$ outside $U$ and the part of $F$ outside $V$ are closed. Together they are all of $F$, but the first misses $x$ and the second misses $y$. So $F$ is not irreducible.}}
+
+\newcommand{\figIVtwelveGlue}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,6.6} {\begin{scope}[shift={(\s,0)}]
+\draw[line width=.8pt] (-.3,-.2) -- (5,-.2) node[right] {$X$};
+\draw[bl,line width=1.2pt] (.2,-.55) -- (3,-.55); \node[ivop=bl] at (.2,-.55) {}; \node[ivop=bl] at (3,-.55) {}; \node[below=2pt] at (1,-.55) {$U_1$};
+\draw[ac,line width=1.2pt] (1.9,-.75) -- (4.6,-.75); \node[ivop=ac] at (1.9,-.75) {}; \node[ivop=ac] at (4.6,-.75) {}; \node[below=2pt] at (3.8,-.75) {$U_2$};
+\draw[thinline,dashed] (1.9,-.65) -- (1.9,2.2) (3,-.45) -- (3,2.2);
+\end{scope}}
+\draw[bl!45,line width=4pt] plot[domain=.2:3,samples=60] (\x,{1.1+.45*sin(75*\x)});
+\draw[ac,line width=1.2pt] plot[domain=1.9:4.6,samples=60] (\x,{1.1+.45*sin(75*\x)});
+\node at (.7,1.95) {$s_1$}; \node at (4.1,1.1) {$s_2$};
+\begin{scope}[shift={(6.6,0)}]
+\draw[bl!45,line width=4pt] plot[domain=.2:3,samples=60] (\x,{1.1+.45*sin(75*\x)});
+\draw[ac,line width=1.2pt] plot[domain=1.9:4.6,samples=60] (\x,{1.75+.3*sin(75*\x)});
+\node at (.7,1.95) {$s_1$}; \node at (4.1,1.85) {$s_2$};
+\end{scope}
+\node[font=\small] at (2.4,-1.65) {agree on $U_1\cap U_2$: glue}; \node[font=\small] at (9,-1.65) {disagree on $U_1\cap U_2$: do not glue};
+\end{tikzpicture}}{\lab{Gluing two sections.} Left, $s_1$ and $s_2$ take the same values over $U_1\cap U_2$, so together they are one section over $U_1\cup U_2$. Right, over the overlap there are two values, and no section restricts to both.}}

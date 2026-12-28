@@ -1,0 +1,169 @@
+\answerhead{sec-\bookid-24}{24}{Grothendieck toposes and Lawvere–Tierney topologies}
+
+\answer{24.1}{}{(A) \(\{V\}\) covers \(V\). (B) If the \(V_{x}\) cover \(V\) and each
+\(V_{x}\) is covered by a family of open sets, all these sets together
+cover the union of the \(V_{x}\), which is \(V\). (C) For \(U ⊆ V\), the
+sets \(U ∩ V_{x}\) cover \(U\), and \(U ∩ V_{x}\) is the pullback of
+\(V_{x} ⊆ V\) along \(U ⊆ V\). The pullback of \(V_{x}\) and \(V_{y}\)
+is \(V_{x} ∩ V_{y}\), so the compatibility and gluing conditions of
+\xref{it-VII-24.2}{Definition 24.2} are those of COM. ∎}
+\answer{24.2}{}{(A) \(1_{a}\) is an isomorphism. (B) A composite of isomorphisms is an
+isomorphism. (C) The pullback of an isomorphism is an isomorphism. For a
+cover \(\{h\;{:}\;b → a\}\), a family is one element \(s ∈ F(b)\). Since
+\(h\) is monic, the pullback of \(h\) with itself is \(b\) with both
+projections \(1_{b}\), so the family is compatible. \(F(h)\) is a
+bijection, because \(h\) is an isomorphism, so exactly one
+\(s^{\prime} ∈ F(a)\) has \(F(h)(s^{\prime}) = s\). So every presheaf is
+a sheaf. ∎}
+\answer{24.3}{}{The three equations hold trivially for \(1_{Ω}\). \(J(f)\) has character
+\(χ_{f}\), so \(J(f) = f\), and \(f\) is dense if and only if
+\(f ≃ 1_{d}\), that is \(f\) is an isomorphism. Along an isomorphism
+\(f\), an arrow \(g\) extends uniquely, by \(g ∘ f^{-1}\). ∎}
+\answer{24.4}{}{All three equations are checked at each open \(V\).
+\({\operatorname{true}_{V}} = {↓}V\) and $\bigcup{\downarrow}V$ \(= V\),
+so \(j_{V}({↓}V) = {↓}V\) by \xref{it-VII-23.10}{Proposition 23.10}:
+\(j ∘ {\operatorname{true}} = \operatorname{true}\).
+\(j_{V} ∘ j_{V} = j_{V}\) by \xref{ex-VII-23.5}{exercise 23.5}. In
+\(\mathbf{St}(I)\), \(∧\) at \(V\) is the intersection of cribles (it
+classifies intersections), and \(j_{V}(C ∩ D) = j_{V}(C) ∩ j_{V}(D)\) by
+\xref{ex-VII-23.5}{exercise 23.5}. ∎}
+\answer{24.5}{}{By \xref{it-VII-23.10}{Proposition 23.10}, \(j_{V}(C) = {↓}(⋃C)\), and
+this equals \({↓}V = \operatorname{true}_{V}\) if and only if
+\(⋃C = V\), that is, the members of \(C\) cover \(V\). ∎}
+\answer{24.6}{}{Let \(f\;{:}\;x ↣ d\) be dense and \(g\;{:}\;x → a\). Since \(b\) is a
+sheaf, \(e ∘ g\) extends to \(h\;{:}\;d → b\) with \(h ∘ f = e ∘ g\).
+Then \(u ∘ h\) and \(v ∘ h\) both extend \(u ∘ e ∘ g = v ∘ e ∘ g\) along
+\(f\), so \(u ∘ h = v ∘ h\), because \(c\) is a sheaf.
+
+Hence \(h = e ∘ h^{\prime}\) for some \(h^{\prime}\;{:}\;d → a\). From
+\(e ∘ h^{\prime} ∘ f = h ∘ f = e ∘ g\) and \(e\) monic,
+\(h^{\prime} ∘ f = g\). If also \(k ∘ f = g\), then \(e ∘ k\) extends
+\(e ∘ g\), so \(e ∘ k = h = e ∘ h^{\prime}\) and \(k = h^{\prime}\). ∎}
+\answer{24.7}{}{Along any monic \(f\;{:}\;a ↣ d\), the arrow \(a → 1\) extends to
+\({!}_{d}\), and uniquely, since 1 is terminal. For \(b × c\): let
+\(f\;{:}\;a ↣ d\) be dense and \(⟨g_{1}, g_{2}⟩\;{:}\;a → b × c\).
+Extend \(g_{1}\) to \(h_{1}\;{:}\;d → b\) and \(g_{2}\) to
+\(h_{2}\;{:}\;d → c\); then \(⟨h_{1}, h_{2}⟩\) extends
+\(⟨g_{1}, g_{2}⟩\). Any extension has components that extend \(g_{1}\)
+and \(g_{2}\), so it equals \(⟨h_{1}, h_{2}⟩\). ∎}
+\answer{24.8}{}{In \(\mathbf{Set}\), \(Ω = \{0, 1\}\) with
+\({\operatorname{true}} = 1\), and
+\(j ∘ {\operatorname{true}} = \operatorname{true}\) says that
+\(j(1) = 1\). So \(j\) is the identity or the constant function 1, and
+both satisfy the three equations (\xref{ex-VII-24.3}{exercise 24.3} and
+\xref{it-VII-24.9}{Proposition 24.9}). For the identity every set is a
+sheaf. For the constant function the sheaves are the terminal objects,
+that is, the one-element sets (\xref{it-VII-24.9}{Proposition 24.9}). So
+there are two topologies.
+
+In \(\mathbf{Set}^{2}\) everything is computed in each coordinate, so a
+topology is a pair of topologies on \(\mathbf{Set}\): there are four.
+The sheaves are all pairs \((A, B)\); the pairs \((A, B)\) with \(B\) a
+one-element set; those with \(A\) a one-element set; and those with both
+\(A\) and \(B\) one-element sets.}
+\answer{24.9}{An equation between arrows out of \(Ω\) or \(Ω × Ω\) is an equation
+between their ``generic'' subobjects, so Heyting-algebra identities in
+\(\operatorname{Sub}(Ω)\) and \(\operatorname{Sub}(Ω × Ω)\) become
+identities of truth arrows.}{First,
+\(¬ ∘ ¬ ∘ {\operatorname{true}} = ¬ ∘ {\operatorname{false}} = \operatorname{true}\)
+(the table of \(¬\), \xref{sec-VII-9}{section 9}).
+
+Next, the subobject of \(Ω\) classified by \(1_{Ω}\) is
+\(⊤ = \operatorname{true}\;{:}\;1 ↣ Ω\), and the character of \({−}f\)
+is \(¬ ∘ χ_{f}\) (\xref{sec-VII-10}{section 10}). So \(¬ ∘ ¬ ∘ ¬ ∘ ¬\)
+classifies \({−}{−}{−}{−}⊤\) and \(¬ ∘ ¬\) classifies \({−}{−}⊤\).
+\(\operatorname{Sub}(Ω)\) is a Heyting algebra with pseudo-complement
+\(−\) (\xref{sec-VII-12}{section 12}), and in a Heyting algebra
+\(¬¬¬¬a = ¬¬a\), since \(¬¬a\) is regular
+(\xref{it-VI-11.13}{Book VI, Proposition 11.13}). So the two subobjects
+are equal, and \((¬ ∘ ¬) ∘ (¬ ∘ ¬) = ¬ ∘ ¬\).
+
+Finally, let \(f\) and \(g\) be the subobjects of \(Ω × Ω\) classified
+by \(\operatorname{pr}_{1}\) and \(\operatorname{pr}_{2}\). Then
+\(¬ ∘ ¬ ∘ ∧ = ¬ ∘ ¬ ∘ {∧} ∘ ⟨\operatorname{pr}_{1}, \operatorname{pr}_{2}⟩\)
+classifies \({−}{−}(f ∩ g)\), and
+\({∧} ∘ (¬¬ × ¬¬) = {∧} ∘ ⟨¬ ∘ ¬ ∘ \operatorname{pr}_{1}, ¬ ∘ ¬ ∘ \operatorname{pr}_{2}⟩\)
+classifies \({−}{−}f ∩ {−}{−}g\). By
+\xref{it-VI-11.13}{Book VI, Proposition 11.13},
+\(¬¬(a ∧ b) = ¬¬a ∧ ¬¬b\), so the two subobjects are equal, and so are
+the arrows. ∎}
+\answer{24.10}{}{By \xref{it-VII-24.4}{Theorem 24.4}, \({∧} ∘ ⟨1_{Ω}, j⟩ = 1_{Ω}\), and
+composing with \(χ_{f}\) gives \({∧} ∘ ⟨χ_{f}, j ∘ χ_{f}⟩ = χ_{f}\),
+that is \(f ∩ J(f) ≃ f\), so \(f ⊆ J(f)\).
+
+\(J(J(f))\) has character \(j ∘ j ∘ χ_{f} = j ∘ χ_{f}\), the character
+of \(J(f)\). \(J(f ∩ g)\) has character
+\(j ∘ {∧} ∘ ⟨χ_{f}, χ_{g}⟩ = {∧} ∘ (j × j) ∘ ⟨χ_{f}, χ_{g}⟩ = {∧} ∘ ⟨j ∘ χ_{f}, j ∘ χ_{g}⟩\),
+the character of \(J(f) ∩ J(g)\). If \(f ⊆ g\), then \(f ≃ f ∩ g\), so
+\(J(f) ≃ J(f) ∩ J(g) ⊆ J(g)\). ∎}
+\answer{24.11}{}{In the Heyting algebra \(\operatorname{Sub}(d)\),
+\({−}(f ∪ {−}f) = {−}f ∩ {−}{−}f ≃ 0_{d}\)
+(\xref{it-VI-11.2}{Book VI, Proposition 11.2}: \(¬(a ∨ b) = ¬a ∧ ¬b\),
+and \(b ∧ ¬b = ⊥\)). Hence \({−}{−}(f ∪ {−}f) ≃ {−}0_{d} ≃ 1_{d}\). The
+character of \(J(f ∪ {−}f)\) for \(j = ¬ ∘ ¬\) is that of
+\({−}{−}(f ∪ {−}f)\), which is \(\operatorname{true}_{d}\). So
+\(f ∪ {−}f\) is \(¬¬\)-dense. ∎}
+\answer{24.12}{}{Pullbacks in a poset are meets: the pullback of \(0 → 1\) along itself
+is 0, and the pullback of \(1_{1}\) along \(0 → 1\) is 0. (A) holds.
+(B): composing the cover \(\{0 → 1\}\) of 1 with the cover \(\{1_{0}\}\)
+of 0 gives \(\{0 → 1\}\) again, and composing with identity covers
+changes nothing. (C): the pullback of \(\{0 → 1\}\) along \(0 → 1\) is
+\(\{1_{0}\}\), a cover of 0, and every other pullback gives a family
+already listed. So this is a pretopology.
+
+The covers \(\{1_{0}\}\) and \(\{1_{1}\}\) impose no condition on \(F\).
+For the cover \(\{0 → 1\}\): the pullback of \(0 → 1\) with itself is 0
+with both projections \(1_{0}\), so a single \(s_{0} ∈ F(0)\) is always
+compatible. The sheaf condition asks for exactly one \(s ∈ F(1)\) that
+restricts to \(s_{0}\), for every \(s_{0}\); that is, \(F(1) → F(0)\) is
+a bijection. ∎
+
+So \(\operatorname{Sh}\)(\(𝒞\), Cov) is equivalent to \(\mathbf{Set}\):
+the open set 0 ``covers'' 1.}
+\answer{24.13}{In a Heyting algebra, \(p ↦ p ∨ u\) is inflationary, idempotent and
+preserves \(∧\) by distributivity; transfer this as in
+\xref{ex-VII-24.9}{exercise 24.9}.}{Write \(U\) for the subobject of 1 classified by \(u\).
+\emph{\(j ∘ {\operatorname{true}} = \operatorname{true}\):}
+\(j ∘ {\operatorname{true}} =\)
+$\vee \circ \langle \mathrm{true}, u\rangle$ classifies
+\(1_{1} ∪ U = 1_{1}\), so it is true.
+
+For the other two equations, let \(U^{\prime} ⊆ Ω\) be the subobject
+classified by \(u ∘ {!}_{Ω}\), and let \(f\), \(g\),
+\(U^{\prime\prime} ⊆ Ω × Ω\) be classified by \(\operatorname{pr}_{1}\),
+\(\operatorname{pr}_{2}\) and \(u ∘ {!}\) (with
+\({!}\;{:}\;Ω × Ω → 1\)).
+
+\emph{\(j ∘ j = j\):}
+\(j ∘ j = {∨} ∘ ⟨{∨} ∘ ⟨1_{Ω}, u ∘ {!}_{Ω}⟩, u ∘ {!}_{Ω}⟩\) classifies
+\((⊤ ∪ U^{\prime}) ∪ U^{\prime} = ⊤ ∪ U^{\prime}\), which is classified
+by \(j\).
+
+\emph{\(j ∘ ∧ = {∧} ∘ (j × j)\):} \(j ∘ ∧ = {∨} ∘ ⟨∧, u ∘ {!}⟩\)
+classifies \((f ∩ g) ∪ U^{\prime\prime}\), and \({∧} ∘ (j × j)\)
+classifies \((f ∪ U^{\prime\prime}) ∩ (g ∪ U^{\prime\prime})\). These
+are equal by the distributive law of \(\operatorname{Sub}(Ω × Ω)\)
+(\xref{sec-VII-10}{section 10}). ∎}
+\answer{24.14}{A $\neg\neg$-dense subobject is one that leaves no room for a disjoint
+non-zero subobject; in \(\mathbf{Set}^{ω}\), ``eventually everything''
+is such a subobject.}{The character of \(J(f)\) for \(j = ¬ ∘ ¬\) is that of \({−}{−}f\), so
+\(f\) is \(¬¬\)-dense if and only if \({−}{−}f ≃ 1_{d}\). If
+\({−}{−}f ≃ 1_{d}\), then \({−}f ≃ {−}{−}{−}f ≃ {−}1_{d} ≃ 0_{d}\)
+(\xref{it-VI-11.2}{Book VI, Proposition 11.2} (d): \(¬¬¬a = ¬a\)).
+Conversely, if \({−}f ≃ 0_{d}\), then \({−}{−}f ≃ {−}0_{d} ≃ 1_{d}\).
+
+In \(\mathbf{Set}^{ω}\), \(F\) is a subfunctor of 1, since once a stage
+of \(F\) is non-empty, so are all later stages. A subobject \(G\) of 1
+disjoint from \(F\) has \(G_{m} = ∅\) for every \(m\): if \(G_{m} ≠ ∅\),
+then \(G_{k} ≠ ∅\) for all \(k ≥ m\), and for
+\(k ≥ \operatorname{max}(m, 3)\) the stage \(k\) of \(G ∩ F\) is not
+empty. So \({−}F ≃ 0\) and \(F\) is \(¬¬\)-dense, although \(F ≠ 1\)
+because \(F_{0} = ∅\). ∎}
+\answer{24.15}{To show \(f\) is invertible, build a candidate inverse from the sheaf
+property of \(a\), then check the other composite with the sheaf
+property of \(b\).}{Let \(f\;{:}\;a ↣ b\) be dense, with \(a\) and \(b\) sheaves. Since
+\(a\) is a sheaf, \(1_{a}\) extends along \(f\) to some
+\(g\;{:}\;b → a\) with \(g ∘ f = 1_{a}\). Then \(f ∘ g\) and \(1_{b}\)
+both extend \(f\) along \(f\), because \((f ∘ g) ∘ f = f ∘ 1_{a} = f\)
+and \(1_{b} ∘ f = f\). Since \(b\) is a sheaf, \(f ∘ g = 1_{b}\). So
+\(f\) is an isomorphism with inverse \(g\). ∎}

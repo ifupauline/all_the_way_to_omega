@@ -1,0 +1,155 @@
+\answerhead{sec-\bookid-9}{9}{Images, slices, internal Heyting algebras and injectives}
+
+\answer{9.1}{}{Two arrows \(x\), \(y\;{:}\;X → U\) have the same composite with
+\(U → 1\), since 1 is terminal. So if \(U → 1\) is monic, \(x = y\).
+Conversely, if arrows into \(U\) are unique, \(U → 1\) is trivially
+monic. In \(\operatorname{PSh}(𝒞)\) the open objects are the presheaves
+\(U\) with at most one element in each \(U(C)\). They correspond to the
+sets of objects closed under ``there is an arrow \(D → C\)'': if
+\(U(C)\) is not empty, neither is \(U(D)\). ∎}
+\answer{9.2}{}{\(k^{*}(f)\) is the set of pairs \((c, t)\) with \(f(c) = k(t)\):
+\(\{(1, x), (2, x), (1, y), (2, y)\} → \{x, y\}\), the family
+(\(\{1, 2\}\), \(\{1, 2\}\)). \(Π_{k}(g)\) is a family over
+\(B = \{a, b\}\). Its fibre over \(a\) is the set of sections of \(g\)
+over \(k^{-1}(a) = \{x, y\}\): pairs in \(\{1\} × \{2, 3\}\), so 2
+elements. Its fibre over \(b\) is the set of sections over \(∅\), which
+has 1 element.}
+\answer{9.3}{}{Let \(I(C) = φ(P(C))\). Then \(I\) is a subpresheaf of \(Q\), \(P → I\)
+is surjective at each object, hence epic, and \(I → Q\) is monic. By
+uniqueness of the factorisation, \(I\) is the image.
+
+For sheaves let \(I^{\prime}\) be the set of locally liftable elements.
+By \xref{ex-VIII-7.9}{exercise 7.9} it is the subsheaf \(∃_{φ}(F)\) of
+\(G\). The arrow \(F → I^{\prime}\) is locally surjective, hence epic in
+\(\operatorname{Sh}(𝒞, J)\) (\xref{it-VIII-7.8}{Theorem 7.8}), and
+\(I^{\prime} → G\) is monic. So \(I^{\prime}\) is the image. ∎}
+\answer{9.4}{}{The forgetful functor \(Σ\;{:}\;ℰ/B → ℰ\) is faithful, so it reflects
+monics and epics (\xref{it-VII-28.2}{Book VII, Proposition 28.2}).
+
+It is a left adjoint, so it preserves epics. It preserves monics: if
+\(h\) is monic in \(ℰ/B\) and \(h ∘ x = h ∘ y\) for \(x\),
+\(y\;{:}\;Z → X\) in \(ℰ\), then \(x\) and \(y\) have the same composite
+with \(X → B\), because \(h\) is over \(B\). So they are arrows over
+\(B\), and \(x = y\). ∎}
+\answer{9.5}{}{Let \(K\) be injective, \(i\;{:}\;K_{0} → K\) and \(r\;{:}\;K → K_{0}\)
+with \(r ∘ i = 1\). Given \(f\;{:}\;S → K_{0}\), extend \(i ∘ f\) to
+\(g\;{:}\;B → K\); then \(r ∘ g\) extends \(r ∘ i ∘ f = f\). For a
+product, extend each component.
+
+In \(\mathbf{Set}\), the non-empty sets are injective: extend by a
+constant outside \(S\). The empty set is not: \(∅ → \{∗\}\) is monic,
+and the identity \(∅ → ∅\) does not extend to \(\{∗\}\). ∎}
+\answer{9.6}{}{By \xref{it-VIII-9.1}{Proposition 9.1} and step 2 of the walkthrough,
+the subobjects of \(X → B\) in \(ℰ/B\) are the subobjects of \(X\) in
+\(ℰ\), with the same order. So all these lattices are Boolean if those
+of \(ℰ\) are. No: in \(\mathbf{Set}/B\) the truth values are the
+subobjects of \(1_{B}\), that is the subsets of \(B\), and there are
+four of them when \(B\) has two elements. ∎}
+\answer{9.7}{}{By symmetry of the square, \(f^{-1} ∘ ∃_{g} = ∃_{p} ∘ q^{-1}\). For
+\(V ∈ \operatorname{Sub}(C)\) and \(U ∈ \operatorname{Sub}(B)\):
+\(V ⊆ g^{-1}(∀_{f}(U))\) if and only if \(∃_{g}(V) ⊆ ∀_{f}(U)\), if and
+only if \(f^{-1}(∃_{g}(V)) ⊆ U\), if and only if
+\(∃_{p}(q^{-1}(V)) ⊆ U\), if and only if \(q^{-1}(V) ⊆ p^{-1}(U)\), if
+and only if \(V ⊆ ∀_{q}(p^{-1}(U))\). Subobjects with the same
+subobjects below them are equal. ∎}
+\answer{9.8}{}{For every \(W ∈ \operatorname{Sub}(A)\): \(∃_{f}(U) ∩ V ⊆ W\) if and
+only if \(∃_{f}(U) ⊆ (V ⇒ W)\), if and only if
+\(U ⊆ f^{-1}(V ⇒ W) = (f^{-1}(V) ⇒ f^{-1}(W))\), if and only if
+\(U ∩ f^{-1}(V) ⊆ f^{-1}(W)\), if and only if
+\(∃_{f}(U ∩ f^{-1}(V)) ⊆ W\). So the two subobjects are equal. ∎}
+\answer{9.9}{A statement about \(P(A)\) can be tested on singletons.}{\(\{·\}_{A}\) names the diagonal \(⟨1_{A}, 1_{A}⟩\;{:}\;A ↣ A × A\). So
+\(∃_{f} ∘ \{·\}_{A}\) names the image of \(⟨f, 1_{A}⟩\;{:}\;A → B × A\).
+This arrow is monic, so it is its own image, and it is the graph named
+by \(\{·\}_{B} ∘ f\) (\xref{it-VIII-8.3}{Lemma 8.3}). So
+\(∃_{f} ∘ \{·\}_{A} = \{·\}_{B} ∘ f\).
+
+If \(∃_{f}\) is monic, the left side is monic, so \(f\) is monic. If
+\(f\) is monic, then \(P(f) ∘ ∃_{f} = 1\) by
+\xref{it-VIII-8.5}{Lemma 8.5}, so \(∃_{f}\) is monic. ∎}
+\answer{9.10}{A coproduct is a pushout over 0, and \xref{it-VIII-9.10}{Theorem 9.10}
+speaks about pushouts of monics.}{The square \(0 → X\), \(0 → Y\), \(X → X + Y ← Y\) is a pushout, because
+0 is initial. The arrow \(0 → Y\) is monic
+(\xref{it-VIII-9.3}{Corollary 9.3}). By
+\xref{it-VIII-9.10}{Theorem 9.10} its pushout \(X → X + Y\) is monic,
+and the square is a pullback, so \(X ∩ Y = 0\) in
+\(\operatorname{Sub}(X + Y)\). By symmetry \(Y → X + Y\) is monic.
+
+Now \(S\) and \(T\) are subobjects of \(X + Y\), contained in \(X\) and
+in \(Y\). So \(S ∩ T = 0\), and by \xref{it-VIII-9.3}{Corollary 9.3} (d)
+\(S + T → X + Y\) is monic. ∎}
+\answer{9.11}{To define an arrow on a union, define it on the pieces; the kernel pair
+of \(e\) lists what must be checked.}{The pullback of \(S → S ∪ T\) and \(T → S ∪ T\) is \(S ∩ T\), since
+\(S ∪ T → E\) is monic. Let \(e\;{:}\;S + T → U\), with \(U = S ∪ T\),
+be the epic part of \(S + T → E\). By \xref{it-VIII-9.9}{Theorem 9.9},
+\(e\) is a coequaliser of its kernel pair. By
+\xref{it-VIII-9.3}{Corollary 9.3} (a), applied twice,
+\((S + T) ×_{U} (S + T)\) is the coproduct of \(S ×_{U} S = S\),
+\(S ×_{U} T = S ∩ T\), \(T ×_{U} S = S ∩ T\) and \(T ×_{U} T = T\).
+
+Let \(x\;{:}\;S → Z\) and \(y\;{:}\;T → Z\) agree on \(S ∩ T\). The two
+composites of \([x, y]\;{:}\;S + T → Z\) with the kernel pair agree on
+each of the four parts: on \(S\) and \(T\) the two projections are
+equal, and on \(S ∩ T\) the composites are the restrictions of \(x\) and
+\(y\). So \([x, y]\) factors through \(e\) in exactly one way. This is
+the universal property of the pushout. ∎}
+\answer{9.12}{For (c), ``projective'' for 1 says that everything that exists locally
+exists globally.}{(a) If \(K\) is projective, factor \(1_{K}\) through the epic.
+Conversely, let \(e\;{:}\;Y → X\) be epic and \(t\;{:}\;K → X\). The
+pullback \(e^{\prime}\;{:}\;Y^{\prime} → K\) of \(e\) along \(t\) is
+epic, so it has a right inverse \(s\), and the composite of \(s\) with
+\(Y^{\prime} → Y\) is a lift of \(t\).
+
+(b) An arrow \(y(C) → X\) is an element of \(X(C)\), and an epic
+\(Y → X\) of presheaves is surjective at \(C\). Lift the element.
+
+(c) Let \(F(U)\) be the set of continuous functions \(s\;{:}\;U → ℂ\)
+with \(s(z)^{2} = z\) for all \(z ∈ U\). This is a sheaf. Each point has
+a neighbourhood \(U\) with \(F(U)\) not empty, so \(F → 1\) is locally
+surjective, that is epic. A right inverse \(1 → F\) would be a global
+section, a continuous square root on all of \(ℂ ∖ \{0\}\), which does
+not exist (\xref{it-VII-25.10}{Book VII, Proposition 25.10}). ∎}
+\answer{9.13}{}{If \(K\) is injective, extend \(1_{K}\) along the monic
+\(\{·\}_{K}\;{:}\;K → P(K)\). The extension \(r\) satisfies
+\(r ∘ \{·\}_{K} = 1_{K}\), so \(K\) is a retract of \(P(K)\). Conversely
+\(P(C)\) is injective by \xref{it-VIII-9.10}{Theorem 9.10}, and retracts
+of injective objects are injective (\xref{ex-VIII-9.5}{exercise 9.5}). ∎}
+\answer{9.14}{No quotient has to be computed. An epic in a topos carries its own
+equivalence relation, so it is enough to pull back the epic.}{\(R^{\prime}\) is the kernel pair of \(e^{\prime}\) by definition, and a
+kernel pair is an equivalence relation, because ``has the same image
+under \(e^{\prime}\)'' is reflexive, symmetric and transitive on each
+set \(\operatorname{Hom}(X, A^{\prime})\). The arrow \(e^{\prime}\) is a
+pullback of the epic \(e\), so it is epic
+(\xref{it-VIII-9.3}{Corollary 9.3}), and by
+\xref{it-VIII-9.9}{Theorem 9.9} it is the coequaliser of its kernel pair
+\(R^{\prime}\). So \(Q^{\prime}\) is the quotient of \(A^{\prime}\) by
+\(R^{\prime}\).
+
+An element of \(A^{\prime}\) is a pair \((a, b)\) with \(e(a) = k(b)\),
+and \(e^{\prime}(a, b) = b\). If \((a_{1}, b_{1}) ∼ (a_{2}, b_{2})\),
+then \(b_{1} = b_{2}\), so
+\(e(a_{1}) = k(b_{1}) = k(b_{2}) = e(a_{2})\), and \(a_{1}\), \(a_{2}\)
+are related by \(R\) (\xref{it-VIII-9.11}{Theorem 9.11} (a)).
+Conversely, if \(b_{1} = b_{2}\), the pairs are related by definition.
+So \(R^{\prime}\) consists of the pairs over \(R\) with
+\(b_{1} = b_{2}\). ∎}
+\answer{9.15}{Pulling back along an epic loses nothing. ``Epic'' descends directly,
+and ``monic'' is turned into ``epic'' by the diagonal.}{\emph{Let \(k\) be epic,} and \(h\;{:}\;X → Y\) an arrow over \(A\) such
+that \(k^{*}(h)\;{:}\;X^{\prime} → Y^{\prime}\) is an isomorphism, where
+\(X^{\prime} = X ×_{A} B\) and \(Y^{\prime} = Y ×_{A} B\). The
+projections \(X^{\prime} → X\) and \(Y^{\prime} → Y\) are pullbacks of
+\(k\), so they are epic. The composite \(X^{\prime} → Y^{\prime} → Y\)
+is epic, and it is equal to \(X^{\prime} → X → Y\). So \(h\) is epic.
+
+Next consider the diagonal \(d\;{:}\;X → X ×_{Y} X\) of \(h\), an arrow
+over \(A\). The functor \(k^{*}\) preserves limits, so \(k^{*}(d)\) is
+the diagonal of the isomorphism \(k^{*}(h)\), hence an isomorphism. By
+what we have shown, \(d\) is epic. It is also monic, so it is an
+isomorphism, and then the two projections \(X ×_{Y} X → X\) are equal.
+So \(h\) is monic. Being monic and epic, \(h\) is an isomorphism.
+
+\emph{Let \(k^{*}\) reflect isomorphisms.} Factor \(k = m ∘ e\) with
+\(m\;{:}\;I ↣ A\) its image. View \(m\) as an arrow of \(ℰ/A\) from
+\((I, m)\) to \(1_{A}\). The pullback \(k^{*}(m)\) is a monic into
+\(B\), and it has a right inverse, because \(k\) factors through \(m\).
+So \(k^{*}(m)\) is an isomorphism. Hence \(m\) is an isomorphism, and
+\(k\) is epic. ∎}

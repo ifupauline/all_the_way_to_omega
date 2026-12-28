@@ -1,0 +1,14 @@
+% Section VIII.30
+\newcommand{\figVIIIthirtyContext}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gr!70,line width=.7pt] (-.2,0) -- (7.2,0); \node[right] at (7.3,0) {$\Gamma$};
+\foreach \x/\h in {1/1.1,3.5/1.5,6/.8} {\draw[blob] (\x,1.9) ellipse (.42 and \h); \node[pt] at (\x,0) {}; \draw[act,shorten >=3pt] (\x,1.9-\h) -- (\x,.03);}
+\node[below] at (1,-.05) {$\gamma_1$}; \node[below] at (3.5,-.05) {$\gamma_2$}; \node[below] at (6,-.05) {$\gamma_3$};
+\foreach \x/\y in {1/2.6,1/1.4,3.5/3,3.5/1.6,3.5/.95,6/1.5} \node[pt] at (\x,\y) {};
+\node[hot] (a) at (1,2) {}; \node[hot] (b) at (3.5,2.3) {}; \node[hot] (c) at (6,2.2) {};
+\draw[ac,dashed,line width=.8pt] (-.1,1.75) .. controls (.3,1.9) .. (a) .. controls (2,2.25) .. (b) .. controls (4.6,2.4) .. (c) .. controls (6.6,2.1) .. (7.1,2.05); \node[right,text=ac] at (7.2,2.05) {$a$}; \node[right] at (7.2,2.9) {$A$}; \node[right,text=bl] at (6.1,.55) {$p$};
+\end{tikzpicture}}{\lab{A type in a context.} Over each point of $\Gamma$ stands one type. The term $a$ chooses one element in each of them.}}
+\newcommand{\figVIIIthirtyVec}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\small}]
+\draw[gr!70,line width=.7pt] (-.4,0) -- (7.6,0); \node[right] at (7.7,0) {$\mathbb{N}$};
+\foreach \x/\n/\h in {.4/0/.45,2.6/1/.65,5/2/1.05} {\node[pt] at (\x,0) {}; \node[below] at (\x,-.05) {$\n$}; \draw[blob] (\x,1.75) ellipse (.62 and \h); \draw[act,shorten >=3pt] (\x,1.75-\h) -- (\x,.03);}
+\node at (.4,1.75) {$[\,]$}; \node at (2.6,2) {$[0]$}; \node at (2.6,1.5) {$[1]$}; \foreach \y/\t in {2.45/00,1.98/01,1.5/10,1.03/11} \node at (5,\y) {$[\t]$}; \node at (7,1.75) {$\cdots$}; \node[left] at (-.4,1.75) {lists}; \node[left] at (-.5,0) {length};
+\end{tikzpicture}}{\lab{Lists of bits over their length.} The fibre over $n$ has $2^n$ elements. The whole picture is one arrow, ``length''.}}

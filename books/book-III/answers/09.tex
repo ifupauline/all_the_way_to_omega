@@ -1,0 +1,85 @@
+\answerhead{sec-\bookid-9}{9}{Invertibility and isomorphisms}
+
+\answer{9.1}{}{Solving \(x + y = u\), \(x − y = v\) gives
+\(T^{-1}(u, v) = ((u + v)/2, (u − v)/2)\).}
+\answer{9.2}{}{Backward shift: any sequence \((y_{1}, y_{2}, \ldots)\) is the image of
+\((0, y_{1}, y_{2}, \ldots)\), and (1, 0, 0, \(\ldots\)) \(↦ 0\).
+Forward shift: \((0, x_{1}, x_{2}, \ldots) = 0\) forces every
+\(x_{k} = 0\), and (1, 0, 0, \(\ldots\)) is not in the range, since
+every image starts with 0.}
+\answer{9.3}{}{\((ST)(T^{-1}S^{-1}) = S(TT^{-1})S^{-1} = SS^{-1} = I\), and
+\((T^{-1}S^{-1})(ST) = T^{-1}(S^{-1}S)T = T^{-1}T = I\). ∎}
+\answer{9.4}{}{Yes and yes: \(𝒫_{3}(ℝ)\) and \(ℝ^{4}\) have dimension 4, and so has
+\(ℒ(ℝ^{2})\) by \xref{it-III-9.8}{Theorem 9.8}, so all three are
+isomorphic (\xref{it-III-9.7}{Theorem 9.7}).}
+\answer{9.5}{}{The map \(ℒ(𝐅, V) → V\), \(T ↦ T(1)\), is linear
+(\xref{ex-III-7.12}{exercise 7.12}) and bijective by
+\xref{ex-III-7.10}{exercise 7.10}, so it is an isomorphism
+(\xref{it-III-9.3}{Theorem 9.3}). ∎}
+\answer{9.6}{}{If \(T\) is invertible and \(v_{1}\), \(\ldots\), \(v_{n}\) is a basis,
+then \(Tv_{1}\), \(\ldots\), \(Tv_{n}\) is independent (\(T\) is
+injective, \xref{ex-III-8.12}{exercise 8.12}) and spans range \(T = V\)
+(\(T\) is surjective, \xref{ex-III-8.8}{exercise 8.8}): a basis.
+Conversely, if \(Tv_{1}\), \(\ldots\), \(Tv_{n}\) is a basis for some
+basis \(v_{1}\), \(\ldots\), \(v_{n}\), then range
+\(T ⊇ \operatorname{span}(Tv_{1}, \ldots, Tv_{n}) = V\), so \(T\) is
+surjective and hence invertible (\xref{it-III-9.4}{Theorem 9.4}). ∎}
+\answer{9.7}{``For every \(q\) there is \(p\)'' is surjectivity of a linear map;
+between spaces of the same finite dimension it is cheaper to prove
+injectivity, and degrees make injectivity easy here.}{\(Tp = p + p^{\prime}\) is a linear map from \(𝒫_{2}(ℝ)\) to itself. If
+\(p ≠ 0\), then \(\operatorname{deg}p^{\prime} < \operatorname{deg}p\)
+(or \(p^{\prime} = 0\)), so \(p + p^{\prime}\) has the same degree as
+\(p\) and is not 0: \(T\) is injective, hence surjective
+(\xref{it-III-9.4}{Theorem 9.4}). So every \(q ∈ 𝒫_{2}(ℝ)\) is $Tp$ for
+some \(p\). ∎}
+\answer{9.8}{}{If \(T(x, y, z) = 0\), then \(x = 0\), then \(y = 0\), then \(z = 0\),
+so \(T\) is injective and hence invertible
+(\xref{it-III-9.4}{Theorem 9.4}). Solving \(T(x, y, z) = (a, b, c)\)
+gives \(x = a\), \(y = b − a\) and \(z = c − b\), so
+\(T^{-1}(a, b, c) = (a, b − a, c − b)\). Check:
+\(T(a, b − a, c − b) = (a, b, c)\).}
+\answer{9.9}{In \(ST\), the map \(T\) acts first, so anything \(T\) kills, \(ST\)
+kills; that is why \(T\) is the easier factor to start with.}{If \(ST\) is invertible and \(Tv = 0\), then \(STv = 0\), so \(v = 0\):
+\(T\) is injective, hence invertible (\xref{it-III-9.4}{Theorem 9.4}).
+Then \(S = (ST)T^{-1}\) is a product of invertible maps, so it is
+invertible (\xref{ex-III-9.3}{exercise 9.3}). The converse is
+\xref{ex-III-9.3}{exercise 9.3}. ∎}
+\answer{9.10}{}{\((\operatorname{dim}ℝ^{3})(\operatorname{dim}𝒫_{2}(ℝ)) = 3 · 3 = 9\),
+by \xref{it-III-9.8}{Theorem 9.8}.}
+\answer{9.11}{}{For \(p = a + bx + cx^{2}\), \(p(0) = a\), \(p^{\prime}(0) = b\) and
+\(p^{\prime\prime}(0) = 2c\), so the map is \(p ↦ (a, b, 2c)\). It is
+linear, since evaluation at 0 and differentiation are. The map
+\((a, b, c) ↦ a + bx + (c/2)x^{2}\) is linear, and the two composites
+are the identity of each space, so the map is an isomorphism with this
+inverse. (Alternatively: it is injective, since \((a, b, 2c) = 0\)
+forces \(p = 0\), and both spaces have dimension 3, so
+\xref{it-III-9.4}{Theorem 9.4} applies.)}
+\answer{9.12}{An invertible map on the right does not shrink a range, since it is
+onto, and an invertible map on the left does not lose dimensions, since
+it is injective; so treat the two sides separately.}{\emph{\(\operatorname{range}(ST) = \operatorname{range}S\).} Always
+\(\operatorname{range}(ST) ⊆ \operatorname{range}S\)
+(\xref{ex-III-8.13}{exercise 8.13}). Conversely, every $Sv$ equals
+\(ST(T^{-1}v)\).
+
+\emph{Applying \(T^{-1}\).} The restriction of \(T^{-1}\) to the
+subspace \(\operatorname{range}(ST)\) is a linear map onto
+\(T^{-1}\)(range \(ST\)) \(= \operatorname{range}(T^{-1}ST)\), and it is
+injective because \(T^{-1}\) is. By \xref{it-III-8.6}{Theorem 8.6} for
+this restriction,
+\(\operatorname{dim}\operatorname{range}(T^{-1}ST) = 0 + \operatorname{dim}\operatorname{range}(ST) = \operatorname{dim}\)
+range \(S\). ∎}
+\answer{9.13}{\(ST = I\) says that \(T\) loses no information, which is injectivity;
+equal finite dimensions then do the rest.}{If \(Tv = 0\), then \(v = STv = S0 = 0\), so \(T\) is injective, hence
+invertible (\xref{it-III-9.4}{Theorem 9.4}). Then
+\(S = S(TT^{-1}) = (ST)T^{-1} = T^{-1}\). ∎}
+\answer{9.14}{}{Reflexive: \(I\;{:}\;V → V\) is an isomorphism. Symmetric: if
+\(T\;{:}\;V → W\) is an isomorphism, so is \(T^{-1}\), with inverse
+\(T\). Transitive: if \(T\;{:}\;U → V\) and \(S\;{:}\;V → W\) are
+isomorphisms, so is \(ST\), with inverse \(T^{-1}S^{-1}\)
+(\xref{ex-III-9.3}{exercise 9.3}). ∎}
+\answer{9.15}{Rewrite the hypothesis as an inclusion of subspaces, which turns it into
+an inequality of dimensions; the fundamental theorem converts that into
+the claim.}{\(T^{2} = 0\) means \(T(Tv) = 0\) for every \(v\), so range
+\(T ⊆ \operatorname{null}T\) and dim range \(T ≤ \operatorname{dim}\)
+null \(T\). Then \(\operatorname{dim}V = \operatorname{dim}\) null
+\(T + \operatorname{dim}\) range \(T ≥ 2\) dim range \(T\). ∎}

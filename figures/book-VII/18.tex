@@ -1,0 +1,45 @@
+% Section VII.18
+\newcommand{\figVIIeighteenGrow}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[bl,dashed,line width=.7pt,fill=bl!5,rounded corners=12pt] (-1.65,-2.5) rectangle (6.9,2.45);
+\draw[ac!16,fill=ac!10,rounded corners=10pt] (-1.35,-1.3) rectangle (1.35,1.3); \draw[ac,line width=.7pt,rounded corners=10pt] (-1.35,-1.3) rectangle (1.35,1.3);
+\draw[blob] (0,0) ellipse (.85 and 1); \draw[blob] (4.6,1.15) ellipse (.85 and .95); \draw[blob] (4.6,-1.15) ellipse (.85 and .95);
+\node[pt] (a) at (.1,.45) {}; \node[pt] (b) at (.1,-.4) {}; \node[left] at (.02,.45) {$x$}; \node[left] at (.02,-.4) {$y$};
+\node[pt] (c) at (4.5,1.3) {}; \node[hot] at (4.6,.65) {};
+\node[pt] (d) at (4.5,-.75) {}; \node[pt] (e) at (4.5,-1.6) {};
+\foreach \u/\v in {a/c,b/c,a/d,b/e} \draw[act,shorten <=3pt,shorten >=3pt] (\u) -- (\v);
+\node[right] at (5.5,1.15) {stage $q$}; \node[right] at (5.5,-1.15) {stage $r$}; \node at (0,-1.6) {stage $p$};
+\node[ac,anchor=south] at (0,1.4) {$\exists$ looks here}; \node[bl,anchor=south] at (4,2.5) {$\forall$ looks at everyone in here};
+\end{tikzpicture}}{\lab{Where the quantifiers look, at stage $p$.} In the future $q$, the individuals $x$ and $y$ turn out to be the same, and a new one (red) appears. In the future $r$ nothing happens. At $p$, ``for all'' must hold for all of them; ``there exists'' must choose between $x$ and $y$.}}
+
+\newcommand{\figVIIeighteenMerge}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1 and .85); \draw[blob] (4,0) ellipse (1 and .85);
+\node[hot,label=left:$b$] (b) at (.1,.38) {}; \node[pt,label=left:$c$] (c) at (.1,-.38) {}; \node[pt,label=right:$c$] (d) at (3.9,0) {};
+\draw[go,shorten <=3pt,shorten >=3pt] (b) -- (d); \draw[act,shorten <=3pt,shorten >=3pt] (c) -- (d);
+\node[above] at (0,.9) {$A_0$}; \node[above] at (4,.9) {$A_1$};
+\node[left] at (-1.5,-1.35) {$b \approx c$}; \node[left] at (-1.5,-1.9) {$\sigma = \forall v_1\, (v_1 \approx c)$};
+\node at (0,-1.35) {not yet}; \node at (4,-1.35) {true}; \node at (0,-1.9) {not yet}; \node at (4,-1.9) {true};
+\draw[thinline] (-4.7,-1.02) -- (5,-1.02);
+\end{tikzpicture}}{\lab{Two individuals become one.} At stage 0, $b$ and $c$ are different; at stage 1 they are the same. So $\sigma$ is not true at stage 0, and it is not refuted either.}}
+
+\newcommand{\figVIIeighteenNatural}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4em,row sep=2.6em]
+A_p \times A_p \arrow[r, "r_p"] \arrow[d, "{(x,\,y)\,\mapsto\,(x|q,\,y|q)}"'] \& {[p)^+} \arrow[d, "S\,\mapsto\, S \cap {[q)}"] \\ A_q \times A_q \arrow[r, "r_q"'] \& {[q)^+}
+\end{tikzcd}}}
+
+\newcommand{\figVIIeighteenEqual}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em]
+d \arrow[r, dashed, "!_d"'] \arrow[rr, bend left=22, "x"] \& 1 \arrow[r, tail, "\mathrm{true}"'] \& \Omega \arrow[r, shift left=.7ex, "1_\Omega"] \arrow[r, shift right=.7ex, "\mathrm{true}_\Omega"'] \& \Omega
+\end{tikzcd}}}
+
+\newcommand{\figVIIeighteenCircle}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,st/.style={draw=gr!60,fill=bg,line width=.6pt,rounded corners=4pt,inner sep=6pt,minimum width=4.5cm}]
+\node[st] (il) at (0,1.9) {(i) $\vdash_{IL} \varphi$}; \node[st] (to) at (7.4,1.9) {(ii) every topos}; \node[st] (se) at (7.4,0) {(iii) every $\mathbf{Set}^P$}; \node[st] (kr) at (0,0) {(iv) every Kripke model};
+\tikzset{im/.style={go,line width=1pt,shorten <=2pt,shorten >=2pt},wh/.style={font=\small,text=gr}}
+\draw[im] (il) -- node[above,wh] {soundness, 18.2} (to); \draw[im] (to) -- node[right,wh] {special case} (se); \draw[im,<->] (se) -- node[below,wh] {18.4} (kr); \draw[im,dashed] (kr) -- node[left,wh] {canonical model} (il);
+\end{tikzpicture}}{\lab{Four ways to say ``valid''.} The same circle as in section 16, now with individuals. The dashed implication is the one that we do not prove.}}
+
+\newcommand{\figVIIeighteenOpen}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,.65) ellipse (1 and 1.15); \node[above] at (0,1.85) {$\Omega$};
+\node[hot] at (0,1.3) {}; \node[circle,draw=black,fill=white,line width=.8pt,inner sep=1.7pt] at (0,.65) {}; \node[hot] at (0,0) {};
+\node[left] at (-1.1,1.3) {$\{0,1\}$}; \node[left] at (-1.1,.65) {$\{0\}$}; \node[left] at (-1.1,0) {$\emptyset$};
+\foreach \x/\t in {3/$\varphi$,5/${\sim}\varphi$,7.4/$\varphi \vee {\sim}\varphi$} \node at (\x,2.07) {\t};
+\foreach \y/\a/\b/\c in {1.3/{\{0,1\}}/{\emptyset}/{\{0,1\}},.65/{\{0\}}/{\emptyset}/{\{0\}},0/{\emptyset}/{\{0,1\}}/{\{0,1\}}} {\node at (3,\y) {$\a$}; \node at (5,\y) {$\b$}; \node at (7.4,\y) {$\c$};}
+\draw[thinline] (2,1.75) -- (8.6,1.75);
+\end{tikzpicture}}{\lab{Open formulas in $M_2$.} Sentences take only the red values; $\varphi = (v_1 \approx c)$ takes all three.}}

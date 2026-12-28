@@ -1,0 +1,48 @@
+% Section VI.5
+\newcommand{\figVIfiveSymbols}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (-4.9,0) ellipse (2.35 and 1.25); \draw[blob] (4.6,0) ellipse (1.95 and 1.25);
+\node[above] at (-4.9,1.25) {$\mathfrak A$}; \node[above] at (4.6,1.25) {$\mathfrak B$};
+\node[hot,label={[font=\small]below:$0$}] (n0) at (-6.65,-.1) {};
+\foreach \i/\x in {1/-5.55,2/-4.45,3/-3.35} \node[pt,label={[font=\small]below:$\i$}] (n\i) at (\x,-.1) {};
+\node[gr] at (-2.88,-.1) {$\cdots$};
+\foreach \a/\b in {0/1,1/2,2/3} \draw[act,line width=.6pt,shorten <=1pt,shorten >=1pt] (n\a) -- (n\b);
+\foreach \a/\b in {0/2,1/3} \draw[act,line width=.6pt,shorten <=1pt,shorten >=1pt] (n\a) to[bend left=32] (n\b);
+\draw[act,line width=.6pt,shorten <=1pt,shorten >=1pt] (n0) to[bend left=42] (n3);
+\node[hot,label={[font=\small]below:rock}] (r) at (3.65,-.38) {}; \node[pt,label={[font=\small]below:paper}] (p) at (5.55,-.38) {}; \node[pt,label={[font=\small]above:scissors}] (s) at (4.6,.62) {};
+\draw[act,shorten <=2pt,shorten >=2pt] (r) -- (p); \draw[act,shorten <=2pt,shorten >=2pt] (p) -- (s); \draw[act,shorten <=2pt,shorten >=2pt] (s) -- (r);
+\node[font=\small,text=gr] at (0,1.5) {two symbols};
+\node[draw=gr!60,line width=.6pt,minimum width=.8cm,minimum height=.62cm] (lt) at (0,.75) {$<$}; \node[draw=gr!60,line width=.6pt,minimum width=.8cm,minimum height=.62cm] (c) at (0,-.45) {$c$};
+\draw[->,gr,dashed,line width=.7pt] (lt) -- (-2.5,.75); \draw[->,gr,dashed,line width=.7pt] (lt) -- (2.75,.75);
+\draw[->,gr,dashed,line width=.7pt] (c) -- (-2.42,-.45); \draw[->,gr,dashed,line width=.7pt] (c) -- (2.65,-.45);
+\end{tikzpicture}}{\lab{The same symbols, two structures.} The language has a symbol $<$ for a relation and a symbol $c$ for an element. An arrow $x \to y$ means $x < y$. In $\mathfrak A$ this is the order of $\mathbb N$; in $\mathfrak B$ it is ``loses against''. The large point is what $c$ names.}}
+
+\newcommand{\figVIfiveTrees}{\drawing{\begin{tikzpicture}[x=1cm,y=.92cm,every node/.style={inner sep=2.5pt},e/.style={thinline}]
+\node (p) at (0,0) {$+$}; \node (m) at (-.9,-1) {\Large$\cdot$}; \node (n) at (.9,-1) {$-$}; \node (x1) at (-1.45,-2) {$x$}; \node (x2) at (-.35,-2) {$x$}; \node (o) at (.9,-2) {$1$};
+\draw[e] (p)--(m) (p)--(n) (m)--(x1) (m)--(x2) (n)--(o); \node[font=\small,gr] at (0,-4.65) {the term $(x\cdot x)+(-1)$};
+\begin{scope}[shift={(6,0)}]
+\node (a) at (0,0) {$\forall x$}; \node (i) at (0,-1) {$\to$}; \node (l) at (-1.5,-3) {$<$}; \node (z) at (-2.05,-4) {$0$}; \node (x) at (-.95,-4) {$x$};
+\node (ex) at (1.3,-2) {$\exists y$}; \node (eq) at (1.3,-3) {$=$}; \node (xx) at (.6,-4) {$x$}; \node (t) at (2,-4) {\Large$\cdot$}; \node (y1) at (1.5,-4.95) {$y$}; \node (y2) at (2.5,-4.95) {$y$};
+\draw[e] (a)--(i) (i)--(l) (i)--(ex) (l)--(z) (l)--(x) (ex)--(eq) (eq)--(xx) (eq)--(t) (t)--(y1) (t)--(y2);
+\draw[decorate,decoration={brace,amplitude=4pt},gr] (3.1,.2) -- node[right=5pt,font=\small,text=black] {formulas} (3.1,-3.25); \draw[decorate,decoration={brace,amplitude=4pt},gr] (3.1,-3.6) -- node[right=5pt,font=\small,text=black] {terms} (3.1,-5.2);
+\end{scope}
+\end{tikzpicture}}{\lab{Two parse trees.} On the right is $\forall x\,(0<x \to \exists y\,(x = y\cdot y))$, ``every positive element is a square''. Variables and constants are the leaves; function symbols build terms, and $<$ and $=$ turn terms into formulas. There is only one way to draw each tree.}}
+
+\newcommand{\figVIfiveBound}{\drawing{\begin{tikzpicture}[x=1cm,y=.95cm,every node/.style={inner sep=2.5pt},e/.style={thinline}]
+\node (a) at (0,0) {$\wedge$}; \node (l) at (-1.7,-1) {$<$}; \node[text=ac,font=\bfseries] (x) at (-2.3,-2) {$x$}; \node (o) at (-1.1,-2) {$1$};
+\node (ex) at (1.7,-1) {$\exists x$}; \node (r) at (1.7,-2) {$<$}; \node (z) at (1.1,-3) {$0$}; \node (y) at (2.3,-3) {$x$};
+\draw[e] (a)--(l) (a)--(ex) (l)--(x) (l)--(o) (ex)--(r) (r)--(z) (r)--(y);
+\draw[act,dashed] (y) to[bend right=50] (ex);
+\node[left=3pt,font=\small] at (x.west) {free}; \node[right=9pt,font=\small] at (y.east) {bound by this $\exists x$};
+\end{tikzpicture}}{\lab{Free or bound? Climb the tree.} The formula is $x<1 \wedge \exists x\,(0<x)$. From each $x$ go up towards the root: if you meet a quantifier on $x$, the first one binds it (dashed arrow); if you meet none, this $x$ is free.}}
+
+\newcommand{\figVIfiveCapture}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={inner sep=2pt,anchor=base},w/.style={font=\large}]
+\node[w] (e) at (0,0) {$\exists y$}; \node[w] at (.5,0) {$($}; \node[w,text=ac] (x) at (.95,0) {$x$}; \node[w] at (1.5,0) {$=$}; \node[w] (y1) at (2.05,0) {$y$}; \node[w] at (2.5,0) {$+$}; \node[w] (y2) at (2.95,0) {$y$}; \node[w] at (3.3,0) {$)$};
+\draw[act,dashed] (y1.north) to[bend right=48] (.05,.42); \draw[act,dashed] (y2.north) to[bend right=55] (-.1,.42);
+\node[font=\small,text=ac] at (.95,-.75) {free}; \node[font=\small] at (1.6,-1.3) {``$x$ is even''};
+\draw[go] (4.1,.1) -- node[above=3pt,font=\small,text=black] {$y$ for $x$} (5.7,.1);
+\begin{scope}[shift={(6.6,0)}]
+\node[w] (e) at (0,0) {$\exists y$}; \node[w] at (.5,0) {$($}; \node[w,text=ac] (x) at (.95,0) {$y$}; \node[w] at (1.5,0) {$=$}; \node[w] (y1) at (2.05,0) {$y$}; \node[w] at (2.5,0) {$+$}; \node[w] (y2) at (2.95,0) {$y$}; \node[w] at (3.3,0) {$)$};
+\draw[go] (x.north) to[bend right=40] (.2,.42); \draw[act,dashed] (y1.north) to[bend right=48] (.05,.42); \draw[act,dashed] (y2.north) to[bend right=55] (-.1,.42);
+\node[font=\small,text=ac] at (.95,-.75) {captured}; \node[font=\small] at (1.6,-1.3) {``some element is its own double''};
+\end{scope}
+\end{tikzpicture}}{\lab{A variable is captured.} On the left $x$ is free: nothing binds it. The $y$ put in its place falls into the scope of $\exists y$ and is bound at once (solid arrow), so the new formula has no free variable left.}}

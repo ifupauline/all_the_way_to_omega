@@ -1,0 +1,23 @@
+% Section 0.5
+\newcommand{\figOfiveMoves}{\drawing{\begin{tikzpicture}[x=.6cm,y=1cm]
+\foreach \s/\u/\v/\t in {0/3/4/{add 2},7.6/2/4/{multiply by 2},15.2/-1/-2/{multiply by $-1$}} {
+\draw[thinline] (\s-2.5,0) -- (\s+4.5,0) (\s-2.5,-1.5) -- (\s+4.5,-1.5);
+\foreach \i in {-2,...,4} {\draw[gr,line width=.5pt] (\s+\i,-.05) -- (\s+\i,.05) (\s+\i,-1.55) -- (\s+\i,-1.45); \node[font=\footnotesize] at (\s+\i,-1.85) {$\i$}; \node[font=\footnotesize] at (\s+\i,.3) {$\i$};}
+\draw[act,shorten <=2pt,shorten >=3pt] (\s+1,0) -- (\s+\u,-1.5); \draw[go,shorten <=2pt,shorten >=3pt] (\s+2,0) -- (\s+\v,-1.5);
+\fill[bl] (\s+1,0) circle (2pt) (\s+\u,-1.5) circle (2pt); \fill[ac] (\s+2,0) circle (2.6pt) (\s+\v,-1.5) circle (2.6pt);
+\node[font=\small] at (\s+1,-2.45) {\t};}
+\end{tikzpicture}}{\lab{Do the arrows cross?} Start with 1 and 2 on the upper line. Adding and stretching keep the order of the two points. Multiplying by $-1$ makes the arrows cross: the order is reversed.}}
+
+\newcommand{\figOfiveNear}{\drawing{\begin{tikzpicture}[x=1.15cm,y=1cm]
+\draw[thinline] (-.6,0) -- (6.6,0); \foreach \i in {0,...,6} {\draw[gr,line width=.5pt] (\i,-.06) -- (\i,.06); \node[font=\small] at (\i,-.38) {$\i$};}
+\draw[ac,line width=2.2pt] (1.07,0) -- (4.93,0); \foreach \i in {1,5} \draw[ac,fill=white,line width=.9pt] (\i,0) circle (2.6pt); \node[pt] at (3,0) {};
+\draw[bl,<->,line width=.7pt] (1,.4) -- node[above,font=\small,text=black] {$2$} (2.96,.4); \draw[bl,<->,line width=.7pt] (3.04,.4) -- node[above,font=\small,text=black] {$2$} (5,.4);
+\end{tikzpicture}}{\lab{All points less than 2 away from 3.} The open circles at 1 and 5 mean that these two points do not belong: their distance from 3 is exactly 2.}}
+
+\newcommand{\figOfiveThree}{\drawing{\begin{tikzpicture}[x=1.5cm,y=.85cm]
+\foreach \y/\t in {0/=,-1/<,-2/>} {\draw[thinline] (-2.8,\y) -- (2.8,\y); \node[left] at (-3,\y) {$|x - a| \t r$}; \draw[gr,line width=.5pt] (0,\y-.09) -- (0,\y+.09);}
+\foreach \x in {-1,1} \fill[ac] (\x,0) circle (2.6pt);
+\draw[ac,line width=2.2pt] (-.95,-1) -- (.95,-1); \draw[ac,line width=2.2pt] (-2.8,-2) -- (-1.05,-2) (1.05,-2) -- (2.8,-2);
+\foreach \y in {-1,-2} \foreach \x in {-1,1} \draw[ac,fill=white,line width=.9pt] (\x,\y) circle (2.6pt);
+\foreach \x/\n in {-1/a - r,0/a,1/a + r} \node[font=\small] at (\x,-2.5) {$\n$};
+\end{tikzpicture}}{\lab{At distance $r$, nearer, farther.} The solutions are drawn in colour. Together the three rows cover the whole line, and no point is coloured twice.}}

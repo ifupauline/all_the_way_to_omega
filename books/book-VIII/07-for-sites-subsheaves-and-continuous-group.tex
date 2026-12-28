@@ -1,0 +1,599 @@
+\gdef\bmplain{7 – Ω for sites, subsheaves and continuous group actions}\gdef\seclabel{Core}\sectionpage{7}{$Ω$ for sites, subsheaves and continuous group actions}{after Mac Lane and Moerdijk, §III.7--9\par\lab{You need} \xref{sec-VIII-1}{Sections 1} (\(Ω\) for presheaves),
+\xref{sec-VIII-5}{5} (covering sieves, the atomic topology) and
+\xref{sec-VIII-6}{6} (sheaves on a site, the functor \(a\));
+\xref{sec-VII-5}{Book VII, section 5} (group actions)}
+
+\head{The question}
+
+For presheaves, a truth value at \(C\) is any sieve on \(C\). Which
+sieves can be truth values when truth is local? The answer completes the
+proof that sheaves on a site form a topos. We then use it to say what an
+epic arrow of sheaves is, and to recognise a topos in a place where no
+space is in sight: the actions of a topological group.
+
+\head{The idea}
+
+A truth value in \(\operatorname{Sh}(𝒞, J)\) at stage \(C\) is a set of
+later stages at which something is true. For sheaves, truth is local, so
+this set must contain every stage that it covers. That is a closed
+sieve. The word ``closed'' has nothing to do with closed sets of a
+space: over a space, closed sieves are \emph{open} sets.
+
+\figVIIIsevenClose
+
+Epics change too. An arrow of sheaves is epic when every element of the
+target can be lifted \emph{locally}. This is the reason why sheaves are
+useful: they separate a local problem, which one can solve, from the
+global problem, which one often cannot.
+
+A continuous \(G\)-set is a set on which each element is only moved by
+``large'' elements of \(G\): everything close to \(e\) fixes it. An
+orbit looks like \(G/U\), and a \(G\)-set is known when we know, for
+each \(U\), the elements fixed by \(U\). These fixed sets form a
+presheaf on \(S(G)\), and the sheaf condition for the atomic topology
+says that an element fixed by more is already defined at a larger
+subgroup.
+
+\figVIIIsevenFixed
+
+\head{Truth values are closed sieves}
+
+Fix a small site \((𝒞, J)\). For presheaves, the truth values at \(C\)
+are all the sieves on \(C\) (\xref{sec-VIII-1}{section 1}). In a sheaf,
+``\(x\) is in \(A\)'' must be a local statement: if it holds on a cover,
+it holds. So only some sieves can be truth values.
+
+\nexttarget{it-\bookid-7.1}\statement{Definition 7.1}{Closed sieve; closure}{Mac Lane and Moerdijk, §III.7}{Recall that a sieve \(M\) on \(C\) \emph{covers} an arrow
+\(f\;{:}\;D → C\) if \(f^{*}(M) ∈ J(D)\). \(M\) is \emph{closed} if it
+contains every arrow that it covers. The \emph{closure} of \(M\) is
+
+\display{\overline{M} \;=\; \{\, f : M \text{ covers } f \,\}.}}
+
+\nexttarget{it-\bookid-7.2}\statement{Lemma 7.2}{}{Mac Lane and Moerdijk, §III.7}{Let \(M\) be a sieve on \(C\) and \(h\;{:}\;B → C\).
+
+(a) The closure of \(M\) is the smallest closed sieve that contains
+\(M\).
+
+(b) The closure of \(h^{*}(M)\) is \(h^{*}\) of the closure of \(M\). In
+particular, \(h^{*}(M)\) is closed if \(M\) is closed.}
+
+The proof is \xref{ex-VIII-7.3}{exercise 7.3}. So \(Ω_{J}(C) =\)
+\{closed sieves on \(C\)\}, with \(M·h = h^{*}(M)\), is a subpresheaf of
+the \(Ω\) of \(\operatorname{PSh}(𝒞)\). The maximal sieve \(t_{C}\) is
+closed, and \(h^{*}(t_{C}) = t_{B}\), so \(C ↦ t_{C}\) is an arrow true
+: \(1 → Ω_{J}\).
+
+\head{Which subpresheaves are sheaves?}
+
+\nexttarget{it-\bookid-7.3}\statement{Lemma 7.3}{Subsheaves}{Mac Lane and Moerdijk, Lemma III.7.2}{Let \(F\) be a sheaf and \(A ⊆ F\) a subpresheaf. \(A\) is a sheaf if
+and only if, for every \(C\), every \(x ∈ F(C)\) and every covering
+sieve \(S\) of \(C\): if \(x·f ∈ A\) for all \(f ∈ S\), then
+\(x ∈ A(C)\).}
+
+\emph{Proof.} Let \((x_{f})\) be a matching family of elements of \(A\)
+for \(S\). It has exactly one amalgamation \(x\) in \(F\). So \(A\) is a
+sheaf if and only if this \(x\) always lies in \(A\). And the matching
+families in \(A\) are exactly the families \((x·f)\) with \(x ∈ F(C)\)
+and \(x·f ∈ A\) for all \(f ∈ S\). ∎
+
+\head{The subobject classifier}
+
+\nexttarget{it-\bookid-7.4}\statement{Theorem 7.4}{Every Grothendieck topos is a topos}{Mac Lane and Moerdijk, Lemma III.7.1, Proposition III.7.3 and Corollary III.7.4}{\(Ω_{J}\) is a sheaf, and true : \(1 → Ω_{J}\) is a subobject classifier
+of \(\operatorname{Sh}(𝒞, J)\). The character of a subsheaf \(A ⊆ F\) is
+
+\display{\chi_C(x) \;=\; \{\, f : D\to C \ :\ x\cdot f\in A(D)\,\}\qquad (x\in F(C)).}}
+
+So \(\operatorname{Sh}(𝒞, J)\) has finite limits and colimits,
+exponentials (\xref{sec-VIII-6}{section 6}) and a subobject classifier:
+it is a topos.
+
+\figVIIIsevenClassifier
+
+\head{Proof, step by step: closed sieves classify subsheaves (Theorem 7.4)}
+
+Write \(\operatorname{cl}(M)\) for the closure of a sieve \(M\).
+
+\begin{steps}
+\step{\(Ω_{J}\) is separated.}{A sieve that contains a covering sieve covers
+(\xref{sec-VIII-5}{section 5}).}{Let \(M\) and \(N\) be closed sieves on \(C\), and \(S\) a covering
+sieve with \(g^{*}(M) = g^{*}(N)\) for all \(g ∈ S\). Then
+\(M ∩ S = N ∩ S\).
+
+Let \(f ∈ M\). The sieve \(f^{*}(M ∩ S) = f^{*}(M) ∩ f^{*}(S)\) covers
+\(\operatorname{dom}f\), because \(f^{*}(M)\) is maximal and
+\(f^{*}(S)\) covers. So \(M ∩ S\) covers \(f\), and the larger sieve
+\(N\) covers \(f\) too, so \(f ∈ N\). So \(M ⊆ N\), and by symmetry
+\(M = N\).}
+\step{\(Ω_{J}\) has amalgamations: the candidate.}{}{Let \(S\) cover \(C\) and let \((M_{f})\), \(f ∈ S\), be a matching
+family of closed sieves: \(g^{*}(M_{f}) = M_{fg}\). Put
+\(M = \{fg\;{:}\;f ∈ S, g ∈ M_{f}\}\). This is a sieve on \(C\). We
+claim \(f^{*}(M) = M_{f}\) for \(f ∈ S\).}
+\step{Proof of the claim.}{The family matches, and \(h ∈ N\) if and only if \(h^{*}(N)\) is
+maximal.}{\(M_{f} ⊆ f^{*}(M)\) is clear. Let \(u ∈ f^{*}(M)\). Then
+\(fu = f^{\prime}g\) for some \(f^{\prime} ∈ S\) and
+\(g ∈ M_{f^{\prime}}\). So
+\(u^{*}(M_{f}) = M_{fu} = M_{f^{\prime}}g = g^{*}(M_{f^{\prime}})\), and
+this is maximal because \(g ∈ M_{f^{\prime}}\). So \(u ∈ M_{f}\).}
+\step{Close up.}{\xref{it-VIII-7.2}{Lemma 7.2} (b), and \(M_{f}\) is closed.}{\(M\) need not be closed, but \(\operatorname{cl}(M)\) is, and
+\(f^{*}(\operatorname{cl}(M)) = \operatorname{cl}(f^{*}(M)) = \operatorname{cl}(M_{f}) = M_{f}\).
+So \(\operatorname{cl}(M)\) is an amalgamation, and \(Ω_{J}\) is a
+sheaf.}
+\step{The character has closed values.}{This is the sheaf condition for \(A\).}{Let \(A ⊆ F\) be a subsheaf and \(x ∈ F(C)\). Suppose \(χ(x)\) covers
+\(f\;{:}\;D → C\). Then \((x·f)·g ∈ A\) for all \(g\) in the covering
+sieve \(f^{*}(χ(x))\). By \xref{it-VIII-7.3}{Lemma 7.3}, \(x·f ∈ A\), so
+\(f ∈ χ(x)\).}
+\step{\(χ\) is natural and \(A\) is the pullback of true.}{Limits of sheaves are computed pointwise
+(\xref{it-VIII-6.6}{Proposition 6.6}).}{These are the computations for presheaves
+(\xref{sec-VIII-1}{section 1}):
+\(h^{*}(χ(x)) = \{g\;{:}\;x·hg ∈ A\} = χ(x·h)\), and \(χ(x) = t_{C}\) if
+and only if \(1_{C} ∈ χ(x)\), if and only if \(x ∈ A(C)\).}
+\step{\(χ\) is unique.}{}{If \(θ\;{:}\;F → Ω_{J}\) also has \(A\) as pullback of true, then \(θ\)
+is a character of \(A\) in \(\operatorname{PSh}(𝒞)\), after composing
+with the inclusion of \(Ω_{J}\) in \(Ω\). Characters in
+\(\operatorname{PSh}(𝒞)\) are unique. ∎}
+\end{steps}
+
+This proves the last statement of
+\xref{it-VII-24.8}{Book VII, Proposition 24.8}. For \(𝒪(X)\), the closed
+sieves on \(U\) are the sieves \({↓}W\) with \(W ⊆ U\) open
+(\xref{ex-VIII-7.2}{exercise 7.2}), so \(Ω_{J}(U)\) is the set of open
+subsets of \(U\), as in \xref{sec-VIII-4}{section 4}.
+
+\head{Operations on subsheaves}
+
+\nexttarget{it-\bookid-7.5}\statement{Proposition 7.5}{Lattices of subsheaves}{Mac Lane and Moerdijk, Propositions III.8.1 and III.8.2}{Let \(E\) be a sheaf. \(\operatorname{Sub}(E)\), the ordered set of
+subsheaves of \(E\), is a complete Heyting algebra. For subsheaves
+\(A_{i}\), \(A\), \(B\) of \(E\), and \(x ∈ E(C)\):
+
+\nopagebreak
+
+(a) \(x ∈ ⋀A_{i}\) if and only if \(x ∈ A_{i}\) for all \(i\);
+
+(b) \(x ∈ ⋁A_{i}\) if and only if \{\(f\;{:}\;x·f ∈ A_{i}\) for some
+\(i\)\} covers \(C\);
+
+(c) \(x ∈ (A ⇒ B)\) if and only if, for every \(f\) into \(C\),
+\(x·f ∈ A\) implies \(x·f ∈ B\).
+
+For \(φ\;{:}\;E → F\) in \(\operatorname{Sh}(𝒞, J)\), the map
+\(φ^{-1}\;{:}\;\operatorname{Sub}(F) → \operatorname{Sub}(E)\) has
+adjoints \(∃_{φ} ⊣ φ^{-1} ⊣ ∀_{φ}\). For \(A ⊆ E\) and \(y ∈ F(C)\):
+
+\nopagebreak
+
+(d) \(y ∈ ∃_{φ}(A)\) if and only if \{\(f\;{:}\;y·f = φ(a)\) for some
+\(a ∈ A(\operatorname{dom}f)\)\} covers \(C\);
+
+(e) \(y ∈ ∀_{φ}(A)\) if and only if, for every \(f\;{:}\;D → C\) and
+every \(x ∈ E(D)\), \(φ(x) = y·f\) implies \(x ∈ A(D)\).}
+
+\figVIIIsevenJoin
+
+\emph{Proof of (a)--(c).} Intersections of subsheaves are subsheaves by
+\xref{it-VIII-7.3}{Lemma 7.3}, which gives (a).
+\xref{ex-VIII-7.5}{Exercise 7.5} proves (b) and
+\xref{ex-VIII-7.6}{exercise 7.6} proves (c), with the property
+\(R ⊆ (A ⇒ B)\) if and only if \(R ∩ A ⊆ B\). The adjoints (d) and (e)
+are \xref{ex-VIII-7.9}{exercise 7.9}. ∎
+
+Note where a cover appears: in \(⋁\) and \(∃\), and not in \(⋀\), \(⇒\)
+and \(∀\). This pattern will be the Kripke--Joyal semantics of
+\xref{sec-VIII-14}{section 14}.
+
+\head{Continuous group actions}
+
+The second half of the section gives a family of toposes in which the
+site is a surprise.
+
+\nexttarget{it-\bookid-7.6}\statement{Definition 7.6}{Continuous \(G\)-set}{Mac Lane and Moerdijk, §III.9}{A \emph{topological group} is a group \(G\) with a topology for which
+multiplication \(G × G → G\) and inversion \(G → G\) are continuous. A
+\emph{right \(G\)-set} is a set \(X\) with a map \(X × G → X\),
+\((x, g) ↦ x·g\), such that \(x·e = x\) and \((x·g)·h = x·(gh)\). It is
+\emph{continuous} if this map is continuous for the discrete topology on
+\(X\).
+
+This holds if and only if every \emph{isotropy subgroup}
+\(I_{x} = \{g\;{:}\;x·g = x\}\) is open in \(G\)
+(\xref{ex-VIII-7.8}{exercise 7.8}).
+
+\(B(G)\) is the category of continuous right \(G\)-sets and maps that
+preserve the action.}
+
+For a discrete group every action is continuous.
+(\xref{sec-VII-5}{Book VII, section 5} used left actions;
+\(x·g = g^{-1}·x\) translates one into the other.)
+
+\head{The orbits form a site}
+
+Let \(S(G)\) be the full subcategory of \(B(G)\) on the sets \(G/U =\)
+$\{Ug : g \in G\}$ of right cosets, for \(U\) an open subgroup of \(G\),
+with \((Ug)·h = Ugh\). It is small. An arrow \(f\;{:}\;G/V → G/U\) is
+determined by \(f(V) = Ua\), and there is such an arrow if and only if
+$V \subseteq a^{-1}Ua$. Two facts are used below.
+
+\begin{itemize}
+\tightlist
+\item
+  Every arrow of \(S(G)\) is surjective, because \(G/U\) has one orbit.
+\item
+  For \(p ∈ G/U\) and \(q ∈ G/U^{\prime}\), there are an open subgroup
+  \(W\) and arrows \(G/W → G/U\) and \(G/W → G/U^{\prime}\) that send
+  the coset \(W\) to \(p\) and to \(q\): take \(W = I_{p} ∩ I_{q}\).
+\end{itemize}
+
+So two arrows with the same codomain can be completed to a commutative
+square: they are surjective, so there are \(p\) and \(q\) with the same
+image, and we send \(W\) to \(p\) and to \(q\).
+
+\figVIIIsevenSquare
+
+So the atomic topology on \(S(G)\) exists
+(\xref{it-VIII-5.8}{Theorem 5.8}).
+
+\nexttarget{it-\bookid-7.7}\statement{Theorem 7.7}{}{Mac Lane and Moerdijk, Theorem III.9.2}{Let \(𝒰\) be a set of open subgroups of \(G\) such that every open
+subgroup contains a member of \(𝒰\). Then
+\(B(G) ≃ \operatorname{Sh}(S_{𝒰}(G))\), where \(S_{𝒰}(G)\) is the full
+subcategory of \(S(G)\) on the \(G/U\) with \(U ∈ 𝒰\), with the atomic
+topology.}
+
+\xref{it-VIII-7.9}{Theorem 7.9} below is the case where \(𝒰\) contains
+all open subgroups, with a full proof. The same proof gives
+\xref{it-VIII-7.7}{Theorem 7.7}: whenever it uses an open subgroup, such
+as \(I_{p} ∩ I_{q}\) or \(g^{-1}Ug\), replace it by a member of \(𝒰\)
+inside it, and restrict.
+
+\head{Epics are local surjections}
+
+We come back to an arbitrary site \((𝒞, J)\), and ask which arrows of
+sheaves are epic.
+
+\nexttarget{it-\bookid-7.8}\statement{Theorem 7.8}{Epics are local surjections}{Mac Lane and Moerdijk, Corollaries III.7.5, III.7.6 and III.7.7}{Call an arrow \(φ\;{:}\;P → Q\) of presheaves \emph{locally surjective}
+if for every \(y ∈ Q(C)\) the sieve \{\(f\;{:}\;y·f\) is in the image of
+\(φ\)\} covers \(C\).
+
+(a) For every arrow \(φ\) of presheaves, \(a(φ)\;{:}\;a(P) → a(Q)\) is
+epic in \(\operatorname{Sh}(𝒞, J)\) if and only if \(φ\) is locally
+surjective. In particular an arrow of sheaves is epic if and only if it
+is locally surjective.
+
+(b) A family of arrows \(f_{i}\;{:}\;C_{i} → C\) generates a covering
+sieve if and only if the induced arrow from the coproduct of the sheaves
+\(ay(C_{i})\) to \(ay(C)\) is epic.}
+
+A lift on a cover is enough, and in general no more can be had:
+
+\nopagebreak
+
+\figVIIIsevenRoot
+
+\emph{Proof.} Let \(η_{P}\;{:}\;P → a(P)\) and \(η_{Q}\;{:}\;Q → a(Q)\)
+be the units.
+
+(a) \emph{If.} Let \(α\), \(β\;{:}\;a(Q) → F\) be arrows to a sheaf with
+\(α ∘ a(φ) = β ∘ a(φ)\). Composing with \(η_{P}\) and using naturality,
+\(α ∘ η_{Q} ∘ φ = β ∘ η_{Q} ∘ φ\).
+
+Let \(α^{\prime} = α ∘ η_{Q}\) and \(β^{\prime} = β ∘ η_{Q}\), and
+\(y ∈ Q(C)\). For all \(f\) in the covering sieve of the definition,
+\(y·f = φ(x)\) for some \(x\), so
+\(α^{\prime}(y)·f = α^{\prime}(φ(x)) = β^{\prime}(φ(x)) = β^{\prime}(y)·f\).
+Since \(F\) is separated, \(α^{\prime}(y) = β^{\prime}(y)\). So
+\(α ∘ η_{Q} = β ∘ η_{Q}\), and \(α = β\) by the universal property of
+\(η_{Q}\).
+
+\emph{Only if.} Let \(A(C)\) be the set of \(y ∈ Q(C)\) such that
+\{\(f\;{:}\;y·f\) is in the image of \(φ\)\} covers \(C\). By stability
+\(A\) is a subpresheaf of \(Q\).
+
+Its character \(χ\;{:}\;Q → Ω\) in \(\operatorname{PSh}(𝒞)\) has closed
+values. Indeed, let \(χ(y) = \{f\;{:}\;y·f ∈ A\}\) cover \(g\). Then for
+all \(k\) in a covering sieve of \(\operatorname{dom}g\), \(y·gk\) is
+locally in the image of \(φ\). By transitivity \(y·g\) is locally in the
+image, so \(y·g ∈ A\) and \(g ∈ χ(y)\). So \(χ\) is an arrow
+\(Q → Ω_{J}\).
+
+Since \(Ω_{J}\) is a sheaf, \(χ = \tilde{χ} ∘ η_{Q}\) for an arrow
+\(\tilde{χ}\;{:}\;a(Q) → Ω_{J}\). The image of \(φ\) lies in \(A\), so
+\(χ ∘ φ\) has the constant value true. So
+\(\tilde{χ} ∘ a(φ) ∘ η_{P} = {\operatorname{true}} ∘ {!} ∘ η_{P}\), and
+\(\tilde{χ} ∘ a(φ) = {\operatorname{true}} ∘ {!}\). Now \(a(φ)\) is
+epic, so \(\tilde{χ} = {\operatorname{true}} ∘ {!}\). Then
+\(χ = {\operatorname{true}} ∘ {!}\), so \(A = Q\), and \(φ\) is locally
+surjective.
+
+\figVIIIsevenOnlyIf
+
+For an arrow of sheaves, \(a(φ) ≅ φ\).
+
+(b) The functor $a$ preserves coproducts, so the arrow in question is
+\(a(φ)\), where \(φ\) goes from the presheaf coproduct of the
+\(y(C_{i})\) to \(y(C)\) and sends \(h ∈ y(C_{i})(D)\) to \(f_{i}h\).
+Its image is the sieve \(S\) generated by the \(f_{i}\).
+
+By (a), \(a(φ)\) is epic if and only if \(f^{*}(S)\) covers
+\(\operatorname{dom}f\) for every \(f\) into \(C\). By stability this
+holds as soon as it holds for \(f = 1_{C}\), that is if and only if
+\(S\) covers \(C\). ∎
+
+So the topology \(J\) can be recovered from the topos
+\(\operatorname{Sh}(𝒞, J)\) together with the functor \(ay\).
+
+\head{Continuous \(G\)-sets are sheaves}
+
+\nexttarget{it-\bookid-7.9}\statement{Theorem 7.9}{Continuous \(G\)-sets are sheaves}{Mac Lane and Moerdijk, Theorem III.9.1}{Let \(G\) be a topological group. For \(X\) in \(B(G)\) let \(Φ(X)\) be
+the presheaf on \(S(G)\) that sends \(G/U\) to the set of arrows
+\(G/U → X\) in \(B(G)\), with restriction by composition. Then \(Φ\) is
+an equivalence \(B(G) ≃ \operatorname{Sh}(S(G))\), for the atomic
+topology on \(S(G)\).}
+
+\emph{Proof.} An arrow \(t\;{:}\;G/U → X\) is determined by
+\(x = t(U)\), which must be fixed by \(U\); so \(Φ(X)(G/U) ≅ X^{U}\),
+the set of elements of \(X\) fixed by every element of \(U\). Under this
+bijection, restriction along \(f\;{:}\;G/V → G/U\) with \(f(V) = Ua\) is
+\(x ↦ x·a\).
+
+\emph{\(Φ(X)\) is a sheaf.} We use \xref{it-VIII-6.5}{Lemma 6.5}. Let
+\(f\;{:}\;G/V → G/U\) in \(S(G)\), and let \(t\;{:}\;G/V → X\) satisfy
+\(t ∘ g = t ∘ h\) whenever \(f ∘ g = f ∘ h\). We must factor \(t\)
+through \(f\) in exactly one way. Since \(f\) is surjective, it is
+enough that \(f(p) = f(q)\) implies \(t(p) = t(q)\).
+
+Take \(W\) and arrows \(g\), \(h\;{:}\;G/W → G/V\) that send \(W\) to
+\(p\) and to \(q\). If \(f(p) = f(q)\), then \(f ∘ g = f ∘ h\), since
+both send \(W\) to the same element. So \(t ∘ g = t ∘ h\), and
+\(t(p) = t(q)\).
+
+\emph{\(Φ\) is full and faithful.} Let \(θ\;{:}\;Φ(X) → Φ(Y)\). For
+\(x ∈ X\) choose an open subgroup \(U ⊆ I_{x}\), let \(t\;{:}\;G/U → X\)
+be the arrow with \(t(U) = x\), and put \(s(x) = θ(t)(U) ∈ Y\). By
+naturality of \(θ\) along \(G/W → G/U\), \(W ↦ U\), for \(W ⊆ U\), this
+does not depend on \(U\).
+
+By naturality along the arrow \(r\;{:}\;G/g^{-1}Ug → G/U\) that sends
+the base coset to $Ug$, \(s(x·g) = s(x)·g\). So \(s\;{:}\;X → Y\) is in
+\(B(G)\), and \(θ(t) = s ∘ t\), because both send \(U\) to \(s(x)\). Any
+\(s\) with this property must satisfy \(s(x) = θ(t)(U)\), so \(s\) is
+unique.
+
+\emph{\(Φ\) is essentially surjective: the \(G\)-set.} Let \(F\) be a
+sheaf on \(S(G)\). Let \(X\) be the colimit of the sets \(F(G/U)\) over
+all open subgroups \(U\), ordered by reverse inclusion, along the
+restrictions of the arrows \(G/V → G/U\), \(V ↦ U\), for \(V ⊆ U\). This
+is a directed colimit.
+
+Write \([x, U]\) for the class of \(x ∈ F(G/U)\). For \(g ∈ G\) let
+\(r_{g}\;{:}\;G/g^{-1}Ug → G/U\) send the base coset to $Ug$, and put
+
+\display{[x,U]\cdot g \;=\; [\,x\cdot r_g,\ g^{-1}Ug\,].}
+
+This is well defined and an action, because the arrows \(r_{g}\) commute
+with the arrows \(V ↦ U\), and \(r_{g} ∘ r_{h}\) is the arrow
+\(r_{gh}\). If \(g ∈ U\), then \(g^{-1}Ug = U\) and \(r_{g}\) is the
+identity. So \(U\) fixes \([x, U]\), and \(X\) is continuous.
+
+\emph{The comparison.} Let \(α\;{:}\;F(G/U) → X^{U}\) send \(x\) to
+\([x, U]\). It is natural in \(G/U\): an arrow \(f\;{:}\;G/V → G/U\)
+with \(f(V) = Ua\) is the composite of $V \mapsto a^{-1}Ua$ and
+\(r_{a}\), so \([x·f, V] = [x·r_{a}, a^{-1}Ua] = [x, U]·a\). It is
+injective, because all restriction maps of \(F\) are injective
+(\xref{it-VIII-6.5}{Lemma 6.5}).
+
+\emph{\(α\) is surjective.} Let \([x, V] ∈ X\) be fixed by \(U\).
+Replacing \(V\) by \(V ∩ U\) we may assume \(V ⊆ U\). Let
+\(f\;{:}\;G/V → G/U\) be \(V ↦ U\). We check the hypothesis of
+\xref{it-VIII-6.5}{Lemma 6.5} for \(x ∈ F(G/V)\). Let \(g\),
+\(h\;{:}\;G/W → G/V\) with \(f ∘ g = f ∘ h\), and let \(g(W) = Va\),
+\(h(W) = Vb\). Then \(Ua = Ub\), so \(b = ua\) with \(u ∈ U\). By
+naturality of \(α\),
+
+\display{[x\cdot h,W]=[x,V]\cdot b=([x,V]\cdot u)\cdot a=[x,V]\cdot a=[x\cdot g,W].}
+
+Since \(α\) is injective, \(x·h = x·g\). So by
+\xref{it-VIII-6.5}{Lemma 6.5} there is \(y ∈ F(G/U)\) with \(y·f = x\),
+and \([y, U] = [x, V]\). So \(α\) is an isomorphism \(F ≅ Φ(X)\).
+
+A functor that is full, faithful and essentially surjective is an
+equivalence (\xref{it-V-3.7}{Book V, Proposition 3.7}). ∎
+
+\head{Example: the Schanuel topos}
+
+Let \(G = \operatorname{Aut}(ℕ)\) be the group of all bijections
+\(ℕ → ℕ\), with product \(στ = σ ∘ τ\). For a finite set \(K ⊆ ℕ\) let
+\(U(K)\) be the subgroup of the \(σ\) with \(σ(n) = n\) for all
+\(n ∈ K\). Call a subset of \(G\) open if with each \(σ\) it contains
+\(σU(K)\) for some finite \(K\). This makes \(G\) a topological group,
+and every open subgroup contains some \(U(K)\).
+
+\emph{Objects.} \mbox{A} \(G\)-set \(X\) is continuous if and only if
+every \(x ∈ X\) has a \emph{finite support}: a finite \(K\) such that
+every \(σ\) that fixes \(K\) pointwise fixes \(x\). Let \(G\) act on the
+right by \(n·σ = σ^{-1}(n)\).
+
+\begin{itemize}
+\tightlist
+\item
+  \(X = ℕ\) is continuous, and \(n\) has the support \(\{n\}\).
+\item
+  \(X =\) the set of finite subsets of \(ℕ\): the element \(K\) has the
+  support \(K\).
+\item
+  \(X =\) the set of pairs \((m, n)\) with \(m ≠ n\): the support is
+  \(\{m, n\}\).
+\item
+  \(X =\) the set of all subsets of \(ℕ\) is a \(G\)-set, but not a
+  continuous one.
+\end{itemize}
+
+The set \(E\) of even numbers has no finite support: for finite \(K\),
+choose an even \(m\) and an odd \(n\) outside \(K\). The bijection that
+exchanges \(m\) and \(n\) fixes \(K\) pointwise and moves \(E\).
+
+\figVIIIsevenSupport
+
+\emph{The site.} Take \(𝒰 = \{U(K)\}\) in
+\xref{it-VIII-7.7}{Theorem 7.7}. \xref{ex-VIII-7.13}{Exercise 7.13}
+shows that arrows \(G/U(K) → G/U(L)\) correspond to injections
+\(L → K\). So \(S_{𝒰}(G) ≃ \mathbf{I}^{\mathrm{op}}\), where
+\(\mathbf{I}\) is the category of finite subsets of \(ℕ\) and
+injections, and
+
+\display{B(\operatorname{Aut}\mathbb{N})\;\simeq\;\mathrm{Sh}(\mathbf{I}^{\mathrm{op}},\ \text{atomic})}
+
+(Mac Lane and Moerdijk, Corollary III.9.3).
+
+A sheaf \(F\) on \(\mathbf{I}^{\mathrm{op}}\) is a functor
+\(\mathbf{I} → \mathbf{Set}\), and \(F(K)\) is the set of elements with
+support \(K\). For \(X = ℕ\), \(F(K) = X^{U}(K) = K\). For finite
+subsets, \(F(K)\) is the set of subsets of \(K\): a finite \(L\) fixed
+by all of \(U(K)\) is contained in \(K\).
+
+\head{In practice: names in programming languages}
+
+The Schanuel topos is used in computer science under the name
+\emph{nominal sets} (M. Gabbay and A. Pitts; A. Pitts, \emph{Nominal
+Sets}, 2013). The elements of \(ℕ\) are variable names, and the support
+of a program, taken up to renaming of its bound variables, is its set of
+free names. ``\(n\) is fresh for \(x\)'' means that \(n\) is not in the
+support of \(x\). Renaming bound variables, which is a nuisance to treat
+formally, becomes the action of the group.
+
+\begin{mistakes}
+\mistake{Taking all sieves as truth values.}{In \(\operatorname{Sh}(𝒞, J)\) only the closed sieves are truth values;
+in \(\operatorname{PSh}(𝒞)\), where \(J\) is trivial, all sieves are
+closed.}
+\mistake{Asking an epic of sheaves to be surjective at each \(C\).}{Every element must lift on some cover. For the squaring map on
+continuous functions \(ℂ ∖ \{0\} → ℂ ∖ \{0\}\), the identity function
+has no global square root, but it has one locally.}
+\mistake{Taking the union of two subsheaves as their join.}{The union is only a subpresheaf; the join consists of the elements that
+are locally in the union.}
+\mistake{Reading \(X^{U}\) as an exponential.}{Here \(X^{U}\) is the set of elements of \(X\) that are fixed by the
+group \(U\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VIII-10}{Section 10} finds \(Ω_{J}\) again as
+\(\{p\;{:}\;j(p) = p\}\) for the Lawvere--Tierney topology \(j\) of
+\(J\). The covers in \xref{it-VIII-7.5}{Proposition 7.5} return as
+clauses of the Kripke--Joyal semantics (\xref{sec-VIII-14}{section 14}),
+and \xref{it-VIII-7.8}{Theorem 7.8} (b) is what makes geometric
+morphisms into \(\operatorname{Sh}(𝒞, J)\) correspond to functors that
+respect covers (\xref{sec-VIII-17}{section 17}).
+
+Toposes \(B(G)\) are studied again in \xref{sec-VIII-15}{section 15}.
+For the Galois group \(G\) of a separable closure of a field \(K\), with
+its profinite topology, \(B(G)\) is the étale topos of \(K\), so Galois
+theory is a part of topos theory (P. Johnstone, \emph{Topos Theory},
+chapter 8). O. Caramello's \emph{Topological Galois Theory}
+characterises the atomic sites that give toposes of the form \(B(G)\).
+
+\takeaway{In \(\operatorname{Sh}(𝒞, J)\) the truth values at \(C\) are the closed
+sieves, those that contain everything they cover. So every Grothendieck
+topos is a topos, its epics are the local surjections, and its subobject
+lattices are complete Heyting algebras with both quantifiers. Continuous
+actions of a topological group form such a topos, on the orbits \(G/U\)
+with the atomic topology.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-7.2}{7.2},
+\xref{ex-\bookid-7.5}{7.5}, \xref{ex-\bookid-7.10}{7.10},
+\xref{ex-\bookid-7.11}{7.11}, \xref{ex-\bookid-7.14}{7.14}.
+
+\exercise{7.1}{}{}{Show that \(t_{C}\) is closed, that \(f ∈ M\) if and only if \(M\)
+covers \(f\) when \(M\) is closed, and that a closed sieve on \(C\) that
+covers \(C\) is \(t_{C}\).}
+\exercise{7.2}{}{}{For the open cover topology on \(𝒪(X)\), show that the closed sieves on
+\(U\) are the sieves \({↓}W = \{V\;{:}\;V ⊆ W\}\) with \(W ⊆ U\) open.}
+\exercise{7.3}{}{}{Prove \xref{it-VIII-7.2}{Lemma 7.2}.}
+\exercise{7.4}{}{}{Describe the closed sieves for the trivial topology, and for the dense
+topology of \xref{sec-VIII-5}{section 5} (\(S\) covers \(C\) if every
+\(f\) into \(C\) has some \(g\) with \(fg ∈ S\)). For the poset
+\(0 < 1\) with the dense topology, list the closed sieves on 0 and on 1.}
+\exercise{7.5}{}{}{Prove \xref{it-VIII-7.5}{Proposition 7.5} (b), and describe the smallest
+subsheaf of \(E\).}
+\exercise{7.6}{}{}{Prove \xref{it-VIII-7.5}{Proposition 7.5} (c): the formula defines a
+subsheaf \(A ⇒ B\) of \(E\), and \(R ⊆ (A ⇒ B)\) if and only if
+\(R ∩ A ⊆ B\), for every subsheaf \(R\).}
+\exercise{7.7}{}{}{Let \(H\) be a complete Heyting algebra with the sup topology
+(\xref{sec-VIII-5}{section 5}: a sieve \(S\) on \(c\) covers if
+\(⋁S = c\)). Show that \(\operatorname{Sub}(1) ≅ H\) in
+\(\operatorname{Sh}(H)\).}
+\exercise{7.8}{}{}{Let \(G\) be a topological group and \(X\) a right \(G\)-set. Show that
+\(X\) is continuous if and only if every isotropy subgroup is open.}
+\exercise{7.9}{◆}{}{Prove the adjunctions \(∃_{φ} ⊣ φ^{-1} ⊣ ∀_{φ}\) of
+\xref{it-VIII-7.5}{Proposition 7.5}.}
+\exercise{7.10}{◆}{}{Let \(J\) be the dense topology on \(𝒞\). Show that \(B ∨ ¬B = E\) for
+every subsheaf \(B\) of a sheaf \(E\), so that
+\(\operatorname{Sh}(𝒞, J)\) is Boolean (cf. Mac Lane and Moerdijk,
+§III.8).}
+\exercise{7.11}{◆}{}{Let \(ℤ\) have the topology in which a set is open if it is a union of
+cosets of the subgroups \(nℤ\), \(n ≥ 1\). Show that a continuous
+\(ℤ\)-set is the same thing as a set \(X\) with a bijection
+\(s\;{:}\;X → X\) all of whose orbits are finite.}
+\exercise{7.12}{◆}{}{Let \(𝒞\) and \(J\) be arbitrary. Show that \(J\) is subcanonical if and
+only if, for every covering sieve \(S\) of every \(C\), \(C\) is the
+colimit in \(𝒞\), with the arrows of \(S\) as cocone, of the following
+diagram: it has the object \(\operatorname{dom}f\) for each \(f ∈ S\),
+and an arrow \(g\;{:}\;\operatorname{dom}(fg) → \operatorname{dom}f\)
+for each \(f ∈ S\) and each \(g\) composable with \(f\).}
+\exercise{7.13}{◆}{}{Let \(G = \operatorname{Aut}(ℕ)\) as in the Example. Show that arrows
+\(G/U(K) → G/U(L)\) correspond to injections \(L → K\), for finite
+\(K\), \(L ⊆ ℕ\), and that composition corresponds to composition in
+\(\mathbf{I}^{\mathrm{op}}\).}
+\exercise{7.14}{★}{}{Call \(φ\;{:}\;P → Q\) \emph{locally injective} if \(φ(x) = φ(y)\), for
+\(x\), \(y ∈ P(C)\), implies that \(x·f = y·f\) for all \(f\) in some
+covering sieve of \(C\). Show that \(a(φ)\) is monic if and only if
+\(φ\) is locally injective, and that \(a(φ)\) is an isomorphism if and
+only if \(φ\) is locally injective and locally surjective.}
+\exercise{7.15}{★}{}{Let \(\mathbf{I}\) be the category of finite subsets of \(ℕ\) and
+injections. Show that a functor \(F\;{:}\;\mathbf{I} → \mathbf{Set}\) is
+a sheaf for the atomic topology on \(\mathbf{I}^{\mathrm{op}}\) if and
+only if \(F\) sends every arrow to an injective function and preserves
+pullbacks (cf. Mac Lane and Moerdijk, ch. III, ex. 13).}
+
+\hinthead
+
+\hint{7.9}{Both formulas say ``make the obvious definition stable, then local''.
+For \(∀_{φ}\) use \xref{it-VIII-7.3}{Lemma 7.3} for \(A\).}
+\hint{7.10}{For \(x ∈ E(C)\), show that \{\(f\;{:}\;x·f ∈ B\) or \(x·f ∈ ¬B\)\} is
+dense.}
+\hint{7.11}{Which subgroups of \(ℤ\) are open? What does it mean that \(nℤ\) fixes
+\(x\)?}
+\hint{7.12}{Write the sheaf condition for \(y(B)\) and read it as a statement about
+maps out of \(C\).}
+\hint{7.13}{\(U(K) ⊆ α^{-1}U(L)α\) says that \(α^{-1}\) sends \(L\) into \(K\).}
+\hint{7.14}{Two facts: \(η(x) = η(y)\) in \(a(P)\) if and only if \(x\) and \(y\)
+agree on a cover, and every element of \(a(P)\) is locally of the form
+\(η(x)\).}
+\hint{7.15}{For ``if'', use the pushout of two copies of \(D\) along \(C\). For
+``only if'', let \(e ∈ F(E)\) come from \(A\) and from \(B\); join two
+injections that agree on \(A ∩ B\) by a chain of injections, each step
+agreeing on \(A\) or on \(B\).}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  A sieve that contains a covering sieve covers, and the intersection of
+  two covering sieves covers (\xref{sec-VIII-5}{section 5}).
+\item
+  \(P^{+}\) is separated, \(P^{+}\) is a sheaf if \(P\) is separated,
+  and \(P ↦ P^{++}\) is left adjoint to the inclusion of sheaves and
+  preserves finite limits (\xref{it-VIII-6.8}{Lemma 6.8} and
+  \xref{it-VIII-6.9}{Theorem 6.9}).
+\item
+  The exponential of a sheaf by a presheaf is a sheaf
+  (\xref{it-VIII-6.11}{Theorem 6.11}).
+\item
+  The closed sieves form a sheaf, and it classifies subsheaves
+  (\xref{it-VIII-7.4}{Theorem 7.4}).
+\item
+  An arrow \(φ\) of presheaves is locally surjective if and only if
+  \(a(φ)\) is epic (\xref{it-VIII-7.8}{Theorem 7.8}).
+\item
+  Every continuous \(G\)-set gives a sheaf on \(S(G)\), and every sheaf
+  for the atomic topology on \(S(G)\) comes from one
+  (\xref{it-VIII-7.9}{Theorem 7.9}).
+\end{enumerate}}

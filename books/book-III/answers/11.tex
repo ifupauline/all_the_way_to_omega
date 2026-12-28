@@ -1,0 +1,81 @@
+\answerhead{sec-\bookid-11}{11}{Duality}
+
+\answer{11.1}{}{\(φ_{1}(x, y) = x − y\) and \(φ_{2}(x, y) = y\). Check:
+\(φ_{1}(1, 0) = 1\), \(φ_{1}(1, 1) = 0\), \(φ_{2}(1, 0) = 0\),
+\(φ_{2}(1, 1) = 1\).}
+\answer{11.2}{}{By \xref{ex-III-7.11}{exercise 7.11},
+\(φ(x) = c_{1}x_{1} + \cdots + c_{n}x_{n}\) with \(c_{k} = φ(e_{k})\).
+The map
+\((c_{1}, \ldots, c_{n}) ↦ (x ↦ c_{1}x_{1} + \cdots + c_{n}x_{n})\) from
+\(𝐅^{n}\) to \((𝐅^{n})^{\prime}\) is linear. It is onto by what we just
+showed, and injective because the functional determines
+\(c_{k} = φ(e_{k})\). So it is an isomorphism. ∎}
+\answer{11.3}{}{\(φ_{0}(p) = p(0)\), \(φ_{1}(p) = p^{\prime}(0)\),
+\(φ_{2}(p) = p^{\prime\prime}(0)/2\). Each reads off one coefficient of
+\(p = a + bx + cx^{2}\): \(φ_{0}(p) = a\), \(φ_{1}(p) = b\),
+\(φ_{2}(p) = c\). In particular \(φ_{j}(x^{k})\) is 1 when \(j = k\) and
+0 otherwise.}
+\answer{11.4}{}{range \(φ\) is a subspace of the 1-dimensional space \(𝐅\), so it is
+\(\{0\}\) or \(𝐅\). In the first case \(φ = 0\); in the second \(φ\) is
+surjective. ∎}
+\answer{11.5}{}{Here \(φ_{1}(x, y) = x\) and \(φ_{2}(x, y) = y\).
+\(T^{\prime}(φ_{1}) = φ_{1} ∘ T\) is \((x, y) ↦ x + y\), which is
+\(φ_{1} + φ_{2}\). \(T^{\prime}(φ_{2}) = φ_{2} ∘ T\) is \((x, y) ↦ y\),
+which is \(φ_{2}\).}
+\answer{11.6}{}{For \(φ ∈ U^{\prime}\):
+\((ST)^{\prime}(φ) = φ ∘ (S ∘ T) = (φ ∘ S) ∘ T = T^{\prime}(φ ∘ S) = T^{\prime}(S^{\prime}(φ)) = (T^{\prime}S^{\prime})(φ)\).
+∎}
+\answer{11.7}{}{Every functional on \(ℝ^{3}\) is $\varphi(x, y, z) = ax + by + cz$, and
+it lies in \(U^{0}\) when \(φ(1, 1, 0) = a + b = 0\). A basis of
+\(U^{0}\): \((x, y, z) ↦ x − y\) and \((x, y, z) ↦ z\). The dimension is
+\(3 − 1 = 2\), as \xref{it-III-11.11}{Theorem 11.11} predicts.}
+\answer{11.8}{}{If \(φ ∈ W^{0}\), then \(φ\) vanishes on \(W\), hence on every element
+of \(U ⊆ W\), so \(φ ∈ U^{0}\). ∎}
+\answer{11.9}{}{If \(φ\) vanishes on \(U + W\), it vanishes on \(U ⊆ U + W\) and on
+\(W ⊆ U + W\). Conversely, if \(φ\) vanishes on \(U\) and on \(W\), then
+\(φ(u + w) = φ(u) + φ(w) = 0\) for every element \(u + w\) of \(U + W\).
+∎}
+\answer{11.10}{Passing from \(V\) to \(V^{\prime}\) is a known step, and passing from
+\(V^{\prime}\) to \(V^{\prime\prime}\) is the same step again. The
+double dual brings us back to \(V\).}{Let \(Ψ_{1}\), \(\ldots\), \(Ψ_{n}\) be the dual basis of \(φ_{1}\),
+\(\ldots\), \(φ_{n}\). It is a basis of \(V^{\prime\prime}\)
+(\xref{it-III-11.6}{Theorem 11.6}), with \(Ψ_{i}(φ_{j}) = 1\) if
+\(i = j\) and 0 otherwise. By \xref{it-III-11.16}{Theorem 11.16},
+evaluation gives an isomorphism from \(V\) to \(V^{\prime\prime}\): it
+sends \(v\) to the functional \(φ ↦ φ(v)\). Let \(v_{i}\) be the vector
+that it sends to \(Ψ_{i}\). Then \(v_{1}\), \(\ldots\), \(v_{n}\) is a
+basis of \(V\), because an isomorphism carries bases to bases.
+
+Moreover \(φ_{j}(v_{i}) = Ψ_{i}(φ_{j})\), which is 1 if \(i = j\) and 0
+otherwise. So \(φ_{1}\), \(\ldots\), \(φ_{n}\) is the dual basis of
+\(v_{1}\), \(\ldots\), \(v_{n}\). ∎}
+\answer{11.11}{}{\(D^{\prime}(φ)(x^{2}) = φ(D(x^{2})) = φ(2x) = 2\).}
+\answer{11.12}{}{By the fundamental theorem of linear maps for
+\(T^{\prime}\;{:}\;W^{\prime} → V^{\prime}\),
+\xref{it-III-11.3}{Theorem 11.3}, \xref{it-III-11.13}{Theorem 11.13} and
+\xref{it-III-11.11}{Theorem 11.11}:
+$\dim\operatorname{range}T' = \dim W' - \dim\operatorname{null}T' = \dim W - \dim(\operatorname{range}T)^0 = \dim W - (\dim W - \dim\operatorname{range}T) = \dim\operatorname{range}T$.
+∎}
+\answer{11.13}{}{By \xref{it-III-11.11}{Theorem 11.11},
+\(\operatorname{dim}U^{0} = \operatorname{dim}V − \operatorname{dim}U\).
+A subspace of \(V^{\prime}\) equals \(V^{\prime}\) exactly when its
+dimension is \(\operatorname{dim}V^{\prime} = \operatorname{dim}V\)
+(\xref{it-III-6.5}{Theorem 6.5}). So
+\(U^{0} = V^{\prime} ⟺ \operatorname{dim}U^{0} = \operatorname{dim}V ⟺ \operatorname{dim}U = 0 ⟺ U = \{0\}\).
+And
+\(U^{0} = \{0\} ⟺ \operatorname{dim}U^{0} = 0 ⟺ \operatorname{dim}U = \operatorname{dim}V ⟺ U = V\),
+again by \xref{it-III-6.5}{Theorem 6.5}. ∎}
+\answer{11.14}{}{The dual basis of \(2v_{1}\), \(v_{2}\) is \(φ_{1}/2\), \(φ_{2}\):
+\((φ_{1}/2)(2v_{1}) = 1\), \((φ_{1}/2)(v_{2}) = 0\),
+\(φ_{2}(2v_{1}) = 0\) and \(φ_{2}(v_{2}) = 1\). Doubling a basis vector
+halves its coordinate functional, and \(2φ_{1} ≠ φ_{1}/2\) because
+\(φ_{1} ≠ 0\).}
+\answer{11.15}{If \(φ ≠ 0\) and \(ψ = cφ\), then \(c\) must be \(ψ(u)/φ(u)\) for any
+\(u\) with \(φ(u) ≠ 0\). So fix such a \(u\), split every \(v\) into a
+part in null \(φ\) and a multiple of \(u\), and check the formula on
+each part.}{If \(φ = 0\), then null \(ψ ⊇ \operatorname{null}φ = V\), so
+\(ψ = 0 = 0 · φ\). Otherwise choose \(w\) with \(φ(w) ≠ 0\) and put
+\(u = w/φ(w)\), so that \(φ(u) = 1\), and let \(c = ψ(u)\). For every
+\(v\), \(φ(v − φ(v)u) = φ(v) − φ(v) = 0\), so
+\(v − φ(v)u ∈ \operatorname{null}φ ⊆ \operatorname{null}ψ\). Hence
+\(ψ(v) = φ(v)ψ(u) = cφ(v)\). ∎}

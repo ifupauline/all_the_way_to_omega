@@ -1,0 +1,263 @@
+\gdef\seclabel{Core}\sectionpage{15}{Limits in terms of representables and adjoints}{after Leinster, section 6.1\par\lab{You need} \xref{sec-V-4}{Sections 4} (adjunctions), \xref{sec-V-11}{11} (universal
+elements, adjoints via representables) and \xref{sec-V-12}{12} (limits)}
+
+\head{The question}
+
+So far, a limit was attached to one diagram at a time. What is ``taking
+the limit'', seen as one construction for all diagrams of the same
+shape?
+
+\head{The idea}
+
+This section ties together the three main ideas of the Book. A limit is
+a universal property (Part V); a universal property is a representation
+of a functor (Part IV); and when a construction can be done for all
+objects at once, it is an adjoint (Part II).
+
+The bridge is a new way to look at a cone. Pull its vertex apart, so
+that there is one copy of \(A\) above each object of the diagram:
+
+\nopagebreak
+
+\figVfifteenApart
+
+On the right, a cone is a map between two diagrams, and the upper one is
+constant. Taking limits is right adjoint to ``make a constant diagram'',
+and taking colimits is left adjoint to it.
+
+For products this reads: maps into \(X × Y\) are pairs of maps, so \(×\)
+is right adjoint to the diagonal \(A ↦ (A, A)\). For sums: maps out of
+\(X + Y\) are pairs of maps, so \(+\) is left adjoint to the diagonal.
+
+\head{The cones on a diagram}
+
+Let \(\mathbf{I}\) be a small category, \(𝒜\) a locally small category
+and \(D\;{:}\;\mathbf{I} → 𝒜\) a diagram. (Local smallness makes the
+cones with a given vertex a set.)
+
+\nexttarget{it-\bookid-15.1}\statement{Definition 15.1}{The presheaf of cones}{}{For an object \(A\), let \(\operatorname{Cone}(A, D)\) be the set of
+cones on \(D\) with vertex \(A\). A map \(f\;{:}\;A^{\prime} → A\) sends
+a cone \((f_{I})\) with vertex \(A\) to the cone \((f_{I} ∘ f)\) with
+vertex \(A^{\prime}\). This makes \(\operatorname{Cone}({−}, D)\) a
+presheaf on \(𝒜\):
+
+\nopagebreak
+
+\display{\mathrm{Cone}(-, D) : \mathcal{A}^{\mathrm{op}} \to \mathbf{Set}, \qquad A \mapsto \{\text{cones on } D \text{ with vertex } A\}}}
+
+\head{Constant diagrams}
+
+\nexttarget{it-\bookid-15.2}\statement{Definition 15.2}{Diagonal functor}{Leinster, section 6.1}{For an object \(A\) of \(𝒜\), \(ΔA\;{:}\;\mathbf{I} → 𝒜\) is the diagram
+with value \(A\) at every object and \(1_{A}\) at every map. A map
+\(a\;{:}\;A → B\) gives the natural transformation \(Δa\;{:}\;ΔA ⇒ ΔB\)
+with every component equal to \(a\). This defines the \emph{diagonal
+functor} \(Δ\;{:}\;𝒜 → [\mathbf{I}, 𝒜]\).}
+
+\xref{it-V-15.7}{Proposition 15.7} below shows that a cone with vertex
+\(A\) is exactly a natural transformation \(ΔA ⇒ D\), so that
+\(\operatorname{Cone}(A, D) ≅ [\mathbf{I}, 𝒜](ΔA, D)\), naturally in
+\(A\) and \(D\) (Leinster's equation (6.1)). This is the drawing above.
+
+\head{A limit is a representation}
+
+\nexttarget{it-\bookid-15.3}\statement{Proposition 15.3}{Limits are representations}{Leinster 6.1.1}{A limit of \(D\) is the same thing as a representation of
+\(\operatorname{Cone}({−}, D)\): a natural isomorphism
+\(𝒜(A, L) ≅ \operatorname{Cone}(A, D)\), whose universal element (the
+image of \(1_{L}\)) is the limit cone.}
+
+\emph{Proof.} By \xref{it-V-11.2}{Corollary 11.2}, a representation of
+\(\operatorname{Cone}({−}, D)\) is an object \(L\) with a universal
+element, a cone \((p_{I})\) with vertex \(L\) such that every cone with
+vertex \(A\) is \((p_{I} ∘ \bar{f})\) for exactly one
+\(\bar{f}\;{:}\;A → L\). That is the definition of a limit. ∎
+
+So what we know about representations applies to limits:
+
+\nopagebreak
+
+\nexttarget{it-\bookid-15.4}\statement{Corollary 15.4}{Uniqueness of limits}{Leinster 6.1.2}{Any two limits of \(D\) are isomorphic, by a unique isomorphism
+compatible with the limit cones (\xref{ex-V-15.6}{exercise 15.6}; a
+direct proof is \xref{ex-V-12.9}{exercise 12.9}).}
+
+\head{Maps between limits}
+
+A map between two diagrams induces a map between their limits.
+
+\nexttarget{it-\bookid-15.5}\statement{Lemma 15.5}{Maps between limits}{Leinster 6.1.3}{Let \(α\;{:}\;D ⇒ D^{\prime}\) be a natural transformation, and let
+\((L, p)\) and \((L^{\prime}, p^{\prime})\) be limits of \(D\) and
+\(D^{\prime}\). There is exactly one map lim \(α\;{:}\;L → L^{\prime}\)
+with \(p_{I}^{\prime} ∘ \operatorname{lim}α = α_{I} ∘ p_{I}\) for every
+\(I\).}
+
+\figVfifteenLimMap
+
+\emph{Proof.} The maps \(α_{I} ∘ p_{I}\) form a cone on \(D^{\prime}\),
+since
+\(D^{\prime}(u) ∘ α_{I} ∘ p_{I} = α_{J} ∘ D(u) ∘ p_{I} = α_{J} ∘ p_{J}\)
+by naturality of \(α\). Its unique factorisation through
+\((L^{\prime}, p^{\prime})\) is lim \(α\). ∎
+
+\head{Limits as an adjoint}
+
+\nexttarget{it-\bookid-15.6}\statement{Proposition 15.6}{Limits as a right adjoint}{Leinster 6.1.4}{If \(𝒜\) has all limits of shape \(\mathbf{I}\), then choosing a limit
+lim \(D\) for each \(D\) gives a functor lim : \([\mathbf{I}, 𝒜] → 𝒜\),
+and it is right adjoint to the diagonal \(Δ\). Dually, if \(𝒜\) has all
+colimits of shape \(\mathbf{I}\), they give a left adjoint
+\({\operatorname{colim}} ⊣ Δ\).
+
+\display{\mathrm{colim} \;\dashv\; \Delta \;\dashv\; \lim \qquad \mathcal{A}(A, \lim D) \cong [\mathbf{I}, \mathcal{A}](\Delta A, D)}}
+
+\figVfifteenTriple
+
+\head{Proof, step by step: limits are right adjoint to the diagonal (Proposition 15.6)}
+
+Assume \(𝒜\) has limits of shape \(\mathbf{I}\), and choose a limit lim
+\(D\) for every diagram \(D\).
+
+\begin{steps}
+\step{Replace maps of diagrams by cones.}{\xref{it-V-15.7}{Proposition 15.7}.}{For each \(D\), the functor \(A ↦ [\mathbf{I}, 𝒜](ΔA, D)\) is isomorphic
+to \(\operatorname{Cone}({−}, D)\).}
+\step{Replace cones by maps into the limit.}{This is what being a limit means, read as a representation.}{By \xref{it-V-15.3}{Proposition 15.3}, \(\operatorname{Cone}({−}, D)\)
+is represented by lim \(D\), so \(𝒜\)(\(A\), lim \(D\))
+\(≅ [\mathbf{I}, 𝒜](ΔA, D)\), naturally in \(A\).}
+\step{Put the diagrams together.}{``\(Δ\) has a right adjoint'' means exactly that each
+\([\mathbf{I}, 𝒜](Δ({−}), D)\) is representable; the representing
+objects then assemble into a functor, uniquely.}{So for each \(D\) the functor
+\([\mathbf{I}, 𝒜](Δ({−}), D)\;{:}\;𝒜^{\mathrm{op}} → \mathbf{Set}\) is
+representable. By the dual of \xref{it-V-11.6}{Theorem 11.6} (adjoints
+via representables), \(Δ\) has a right adjoint, which sends \(D\) to its
+representing object lim \(D\).}
+\step{What it does to maps.}{Both are the unique map compatible with the projections and the
+\(α_{I}\).}{Explicitly, the right adjoint sends \(α\;{:}\;D ⇒ D^{\prime}\) to the
+map lim \(α\) of \xref{it-V-15.5}{Lemma 15.5}. ∎}
+\end{steps}
+
+\head{Cones are natural transformations}
+
+Step 1 used the following fact, the formal version of the first drawing.
+
+\nexttarget{it-\bookid-15.7}\statement{Proposition 15.7}{Cones are natural transformations}{}{A cone on \(D\) with vertex \(A\) is exactly a natural transformation
+\(ΔA ⇒ D\). This identification
+\(\operatorname{Cone}(A, D) = [\mathbf{I}, 𝒜](ΔA, D)\) is natural in
+\(A\) and in \(D\).}
+
+\emph{Proof.} A natural transformation \(ΔA ⇒ D\) has one component
+\(f_{I}\;{:}\;A → D(I)\) for each object \(I\). Its naturality square
+for \(u\;{:}\;I → J\) reads \(D(u) ∘ f_{I} = f_{J} ∘ 1_{A}\), that is,
+\(D(u) ∘ f_{I} = f_{J}\): the cone condition.
+
+\figVfifteenSquare
+
+For naturality in \(A\), a map \(f\;{:}\;A^{\prime} → A\) acts on both
+sides by precomposition: on cones by \((f_{I}) ↦ (f_{I} ∘ f)\), and on
+transformations by composing with \(Δf\), whose components are all
+\(f\). For naturality in \(D\), a transformation
+\(α\;{:}\;D ⇒ D^{\prime}\) acts on both sides by
+\((f_{I}) ↦ (α_{I} ∘ f_{I})\). ∎
+
+\head{Example: products and sums}
+
+Let \(\mathbf{I}\) be the discrete category with two objects. Then
+\([\mathbf{I}, 𝒜] ≅ 𝒜 × 𝒜\) and \(Δ(A) = (A, A)\). If \(𝒜\) has binary
+products and sums, the two adjunctions read
+
+\display{\begin{aligned} \mathcal{A}(A, X \times Y) &\cong (\mathcal{A} \times \mathcal{A})((A, A), (X, Y)) \\ \mathcal{A}(X + Y, A) &\cong (\mathcal{A} \times \mathcal{A})((X, Y), (A, A)) \end{aligned}}
+
+So \(+ ⊣ Δ ⊣ ×\). In an ordered set with meets and joins of pairs, these
+say ``\(z ≤ x\) and \(z ≤ y\) if and only if \(z ≤ x ∧ y\)'' and
+``\(x ≤ z\) and \(y ≤ z\) if and only if \(x ∨ y ≤ z\)'', the defining
+properties of meet and join
+(\xref{it-IV-11.1}{Book IV, Definition 11.1}).
+
+\begin{mistakes}
+\mistake{Writing the adjunction the wrong way round.}{\(Δ ⊣ \operatorname{lim}\), because maps \emph{into} a limit are cones,
+that is, maps \(ΔA ⇒ D\) \emph{out of} a constant diagram.}
+\mistake{Treating lim as a functor before limits have been chosen.}{\(\lim D\) is defined only up to isomorphism; after a choice for each
+\(D\), \xref{it-V-15.5}{Lemma 15.5} makes lim a functor, and another
+choice gives an isomorphic functor.}
+\mistake{Thinking \(ΔA\) is a diagram with arbitrary maps.}{All its maps are identities.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Lawvere's great observation is that logic is made of adjoints too. For a
+function \(f\;{:}\;A → B\), the inverse image
+\(f^{-1}\;{:}\;𝒫(B) → 𝒫(A)\) has a left adjoint \(∃_{f}\), the direct
+image (``some preimage lies in \(U\)''), and a right adjoint \(∀_{f}\)
+(``all preimages lie in \(U\)'') (\xref{ex-V-15.15}{exercise 15.15}).
+
+\figVfifteenQuantifiers
+
+\xref{sec-V-18}{Section 18} does the same one level up: for a map \(f\)
+in a category with pullbacks, pulling back along \(f\) has a left
+adjoint \(Σ_{f}\), and in a locally cartesian closed category a right
+adjoint \(Π_{f}\). \xref{sec-VII-27}{Book VII, section 27}, shows that
+the quantifiers \(∃\) and \(∀\) of a topos arise in exactly this way, as
+the two adjoints of pulling back subobjects.
+
+\xref{sec-V-22}{Section 22} shows that lim and \(\operatorname{colim}\)
+themselves are Kan extensions along the functor
+\(\mathbf{I} \to \mathbf{1}\).
+
+\takeaway{A limit is a representation of the presheaf of cones. If \(𝒜\) has all
+limits of shape \(\mathbf{I}\), they form a functor right adjoint to the
+diagonal, and dually for colimits:
+\({\operatorname{colim}} ⊣ Δ ⊣ \operatorname{lim}\).}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-15.10}{15.10},
+\xref{ex-\bookid-15.11}{15.11}, \xref{ex-\bookid-15.12}{15.12},
+\xref{ex-\bookid-15.14}{15.14}, \xref{ex-\bookid-15.15}{15.15}.
+
+\exercise{15.1}{}{cf. Leinster, 6.1}{Describe \(\operatorname{Cone}(A, D)\) when \(\mathbf{I}\) is discrete
+with two objects.}
+\exercise{15.2}{}{}{Check that \(\operatorname{Cone}({−}, D)\) is a functor
+\(𝒜^{\mathrm{op}} → \mathbf{Set}\).}
+\exercise{15.3}{}{}{Prove the naturality statements of \xref{it-V-15.7}{Proposition 15.7} in
+detail.}
+\exercise{15.4}{}{cf. Leinster, 6.1}{Show that if \(𝒜\) has binary products, \(× \;{:}\;𝒜 × 𝒜 → 𝒜\) is right
+adjoint to the diagonal \(𝒜 → 𝒜 × 𝒜\).}
+\exercise{15.5}{}{}{Show that if \(𝒜\) has binary sums, \(+\) is left adjoint to the
+diagonal.}
+\exercise{15.6}{}{}{Deduce \xref{it-V-15.4}{Corollary 15.4} from
+\xref{it-V-15.3}{Proposition 15.3} and \xref{it-V-11.5}{Corollary 11.5}.}
+\exercise{15.7}{}{}{For \(\mathbf{I}\) the empty category, describe \([\mathbf{I}, 𝒜]\),
+\(Δ\) and the right adjoint of \(Δ\).}
+\exercise{15.8}{◆}{}{Show that \(𝒜\) has a terminal object if and only if the unique functor
+\(𝒜 → \mathbf{1}\) has a right adjoint.}
+\exercise{15.9}{}{}{In an ordered set \(P\) in which any two elements have a meet, interpret
+the adjunction \(Δ ⊣ ∧\) between \(P\) and \(P × P\).}
+\exercise{15.10}{◆}{cf. Leinster, 6.1}{For a group \(G\), seen as a one-object category, \([G, \mathbf{Set}]\)
+is the category of left \(G\)-sets. Show that the left adjoint of
+\(Δ\;{:}\;\mathbf{Set} → [G, \mathbf{Set}]\) sends a \(G\)-set to its
+set of orbits.}
+\exercise{15.11}{◆}{cf. Leinster, 6.1}{Show that the right adjoint of the same \(Δ\) sends a \(G\)-set \(X\) to
+its set of fixed points \{\(x ∈ X\;{:}\;gx = x\) for all \(g ∈ G\)\}.}
+\exercise{15.12}{}{}{Describe the presheaf that an equaliser of \(s\), \(t\;{:}\;X → Y\)
+represents.}
+\exercise{15.13}{◆}{}{Suppose that \(\mathbf{I}\) is non-empty and \emph{connected}: for any
+two objects \(I\) and \(J\) there is a chain \(I = I_{0}\), \(I_{1}\),
+\(\ldots\), \(I_{n} = J\) of objects in which each consecutive pair is
+joined by a map, in one direction or the other. Show that
+\(Δ\;{:}\;𝒜 → [\mathbf{I}, 𝒜]\) is full and faithful.}
+\exercise{15.14}{◆}{}{If \(\mathbf{I}\) has an initial object 0, show that \(D(0)\), with the
+maps \(D(u)\) for \(u\;{:}\;0 → I\), is a limit of \(D\).}
+\exercise{15.15}{★}{}{For a function \(f\;{:}\;A → B\), show that
+\(f^{-1}\;{:}\;𝒫(B) → 𝒫(A)\), with both power sets ordered by \(⊆\), has
+a left adjoint \(U ↦ f(U)\) and a right adjoint \(U ↦\) \{\(b ∈ B\) :
+every \(a\) with \(f(a) = b\) lies in \(U\)\}.}
+
+\hinthead
+
+\hint{15.8}{A right adjoint \(\mathbf{1} → 𝒜\) is an object \(T\) with \(𝒜(A, T)\)
+in bijection with a one-element set, naturally in \(A\).}
+\hint{15.10}{A \(G\)-map to a set with trivial action is constant on orbits.}
+\hint{15.11}{A \(G\)-map from a set with trivial action lands in the fixed points.}
+\hint{15.13}{A natural transformation \(ΔA ⇒ ΔB\) has equal components at the two
+ends of every map of \(\mathbf{I}\).}
+\hint{15.14}{Use the cone condition for the maps out of 0, and look at the component
+at 0.}
+\hint{15.15}{For an adjunction between ordered sets, show ``\(F(V) ⊆ U\) if and only
+if \(V ⊆ G(U)\)''. For the right adjoint, check both directions of
+\(f^{-1}(V) ⊆ U ⟺ V ⊆ R(U)\).}

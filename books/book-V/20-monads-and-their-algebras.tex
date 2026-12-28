@@ -1,0 +1,416 @@
+\gdef\seclabel{When needed}\sectionpage{20}{Monads and their algebras}{after Riehl, sections 5.1--5.2\par\lab{You need} \xref{sec-V-3}{Sections 3} (natural transformations), \xref{sec-V-4}{4}
+(adjunctions) and \xref{sec-V-5}{5} (units and counits)\par\lab{When needed:} for monads, before \xref{sec-VIII-8}{Book VIII, sections 8} and
+\xref{sec-VIII-11}{11}.}
+
+\head{The question}
+
+An adjunction has two sides. If we can see only one of them, how much of
+the other can we recover?
+
+\head{The idea}
+
+A monad is what remains of an adjunction when only one side is visible.
+From the free group adjunction, on \(\mathbf{Set}\) you see three
+things:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(T(A)\), the set of reduced words in the elements of \(A\) and their
+  inverses;
+\item
+  the inclusion of letters, \(A → T(A)\); and
+\item
+  ``multiply out a word of words'', \(T(T(A)) → T(A)\).
+\end{itemize}
+
+The groups themselves have disappeared, but they can be recovered: a
+group is a set with a way of evaluating words, compatible with those two
+maps. That is a \(T\)-algebra.
+
+\figVtwentyWords
+
+\head{Monads}
+
+For a functor \(T\;{:}\;𝒞 → 𝒞\) we write \emph{\(TA\)} for \(T(A)\) and
+\(T^{2}\) for \(T ∘ T\).
+
+\nexttarget{it-\bookid-20.1}\statement{Definition 20.1}{Monad}{Riehl 5.1.1}{A \emph{monad} on a category \(𝒞\) is a functor \(T\;{:}\;𝒞 → 𝒞\) with
+natural transformations \(η\;{:}\;1_{𝒞} ⇒ T\) (the \emph{unit}) and
+\(μ\;{:}\;T ∘ T ⇒ T\) (the \emph{multiplication}) such that, for every
+object \(A\),
+
+\display{\mu_A \circ T(\mu_A) = \mu_A \circ \mu_{TA}, \qquad \mu_A \circ \eta_{TA} = 1_{TA} = \mu_A \circ T(\eta_A)}}
+
+The first equation, between maps \(T(T(TA)) → TA\), is
+\emph{associativity}; the other two are the \emph{unit laws}.
+
+\figVtwentyMonadLaws
+
+Three examples on \(\mathbf{Set}\) and one on ordered sets (Riehl 5.1.4,
+5.1.5 and 5.1.7):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{The list monad.} \(T(A)\) is the set of finite lists
+  \((a_{1}, \ldots, a_{n})\) of elements of \(A\), \(n ≥ 0\); \(T(f)\)
+  applies \(f\) to each entry; \(η_{A}(a) = (a)\); and \(μ_{A}\)
+  concatenates a list of lists. It is the monad of the free monoid
+  adjunction (\xref{ex-V-20.3}{exercise 20.3}).
+\item
+  \emph{The power-set monad.} \(T(A) = 𝒫(A)\); \(T(f)\) is the direct
+  image \(U ↦ f(U)\); \(η_{A}(a) = \{a\}\); and \(μ_{A}(𝒮) = ⋃𝒮\) for a
+  set \(𝒮\) of subsets of \(A\).
+\item
+  \emph{The maybe monad.} \(T(A) = A + \{⊥\}\), \(A\) with one new point
+  \(⊥\); \(η_{A}\) is the inclusion, and
+  \(μ_{A}\;{:}\;A + \{⊥\} + \{⊥^{\prime}\} → A + \{⊥\}\) is the identity
+  on \(A\) and sends both new points to \(⊥\).
+\item
+  \emph{Closure operators.} A monad on a partially ordered set \(P\) is
+  a monotone map \(T\) with \(x ≤ T(x)\) and \(T(T(x)) = T(x)\)
+  (\xref{ex-V-20.5}{exercise 20.5}), such as the closure of subsets of a
+  space (\xref{sec-IV-4}{Book IV, section 4}).
+\end{itemize}
+
+\head{Every adjunction gives a monad}
+
+\nexttarget{it-\bookid-20.2}\statement{Proposition 20.2}{Monad of an adjunction}{Riehl 5.1.3}{Let \(F\;{:}\;𝒞 → 𝒟\) be left adjoint to \(G\;{:}\;𝒟 → 𝒞\), with unit
+\(η\) and counit \(ε\) (\xref{it-V-5.1}{Definition 5.1}). Then
+\(T = G ∘ F\), with the unit \(η\) and the multiplication
+\(μ_{A} = G(ε_{FA})\) : \emph{GFGF}\((A) → GF(A)\), is a monad on \(𝒞\)
+(\xref{ex-V-20.2}{exercise 20.2}).}
+
+For the free group adjunction, \(ε\) evaluates a word in the elements of
+a group. At the free group on \(A\), the elements are themselves words,
+and to evaluate a word of words is to multiply it out: that is
+\(μ_{A}\).
+
+\head{Algebras: a way to evaluate}
+
+\nexttarget{it-\bookid-20.3}\statement{Definition 20.3}{Algebra}{Riehl 5.2.4}{Let \(T\) be a monad on \(𝒞\). A \emph{\(T\)-algebra} is an object \(A\)
+with a map \(a\;{:}\;TA → A\), its \emph{structure map}, such that
+
+\display{a \circ \eta_A = 1_A, \qquad a \circ T(a) = a \circ \mu_A}}
+
+\figVtwentyAlgebraLaws
+
+The unit law says that a one-letter word evaluates to its letter;
+associativity says that evaluating the inner words first and then the
+outer word gives the same result as flattening first.
+
+A \emph{map of algebras} \(f\;{:}\;(A, a) → (B, b)\) is a map
+\(f\;{:}\;A → B\) with \(f ∘ a = b ∘ T(f)\). Algebras and their maps
+form the \emph{Eilenberg--Moore category} \(𝒞^{T}\), with the forgetful
+functor \(U^{T}\;{:}\;𝒞^{T} → 𝒞\), \((A, a) ↦ A\).
+
+For every \(A\), \((TA, μ_{A})\) is an algebra, the \emph{free algebra}
+on \(A\), and \(A ↦ (TA, μ_{A})\) is a functor
+\(F^{T}\;{:}\;𝒞 → 𝒞^{T}\), left adjoint to \(U^{T}\), whose monad is
+\(T\) again (\xref{it-V-20.8}{Proposition 20.8} below).
+
+\head{Functions with effects: the Kleisli category}
+
+Monads also describe computations with effects. A map \(A → TB\) is ``a
+function with an effect'':
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  for the maybe monad, a partial function (it may fail);
+\item
+  for lists, a function with several possible results;
+\item
+  for the power set, a relation.
+\end{itemize}
+
+The Kleisli category composes such functions, with \(μ\) flattening the
+nested effects.
+
+\nexttarget{it-\bookid-20.4}\statement{Definition 20.4}{Kleisli category}{Riehl 5.2.10}{The \emph{Kleisli category} \(Kl(T)\) has the objects of \(𝒞\), and a
+map from \(A\) to \(B\) in \(Kl(T)\) is a map \(f\;{:}\;A → TB\) of
+\(𝒞\). The identity of \(A\) is \(η_{A}\), and the composite of
+\(f\;{:}\;A → TB\) and \(g\;{:}\;B → \mathrm{TC}\) is
+
+\display{g \bullet f = \mu_C \circ T(g) \circ f : A \to TC}}
+
+\figVtwentyKleisli
+
+\nexttarget{it-\bookid-20.5}\statement{Proposition 20.5}{}{Riehl 5.2.12 and 5.2.14}{The functor \(𝒞 → Kl(T)\) that is the identity on objects and sends
+\(f\;{:}\;A → B\) to \(η_{B} ∘ f\) is left adjoint to the functor
+\(Kl(T) → 𝒞\) that sends \(A\) to \emph{\(TA\)} and \(g\;{:}\;A → TB\)
+to \(μ_{B} ∘ T(g)\), and the monad of this adjunction is \(T\).
+
+The functor \(Kl(T) → 𝒞^{T}\) that sends \(A\) to \((TA, μ_{A})\) and
+\(g\;{:}\;A → TB\) to \(μ_{B} ∘ T(g)\) is full and faithful
+(\xref{ex-V-20.15}{exercise 20.15}): up to equivalence, the Kleisli
+category is the full subcategory of \(𝒞^{T}\) formed by the free
+algebras.}
+
+Every adjunction gives a monad (\xref{it-V-20.2}{Proposition 20.2}), and
+every monad comes from two particular adjunctions: the one through
+\(Kl(T)\), which contains only the free algebras, and the one through
+\(𝒞^{T}\), which contains all algebras.
+
+\figVtwentyExtremes
+
+They are the smallest and the largest such adjunctions (Riehl 5.2.13);
+\xref{sec-V-21}{section 21} asks when a given adjunction is the largest
+one.
+
+\head{The algebras of lists and of subsets}
+
+\nexttarget{it-\bookid-20.6}\statement{Proposition 20.6}{}{Riehl 5.2.6}{The algebras of the list monad are the monoids. A monoid \(M\) gives the
+algebra \((M, a)\) with \(a(m_{1}, \ldots, m_{n}) = m_{1}\cdots m_{n}\),
+the empty list going to the identity; every algebra arises in this way
+from exactly one monoid; and the algebra maps are the monoid
+homomorphisms. So \(\mathbf{Set}^{T}\) is isomorphic to the category
+\(\mathbf{Mon}\) of monoids (\xref{ex-V-20.9}{exercise 20.9}).}
+
+A list is evaluated by multiplying it out. A set of elements has no
+order and no repetitions, so what can its value be? For the power-set
+monad, the answer is: its least upper bound.
+
+\nexttarget{it-\bookid-20.7}\statement{Proposition 20.7}{Algebras of the power-set monad}{}{Let \((A, a)\) be an algebra of the power-set monad. Then
+\(x ≤ y ⟺ a(\{x, y\}) = y\) is a partial order on \(A\) in which every
+subset \(S\) has a least upper bound, namely \(a(S)\).
+
+Conversely, a partially ordered set in which every subset \(S\) has a
+least upper bound \(⋁S\), a \emph{complete lattice}, is an algebra with
+\(a(S) = ⋁S\), and the two constructions are inverse. The algebra maps
+are the functions that preserve all least upper bounds. So
+\(\mathbf{Set}^{𝒫}\) is isomorphic to the category \(\mathbf{Sup}\) of
+complete lattices and sup-preserving maps.}
+
+\head{Proof, step by step: algebras of the power-set monad (Proposition 20.7)}
+
+Let \((A, a)\) be an algebra. Since \(𝒫(a)\) is the direct image and
+\(μ_{A}\) is the union, the two laws say: \(a(\{x\}) = x\) for every
+\(x\), and \(a(⋃𝒮) = a(\{a(S)\;{:}\;S ∈ 𝒮\})\) for every set \(𝒮\) of
+subsets of \(A\).
+
+\begin{steps}
+\step{Evaluate a part first.}{Take \(𝒮 = \{S, T\}\) and \(𝒮 = \{\{x\}, S\}\), and use
+\(a(\{x\}) = x\).}{In particular, \(a(S ∪ T) = a(\{a(S), a(T)\})\) and
+\(a(\{x\} ∪ S) = a(\{x, a(S)\})\).}
+\step{\(≤\) is a partial order.}{Step 1, used once in each direction.}{Reflexive: \(a(\{x, x\}) = a(\{x\}) = x\). Antisymmetric:
+\(a(\{x, y\}) = y\) and \(a(\{y, x\}) = x\) give \(x = y\). Transitive:
+if \(a(\{x, y\}) = y\) and \(a(\{y, z\}) = z\), then
+
+\display{\begin{aligned} a(\{x, z\}) &= a(\{x, a(\{y, z\})\}) = a(\{x, y, z\}) \\ &= a(\{a(\{x, y\}), z\}) = a(\{y, z\}) = z. \end{aligned}}}
+\step{\(a(S)\) is an upper bound of \(S\).}{Step 1 and \(\{s\} ∪ S = S\).}{For \(s ∈ S\), \(a(\{s, a(S)\}) = a(\{s\} ∪ S) = a(S)\), so
+\(s ≤ a(S)\).}
+\step{\(a(S)\) is the least upper bound.}{The associativity law for this family of subsets; it also works for
+\(S = ∅\), so \(a(∅)\) is the least element.}{Let \(u\) be an upper bound, so \(a(\{s, u\}) = u\) for every \(s ∈ S\).
+The set \(S ∪ \{u\}\) is the union of the sets \(\{s, u\}\), for
+\(s ∈ S\), and \(\{u\}\), so
+
+\display{\begin{aligned} a(\{a(S), u\}) &= a(S \cup \{u\}) \\ &= a(\{a(\{s, u\}) : s \in S\} \cup \{a(\{u\})\}) = a(\{u\}) = u, \end{aligned}}
+
+that is \(a(S) ≤ u\).}
+\step{From a complete lattice to an algebra, and back.}{}{Conversely, in a complete lattice \(a(S) = ⋁S\) satisfies the laws:
+\(⋁\{x\} = x\), and \(⋁(⋃𝒮) = ⋁\{⋁S\;{:}\;S ∈ 𝒮\}\), since both are the
+least element above every member of every \(S ∈ 𝒮\). The order is
+recovered, since \(⋁\{x, y\} = y\) exactly when \(x ≤ y\), and by steps
+3--4 the algebra structure is recovered from its order. So the two
+constructions are inverse.}
+\step{The algebra maps.}{\(𝒫(f)(S) = f(S)\), the direct image.}{Finally, \(f\;{:}\;A → B\) is an algebra map when \(f ∘ a = b ∘ 𝒫(f)\),
+that is \(f(⋁S) = ⋁f(S)\) for every \(S ⊆ A\). ∎}
+\end{steps}
+
+\head{Free algebras}
+
+A list is determined by its letters, and a map of algebras out of the
+free algebra \emph{\(TA\)} is determined by what it does to the letters,
+the elements of \(A\).
+
+\nexttarget{it-\bookid-20.8}\statement{Proposition 20.8}{Free algebras}{}{Let \(T\) be a monad on \(𝒞\). Then \((TA, μ_{A})\) is a \(T\)-algebra,
+\(F^{T}(A) = (TA, μ_{A})\) and \(F^{T}(f) = T(f)\) define a functor
+\(F^{T}\;{:}\;𝒞 → 𝒞^{T}\), and \(F^{T} ⊣ U^{T}\) with unit \(η\) (Riehl
+5.2.8 and 5.2.9). The counit at an algebra \((A, a)\) is \(a\) itself,
+and the monad of this adjunction is \(T\).}
+
+\figVtwentyFree
+
+\head{Proof of Proposition 20.8, step by step}
+
+\begin{steps}
+\step{Free algebras are algebras, and \(F^{T}\) is a functor.}{The last equation says that \(T(f)\) is a map of algebras.}{The laws for \((TA, μ_{A})\) are \(μ_{A} ∘ η_{TA} = 1\) and
+\(μ_{A} ∘ T(μ_{A}) = μ_{A} ∘ μ_{TA}\), which are monad laws, and
+\(T(f) ∘ μ_{A} = μ_{B} ∘ T(T(f))\) is naturality of \(μ\).}
+\step{Two assignments.}{The first restricts \(g\) to the letters; the second applies \(h\) to
+every letter and evaluates the result in \(B\).}{For an algebra \((B, b)\), send an algebra map
+\(g\;{:}\;(TA, μ_{A}) → (B, b)\) to \(g ∘ η_{A}\;{:}\;A → B\), and a map
+\(h\;{:}\;A → B\) to \(b ∘ T(h)\).}
+\step{\(b ∘ T(h)\) is a map of algebras.}{}{The latter is an algebra map:
+
+\display{\begin{aligned} b \circ T(h) \circ \mu_A &= b \circ \mu_B \circ T(T(h)) \\ &= b \circ T(b) \circ T(T(h)) = b \circ T(b \circ T(h)), \end{aligned}}
+
+by naturality of \(μ\) and associativity of \(b\).}
+\step{From \(h\) to \(g\) and back.}{}{The two assignments are inverse:
+\(b ∘ T(h) ∘ η_{A} = b ∘ η_{B} ∘ h = h\) by naturality of \(η\) and the
+unit law of \(b\).}
+\step{From \(g\) to \(h\) and back.}{}{And
+\(b ∘ T(g ∘ η_{A}) = b ∘ T(g) ∘ T(η_{A}) = g ∘ μ_{A} ∘ T(η_{A}) = g\),
+since \(g\) is an algebra map and by the unit law of \(T\).}
+\step{The adjunction.}{The transpose of the identity of \((TA, μ_{A})\) is \(1 ∘ η_{A}\).}{The bijection is natural in \(A\) and in \((B, b)\), because it is given
+by composition. So \(F^{T} ⊣ U^{T}\), and the unit, the transpose of
+\(1_{FA}\), is \(η\).}
+\step{The counit and the monad.}{}{The counit at \((B, b)\) is the transpose of \(1_{B}\), which is
+\(b ∘ T(1_{B}) = b\). Hence \(U^{T}\,F^{T} = T\), and the multiplication
+of \xref{it-V-20.2}{Proposition 20.2} is \(U^{T}\) applied to the counit
+at \((TA, μ_{A})\), which is \(μ_{A}\). ∎}
+\end{steps}
+
+\head{Example: the maybe monad, from start to finish}
+
+Let \(T(A) = A + \{⊥\}\). An algebra is a map \(a\;{:}\;A + \{⊥\} → A\)
+with \(a ∘ η_{A} = 1_{A}\), so \(a(x) = x\) for \(x ∈ A\), and \(a\) is
+determined by the point \(a_{0} = a(⊥)\) of \(A\) (so \(A\) is
+non-empty). Associativity then holds automatically: \(T(a)\) is \(a\) on
+\(A + \{⊥\}\) and sends the newer point \(⊥^{\prime}\) to \(⊥\), so both
+\(a ∘ T(a)\) and \(a ∘ μ_{A}\) send \(x ∈ A\) to \(x\) and both \(⊥\)
+and \(⊥^{\prime}\) to \(a_{0}\).
+
+A map of algebras \(f\;{:}\;(A, a_{0}) → (B, b_{0})\) satisfies
+\(f ∘ a = b ∘ T(f)\), which at \(⊥\) says \(f(a_{0}) = b_{0}\). So
+\(\mathbf{Set}^{T}\) is the category of pointed sets.
+
+In the Kleisli category, a map from \(A\) to \(B\) is a function
+\(f\;{:}\;A → B + \{⊥\}\), that is a \emph{partial function} from \(A\)
+to \(B\), undefined where \(f(x) = ⊥\). The composite
+\(g\,•\,f = μ_{C} ∘ T(g) ∘ f\) is defined at \(x\) exactly when \(f(x)\)
+is defined and \(g\) is defined at \(f(x)\): the usual composite of
+partial functions.
+
+\figVtwentyPartial
+
+Here every algebra is free, since \((B, b_{0}) ≅ (C + \{⊥\}, ⊥)\) with
+\(C = B ∖ \{b_{0}\}\); so pointed sets and partial functions are
+equivalent categories (Riehl 5.3.2).
+
+\head{In practice: monads in functional programming}
+
+In the language Haskell, a type constructor such as \texttt{Maybe} (a
+value of type \texttt{Maybe\ a} is \texttt{Just\ x} or \texttt{Nothing})
+or the list type is a functor, \texttt{fmap} applying a function inside.
+Its monad structure is given by two functions:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{return}, which is \(η\) (\texttt{return\ x} is
+  \texttt{Just\ x}, or the one-element list), and
+\item
+  \texttt{join}, which is \(μ\) (\texttt{join\ (Just\ (Just\ x))} is
+  \texttt{Just\ x}, and \texttt{join\ (Just\ Nothing)} and
+  \texttt{join\ Nothing} are \texttt{Nothing}; for lists, \texttt{join}
+  is \texttt{concat}).
+\end{itemize}
+
+Programs are usually written with ``bind'',
+\texttt{m\ \textgreater{}\textgreater{}=\ k\ =\ join\ (fmap\ k\ m)},
+which is Kleisli composition in disguise: a function
+\texttt{a\ -\textgreater{}\ Maybe\ b} is a partial function, and the
+operator \texttt{\textgreater{}=\textgreater{}} composes such functions
+as in \xref{it-V-20.4}{Definition 20.4}.
+
+Two honest caveats: Haskell does not check the monad laws, which the
+programmer must ensure, and its types and functions form a category only
+if one ignores programs that never terminate.
+
+\begin{mistakes}
+\mistake{Taking any map \(TA → A\) as an algebra.}{Both laws must hold; for the list monad, the map that sends every list
+to a fixed element \(m_{0}\) fails the unit law unless
+\(A = \{m_{0}\}\).}
+\mistake{Using inverse images for the power-set monad.}{\(T(f)\) is the direct image \(U ↦ f(U)\); inverse images belong to the
+contravariant power set of \xref{sec-V-21}{section 21}.}
+\mistake{Writing associativity as \(μ_{A} ∘ T(μ_{A}) = μ_{A} ∘ μ_{A}\).}{The second map is \(μ_{TA}\;{:}\;T(T(TA)) → T(TA)\); check the domains.}
+\mistake{Thinking every algebra is free.}{Free algebras are the \((TA, μ_{A})\); for the power-set monad, the
+three-element chain is an algebra but not a free one
+(\xref{ex-V-20.13}{exercise 20.13}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+In Book VIII, a Lawvere--Tierney topology is a map \(j\;{:}\;Ω → Ω\)
+with \(j ∘ j = j\), \(j ∘ {\operatorname{true}} = \operatorname{true}\)
+and \(j\) compatible with \(∧\): an ``internal'' closure operator on
+truth values, like the monads on ordered sets above. The sheaves for
+\(j\) form a full subcategory with a left adjoint, sheafification, and
+so they are the algebras of an idempotent monad
+(\xref{ex-V-20.14}{exercises 20.14} and \xref{ex-V-21.15}{21.15}). The
+double power-set monad \(A ↦ 𝒫(𝒫(A))\), which comes from the
+contravariant power set (\xref{sec-V-21}{section 21}), is the monad that
+Book VIII uses to build colimits in a topos.
+
+\takeaway{A monad \((T, η, μ)\) is the trace of an adjunction on one category. Its
+algebras recover the structures (monoids, complete lattices, pointed
+sets), and its Kleisli maps \(A → TB\) are ``functions with effects''.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-20.2}{20.2},
+\xref{ex-\bookid-20.5}{20.5}, \xref{ex-\bookid-20.10}{20.10},
+\xref{ex-\bookid-20.11}{20.11}, \xref{ex-\bookid-20.13}{20.13}.
+
+\exercise{20.1}{}{cf. Riehl 5.1.4}{Check the unit laws and associativity for the maybe monad.}
+\exercise{20.2}{◆}{}{Prove \xref{it-V-20.2}{Proposition 20.2}.}
+\exercise{20.3}{}{}{Show that the list monad is the monad of the free monoid adjunction: the
+free monoid on \(A\) is the set of lists with concatenation, and
+\(G(ε_{FA})\) is the concatenation of a list of lists.}
+\exercise{20.4}{}{cf. Riehl 5.1.5}{Show that the power-set functor, with \(η_{A}(a) = \{a\}\) and
+\(μ_{A}(𝒮) = ⋃𝒮\), is a monad; check in particular that \(μ\) is
+natural.}
+\exercise{20.5}{}{cf. Riehl 5.1.7 and 5.2.6}{Let \(P\) be a partially ordered set. Show that a monad on \(P\) is a
+monotone map \(T\) with \(x ≤ T(x)\) and \(T(T(x)) = T(x)\), and that
+its algebras are the \(x\) with \(T(x) = x\). What are the algebras of
+the closure monad on the subsets of a space?}
+\exercise{20.6}{}{}{Show that \((TA, μ_{A})\) is a \(T\)-algebra and that
+\(T(f)\;{:}\;(TA, μ_{A}) → (TB, μ_{B})\) is a map of algebras.}
+\exercise{20.7}{}{}{Show that for any algebra \((A, a)\), the structure map \(a\) is a map
+of algebras \((TA, μ_{A}) → (A, a)\).}
+\exercise{20.8}{◆}{cf. Riehl, 5.2, ex. 5.2.iv}{Check that the Kleisli category is a category.}
+\exercise{20.9}{◆}{cf. Riehl 5.2.6}{Prove \xref{it-V-20.6}{Proposition 20.6}.}
+\exercise{20.10}{}{}{Describe the Kleisli category of the power-set monad.}
+\exercise{20.11}{◆}{cf. Riehl 5.1.5}{For a monoid \(M\), show that \(A ↦ M × A\), with \(η_{A}(a) = (e, a)\)
+and \(μ_{A}(m, n, a) = (mn, a)\), is a monad on \(\mathbf{Set}\), and
+that its algebras are the left \(M\)-sets.}
+\exercise{20.12}{◆}{}{Show that the maybe monad is the monad of the free--forgetful adjunction
+between \(\mathbf{Set}\) and the category of pointed sets.}
+\exercise{20.13}{◆}{}{Show that the free algebra on \(A\) for the power-set monad is the
+complete lattice \((𝒫(A), ⊆ )\), and that the chain \(0 < 1 < 2\) is an
+algebra that is not free.}
+\exercise{20.14}{★}{cf. Riehl 5.3.3}{Let \(T\) be a monad whose multiplication \(μ\) is a natural
+isomorphism. Show that an object \(A\) has a \(T\)-algebra structure if
+and only if \(η_{A}\) is an isomorphism, and that the structure is then
+\(η_{A}^{-1}\).}
+\exercise{20.15}{★}{cf. Riehl 5.2.14}{Prove the last claim of \xref{it-V-20.5}{Proposition 20.5}: maps
+\(A → TB\) correspond bijectively to algebra maps
+\((TA, μ_{A}) → (TB, μ_{B})\), compatibly with Kleisli composition and
+identities, so that \(Kl(T) → 𝒞^{T}\) is a full and faithful functor.}
+
+\hinthead
+
+\hint{20.2}{The unit laws are the triangle identities of \xref{it-V-5.3}{Lemma 5.3};
+associativity is naturality of \(ε\) at the map \(ε_{FA}\).}
+\hint{20.8}{For associativity, use naturality of \(μ\) and then associativity of
+\(μ\).}
+\hint{20.9}{Put \(e = a\)(()) and \(x · y = a((x, y))\), and use the associativity
+law on lists of lists such as \(((x, y), (z))\).}
+\hint{20.11}{Write the structure map as \((m, a) ↦ m · a\).}
+\hint{20.12}{The free pointed set on \(A\) is \(A + \{⊥\}\), with the point \(⊥\).}
+\hint{20.13}{Count elements.}
+\hint{20.14}{First show that \(η_{TA} = T(η_{A})\); then compute \(η_{A} ∘ a\) using
+naturality of \(η\).}
+\hint{20.15}{Use the bijection of \xref{it-V-20.8}{Proposition 20.8} with
+\((B, b) = (TB, μ_{B})\).}

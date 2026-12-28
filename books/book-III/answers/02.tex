@@ -1,0 +1,82 @@
+\answerhead{sec-\bookid-2}{2}{The definition of vector space}
+
+\answer{2.1}{}{\(({−}v) + v = v + ({−}v) = 0\), so \(v\) is an additive inverse of
+\({−}v\). By uniqueness (\xref{it-III-2.4}{Proposition 2.4}),
+\({−}({−}v) = v\). ∎}
+\answer{2.2}{}{Suppose \(a ≠ 0\). Then \(v = 1v = ((1/a)a)v = (1/a)(av) = (1/a)0 = 0\),
+by \xref{it-III-2.5}{Theorem 2.5}. ∎}
+\answer{2.3}{}{\(x = (1/3)(w − v)\) works: \(v + 3x = v + (w − v) = w\). If also
+\(v + 3x^{\prime} = w\), then \(v + 3x = v + 3x^{\prime}\); adding
+\({−}v\) gives \(3x = 3x^{\prime}\), and multiplying by \(1/3\) gives
+\(x = x^{\prime}\). ∎}
+\answer{2.4}{}{The existence of an additive identity: the empty set has no element at
+all. (The inverse axiom ``for every \(v\) there is \(w\ldots\)'' holds
+trivially, because there is no \(v\).)}
+\answer{2.5}{}{All axioms hold except \(1v = v\). The addition axioms are untouched.
+\((ab)(x, y) = (abx, 0) = a(bx, 0) = a(b(x, y))\);
+\(a((x, y) + (x^{\prime}, y^{\prime})) = (ax + ax^{\prime}, 0) = a(x, y) + a(x^{\prime}, y^{\prime})\);
+\((a + b)(x, y) = ((a + b)x, 0) = (ax, 0) + (bx, 0)\). But
+\(1(0, 1) = (0, 0) ≠ (0, 1)\).}
+\answer{2.6}{}{\(xy\) and \(x^{a}\) are again positive, so the operations are defined.
+The zero vector is 1 \((x ⊕ 1 = x)\), and the inverse of \(x\) is
+\(1/x\). The remaining axioms are laws of exponents: \(xy = yx\),
+\((xy)z = x(yz)\), \(x^{ab} = (x^{b})^{a}\), \(x^{1} = x\),
+\((xy)^{a} = x^{a}y^{a}\) and \(x^{a+b} = x^{a}x^{b}\). (The map
+\(x ↦ \operatorname{ln}x\) turns this space into \(ℝ\) with its usual
+operations.)}
+\answer{2.7}{}{\(a(v − w) = a(v + ({−}1)w) = av + a(({−}1)w) = av + ({−}1)(aw) = av − aw\),
+using \xref{it-III-2.2}{Definition 2.2} and
+\xref{it-III-2.5}{Theorem 2.5}. ∎}
+\answer{2.8}{}{\(f ↦ (f(1), f(2), f(3))\) is a bijection from \(𝐅^{S}\) to \(𝐅^{3}\),
+with inverse sending \((x_{1}, x_{2}, x_{3})\) to the function
+\(k ↦ x_{k}\). It respects both operations: \(f + g\) goes to
+\((f(1) + g(1), \ldots)\) and \(λf\) to \((λf(1), \ldots)\).}
+\answer{2.9}{}{\(v + v = 1v + 1v = (1 + 1)v = 2v\), so \(2v = 0\), and \(v = 0\) by
+\xref{ex-III-2.2}{exercise 2.2} because \(2 ≠ 0\). ∎}
+\answer{2.10}{}{Use the same addition, and scalar multiplication only by real numbers.
+Each axiom for real scalars is a special case of the axiom for complex
+scalars, so it still holds. ∎
+
+Second question: no. The product \(i · 1 = i\) is not in \(ℝ\), so
+ordinary multiplication does not give a scalar multiplication
+\(ℂ × ℝ → ℝ\).}
+\answer{2.11}{}{Yes: with \(0 + 0 = 0\) and $a0 = 0$, every axiom says \(0 = 0\).}
+\answer{2.12}{}{Define \((f + g)(s) = f(s) + g(s)\) and \((af)(s) = af(s)\). The zero is
+the constant function \(s ↦ 0\), and \({−}f\) is \(s ↦ {−}f(s)\). Each
+axiom holds at every \(s\) because it holds in \(V\), and two functions
+that agree at every \(s\) are equal. ∎}
+\answer{2.13}{}{If \(av = bv\), then \((a − b)v = av − bv = 0\)
+(\xref{it-III-2.2}{Definition 2.2} and \xref{it-III-2.5}{Theorem 2.5}),
+and since \(v ≠ 0\), \xref{ex-III-2.2}{exercise 2.2} gives
+\(a − b = 0\). Now if \(V ≠ \{0\}\), pick \(v ≠ 0\): the vectors $av$,
+one for each of the infinitely many \(a ∈ 𝐅\), are all different. ∎}
+\answer{2.14}{}{Call the set \(R\). If \(x\) and \(y\) satisfy the recurrence, then
+\(x_{n+2} + y_{n+2} = (x_{n+1} + y_{n+1}) + (x_{n} + y_{n})\) and
+\(ax_{n+2} = ax_{n+1} + ax_{n}\), so \(x + y\) and $ax$ are in \(R\):
+the operations of \(ℝ^{∞}\) are operations on \(R\). The zero sequence
+is in \(R\), and so is \({−}x = ({−}1)x\). The other axioms hold in
+\(R\) because they hold in \(ℝ^{∞}\). ∎
+
+(\xref{sec-III-3}{Section 3} turns this argument into a general test,
+\xref{it-III-3.2}{Theorem 3.2}.)}
+\answer{2.15}{The only axioms that can produce two different orders of the same
+vectors are the two distributive laws, so expand something with both.
+\((1 + 1)(v + w)\) is the simplest expression where both apply.}{Write \(u + v + w\) for \((u + v) + w\); associativity makes brackets
+unnecessary. First, three facts proved without commutativity.
+
+(i) \(0x = 0\): from \(0x = 0x + 0x\), add on the right a vector \(y\)
+with \(0x + y = 0\).
+
+(ii) \(({−}1)x + x = ({−}1)x + 1x = ({−}1 + 1)x = 0x = 0\), so
+\(({−}1)x\) is also an inverse on the left.
+
+(iii) \(0 + x = 0x + 1x = (0 + 1)x = 1x = x\), so 0 is also an identity
+on the left.
+
+Now expand \((1 + 1)(v + w)\) in two ways:
+\((1 + 1)v + (1 + 1)w = v + v + w + w\), and
+\(1(v + w) + 1(v + w) = v + w + v + w\). So
+\(v + v + w + w = v + w + v + w\). Add \(({−}1)v\) on the left of both
+sides and use (ii) and (iii): \(v + w + w = w + v + w\).
+
+Add on the right a vector \(q\) with \(w + q = 0\): \(v + w = w + v\). ∎}

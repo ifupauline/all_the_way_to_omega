@@ -1,0 +1,29 @@
+% Section I.18
+\newcommand{\figIeighteenPieces}{\drawing{\begin{tikzpicture}[x=1cm,y=.8cm,every node/.append style={font=\small}]
+\fill[bg] (0,0) rectangle (7.2,2.3); \fill[ac!10] (2.4,0) rectangle (4.8,2.3); \draw[gr!70,line width=.7pt] (0,0) rectangle (7.2,2.3) (2.4,0) -- (2.4,2.3) (4.8,0) -- (4.8,2.3);
+\foreach \x/\y/\t in {.5/1.8/0,1.5/1.2/3,.75/.5/6,2.95/1.75/1,4/1.15/4,3.1/.5/7,5.4/1.8/2,6.4/1.2/5,5.6/.5/8} {\node[pt] at (\x,\y) {}; \node[right=1pt] at (\x,\y) {$\t$};}
+\foreach \x/\t in {1.2/0,3.6/1,6/2} {\draw[act] (\x,-.12) -- (\x,-.9); \node[hot] at (\x,-1.12) {}; \node[right=2pt,text=ac] at (\x,-1.12) {$[\t]$};}
+\node[left=4pt] at (0,1.15) {$0, \dots, 8$}; \node[left=4pt] at (0,-1.12) {the classes};
+\end{tikzpicture}}{\lab{Each piece becomes one point.} Two numbers are in the same piece when they leave the same remainder on division by $3$. The pieces do not overlap and nothing is left out.}}
+
+\newcommand{\figIeighteenRules}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\small}]
+\node[pt] (a) at (0,0) {}; \node[anchor=base] at (0,0-.42) {$a$}; \draw[go,dashed,shorten <=2pt,shorten >=2pt] (a) .. controls (-.95,1.15) and (.95,1.15) .. (a); \node at (0,-.85) {reflexive};
+\begin{scope}[shift={(3.3,0)}]
+\node[pt] (a) at (0,0) {}; \node[anchor=base] at (0,0-.42) {$a$}; \node[pt] (b) at (1.8,0) {}; \node[anchor=base] at (1.8,0-.42) {$b$};
+\draw[act,shorten <=2pt,shorten >=2pt] (a) to[bend left=30] (b); \draw[go,dashed,shorten <=2pt,shorten >=2pt] (b) to[bend left=30] (a); \node at (.9,-.85) {symmetric};
+\end{scope}
+\begin{scope}[shift={(7.6,0)}]
+\node[pt] (a) at (0,0) {}; \node[anchor=base] at (0,0-.42) {$a$}; \node[pt,label=above:$b$] (b) at (1.1,.8) {}; \node[pt] (c) at (2.2,0) {}; \node[anchor=base] at (2.2,0-.42) {$c$};
+\draw[act,shorten <=2pt,shorten >=2pt] (a) -- (b); \draw[act,shorten <=2pt,shorten >=2pt] (b) -- (c); \draw[go,dashed,shorten <=2pt,shorten >=2pt] (a) -- (c); \node at (1.1,-.85) {transitive};
+\end{scope}
+\end{tikzpicture}}{\lab{Which arrows must be there.} An arrow from $a$ to $b$ means $a\,R\,b$. When the solid arrows are there, the dashed one must be there too; the loop on the left must always be there.}}
+
+\newcommand{\figIeighteenTwoAnswers}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\small}]
+\draw[blob] (0,0) ellipse (.95 and 1.25); \node[pt,label=left:$0$] (p) at (0,.55) {}; \node[pt,label=left:$8$] (q) at (0,-.55) {}; \node at (0,-1.65) {one class of $\mathbb Z_8$: $[0] = [8]$};
+\draw[blob] (5.4,.72) ellipse (1.1 and .5); \draw[blob] (5.4,-.72) ellipse (1.1 and .5);
+\node[pt,label=right:$0$] (r) at (5.1,.72) {}; \node[hot,label=right:$16$] (s) at (5.1,-.72) {};
+\draw[act,shorten <=2pt,shorten >=2pt] (p) -- node[above,text=black] {$x \mapsto 2x$} (r); \draw[go,shorten <=2pt,shorten >=2pt] (q) -- node[below,text=black] {$x \mapsto 2x$} (s);
+\node[right] at (6.6,.72) {$[0]$ in $\mathbb Z_6$}; \node[right] at (6.6,-.72) {$[16] = [4]$ in $\mathbb Z_6$};
+\end{tikzpicture}}{\lab{One question, two answers.} The rule $[x] \mapsto [2x]$ from $\mathbb Z_8$ to $\mathbb Z_6$ fails: $0$ and $8$ are in the same class, but they are sent to different classes.}}
+
+\newcommand{\figIeighteenFactor}{\drawing{\begin{tikzcd}[ampersand replacement=\&,row sep=1.1cm,column sep=1.6cm] A \arrow[r,"f"] \arrow[d,"q"'] \& B \\ A/R \arrow[ur,dashed,"g"'] \& \end{tikzcd}}{\lab{Through the quotient.} If $f$ gives equivalent elements the same value, it passes through $A/R$ in exactly one way.}}

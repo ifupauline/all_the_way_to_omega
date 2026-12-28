@@ -1,0 +1,248 @@
+\gdef\seclabel{Core}\sectionpage{10}{Cyclic groups}{after Pinter, chapter 11\par\lab{You need} \xref{sec-II-8}{Sections 8} (isomorphism) and \xref{sec-II-9}{9} (order
+of an element, \xref{it-II-9.4}{Theorems 9.4} to 9.7), and
+\xref{sec-I-15}{Book I, section 15} (Bézout's identity)}
+
+\head{The question}
+
+What do the groups look like in which every element is a power of a
+single one?
+
+\head{The idea}
+
+Cyclic groups are completely understood: up to isomorphism there is
+exactly one cyclic group of each order \(n ≥ 1\), namely \(ℤ_{n}\), and
+one infinite one, \(ℤ\). Every cyclic group is abelian.
+
+For finite cyclic groups, the subgroups match the divisors of the order
+exactly (\xref{it-II-10.6}{Theorem 10.6}). The subgroup diagram of
+\(ℤ_{12}\) is the diagram of the divisors of 12.
+
+\figIItenLattice
+
+\head{Only one cyclic group of each size}
+
+\nexttarget{it-\bookid-10.1}\statement{Definition 10.1}{Cyclic group}{}{A group \(G\) is \emph{cyclic} if \(G = ⟨a⟩ = \{a^{n}\;{:}\;n ∈ ℤ\}\)
+for some \(a ∈ G\), called a \emph{generator} of \(G\)
+(\xref{it-II-4.4}{Definition 4.4}).}
+
+\nexttarget{it-\bookid-10.2}\statement{Theorem 10.2}{}{Pinter, ch. 11, Theorem 1}{\(| ⟨a⟩| = \operatorname{ord}(a)\). If \(\operatorname{ord}(a) = n\),
+then \(⟨a⟩ ≅ ℤ_{n}\); if \(\operatorname{ord}(a) = ∞\), then
+\(⟨a⟩ ≅ ℤ\). In both cases the isomorphism sends \(k\) to \(a^{k}\).
+
+\display{|\langle a \rangle| = \text{ord}(a) \qquad \langle a \rangle \cong \mathbb{Z}_n \text{ if ord}(a) = n}
+
+\display{\langle a \rangle \cong \mathbb{Z} \text{ if ord}(a) = \infty}}
+
+\emph{Proof.} \emph{Finite order.} If \(\operatorname{ord}(a) = n\), the
+elements of \(⟨a⟩\) are \(e\), \(a\), \(\ldots\), \(a^{n-1}\), all
+different (\xref{it-II-9.4}{Theorem 9.4}), so \(k ↦ a^{k}\) is a
+bijection from \(ℤ_{n}\) onto \(⟨a⟩\). It respects the operations:
+\(a^{j+k} = a^{j}a^{k}\) (\xref{it-II-9.2}{Theorem 9.2}), and replacing
+\(j + k = nq + r\) by its remainder \(r\) does not change the power,
+since \(a^{j+k} = (a^{n})^{q}\,a^{r} = a^{r}\).
+
+\emph{Infinite order.} If \(\operatorname{ord}(a) = ∞\), \(k ↦ a^{k}\)
+is onto \(⟨a⟩\) by definition, injective by
+\xref{it-II-9.5}{Theorem 9.5}, and \(a^{j+k} = a^{j}a^{k}\). In both
+cases \(| ⟨a⟩| = \operatorname{ord}(a)\). ∎
+
+\head{Subgroups of cyclic groups}
+
+\nexttarget{it-\bookid-10.3}\statement{Theorem 10.3}{}{Pinter, ch. 11, Theorem 2}{Every subgroup of a cyclic group is cyclic. More precisely, if
+\(G = ⟨a⟩\) and \(H ≠ \{e\}\) is a subgroup, then \(H = ⟨a^{m}⟩\), where
+\(m\) is the least integer \(m ≥ 1\) with \(a^{m} ∈ H\).}
+
+\head{Proof, step by step: subgroups of cyclic groups (Theorem 10.3)}
+
+\begin{steps}
+\step{Find a positive exponent.}{We need a positive exponent in order to speak of the least one.}{If \(H = \{e\}\), then \(H = ⟨e⟩\). Otherwise \(H\) contains some
+\(a^{k}\) with \(k ≠ 0\), and also its inverse \(a^{-k}\), so it
+contains a power \(a^{k}\) with \(k ≥ 1\).}
+\step{Take the least one.}{This is the candidate generator.}{Let \(m\) be the \emph{least} integer \(m ≥ 1\) with \(a^{m} ∈ H\). It
+exists by the well-ordering principle
+(\xref{sec-I-13}{Book I, section 13}).}
+\step{Divide.}{\(H\) contains \(a^{t}\) and \(a^{m}\), and is closed under products and
+inverses.}{Take any element \(a^{t}\) of $H$. Divide: \(t = mq + r\) with
+\(0 ≤ r < m\). Then \(a^{r} = a^{t}(a^{m})^{{−}q}\) lies in \(H\).
+
+\figIItenRemainder}
+\step{The remainder is 0.}{This is the minimality of \(m\) from step 2.}{Since \(r < m\) and \(m\) is the least positive exponent in \(H\), \(r\)
+cannot be positive: \(r = 0\). So \(a^{t} = (a^{m})^{q}\), and
+\(H = ⟨a^{m}⟩\). ∎}
+\end{steps}
+
+The pattern ``take the least element, divide, the remainder must be 0''
+is worth remembering.
+
+\nexttarget{it-\bookid-10.4}\statement{Corollary 10.4}{Subgroups of \(ℤ\)}{}{The subgroups of \(⟨ℤ, + ⟩\) are exactly the sets
+\(nℤ = \{nk\;{:}\;k ∈ ℤ\}\) with \(n ∈ ℕ\).}
+
+\emph{Proof.} Each \(nℤ = ⟨n⟩\) is a subgroup. By
+\xref{it-II-10.3}{Theorem 10.3}, a subgroup \(H ≠ \{0\}\) equals
+\(⟨m⟩ = mℤ\) for its least positive element \(m\), and \(H = \{0\}\) is
+\(0ℤ\). ∎
+
+\xref{it-II-10.4}{Corollary 10.4} is Bézout's identity
+(\xref{it-I-15.4}{Book I, Theorem 15.4}) seen from group theory. For
+\(a\), \(b\) not both 0, the set of all $ax + by$ is a subgroup of
+\(ℤ\), so it equals \(dℤ\), where \(d\) is its least positive element;
+and \(d\) is \(\operatorname{gcd}(a, b)\).
+
+Since every ideal of \(ℤ\) is an additive subgroup,
+\xref{it-II-10.4}{Corollary 10.4} also describes the ideals of \(ℤ\)
+(used in \xref{ex-II-17.13}{exercises 17.13} and
+\xref{ex-II-18.15}{18.15}).
+
+\head{Subgroups and generators of \(ℤ_{n}\)}
+
+\nexttarget{it-\bookid-10.5}\statement{Theorem 10.5}{Generators}{}{If \(G = ⟨a⟩\) has order \(n\), then \(a^{k}\) generates \(G\) if and
+only if \(\operatorname{gcd}(n, k) = 1\). In particular, \(k ∈ ℤ_{n}\)
+is a generator of \(ℤ_{n}\) exactly when
+\(\operatorname{gcd}(k, n) = 1\). The proof is
+\xref{ex-II-9.13}{exercise 9.13}.}
+
+\nexttarget{it-\bookid-10.6}\statement{Theorem 10.6}{Subgroups and generators of \(ℤ_{n}\)}{}{Let \(n ≥ 1\). For each positive divisor \(d\) of \(n\), \(ℤ_{n}\) has
+exactly one subgroup of order \(d\), namely \(⟨n/d⟩\), and exactly
+\(φ(d)\) elements of order \(d\), where \(φ(d)\) is the number of
+integers in \(\{1, \ldots, d\}\) coprime to \(d\) (\emph{Euler's
+\(φ\)-function}). \(ℤ_{n}\) has no other subgroups.}
+
+\emph{Proof.} \emph{There is one.} The element \(n/d\) has order
+\(n/\operatorname{gcd}(n, n/d) = n/(n/d) = d\)
+(\xref{it-II-9.7}{Theorem 9.7}), so \(⟨n/d⟩\) has order \(d\)
+(\xref{it-II-10.2}{Theorem 10.2}).
+
+\emph{There is only one.} Conversely, let \(H\) be a subgroup of order
+\(d\). It is cyclic (\xref{it-II-10.3}{Theorem 10.3}), generated by some
+\(k\), and \(\operatorname{ord}(k) = n/\operatorname{gcd}(n, k) = d\),
+so \(\operatorname{gcd}(n, k) = n/d\). Now
+\(⟨k⟩ = ⟨\operatorname{gcd}(n, k)⟩\), since each generates the other:
+\(k\) is a multiple of \(\operatorname{gcd}(n, k)\), and
+\(\operatorname{gcd}(n, k) = xn + yk\) for some integers \(x\), \(y\)
+(Bézout), which is $yk$ in \(ℤ_{n}\). So \(H = ⟨n/d⟩\).
+
+\emph{No other orders.} Every subgroup has an order dividing \(n\),
+since its generator's order is \(n/\operatorname{gcd}(n, k)\).
+
+\emph{Counting elements.} Finally, every element of order \(d\)
+generates a subgroup of order \(d\), so it lies in \(⟨n/d⟩ ≅ ℤ_{d}\),
+where the elements of order \(d\) are the generators; by
+\xref{it-II-10.5}{Theorem 10.5} there are \(φ(d)\) of them. ∎
+
+\head{Example: \(ℤ_{12}\) and the square}
+
+\(ℤ_{12}\) has generators 1, 5, 7 and 11, the numbers coprime to 12. Its
+subgroups match the divisors of 12: \(⟨1⟩ = ℤ_{12}\), \(⟨2⟩\) of order
+6, \(⟨3⟩\) of order 4, \(⟨4⟩\) of order 3, \(⟨6⟩ = \{0, 6\}\) and
+\(⟨0⟩ = \{0\}\).
+
+On the square, the rotations form a cyclic subgroup \(⟨r⟩ ≅ ℤ_{4}\), but
+\(D_{4}\) itself is not cyclic: no element has order 8.
+
+\head{When \(ℤ_{m} × ℤ_{n}\) is cyclic}
+
+\nexttarget{it-\bookid-10.7}\statement{Theorem 10.7}{When \(ℤ_{m} × ℤ_{n}\) is cyclic}{}{Let \(m\), \(n ≥ 1\). Then \(ℤ_{m} × ℤ_{n}\) is cyclic if and only if
+\(\operatorname{gcd}(m, n) = 1\), and then
+$\mathbb{Z}_m \times \mathbb{Z}_n \cong \mathbb{Z}_{mn}$.}
+
+\figIItenGrid
+
+\emph{Proof.} If \(\operatorname{gcd}(m, n) = 1\), then \((1, 1)\) has
+order \(\operatorname{lcm}(m, n) = mn\) (\xref{it-II-9.8}{Theorem 9.8}),
+so it generates the whole group of \(mn\) elements, and the group is
+$\cong \mathbb{Z}_{mn}$ by \xref{it-II-10.2}{Theorem 10.2}.
+
+If \(\operatorname{gcd}(m, n) = d > 1\), every element \((x, y)\) has
+order $\operatorname{lcm}(\operatorname{ord} x, \operatorname{ord} y)$,
+which divides \(\operatorname{lcm}(m, n) = mn/d < mn\), so no element
+generates. ∎
+
+\begin{mistakes}
+\mistake{Assuming every abelian group is cyclic.}{\(ℤ_{2} × ℤ_{2}\) is abelian and not cyclic. Cyclic implies abelian, not
+conversely.}
+\mistake{Assuming \(ℤ_{m} × ℤ_{n}\) is always $\mathbb{Z}_{mn}$.}{This holds exactly when \(\operatorname{gcd}(m, n) = 1\)
+(\xref{it-II-10.7}{Theorem 10.7}).}
+\mistake{Speaking of ``the'' generator.}{\(ℤ_{12}\) has four generators, and \(ℤ\) has two (1 and \({−}1\)). A
+cyclic group of order \(n\) has \(φ(n)\) generators
+(\xref{it-II-10.6}{Theorem 10.6} with \(d = n\)).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\(ℤ\) is the \emph{free group} on one generator: for any group \(G\) and
+any \(a ∈ G\) there is exactly one homomorphism \(ℤ → G\) sending 1 to
+\(a\). Every cyclic group is the image of such a map, and
+\xref{sec-II-14}{section 14} shows that \(ℤ_{n}\) is the quotient
+\(ℤ/nℤ\).
+
+Free objects, defined by this kind of universal property, come from
+adjunctions (\xref{sec-V-4}{Book V, section 4}).
+
+\takeaway{A cyclic group is \(ℤ\) or \(ℤ_{n}\) in disguise; all its subgroups are
+cyclic, and \(ℤ_{n}\) has exactly one for each positive divisor of
+\(n\).}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-10.2}{10.2},
+\xref{ex-\bookid-10.5}{10.5}, \xref{ex-\bookid-10.7}{10.7},
+\xref{ex-\bookid-10.13}{10.13}, \xref{ex-\bookid-10.14}{10.14}.
+
+\exercise{10.1}{}{}{Which are cyclic? \(ℤ_{2} × ℤ_{3}\); \(ℤ_{2} × ℤ_{2}\); \(⟨ℚ, + ⟩\); the
+rotations of the square; \(D_{4}\).}
+\exercise{10.2}{}{}{List the generators of \(ℤ_{10}\) and of \(ℤ_{8}\).}
+\exercise{10.3}{}{}{List all the subgroups of \(ℤ_{12}\) and the order of each.}
+\exercise{10.4}{}{cf. Pinter, ch. 11}{Prove that every cyclic group is abelian.}
+\exercise{10.5}{◆}{}{Prove that \(⟨ℚ, + ⟩\) is not cyclic.}
+\exercise{10.6}{◆}{cf. Pinter, ch. 11}{Prove that if \(G\) is cyclic of order \(n\) and \(k\) divides \(n\)
+\((k ≥ 1)\), then \(G\) has an element of order \(k\).}
+\exercise{10.7}{}{}{How many elements of order 6 does \(ℤ_{18}\) have?}
+\exercise{10.8}{◆}{cf. Pinter, ch. 11}{Show that \(ℤ_{2} × ℤ_{3} ≅ ℤ_{6}\) but that \(ℤ_{2} × ℤ_{4}\) is not
+cyclic.}
+\exercise{10.9}{}{cf. Pinter, ch. 9}{Find a generator of \(\{1, i, {−}1, {−}i\}\) under multiplication, and
+an isomorphism from \(ℤ_{4}\) to it.}
+\exercise{10.10}{◆}{cf. Pinter, ch. 11}{Let \(G = ⟨a⟩\) have order \(n\), and let \(m ≥ 1\) divide \(n\). Prove
+that \(C_{m} = \{x ∈ G\;{:}\;x^{m} = e\}\) is a subgroup of \(G\) with
+exactly \(m\) elements.}
+\exercise{10.11}{}{cf. Pinter, ch. 11}{List the generators of \(ℤ_{15}\). How many are there?}
+\exercise{10.12}{}{cf. Pinter, ch. 11}{Is \(ℤ_{4} × ℤ_{9}\) cyclic? Is \(ℤ_{6} × ℤ_{9}\)?}
+\exercise{10.13}{◆}{}{Prove that a group whose only subgroups are \(\{e\}\) and itself is
+either trivial or cyclic of prime order.}
+\exercise{10.14}{◆}{}{Prove that the sum of \(φ(d)\) over all positive divisors \(d\) of \(n\)
+equals \(n\). Check it for \(n = 12\).}
+\exercise{10.15}{★}{}{Prove that every subgroup of \(⟨ℚ, + ⟩\) generated by finitely many
+elements is cyclic. Deduce that \(ℚ\) is not generated by finitely many
+elements.}
+
+\hinthead
+
+\hint{10.5}{Could \(q/2\) be a multiple of \(q\)?}
+\hint{10.6}{Use the formula for \(\operatorname{ord}(a^{k})\).}
+\hint{10.8}{Compute the order of \((1, 1)\), then compare with
+\(\operatorname{lcm}(2, 4)\).}
+\hint{10.10}{Every element of \(G\) is \(a^{k}\) with \(0 ≤ k < n\), and
+\((a^{k})^{m} = e\) means \(n \mid km\).}
+\hint{10.13}{Take \(a ≠ e\) and look at \(⟨a⟩\), then at \(⟨a^{k}⟩\).}
+\hint{10.14}{Sort the elements of \(ℤ_{n}\) by their order.}
+\hint{10.15}{Put the generators over a common denominator \(b\); they all lie in
+\((1/b)ℤ\).}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  A function is invertible if and only if it is bijective
+  (\xref{it-II-5.4}{Theorem 5.4}).
+\item
+  Parity of a permutation is well defined
+  (\xref{it-II-7.5}{Theorem 7.5}).
+\item
+  Cayley's theorem (\xref{it-II-8.2}{Theorem 8.2}).
+\item
+  \(a^{t} = e\) if and only if \(\operatorname{ord}(a)\) divides \(t\)
+  (\xref{it-II-9.6}{Theorem 9.6}).
+\item
+  Every subgroup of a cyclic group is cyclic
+  (\xref{it-II-10.3}{Theorem 10.3}).
+\end{enumerate}}

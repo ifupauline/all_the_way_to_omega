@@ -1,0 +1,221 @@
+\gdef\seclabel{Core}\sectionpage{13}{Homomorphisms}{after Pinter, chapter 14\par\lab{You need} \xref{sec-II-4}{Sections 4} (subgroups), \xref{sec-II-8}{8}
+(isomorphisms) and \xref{sec-II-12}{12} (cosets)}
+
+\head{The question}
+
+What can a map between two groups keep, and how do we measure what it
+forgets?
+
+\head{The idea}
+
+An isomorphism keeps everything; a homomorphism may keep one aspect and
+forget the rest. The parity map \(ℤ →\) $\{\text{even}, \text{odd}\}$
+keeps only parity. The map \(ℤ_{6} → ℤ_{3}\) keeps only remainders
+modulo 3. In a code whose 7-bit words carry the message in the first
+five digits, dropping the last two digits keeps the message and forgets
+the error check.
+
+The kernel measures what is forgotten: all the elements that become
+invisible.
+
+\figIIthirteenParity
+
+\head{Homomorphisms}
+
+\nexttarget{it-\bookid-13.1}\statement{Definition 13.1}{Homomorphism}{Pinter, ch. 14}{Let \(G\) and \(H\) be groups. A \emph{homomorphism} from \(G\) to \(H\)
+is a function \(f\;{:}\;G → H\) with \(f(ab) = f(a)f(b)\) for all \(a\),
+\(b ∈ G\). If there is a homomorphism from \(G\) onto \(H\), then \(H\)
+is a \emph{homomorphic image} of \(G\).}
+
+\nexttarget{it-\bookid-13.2}\statement{Theorem 13.2}{}{Pinter, ch. 14, Theorem 1}{If \(f\;{:}\;G → H\) is a homomorphism, then \(f(e) = e\) and
+\(f(a^{-1}) = f(a)^{-1}\) for every \(a ∈ G\).}
+
+\emph{Proof.} \(f(e)f(e) = f(ee) = f(e)\), and cancelling gives
+\(f(e) = e\). Then \(f(a)f(a^{-1}) = f(aa^{-1}) = f(e) = e\), so
+\(f(a^{-1})\) is the inverse of \(f(a)\). ∎
+
+\head{Normal subgroups}
+
+\nexttarget{it-\bookid-13.3}\statement{Definition 13.3}{Normal subgroup}{Pinter, ch. 14}{A \emph{conjugate} of \(a ∈ G\) is an element \(xax^{-1}\) with
+\(x ∈ G\). A subgroup \(N\) of \(G\) is \emph{normal} if it is closed
+under conjugates: \(a ∈ N\) and \(x ∈ G\) imply \(xax^{-1} ∈ N\).}
+
+\figIIthirteenConjugate
+
+Normality is exactly the condition a subgroup needs to be a kernel, as
+\xref{sec-II-14}{section 14} shows.
+
+\head{Kernel and range}
+
+\nexttarget{it-\bookid-13.4}\statement{Definition 13.4}{Kernel and range}{}{For a homomorphism \(f\;{:}\;G → H\):
+
+\nopagebreak
+
+\display{\ker f = \{x \in G : f(x) = e\} \qquad \text{ran } f = f(G) = \{f(x) : x \in G\}}}
+
+\figIIthirteenKernel
+
+\nexttarget{it-\bookid-13.5}\statement{Theorem 13.5}{}{Pinter, ch. 14, Theorem 2}{The kernel of a homomorphism \(f\;{:}\;G → H\) is a normal subgroup of
+\(G\), and its range is a subgroup of \(H\).}
+
+\nexttarget{it-\bookid-13.6}\statement{Proposition 13.6}{}{}{A homomorphism is injective if and only if its kernel is \(\{e\}\). The
+proof is \xref{ex-II-13.3}{exercise 13.3}.}
+
+\head{Example: the two diagonals of the square}
+
+Every symmetry of the square either swaps its two diagonals or leaves
+each in place. This gives a homomorphism \(f\;{:}\;D_{4} → S_{2}\),
+because doing two motions in turn does the corresponding things to the
+diagonals in turn.
+
+The rotations by 90° and 270° swap the diagonals, \(r^{2}\) keeps them,
+the reflections \(s\) and \(r^{2}s\) in the axes swap them, and the
+diagonal reflections \(rs\) and \(r^{3}s\) keep them. So
+\(\operatorname{ker}f = \{e, r^{2}, rs, r^{3}s\}\), a normal subgroup of
+order 4, and \(f\) is onto. (This is Pinter's example.)
+
+\figIIthirteenSquare
+
+\head{Proof, step by step: the kernel is normal (Theorem 13.5)}
+
+Let \(K\) be the kernel of \(f\;{:}\;G → H\).
+
+\begin{steps}
+\step{\(K\) contains the identity.}{\xref{it-II-13.2}{Theorem 13.2}.}{\(e ∈ K\), since \(f(e) = e\).}
+\step{\(K\) is a subgroup.}{\(f(b^{-1}) = f(b)^{-1}\) by \xref{it-II-13.2}{Theorem 13.2}, and the
+test is \xref{it-II-4.3}{Theorem 4.3}.}{If \(a\), \(b ∈ K\), then \(f(ab^{-1}) = f(a)f(b)^{-1} = e · e = e\), so
+\(ab^{-1} ∈ K\). By the one-step subgroup test, \(K\) is a subgroup.}
+\step{\(K\) is normal.}{\(f(a) = e\) sits in the middle and disappears, so conjugating cannot
+leave the kernel.}{If \(a ∈ K\) and \(x ∈ G\), then
+\(f(xax^{-1}) = f(x)\,f(a)\,f(x)^{-1} = f(x)\,e\,f(x)^{-1} = e\), so
+\(xax^{-1} ∈ K\). ∎}
+\end{steps}
+
+The range is the case \(A = G\) of the next result.
+
+\head{Images and preimages}
+
+\nexttarget{it-\bookid-13.7}\statement{Proposition 13.7}{Images and preimages}{}{Let \(f\;{:}\;G → H\) be a homomorphism. The image \(f(A)\) of a
+subgroup \(A\) of \(G\) is a subgroup of \(H\), and the preimage
+\(f^{-1}(B)\) of a subgroup \(B\) of \(H\) is a subgroup of \(G\).
+
+If \(B\) is normal in \(H\), then \(f^{-1}(B)\) is normal in \(G\). If
+\(f\) is onto and \(A\) is normal in \(G\), then \(f(A)\) is normal in
+\(H\). (cf. Pinter, ch. 14, exercises C3 and C4)}
+
+\emph{Proof.} \emph{Images.} \(f(e) = e\) lies in \(f(A)\), and
+\(f(a)f(a^{\prime})^{-1} = f(aa^{\prime -1})\) with
+\(aa^{\prime -1} ∈ A\), so \(f(A)\) passes the subgroup test.
+
+\emph{Preimages.} \(f(e) = e ∈ B\), so \(e ∈ f^{-1}(B)\); if \(f(x)\),
+\(f(y) ∈ B\), then \(f(xy^{-1}) = f(x)f(y)^{-1} ∈ B\).
+
+\emph{Normality.} If \(B\) is normal and \(f(x) ∈ B\), then
+\(f(gxg^{-1}) = f(g)f(x)f(g)^{-1} ∈ B\) for every \(g ∈ G\). If \(f\) is
+onto, every element of \(H\) is some \(f(g)\), and
+\(f(g)f(a)f(g)^{-1} = f(gag^{-1}) ∈ f(A)\) for \(a ∈ A\). ∎
+
+The kernel is the special case \(f^{-1}(\{e\})\).
+
+\head{Three faces of normality}
+
+\nexttarget{it-\bookid-13.8}\statement{Proposition 13.8}{Three faces of normality}{}{For \(x ∈ G\) write \(xNx^{-1} = \{xnx^{-1}\;{:}\;n ∈ N\}\). For a
+subgroup \(N\) of \(G\), the following are equivalent:
+
+\nopagebreak
+
+(i) \(xNx^{-1} ⊆ N\) for all \(x\);
+
+(ii) \(xNx^{-1} = N\) for all \(x\);
+
+(iii) \(xN = Nx\) for all \(x\).
+
+Condition (i) is the definition of normality. (cf. Pinter, ch. 14,
+exercise D5)}
+
+\emph{Proof.} (i) \(⇒\) (ii): applying (i) to \(x^{-1}\) gives
+\(x^{-1}Nx ⊆ N\), so \(N = x(x^{-1}Nx)x^{-1} ⊆ xNx^{-1}\).
+
+(ii) \(⇒\) (iii): multiply \(xNx^{-1} = N\) on the right by \(x\).
+
+(iii) \(⇒\) (i): \(xn ∈ xN = Nx\), so \(xn = n^{\prime}x\) for some
+\(n^{\prime} ∈ N\), and \(xnx^{-1} = n^{\prime} ∈ N\). ∎
+
+\begin{mistakes}
+\mistake{Assuming every subgroup is normal.}{That is true in abelian groups (\xref{ex-II-13.6}{exercise 13.6}), but
+not in general; \(\{e, s\}\) is not normal in \(D_{4}\)
+(\xref{ex-II-13.8}{exercise 13.8}).}
+\mistake{Confusing where things live.}{The kernel is a subgroup of the domain \(G\), the range a subgroup of
+the target \(H\).}
+\mistake{Checking \(xnx^{-1} ∈ N\) only for \(x\) in \(N\).}{Normality is about conjugating by \emph{every} \(x ∈ G\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-II-17}{Section 17} repeats this for rings: the kernel of a
+ring homomorphism is an ideal.
+
+Groups and homomorphisms form the category \(\mathbf{Grp}\)
+(\xref{sec-V-1}{Book V, section 1}). Seeing groups as one-object
+categories, homomorphisms are exactly the \emph{functors} between them
+(\xref{sec-V-2}{Book V, section 2}). The kernel has a universal
+property: it is the \emph{equaliser} of \(f\) and the trivial
+homomorphism, the largest subgroup on which they agree
+(\xref{sec-V-12}{Book V, section 12}).
+
+\takeaway{A homomorphism preserves products; its kernel is a normal subgroup, and
+it is injective exactly when the kernel is trivial.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-13.1}{13.1},
+\xref{ex-\bookid-13.3}{13.3}, \xref{ex-\bookid-13.7}{13.7},
+\xref{ex-\bookid-13.11}{13.11}, \xref{ex-\bookid-13.13}{13.13}.
+
+\exercise{13.1}{}{cf. Pinter, ch. 14}{Which are homomorphisms?
+
+(a) \(ℤ → ℤ\), \(n ↦ 3n\).
+
+(b) \(ℤ → ℤ\), \(n ↦ n + 1\).
+
+(c) \(ℝ^{*} → ℝ^{*}\), \(x ↦ | x|\).
+
+(d) \(⟨ℝ, + ⟩ → ⟨ℝ, + ⟩\), \(x ↦ x^{2}\).
+
+(e) det, from invertible \(2 × 2\) matrices to \(ℝ^{*}\).}
+\exercise{13.2}{}{cf. Pinter, ch. 14}{Show that \(f\;{:}\;ℤ_{6} → ℤ_{3}\), \(f(x) =\) remainder of \(x\)
+modulo 3, is a homomorphism, and find its kernel.}
+\exercise{13.3}{◆}{cf. Pinter, ch. 14}{Prove that a homomorphism is injective if and only if its kernel is
+\(\{e\}\).}
+\exercise{13.4}{}{}{Check the kernel of the diagonal homomorphism \(D_{4} → S_{2}\) given in
+the example by labelling the vertices.}
+\exercise{13.5}{◆}{cf. Pinter, ch. 14}{The \emph{centre} \(Z(G)\) is the set of elements that commute with
+every element. Prove it is a normal subgroup, and find \(Z(D_{4})\).}
+\exercise{13.6}{}{cf. Pinter, ch. 14}{Prove that every subgroup of an abelian group is normal.}
+\exercise{13.7}{◆}{cf. Pinter, ch. 14}{Prove that a subgroup of index 2 is normal.}
+\exercise{13.8}{}{cf. Pinter, ch. 14}{Is \(\{e, s\}\) a normal subgroup of \(D_{4}\)?}
+\exercise{13.9}{}{cf. Pinter, ch. 14}{Show that sgn : \(S_{n} → \{1, {−}1\}\) is a homomorphism with kernel
+\(A_{n}\). Deduce that \(A_{n}\) is normal in \(S_{n}\).}
+\exercise{13.10}{◆}{cf. Pinter, ch. 14}{Prove that if \(f\) is a homomorphism and \(a\) has finite order, then
+ord \(f(a)\) divides $\operatorname{ord} a$.}
+\exercise{13.11}{◆}{}{Find all homomorphisms \(ℤ_{4} → ℤ_{2}\) and all homomorphisms
+\(ℤ_{2} → ℤ_{4}\).}
+\exercise{13.12}{}{}{Show that the \(2 × 2\) real matrices of determinant 1 form a normal
+subgroup of the invertible ones.}
+\exercise{13.13}{◆}{cf. Pinter, ch. 14}{If \(N\) is normal and \(H\) is any subgroup, prove that
+\(HN = \{hn\;{:}\;h ∈ H, n ∈ N\}\) is a subgroup.}
+\exercise{13.14}{}{cf. Pinter, ch. 14}{Prove that the intersection of two normal subgroups is normal.}
+\exercise{13.15}{★}{}{If \(H\) is the only subgroup of \(G\) with \(k\) elements, prove that
+\(H\) is normal.}
+
+\hinthead
+
+\hint{13.3}{\(f(a) = f(b)\) gives \(f(ab^{-1}) = e\).}
+\hint{13.5}{For normality, \(xax^{-1} = a\) when \(a\) is central.}
+\hint{13.7}{There are only two cosets on each side.}
+\hint{13.10}{\(f(a)^{n} = f(a^{n})\).}
+\hint{13.11}{A homomorphism from \(ℤ_{n}\) is fixed by the image of 1, which must
+have order dividing \(n\).}
+\hint{13.13}{Write \((hn)(h^{\prime}n^{\prime})^{-1}\) as an element of \(H\) times a
+conjugate of an element of \(N\).}
+\hint{13.15}{\(xHx^{-1}\) is a subgroup with \(k\) elements.}

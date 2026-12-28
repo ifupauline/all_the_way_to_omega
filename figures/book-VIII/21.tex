@@ -1,0 +1,75 @@
+% Section VIII.21
+\providecommand{\figVIIcorner}{\arrow[dr, phantom, start anchor=center, end anchor=center, "{\color{gr}\vrule width 5.5pt height .55pt depth 0pt\vrule width .55pt height 6pt depth 0pt}"{pos=.27,inner sep=0pt}]}
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIItwentyoneOpens}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope} \node[pt] (o) at (0,0) {}; \node[pt] (p) at (-1,1) {}; \node[pt] (q) at (1,1) {}; \node[hot] (t) at (0,2) {}; \draw[line width=.8pt] (o) -- (p) -- (t) -- (q) -- (o);
+\node[below] at (0,-.05) {$\varnothing$}; \node[left] at (-1.05,1) {$\{p\}$}; \node[right] at (1.05,1) {$\{q\}$}; \node[above] at (0,2.05) {$X=1$}; \node[font=\small] at (0,-.95) {$\mathrm{Sh}(X)$, $X$ two points}; \end{scope}
+\begin{scope}[shift={(4.6,0)}] \node[pt] (o) at (0,0) {}; \node[pt] (p) at (0,1) {}; \node[hot] (t) at (0,2) {}; \draw[line width=.8pt] (o) -- (p) -- (t);
+\node[right] at (.05,0) {$\varnothing$}; \node[right] at (.05,1) {$U$}; \node[right] at (.05,2) {$S=1$}; \node[font=\small] at (0,-.95) {$\mathrm{Sh}(S)$, $S$ Sierpi\'nski}; \end{scope}
+\begin{scope}[shift={(9,0)}] \node[pt] (o) at (0,0) {}; \node[hot] (t) at (0,2) {}; \draw[line width=.8pt] (o) -- (t);
+\node[right] at (.05,0) {$\varnothing$}; \node[right] at (.05,2) {$1$}; \node[font=\small] at (0,-.95) {$BG$, any group $G$}; \end{scope}
+\end{tikzpicture}}{\lab{The subobjects of 1 in three toposes.} In the first two we find all open sets of the space, ordered by inclusion. In the third there are only two, whatever the group is: the group cannot be seen from its ``open sets''.}}
+
+\newcommand{\figVIIItwentyoneGenerate}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=.9pt] (0,0) -- (5,0); \node[left] at (-.05,0) {$X$}; \node[left] at (-.05,1.9) {$E$};
+\draw[gr!60,line width=.6pt,fill=bg] (0,1.15) rectangle (5,2.75);
+\draw[ac,line width=1.6pt] (.2,2.3) .. controls (.9,2.55) and (1.6,2.2) .. (2.6,2.35); \draw[bl,line width=1.6pt] (1.5,1.55) .. controls (2.6,1.85) and (3.8,1.35) .. (4.8,1.65);
+\draw[ac,line width=2pt] (.2,.16) -- (2.6,.16); \draw[bl,line width=2pt] (1.5,.32) -- (4.8,.32);
+\draw[go] (.9,.25) -- (.9,2.25); \draw[act] (3.8,.42) -- (3.8,1.45); \node at (.55,.55) {$U$}; \node at (4.2,.75) {$U'$};
+\node[font=\small] at (2.5,-.65) {localic: open pieces fill $E$};
+\begin{scope}[shift={(9.3,1.3)}]
+\foreach \a/\n in {90/a,0/b,270/c,180/d} \node[pt] (\n) at (\a:1.05) {};
+\foreach \s/\t in {a/b,b/c,c/d,d/a} \draw[act] (\s) to[bend left=32] (\t);
+\node[right] at (1.2,.55) {$G$}; \node[hot] (one) at (-2.6,0) {}; \node[left] at (-2.65,0) {$1$}; \draw[thinline,->,dashed] (one) -- (-1.35,0); \node[ac] at (-1.95,.02) {$\text{\Large$\times$}$};
+\node[font=\small] at (-.6,-1.95) {$BG$: no arrow $1\to G$};
+\end{scope}
+\end{tikzpicture}}{\lab{Can the pieces reach everything?} Left: a sheaf $E$ on $X$. Every point of $E$ lies on some piece that is a copy of an open set. Right: $G$ acting on itself (blue). An arrow from $1$ would be a fixed point, and there is none. So the subterminals of $BG$ do not reach $G$ (exercise 21.10).}}
+
+\newcommand{\figVIIItwentyoneLoc}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4.6em,row sep=2.8em]
+\mathcal{E} \arrow[r, "\eta"] \arrow[dr, "f"'] \& \mathrm{Sh}(\mathrm{Loc}\,\mathcal{E}) \arrow[d, dashed, "\mathrm{Sh}(g)"] \\ \& \mathrm{Sh}(Y)
+\end{tikzcd}\hspace{4.5em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4.6em,row sep=2.8em]
+\mathrm{Loc}\,\mathcal{E} \arrow[d, dashed, "g"] \\ Y
+\end{tikzcd}}{\lab{A reflection.} Every geometric morphism $f$ from $\mathcal{E}$ to sheaves on a locale passes through $\mathrm{Sh}(\mathrm{Loc}\,\mathcal{E})$. Up to isomorphism it is the same thing as one map $g$ of locales. The morphism $\eta$ belongs to the identity of $\mathrm{Loc}\,\mathcal{E}$ (exercise 21.15).}}
+
+\newcommand{\figVIIItwentyoneFactor}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=2.6em,row sep=2.6em]
+\mathrm{Sh}(X) \arrow[rr, "\mathrm{Sh}(f)"] \arrow[dr, "\mathrm{Sh}(g)"', two heads] \& \& \mathrm{Sh}(Y) \\ \& \mathrm{Sh}(Z) \arrow[ur, "\mathrm{Sh}(u)"', hook] \&
+\end{tikzcd}}}
+
+\newcommand{\figVIIItwentyoneShadow}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gr!60,line width=.6pt] (0,1) rectangle (8,4); \fill[bl!9] (4.4,1) rectangle (7.2,4); \draw[bl,dashed,line width=.6pt] (4.4,.05) -- (4.4,4) (7.2,.05) -- (7.2,4);
+\draw[line width=.8pt,fill=bg] (3.6,2.5) ellipse (2.4 and 1); \begin{scope} \clip (4.4,1) rectangle (7.2,4); \draw[line width=.8pt,fill=ac!22] (3.6,2.5) ellipse (2.4 and 1); \end{scope} \draw[line width=.8pt] (3.6,2.5) ellipse (2.4 and 1);
+\draw[line width=.8pt] (0,0) -- (8,0); \draw[line width=2.2pt] (1.2,.18) -- (6,.18); \draw[bl,line width=2.2pt] (4.4,-.18) -- (7.2,-.18); \draw[ac,line width=3pt] (4.4,0) -- (6,0);
+\draw[thinline,dashed] (1.2,2.5) -- (1.2,.2) (6,2.5) -- (6,.2);
+\node at (2.6,2.5) {$V$}; \node at (6.3,3.6) {$f^{-1}(U)$}; \node at (2.4,.5) {$f_!(V)$}; \node[below] at (6.7,-.22) {$U$}; \node[below] at (5.1,-.22) {$f_!(V)\wedge U$};
+\node[left] at (-.05,0) {$X$}; \node[left] at (-.05,2.5) {$Y$}; \draw[->,line width=.8pt] (-.35,2.15) -- node[left] {$f$} (-.35,.35);
+\end{tikzpicture}}{\lab{The Frobenius identity as a shadow.} The map $f$ projects downwards, and $f_!(V)$ is the shadow of $V$. Cut $V$ with the strip over $U$ (red part) and take the shadow, or take the shadow of $V$ and cut it with $U$: the result is the same.}}
+
+\newcommand{\figVIIItwentyoneOmega}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=5.2em,row sep=2.6em]
+\mathrm{Sub}(E) \arrow[r, "f^*"] \arrow[d, "\cong"'] \& \mathrm{Sub}(f^*E) \arrow[d, "\cong"] \\ \mathrm{Hom}(E,\Omega_{\mathcal{E}}) \arrow[r, "\lambda\circ-"'] \& \mathrm{Hom}(E,f_*\Omega_{\mathcal{F}})
+\end{tikzcd}}}
+
+\newcommand{\figVIIItwentyoneMates}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.2em,row sep=2.8em]
+\mathrm{Sub}(f^*E) \arrow[r, "\exists_f"] \arrow[d, "\beta^{-1}"'] \& \mathrm{Sub}(E) \arrow[d, "\alpha^{-1}"] \\ \mathrm{Sub}(f^*E') \arrow[r, "\exists_f"'] \& \mathrm{Sub}(E')
+\end{tikzcd}\hspace{3em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.2em,row sep=2.8em]
+\mathrm{Sub}(f^*E) \& \mathrm{Sub}(E) \arrow[l, "f^*"'] \\ \mathrm{Sub}(f^*E') \arrow[u, "\forall_\beta"] \& \mathrm{Sub}(E') \arrow[u, "\forall_\alpha"'] \arrow[l, "f^*"]
+\end{tikzcd}}{\lab{Left adjoints and right adjoints.} Each arrow on the left is left adjoint to the arrow in the same place on the right. So one square commutes exactly when the other does. The left square is naturality of $\exists_f$; the right one says that $f^*$ preserves $\forall$.}}
+
+\newcommand{\figVIIItwentyoneSites}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\t in {0/(1) covers lift,4.6/(2) covers go down,9.2/(3) arrows lift} {\fill[bg] (\s-1.75,1.55) rectangle (\s+1.75,3.1); \fill[bg] (\s-1.75,-.55) rectangle (\s+1.75,1); \draw[->,line width=.7pt,gr] (\s,1.5) -- node[right,text=black,inner sep=5pt] {$\pi$} (\s,1.05); \node[font=\small] at (\s,-.95) {\t};}
+\node[left] at (-1.8,2.3) {$\mathcal{D}$}; \node[left] at (-1.8,.2) {$\mathcal{C}$};
+% (1)
+\node (D) at (1.2,2.3) {$D$}; \foreach \n/\y in {a/2.8,b/1.85} {\node[pt] (\n) at (-1,\y) {}; \draw[go,dashed] (\n) -- (D);} \node at (-1.35,2.3) {$R$};
+\node (P) at (1.1,.2) {$\pi(D)$}; \foreach \n/\y in {a/.7,b/-.25} {\node[pt] (\n) at (-1,\y) {}; \draw[act] (\n) -- (P);} \node at (-1.35,.2) {$S$};
+% (2)
+\begin{scope}[shift={(4.6,0)}] \node (D) at (1.2,2.3) {$D$}; \foreach \n/\y in {a/2.8,b/1.85} {\node[pt] (\n) at (-1,\y) {}; \draw[act] (\n) -- (D);} \node at (-1.35,2.3) {$R$};
+\node (P) at (1.1,.2) {$\pi(D)$}; \foreach \n/\y in {a/.7,b/-.25} {\node[pt] (\n) at (-1,\y) {}; \draw[go,dashed] (\n) -- (P);} \end{scope}
+% (3)
+\begin{scope}[shift={(9.2,0)}] \node (D) at (1.2,2.3) {$D$}; \node (Dp) at (-1.2,2.3) {$D'$}; \draw[go,dashed] (Dp) -- node[above,text=black] {$w$} (D); \node (P) at (1.1,.2) {$\pi(D)$}; \node (C) at (-1.2,.2) {$C$}; \draw[act] (C) -- (P); \end{scope}
+\end{tikzpicture}}{\lab{Three conditions on $\pi$.} Blue arrows are given, dashed arrows must exist. In (1) the arrows of $R$ are sent into $S$. In (2) the images of the arrows of $R$ generate a cover. In (3) every arrow into $\pi(D)$ is the image of an arrow $w$ into $D$.}}
+
+\newcommand{\figVIIItwentyoneShrink}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=.8pt] (-4.5,0) -- (4.5,0); \node[right] at (4.55,0) {$\mathbb{R}$};
+\foreach \n/\w/\y in {1/3.8/2.45,2/1.9/1.85,3/1.27/1.25,4/.95/.65} {\draw[bl,line width=1.4pt] (-\w,\y) -- (\w,\y); \node[pt] at (0,\y) {};}
+\node[left] at (-3.85,2.45) {$U_1$}; \node[left] at (-1.95,1.85) {$U_2$}; \node[left] at (-1.32,1.25) {$U_3$}; \node[left] at (-1,.65) {$U_4$};
+\node[hot] at (0,0) {}; \draw[thinline,dashed] (0,0) -- (0,2.75); \node[below] at (0,-.08) {$0$};
+\end{tikzpicture}}{\lab{Every $U_n$ holds at 0, their meet does not.} All the intervals contain $0$, so at the point $0$ all of them are true. But no neighbourhood of $0$ lies in all of them. So their meet in $\mathrm{Sh}(\mathbb{R})$ is empty.}}

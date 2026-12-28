@@ -1,0 +1,56 @@
+% Section V.2
+\newcommand{\figVtwoFunctor}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (2.3 and 1.65); \draw[blob] (7.2,0) ellipse (2.75 and 1.65);
+\node[above] at (0,1.65) {$\mathcal A$}; \node[above] at (7.2,1.65) {$\mathcal B$};
+\node (A) at (-1.35,-.55) {$A$}; \node (B) at (0,.85) {$A'$}; \node (C) at (1.35,-.55) {$A''$};
+\draw[go] (A) -- node[above left=-2pt,text=black] {$f$} (B); \draw[go] (B) -- node[above right=-2pt,text=black] {$g$} (C); \draw[go,dashed] (A) -- node[below,text=black] {$g\circ f$} (C);
+\node (FA) at (5.55,-.55) {$F(A)$}; \node (FB) at (7,.9) {$F(A')$}; \node (FC) at (8.45,-.55) {$F(A'')$}; \node[pt] at (8.95,.55) {};
+\draw[go] (FA) -- node[above left=-2pt,text=black] {$F(f)$} (FB); \draw[go] (FB) -- node[above right=-2pt,text=black,pos=.4] {$F(g)$} (FC); \draw[go,dashed] (FA) -- node[below,text=black] {$F(g\circ f)$} (FC);
+\draw[act,line width=1.1pt] (2.6,0) -- node[above,text=black] {$F$} (4.15,0);
+\end{tikzpicture}}{\lab{A picture of $\mathcal A$ inside $\mathcal B$.} Every object and every arrow has an image, and the image of a composite is the composite of the images. $\mathcal B$ may contain more than the picture.}}
+
+\newcommand{\figVtwoContra}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4em]
+A \arrow[r, "f"] \& A' \\[-1.2em] F(A) \& F(A') \arrow[l, "F(f)"']
+\end{tikzcd}\hspace{4.5em}\begin{tikzcd}[ampersand replacement=\&,column sep=4em]
+X \arrow[r, "f"] \& Y \\[-1.2em] \mathcal P(X) \& \mathcal P(Y) \arrow[l, "f^{-1}"']
+\end{tikzcd}}{\lab{The arrow turns round.} Left: a contravariant functor $F$. Right: the power set. A subset of $Y$ is pulled back to a subset of $X$, against the direction of $f$.}}
+
+\newcommand{\figVtwoPresheaf}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\draw[thinline] (-.3,0) -- (5.3,0); \draw[bl,line width=2pt] (0,0) -- (5,0); \draw[ac,line width=2pt] (1.6,-.28) -- (3.6,-.28);
+\node[right] at (5.05,.02) [xshift=6pt] {$U'$}; \node[below] at (2.6,-.32) {$U$};
+\draw[bl,line width=.9pt] plot[domain=0:5,samples=60] (\x,{1.25+.45*sin(\x*90)});
+\draw[thinline,densely dashed] (1.6,-.28) -- (1.6,1.9) (3.6,-.28) -- (3.6,1.9);
+\end{scope}
+\draw[act] (6.1,.9) -- node[above,text=black] {restrict} (7.6,.9);
+\begin{scope}[shift={(7.2,0)}]
+\draw[ac,line width=2pt] (1.6,-.28) -- (3.6,-.28); \node[below] at (2.6,-.32) {$U$};
+\draw[ac,line width=1.3pt] plot[domain=1.6:3.6,samples=40] (\x,{1.25+.45*sin(\x*90)});
+\draw[thinline,densely dashed] (1.6,-.28) -- (1.6,1.9) (3.6,-.28) -- (3.6,1.9);
+\end{scope}
+\end{tikzpicture}}{\lab{Restriction goes the other way.} The inclusion goes from $U$ to $U'$; the functions go from $U'$ to $U$: keep only the part of the graph above $U$.}}
+
+\newcommand{\figVtwoFaithful}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\t in {0/{faithful, not full},7/{full, not faithful}} {\begin{scope}[shift={(\s,0)}]
+\draw[blob] (0,0) ellipse (.75 and 1.15); \draw[blob] (3.4,0) ellipse (.75 and 1.15);
+\node[above,font=\small] at (0,1.15) {$\mathcal A(A,A')$}; \node[above,font=\small] at (3.4,1.15) {$\mathcal B(F(A),F(A'))$};
+\node[font=\small] at (1.7,-1.65) {\t};\end{scope}}
+\node[pt] (a) at (0,.35) {}; \node[pt] (b) at (0,-.35) {}; \node[pt] (x) at (3.4,.65) {}; \node[pt] (y) at (3.4,0) {}; \node[pt] (z) at (3.4,-.65) {};
+\draw[go,shorten <=2pt,shorten >=2pt] (a) -- (x); \draw[go,shorten <=2pt,shorten >=2pt] (b) -- (y);
+\begin{scope}[shift={(7,0)}]
+\node[pt] (a) at (0,.65) {}; \node[pt] (b) at (0,0) {}; \node[pt] (c) at (0,-.65) {}; \node[pt] (x) at (3.4,.35) {}; \node[pt] (y) at (3.4,-.35) {};
+\draw[go,shorten <=2pt,shorten >=2pt] (a) -- (x); \draw[go,shorten <=2pt,shorten >=2pt] (b) -- (x); \draw[go,shorten <=2pt,shorten >=2pt] (c) -- (y);
+\end{scope}
+\end{tikzpicture}}{\lab{Two objects fixed, only maps compared.} Each point is a map, and the arrows show $f\mapsto F(f)$. Faithful: no two arrows end at the same point. Full: every point on the right is reached.}}
+
+\newcommand{\figVtwoDatabase}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (E) at (0,1.1) {Employee}; \node (D) at (0,-1.1) {Department};
+\draw[act] (E) to[bend right=28] node[left,text=black,font=\small] {works in} (D);
+\draw[go] (D) to[bend right=28] node[right,text=black,font=\small] {manager} (E);
+\draw[->,gr,line width=1.1pt] (2.2,0) -- node[above,text=black,font=\small] {instance} (3.9,0);
+\draw[blob] (7.6,1.1) ellipse (3.1 and .62); \draw[blob] (7.6,-1.1) ellipse (2.2 and .62);
+\foreach \n/\x in {Ann/5.3,Bob/6.8,Cem/8.4,Dan/9.9} \node[font=\small] (\n) at (\x,1.1) {\n};
+\node[font=\small] (IT) at (6.4,-1.1) {IT}; \node[font=\small] (HR) at (8.8,-1.1) {HR};
+\draw[act] (Ann) to[bend right=14] (IT); \draw[act] (Bob) -- (IT); \draw[act] (Cem) to[bend right=14] (HR); \draw[act] (Dan) -- (HR);
+\draw[go] (IT) to[bend right=14] (Ann); \draw[go] (HR) to[bend right=14] (Cem);
+\end{tikzpicture}}{\lab{A schema and one instance.} Each table goes to its set of rows, each arrow to a function. The rule holds in the data: from IT to its manager Ann and on to where she works, we are back at IT; the same for HR and Cem.}}

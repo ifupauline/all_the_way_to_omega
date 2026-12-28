@@ -1,0 +1,300 @@
+\gdef\seclabel{Core}\sectionpage{17}{Interactions between adjoint functors and limits}{after Leinster, section 6.3\par\lab{You need} \xref{sec-V-4}{Sections 4} (adjunctions), \xref{sec-V-6}{6} (comma
+categories), \xref{sec-V-15}{15} (limits as representations) and
+\xref{sec-V-16}{16} (representables preserve limits)}
+
+\head{The question}
+
+What does a functor with an adjoint do to limits and colimits? And, in
+the other direction, how can we see that a functor has an adjoint before
+we have found it?
+
+\head{The idea}
+
+An adjunction \(F ⊣ G\) turns maps out of \(F(A)\) into maps out of
+\(A\). So it also turns a whole cone with vertex \(F(A)\) into a cone
+with vertex \(A\).
+
+\figVseventeenCross
+
+This is the reason why right adjoints preserve limits
+(\xref{it-V-17.1}{Theorem 17.1}). \xref{it-V-17.1}{Theorem 17.1} is the
+main practical test for adjoints: a functor that fails to preserve
+limits cannot be a right adjoint.
+
+The adjoint functor theorems give a converse for functors on a complete
+category, under size conditions: preserving limits is \emph{almost}
+enough. So, to know whether free objects of some kind exist, check that
+the category is complete, and that the forgetful functor preserves
+limits and satisfies a size condition.
+
+The section ends with one adjunction that is important enough to have
+its own name. Cartesian closedness says that maps out of a product can
+be \emph{curried}: a function of two variables is a function of one
+variable whose values are functions.
+
+\figVseventeenCurry
+
+\head{Adjoints and limits}
+
+As in \xref{sec-V-15}{section 15}, categories are locally small. We use
+``complete'' from \xref{it-V-12.6}{Definition 12.6}, and the comma
+category \((A ⇒ G)\) of \xref{it-V-6.1}{Definition 6.1}.
+
+\nexttarget{it-\bookid-17.1}\statement{Theorem 17.1}{Adjoints and limits}{Leinster 6.3.1}{Right adjoints preserve limits, and left adjoints preserve colimits.}
+
+\head{Proof, step by step: right adjoints preserve limits (Theorem 17.1)}
+
+Let \(F ⊣ G\) with \(G\;{:}\;ℬ → 𝒜\), and let \((L, p)\) be a limit of
+\(D\;{:}\;\mathbf{I} → ℬ\). For every object \(A\) of \(𝒜\), naturally
+in \(A\):
+
+\nopagebreak
+
+\nopagebreak
+
+\display{\mathcal{A}(A, G(L)) \cong \mathcal{B}(F(A), L) \cong \lim_I \mathcal{B}(F(A), D(I)) \cong \lim_I \mathcal{A}(A, G D(I)) \cong \mathrm{Cone}(A, G \circ D)}
+
+\begin{steps}
+\step{Cross over, and back.}{The adjunction bijection is natural in both variables, so it is
+compatible with the maps \(D(u)\) and passes to limits.}{The first and third isomorphisms are the adjunction.}
+\step{Use the limit in}{}{\(ℬ\). The second is ``representables preserve limits''
+(\xref{it-V-16.1}{Proposition 16.1}).}
+\step{Recognise the cones.}{}{The fourth is the description of limits in \(\mathbf{Set}\)
+(\xref{it-V-12.5}{Proposition 12.5}): a compatible family of maps
+\(A → G(D(I))\) is a cone on \(G ∘ D\).}
+\step{Read off the limit in}{The adjunction bijection is natural in the object of \(ℬ\), so the
+transpose of \(p_{I} ∘ h\) is \(G(p_I) \circ (\text{transpose of } h)\).
+Hence the composite bijection sends \(g\;{:}\;A → G(L)\) to the cone
+\((G(p_{I}) ∘ g)\), and the identity of \(G(L)\) to \((G(p_{I}))\).}{\(𝒜\). So \(G(L)\) represents \(\operatorname{Cone}({−}, G ∘ D)\), and
+by \xref{it-V-15.3}{Proposition 15.3} it is a limit of \(G ∘ D\), with
+the limit cone \((G(p_{I}))\). ∎}
+\end{steps}
+
+Dually, left adjoints preserve colimits.
+
+\head{Example: distributivity, and missing adjoints}
+
+Two quick uses of \xref{it-V-17.1}{Theorem 17.1}.
+
+\emph{Distributivity for free.} In \(\mathbf{Set}\), \({−} × A\) is a
+left adjoint (its right adjoint is \(({−})^{A}\),
+\xref{it-V-4.4}{Proposition 4.4}), so it preserves sums:
+\((B + C) × A ≅ (B × A) + (C × A)\). The same holds in any cartesian
+closed category (\xref{it-V-17.4}{Definition 17.4} below) with binary
+sums, with no element-by-element proof.
+
+\emph{Proving that there is no adjoint.}
+\(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) does not preserve binary sums
+(\xref{ex-V-14.2}{exercise 14.2}), so \(U\) is not a left adjoint: it
+has no right adjoint.
+
+The free functor \(F\;{:}\;\mathbf{Set} → \mathbf{Grp}\) does not
+preserve binary products, since \(F(1 × 1) = F(1) = ℤ\) while
+\(F(1) × F(1) = ℤ × ℤ\) is not cyclic; so \(F\) is not a right adjoint:
+it has no left adjoint.
+
+\head{When does a functor have an adjoint?}
+
+A left adjoint of \(G\) gives, for each \(A\), an initial object of
+\((A ⇒ G)\) (\xref{it-V-6.2}{Theorem 6.2}). The size condition asks for
+something weaker: a \emph{set} of objects that together do the work of
+an initial one.
+
+\nexttarget{it-\bookid-17.2}\statement{Definition 17.2}{Weakly initial set}{Leinster 6.3.9}{A \emph{weakly initial set} in a category \(𝒞\) is a set \(S\) of
+objects such that every object of \(𝒞\) has at least one map from some
+member of \(S\).}
+
+\nexttarget{it-\bookid-17.3}\statement{Theorem 17.3}{General adjoint functor theorem}{Leinster 6.3.10}{Let \(ℬ\) be complete and locally small, and \(G\;{:}\;ℬ → 𝒜\) a functor
+such that, for each object \(A\) of \(𝒜\), the comma category
+\((A ⇒ G)\) has a weakly initial set (the \emph{solution-set
+condition}). Then \(G\) has a left adjoint if and only if \(G\)
+preserves limits.}
+
+We do not prove \xref{it-V-17.3}{Theorem 17.3}; the proof is in
+Leinster's appendix. ``Only if'' is \xref{it-V-17.1}{Theorem 17.1}; the
+idea of ``if'' is the ordered-set case,
+\xref{it-V-17.6}{Proposition 17.6} below.
+
+The \emph{special adjoint functor theorem} (Leinster 6.3.13) replaces
+the solution-set condition by further conditions on \(𝒜\) and \(ℬ\)
+alone; its precise statement is in Mac Lane, \emph{Categories for the
+Working Mathematician}, section V.8.
+
+\head{Cartesian closed categories}
+
+\nexttarget{it-\bookid-17.4}\statement{Definition 17.4}{Cartesian closed}{Leinster 6.3.15}{A category \(𝒜\) is \emph{cartesian closed} if it has finite products
+and, for each object \(B\), the functor \({−} × B\;{:}\;𝒜 → 𝒜\) has a
+right adjoint \(({−})^{B}\). The object \(C^{B}\) is the
+\emph{exponential}:
+
+\nopagebreak
+
+\display{\mathcal{A}(A \times B, C) \cong \mathcal{A}(A, C^B) \qquad \text{naturally in } A \text{ and } C}}
+
+\figVseventeenEval
+
+\(\mathbf{Set}\), \(\mathbf{Cat}\) (small categories) and presheaf
+categories are cartesian closed.
+
+\(\mathbf{Vect}_{k}\) is not (Leinster 6.3.18): its terminal object
+\(\{0\}\) is also initial, and in a cartesian closed category
+\(0 × B ≅ 0\) for an initial object 0 (\xref{ex-V-17.5}{exercise 17.5});
+but in \(\mathbf{Vect}_{k}\), \(\{0\} × B ≅ B\), which is not \(\{0\}\)
+when \(B ≠ \{0\}\).
+
+\nexttarget{it-\bookid-17.5}\statement{Theorem 17.5}{Presheaf categories are cartesian closed}{Leinster 6.3.20}{For every small category \(𝒜\), the presheaf category
+\([𝒜^{\mathrm{op}}, \mathbf{Set}]\) is cartesian closed. The exponential
+\(Y^{X}\) has value at \(A\) the set of natural transformations
+\(H_{A} × X ⇒ Y\).}
+
+\xref{ex-V-17.15}{Exercise 17.15} shows that \(Y^{X}\) can only be this;
+the proof that it works (Leinster 6.3.20) uses the density theorem, and
+we do not give it.
+
+\head{The adjoint functor theorem for ordered sets}
+
+\nexttarget{it-\bookid-17.6}\statement{Proposition 17.6}{Adjoint functor theorem for ordered sets}{}{Let \(P\) and \(Q\) be ordered sets, with \(P\) complete (every subset
+has a meet), and let \(G\;{:}\;P → Q\) be order-preserving. Then \(G\)
+has a left adjoint if and only if \(G\) preserves all meets (Leinster
+6.3.7). The left adjoint is then
+
+\display{F(q) = \bigwedge \{ p \in P : q \le G(p) \}}}
+
+\figVseventeenOrdered
+
+\head{Proof: the ordered case (Proposition 17.6)}
+
+\begin{steps}
+\step{\(F(q)\) is below every \(p\) that works.}{}{Suppose \(G\) preserves meets, and define \(F\) as above. If
+\(q ≤ G(p)\), then \(p\) is in the set, so \(F(q) ≤ p\).}
+\step{\(F(q)\) itself works.}{}{Since \(G\) preserves meets, \(G(F(q))\) is the meet of the \(G(p)\)
+with \(q ≤ G(p)\), and \(q\) is a lower bound of these, so
+\(q ≤ G(F(q))\).}
+\step{This is an adjunction.}{}{Hence if \(F(q) ≤ p\), then \(q ≤ G(F(q)) ≤ G(p)\), as \(G\) preserves
+order. So \(F(q) ≤ p ⟺ q ≤ G(p)\), which is an adjunction \(F ⊣ G\)
+(\(F\) is order-preserving, since \(q ≤ q^{\prime} ≤ G(F(q^{\prime}))\)
+gives \(F(q) ≤ F(q^{\prime})\)).}
+\step{Only if.}{}{Conversely, a right adjoint preserves limits by
+\xref{it-V-17.1}{Theorem 17.1}, and meets are limits: they are the
+products of the ordered set, as in \xref{ex-V-12.2}{exercise 12.2}. ∎}
+\end{steps}
+
+\begin{mistakes}
+\mistake{Applying the adjoint functor theorems without the size condition.}{Preserving limits is not enough on its own; check the solution-set
+condition of \xref{it-V-17.3}{Theorem 17.3} (or the conditions of the
+special theorem). For ordered sets there is no size condition
+(\xref{it-V-17.6}{Proposition 17.6}).}
+\mistake{Thinking left adjoints preserve limits.}{Left adjoints preserve colimits; free functors usually do not preserve
+products (\xref{ex-V-17.2}{exercise 17.2}).}
+\mistake{Thinking every category with finite products is cartesian closed.}{The right adjoints \(({−})^{B}\) must exist; \(\mathbf{Vect}_{k}\) has
+finite products but is not cartesian closed.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+An \emph{elementary topos} is a category with finite limits that is
+cartesian closed and has a subobject classifier \(Ω\); Book VII starts
+from this definition, with finite colimits added to the list (they
+follow from the rest, as \xref{sec-V-13}{section 13} says).
+
+Presheaf categories are toposes: they have all limits
+(\xref{sec-V-16}{section 16}), they are cartesian closed
+(\xref{it-V-17.5}{Theorem 17.5}), and \(Ω(A)\) is the set of sieves on
+\(A\) (\xref{sec-V-10}{section 10}).
+
+In a topos the subobjects of an object form a \emph{Heyting algebra}, in
+which implication is right adjoint to meet: \(U ∧ V ≤ W\) if and only if
+\(U ≤ (V ⇒ W)\). The open sets of a space are the model
+(\xref{sec-IV-11}{Book IV, section 11}, and
+\xref{ex-V-17.10}{exercises 17.10} and \xref{ex-V-17.11}{17.11}): the
+logic of a topos is intuitionistic, and excluded middle may fail. Book
+VI studies this logic on its own.
+
+\xref{sec-V-18}{Section 18} asks for cartesian closedness in every slice
+(locally cartesian closed categories), and \xref{sec-V-20}{section 20}
+shows that every adjunction \(F ⊣ G\) gives a monad \(GF\).
+
+\takeaway{Right adjoints preserve limits and left adjoints colimits; on a complete
+category, and with a size condition, preserving limits is enough to have
+a left adjoint; presheaf categories are cartesian closed.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-17.5}{17.5},
+\xref{ex-\bookid-17.8}{17.8}, \xref{ex-\bookid-17.9}{17.9},
+\xref{ex-\bookid-17.12}{17.12}, \xref{ex-\bookid-17.15}{17.15}.
+
+\exercise{17.1}{}{}{Use \xref{it-V-17.1}{Theorem 17.1} to show that
+\(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) preserves limits.}
+\exercise{17.2}{}{}{Show that the free group functor \(\mathbf{Set} → \mathbf{Grp}\) does
+not preserve binary products.}
+\exercise{17.3}{}{}{Let \(S\;{:}\;\mathbf{Set} → \mathbf{Set}\) be the functor
+\(S(A) = A × A\). Find a left adjoint of \(S\). Then show that \(S\) has
+no right adjoint.}
+\exercise{17.4}{◆}{}{Let \(𝒜\) be a cartesian closed category with binary sums. Show that
+\((A × B)^{C} ≅ A^{C} × B^{C}\) and \(A^{B + C} ≅ A^{B} × A^{C}\). Which
+rules for powers of numbers are these?}
+\exercise{17.5}{◆}{}{In a cartesian closed category with an initial object 0, show that
+\(0 × A ≅ 0\) for every \(A\).}
+\exercise{17.6}{}{}{Show that \(\mathbf{Set}\) is cartesian closed, and describe the counit
+of the adjunction \({−} × B ⊣ ({−})^{B}\).}
+\exercise{17.7}{◆}{}{For small categories \(𝒜\), \(ℬ\) and \(𝒞\), show that functors
+\(𝒜 × ℬ → 𝒞\) correspond to functors \(𝒜 → [ℬ, 𝒞]\).}
+\exercise{17.8}{◆}{}{Let \(f\;{:}\;A → B\) be a function. Use
+\xref{it-V-17.6}{Proposition 17.6} and its dual to show, without a
+formula, that the inverse image \(f^{-1}\;{:}\;𝒫(B) → 𝒫(A)\) has a left
+adjoint and a right adjoint. Then describe both for the projection
+\(f\;{:}\;A × B → B\).}
+\exercise{17.9}{}{}{In \(𝒫(A)\), ordered by \(⊆\), show that \(U ∩ V ⊆ W\) if and only if
+\(U ⊆ (A ∖ V) ∪ W\). Deduce that \(𝒫(A)\), as a category, is cartesian
+closed.}
+\exercise{17.10}{◆}{}{In the ordered set of open subsets of \(ℝ\), show that \(U ∩ V ⊆ W\) if
+and only if \(U ⊆ (V ⇒ W)\), where \(V ⇒ W\) is the interior of
+\((ℝ ∖ V) ∪ W\).}
+\exercise{17.11}{}{}{In \xref{ex-V-17.10}{exercise 17.10}, let \(¬V = (V ⇒ ∅)\). Compute
+\(¬V\) for \(V = (0, ∞)\), and show that \(V ∪ ¬V ≠ ℝ\).}
+\exercise{17.12}{◆}{}{Show that a functor with a left adjoint preserves terminal objects, and
+deduce that \(A ↦ A + 1\) on \(\mathbf{Set}\) has no left adjoint.}
+\exercise{17.13}{★}{cf. Leinster, 6.3}{Show that \(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) satisfies the
+solution-set condition of \xref{it-V-17.3}{Theorem 17.3}.}
+\exercise{17.14}{}{}{For \(𝒜 = \mathbf{1}\), check that the formula of
+\xref{it-V-17.5}{Theorem 17.5} gives the usual function sets.}
+\exercise{17.15}{◆}{}{Show that if an exponential \(Y^{X}\) exists in
+\([𝒜^{\mathrm{op}}, \mathbf{Set}]\), its value at \(A\) is in bijection
+with the set of natural transformations \(H_{A} × X ⇒ Y\).}
+
+\hinthead
+
+\hint{17.4}{The first is \xref{it-V-17.1}{Theorem 17.1}. For the second, describe
+the maps \(X → A^{B + C}\) and use that \({−} × X\), or \(X × −\),
+preserves sums.}
+\hint{17.5}{\(A × −\) is a left adjoint, and an initial object is a colimit of the
+empty diagram.}
+\hint{17.7}{Fix the first variable.}
+\hint{17.8}{\(f^{-1}\) preserves all intersections and all unions. For the
+projection, \(S ⊆ A × B\) is a relation: when does \(f^{-1}(T)\) contain
+\(S\), and when is it contained in \(S\)?}
+\hint{17.10}{\(U\) is open, and \(V ⇒ W\) is the largest open set contained in
+\((ℝ ∖ V) ∪ W\).}
+\hint{17.12}{A terminal object is a limit of the empty diagram.}
+\hint{17.13}{A function from a set \(S\) into a group factors through the subgroup
+generated by its image, whose size is bounded in terms of \(| S|\)
+alone.}
+\hint{17.15}{Use the Yoneda lemma, then the exponential adjunction.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  Cones with vertex \(A\) are natural transformations \(ΔA ⇒ D\)
+  (\xref{it-V-15.7}{Proposition 15.7}), and lim is right adjoint to
+  \(Δ\) (\xref{it-V-15.6}{Proposition 15.6}).
+\item
+  Representables preserve limits (\xref{it-V-16.1}{Proposition 16.1}).
+\item
+  Right adjoints preserve limits (\xref{it-V-17.1}{Theorem 17.1}).
+\item
+  The adjoint functor theorem for ordered sets
+  (\xref{it-V-17.6}{Proposition 17.6}).
+\end{enumerate}}

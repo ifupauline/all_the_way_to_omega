@@ -1,0 +1,93 @@
+\answerhead{sec-\bookid-22}{22}{Formal set theory and toposes}
+
+\answer{22.1}{}{\(∀u\,∀v\,∃w\,∀t\,(t ∈ w ⟺ (t ≈ u ∨ t ≈ v))\).}
+\answer{22.2}{}{If \(z\) and \(z^{\prime}\) both satisfy
+\(∀y\,(y ∈ z ⟺ (y ∈ x ∧ φ(y)))\), then \(z\) and \(z^{\prime}\) have the
+same members, so \(z ≈ z^{\prime}\) by Extensionality. ∎}
+\answer{22.3}{}{\(u\) and \(v\) lie in \(A ∪ B\), so \(\{u\} ⊆ A ∪ B\) and
+\(\{u, v\} ⊆ A ∪ B\), that is \(\{u\}\), \(\{u, v\} ∈ 𝒫(A ∪ B)\). Hence
+\((u, v) = \{\{u\}, \{u, v\}\} ⊆ 𝒫(A ∪ B)\), that is
+\((u, v) ∈ 𝒫(𝒫(A ∪ B))\). ∎}
+\answer{22.4}{}{Write \(P(z, u, v)\) for ``\(z\) is the pair \((u, v)\)''. Then ``\(F\)
+is a function from \(A\) to \(B\)'' is the conjunction of \(∀z ∈ F\)
+\((z ∈ A × B)\), of \(∀u ∈ A\,∃z ∈ F\,∃v ∈ B\,P(z, u, v)\), and of
+\(∀z ∈ F\,∀z^{\prime} ∈ F\,∀u ∈ A\,∀v ∈ B\,∀v^{\prime} ∈ B\,((P(z, u, v) ∧ P(z^{\prime}, u, v^{\prime})) ⊃ v ≈ v^{\prime})\).
+All quantifiers are bounded, so the formula is bounded when \(P\) is
+(\xref{ex-VII-22.9}{exercise 22.9}).}
+\answer{22.5}{}{If \(x ∈ ⋃𝒫(A)\), then \(x ∈ B\) for some \(B ⊆ A\), so \(x ∈ A\).
+Conversely, if \(x ∈ A\), then \(x ∈ A ∈ 𝒫(A)\), so \(x ∈ ⋃𝒫(A)\). By
+Extensionality, \(⋃𝒫(A) = A\).
+
+If \(x ∈ A\), then every member of \(x\) is in \(⋃A\), that is,
+\(x ⊆ ⋃A\). So \(x ∈ 𝒫(⋃A)\).
+
+Let \(A = \{\{∅\}\}\). Then \(⋃A = \{∅\}\), and \(𝒫(⋃A) = \{∅, \{∅\}\}\)
+contains \(∅\), which is not in \(A\). ∎}
+\answer{22.6}{}{If \(m ∈ n\), then \(m = \{0, \ldots, m − 1\}\) with \(m < n\), so
+\(m ⊆ n\). If \(n ∈ ω\), every member of \(n\) is a finite ordinal, so
+\(n ⊆ ω\). ∎}
+\answer{22.7}{}{Let \(A\), \(B\) be transitive. If \(x ∈ A ∪ B\), say \(x ∈ A\), then
+\(x ⊆ A ⊆ A ∪ B\). If \(x ∈ A ∩ B\), then \(x ⊆ A\) and \(x ⊆ B\), so
+\(x ⊆ A ∩ B\). ∎}
+\answer{22.8}{}{$\mathrm{TC}(\{\{\{\emptyset\}\}\})$ must contain the member
+\(\{\{∅\}\}\), then its member \(\{∅\}\), then its member \(∅\). The set
+\(\{\{\{∅\}\}, \{∅\}, ∅\}\) is transitive (each member's members are in
+it), so it is the transitive closure.}
+\answer{22.9}{Say what the members of \(z\) are, and then what the members of those
+members are; each statement only looks inside sets that are named.}{``\(w = \{u\}\)'' is \(u ∈ w ∧ ∀t ∈ w\,(t ≈ u)\), and
+``\(w = \{u, v\}\)'' is \(u ∈ w ∧ v ∈ w ∧ ∀t ∈ w\,(t ≈ u ∨ t ≈ v)\).
+Then ``\(z\) is the pair \((u, v)\)'' is
+\(∀w ∈ z\,(w = \{u\} ∨ w = \{u, v\}) ∧ ∃w ∈ z\,(w = \{u\}) ∧ ∃w ∈ z\,(w = \{u, v\})\).
+Every quantifier is bounded by \(z\) or \(w\).
+
+Finally ``\(z ∈ A × B\)'' is \(∃u ∈ A\,∃v ∈ B\) (\(z\) is the pair
+\((u, v)\)), also bounded. ∎}
+\answer{22.10}{Russell's paradox only uses separation by the formula \({∼}(x ∈ x)\),
+which is bounded.}{Suppose \(V\) is a set with \(x ∈ V\) for every \(x\). The formula
+\({∼}(x ∈ x)\) is bounded (it has no quantifiers), so Bounded Separation
+gives \(R\) with \(x ∈ R ⟺ (x ∈ V ∧ {∼}(x ∈ x))\) for all \(x\). Since
+\(R ∈ V\), this gives \(R ∈ R ⟺ {∼}(R ∈ R)\), a contradiction. ∎}
+\answer{22.11}{}{Not degenerate: an arrow \(1 → 0\) would be a function from \(\{∅\}\) to
+\(∅\), which must contain a pair \((∅, v)\) with \(v ∈ ∅\); there is
+none.
+
+Extensionality: an element \(1 → A\) picks one member \(u\) of \(A\). If
+\((A, F, B)\) and \((A, G, B)\) satisfy \(F ∘ x = G ∘ x\) for every
+element \(x\), then \(F(u) = G(u)\) for every member \(u\) of \(A\); so
+\(F\) and \(G\) contain the same pairs \((u, F(u))\), and \(F = G\) by
+Extensionality. ∎}
+\answer{22.12}{}{\(r\) is monic since its domain is 1. For \(g\;{:}\;𝒫(b) → b\), the
+recursion equation \(f = g ∘ 𝒫f ∘ r\) reads
+\(f(∗) = g(f[r(∗)]) = g(f[∅]) = g(∅)\), which has exactly one solution.
+So \(r\) is a tso. It represents the transitive set \(\{∅\} = 1\): one
+element with no members. ∎}
+\answer{22.13}{Recursion is \(∈\)-recursion, which fails on cycles; with the cycle, the
+equations only say \(f(0) = f(1)\).}{\(r(0) = \{1\} ≠ \{0\} = r(1)\), so \(r\) is monic. Take
+\(b = \{0, 1\}\) and \(g\;{:}\;𝒫(b) → b\) with \(g(\{0\}) = 0\),
+\(g(\{1\}) = 1\) and \(g(∅) = g(b) = 0\). The recursion equation says
+\(f(0) = g(\{f(1)\}) = f(1)\) and \(f(1) = g(\{f(0)\}) = f(0)\). Both
+constant functions, \(f ≡ 0\) and \(f ≡ 1\), satisfy it, so the solution
+is not unique and \(r\) is not recursive. ∎
+
+Reading \(x\,R\,y\) as \(x ∈ r(y)\): 1 \(R\) 0 and 0 \(R\) 1, a cycle
+``\(0 ∈ 1 ∈ 0\)'', so \(R\) is not well-founded.}
+\answer{22.14}{}{Regularity applied to \(\{x\}\) gives a member of \(\{x\}\) disjoint
+from \(\{x\}\); the only member is \(x\), so \(x ∩ \{x\} = ∅\) and
+\(x ∉ x\). If \(x ∈ y\) and \(y ∈ x\), apply Regularity to \(\{x, y\}\):
+if the member it gives is \(x\), then \(y ∈ x ∩ \{x, y\}\), and if it is
+\(y\), then \(x ∈ y ∩ \{x, y\}\). Both contradict disjointness. ∎}
+\answer{22.15}{An \(∈\)-isomorphism must send a set to the set of images of its
+members; \(∈\)-induction (here, a minimal counterexample) shows that it
+fixes everything.}{Let \(C = \{x ∈ A\;{:}\;f(x) ≠ x\}\), a set by Separation, and suppose
+\(C ≠ ∅\). By Regularity, \(C\) has a member \(x\) with \(x ∩ C = ∅\).
+Every \(y ∈ x\) lies in \(A\), since \(A\) is transitive, and not in
+\(C\), so \(f(y) = y\).
+
+Now we compute \(f(x)\). If \(y ∈ x\), then \(f(y) ∈ f(x)\), that is
+\(y ∈ f(x)\). If \(z ∈ f(x)\), then \(z ∈ B\), since \(B\) is
+transitive, so \(z = f(y)\) for some \(y ∈ A\), and \(f(y) ∈ f(x)\)
+gives \(y ∈ x\); so \(z = f(y) = y ∈ x\).
+
+Hence \(f(x)\) and \(x\) have the same members, \(f(x) = x\) by
+Extensionality, and \(x ∉ C\), a contradiction. So \(C = ∅\), \(f\) is
+the identity, and \(B = f[A] = A\). ∎}

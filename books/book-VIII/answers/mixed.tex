@@ -1,0 +1,873 @@
+\answerhead{special-\bookid-mixed}{}{Mixed problems}
+
+\answer{M1}{Test each property on the smallest objects available, here 1, \(G\) and
+a coset space.}{(a) \(f^{*}\) does not change the underlying functions, so it is
+faithful. ∎
+
+\VIIIanswerbreak
+
+(b) Let \(φ\) be onto. A map between \(H\)-sets that commutes with every
+\(φ(g)\) commutes with every \(h ∈ H\), so \(f^{*}\) is full.
+Conversely, let \(K = φ(G)\), and let \(Y\) be the right \(H\)-set of
+the cosets \(Kh\). The coset \(K\) is fixed by all \(k ∈ K\). So
+\(∗ ↦ K\) is a \(G\)-map \(f^{*}(1) → f^{*}(Y)\). If \(f^{*}\) is full,
+this is an \(H\)-map, so \(K\) is fixed by all of \(H\), that is,
+\(K = H\). ∎
+
+\VIIIanswerbreak
+
+(c) If \(φ\) is an isomorphism, \(f\) is an equivalence. Conversely, let
+\(f\) be an embedding. By (a) it is also a surjection, so it is an
+equivalence (\xref{ex-VIII-16.8}{exercise 16.8}), and \(f^{*}\) is an
+equivalence of categories. By (b), \(φ\) is onto. The \(G\)-set \(G\),
+with right multiplication, is isomorphic to some \(f^{*}(Y)\). In
+\(f^{*}(Y)\) the kernel of \(φ\) acts trivially; in \(G\) only 1 fixes a
+point. So the kernel is trivial. ∎
+
+\VIIIanswerbreak
+
+(d) If \(φ\) is an isomorphism, \(f_{!}\) is an equivalence. Conversely,
+let \(f_{!}\) be left exact. By \xref{it-VIII-15.8}{Theorem 15.8},
+\(f_{!}(X) = X ⊗_{G} H\) is the set of orbits of \(G\) on \(X × H\) for
+\((x, h)·g = (x·g, φ(g)^{-1}h)\). So \(f_{!}(1)\) is the set of cosets
+\(φ(G)h\). It must have one element, so \(φ\) is onto.
+
+Next, \(f_{!}(G) ≅ H\) by \(g ⊗ h ↦ φ(g)h\). As \(f_{!}\) preserves the
+product \(G × G\), the map
+\((g, g^{\prime}) ⊗ h ↦ (φ(g)h, φ(g^{\prime})h)\) is injective. Let
+\(φ(k) = 1\). Then \((k, 1) ⊗ 1\) and \((1, 1) ⊗ 1\) have the same
+image, so they are equal: there is \(g ∈ G\) with
+\((k, 1) = (1, 1)·g = (g, g)\). Hence \(k = 1\), and \(φ\) is injective.
+∎
+
+\VIIIanswerbreak
+
+(e) \(f^{*}\) preserves limits. In \(BG\) and in \(BH\), \(Ω\) has two
+elements with trivial action (\xref{ex-VIII-1.2}{exercise 1.2}), and
+\(f^{*}\) sends true to true. In both toposes the exponential \(Y^{X}\)
+is the set of all functions \(ψ\;{:}\;X → Y\), with
+\((ψ·k)(x) = ψ(x·k^{-1})·k\) (\xref{ex-VIII-1.10}{exercise 1.10}). If
+\(G\) acts through \(φ\), this is the same formula, and evaluation is
+the same function. So \(f^{*}\) preserves the subobject classifier and
+exponentials: it is logical. ∎}
+\answer{M2}{A section of a constant sheaf is a decomposition of \(A\) into pieces,
+and decompositions of a ring are given by idempotents.}{(a) The arrow \([0, 1]\;{:}\;1 + 1 → 𝒪\) is monic, because the
+subobjects 0 and 1 of \(𝒪\) are disjoint: by \(¬(0 = 1)\), their
+intersection is 0 (\xref{it-VIII-9.3}{Corollary 9.3} (d)). Its image is
+contained in \(\{e \mid e^{2} = e\}\). For the other inclusion we argue
+internally. Let \(e^{2} = e\), so \(e(1 − e) = 0\). As \(𝒪\) is local,
+\(e\) or \(1 − e\) is invertible. In the first case \(1 − e = 0\), so
+\(e = 1\). In the second case \(e = 0\). ∎
+
+\VIIIanswerbreak
+
+(b) Let \(D ⊆ 𝒪^{n}\) be the object of all tuples with the stated
+equations. Limits of sheaves are computed at each \(A\), so \(D(A)\) is
+the set of these tuples in \(A\). Let the \(i\)-th arrow \(1 → D\) pick
+the tuple with 1 in place \(i\) and 0 elsewhere. Two of these can only
+be equal if \(0 = 1\), so they are pairwise disjoint and \(Δ(n) → D\) is
+monic.
+
+It is epic: let \((e_{1}, \ldots, e_{n})\) be in \(D\). Since
+\(e_{1} + \cdots + e_{n} = 1\) is invertible, some \(e_{i}\) is
+invertible (\xref{ex-VIII-24.7}{exercise 24.7}). From \(e_{i}e_{j} = 0\)
+we get \(e_{j} = 0\) for \(j ≠ i\), and then \(e_{i} = 1\). So
+\(Δ(n) ≅ D\). ∎
+
+For \(n = 2\) the tuple is \((e, 1 − e)\) with \(e^{2} = e\), as in (a).
+
+\VIIIanswerbreak
+
+(c) The ring \(ℤ/60\) is isomorphic to \(ℤ/4 × ℤ/3 × ℤ/5\). An element
+of a product satisfies equations if and only if each coordinate does.
+Each factor is a local ring, so by the argument in (b), read in
+\(\mathbf{Set}\), there are exactly \(n\) tuples in each factor. So
+\(Δ(n)(ℤ/60)\) has \(n^{3}\) elements: 8 for \(n = 2\) and 27 for
+\(n = 3\).
+
+\VIIIanswerbreak
+
+(d) No. In \([\mathbf{fp}, \mathbf{Set}]\) the coproduct \(1 + 1\) has
+two elements at every stage. The ring \(ℤ/60\) has 8 idempotents, and
+the ring \(\{0\}\) has one.}
+\answer{M3}{The Example of \xref{sec-VIII-10}{section 10} has four topologies for
+two elements. Ask for each of them which objects are still ``seen'' by
+the sheaves.}{(a) Let \(φ\;{:}\;A → P\) be the inclusion. It is full and faithful, so
+\(\operatorname{PSh}(A) → \operatorname{PSh}(P)\), with \(φ^{*}(F)\) the
+restriction of \(F\) to \(A\), is an embedding
+(\xref{ex-VIII-16.12}{exercise 16.12}). By
+\xref{it-VIII-16.7}{Corollary 16.7},
+\(\operatorname{PSh}(A) ≃ \operatorname{Sh}_{j}(\operatorname{PSh}(P))\)
+for a topology \(j\), and \(B ⊆ E\) is \(j\)-dense if and only if
+\(φ^{*}(B) = φ^{*}(E)\) (\xref{ex-VIII-16.7}{exercise 16.7}). By
+\xref{it-VIII-10.11}{Theorem 10.11}, \(j\) comes from the Grothendieck
+topology in which a sieve \(S\) on \(p\) covers when it is dense in
+\(y(p)\). That means \(q ∈ S\) for all \(q ∈ A\) with \(q ≤ p\). So this
+topology is \(J_{A}\), and its sheaves are the \(j\)-sheaves. ∎
+
+\VIIIanswerbreak
+
+(b) \emph{Different \(A\) give different topologies.} The set \(A\) can
+be found from \(J_{A}\). If \(p ∈ A\), every sieve in \(J_{A}(p)\)
+contains \(p\), so it is maximal. If \(p ∉ A\), the sieve
+\(\{q\;{:}\;q < p\}\) is in \(J_{A}(p)\) and is not maximal.
+
+\emph{Every topology is of this form.} Let \(J\) be a topology, and let
+\(A\) be the set of the \(p\) that are covered only by the maximal
+sieve. Let \(S ∈ J(p)\), and \(q ∈ A\) with \(q ≤ p\). By stability
+\(\{r ∈ S\;{:}\;r ≤ q\}\) covers \(q\), so it is maximal and \(q ∈ S\).
+So \(J(p) ⊆ J_{A}(p)\).
+
+For the converse, let \(S ∈ J_{A}(p)\). We show \(S ∈ J(p)\), and assume
+that this is known for all \(q < p\). If \(p ∈ A\), then \(p ∈ S\) and
+\(S\) is maximal. If \(p ∉ A\), some covering sieve \(R\) on \(p\) is
+not maximal, so all its elements are \(< p\). For \(q ∈ R\) the sieve
+\(\{r ∈ S\;{:}\;r ≤ q\}\) contains all elements of \(A\) below \(q\), so
+it covers \(q\) by assumption. By transitivity \(S\) covers \(p\). ∎
+
+By \xref{it-VIII-10.11}{Theorem 10.11} and
+\xref{it-VIII-16.7}{Corollary 16.7}, subtoposes of
+\(\operatorname{PSh}(P)\) correspond to topologies on \(P\).
+
+\VIIIanswerbreak
+
+(c) \(\operatorname{PSh}(A)\) is Boolean if and only if \(A\) is a
+groupoid (\xref{ex-VIII-12.9}{exercise 12.9}). For a poset this means
+that \(q ≤ p\) in \(A\) only if \(q = p\).
+
+So the \(A\) in which no two different elements are comparable are the
+ones we want. By \xref{it-VIII-12.3}{Theorem 12.3} (b), \(S\) covers
+\(p\) for \(¬¬\) if every \(q ≤ p\) has some \(r ≤ q\) in \(S\).
+
+In a finite poset every \(q\) is above a minimal element, so this holds
+if and only if \(S\) contains all minimal elements below \(p\). So
+\(¬¬\) is \(J_{A}\) for the set \(A\) of minimal elements of \(P\).}
+\answer{M4}{A monic arrow on \(Ω\) knows only one fixed value, \(m(⊤)\), and all the
+information has to be squeezed out of ``\(p\) holds if and only if
+\(p = ⊤\)''.}{(a) We argue in the internal language. If \(p\) holds, then \(p = ⊤\),
+and so \(m(p) = m(⊤)\). Two truth values that imply each other are
+equal. As in the hint, \(a = m(⊤)\), \(b = m(a)\), \(c = m(b)\).
+
+\begin{enumerate}
+\tightlist
+\item
+  \emph{a implies \(b\).} If \(a\) holds, then \(a = ⊤\), so
+  \(b = m(⊤) = a\) holds.
+\item
+  \emph{\(b\) implies \(c = a\).} If \(b\) holds, then \(b = ⊤\), so
+  \(c = m(⊤) = a\).
+\item
+  \emph{a implies \(c\).} If \(a\) holds, so does \(b\) by step 1, and
+  then \(c = a\) by step 2.
+\item
+  \emph{\(c\) implies \(a\).} Suppose \(c\) holds. If \(b\) holds, then
+  \(a = c\) by step 2, so \(a\) holds. With step 1, \(a\) and \(b\)
+  imply each other, so \(b = a\). This says \(m(a) = m(⊤)\). As \(m\) is
+  monic, \(a = ⊤\), so \(a\) holds.
+\item
+  \emph{\(b = ⊤\).} By steps 3 and 4, \(c = a\), that is
+  \(m(b) = m(⊤)\). So \(b = ⊤\).
+\end{enumerate}
+
+Hence \(g = m ∘ m\) satisfies \(g(⊤) = ⊤\), and \(g\) is monic. Let
+\(p\) be any truth value. If \(p\) holds, then \(g(p) = g(⊤) = ⊤\)
+holds. If \(g(p)\) holds, then \(g(p) = ⊤ = g(⊤)\), so \(p = ⊤\) holds.
+So \(g(p) = p\). ∎
+
+No step used excluded middle or a choice, so by
+\xref{it-VIII-29.1}{Theorem 29.1} the argument holds in every topos.
+
+\VIIIanswerbreak
+
+(b) \(Ω(0) = \{∅, t_{0}\}\) and \(Ω(1) = \{∅, s, t_{1}\}\) with
+\(s = \{0 → 1\}\). The restriction \(Ω(1) → Ω(0)\) sends \(∅\) to \(∅\),
+and \(s\) and \(t_{1}\) to \(t_{0}\).
+
+A monic \(m\) is a bijection at each stage, by (a), and it commutes with
+restriction. One element lies over \(∅\) and two lie over \(t_{0}\), so
+\(m\) is the identity on \(Ω(0)\). On \(Ω(1)\) it fixes \(∅\), and it
+may fix or exchange \(s\) and \(t_{1}\). Both choices are natural. So
+there are two monic arrows: the identity, and the exchange of \(s\) and
+\(t_{1}\), which sends true to \(s\) at stage 1.}
+\answer{M5}{(b) says that a sheaf on the quotient is a sheaf upstairs with descent
+data, and upstairs, on \(ℝ\), nothing interesting can happen.}{(a) \(q\) is continuous. It is open, because \(q^{-1}(q(V))\) is the
+union of the open sets \(g·V\). On a set \(U\) as in the hypothesis,
+\(q\) is injective, so \(q\) maps \(U\) homeomorphically onto the open
+set \(q(U)\). So \(q\) is a local homeomorphism. \(G\) acts on \(X\)
+over \(X/G\), and on each fibre, which is an orbit, it acts transitively
+and freely. By \xref{it-VIII-18.2}{Proposition 18.2} the sheaf of
+sections of \(q\) is a \(G\)-torsor. ∎
+
+\VIIIanswerbreak
+
+(b) Put \(ℰ = \operatorname{Sh}(X/G)\) and let \(G\) stand also for the
+constant group object \(γ^{*}(G)\). By
+\xref{ex-VIII-28.12}{exercise 28.12}, \(ℰ\) is equivalent to the slice
+of the category of \(G\)-objects of \(ℰ\) over the torsor \(X\). We work
+with étale spaces over \(X/G\).
+
+An object of the slice is an étale space \(π\;{:}\;E → X/G\) with an
+action of \(G\) over \(X/G\) and an equivariant arrow \(p\;{:}\;E → X\)
+with \(q ∘ p = π\). An arrow between étale spaces over the same base is
+itself a local homeomorphism (near each point \(π\) and \(q\) are
+homeomorphisms onto open sets, and \(p\) is \(q^{-1} ∘ π\) there). So
+\(p\) is an étale space over \(X\) with a compatible action.
+
+Conversely, for such a \(p\) the composite \(q ∘ p\) is a local
+homeomorphism, and \(G\) acts on \(E\) over \(X/G\), since
+\(q(p(g·e)) = q(g·p(e)) = q(p(e))\). The arrows are the same on both
+sides. ∎
+
+\VIIIanswerbreak
+
+(c) \emph{Locally constant sheaves on \(ℝ\) are constant.} Let \(F\) be
+one, with étale space \(E → ℝ\). Every point has an open interval around
+it over which \(E ≅ I × S\), and over an interval, which is connected,
+the continuous sections are the constant ones. So over such an \(I\)
+there is exactly one section through each point of \(E\) over \(I\).
+
+Let \(e ∈ E\) lie over \(x\), and let \([{−}n, n]\) contain \(x\). It is
+a union of finitely many intervals \([t_{0}, t_{1}]\), \(\ldots\),
+\([t_{r-1}, t_{r}]\), each inside one of the intervals \(I\). Starting
+at \(x\), we continue the section through \(e\) from one piece to the
+next, in both directions.
+
+This gives a section over a neighbourhood of \([{−}n, n]\). It is the
+only one through \(e\), because the set where two sections agree is
+open, and it is also closed, as we see over each \(I\).
+
+So the sections for different \(n\) fit together, and through every
+\(e\) there is exactly one global section. Let \(S\) be the set of
+global sections. Then \((x, s) ↦ s(x)\) is a bijection \(ℝ × S → E\) and
+a local homeomorphism, so \(F ≅ Δ(S)\).
+
+\emph{On the circle.} Apply (b) to \(ℤ\) acting on \(ℝ\) by translation.
+If \(F\) is locally constant on \(ℝ/ℤ\), so is its pullback to \(ℝ\).
+
+Conversely, let \(E ≅ ℝ × S\) be constant. The sheaf on \(ℝ/ℤ\) is
+isomorphic, over the image of an open interval \(U\) of length less than
+1, to the restriction of \(E\) to \(U\), which is constant. So locally
+constant sheaves on the circle correspond to objects \(ℝ × S\) of
+\(\operatorname{Sh}_{ℤ}(ℝ)\).
+
+The action of \(1 ∈ ℤ\) is a homeomorphism
+\((x, s) ↦ (x + 1, σ_{x}(s))\). For fixed \(s\), \(σ_{x}(s)\) is a
+continuous function of \(x\) with values in the discrete set \(S\), so
+it is constant. So the action is given by one bijection \(σ\) of \(S\).
+By the same argument the arrows are the functions \(S → S^{\prime}\)
+that commute with \(σ\) and \(σ^{\prime}\). ∎}
+\answer{M6}{Write the axiom first. If you cannot, look for a colimit that leaves the
+class.}{(a) Let \(I\) be a small filtered category and \(M\) a functor from
+\(I\) to the models of \(T\) and their homomorphisms. For each sort
+\(X\), \(i ↦ M(i)(X)\) is an object of \([I, \mathbf{Set}]\), and
+because the maps are homomorphisms, \(M\) is an interpretation in the
+topos \([I, \mathbf{Set}]\). Limits, images and unions of subobjects are
+computed pointwise there. So a geometric formula is interpreted
+pointwise, and \(M\) is a model of \(T\) in \([I, \mathbf{Set}]\).
+
+The functor
+\(\operatorname{colim}\;{:}\;[I, \mathbf{Set}] → \mathbf{Set}\) has the
+right adjoint \(S ↦\) (constant functor \(S\)), and it is left exact,
+since \(I\) is filtered (\xref{ex-VIII-17.10}{exercise 17.10}). So it is
+the inverse image of a point, and it sends \(M\) to a model, by
+\xref{it-VIII-23.4}{Theorem 23.4} and the remark after it on infinite
+disjunctions. ∎
+
+\VIIIanswerbreak
+
+(b) \emph{Fields:} finite disjunctions suffice. The axioms are those of
+commutative rings, \(0 = 1 ⊢ ⊥\) and \(⊤ ⊢_{x} x = 0 ∨ ∃y\,(xy = 1)\).
+
+\emph{Torsion-free abelian groups:} finite disjunctions suffice, in fact
+none is needed. Add to the axioms of abelian groups the sequents
+\(nx = 0 ⊢_{x} x = 0\) for \(n ≥ 1\).
+
+\emph{Infinite sets:} neither. Let \(u\;{:}\;ℕ → ℕ\) send 0 to 0 and
+\(n + 1\) to \(n\). The colimit of \(ℕ → ℕ → \cdots\), with all arrows
+\(u\), has one element, because every element reaches 0. So a filtered
+colimit of infinite sets can be finite, against (a). (The axioms ``there
+are \(n\) different elements'' use \(¬(x = y)\), which is not
+geometric.)
+
+\emph{Cyclic groups:} neither. The colimit of \(ℤ → ℤ → \cdots\), with
+all arrows \(x ↦ 2x\), is the group of the fractions \(m/2^{k}\). It is
+not cyclic: \(m/2^{k}\) does not generate it, since \(1/2^{k+1}\) is not
+an integer multiple of \(m/2^{k}\).
+
+\emph{Every element nilpotent or invertible:} only infinitary. The axiom
+is \(⊤ ⊢_{x} ∃y\,(xy = 1) ∨ ⋁_{n}(x^{n} = 0)\), with \(n ≥ 1\). Suppose
+that \(T\) had finite disjunctions only. Add a constant \(c\) and the
+axioms \(c^{n} = 0 ⊢ ⊥\) for \(n ≥ 1\), and \(∃y\,(cy = 1) ⊢ ⊥\).
+
+Finitely many of these axioms involve only exponents \(n < N\) for some
+\(N ≥ 1\). The ring \(ℤ/2^{N}\) with \(c = 2\) is a model of them and of
+\(T\): even elements are nilpotent, odd ones are invertible, and
+\(2^{n} ≠ 0\) for \(n < N\). By \xref{ex-VIII-24.14}{exercise 24.14}
+there is a model of all the axioms. In it \(c\) is neither nilpotent nor
+invertible, a contradiction. ∎}
+\answer{M7}{An object can be extended to, or lifted from, only what the
+representables allow; so test with the representables first.}{Write \(y(1) = 1 = (\{∗\} → \{∗\})\) and \(y(0) = (∅ → \{∗\})\). An
+arrow \(1 → r\) is an element of \(A\), and an arrow \(y(0) → r\) is an
+element of \(B\).
+
+(a) Let \(r\) be injective as an object. The arrow \(0 → r\) extends
+along \(0 → 1\), so there is an arrow \(1 → r\), and \(A ≠ ∅\). Let
+\(b ∈ B\). The arrow \(y(0) → r\) given by \(b\) extends along the monic
+\(y(0) → 1\), so there is \(a ∈ A\) with \(r(a) = b\). So \(r\) is
+surjective.
+
+Conversely, let \(A ≠ ∅\) and let \(r\) be surjective, with a function
+\(s\;{:}\;B → A\) such that \(r ∘ s = 1\). Let \(X\) be a subobject of
+\(Y\) and \(g\;{:}\;X → r\) an arrow. Extend \(g_{0}\;{:}\;X(0) → B\) to
+a function \(h_{0}\;{:}\;Y(0) → B\); this is possible as \(B ≠ ∅\).
+
+For \(y ∈ Y(1)\) let \(h_{1}(y) = g_{1}(y)\) if \(y ∈ X(1)\), and
+\(h_{1}(y) = s(h_{0}(y·f))\) otherwise, where \(f\) is the arrow
+\(0 → 1\). Then \(r(h_{1}(y)) = h_{0}(y·f)\) in both cases. So \(h\) is
+an arrow that extends \(g\). ∎
+
+\VIIIanswerbreak
+
+(b) An object is projective if and only if every epic onto it has a
+right inverse (\xref{ex-VIII-9.12}{exercise 9.12}). Let \(r\) be an
+injective function and \(e\;{:}\;Y → r\) epic. For \(a ∈ A\) choose
+\(s_{1}(a) ∈ Y(1)\) with \(e(s_{1}(a)) = a\). For \(b = r(a)\) put
+\(s_{0}(b) = s_{1}(a)·f\); this is well defined, because \(a\) is
+determined by \(b\).
+
+For the other \(b\) choose any \(s_{0}(b) ∈ Y(0)\) with
+\(e(s_{0}(b)) = b\). Then \(s\) is a right inverse of \(e\).
+
+Conversely, let \(r\) be projective. Let \(Y\) be the function
+\(A → A + B\), the first injection; it is a coproduct of copies of
+\(y(1)\), one for each \(a ∈ A\), and of \(y(0)\), one for each
+\(b ∈ B\). Let \(e\;{:}\;Y → r\) be the identity of \(A\) at stage 1 and
+\([r, 1_{B}]\) at stage 0. It is epic, so it has a right inverse \(s\).
+Here \(s_{1} = 1_{A}\), and naturality says that \(s_{0} ∘ r\) is the
+first injection \(A → A + B\). So \(r\) is injective. ∎
+
+\VIIIanswerbreak
+
+(c) \(Ω(1) → Ω(0)\) sends \(\{∅, s, t_{1}\}\) onto \(\{∅, t_{0}\}\)
+(\xref{sec-VIII-10}{section 10}, Example), so it is surjective, and
+\(Ω(1) ≠ ∅\). Both properties hold when \(r\) is a bijection between
+non-empty sets.}
+\answer{M8}{Look for the sheaves that \(η^{*}\) sees: they only know what happens
+``on some non-empty open set'', which is what \(¬¬\) says here.}{(a) Let \(K_{S}\) be this presheaf. It is a sheaf: let \((U_{i})\) cover
+\(U ≠ ∅\), and let \(s_{i} ∈ K_{S}(U_{i})\) be compatible. Any two
+non-empty \(U_{i}\) and \(U_{j}\) meet, and on \(U_{i} ∩ U_{j} ≠ ∅\)
+restriction is the identity of \(S\). So all these \(s_{i}\) are the
+same element of \(S\), the unique amalgamation. For \(U = ∅\) there is
+one element. The constant presheaf with value \(S\) has an arrow to
+\(K_{S}\) that is bijective at every \(U ≠ ∅\), hence bijective on
+stalks. So \(K_{S}\) is its associated sheaf, \(γ^{*}(S)\). ∎
+
+\VIIIanswerbreak
+
+(b) An arrow \(F → K_{S}\) is a family of functions \(F(U) → S\), for
+\(U ≠ ∅\), compatible with restriction, since at \(∅\) there is no
+choice. This is the same as a function \(\operatorname{colim}F(U) → S\).
+So \(η^{*} = \operatorname{colim}\) is left adjoint to \(S ↦ K_{S}\).
+The intersection of two non-empty open sets is non-empty, so the colimit
+is filtered, and it commutes with finite limits
+(\xref{it-V-19.4}{Book V, Theorem 19.4} (\xref{sec-V-19}{section 19})).
+Finite limits of sheaves are computed at each \(U\). So \(η^{*}\) is
+left exact, and \(η\) is a point with \(η_{*} = γ^{*}\). ∎
+
+\VIIIanswerbreak
+
+(c) An arrow \(K_{S} → K_{T}\) is one function \(S → T\), repeated at
+every \(U ≠ ∅\). So \(η_{*}\) is full and faithful, and \(η\) is an
+embedding. By \xref{it-VIII-16.7}{Corollary 16.7} its image is
+\(\operatorname{Sh}_{j}(\operatorname{Sh}(X))\) for a topology \(j\),
+and by \xref{ex-VIII-16.7}{exercise 16.7} a subsheaf \(A ⊆ F\) is
+\(j\)-dense if and only if \(η^{*}(A) = η^{*}(F)\). This means: for
+every \(U ≠ ∅\) and \(x ∈ F(U)\) there is a non-empty open \(V ⊆ U\)
+with \(x|V ∈ A(V)\).
+
+Now \(A\) is \(¬¬\)-dense if and only if \(¬A = 0\). An element
+\(x ∈ F(U)\) belongs to \(¬A\) if and only if \(x|V ∉ A(V)\) for all
+non-empty \(V ⊆ U\). So \(¬A = 0\) is the same condition. The two
+topologies have the same dense monics, and they are equal, since the
+closure of \(A\) is the largest subobject of \(F\) in which \(A\) is
+dense. ∎
+
+\VIIIanswerbreak
+
+(d) Let \(x ∈ X\) and \(U = X ∖ \{x\}\). This is open and not empty. The
+sheaf \(y(U)\) has an empty stalk at \(x\). But \(η^{*}(y(U))\) has one
+element, because \(U\) is one of the sets in the colimit. So \(η^{*}\)
+is not isomorphic to the stalk functor at \(x\). ∎
+
+(\(X\) is not sober, so \(\operatorname{Sh}(X)\) may have points that do
+not come from \(X\).)}
+\answer{M9}{Start from the classifying topos of the theory without the axiom, and
+make the family ``covering'' that the axiom asks for.}{(a) Let \(i\;{:}\;\mathbf{Fin}_{+} → \mathbf{Fin}\) be the inclusion,
+regarded as a functor between the opposite categories. It is full and
+faithful, so restriction to \(\mathbf{Fin}_{+}\) is the inverse image of
+an embedding
+\([\mathbf{Fin}_{+}, \mathbf{Set}] → [\mathbf{Fin}, \mathbf{Set}] = 𝒮[U]\)
+(\xref{ex-VIII-16.12}{exercise 16.12}). Its topology is given by a
+Grothendieck topology \(J\) on \(\mathbf{Fin}^{\mathrm{op}}\), in which
+a sieve covers when it is dense (\xref{it-VIII-10.11}{Theorem 10.11}).
+
+\emph{The covering sieves.} A sieve \(S\) on \(n\) in
+\(\mathbf{Fin}^{\mathrm{op}}\) is a set of functions out of \(n\),
+closed under composing with further functions. It is dense if and only
+if it contains all functions \(n → m\) with \(m ≥ 1\)
+(\xref{ex-VIII-16.7}{exercise 16.7}). For \(n ≥ 1\) it then contains
+\(1_{n}\), so it is maximal. For \(n = 0\) it contains the function
+\(0 → 1\), and through it all functions \(0 → m\) with \(m ≥ 1\). So
+besides the maximal sieves, \(J\) has one more covering sieve:
+\(S_{0}\), on the object 0, generated by the arrow given by \(0 → 1\).
+
+\emph{Geometric morphisms.} An object \(E\) of \(ℰ\) corresponds to
+\(f\;{:}\;ℰ → 𝒮[U]\) with \(f^{*}(y(n)) = E^{n}\)
+(\xref{it-VIII-18.7}{Theorem 18.7}). By
+\xref{it-VIII-16.12}{Theorem 16.12}, \(f\) factors through the subtopos
+if and only if \(n ↦ E^{n}\) is continuous for \(J\). For maximal sieves
+this is no condition. For \(S_{0}\) it says that the arrows
+\(E^{m} → E^{0} = 1\), \(m ≥ 1\), are jointly epimorphic. They all
+factor through \(E → 1\), which is the case \(m = 1\). So the condition
+is that \(E → 1\) is epic.
+
+The direct image of an embedding is full and faithful, so
+\(\operatorname{Hom}(ℰ, [\mathbf{Fin}_{+}, \mathbf{Set}])\) is
+equivalent to the full subcategory of
+\(\operatorname{Hom}(ℰ, 𝒮[U]) ≃ ℰ\) on these \(f\). The generic
+inhabited object \(U_{+}\) is the restriction of \(U\), the inclusion
+\(\mathbf{Fin}_{+} → \mathbf{Set}\). ∎
+
+\VIIIanswerbreak
+
+(b) An arrow \(1 → U_{+}\) gives an element \(x_{n} ∈ n\) for each
+\(n ≥ 1\), preserved by all functions. For \(n = 2\) the function that
+exchanges the two elements would fix \(x_{2}\). This is impossible. ∎
+
+\VIIIanswerbreak
+
+(c) ``\(E\) has an element'' means that \(E → 1\) has a right inverse,
+and this is not a geometric statement about \(E\). The geometric
+statement \(⊤ ⊢ ∃x\,(x = x)\) is true for \(U_{+}\), but it only gives
+an element after passing to a cover. In \(\mathbf{Set}\), 1 is
+projective, so the two agree. In other toposes they need not agree, and
+(b) shows it in the generic case: from ``\(E\) is inhabited'' alone one
+cannot construct an arrow \(1 → E\).}
+\answer{M10}{A sentence with \(∨\) or \(∃\) after \(∀\) says ``continuously near
+every point'', so look for a function that changes its behaviour at a
+point.}{(a) Valid. For \(a ∈ C(U)\), the cube root of \(a\) is continuous on
+\(U\).
+
+\VIIIanswerbreak
+
+(b) Not valid. Take \(a = t\). A continuous \(b\) with \(b^{2} = t\) on
+\(V\) exists only if \(t ≥ 0\) on \(V\), and one with \(b^{2} = {−}t\)
+only if \(t ≤ 0\) on \(V\). No neighbourhood of 0 has one of these
+properties. On \((0, ∞)\) and on \(({−}∞, 0)\) the square roots of \(t\)
+and \({−}t\) exist. So the largest open set that forces the disjunction
+is \(ℝ ∖ \{0\}\).
+
+\VIIIanswerbreak
+
+(c) Valid. Let \(a ∈ C(U)\), and let \(W\) be the union of the open sets
+\(\{a > 0\}\), \(\{a < 0\}\) and the interior of \(\{a = 0\}\), all
+taken in \(U\). On the first two sets a square root of \(a\) or of
+\({−}a\) exists, and on the third \(b = 0\) does. So \(W\) forces the
+disjunction. \(W\) is dense in \(U\): a non-empty open \(V ⊆ U\) that
+misses \(\{a > 0\}\) and \(\{a < 0\}\) has \(a = 0\) on \(V\), so it is
+contained in the interior of \(\{a = 0\}\). By
+\xref{it-VIII-29.2}{Proposition 29.2} (d), \(U\) forces the double
+negation.
+
+\VIIIanswerbreak
+
+(d) Not valid. Take \(a = \operatorname{max}(t, 0)\) and
+\(b = \operatorname{min}(t, 0)\). Then \(ab = 0\) on \(ℝ\), but every
+neighbourhood of 0 contains points where \(a ≠ 0\) and points where
+\(b ≠ 0\). On \((0, ∞)\) we have \(b = 0\), and on \(({−}∞, 0)\) we have
+\(a = 0\). So the largest open set that forces \(a = 0 ∨ b = 0\) is
+again \(ℝ ∖ \{0\}\).
+
+\VIIIanswerbreak
+
+(e) Valid. Let \(ab = 0\) on \(U\). On \(\{a ≠ 0\}\) we have \(b = 0\),
+and on the interior of \(\{a = 0\}\) we have \(a = 0\). The union of
+these two open sets is dense in \(U\), by the argument in (c). ∎}
+\answer{M11}{The stalks of \(E\) on \(U\) and on \(F\) lose only one thing, how a
+germ at a point of \(F\) continues into \(U\). That is what the unit
+\(E → j_{*}(j^{*}E)\) records.}{(a) We use stalks. For \(x ∈ U\) the stalk of \(j_{*}(A)\) at \(x\) is
+\(A_{x}\), and for \(x ∈ F\) the stalk of \(i_{*}(B)\) at \(x\) is
+\(B_{x}\), because \(U → X\) and \(F → X\) induce embeddings
+(\xref{ex-VIII-16.9}{exercise 16.9}). For \(x ∈ U\) the stalk of
+\(i_{*}(B)\) at \(x\) has one element, because \(U\) is a neighbourhood
+of \(x\) that misses \(F\).
+
+\emph{From \(E\) to a triple.} Let
+\(Φ(E) = (j^{*}E, i^{*}E, i^{*}(η))\), where
+\(η\;{:}\;E → j_{*}(j^{*}E)\) is the unit. This is a functor to
+\(\operatorname{Gl}(φ)\), by naturality of \(η\).
+
+\emph{From a triple to \(E\).} For \((A, B, a)\) let \(E = Ψ(A, B, a)\)
+be the pullback
+
+\display{E \;=\; j_{*}A \times_{\,i_{*}i^{*}j_{*}A}\; i_{*}B}
+
+of the unit \(j_{*}A → i_{*}i^{*}j_{*}A\) of the adjunction for \(i\)
+and of \(i_{*}(a)\;{:}\;i_{*}B → i_{*}i^{*}j_{*}A\). Let
+\(p\;{:}\;E → j_{*}A\) be the projection.
+
+\emph{\(ΦΨ ≅ 1\).} Apply \(j^{*}\). The sheaves \(i_{*}B\) and
+\(i_{*}i^{*}j_{*}A\) become 1, so
+\(j^{*}(p)\;{:}\;j^{*}E → j^{*}j_{*}A ≅ A\) is an isomorphism. Apply
+\(i^{*}\). The unit becomes an isomorphism, so
+\(i^{*}E → i^{*}i_{*}B ≅ B\) is an isomorphism, and under it
+\(i^{*}(p)\) becomes \(a\). As \(j^{*}(p)\) is an isomorphism, \(p\) is,
+up to this isomorphism, the unit \(E → j_{*}(j^{*}E)\). So \(i^{*}(η)\)
+corresponds to \(a\).
+
+\emph{\(ΨΦ ≅ 1\).} For a sheaf \(E\), the arrows \(E → j_{*}(j^{*}E)\)
+and \(E → i_{*}(i^{*}E)\) give an arrow from \(E\) to \(Ψ(Φ(E))\), by
+naturality of the unit for \(i\). On the stalk at \(x ∈ U\) it is the
+isomorphism from \(E_{x}\) to the pullback of \(E_{x}\) and 1 over 1. At
+\(x ∈ F\) it is the isomorphism from \(E_{x}\) to the pullback of
+\((j_{*}j^{*}E)_{x}\) and \(E_{x}\) over \((j_{*}j^{*}E)_{x}\). So it is
+an isomorphism. ∎
+
+\VIIIanswerbreak
+
+(b) A sheaf \(A\) on \(ℝ ∖ \{0\}\) is a pair \((A_{-}, A_{+})\), and the
+value of \(A\) on \(({−}ε, 0) ∪ (0, ε)\) is
+\(A_{-}(({−}ε, 0)) × A_{+}((0, ε))\). So \(φ(A)\) is the stalk of
+\(j_{*}(A)\) at 0, the colimit of these products for \(ε → 0\). Filtered
+colimits commute with products, so \(φ(A) = G_{-} × G_{+}\), where
+\(G_{-}\) is the set of germs at 0 of sections of \(A_{-}\) on intervals
+\(({−}ε, 0)\), and \(G_{+}\) is defined in the same way on the right.
+
+By (a) a sheaf on \(ℝ\) is given by \(A_{-}\), \(A_{+}\), a set \(B\),
+which is the stalk at 0, and a function \(B → G_{-} × G_{+}\).
+
+\VIIIanswerbreak
+
+(c) \(A_{-}\), \(A_{+}\) and \(B\) are the constant sheaves with value
+\(S\) and the set \(S\). Sections of a constant sheaf on an interval are
+constant, so \(G_{-} = G_{+} = S\), and the function is \(s ↦ (s, s)\).}
+\answer{M12}{The classical proof cuts \(A\) into pieces by asking whether an element
+has a first ancestor, and this question cannot be decided in
+\(\mathbf{Set}^{→}\). So look for an object where the pieces cannot be
+cut along the fibres.}{(a) Regard an object \(A_{1} → A_{0}\) of \(\mathbf{Set}^{→}\) as the
+family of its fibres. A monic is an injective function on the index sets
+together with injective functions from each fibre to the corresponding
+fibre. Let \(A\) have the index set \(ℕ\) and a fibre with \(2n + 2\)
+elements over \(n\), and \(B\) the index set \(ℕ\) and a fibre with
+\(2n + 1\) elements over \(n\).
+
+Sending \(n\) to \(n\) and \(2n + 1\) elements into \(2n + 2\) gives a
+monic \(B → A\). Sending \(n\) to \(n + 1\) and \(2n + 2\) elements into
+\(2n + 3\) gives a monic \(A → B\). An isomorphism would preserve the
+numbers of elements of the fibres. But \(A\) has only even fibres and
+\(B\) only odd ones.
+
+\VIIIanswerbreak
+
+(b) A right \(G\)-set is the disjoint union of its orbits. A monic
+\(X → Y\) sends each orbit isomorphically onto an orbit, and different
+orbits to different ones. So for each isomorphism type \(τ\) of
+\(G\)-sets with one orbit, it gives an injective function from the set
+\(X_{τ}\) of orbits of \(X\) of type \(τ\) to \(Y_{τ}\). In the same way
+there is an injective function \(Y_{τ} → X_{τ}\). By the
+Schröder--Bernstein theorem in \(\mathbf{Set}\) there is a bijection
+\(X_{τ} ≅ Y_{τ}\). Choose one for each \(τ\), and an isomorphism between
+each orbit and its partner. Together they form an isomorphism \(X ≅ Y\).
+∎
+
+\VIIIanswerbreak
+
+(c) The functor \((r\;{:}\;A_{1} → A_{0}) ↦ (A_{1}, A_{0})\) from
+\(\mathbf{Set}^{→}\) to \(\mathbf{Set} × \mathbf{Set}\) preserves limits
+and colimits and is faithful, so it is the inverse image of a surjection
+from the Boolean topos \(\mathbf{Set} × \mathbf{Set}\)
+(\xref{ex-VIII-25.15}{exercise 25.15}). It sends \(A\) and \(B\) to
+pairs of countably infinite sets, so they become isomorphic there. But
+the bijections do not commute with the functions \(A_{1} → A_{0}\) and
+\(B_{1} → B_{0}\).
+
+\xref{it-VIII-23.9}{Theorem 23.9} speaks about geometric sequents:
+formulas about elements of the given objects, with \(∃\) over elements.
+``There is an isomorphism \(A → B\)'' quantifies over arrows. An
+isomorphism \(f^{*}(A) ≅ f^{*}(B)\) need not come from \(ℰ\).}
+\answer{M13}{Representables are ``atomic'' for covers in a presheaf topos. If the
+subterminal objects cover \(y(C)\), one of them already contains the
+identity.}{(a) Let \(𝒞\) be a preorder. Choose one object from each isomorphism
+class. The full subcategory on them is a poset \(P\) equivalent to
+\(𝒞\), and \(\operatorname{PSh}(𝒞) ≃ \operatorname{PSh}(P)\) is localic,
+by \xref{it-VIII-21.2}{Theorem 21.2} (ii), for the trivial topology.
+
+Conversely, let \(\operatorname{PSh}(𝒞)\) be localic and \(C\) an
+object. By \xref{it-VIII-21.2}{Theorem 21.2} (iii) the arrows
+\(w\;{:}\;V → y(C)\) with \(V\) subterminal are jointly epic, so the
+union of their images is \(y(C)\). So the element \(1_{C}\) of
+\(y(C)(C)\) is \(w_{C}(v)\) for one such \(w\) and some \(v ∈ V(C)\).
+Let \(\hat{v}\;{:}\;y(C) → V\) be the arrow that corresponds to \(v\).
+The composite \(w ∘ \hat{v}\) corresponds to \(w_{C}(v) = 1_{C}\), so
+\(w ∘ \hat{v} = 1\). Hence \(\hat{v}\) is monic, and \(y(C)\), a
+subobject of \(V\), is subterminal. So \(𝒞(D, C) = y(C)(D)\) has at most
+one element for every \(D\). ∎
+
+\VIIIanswerbreak
+
+(b) Its frame is \(\operatorname{Sub}(1)\), by the proof of
+\xref{it-VIII-21.2}{Theorem 21.2}. A subpresheaf of 1 is a set \(𝒰\) of
+objects such that \(C ∈ 𝒰\) and \(D → C\) imply \(D ∈ 𝒰\). So the frame
+consists of the down-closed sets of objects, ordered by inclusion.
+
+\VIIIanswerbreak
+
+(c) \(\mathbf{Set}^{→} = \operatorname{PSh}(𝟐)\) is localic; it is Sh of
+the Sierpiński space. \(BG\) is localic if and only if \(G\) has one
+element. \(𝒮[U] = \operatorname{PSh}(\mathbf{Fin}^{\mathrm{op}})\) is
+not, since there are two functions \(1 → 2\).}
+\answer{M14}{A condition is a finite amount of information, so anything may still
+happen outside its domain, and ``anything'' includes long gaps.}{Every \(n ∈ ℕ\) is an element of \(N\) at each stage, and the clauses
+for \(∃\) over \(N\) need only such \(n\)
+(\xref{ex-VIII-14.9}{exercise 14.9}). If \(S ⊆ ℕ\), then \(N\) is the
+disjoint union of \(c(S)\) and \(c(ℕ ∖ S)\), so \(p ⊩ n ∈ c(S)\) if and
+only if \(n ∈ S\). And \(p ⊩ ¬(n ∈ G)\) if and only if \(p(n) = 0\), as
+in \xref{ex-VIII-14.13}{exercise 14.13}. By
+\xref{it-VIII-14.5}{Corollary 14.5} (b), an existential sentence is
+valid if and only if below every condition \(q\) there is an \(r ≤ q\)
+that forces an instance.
+
+(a) Let \(q\) be a condition. \(S\) is infinite and
+\(\operatorname{dom}(q)\) is finite, so there is \(n ∈ S\) outside
+\(\operatorname{dom}(q)\). Extend \(q\) to \(r\) by \(r(n) = 1\), or by
+\(r(n) = 0\). Then \(r ⊩ n ∈ c(S) ∧ n ∈ G\) in the first case, and
+\(r ⊩ n ∈ c(S) ∧ ¬(n ∈ G)\) in the second. ∎
+
+\VIIIanswerbreak
+
+(b) Let \(q\) be a condition and \(k ∈ ℕ\). Choose \(n ≥ k\) larger than
+every element of \(\operatorname{dom}(q)\), and extend \(q\) to \(r\) by
+the value 0 at \(n\), \(n + 1\), \(\ldots\), \(n + h(n)\). This is a
+finite set, so \(r\) is a condition. It forces the finite conjunction of
+\(¬(m ∈ G)\) for \(n ≤ m ≤ n + h(n)\). ∎
+
+\VIIIanswerbreak
+
+(c) By (a), \(G\) has elements beyond every \(n\), so this function
+\(e\;{:}\;N → N\) exists in the topos, which is Boolean. Statement (b)
+says that for every function \(h\) of the old universe there are
+arbitrarily large \(n\) with \(e(n) > n + h(n)\). So no old function is
+an upper bound for \(e\), not even from some point on. The new set \(G\)
+has gaps that grow faster, now and then, than every function we had
+before.}
+\answer{M15}{Maps out of a topos are described by functors into it, so a topos whose
+objects are diagrams receives diagrams of functors.}{By \xref{ex-VIII-25.15}{exercise 25.15}, and since a right adjoint is
+determined up to isomorphism, \(\operatorname{Hom}(ℱ, 𝒢)\) is equivalent
+to the category of the functors \(𝒢 → ℱ\) that preserve finite limits
+and small colimits, with natural transformations. Call these functors
+\emph{good}.
+
+(a) If \(ℰ ≃ \operatorname{Sh}(𝒞, J)\) and
+\(ℱ ≃ \operatorname{Sh}(𝒟, K)\), then
+\(ℰ × ℱ ≃ \operatorname{Sh}(𝒞 + 𝒟, L)\). Here \(𝒞 + 𝒟\) is the disjoint
+union, and \(L\) consists of the covering sieves of \(J\) and of \(K\).
+A functor \(𝒢 → ℰ × ℱ\) is a pair of functors. Limits and colimits in
+\(ℰ × ℱ\) are computed in each component, so the pair is good if and
+only if both functors are. Natural transformations are pairs too. ∎
+
+So \(ℰ × ℱ\) is a \emph{coproduct} of \(ℰ\) and \(ℱ\) in the 2-category
+of toposes.
+
+\VIIIanswerbreak
+
+(b) \(ℰ^{→}\) is the category \(\operatorname{Gl}(1_{ℰ})\) of
+\xref{ex-VIII-11.14}{exercise 11.14}, so it is a topos. Its colimits and
+finite limits are computed at the domain and at the codomain. It has
+small hom-sets and small coproducts. It has a small set of generators:
+let \(H\) run through generators of \(ℰ\). The arrows from
+\(1_{H}\;{:}\;H → H\) to an object \(x\;{:}\;X_{0} → X_{1}\) are the
+arrows \(H → X_{0}\), and the arrows from \(0 → H\) to \(x\) are the
+arrows \(H → X_{1}\). So these objects generate \(ℰ^{→}\). By
+\xref{it-VIII-25.8}{Theorem 25.8}, \(ℰ^{→}\) is a Grothendieck topos.
+
+A functor \(K\;{:}\;𝒢 → ℰ^{→}\) is a pair of functors \(K_{0}\),
+\(K_{1}\;{:}\;𝒢 → ℰ\) with a natural transformation \(K_{0} ⇒ K_{1}\).
+It is good if and only if \(K_{0}\) and \(K_{1}\) are. So \(K\)
+corresponds to two geometric morphisms \(f_{0}\), \(f_{1}\;{:}\;ℰ → 𝒢\)
+and a natural transformation \(f_{0}^{*} → f_{1}^{*}\), that is, an
+arrow \(f_{0} ⇒ f_{1}\) of \(\operatorname{Hom}(ℰ, 𝒢)\). A natural
+transformation \(K → K^{\prime}\) is a pair of natural transformations
+that form a commutative square, so it is an arrow of the category of
+arrows. ∎
+
+\VIIIanswerbreak
+
+(c) The points of \(ℬ(T)\) are the models of \(T\) in \(\mathbf{Set}\).
+So geometric morphisms \(\mathbf{Set}^{→} → ℬ(T)\) correspond to
+homomorphisms \(M_{0} → M_{1}\) of such models. This agrees with the
+fact that a model of \(T\) in \(\mathbf{Set}^{→}\) is a homomorphism.
+
+For \(BG\) there is only one point up to isomorphism, and every arrow
+between points is an isomorphism, since the points are \(G\)-torsors
+(\xref{ex-VIII-18.2}{exercise 18.2}). So every object of the category of
+arrows is isomorphic to the identity of that point. Up to isomorphism
+there is one geometric morphism \(\mathbf{Set}^{→} →\) \(BG\).}
+\answer{M16}{Points and choice are both ways to pick elements, but choice picks
+global sections over subobjects of 1, while a point needs a filter that
+decides every element of \(B\).}{(a) If \(𝒞\) is equivalent to a discrete category with the set \(I\) of
+objects, then \(\operatorname{PSh}(𝒞) ≃ \mathbf{Set}^{I}\), and epics
+split in each component.
+
+Conversely, let \(\operatorname{PSh}(𝒞)\) satisfy AC. Then it is Boolean
+(\xref{it-VII-20.10}{Book VII, Theorem 20.10}
+(\xref{sec-VII-20}{section 20})), so \(𝒞\) is a groupoid
+(\xref{ex-VIII-12.9}{exercise 12.9}). Let \(C\) be an object and
+\(V ⊆ 1\) the image of \(y(C) → 1\). The epic \(y(C) → V\) has a right
+inverse \(s\;{:}\;V → y(C)\). Let \(x = s_{C}(∗) ∈ 𝒞(C, C)\).
+
+For every \(g\;{:}\;C → C\) we have \(∗·g = ∗\) in \(V\), so
+\(x ∘ g = x\), and since \(x\) is an isomorphism, \(g = 1\). So \(𝒞\) is
+a groupoid in which every object has only one automorphism. Then there
+is at most one arrow between two objects, and \(𝒞\) is equivalent to the
+discrete category on its isomorphism classes. ∎
+
+\VIIIanswerbreak
+
+(b) If \(X\) is discrete, \(\operatorname{Sh}(X) ≃ \mathbf{Set}^{X}\).
+Conversely, AC makes \(\operatorname{Sh}(X)\) Boolean, and for a
+\(T_{1}\) space this implies that \(X\) is discrete
+(\xref{ex-VIII-12.12}{exercise 12.12}). ∎
+
+\VIIIanswerbreak
+
+(c) Let \(B\) be the complete Boolean algebra of the open sets \(W\) of
+\(ℝ\) with \(¬¬W = W\), and \(ℰ = \operatorname{Sh}(B)\). It is Boolean
+(\xref{it-VII-28.9}{Book VII, Theorem 28.9}
+(\xref{sec-VII-28}{section 28})) and generated by subterminal objects
+(\xref{it-VIII-21.2}{Theorem 21.2}), and each \(\operatorname{Sub}(E)\)
+is complete. So every epic of \(ℰ\) splits, by
+\xref{it-VIII-12.10}{Theorem 12.10}. It is not degenerate, since
+\(∅ ≠ ℝ\) in \(B\).
+
+A point \(\mathbf{Set} → \operatorname{Sh}(B)\) is a point of the locale
+with frame \(B\) (\xref{it-VIII-21.4}{Corollary 21.4}), and this locale
+has none, by \xref{it-VIII-20.11}{Theorem 20.11}. ∎}
+\answer{M17}{A torsor is locally trivial, so all the information is in how the
+trivial pieces are glued.}{By \xref{it-VIII-18.3}{Theorem 18.3}, geometric morphisms \(ℰ →\) \(BG\)
+correspond to \(G\)-torsors in \(ℰ\), and 2-cells to maps of torsors.
+
+(a) Every \(G\)-torsor in \(\mathbf{Set}\) is isomorphic to \(G\)
+(\xref{ex-VIII-18.1}{exercise 18.1}), so there is one morphism. Its
+automorphisms are the right multiplications of \(G\): a group isomorphic
+to \(S_{3}\), with 6 elements.
+
+\VIIIanswerbreak
+
+(b) By \xref{ex-VIII-18.15}{exercises 18.15} and
+\xref{ex-VIII-15.15}{15.15}, the morphisms correspond to the
+homomorphisms \(ψ\;{:}\;ℤ/3 → S_{3}\) up to conjugation, and the
+automorphisms of \(ψ\) to the elements \(h\) with \(ψ(g)h = hψ(g)\) for
+all \(g\). A homomorphism is given by an element \(a\) with
+\(a^{3} = 1\). There are three: 1 and the two 3-cycles, which are
+conjugate. So there are two morphisms. The trivial one has the
+automorphism group \(S_{3}\), with 6 elements. For the other, \(h\) must
+commute with a 3-cycle; these \(h\) are the powers of the 3-cycle, so
+the group has 3 elements.
+
+\VIIIanswerbreak
+
+(c) \emph{Every \(G\)-torsor \(T\) on an open interval has a section.}
+Let \(π\;{:}\;E → I\) be its étale space. Sections exist near every
+point. A compact interval in \(I\) is a union of finitely many intervals
+\([t_{0}, t_{1}]\), \(\ldots\), \([t_{r-1}, t_{r}]\), each with a
+section \(s_{k}\) defined near it. At \(t_{1}\) there is exactly one
+\(g ∈ G\) with \(s_{1}(t_{1}) = g·s_{2}(t_{1})\). Replace \(s_{2}\) by
+\(g·s_{2}\). Now \(s_{1}\) and \(s_{2}\) agree at \(t_{1}\), hence near
+\(t_{1}\), and they fit together.
+
+Continue in this way. So there is a section near each compact interval.
+
+Two sections \(s\) and \(s^{\prime}\) near a compact interval satisfy
+\(s = g·s^{\prime}\) for one \(g ∈ G\), because the interval is
+connected. So a section near one compact interval extends to a section
+near any larger one: take any section there and multiply it by the right
+\(g\). Along an increasing sequence of compact intervals with union
+\(I\) we get a section on \(I\). So \(T\) is trivial: \(T ≅ Δ(G)\).
+
+For \(I = ℝ\) there is one morphism. An automorphism of the trivial
+torsor is right multiplication by a global section of \(Δ(G)\), and as
+\(ℝ\) is connected, this is an element of \(G\). So the group has 6
+elements.
+
+\VIIIanswerbreak
+
+(d) Cover \(S^{1}\) by two open arcs \(U_{1}\) and \(U_{2}\) that meet
+in two open arcs. By (c) every torsor has sections over \(U_{1}\) and
+\(U_{2}\). By \xref{it-VIII-28.11}{Theorem 28.11} (b), for the constant
+sheaf \(G\), torsors are given by cocycles \(g_{12} ∈ G × G\), one value
+for each part of \(U_{1} ∩ U_{2}\), and \((a, b)\) is equivalent to
+\((h_{1}ah_{2}^{-1}, h_{1}bh_{2}^{-1})\) for \(h_{1}\), \(h_{2} ∈ G\).
+
+With \(h_{1} = 1\) and \(h_{2} = a\) we get \((1, ba^{-1})\). And
+\((1, b)\) is equivalent to \((1, b^{\prime})\) if and only if
+\(h_{1} = h_{2}\) and \(b^{\prime} = h_{1}bh_{1}^{-1}\). So torsors
+correspond to conjugacy classes of \(G\). \(S_{3}\) has three: the class
+of 1, the transpositions and the 3-cycles. So there are three morphisms.
+
+For automorphisms, let \(s_{1}\) and \(s_{2}\) be sections with
+\(s_{1} = g_{12}·s_{2}\) and \(g_{12} = (1, b)\). An automorphism sends
+\(s_{i}\) to \(h_{i}·s_{i}\) with \(h_{i} ∈ G\), and compatibility means
+\(h_{1}g_{12} = g_{12}h_{2}\). So \(h_{1} = h_{2}\) and
+\(h_{1}b = bh_{1}\). The automorphisms correspond to the elements that
+commute with \(b\): 6 for \(b = 1\), 2 for a transposition, and 3 for a
+3-cycle. ∎
+
+\emph{Check:} \(1/6 + 1/2 + 1/3 = 1\), the number of elements of the
+three classes divided by 6.}
+\answer{M18}{Decidability means that ``different'' is as stable as ``equal''; in a
+presheaf different elements stay different exactly when restriction is
+injective.}{(a) Inverse image of subobjects preserves \(∧\), \(∨\), 0 and 1
+(\xref{it-VIII-9.5}{Theorem 9.5}), so it preserves complements.
+
+\emph{The object 1:} \(Δ\) is everything, with the complement 0.
+
+\emph{Subobjects:} for \(m\;{:}\;S ↣ X\) monic,
+\((m × m)^{-1}(Δ_{X}) = Δ_{S}\).
+
+\emph{Products:} as a subobject of \((X × Y) × (X × Y)\), the diagonal
+is the meet of the inverse images of \(Δ_{X}\) and \(Δ_{Y}\) along the
+two projections. In a distributive lattice a meet of two complemented
+elements is complemented.
+
+\emph{Coproducts:} \((X + Y) × (X + Y)\) is the disjoint union of
+\(X × X\), \(X × Y\), \(Y × X\) and \(Y × Y\). The diagonal is the union
+of \(Δ_{X}\) and \(Δ_{Y}\). If \(D_{X}\) and \(D_{Y}\) are their
+complements in \(X × X\) and \(Y × Y\), the complement is the union of
+\(D_{X}\), \(X × Y\), \(Y × X\) and \(D_{Y}\).
+
+\emph{Inverse image functors} preserve products, diagonals, unions,
+intersections and 0, so they send a complement of \(Δ_{X}\) to a
+complement of the diagonal of \(f^{*}(X)\). ∎
+
+\VIIIanswerbreak
+
+(b) If the topos is Boolean, every subobject has a complement.
+Conversely, let \(Ω\) be decidable. The inverse image of \(Δ_{Ω}\) along
+the arrow \(p ↦ (p, ⊤)\) from \(Ω\) to \(Ω × Ω\) is
+\(\{p \mid p = ⊤\}\), the subobject true : \(1 → Ω\). So true has a
+complement. Every subobject of every \(E\) is the inverse image of true
+along its character, so it has a complement as well, and the topos is
+Boolean. ∎
+
+\VIIIanswerbreak
+
+(c) Meets, joins, 0 and 1 of subpresheaves are pointwise
+(\xref{it-VIII-1.6}{Proposition 1.6}). So a complement of \(Δ_{P}\) must
+be \(D(C) = \{(x, y) ∈ P(C) × P(C)\;{:}\;x ≠ y\}\), and \(P\) is
+decidable if and only if \(D\) is a subpresheaf. This says that
+\(x ≠ y\) implies \(x·f ≠ y·f\), for all \(x\), \(y ∈ P(C)\) and
+\(f\;{:}\;D^{\prime} → C\). So all restriction maps must be injective. ∎
+
+The generic object \(U\;{:}\;\mathbf{Fin} → \mathbf{Set}\) is the
+inclusion. The function \(2 → 1\) is not injective, so \(U\) is not
+decidable.}

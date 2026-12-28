@@ -1,0 +1,256 @@
+\gdef\seclabel{When needed}\sectionpage{9}{Invertibility and isomorphisms}{after Axler, section 3D\par\lab{You need} \xref{sec-III-7}{Sections 7} (the linear map lemma) and
+\xref{sec-III-8}{8} (the fundamental theorem)\par\lab{When needed:} for isomorphisms of vector spaces, before \xref{sec-III-11}{section 11}.}
+
+\head{The question}
+
+When are two vector spaces ``the same'', and how can we tell quickly
+that a linear map can be undone?
+
+\head{The idea}
+
+An isomorphism is a renaming of vectors that respects all the linear
+structure; isomorphic spaces are ``the same space'' for linear algebra.
+In finite dimensions there is a single invariant: dimension.
+
+Every \(n\)-dimensional space over \(𝐅\) is a copy of \(𝐅^{n}\), and
+choosing a basis chooses the copy: if \(v_{1}\), \(\ldots\), \(v_{n}\)
+is a basis of \(V\), the map sending
+\(v = b_{1}v_{1} + \cdots + b_{n}v_{n}\) to its list of coordinates
+\((b_{1}, \ldots, b_{n})\) is an isomorphism \(V → 𝐅^{n}\).
+
+\figIIInineCopy
+
+\head{Maps that can be undone}
+
+\nexttarget{it-\bookid-9.1}\statement{Definition 9.1}{Invertible, inverse}{Axler 3.59}{\(T ∈ ℒ(V, W)\) is \emph{invertible} if some \(S ∈ ℒ(W, V)\) satisfies
+\(ST = I\) on \(V\) and \(TS = I\) on \(W\). Such an \(S\) is an
+\emph{inverse} of \(T\).}
+
+\nexttarget{it-\bookid-9.2}\statement{Proposition 9.2}{The inverse is unique}{Axler 3.60}{An invertible linear map has exactly one inverse, written \(T^{-1}\)
+(Axler 3.61). Indeed, if \(S\) and \(S^{\prime}\) are inverses,
+\(S = S(TS^{\prime}) = (ST)S^{\prime} = S^{\prime}\).}
+
+\nexttarget{it-\bookid-9.3}\statement{Theorem 9.3}{}{Axler 3.63}{\(T ∈ ℒ(V, W)\) is invertible if and only if it is injective and
+surjective. The point of the ``if'' part is that the inverse function of
+a linear bijection is automatically linear.}
+
+\head{In equal finite dimensions, one half is enough}
+
+The key labour-saver of this section is \xref{it-III-9.4}{Theorem 9.4}:
+if \(V\) and \(W\) are finite-dimensional with
+\(\operatorname{dim}V = \operatorname{dim}W\), then for \(T ∈ ℒ(V, W)\)
+
+\display{T \text{ injective} \iff T \text{ surjective} \iff T \text{ invertible}}
+
+\nexttarget{it-\bookid-9.4}\statement{Theorem 9.4}{When injective, surjective and invertible coincide}{}{Let \(V\) and \(W\) be finite-dimensional with
+\(\operatorname{dim}V = \operatorname{dim}W\), and \(T ∈ ℒ(V, W)\)
+(Axler 3.65). Then \(T\) is injective if and only if it is surjective,
+and then it is invertible.}
+
+\figIIInineBars
+
+\emph{Proof.} By the fundamental theorem, dim range
+\(T = \operatorname{dim}V − \operatorname{dim}\) null
+\(T = \operatorname{dim}W − \operatorname{dim}\) null \(T\). So null
+\(T = \{0\} ⟺ \operatorname{dim}\) range
+\(T = \operatorname{dim}W ⟺ \operatorname{range}T = W\), the last step
+because a subspace of full dimension is the whole space
+(\xref{it-III-6.5}{Theorem 6.5}). By \xref{it-III-8.3}{Theorem 8.3} this
+says: injective \(⟺\) surjective. Injective and surjective together give
+invertible (\xref{it-III-9.3}{Theorem 9.3}). ∎
+
+\xref{it-III-9.4}{Theorem 9.4} saves real work. For a map between spaces
+of the same finite dimension, checking injectivity, which is often easy
+(look at the null space), gives surjectivity for free:
+\xref{ex-III-9.7}{exercise 9.7} solves an equation in polynomials this
+way.
+
+\nexttarget{it-\bookid-9.5}\statement{Theorem 9.5}{}{Axler 3.68}{If \(V\) and \(W\) are finite-dimensional with
+\(\operatorname{dim}V = \operatorname{dim}W\), and \(S ∈ ℒ(W, V)\),
+\(T ∈ ℒ(V, W)\), then \(ST = I\) if and only if \(TS = I\). So a
+one-sided inverse is already an inverse
+(\xref{ex-III-9.13}{exercise 9.13}).}
+
+\head{Example: invertible or not?}
+
+Let \(S(x, y, z) = (x + y, y + z, z + x)\) on \(ℝ^{3}\). If
+\(S(x, y, z) = 0\), then \(x = {−}y\) and \(z = {−}y\), and
+\(z + x = {−}2y = 0\) gives \(y = 0\), so \(x = y = z = 0\). So \(S\) is
+injective, and by \xref{it-III-9.4}{Theorem 9.4} it is invertible, with
+no need to check surjectivity.
+
+To find \(S^{-1}\), solve \(S(x, y, z) = (a, b, c)\): adding the three
+equations gives \(x + y + z = s\) with \(s = (a + b + c)/2\), and then
+\(x = s − b\), \(y = s − c\), \(z = s − a\).
+
+Compare \(R(x, y, z) = (x − y, y − z, z − x)\). Here \(R(1, 1, 1) = 0\),
+so \(R\) is not injective, and \xref{it-III-9.4}{Theorem 9.4} says at
+once that it is not surjective either: indeed every \(R(x, y, z)\) has
+coordinates adding up to 0, so \((1, 0, 0)\) is not in range \(R\).
+
+\head{Infinite dimensions: two shifts}
+
+In infinite dimensions \xref{it-III-9.4}{Theorem 9.4} fails, and the
+shift maps on \(𝐅^{∞}\) show how (\xref{ex-III-9.2}{exercise 9.2}).
+
+\figIIInineShifts
+
+\head{Dimension decides}
+
+\nexttarget{it-\bookid-9.6}\statement{Definition 9.6}{Isomorphism}{Axler 3.69}{An \emph{isomorphism} is an invertible linear map. \(V\) and \(W\) are
+\emph{isomorphic}, written \(V ≅ W\), if there is an isomorphism from
+\(V\) to \(W\).}
+
+\nexttarget{it-\bookid-9.7}\statement{Theorem 9.7}{Dimension decides isomorphism}{Axler 3.70}{Two finite-dimensional spaces over \(𝐅\) are isomorphic if and only if
+they have the same dimension.}
+
+\head{Proof, step by step: dimension decides isomorphism (Theorem 9.7)}
+
+\begin{steps}
+\step{Isomorphic spaces have the same dimension.}{An isomorphism destroys nothing and reaches everything.}{If \(T\;{:}\;V → W\) is an isomorphism, null \(T = \{0\}\) and range
+\(T = W\), so the fundamental theorem (\xref{it-III-8.6}{Theorem 8.6})
+gives \(\operatorname{dim}V = 0 + \operatorname{dim}W\).}
+\step{Send one basis to the other.}{The lemma lets us send a basis anywhere.}{Conversely, suppose \(\operatorname{dim}V = \operatorname{dim}W = n\),
+with bases \(v_{1}\), \(\ldots\), \(v_{n}\) and \(w_{1}\), \(\ldots\),
+\(w_{n}\). By \xref{it-III-7.2}{Lemma 7.2} there is \(T ∈ ℒ(V, W)\) with
+\(Tv_{k} = w_{k}\), and \(S ∈ ℒ(W, V)\) with \(Sw_{k} = v_{k}\).}
+\step{The two maps undo each other.}{To check that two linear maps are equal, it is enough to check a basis.}{\(ST\) and \(I\) are linear maps \(V → V\) that agree on the basis
+\(v_{1}\), \(\ldots\), \(v_{n}\), so \(ST = I\) by the uniqueness in
+\xref{it-III-7.2}{Lemma 7.2}; likewise \(TS = I\). So \(T\) is an
+isomorphism. ∎}
+\end{steps}
+
+The isomorphism \(V → 𝐅^{n}\) given by coordinates, described at the
+beginning of this section, is an example. It is the map \(T\) of step 2
+of the walkthrough above, with \(W = 𝐅^{n}\) and its standard basis.
+
+\head{How many linear maps are there?}
+
+\nexttarget{it-\bookid-9.8}\statement{Theorem 9.8}{Dimension of \(ℒ(V, W)\)}{Axler 3.72}{If \(V\) and \(W\) are finite-dimensional, then so is \(ℒ(V, W)\), and
+
+\display{\dim \mathcal{L}(V, W) = (\dim V)(\dim W)}}
+
+Indeed, let \(v_{1}\), \(\ldots\), \(v_{n}\) be a basis of \(V\) and
+\(w_{1}\), \(\ldots\), \(w_{m}\) a basis of \(W\). For \(j = 1\),
+\(\ldots\), \(m\) and \(k = 1\), \(\ldots\), \(n\), let
+\(E_{j, k} ∈ ℒ(V, W)\) send \(v_{k}\) to \(w_{j}\) and the other basis
+vectors of \(V\) to 0 (\xref{it-III-7.2}{Lemma 7.2}).
+
+If \(T ∈ ℒ(V, W)\) and
+\(Tv_{k} = a_{1, k}w_{1} + \cdots + a_{m, k}w_{m}\) for each \(k\), then
+\(T\) and the sum of all \(a_{j, k}E_{j, k}\) agree on every \(v_{k}\),
+so they are equal: the \(mn\) maps \(E_{j, k}\) span \(ℒ(V, W)\).
+
+If the sum of all \(a_{j, k}E_{j, k}\) is 0, applying it to \(v_{k}\)
+gives \(a_{1, k}w_{1} + \cdots + a_{m, k}w_{m} = 0\), so every
+\(a_{j, k} = 0\): the list is independent. So it is a basis of length
+\(mn\).
+
+(Axler proves this with matrices, which this Book leaves out.)
+
+\begin{mistakes}
+\mistake{Concluding invertibility from injectivity alone when the dimensions
+differ or are infinite. The forward shift on \(𝐅^{∞}\) is injective but
+not surjective.}{\xref{it-III-9.4}{Theorem 9.4} needs
+\(\operatorname{dim}V = \operatorname{dim}W < ∞\).}
+\mistake{Writing \((ST)^{-1} = S^{-1}T^{-1}\).}{The inverse of a product reverses the order,
+\((ST)^{-1} = T^{-1}S^{-1}\) (\xref{ex-III-9.3}{exercise 9.3}): to undo
+``\(T\), then \(S\)'', undo \(S\) first.}
+\mistake{Speaking of ``the'' isomorphism between two spaces of the same
+dimension.}{\xref{it-III-9.7}{Theorem 9.7} only says that an isomorphism exists.
+When \(\operatorname{dim}V = \operatorname{dim}W ≥ 1\) there are many:
+each choice of a basis of \(V\) and a basis of \(W\) gives one
+(\xref{it-III-7.2}{Lemma 7.2}), and none is preferred.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+An isomorphism is an invertible arrow
+(\xref{sec-V-1}{Book V, section 1}). \xref{it-III-9.7}{Theorem 9.7} says
+that, up to isomorphism, the finite-dimensional spaces are just 0,
+\(𝐅\), \(𝐅^{2}\), \(𝐅^{3}\) and so on. In categorical language, the
+category of finite-dimensional spaces is \emph{equivalent} to the much
+smaller category whose objects are the spaces \(𝐅^{n}\), one for each
+\(n ∈ ℕ\), with all linear maps between them as arrows
+(\xref{sec-V-3}{Book V, section 3}).
+
+The price of that equivalence is a choice: identifying \(V\) with
+\(𝐅^{n}\) means choosing a basis, and different bases give different
+identifications.
+
+\xref{sec-III-11}{Section 11} gives a sharper contrast: for
+finite-dimensional \(V\), the dual space \(V^{\prime}\) has the same
+dimension as \(V\), so \(V^{\prime} ≅ V\), but an isomorphism between
+them in general needs a choice, such as a basis, while
+\(V ≅ V^{\prime\prime}\) needs no choice.
+\xref{sec-V-3}{Book V, section 3} makes ``needs no choice'' precise as a
+\emph{natural} isomorphism.
+
+\takeaway{Finite-dimensional spaces are classified by dimension; for maps between
+spaces of equal finite dimension, injective, surjective and invertible
+coincide.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-9.5}{9.5},
+\xref{ex-\bookid-9.6}{9.6}, \xref{ex-\bookid-9.7}{9.7},
+\xref{ex-\bookid-9.9}{9.9}, \xref{ex-\bookid-9.11}{9.11}.
+
+\exercise{9.1}{}{}{Find the inverse of \(T(x, y) = (x + y, x − y)\) on \(ℝ^{2}\).}
+\exercise{9.2}{}{cf. Axler, 3D}{Show that the backward shift on \(𝐅^{∞}\) is surjective but not
+injective, and the forward shift
+\((x_{1}, x_{2}, \ldots) ↦ (0, x_{1}, x_{2}, \ldots)\) injective but not
+surjective.}
+\exercise{9.3}{}{cf. Axler, 3D}{Prove that \(ST\) is invertible with \((ST)^{-1} = T^{-1}S^{-1}\) when
+\(S\) and \(T\) are invertible.}
+\exercise{9.4}{}{}{Is \(𝒫_{3}(ℝ)\) isomorphic to \(ℝ^{4}\)? To \(ℒ(ℝ^{2})\)?}
+\exercise{9.5}{}{cf. Axler, 3D}{Prove that \(ℒ(𝐅, V) ≅ V\).}
+\exercise{9.6}{◆}{cf. Axler, 3D}{If \(V\) is finite-dimensional, prove that \(T ∈ ℒ(V)\) is invertible if
+and only if it maps some basis to a basis.}
+\exercise{9.7}{◆}{cf. Axler, 3D}{Prove that for every \(q ∈ 𝒫_{2}(ℝ)\) there is \(p ∈ 𝒫_{2}(ℝ)\) with
+\(p + p^{\prime} = q\).}
+\exercise{9.8}{}{}{Show that \(T(x, y, z) = (x, x + y, x + y + z)\) is invertible on
+\(ℝ^{3}\), and find \(T^{-1}\).}
+\exercise{9.9}{◆}{cf. Axler, 3D}{If \(V\) is finite-dimensional and \(S\), \(T ∈ ℒ(V)\), prove that
+\(ST\) is invertible if and only if \(S\) and \(T\) are.}
+\exercise{9.10}{}{}{What is the dimension of \(ℒ(ℝ^{3}, 𝒫_{2}(ℝ))\)?}
+\exercise{9.11}{}{}{Prove that \(p ↦ (p(0), p^{\prime}(0), p^{\prime\prime}(0))\) is an
+isomorphism from \(𝒫_{2}(ℝ)\) onto \(ℝ^{3}\), and find its inverse.}
+\exercise{9.12}{◆}{}{Let \(V\) be finite-dimensional, \(S ∈ ℒ(V)\) and \(T ∈ ℒ(V)\)
+invertible. Prove that
+\(\operatorname{dim}\operatorname{range}(T^{-1}ST) = \operatorname{dim}\)
+range \(S\).}
+\exercise{9.13}{◆}{cf. Axler, 3D}{If \(\operatorname{dim}V = \operatorname{dim}W < ∞\) and \(ST = I\) for
+some \(S ∈ ℒ(W, V)\), \(T ∈ ℒ(V, W)\), prove that \(T\) is invertible
+and \(S = T^{-1}\).}
+\exercise{9.14}{}{}{Prove that being isomorphic is an equivalence relation on vector spaces.}
+\exercise{9.15}{★}{}{If \(V\) is finite-dimensional and \(T ∈ ℒ(V)\) satisfies \(T^{2} = 0\),
+prove that dim range \(T ≤ (\operatorname{dim}V)/2\).}
+
+\hinthead
+
+\hint{9.6}{Injective maps keep independence; surjective maps keep spanning.}
+\hint{9.7}{\(p ↦ p + p^{\prime}\) is an injective map from \(𝒫_{2}(ℝ)\) to itself.}
+\hint{9.9}{If \(ST\) is invertible, show \(T\) is injective first.}
+\hint{9.12}{First show that \(\operatorname{range}(ST) = \operatorname{range}S\).
+Then use that \(T^{-1}\) is injective.}
+\hint{9.13}{Show \(T\) is injective, then use \xref{it-III-9.4}{Theorem 9.4}.}
+\hint{9.15}{\(T^{2} = 0\) means range \(T ⊆ \operatorname{null}T\).}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  The linear map lemma (\xref{it-III-7.2}{Lemma 7.2}).
+\item
+  The fundamental theorem of linear maps
+  (\xref{it-III-8.6}{Theorem 8.6}).
+\item
+  For a linear map between spaces of the same finite dimension,
+  injective, surjective and invertible coincide
+  (\xref{it-III-9.4}{Theorem 9.4}).
+\item
+  Finite-dimensional spaces are isomorphic exactly when they have the
+  same dimension (\xref{it-III-9.7}{Theorem 9.7}).
+\end{enumerate}}

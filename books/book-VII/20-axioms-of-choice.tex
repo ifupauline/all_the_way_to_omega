@@ -1,0 +1,421 @@
+\gdef\seclabel{Core}\sectionpage{20}{Axioms of choice}{after Goldblatt, §12.1\par\lab{You need} \xref{sec-VII-7}{Sections 7} (images), \xref{sec-VII-8}{8} (bivalent and
+well-pointed toposes), \xref{sec-VII-10}{10} and \xref{sec-VII-11}{11}
+(complements, Boolean toposes) and \xref{sec-VII-19}{19} (partial
+elements); \xref{sec-VI-12}{Book VI, section 12} (the axiom of choice)}
+
+\head{The question}
+
+What does the axiom of choice say in a topos, where objects need not
+have elements? And what does it cost to assume it?
+
+\head{The idea}
+
+The axiom of choice says that from any family of non-empty sets one can
+choose one element of each. In a topos this splits into several
+principles. ES chooses a point in every fibre of an epic; NE says that
+an object that is not initial has a point at all; SS is NE restricted to
+the ``inhabited part'' of each object. A bundle with an empty stalk and
+a non-empty one shows that ES and NE are really different: choosing
+inside the stalks is no problem, but there is no global point to choose.
+
+\figVIItwentyChoose
+
+The striking result is Diaconescu's theorem: if every epic splits, then
+every subobject has a complement, so the logic of the topos is
+classical. Choice \emph{implies} excluded middle. This is why
+constructive mathematics, which does not assume excluded middle, cannot
+assume the full axiom of choice either, and why the non-Boolean toposes
+of earlier sections (\(\mathbf{Set}^{→}\), \(M_{2}\), sheaves on \(ℝ\))
+cannot satisfy ES. (In Martin-Löf type theory a statement called the
+axiom of choice can be proved. It is a different one: there ``for every
+\(x\) there is \(y\)'' already contains a rule that gives \(y\), so
+nothing is chosen. See \xref{it-VIII-30.5}{Book VIII, Theorem 30.5}.)
+
+The proof is short and concrete. To decide membership in \(A ⊆ D\), glue
+two copies of \(D\) along \(A\). A section of the gluing map must pick
+one copy for each glued point, and so it ``knows'' which points were
+glued: those are the points of \(A\).
+
+\figVIItwentyGlue
+
+\head{Epics split: the principle ES}
+
+Throughout, \(ℰ\) is a non-degenerate topos. Recall from
+\xref{sec-VII-8}{section 8} that \(ℰ\) is \emph{bivalent} if true and
+false are its only truth values, and \emph{well-pointed} if arrows are
+determined by their composites with elements \(1 → a\); and from
+\xref{sec-VII-11}{section 11} that \(ℰ\) is \emph{Boolean} if every
+\(\operatorname{Sub}(d)\) is a Boolean algebra, which is the same as
+{[}true, false{]} : \(1 + 1 → Ω\) being an isomorphism
+(\xref{it-VII-11.4}{Theorem 11.4}).
+
+\nexttarget{it-\bookid-20.1}\statement{Definition 20.1}{Section; ES}{Goldblatt, §12.1}{An arrow \(s\;{:}\;b → a\) is a \emph{section} of \(f\;{:}\;a → b\) if
+\(f ∘ s = 1_{b}\). The principle \textbf{ES} (``epics split'') says:
+every epic arrow of \(ℰ\) has a section.}
+
+In \(\mathbf{Set}\) the epics are the surjections, and ``every
+surjection has a section'' is one of the equivalent forms of the axiom
+of choice (\xref{it-VI-12.3}{Book VI, Theorem 12.3}
+(\xref{sec-VI-12}{section 12})): the section chooses one point in each
+fibre.
+
+\head{Points and supports: the principles NE and SS}
+
+\nexttarget{it-\bookid-20.2}\statement{Definition 20.2}{Support; SS; NE}{Goldblatt, §12.1}{Factor \({!}_{a}\;{:}\;a → 1\) as an epic
+\(e_{a}\;{:}\;a → \operatorname{sup}(a)\) followed by a monic
+\(\operatorname{sup}(a) ↣ 1\) (the image factorisation of
+\xref{sec-VII-7}{section 7}). The subobject
+\(\operatorname{sup}(a) ↣ 1\) is the \emph{support} of \(a\).
+
+\figVIItwentySupport
+
+The principle \textbf{SS} (``supports split'') says: for every object
+\(a\), the epic \(e_{a}\) has a section. The principle \textbf{NE}
+(``non-empty'') says: every object that is not initial has an element
+\(1 → a\).}
+
+\nexttarget{it-\bookid-20.3}\statement{Lemma 20.3}{}{Goldblatt, §12.1}{A subobject \(g\;{:}\;a ↣ 1\) has an element if and only if \(g\) is an
+isomorphism, that is \(g ≃ 1_{1}\) in \(\operatorname{Sub}(1)\).}
+
+\emph{Proof.} If \(x\;{:}\;1 → a\), then \(g ∘ x\;{:}\;1 → 1\) is
+\(1_{1}\), so \(g\) has a right inverse and is epic. Being monic and
+epic, \(g\) is an isomorphism (\xref{sec-VII-7}{section 7}). Conversely,
+if \(g\) is an isomorphism, \(g^{-1}\;{:}\;1 → a\) is an element. ∎
+
+\nexttarget{it-\bookid-20.4}\statement{Theorem 20.4}{}{Goldblatt, Theorem 12.1.1}{\(ℰ\) satisfies NE if and only if \(ℰ\) is bivalent and satisfies SS.}
+
+\head{Proof of Theorem 20.4}
+
+\begin{steps}
+\step{NE implies bivalence.}{}{Suppose NE. Let \(v\;{:}\;1 → Ω\) be a truth value and \(g\;{:}\;a ↣ 1\)
+the subobject it classifies. If \(a ≅ 0\), then \(g ≃ 0_{1}\) and
+\(v = \operatorname{false}\). Otherwise NE gives an element of \(a\), so
+\(g ≃ 1_{1}\) by \xref{it-VII-20.3}{Lemma 20.3} and
+\(v = \operatorname{true}\).}
+\step{NE implies SS.}{}{Let \(a\) be an object. If \(a ≅ 0\), then \(\operatorname{sup}(a) ≅ 0\)
+(\xref{ex-VII-20.3}{exercise 20.3}) and \(e_{a}\) is an isomorphism,
+with its inverse as section.
+
+Otherwise NE gives \(x\;{:}\;1 → a\); then \(e_{a} ∘ x\) is an element
+of \(\operatorname{sup}(a)\), so the monic \(\operatorname{sup}(a) ↣ 1\)
+is an isomorphism \(m\) by \xref{it-VII-20.3}{Lemma 20.3}. Put
+\(s = x ∘ m\;{:}\;\operatorname{sup}(a) → a\). Then \(e_{a} ∘ s\) is an
+arrow \(\operatorname{sup}(a) → \operatorname{sup}(a)\), and
+\(\operatorname{sup}(a) ≅ 1\) has only one such arrow, so
+\(e_{a} ∘ s = 1\).}
+\step{Bivalence and SS imply NE.}{}{Conversely, suppose \(ℰ\) is bivalent and satisfies SS, and let
+\(a ≇ 0\). The support \(\operatorname{sup}(a) ↣ 1\) is a subobject of
+1, so by bivalence it is \(0_{1}\) or \(1_{1}\). If it were \(0_{1}\),
+then \(e_{a}\) would be an arrow \(a → 0\), and \(a ≅ 0\)
+(\xref{it-VII-1.7}{Theorem 1.7} (b)). So \(\operatorname{sup}(a) ≅ 1\),
+and a section of \(e_{a}\) composed with the isomorphism
+\(1 → \operatorname{sup}(a)\) is an element of \(a\). ∎}
+\end{steps}
+
+\head{Telling arrows apart}
+
+\nexttarget{it-\bookid-20.5}\statement{Corollary 20.5}{}{Goldblatt, §12.1}{\(ℰ\) is well-pointed if and only if it is Boolean, bivalent and
+satisfies SS.}
+
+\emph{Proof.} By \xref{it-VII-8.12}{Theorem 8.12}, \(ℰ\) is well-pointed
+if and only if it is classical (that is, Boolean) and satisfies NE.
+Replace NE by ``bivalent and SS'' (\xref{it-VII-20.4}{Theorem 20.4}). ∎
+
+\nexttarget{it-\bookid-20.6}\statement{Definition 20.6}{Weakly extensional}{Goldblatt, §12.1}{\(ℰ\) is \emph{weakly extensional} if for any two distinct arrows \(f\),
+\(g\;{:}\;a → b\) there is a partial element \(x\;{:}\;c → a\) of \(a\)
+(\xref{sec-VII-19}{section 19}: \(c ↣ 1\) is a subobject of 1) with
+\(f ∘ x ≠ g ∘ x\).}
+
+Well-pointed toposes separate arrows by elements; weakly extensional
+ones by partial elements, whose domains may be smaller than 1.
+
+\nexttarget{it-\bookid-20.7}\statement{Theorem 20.7}{}{Goldblatt, Theorem 12.1.2}{If \(ℰ\) is Boolean and satisfies SS, then \(ℰ\) is weakly extensional.}
+
+The proof is \xref{ex-VII-20.12}{exercise 20.12}.
+
+\head{Mac Lane's version: the principle AC}
+
+\nexttarget{it-\bookid-20.8}\statement{Definition 20.8}{AC}{Goldblatt, §12.1, after Mac Lane}{The principle \textbf{AC} says: for every arrow \(f\;{:}\;a → b\) with
+\(a\) not initial, there is an arrow \(g\;{:}\;b → a\) with
+\(f ∘ g ∘ f = f\).}
+
+\figVIItwentyInverse
+
+In \(\mathbf{Set}\), \(g\) sends each point of the image of \(f\) to one
+of its preimages, and every other point of \(b\) to some fixed point of
+\(a\); this is why \(a\) must be non-empty. For a surjection,
+\(f ∘ g ∘ f = f\) gives \(f ∘ g = 1\)
+(\xref{ex-VII-20.8}{exercise 20.8}), so AC contains ES.
+
+\nexttarget{it-\bookid-20.9}\statement{Theorem 20.9}{}{Goldblatt, Theorem 12.1.4}{If \(ℰ\) is well-pointed and satisfies ES, then \(ℰ\) satisfies AC.}
+
+The proof is \xref{ex-VII-20.13}{exercise 20.13}.
+
+\head{Choice implies excluded middle}
+
+\nexttarget{it-\bookid-20.10}\statement{Theorem 20.10}{Diaconescu}{Goldblatt, Theorem 12.1.5}{If \(ℰ\) satisfies ES, then \(ℰ\) is Boolean.}
+
+\head{Proof, step by step: Diaconescu's theorem (Theorem 20.10)}
+
+Assume ES, and let \(m\;{:}\;a ↣ d\) be a subobject. We show that \(m\)
+has a complement in \(\operatorname{Sub}(d)\). We write the steps as in
+\(\mathbf{Set}\), with \(A ⊆ D\), but use only arguments that also work
+for generalised elements \(x\;{:}\;c → d\); after each step we say what
+it uses in a topos.
+
+\begin{steps}
+\step{Glue two copies of \(D\) along \(A\).}{A topos has coproducts and coequalisers.}{Form \(D + D\) with injections \(i_{1}\), \(i_{2}\), let
+\(q\;{:}\;D + D → B\) be the coequaliser of \(i_{1} ∘ m\) and
+\(i_{2} ∘ m\), and put \(j_{1} = q ∘ i_{1}\) and
+\(j_{2} = q ∘ i_{2}\;{:}\;D → B\). In \(\mathbf{Set}\), \(B\) consists
+of two copies of \(D\) with the two copies of \(A\) glued together, and
+\(j_{1}(x) = j_{2}(z)\) only when \(x = z ∈ A\).
+
+\figVIItwentyCoequaliser
+
+For the last statement, let \(x\), \(z\;{:}\;c → d\) with
+\(j_{1} ∘ x = j_{2} ∘ z\). The arrow \([1_{d}, 1_{d}]\;{:}\;d + d → d\)
+takes the same value on \(i_{1} ∘ m\) and \(i_{2} ∘ m\), so it factors
+through \(q\) as \(n ∘ q\), with \(n ∘ j_{1} = n ∘ j_{2} = 1_{d}\);
+hence \(x = z\).
+
+In the same way \([\operatorname{true}_{d}, χ_{m}]\;{:}\;d + d → Ω\)
+factors as \(k ∘ q\), because
+\({\operatorname{true}_{d}} ∘ m = χ_{m} ∘ m\); here
+\(k ∘ j_{1} = \operatorname{true}_{d}\) and \(k ∘ j_{2} = χ_{m}\), so
+\(χ_{m} ∘ z = \operatorname{true}_{c}\) and \(z\) factors through \(m\)
+(\xref{it-VII-7.1}{Lemma 7.1}).}
+\step{Choose.}{This is the only use of choice. In \(\mathbf{Set}\), \(s\) must send
+each glued point to one of its two preimages.}{\(q\) is epic, since it is a coequaliser, so ES gives
+\(s\;{:}\;B → D + D\) with \(q ∘ s = 1_{B}\).}
+\step{Split \(B\) in two.}{The two injections of \(D + D\) are disjoint and together cover it, and
+taking inverse images preserves \(∩\), \(∪\), 0 and 1
+(\xref{it-VII-10.6}{Proposition 10.6}).}{Let \(V_{1}\) and \(V_{2}\) be the pullbacks of \(i_{1}\) and \(i_{2}\)
+along \(s\): the points of \(B\) that \(s\) sends into the first,
+respectively the second, copy. Then \(V_{1} ∩ V_{2} = ∅\) and
+\(V_{1} ∪ V_{2} = B\).
+
+In a topos, \(i_{1}\) and \(i_{2}\) are monic, since
+\([1_{d}, 1_{d}] ∘ i_{1} = 1_{d}\) and likewise for \(i_{2}\). If
+\(i_{1} ∘ x = i_{2} ∘ z\) for \(x\), \(z\;{:}\;c → d\), then
+\([\operatorname{true}_{d}, \operatorname{false}_{d}]\) gives
+\({\operatorname{true}_{c}} = \operatorname{false}_{c}\), so \(1_{c}\)
+and \(0_{c}\) have the same character
+(\xref{it-VII-8.6}{Proposition 8.6}) and \(c ≅ 0\): the injections are
+disjoint.
+
+Their union is the image of \([i_{1}, i_{2}]\)
+(\xref{it-VII-10.3}{Theorem 10.3}), which is the identity of \(d + d\),
+so the union is everything.}
+\step{The candidate.}{In \(\mathbf{Set}\), \(x ∈ U_{1} ∩ U_{2}\) says that \(s\) does not move
+the copies of \(x\), which happens exactly when \(x\) is not glued.}{Let \(U_{1} = j_{1}^{-1}(V_{1})\) and \(U_{2} = j_{2}^{-1}(V_{2})\). We
+show that \(U_{1} ∩ U_{2}\) is a complement of \(A\).}
+\step{Disjointness.}{The coequaliser identifies the two copies of \(A\). In a topos, a
+generalised element \(c → d\) of the intersection gives an arrow
+\(c → V_{1} ∩ V_{2} ≅ 0\), so \(c ≅ 0\).}{If \(x ∈ A ∩ U_{1} ∩ U_{2}\), then \(j_{1}(x) = j_{2}(x)\), since
+\(q ∘ i_{1} ∘ m = q ∘ i_{2} ∘ m\); this point lies in \(V_{1}\) and in
+\(V_{2}\), which are disjoint. So \(A ∩ U_{1} ∩ U_{2} = ∅\).}
+\step{The two halves.}{\(q ∘ s = 1_{B}\), and the pullback property of step 1.}{\(j_{1}^{-1}(V_{2}) ⊆ A\): if \(j_{1}(x) ∈ V_{2}\), then
+\(s(j_{1}(x)) = i_{2}(z)\) for some \(z\), and applying \(q\) gives
+\(j_{1}(x) = q(s(j_{1}(x))) = q(i_{2}(z)) = j_{2}(z)\), so \(x = z ∈ A\)
+by step 1. In the same way \(j_{2}^{-1}(V_{1}) ⊆ A\).}
+\step{Covering.}{Steps 3 and 6, and the distributive law in \(\operatorname{Sub}(d)\)
+(\xref{sec-VII-10}{section 10}).}{\(D = j_{1}^{-1}(V_{1} ∪ V_{2}) = U_{1} ∪ j_{1}^{-1}(V_{2}) ⊆ U_{1} ∪ A\),
+and likewise \(D ⊆ U_{2} ∪ A\). Hence
+\(D = (U_{1} ∪ A) ∩ (U_{2} ∪ A) = (U_{1} ∩ U_{2}) ∪ A\).}
+\step{Conclusion.}{If \(c\) is a complement of \(m\), then \(c ⊆ {−}m\) because
+\(c ∩ m = 0\), and \({−}m = {−}m ∩ (m ∪ c) = {−}m ∩ c ⊆ c\) by
+distributivity.}{\(U_{1} ∩ U_{2}\) is a complement of \(A\). In the Heyting algebra
+\(\operatorname{Sub}(d)\) a complement is the pseudo-complement
+\({−}m\), so \(m ∪ {−}m = 1_{d}\) for every \(m\), and
+\(\operatorname{Sub}(d)\) is a Boolean algebra
+(\xref{it-VI-11.5}{Book VI, Proposition 11.5}). So \(ℰ\) is Boolean. ∎}
+\end{steps}
+
+Goldblatt draws this construction in \(\mathbf{Set}\) and credits the
+arrow version to Diaconescu and Boileau;
+\xref{ex-VII-20.7}{exercise 20.7} runs it on a small example.
+
+\nexttarget{it-\bookid-20.11}\statement{Theorem 20.11}{}{Goldblatt, Theorem 12.1.6}{If \(ℰ\) satisfies ES, then \(ℰ\) is weakly extensional.}
+
+\emph{Proof.} By \xref{it-VII-20.10}{Theorem 20.10}, \(ℰ\) is Boolean.
+Each \(e_{a}\) is epic, so ES gives it a section: \(ℰ\) satisfies SS.
+Now apply \xref{it-VII-20.7}{Theorem 20.7}. ∎
+
+\head{AC is ES together with NE}
+
+\nexttarget{it-\bookid-20.12}\statement{Theorem 20.12}{AC implies NE, ES and bivalence}{}{(Goldblatt, Theorem 12.1.3.) If \(ℰ\) satisfies AC, then \(ℰ\) satisfies
+NE and ES, and \(ℰ\) is bivalent.}
+
+\emph{Proof.} \emph{NE:} let \(a ≇ 0\). Apply AC to
+\({!}_{a}\;{:}\;a → 1\); it gives \(g\;{:}\;1 → a\), an element of
+\(a\).
+
+\emph{ES:} let \(f\;{:}\;a → b\) be epic. If \(a ≅ 0\), then \(f\) is
+monic, since every arrow out of an initial object of a topos is monic
+(\xref{it-VII-1.7}{Theorem 1.7} (d)). So \(f\) is monic and epic, hence
+an isomorphism, and \(f^{-1}\) is a section. If \(a ≇ 0\), AC gives
+\(g\) with \(f ∘ g ∘ f = f = 1_{b} ∘ f\); since \(f\) is epic,
+\(f ∘ g = 1_{b}\).
+
+\emph{Bivalence:} let \(g\;{:}\;a ↣ 1\) be a subobject of 1 with
+\(a ≇ 0\). By NE, \(a\) has an element, so \(g ≃ 1_{1}\) by
+\xref{it-VII-20.3}{Lemma 20.3}. Hence every subobject of 1 is \(0_{1}\)
+or \(1_{1}\), and since \(ℰ\) is non-degenerate these two are different:
+\(ℰ\) has exactly two truth values. ∎
+
+Goldblatt notes after Theorem 12.1.6 that AC is equivalent to ES and NE
+together (\xref{ex-VII-20.15}{exercise 20.15}). In that sense ES is the
+part of the axiom of choice that says ``choose'', and NE the part that
+says ``there is something to choose from''.
+
+\figVIItwentyMap
+
+\head{Which topos satisfies what?}
+
+\emph{Examples} (Goldblatt, §12.1).
+
+\begin{itemize}
+\tightlist
+\item
+  In \(\mathbf{Bn}(I)\), ES holds, but if \(I\) has at least two points,
+  NE and AC fail (the Example below).
+\item
+  In \(ℤ_{2}\)-\(\mathbf{Set}\), with \(ℤ_{2}\) acting on itself, SS and
+  NE fail (\xref{ex-VII-20.9}{exercise 20.9}).
+\item
+  In \(M_{2}\), SS and NE hold but ES fails
+  (\xref{ex-VII-20.10}{exercise 20.10}).
+\item
+  In \(\mathbf{Set}^{→}\), ES fails: the topos is not Boolean
+  (\xref{sec-VII-11}{section 11}), so this follows from
+  \xref{it-VII-20.10}{Theorem 20.10}
+  (\xref{ex-VII-20.11}{exercise 20.11} gives an explicit epic).
+\end{itemize}
+
+\figVIItwentyTable
+
+Two entries in the last line are not in the exercises. In
+\(\mathbf{Set}^{→}\) the object \(∅ → \{0\}\) is not initial and has no
+element, so NE fails. And SS holds: a section of \(e_{a}\) chooses an
+element at stage 0 and takes its image at stage 1, or, if there is
+nothing at stage 0, chooses at stage 1 only.
+
+\head{Example: bundles}
+
+Let \(I\) be a set with at least two points, and work in
+\(\mathbf{Bn}(I)\).
+
+\emph{ES holds.} An epic of \(\mathbf{Bn}(I)\) from \((A, f)\) to
+\((B, g)\) is a surjection \(h\;{:}\;A → B\) with \(g ∘ h = f\). A
+section \(s\) of \(h\) chosen in \(\mathbf{Set}\) satisfies
+\(f ∘ s = g ∘ h ∘ s = g\), so \(s\) is automatically an arrow of
+\(\mathbf{Bn}(I)\) (\xref{ex-VII-20.5}{exercise 20.5}). By
+\xref{it-VII-20.10}{Theorem 20.10}, \(\mathbf{Bn}(I)\) is Boolean, which
+agrees with \xref{sec-VII-11}{section 11}.
+
+\emph{NE fails.} Pick \(i ≠ j\) in \(I\), and let \(B = \{∗\}\) with
+\(g(∗) = i\). The bundle \((B, g)\) is not initial, since \(B\) is not
+empty. An element \(1 → (B, g)\) would be a section of \(g\) over all of
+\(I\), and there is nothing over \(j\). So \((B, g)\) has no element
+(\xref{ex-VII-20.6}{exercise 20.6}).
+
+\emph{Consequences.} By \xref{it-VII-20.12}{Theorem 20.12}, AC fails,
+and \(\mathbf{Bn}(I)\) is not bivalent; indeed its truth values are the
+subsets of \(I\). By \xref{it-VII-20.4}{Theorem 20.4}, NE fails although
+SS holds. By \xref{it-VII-20.11}{Theorem 20.11}, \(\mathbf{Bn}(I)\) is
+weakly extensional: two different arrows of bundles differ at some point
+over some \(i\), and the local section through that point over \(\{i\}\)
+tells them apart. So the principles really are different:
+\(\mathbf{Bn}(I)\) chooses freely inside each stalk, but has no global
+point to choose from.
+
+\begin{mistakes}
+\mistake{Thinking choice is a harmless extra axiom in a topos.}{By Diaconescu's theorem, ES already makes the topos Boolean, so it
+changes the logic.}
+\mistake{Confusing ES (epics split) with NE (non-initial objects have elements).}{\(\mathbf{Bn}(I)\) satisfies ES but not NE when \(I\) has two points; AC
+is ES and NE together.}
+\mistake{Dropping the hypothesis ``\(a\) not initial'' in AC.}{For \(f\;{:}\;0 → b\) with \(b ≠ 0\) there is no arrow \(b → 0\) at all
+(it would force \(b ≅ 0\)), so AC must exclude this case.}
+\mistake{Reading SS as ``every subobject of 1 has an element''.}{SS only gives a section of \(a → \operatorname{sup}(a)\); the support
+may be a subobject of 1 without elements, as in \(\mathbf{Bn}(I)\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VII-22}{Section 22} shows that in a well-pointed topos, ES
+makes the set theory built from the topos satisfy the axiom of choice
+(\xref{it-VII-22.7}{Theorem 22.7}). Topos theorists also study an
+\emph{internal} axiom of choice, stated in the internal logic, and it
+too forces the topos to be Boolean. Diaconescu's theorem is the reason
+why constructive set theories, such as IZF and CZF, do not assume the
+full axiom of choice. Cohen's independence of AC
+(\xref{it-VI-12.6}{Book VI, Theorem 12.6}
+(\xref{sec-VI-12}{section 12})) has a topos version: a Boolean topos of
+sheaves, in the sense of \xref{sec-VII-24}{section 24}, in which the
+axiom of choice fails (Mac Lane and Moerdijk, chapter VI).
+
+\takeaway{In a topos the axiom of choice splits into ES, SS, NE and Mac Lane's AC,
+and AC is ES together with NE. By Diaconescu's theorem even ES forces
+the topos to be Boolean: choice implies excluded middle.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-20.7}{20.7},
+\xref{ex-\bookid-20.8}{20.8}, \xref{ex-\bookid-20.10}{20.10},
+\xref{ex-\bookid-20.11}{20.11}, \xref{ex-\bookid-20.15}{20.15}.
+
+\exercise{20.1}{}{}{Show that a section is always monic.}
+\exercise{20.2}{}{}{In \(\mathbf{Set}\), let \(f\;{:}\;\{1, 2, 3, 4\} → \{a, b\}\) with
+\(f(1) = f(2) = a\) and \(f(3) = f(4) = b\). How many sections does
+\(f\) have? Let \(h\;{:}\;\{1, 2, 3\} → \{a, b, c\}\) with
+\(h(1) = h(2) = a\) and \(h(3) = b\). How many
+\(g\;{:}\;\{a, b, c\} → \{1, 2, 3\}\) satisfy \(h ∘ g ∘ h = h\)?}
+\exercise{20.3}{}{}{Show that \(\operatorname{sup}(a) ≅ 0\) if and only if \(a ≅ 0\).}
+\exercise{20.4}{}{}{Describe the support of a bundle \(p\;{:}\;A → I\) in
+\(\mathbf{Bn}(I)\).}
+\exercise{20.5}{}{}{Show that ES holds in \(\mathbf{Bn}(I)\), assuming the axiom of choice
+for sets.}
+\exercise{20.6}{}{}{Let \(I\) have two points \(i ≠ j\). Show that the bundle \(\{∗\} → I\)
+with value \(i\) is not initial and has no element.}
+\exercise{20.7}{}{}{Run the walkthrough for \(D = \{1, 2, 3\}\) and \(A = \{1\}\), for both
+possible sections \(s\), and check that \(U_{1} ∩ U_{2} = \{2, 3\}\) in
+both cases.}
+\exercise{20.8}{}{}{Let \(f ∘ g ∘ f = f\). Show that if \(f\) is epic, then \(f ∘ g = 1\),
+and if \(f\) is monic, then \(g ∘ f = 1\).}
+\exercise{20.9}{◆}{}{Show that SS and NE fail in \(ℤ_{2}\)-\(\mathbf{Set}\), where the group
+\(ℤ_{2} = \{0, 1\}\) under addition mod 2 acts on itself by translation
+(cf. Goldblatt, §12.1).}
+\exercise{20.10}{◆}{}{In \(M_{2}\) (\xref{sec-VII-5}{section 5}), show that NE and SS hold but
+ES fails (cf. Goldblatt, §12.1).}
+\exercise{20.11}{◆}{}{In \(\mathbf{Set}^{→}\), let \(2 = \{0, 1\}\) and consider the objects
+\(1_{2}\;{:}\;2 → 2\) and !\({}_{2}\;{:}\;2 → 1\). Show that (\(1_{2}\),
+!\({}_{2}\)) is an epic arrow from the first to the second with no
+section.}
+\exercise{20.12}{◆}{}{Prove \xref{it-VII-20.7}{Theorem 20.7}: a Boolean topos satisfying SS is
+weakly extensional.}
+\exercise{20.13}{◆}{}{Prove \xref{it-VII-20.9}{Theorem 20.9}: a well-pointed topos satisfying
+ES satisfies AC.}
+\exercise{20.14}{◆}{}{Decide which of ES, SS, NE and AC hold in \(\mathbf{Set}^{2}\), and
+whether \(\mathbf{Set}^{2}\) is Boolean, bivalent, weakly extensional
+and well-pointed.}
+\exercise{20.15}{★}{}{Show that \(ℰ\) satisfies AC if and only if it satisfies ES and NE.}
+
+\hinthead
+
+\hint{20.9}{An element of an \(M\)-set is a fixed point, and a group acting on
+itself has none.}
+\hint{20.10}{Every element \(x\) gives a fixed point \(0·x\). For ES, use two points
+that are not fixed and that 0 sends to different fixed points, mapped
+onto two non-fixed points that 0 sends to the same fixed point.}
+\hint{20.11}{A section must be the identity in the first component; look at what the
+commuting square then asks of the second component.}
+\hint{20.12}{Take the equaliser of \(f\) and \(g\) and its complement, and apply SS
+to the domain of the complement.}
+\hint{20.13}{Factor \(f\) through its image, take a complement of the image, and
+write \(b\) as a coproduct.}
+\hint{20.14}{\(\mathbf{Set}^{2}\) behaves like \(\mathbf{Bn}(I)\) for a two-point set
+\(I\) (\xref{sec-VII-4}{section 4}).}
+\hint{20.15}{For ``if'', show first that the topos is well-pointed, using
+\xref{it-VII-20.10}{Theorems 20.10} and \xref{it-VII-20.4}{20.4} and
+\xref{it-VII-20.5}{Corollary 20.5}.}

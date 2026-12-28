@@ -1,0 +1,55 @@
+% Section VII.17
+\newcommand{\figVIIseventeenFibres}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thinline] (0,0) rectangle (6.4,3);
+\begin{scope}\clip (0,0) rectangle (6.4,3); \draw[ac!60,line width=.6pt,fill=ac!14] (1.9,1.5) .. controls (2.2,2.4) and (3,2.35) .. (3.7,2.6) .. controls (4.2,2.8) and (4.4,3.3) .. (4.6,3.5) -- (6.8,3.5) -- (6.8,-.5) -- (4.6,-.5) .. controls (4.4,-.2) and (4.2,.4) .. (3.5,.65) .. controls (2.7,.95) and (2.1,.8) .. (1.9,1.5);\end{scope}
+\node[font=\small] at (2.5,1.55) {$E$};
+\foreach \x/\n in {1/x,3.2/y,5.5/z} {\draw[gr,dashed,line width=.6pt] (\x,0) -- (\x,3); \node[pt,label=below:$\n$] at (\x,0) {};}
+\draw[ac,line width=2pt] (3.2,.77) -- (3.2,2.37); \draw[ac,line width=2pt] (5.5,0) -- (5.5,3);
+\node[right] at (6.5,.05) {$v_1$}; \node[above] at (.05,3.02) {$v_2$}; \node[left] at (-.1,1.5) {$A \times A$};
+\begin{scope}[shift={(0,-1.2)}]
+\draw[thinline] (-3.2,.38) -- (6.4,.38);
+\node[right] at (-3.2,0) {$\exists v_2\, \varphi$: something?}; \node[right] at (-3.2,-.6) {$\forall v_2\, \varphi$: everything?};
+\foreach \x/\a/\b in {1/no/no,3.2/yes/no,5.5/yes/yes} {\node at (\x,0) {\a}; \node at (\x,-.6) {\b};}
+\end{scope}
+\end{tikzpicture}}{\lab{A formula and its quantifiers.} The shaded set $E$ contains the pairs that satisfy $\varphi$. Fix a value of $v_1$ and look up the dashed line: the thick part is the set of values of $v_2$ that make $\varphi$ true. The quantifiers only ask how much of the line it fills.}}
+
+\newcommand{\figVIIseventeenSquares}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3em,row sep=2.6em]
+a \arrow[r] \arrow[d, tail, "{\langle 1_a, 1_a\rangle}"'] \figVIIcorner \& 1 \arrow[d, "\mathrm{true}"] \\ a \times a \arrow[r, "\delta_a"'] \& \Omega
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,column sep=3em,row sep=2.6em]
+1 \arrow[r] \arrow[d, tail, "\ulcorner\mathrm{true}_a\urcorner"'] \figVIIcorner \& 1 \arrow[d, "\mathrm{true}"] \\ \Omega^a \arrow[r, "\forall_a"'] \& \Omega
+\end{tikzcd}\par\vspace{10pt}\begin{tikzcd}[ampersand replacement=\&,column sep=3em,row sep=2.6em]
+{\in_a} \arrow[r, two heads] \arrow[d, tail] \& \mathrm{im} \arrow[r] \arrow[d, tail] \figVIIcorner \& 1 \arrow[d, "\mathrm{true}"] \\ \Omega^a \times a \arrow[r, "\mathrm{pr}"'] \& \Omega^a \arrow[r, "\exists_a"'] \& \Omega
+\end{tikzcd}}{\lab{Three subobjects, three characters.} Equality is the character of the diagonal; $\forall_a$ that of one element of $\Omega^a$, ``the whole of $a$''; $\exists_a$ that of the image of $\in_a$ in $\Omega^a$, ``the subobjects that have a member''. The left square of the last diagram only commutes.}}
+
+\newcommand{\figVIIseventeenComposites}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=6.2em,row sep=.9em]
+a^m \arrow[r, "{\langle [\![t]\!]_m,\, [\![u]\!]_m\rangle}"] \& a \times a \arrow[r, "r"] \& \Omega \& \text{\small $t\,R\,u$} \\
+a^m \arrow[r, "{\langle [\![\varphi]\!]_m,\, [\![\psi]\!]_m\rangle}"] \& \Omega \times \Omega \arrow[r, "\wedge"] \& \Omega \& \text{\small $\varphi \wedge \psi$} \\
+a^m \arrow[r, "\|\varphi\|"] \& \Omega^a \arrow[r, "\forall_a"] \& \Omega \& \text{\small $\forall v_i\, \varphi$}
+\end{tikzcd}}{\lab{Always two moves.} The first arrow computes what the outermost symbol of the formula works on: two values, two truth values, or a whole subobject of $a$. The second arrow is the meaning of that symbol.}}
+
+\newcommand{\figVIIseventeenTriangles}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.4em]
+a^n \arrow[r, "\pi"] \arrow[dr, "{[\![\varphi]\!]_n}"'] \& a^m \arrow[d, "{[\![\varphi]\!]_m}"] \\ \& \Omega
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.4em]
+a^m \arrow[r, "!"] \arrow[dr, "{[\![\varphi]\!]_m}"'] \& 1 \arrow[d, dashed, "{[\![\varphi]\!]}"] \\ \& \Omega
+\end{tikzcd}}}
+
+\newcommand{\figVIIseventeenMember}{\drawing{\begin{tikzpicture}[x=1.6cm,y=.75cm]
+\draw[blob,rounded corners=8pt] (-.5,.5) rectangle (3.5,2.5); \draw[blob,rounded corners=8pt] (-.5,-1.35) rectangle (3.5,-.65);
+\fill[ac!16,rounded corners=6pt] (.6,-1.28) rectangle (3.4,-.72);
+\foreach \x in {0,...,3} \foreach \y in {1,2} \node[circle,draw=gr!70,fill=white,line width=.6pt,inner sep=1.7pt] at (\x,\y) {};
+\foreach \x/\y in {1/1,2/2,3/1,3/2} {\node[hot] at (\x,\y) {};}
+\foreach \x/\y in {1/1,3/1} \draw[go,densely dotted,shorten <=4pt] (\x,\y) -- (\x,-.68); \draw[go,densely dotted,shorten <=4pt] (2,2) to[bend right=24] (2,-.68); \draw[go,densely dotted,shorten <=4pt] (3,2) to[bend left=24] (3,-.68);
+\foreach \x/\t in {0/{\emptyset},1/{\{0\}},2/{\{1\}},3/{A}} \node at (\x,-1) {$\t$};
+\node[left] at (-.6,1) {$0$}; \node[left] at (-.6,2) {$1$}; \node[right] at (3.6,1.5) {$\mathcal{P}(A) \times A$}; \node[right] at (3.6,-1) {$\mathcal{P}(A)$};
+\end{tikzpicture}}{\lab{Membership, for $A = \{0, 1\}$.} The red points are the pairs $(B, x)$ with $x \in B$. Their image misses only $\emptyset$.}}
+
+\newcommand{\figVIIseventeenFamily}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,2.6,5.2} \draw[blob] (\x,1.9) ellipse (.95 and .85);
+\node[pt] (a) at (-.35,2.3) {}; \node[pt] (b) at (.35,1.9) {}; \node[pt] (c) at (-.3,1.45) {}; \draw[act,shorten <=2pt,shorten >=2pt] (a) -- (b); \draw[act,shorten <=2pt,shorten >=2pt] (b) -- (c); \draw[act,shorten <=2pt,shorten >=2pt] (c) -- (a);
+\node[pt] (d) at (2.6,2.3) {}; \node[pt] (e) at (2.6,1.45) {}; \draw[act,shorten <=2pt,shorten >=2pt] (d) -- (e);
+\node[pt] (f) at (4.85,1.7) {}; \node[pt] (g) at (5.55,1.7) {}; \draw[act,shorten <=2pt,shorten >=2pt] (f) to[bend left=35] (g); \draw[act,shorten <=2pt,shorten >=2pt] (g) to[bend left=35] (f);
+\foreach \x/\i in {0/1,2.6/2,5.2/3} \node[above] at (\x,2.72) {$\mathfrak{A}_\i$};
+\draw[blob,rounded corners=8pt] (-.8,.15) rectangle (6,.75);
+\node[hot,label=right:$1$] at (0,.45) {}; \node[pt,label=right:$2$] at (2.6,.45) {}; \node[hot,label=right:$3$] at (5.2,.45) {}; \node[right] at (6.1,.45) {$I$};
+\node[left] at (-1.1,1.9) {models}; \node[left] at (-1.1,.45) {$[\![\varphi]\!]$};
+\end{tikzpicture}}{\lab{A family of models.} The arrows show $R_i$, and $\varphi$ is the sentence $\forall v_1\, \exists v_2\, (v_1 \, R \, v_2)$. It holds in $\mathfrak{A}_1$ and $\mathfrak{A}_3$, but not in $\mathfrak{A}_2$, so its truth value is the subset $\{1, 3\}$ of $I$.}}

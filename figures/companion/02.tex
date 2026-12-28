@@ -1,0 +1,11 @@
+% Companion 2
+\newcommand{\figCtwoMap}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,bk/.style={draw=gr!60,fill=bg,rounded corners=3pt,line width=.6pt,minimum width=2.15cm,minimum height=1.05cm,align=center,font=\small,inner sep=2pt},nd/.style={->,ac,line width=1pt},hp/.style={->,bl,line width=.7pt,densely dashed}]
+\newcommand{\bkt}[2]{{\sffamily\bfseries\color{ac}##1}\\[-1pt]{\footnotesize ##2}}
+\node[bk] (o) at (0,2) {\bkt{0}{school algebra}}; \node[bk] (i) at (0,0) {\bkt{I}{proofs}};
+\node[bk] (ii) at (2.8,1) {\bkt{II}{groups, rings}}; \node[bk] (iv) at (2.8,-1.6) {\bkt{IV}{topology}};
+\node[bk] (iii) at (5.6,2) {\bkt{III}{linear algebra}}; \node[bk] (v) at (5.6,0) {\bkt{V}{categories}}; \node[bk] (vi) at (5.6,-1.6) {\bkt{VI}{logic}};
+\node[bk] (vii) at (8.4,-.8) {\bkt{VII}{toposes}}; \node[bk] (viii) at (11.2,-.8) {\bkt{VIII}{sheaves}};
+\draw[nd] (i) -- (ii); \draw[nd] (i) -- (iv); \draw[nd] (ii) -- (iii); \draw[nd] (ii) -- (v); \draw[nd] (iv) -- (vi); \draw[nd] (v) -- (vii); \draw[nd] (vi) -- (vii); \draw[nd] (vii) -- (viii);
+\draw[hp] (o) -- (i); \draw[hp] (ii) -- (iv); \draw[hp] (iii) -- (v); \draw[hp] (iv) -- (v); \draw[hp] (v) -- (vi);
+\path (0,3.05); \draw[hp,overlay] (ii.north) .. controls (3.6,3.7) and (10.6,3.6) .. (viii.north);
+\end{tikzpicture}}{\lab{Which Book rests on which.} Solid arrows: you need this Book first. To find all that a Book needs, follow the solid arrows backwards to the start. Dashed arrows: this Book helps, or gives examples. Book 0 is only for readers who want to refresh their school algebra.}}

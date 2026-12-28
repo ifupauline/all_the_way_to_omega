@@ -1,0 +1,58 @@
+% Section V.4
+\newcommand{\figVfourIdea}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.35 and 1.75); \draw[blob] (6.2,0) ellipse (1.35 and 1.75);
+\node[above] at (0,1.75) {$\mathcal A$}; \node[above] at (6.2,1.75) {$\mathcal B$};
+\node (A) at (0,.95) {$A$}; \node (GB) at (0,-.95) {$G(B)$}; \node (FA) at (6.2,.95) {$F(A)$}; \node (B) at (6.2,-.95) {$B$};
+\draw[go] (A) -- node[left,text=black] {$\bar g$} (GB); \draw[go] (FA) -- node[right,text=black] {$g$} (B);
+\draw[act] (A) to[bend left=9] node[above,text=black] {$F$} (FA); \draw[act] (B) to[bend left=9] node[below,text=black] {$G$} (GB);
+\draw[<->,gr,line width=.7pt] (1.55,0) -- node[fill=white,inner sep=3pt,text=black,font=\small] {one for one} (4.65,0);
+\end{tikzpicture}}{\lab{The same map, seen in two worlds.} For every $A$ and every $B$, the maps $F(A) \to B$ in $\mathcal B$ correspond one for one to the maps $A \to G(B)$ in $\mathcal A$.}}
+
+\newcommand{\figVfourNatural}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=1.5em]
+\text{in }\mathcal B: \&[-2.4em] F(A') \arrow[r, act, "F(a)"] \& F(A) \arrow[r, "g"] \& B \arrow[r, act, "b"] \& B' \\
+\text{in }\mathcal A: \& A' \arrow[r, act, "a"'] \& A \arrow[r, "\bar g"'] \& G(B) \arrow[r, act, "G(b)"'] \& G(B')
+\end{tikzcd}}{\lab{Transpose first or compose first.} The transpose of the composite of the upper row is the composite of the lower row. The two naturality equations treat the right end and the left end.}}
+
+\newcommand{\figVfourRounding}{\drawing{\begin{tikzpicture}[x=1.75cm,y=1cm]
+\draw[thinline] (-.6,0) -- (5.6,0); \node[right] at (5.65,0) {$\mathbb R$};
+\foreach \n in {0,1,2,3,4,5} {\node[pt,inner sep=1.8pt] (n\n) at (\n,0) {}; \node[below=3pt,font=\small] at (\n,0) {$\n$};}
+\node[hot,label=above:$x$] (x) at (2.4,0) {};
+\draw[go] (2.44,.12) to[bend left=50] node[above right=-2pt,text=black] {$\lceil x\rceil$} (2.97,.13);
+\draw[act] (2.36,.12) to[bend right=50] node[above left=-2pt,text=black] {$\lfloor x\rfloor$} (2.03,.13);
+\draw[ac,line width=.8pt] (3,-.68) -- (3,-.8) -- (5.45,-.8); \node[below,font=\small] at (4.2,-.82) {$x \le n$, that is, $\lceil x\rceil \le n$};
+\draw[bl,line width=.8pt] (2,-.68) -- (2,-.8) -- (-.45,-.8); \node[below,font=\small] at (.8,-.82) {$n \le x$, that is, $n \le \lfloor x\rfloor$};
+\end{tikzpicture}}{\lab{Two ways of rounding.} An integer $n$ is at least $x$ exactly when it is at least $\lceil x\rceil$, and at most $x$ exactly when it is at most $\lfloor x\rfloor$. Rounding up is the left adjoint of the inclusion, rounding down the right adjoint.}}
+
+\newcommand{\figVfourFree}{\drawing{\begin{tikzpicture}[x=1.05cm,y=1.05cm,ve/.style={->,ac,line width=1.1pt},la/.style={font=\small,fill=white,inner sep=1.2pt}]
+\foreach \i in {-1,0,1,2} \draw[thinline] (\i,-.3) -- (\i,1.3); \foreach \j in {0,1} \draw[thinline] (-1.3,\j) -- (2.3,\j);
+\draw[ve] (0,0) -- (1,0); \draw[ve] (0,0) -- (0,1); \node[la,below=4pt] at (1,0) {$\delta_s$}; \node[la,above left=3pt] at (0,1) {$\delta_t$};
+\node[hot,fill=bl] at (2,1) {}; \node[la,above=6pt] at (2,1) {$2\delta_s+\delta_t$};
+\node at (.5,2.2) {$F(S)$};
+\draw[act,dashed] (3.6,.5) -- node[above,text=black] {linear} node[below,text=black] {forced} (5.1,.5);
+\begin{scope}[shift={(7,-.1)},cm={1.05,.3,-.4,.95,(0,0)}]
+\foreach \i in {-1,0,1,2} \draw[thinline] (\i,-.3) -- (\i,1.3); \foreach \j in {0,1} \draw[thinline] (-1.3,\j) -- (2.3,\j);
+\draw[ve] (0,0) -- (1,0); \draw[ve] (0,0) -- (0,1); \coordinate (fs) at (1,0); \coordinate (ft) at (0,1); \coordinate (p) at (2,1);
+\end{scope}
+\node[la,below right=2pt] at (fs) {$f(s)$}; \node[la,left=5pt] at (ft) {$f(t)$}; \node[hot,fill=bl] at (p) {}; \node[la,above=5pt] at (p) {$2f(s)+f(t)$};
+\node at (6.6,2.2) {$V$};
+\end{tikzpicture}}{\lab{Two choices, one linear map.} Here $S=\{s,t\}$. A function $f$ chooses where the two basis vectors go; the grid, and every vector on it, must follow.}}
+
+\newcommand{\figVfourInitial}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[hot,label=left:$I$] (I) at (0,0) {};
+\foreach \y/\n in {1.05/a,.35/b,-.35/c,-1.05/d} {\node[pt] (\n) at (2.8,\y) {}; \draw[go,shorten <=2pt,shorten >=2pt] (I) -- (\n);}
+\node[font=\small] at (1.4,-1.6) {initial};
+\begin{scope}[shift={(6,0)}]
+\node[hot,label=right:$T$] (T) at (2.8,0) {};
+\foreach \y/\n in {1.05/a,.35/b,-.35/c,-1.05/d} {\node[pt] (\n) at (0,\y) {}; \draw[act,shorten <=2pt,shorten >=2pt] (\n) -- (T);}
+\node[font=\small] at (1.4,-1.6) {terminal};
+\end{scope}
+\end{tikzpicture}}{\lab{Exactly one arrow each.} From an initial object $I$ there is exactly one map to every object; to a terminal object $T$ there is exactly one map from every object. Turn the arrows round and one becomes the other.}}
+
+\newcommand{\figVfourCurry}{\drawing{\begin{tikzpicture}[x=.95cm,y=.68cm]
+\fill[ac!14] (.5,-2.5) rectangle (4.5,-1.5);
+\foreach \a in {1,2,3} {\node[font=\small,gr] at (0,-\a) {$\a$}; \foreach \b in {1,2,3,4} {\pgfmathtruncatemacro{\v}{\a*\b} \node at (\b,-\a) {$\v$};}}
+\foreach \b in {1,2,3,4} \node[font=\small,gr] at (\b,0) {$\b$};
+\draw[thinline] (.5,.4) -- (.5,-3.5) (-.4,-.5) -- (4.5,-.5);
+\node at (2.5,.85) {$B$}; \node at (-.75,-2) {$A$};
+\draw[go] (4.7,-2) -- (6,-2); \node[right] at (6.1,-2) {$\bar g(2) = (b \mapsto 2b) \in C^B$};
+\end{tikzpicture}}{\lab{A table is a list of rows.} The table of $g(a,b)=ab$, for $a \in \{1,2,3\}$ and $b \in \{1,2,3,4\}$. Fix $a$ and read along the row: this is the function $\bar g(a)$.}}

@@ -1,0 +1,387 @@
+\gdef\seclabel{Core}\sectionpage{4}{Closed sets, closure and Hausdorff spaces}{after Munkres, §17\par\lab{You need} \xref{sec-IV-1}{Sections 1} (neighbourhoods, the specialisation
+preorder), \xref{sec-IV-2}{2} (bases) and \xref{sec-IV-3}{3} (subspaces
+and products)}
+
+\head{The question}
+
+Which points lie at the edge of a set, close to it even when they do not
+belong to it? And when can two points be told apart by open sets?
+
+\head{The idea}
+
+Closed sets are the complements of open sets, and their rules are the
+mirror image: all intersections, finite unions. In the reading of
+\xref{sec-IV-1}{section 1}, an open set is a property you can confirm,
+and a closed set a property you can \emph{refute} by a finite
+observation: if a point is outside it, a whole neighbourhood is outside
+it too.
+
+The closure \(\overline{A}\) collects the points that \(A\)
+\emph{touches}: the points that no open set can separate from \(A\)
+(\xref{it-IV-4.6}{Theorem 4.6}).
+
+\figIVfourTouch
+
+\head{Closed sets}
+
+\nexttarget{it-\bookid-4.1}\statement{Definition 4.1}{Closed set}{Munkres, §17}{A subset \(A\) of a space \(X\) is \emph{closed} if \(X ∖ A\) is open.}
+
+``Closed'' is not the opposite of ``open''. In \(ℝ\), \([0, 1)\) is
+neither; \(∅\) and \(ℝ\) are both; in a discrete space every set is
+both.
+
+\nexttarget{it-\bookid-4.2}\statement{Theorem 4.2}{}{Munkres, Theorem 17.1}{In a space \(X\):
+
+\nopagebreak
+
+(1) \(∅\) and \(X\) are closed;
+
+(2) any intersection of closed sets is closed;
+
+(3) any finite union of closed sets is closed.}
+
+\emph{Proof.} (1) They are the complements of \(X\) and \(∅\). (2) and
+(3) follow from De Morgan's laws: \(X ∖ ⋂A_{α} = ⋃(X ∖ A_{α})\) is a
+union of open sets, and
+\(X ∖ (A_{1} ∪ \cdots ∪ A_{n}) = (X ∖ A_{1}) ∩ \cdots ∩ (X ∖ A_{n})\) is
+a finite intersection of open sets. ∎
+
+\nexttarget{it-\bookid-4.3}\statement{Theorem 4.3}{}{Munkres, Theorem 17.2}{Let \(Y\) be a subspace of \(X\). A subset \(A\) of \(Y\) is closed in
+\(Y\) if and only if \(A = Y ∩ C\) for some set \(C\) closed in \(X\).}
+
+\emph{Proof.} If \(A = Y ∩ C\), then \(Y ∖ A = Y ∩ (X ∖ C)\) is open in
+\(Y\). Conversely, if \(Y ∖ A\) is open in \(Y\), then \(Y ∖ A = Y ∩ U\)
+with \(U\) open in \(X\), and \(A = Y ∩ (X ∖ U)\). ∎
+
+\head{Interior, closure and boundary}
+
+\nexttarget{it-\bookid-4.4}\statement{Definition 4.4}{Interior, closure, boundary}{Munkres, §17}{Let \(A\) be a subset of a space \(X\).
+
+\begin{itemize}
+\tightlist
+\item
+  The \emph{interior} \(A\)° of \(A\) is the union of all open sets
+  contained in \(A\).
+\item
+  The \emph{closure} \(\overline{A}\) of \(A\) is the intersection of
+  all closed sets containing \(A\); for a long expression we write
+  \(\operatorname{cl}(A ∪ B)\) instead of a long bar.
+\item
+  The \emph{boundary} of \(A\) is
+  \(∂A = \overline{A} ∩ \operatorname{cl}(X ∖ A)\).
+\end{itemize}
+
+Thus \(A\)° is the largest open set inside \(A\) and \(\overline{A}\)
+the smallest closed set containing \(A\), and \(A\)°
+\(⊆ A ⊆ \overline{A}\). \(A\) is open if and only if \(A = A\)°, and
+closed if and only if \(A = \overline{A}\).}
+
+\figIVfourEdge
+
+\nexttarget{it-\bookid-4.5}\statement{Proposition 4.5}{Interior and closure are dual}{}{For every subset \(A\) of \(X\), \(X ∖ \overline{A} = (X ∖ A)\)° and
+\(X ∖ A\)° \(= \operatorname{cl}(X ∖ A)\). Consequently
+\(∂A = \overline{A} ∖ A\)°.}
+
+\emph{Proof.} Taking complements turns the closed sets containing \(A\)
+into the open sets contained in \(X ∖ A\), and turns intersections into
+unions; this gives the first equation. The second is the first applied
+to \(X ∖ A\), followed by complements. Then
+$\partial A=\overline{A}\cap(X\setminus A^\circ)=\overline{A}\setminus A^\circ$.
+∎
+
+\head{Closure through neighbourhoods}
+
+\nexttarget{it-\bookid-4.6}\statement{Theorem 4.6}{}{Munkres, Theorem 17.5}{Let \(A\) be a subset of a space \(X\) and \(x ∈ X\).
+
+(a) \(x ∈ \overline{A}\) if and only if every neighbourhood of \(x\)
+intersects \(A\).
+
+(b) If \(ℬ\) is a basis for the topology of \(X\), then
+\(x ∈ \overline{A}\) if and only if every basis element containing \(x\)
+intersects \(A\).}
+
+This is the working definition. To show \(x ∈ \overline{A}\), take any
+neighbourhood of \(x\) and find a point of \(A\) in it; to show
+\(x ∉ \overline{A}\), find one neighbourhood that misses \(A\).
+
+\head{Proof, step by step: closure through neighbourhoods (Theorem 4.6)}
+
+\begin{steps}
+\step{Negate both sides.}{An ``if and only if'' stays true when both sides are negated
+(\xref{sec-I-6}{Book I, section 6}).}{Turn (a) into its contrapositive form: \(x ∉ \overline{A}\) if and only
+if some neighbourhood of \(x\) does not meet \(A\).}
+\step{Outside the closure there is room.}{\(\overline{A}\) is closed, and \(A ⊆ \overline{A}\).}{Suppose \(x ∉ \overline{A}\). Then \(U = X ∖ \overline{A}\) is open,
+contains \(x\), and misses \(A\).}
+\step{Where there is room, we are outside the closure.}{\(\overline{A}\) is the intersection of all closed sets containing
+\(A\), so it lies inside each of them.}{Suppose \(U\) is a neighbourhood of \(x\) with \(U ∩ A = ∅\). Then
+\(X ∖ U\) is a closed set containing \(A\), so \(\overline{A} ⊆ X ∖ U\),
+and \(x ∉ \overline{A}\).}
+\step{From neighbourhoods to basis elements.}{A basis element that contains \(x\) is a neighbourhood of \(x\).}{For (b): basis elements are open, so if every neighbourhood of \(x\)
+meets \(A\), so does every basis element containing \(x\).}
+\step{From basis elements to neighbourhoods.}{The definition of the topology generated by a basis.}{Conversely, every neighbourhood \(U\) of \(x\) contains a basis element
+\(B\) with \(x ∈ B\), and if \(B\) meets \(A\), so does \(U\). ∎}
+\end{steps}
+
+\nexttarget{it-\bookid-4.7}\statement{Theorem 4.7}{}{Munkres, Theorem 17.4}{Let \(Y\) be a subspace of \(X\) and \(A ⊆ Y\). The closure of \(A\) in
+\(Y\) is \(\overline{A} ∩ Y\), where \(\overline{A}\) is the closure of
+\(A\) in \(X\).}
+
+\emph{Proof.} Let \(y ∈ Y\). By \xref{it-IV-4.6}{Theorem 4.6} in \(Y\),
+\(y\) lies in the closure of \(A\) in \(Y\) iff every set \(Y ∩ U\) with
+\(U\) open in \(X\) and \(y ∈ U\) meets \(A\). Since \(A ⊆ Y\), the set
+\(Y ∩ U\) meets \(A\) exactly when \(U\) meets \(A\). By
+\xref{it-IV-4.6}{Theorem 4.6} in \(X\), this says \(y ∈ \overline{A}\).
+∎
+
+\head{The closure of a point}
+
+\nexttarget{it-\bookid-4.8}\statement{Proposition 4.8}{Closure of a point}{}{For points \(x\), \(y\) of a space \(X\), \(x\) lies in the closure of
+\(\{y\}\) if and only if every open set containing \(x\) contains \(y\),
+that is, \(x ≤ y\) in the specialisation preorder
+(\xref{it-IV-1.9}{Definition 1.9}).}
+
+\emph{Proof.} By \xref{it-IV-4.6}{Theorem 4.6},
+\(x ∈ \operatorname{cl}\{y\}\) iff every neighbourhood of \(x\) meets
+\(\{y\}\), that is, contains \(y\). ∎
+
+For a single point, \xref{it-IV-4.8}{Proposition 4.8} says that the
+closure of \(\{y\}\) is the set of points \(x\) with \(x ≤ y\): the
+points ``below'' \(y\) in the specialisation preorder. In the Sierpiński
+space the closure of \(\{1\}\) is all of \(S\).
+
+\figIVfourDown
+
+\head{Limit points and limits of sequences}
+
+\nexttarget{it-\bookid-4.9}\statement{Definition 4.9}{Limit point}{Munkres, §17}{A point \(x\) is a \emph{limit point} of \(A\) if every neighbourhood of
+\(x\) intersects \(A\) in a point other than \(x\). The set of limit
+points of \(A\) is written \(A^{\prime}\). A point of \(A\) that is not
+a limit point of \(A\) is \emph{isolated} in \(A\).}
+
+Among the points of \(\overline{A}\), those of \(A^{\prime}\) are
+approached by \emph{other} points of \(A\); the isolated points of \(A\)
+are not.
+
+\nexttarget{it-\bookid-4.10}\statement{Definition 4.10}{Convergence}{Munkres, §17}{A sequence \(x_{1}\), \(x_{2}\), \(\ldots\) of points of \(X\)
+\emph{converges} to \(x ∈ X\), written \(x_{n} → x\), if for every
+neighbourhood \(U\) of \(x\) there is \(N ∈ ℤ_{+}\) such that
+\(x_{n} ∈ U\) for all \(n ≥ N\).}
+
+\head{Hausdorff spaces}
+
+The Hausdorff condition says that points can be told apart by open sets.
+It is what makes limits of sequences unique, and almost every space of
+analysis has it.
+
+\nexttarget{it-\bookid-4.11}\statement{Definition 4.11}{Hausdorff space}{Munkres, §17}{A space \(X\) is \emph{Hausdorff} if any two distinct points \(x ≠ y\)
+of \(X\) have disjoint neighbourhoods: open sets \(U ∋ x\) and \(V ∋ y\)
+with \(U ∩ V = ∅\).}
+
+\figIVfourApart
+
+\nexttarget{it-\bookid-4.12}\statement{Theorem 4.12}{}{Munkres, Theorems 17.11 and 19.4}{(a) Every simply ordered set is Hausdorff in its order topology; in
+particular \(ℝ\) is Hausdorff.
+
+(b) Every product of Hausdorff spaces is Hausdorff; in particular
+\(ℝ^{n}\) is.
+
+(c) Every subspace of a Hausdorff space is Hausdorff.
+
+The proofs are \xref{ex-IV-4.11}{exercises 4.11} and
+\xref{ex-IV-4.12}{4.12}.}
+
+\head{The closure adds the limit points}
+
+\nexttarget{it-\bookid-4.13}\statement{Theorem 4.13}{Closure and limit points}{}{For every subset \(A\) of a space \(X\),
+\(\overline{A} = A ∪ A^{\prime}\). In particular, \(A\) is closed if and
+only if it contains all its limit points. (Munkres, Theorem 17.6 and
+Corollary 17.7)}
+
+\emph{Proof.} \(A ⊆ \overline{A}\) by definition. If \(x ∈ A^{\prime}\),
+every neighbourhood of \(x\) meets \(A\), so \(x ∈ \overline{A}\) by
+\xref{it-IV-4.6}{Theorem 4.6}. Hence \(A ∪ A^{\prime} ⊆ \overline{A}\).
+
+Conversely, let \(x ∈ \overline{A}\) with \(x ∉ A\). Every neighbourhood
+\(U\) of \(x\) meets \(A\) (\xref{it-IV-4.6}{Theorem 4.6}), and the
+point where they meet is not \(x\), because \(x ∉ A\). So
+\(x ∈ A^{\prime}\). Hence \(\overline{A} = A ∪ A^{\prime}\).
+
+Finally, \(A\) is closed iff \(A = \overline{A}\) iff
+\(A ∪ A^{\prime} = A\) iff \(A^{\prime} ⊆ A\). ∎
+
+\head{What the Hausdorff condition gives}
+
+\nexttarget{it-\bookid-4.14}\statement{Theorem 4.14}{Hausdorff spaces}{}{In a Hausdorff space \(X\): (a) every finite subset is closed; (b) a
+sequence converges to at most one point. (Munkres, Theorems 17.8 and
+17.10)}
+
+\emph{Proof of (a).} A finite set is a finite union of one-point sets,
+so by \xref{it-IV-4.2}{Theorem 4.2} it suffices to show that
+\(\{x_{0}\}\) is closed. Let \(x ≠ x_{0}\), and choose disjoint
+neighbourhoods \(U\) of \(x\) and \(V\) of \(x_{0}\). Then \(U\) does
+not meet \(\{x_{0}\}\), so \(x ∉ \operatorname{cl}\{x_{0}\}\) by
+\xref{it-IV-4.6}{Theorem 4.6}. Hence cl\(\{x_{0}\} = \{x_{0}\}\).
+
+\emph{Proof of (b).} Suppose \(x_{n} → x\) and \(y ≠ x\). Choose
+disjoint neighbourhoods \(U\) of \(x\) and \(V\) of \(y\). There is
+\(N\) with \(x_{n} ∈ U\), hence \(x_{n} ∉ V\), for all \(n ≥ N\). So no
+tail of the sequence lies in \(V\), and \(x_{n}\) does not converge to
+\(y\). ∎
+
+\figIVfourLimit
+
+In a Hausdorff space we may therefore speak of \emph{the} limit of a
+convergent sequence.
+
+In \(ℝ\), and in every Hausdorff space, one-point sets are closed
+(\xref{it-IV-4.14}{Theorem 4.14} above), so the specialisation preorder
+is just equality: the preorder carries no information. This is why many
+spaces met on the way to topos theory, such as \(S\) and the other
+finite spaces that are not discrete, which carry their information in
+this preorder, are not Hausdorff, and why \xref{sec-IV-11}{sections 11}
+and \xref{sec-IV-12}{12} treat non-Hausdorff spaces as first-class
+citizens.
+
+\head{Example: closures in the Sierpiński space}
+
+In \(S\) the closed sets are the complements of \(∅\), \(\{1\}\), \(S\),
+namely \(S\), \(\{0\}\) and \(∅\). So cl\(\{0\} = \{0\}\), while
+cl\(\{1\} = S\): the only closed set containing 1 is \(S\).
+Equivalently, by \xref{it-IV-4.8}{Proposition 4.8}, \(0 ≤ 1\).
+
+\(S\) is not Hausdorff, since the only neighbourhood of 0 is \(S\),
+which meets every neighbourhood of 1. Sequences show it too: the
+constant sequence 1, 1, 1, \(\ldots\) converges to 1, and also to 0,
+because every neighbourhood of 0 (only \(S\)) contains all its terms.
+
+\head{Example: a closure in \(ℝ\)}
+
+In \(ℝ\), let \(K = \{1/n\;{:}\;n ∈ ℤ_{+}\}\). The point 0 lies in the
+closure of \(K\): an interval \((a, b)\) with \(a < 0 < b\) contains
+\(1/n\) for every \(n > 1/b\). It is even a limit point, since
+\(0 ∉ K\).
+
+\figIVfourPile
+
+No other point is added. A point \(x < 0\) has the neighbourhood
+\(({−}∞, 0)\), and \(x > 1\) the neighbourhood \((1, + ∞)\), both
+missing \(K\). A point \(x\) with \(0 < x < 1\) not in \(K\) lies
+between two neighbours, 1\(/(n + 1) < x < 1/n\), and
+\((1/(n + 1), 1/n)\) misses \(K\).
+
+So the closure of \(K\) is \(K ∪ \{0\}\), and \(K^{\prime} = \{0\}\):
+each \(1/n\) is isolated, because \((1/(n + 1), 1/(n − 1))\) (or
+\((1/2, 2)\) for \(n = 1\)) meets \(K\) only in \(1/n\). This answers
+the self-test question R8: 0 is not in \(K\), but it is in the closure
+of \(K\), and \(1/n → 0\).
+
+\begin{mistakes}
+\mistake{Treating ``closed'' as ``not open''.}{Sets can be both, or neither. In \(S\), \(\{0\}\) is closed and not
+open, \(\{1\}\) is open and not closed.}
+\mistake{Taking closures of infinite unions term by term.}{\(\operatorname{cl}(A ∪ B) = \overline{A} ∪ \overline{B}\) holds for
+finite unions (\xref{ex-IV-4.6}{exercise 4.6}), but for infinite unions
+only \(⋃\bar{A}_{i} ⊆ \operatorname{cl}(⋃A_{i})\) holds
+(\xref{ex-IV-4.9}{exercise 4.9}).}
+\mistake{Believing that the closure consists of the limits of sequences in \(A\).}{This holds in metric spaces (\xref{sec-IV-6}{section 6}), but not in
+general (\xref{ex-IV-4.15}{exercise 4.15}). Use
+\xref{it-IV-4.6}{Theorem 4.6}.}
+\mistake{Forgetting the ambient space.}{The closure of \((0, 1/2)\) in \(Y = (0, 1]\) is \((0, 1/2]\), not
+\([0, 1/2]\) (\xref{it-IV-4.7}{Theorem 4.7}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-IV-5}{Section 5} shows that a map is continuous exactly when
+preimages of closed sets are closed. \xref{sec-IV-9}{Section 9} proves
+that compact subsets of Hausdorff spaces are closed.
+\xref{sec-IV-11}{Section 11} defines the negation of an open set \(U\)
+as the interior of \(X ∖ U\), which by \xref{it-IV-4.5}{Proposition 4.5}
+is \(X ∖ \overline{U}\), and shows that the specialisation preorder is a
+partial order exactly for the \(T_{0}\) spaces;
+\xref{sec-IV-12}{section 12} shows that Hausdorff spaces are sober. Book
+VII studies an abstract version of the closure operation on the
+subobjects of a topos.
+
+\takeaway{Closed sets are complements of open sets; \(x ∈ \overline{A}\) exactly
+when every neighbourhood of \(x\) meets \(A\). In a Hausdorff space
+points are closed and limits of sequences are unique.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-4.3}{4.3},
+\xref{ex-\bookid-4.6}{4.6}, \xref{ex-\bookid-4.8}{4.8},
+\xref{ex-\bookid-4.10}{4.10}, \xref{ex-\bookid-4.13}{4.13}.
+
+\exercise{4.1}{}{}{Find the closure and the interior of every one-point set in the
+Sierpiński space and in the three-point space \(X = \{a, b, c\}\) with
+open sets \(∅\), \(\{b\}\), \(\{a, b\}\), \(\{b, c\}\), \(X\).}
+\exercise{4.2}{}{}{Find the closure, interior and boundary in \(ℝ\) of \((0, 1)\), of
+\(K = \{1/n\;{:}\;n ∈ ℤ_{+}\}\), of \(ℤ\) and of \(ℚ\). You may use that
+every open interval contains rational and irrational numbers.}
+\exercise{4.3}{}{cf. Munkres, §17}{Let \(X\) be an infinite set with the finite complement topology. Find
+its closed sets, and the closure of every subset.}
+\exercise{4.4}{}{cf. Munkres, §17, ex. 4}{Let \(U\) be open and \(A\) closed in \(X\). Show that \(U ∖ A\) is open
+and \(A ∖ U\) is closed.}
+\exercise{4.5}{}{cf. Munkres, §17, ex. 2}{Show that if \(A\) is closed in \(Y\) and \(Y\) is closed in \(X\), then
+\(A\) is closed in \(X\).}
+\exercise{4.6}{}{cf. Munkres, §17, ex. 6}{Show that \(A ⊆ B\) implies \(\overline{A} ⊆ \overline{B}\), and that
+\(\operatorname{cl}(A ∪ B) = \overline{A} ∪ \overline{B}\).}
+\exercise{4.7}{}{cf. Munkres, §17, ex. 3}{Show that if \(A\) is closed in \(X\) and \(B\) is closed in \(Y\), then
+\(A × B\) is closed in \(X × Y\).}
+\exercise{4.8}{}{cf. Munkres, §17, ex. 14}{Give \(ℤ\) the finite complement topology. Show that the sequence
+\(x_{n} = n\) converges to every point of \(ℤ\).}
+\exercise{4.9}{◆}{cf. Munkres, §17, ex. 6}{Show that \(⋃\bar{A}_{i} ⊆ \operatorname{cl}(⋃A_{i})\) for every family
+of subsets, and give an example in \(ℝ\) where the inclusion is strict.}
+\exercise{4.10}{◆}{cf. Munkres, §17, ex. 8}{(a) Show that
+\(\operatorname{cl}(A ∩ B) ⊆ \overline{A} ∩ \overline{B}\), and give an
+example where the inclusion is strict.
+
+(b) Show that
+\(\overline{A} ∖ \overline{B} ⊆ \operatorname{cl}(A ∖ B)\), and give an
+example where this inclusion is strict.}
+\exercise{4.11}{◆}{cf. Munkres, §17, ex. 11 and 12}{Prove parts (b) and (c) of \xref{it-IV-4.12}{Theorem 4.12}.}
+\exercise{4.12}{◆}{cf. Munkres, §17, ex. 10}{Prove part (a) of \xref{it-IV-4.12}{Theorem 4.12}.}
+\exercise{4.13}{◆}{cf. Munkres, §17, ex. 13}{Prove that \(X\) is Hausdorff if and only if the diagonal
+\(Δ = \{(x, x)\;{:}\;x ∈ X\}\) is closed in \(X × X\).}
+\exercise{4.14}{★}{}{Let \(X\) be a finite space. Prove that the closure of a subset \(A\) is
+the down-set \{\(x\;{:}\;x ≤ a\) for some \(a ∈ A\)\}, and that \(X\) is
+Hausdorff if and only if it is discrete.}
+\exercise{4.15}{★}{}{Give \(ℝ\) the countable complement topology
+(\xref{ex-IV-1.5}{exercise 1.5}), and let \(A = ℝ ∖ \{0\}\). Prove that
+\(0 ∈ \overline{A}\), but that no sequence of points of \(A\) converges
+to 0.}
+
+\hinthead
+
+\hint{4.9}{One-point subsets of \(ℝ\) are closed.}
+\hint{4.10}{For (b), apply \xref{it-IV-4.6}{Theorem 4.6} with the neighbourhood
+\(U ∖ \overline{B}\) of \(x\).}
+\hint{4.11}{Two different points of a product differ in at least one coordinate.}
+\hint{4.12}{Use open rays, and treat separately the cases where some point lies
+strictly between \(x\) and \(y\) and where none does.}
+\hint{4.13}{A set \(U × V\) misses the diagonal exactly when \(U ∩ V = ∅\).}
+\hint{4.14}{\xref{it-IV-4.8}{Proposition 4.8} handles one-point sets, and a subset
+of a finite set is a finite union of points.}
+\hint{4.15}{The set of terms of a sequence is countable.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  On a finite set, topologies correspond to preorders
+  (\xref{it-IV-1.10}{Theorem 1.10}).
+\item
+  A basis generates a topology, whose open sets are the unions of basis
+  elements (\xref{it-IV-2.2}{Theorem 2.2} and
+  \xref{it-IV-2.3}{Lemma 2.3}).
+\item
+  A function into a product has open preimages of open sets if and only
+  if each of its components has (\xref{it-IV-3.9}{Theorem 3.9}(b)).
+\item
+  \(x ∈ \overline{A}\) if and only if every neighbourhood of \(x\) meets
+  \(A\) (\xref{it-IV-4.6}{Theorem 4.6}).
+\item
+  In a Hausdorff space finite sets are closed and a sequence has at most
+  one limit (\xref{it-IV-4.14}{Theorem 4.14}).
+\end{enumerate}}

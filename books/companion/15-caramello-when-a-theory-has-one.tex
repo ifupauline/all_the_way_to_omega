@@ -1,0 +1,164 @@
+\sectionpage{15}{Caramello: when a theory has one countable model}{}
+
+\head{The paper}
+
+Olivia Caramello, ``Atomic toposes and countable categoricity'',
+\emph{Applied Categorical Structures} 20 (2012), 379--391. Free: arXiv
+0811.3547. The numbers below are those of the arXiv version.
+
+\head{Why this one}
+
+It is a research paper on classifying toposes, short, and at the level
+where Book VIII ends. It takes a classical theorem of model theory and
+shows that it is a statement about the shape of a topos. When you can
+follow it, you are reading the literature.
+
+\head{Know first}
+
+\xref{sec-VIII-5}{Book VIII, sections 5}, \xref{sec-VIII-7}{7},
+\xref{sec-VIII-22}{22}, \xref{sec-VIII-23}{23} and
+\xref{sec-VIII-24}{24}, and \xref{it-VIII-25.7}{Theorem 25.7} (the
+Comparison Lemma).
+
+\head{Two ideas from model theory}
+
+Two ideas from model theory are not in the Books. Here they are.
+
+\subhead{Countably categorical}
+
+A theory is countably categorical if any two of its countable models are
+isomorphic. The standard example is the theory of non-empty dense linear
+orders without end points: every countable model is isomorphic to \(ℚ\)
+(Cantor). Here ``countable'' includes ``finite''.
+
+\subhead{Types and atomic models}
+
+Take a model \(M\) and a list \(a = (a_{1}, \ldots, a_{n})\) of its
+elements. The \emph{type} of \(a\) is the set of all geometric formulas
+\(φ(x_{1}, \ldots, x_{n})\) that are true of \(a\). It is
+\emph{complete} if no type of a list in a model of \(T\) is strictly
+larger. It is \emph{principal} if one formula in it implies, by the
+axioms of \(T\), all the others. Then this one formula says everything
+that can be said about \(a\).
+
+A model is \emph{atomic} if the types of all its lists are principal and
+complete. (In classical model theory one uses all first-order formulas,
+and then every type is complete.)
+
+The classical theorem (Ryll-Nardzewski and others) says that a complete
+theory in a countable language, with infinite models, is countably
+categorical if and only if, for each \(n\), there are only finitely many
+types of lists of length \(n\). In the example \(ℚ\), the type of
+\((a_{1}, a_{2})\) is decided by one of \(a_{1} < a_{2}\),
+\(a_{1} = a_{2}\), \(a_{1} > a_{2}\).
+
+\head{Dictionary}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.680\hsize\raggedright\arraybackslash}X>{\hsize=1.320\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} In the paper} & \leavevmode{\sffamily\bfseries\color{ac} In the Books} \\\midrule
+\emph{geometric} theory: infinite disjunctions are allowed, one sort & Book VIII allows only finite disjunctions, and remarks on infinite ones;
+``coherent'' in the paper is our ``geometric'' \\
+\(\mathbf{Set}[T]\) & \(ℬ(T)\), the classifying topos \\
+\emph{atom} of a topos & an object \(A\) that is not 0 and has only the subobjects 0 and \(A\) \\
+\emph{atomic topos} & every object is a coproduct of atoms \\
+the atomic topology \(J_{at}\) & \xref{it-VIII-5.8}{Book VIII, Theorem 5.8} and
+\xref{it-VIII-6.5}{Lemma 6.5}. The paper allows any category, and takes
+the smallest topology for which all non-empty sieves cover; without the
+condition of \xref{it-VIII-5.8}{Book VIII, Theorem 5.8} (b), the empty
+sieve then covers some objects \\
+\(T\) is \emph{atomic}, \emph{Boolean} & \(ℬ(T)\) is atomic, Boolean \\
+\(T\) \emph{has enough models} & a geometric sequent that is true in all models in \(\mathbf{Set}\) is
+provable; \(ℬ(T)\) has enough points \\
+\(T\) is \emph{complete} & every geometric sentence is provably true or provably false, but not
+both; \(ℬ(T)\) has two truth values \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\head{The theorem}
+
+\statement{Theorem}{}{2.17 in the paper}{
+
+Let \(T\) be a complete geometric theory that has a model in
+\(\mathbf{Set}\). The following are equivalent:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(T\) is countably categorical and Boolean;
+\item
+  \(T\) is atomic;
+\item
+  every model of \(T\) in \(\mathbf{Set}\) is atomic.
+\end{itemize}
+
+}
+
+So ``there is at most one countable model'' is, up to the condition
+``Boolean'', a property of the topos: it falls apart into atoms.
+
+\figCfifteenAtoms
+
+\head{Reading plan}
+
+\begin{enumerate}
+\tightlist
+\item
+  Do \xref{ex-C-15.1}{exercises 15.1}--\xref{ex-C-15.3}{15.3}. They
+  contain the main example.
+\item
+  §1: atoms and atomic toposes. The main statement is that sheaves for
+  the atomic topology form an atomic topos, and it is proved with the
+  Comparison Lemma, in a more general form than
+  \xref{it-VIII-25.7}{Book VIII, Theorem 25.7}: the site need not be
+  subcanonical.
+\item
+  The definitions of §2, with the dictionary at hand. For each
+  definition ask what it says for the theory of
+  \xref{ex-C-15.2}{exercise 15.2}.
+\item
+  The main theorem, number 2.17. The proof goes around in a circle, and
+  the step from atomic to countably categorical is a
+  \emph{back-and-forth} argument: extend a finite partial isomorphism
+  between two countable models by one element at a time, alternately on
+  both sides. Principal types make each step possible. Write this step
+  out for dense linear orders before you read it.
+\item
+  The remark that \(ℬ(T)\) is then the topos of continuous \(G\)-sets,
+  for the automorphism group \(G\) of the countable model, if there is
+  one (there is, when the language is countable). With
+  \xref{ex-C-15.4}{exercise 15.4} you know a case.
+\item
+  §3 has applications; read what interests you. The proof cites two
+  facts from Johnstone's \emph{Elephant} and Hodges's \emph{Model
+  Theory}. Accept them at first reading.
+\end{enumerate}
+
+\figCfifteenBack
+
+\clearpage
+
+\exerciseheadplain{Exercises}
+
+\exercise{15.1}{}{}{Let \(G\) be a topological group. Show that the atoms of the topos of
+continuous \(G\)-sets are the non-empty \(G\)-sets with one orbit, and
+that this topos is atomic.}
+\exercise{15.2}{}{}{Let \(T\) be the theory of
+\xref{ex-VIII-24.11}{Book VIII, exercise 24.11}: a relation \(D\) that
+is the complement of equality, and axioms that make the set infinite.
+Show that \(T\) is countably categorical.}
+\exercise{15.3}{}{}{Let \(φ(x_{1}, \ldots, x_{n})\) be a geometric formula in the language
+of \(T\). Show that whether \(φ\) is true of a list \(a\) in a model in
+\(\mathbf{Set}\) depends only on which of the \(a_{i}\) are equal. How
+many different types of lists of length 1, 2 and 3 are there? Compare
+with dense linear orders without end points.}
+\exercise{15.4}{}{}{Let \(X\) be an infinite set, and for a finite \(K ⊆ ℕ\) let \(A(K)\) be
+the set of injective functions \(K → X\). Show that \(K ↦ A(K)\) is a
+filtering functor on \(\mathbf{I}^{\mathrm{op}}\), the site of the
+Schanuel topos (\xref{sec-VIII-7}{Book VIII, section 7}), and that it is
+continuous for the atomic topology. So every infinite set gives a point
+of the Schanuel topos.}
+\exercise{15.5}{}{}{Leave out the axioms that make the set infinite. Show that the remaining
+theory is neither complete nor Boolean. (Its models in a topos are the
+decidable objects, \xref{ex-VIII-23.11}{Book VIII, exercise 23.11}. Use
+the sentence \(∃x\,(x = x)\) and the topos \(\mathbf{Set}^{→}\).)}

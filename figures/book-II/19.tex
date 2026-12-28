@@ -1,0 +1,30 @@
+% Section II.19
+\newcommand{\figIInineteenCircle}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \k in {0,...,6} \node (n\k) at ({90-360/7*\k}:1.3) {$\k$};
+\foreach \k in {0,...,6} \draw[go] ({90-360/7*\k-14}:1.3) arc ({90-360/7*\k-14}:{90-360/7*(\k+1)+14}:1.3);
+\node[font=\small] at (0,0) {add $1$};
+\foreach \k in {0,...,4} {\node (m\k) at (3.4+1.25*\k,0) {$\k$};} \node (m5) at (9.65,0) {$\cdots$};
+\foreach \k/\l in {0/1,1/2,2/3,3/4,4/5} \draw[act] (m\k) -- (m\l);
+\node[font=\small,anchor=base] at (0,-2.05) {in $\mathbb Z_7$}; \node[font=\small,anchor=base] at (6.5,-2.05) {in $\mathbb Q$};
+\end{tikzpicture}}{\lab{Back to $0$, or never.} Start at $0$ and add $1$ again and again. In $\mathbb Z_7$ you are back after $7$ steps: the characteristic is $7$. In $\mathbb Q$ you never come back: the characteristic is $0$.}}
+
+\newcommand{\figIInineteenPascal}{\drawing{\begin{tikzpicture}[x=.92cm,y=.56cm]
+\foreach \n/\r in {0/{1},1/{1,1},2/{1,2,1},3/{1,3,3,1},4/{1,4,6,4,1},5/{1,5,10,10,5,1},6/{1,6,15,20,15,6,1},7/{1,7,21,35,35,21,7,1}}
+ \foreach \v [count=\k from 0] in \r \node at (\k-\n/2,-\n) {$\v$};
+\foreach \n/\w in {2/.36,3/.86,5/1.9,7/2.9} {\draw[ac,line width=.9pt,rounded corners=4pt] (-\w,-\n-.42) rectangle (\w,-\n+.42); \node[anchor=west,font=\small] at (4.3,-\n) {$p = \n$};}
+\end{tikzpicture}}{\lab{In a prime row, the middle dies.} These are the binomial coefficients. In row $p$, with $p$ prime, every number between the two $1$s is a multiple of $p$, so it counts as $0$ in characteristic $p$. Row $4$ is different: $6$ is not a multiple of $4$.}}
+
+\newcommand{\figIInineteenFractions}{\drawing{\begin{tikzpicture}[x=.62cm,y=.62cm]
+\foreach \b in {-6,...,6} \foreach \a in {-3,...,3} \fill[gr!50] (\b,\a) circle (.9pt);
+\draw[->,gr,line width=.6pt] (-6.6,0) -- (7,0) node[right,text=black] {$b$}; \draw[->,gr,line width=.6pt] (0,-3.5) -- (0,3.7) node[above,text=black] {$a$};
+\draw[ac,line width=.8pt] (-6.4,-3.2) -- (6.4,3.2); \draw[bl,dashed,line width=.8pt] (-3.3,3.3) -- (3.3,-3.3);
+\foreach \a in {-3,-2,-1,1,2,3} {\node[circle,fill=ac,inner sep=1.8pt] at (2*\a,\a) {}; \node[circle,fill=bl,inner sep=1.8pt] at (-\a,\a) {};}
+\foreach \a in {-3,...,3} \node[circle,draw=gr,fill=white,inner sep=1.4pt] at (0,\a) {};
+\node[right] at (6.4,3.25) {$\frac12$}; \node[right] at (3.3,-3.3) {$-1$};
+\begin{scope}[every node/.style={font=\footnotesize,inner sep=1.5pt}] \node at (1.8,1.6) {$(1,2)$}; \node at (3.7,2.6) {$(2,4)$}; \node at (-4.3,-3.05) {$(-3,-6)$}; \end{scope}
+\end{tikzpicture}}{\lab{A fraction is a line of pairs.} The pair $(a, b)$ is drawn at height $a$ above the number $b$. All pairs on one line through $0$ are one class, and its slope is the fraction $a/b$. The hollow points have $b = 0$ and are left out.}}
+
+\newcommand{\figIInineteenTriangle}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4em,row sep=2.8em]
+A \arrow[r, "h"] \arrow[d, "a\,\mapsto\,{[a, 1]}"'] \& F \\
+A^{*} \arrow[ur, dashed] \&
+\end{tikzcd}}{\lab{Every field that contains $A$ contains the fractions.} For each injective homomorphism $h$ into a field, there is exactly one dashed homomorphism that makes the triangle commute.}}

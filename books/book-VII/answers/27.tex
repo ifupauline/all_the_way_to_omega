@@ -1,0 +1,124 @@
+\answerhead{sec-\bookid-27}{27}{Adjunctions and quantifiers}
+
+\answer{27.1}{}{\(∃_{f}(X) = \{f(1), f(3)\} = \{0, 1\}\). The fibres are \(\{1, 2\}\)
+over 0, \(\{3, 4\}\) over 1 and \(∅\) over 2; only \(∅\) lies inside
+\(X\), so \(∀_{f}(X) = \{2\}\). \(∀_{f}(∅) = \{2\}\), the point with
+empty fibre. \(∃_{f}(\{1, 2, 3, 4\}) = \{0, 1\} = \operatorname{im}f\).}
+\answer{27.2}{}{The pullback of \(h\) along 1 is \(h\). Pasting two pullback squares
+gives a pullback (\xref{sec-VII-1}{section 1}), so pulling back along
+\(g\) and then along \(f\) is pulling back along \(g ∘ f\).
+
+Left adjoints compose: \(∃_{g} ∘ ∃_{f}\) is left adjoint to
+\(f^{-1} ∘ g^{-1} = (g ∘ f)^{-1}\) (\(∃_{g}(∃_{f}(k)) ⊆ h\) iff
+\(∃_{f}(k) ⊆ g^{-1}(h)\) iff \(k ⊆ f^{-1}(g^{-1}(h))\)), so it is \(∃\)
+along \(g ∘ f\) by uniqueness of adjoints. The same argument works for
+\(∀\). ∎}
+\answer{27.3}{}{\(f ∘ g\) is monic, and a monic is its own image, so
+\(∃_{f}(g) = f ∘ g\). The square with sides \(g\), 1, \(f ∘ g\), \(f\)
+is a pullback when \(f\) is monic: if \(f ∘ x = f ∘ g ∘ y\), then
+\(x = g ∘ y\). So \(f^{-1}(f ∘ g) = g\). ∎}
+\answer{27.4}{}{\(∃_{f}(1_{a}) = \operatorname{im}(f ∘ 1_{a}) = \operatorname{im}f\). ∎}
+\answer{27.5}{}{Let \(f\;{:}\;\{1, 2\} → \{0\}\). With \(X = \{1\}\) and
+\(X^{\prime} = \{2\}\): \(∃_{f}(X ∩ X^{\prime}) = ∅\) but
+\(∃_{f}(X) ∩ ∃_{f}(X^{\prime}) = \{0\}\). With \(Y = \{1\}\) and
+\(Y^{\prime} = \{2\}\): \(∀_{f}(Y ∪ Y^{\prime}) = \{0\}\), but
+\(∀_{f}(Y) = ∀_{f}(Y^{\prime}) = ∅\).}
+\answer{27.6}{}{A subobject \(S\) has \(S(0) ⊆ \{u\}\), \(S(1) ⊆ \{u, v\}\), and
+\(u ∈ S(1)\) if \(u ∈ S(0)\). Write a subobject of 1 by the stages where
+it is non-empty: 0 (none), \(\{1\}\), or 1 (both). The six subobjects
+and their \((∃_{t}, ∀_{t})\) are: \((∅, ∅)\): \((0, 0)\);
+\((∅, \{u\})\): (\(\{1\}\), 0); \((∅, \{v\})\): (\(\{1\}\), 0);
+\((∅, \{u, v\})\): (\(\{1\}\), \(\{1\}\)); \((\{u\}, \{u\})\):
+\((1, 0)\); \((\{u\}, \{u, v\})\): \((1, 1)\).
+
+For \(∀_{t}\), stage 1 needs \(S(1) = A(1)\), and stage 0 needs
+\(S(0) = A(0)\) and \(S(1) = A(1)\).}
+\answer{27.7}{}{\(∃_{t}(X) = \operatorname{im}(X → 1)\), which is 1 if \(X ≠ ∅\) and
+\(∅\) otherwise: ``there is an element of \(X\)''. \(∀_{t}(X) =\)
+\{\(∗\) : every element of \(A\) lies in \(X\)\}, which is 1 if and only
+if \(X = A\): ``every element is in \(X\)''. ∎}
+\answer{27.8}{}{\(y ∈ ∃_{f}(X ∩ f^{-1}(Y))\) iff \(y = f(x)\) for some \(x ∈ X\) with
+\(f(x) ∈ Y\) iff \(y ∈ Y\) and \(y = f(x)\) for some \(x ∈ X\) iff
+\(y ∈ ∃_{f}(X) ∩ Y\). ∎}
+\answer{27.9}{Every Heyting operation on subobjects is ``compose the characters with a
+truth arrow'', and pulling back is ``compose the character with \(f\)'';
+the two kinds of composition commute.}{The character of \(f^{-1}(k)\) is \(χ_{k} ∘ f\)
+(\xref{it-VII-27.3}{Definition 27.3}). So the character of
+\(f^{-1}(g ∪ h)\) is
+\({∨} ∘ ⟨χ_{g}, χ_{h}⟩ ∘ f = {∨} ∘ ⟨χ_{g} ∘ f, χ_{h} ∘ f⟩\), which is
+the character of \(f^{-1}(g) ∪ f^{-1}(h)\). The same computation with
+\(⇒\) and with \(¬ ∘ χ_{g}\) gives the other two. ∎}
+\answer{27.10}{}{By the adjunction, \(h ⊆ ∀_{f}(0)\) iff \(f^{-1}(h) ⊆ 0\). A subobject
+\(k\;{:}\;e ↣ a\) with \(k ⊆ 0\) has an arrow \(e → 0\), so \(e\) is
+initial (strictness), and \(k ≅ 0\). So \(h ⊆ ∀_{f}(0)\) iff
+\(f^{-1}(h) ≅ 0\), and \(∀_{f}(0)\) is the largest such \(h\). In
+\(\mathbf{Set}\) it is the set of points with empty fibre
+(\xref{ex-VII-27.1}{exercise 27.1}). ∎}
+\answer{27.11}{In \(\mathbf{Set}\), \(a ∈ (X ⇒ Y)\) means ``if \(a ∈ X\) then
+\(a ∈ Y\)'', a universal statement over the (at most one) preimage of
+\(a\) in \(X\).}{First, for a subobject \(k\) of \(a\), \(g ∘ g^{-1}(k)\) is \(k ∩ g\),
+since intersections are pullbacks (\xref{sec-VII-10}{section 10}).
+
+Because \(g\) is monic, composing with \(g\) is an order-embedding of
+\(\operatorname{Sub}(c)\) into \(\operatorname{Sub}(a)\), so
+\(g^{-1}(k) ⊆ g^{-1}(h)\) iff \(k ∩ g ⊆ h ∩ g\) iff \(k ∩ g ⊆ h\). Now
+\(k ⊆ ∀_{g}(g^{-1}(h))\) iff \(g^{-1}(k) ⊆ g^{-1}(h)\) iff \(k ∩ g ⊆ h\)
+iff \(k ⊆ (g ⇒ h)\), the last step by the definition of \(⇒\) in the
+Heyting algebra \(\operatorname{Sub}(a)\)
+(\xref{sec-VII-12}{section 12}). Since this holds for all \(k\),
+\(∀_{g}(g^{-1}(h)) = (g ⇒ h)\). ∎}
+\answer{27.12}{\xref{it-V-6.2}{Book V, Theorem 6.2} says a universal arrow is an
+initial object of a comma category; unwinding the comma category gives
+the recursion property word for word.}{An object of \((1 ⇒ U)\) is a triple \(((a, f), x)\) with
+\(x\;{:}\;1 → a\); an arrow to
+\(((a^{\prime}, f^{\prime}), x^{\prime})\) is
+\(h\;{:}\;(a, f) → (a^{\prime}, f^{\prime})\) in
+\(\operatorname{End}(𝒞)\) with \(h ∘ x = x^{\prime}\). So
+\(((N, s), z)\) is initial if and only if for every \(a\),
+\(x\;{:}\;1 → a\) and \(f\;{:}\;a → a\) there is exactly one
+\(h\;{:}\;N → a\) with \(h ∘ s = f ∘ h\) and \(h ∘ z = x\). That is the
+definition of a natural numbers object. ∎}
+\answer{27.13}{A subobject of \((c, k)\) does not care about \(k\) at all, so the
+classifier should be ``\(Ω\), made into an object over \(b\)'' in the
+simplest way, \(Ω × b\).}{Arrows over \(b\) from \((c, k)\) to \(Ω × b → b\) are pairs \(⟨φ, k⟩\)
+with \(φ\;{:}\;c → Ω\) arbitrary, so they correspond to arrows
+\(φ\;{:}\;c → Ω\), that is to subobjects of \(c\) in \(ℰ\).
+
+An arrow over \(b\) is monic in \(ℰ↓b\) if and only if it is monic in
+\(ℰ\), because pullbacks in \(ℰ↓b\) are computed in \(ℰ\)
+(\xref{it-V-12.9}{Book V, Lemma 12.9}); so these are the subobjects of
+\((c, k)\) in \(ℰ↓b\). Pullbacks in \(ℰ↓b\) are computed in \(ℰ\), and
+the pullback of \(⟨{\operatorname{true}} ∘ {!}, 1_{b}⟩\) along
+\(⟨φ, k⟩\) is the pullback of true along \(φ\), the subobject with
+character \(φ\). So every subobject of \((c, k)\) is the pullback of the
+given arrow along exactly one arrow over \(b\). ∎}
+\answer{27.14}{In \(\mathbf{Set}\) the statement says \(f(f^{-1}(Y)) = Y ∩ f(A)\); the
+only topos fact needed beyond the definitions is that images commute
+with pulling back.}{Let \(h\;{:}\;d ↣ b\) and form the pullback \(f^{-1}(h)\;{:}\;e ↣ a\)
+with \(f^{\prime}\;{:}\;e → d\), so \(f ∘ f^{-1}(h) = h ∘ f^{\prime}\).
+Then \(∃_{f}(f^{-1}(h)) = \operatorname{im}(h ∘ f^{\prime})\).
+
+Since \(h\) is monic, if \(f^{\prime} = m ∘ e^{\prime}\) is an image
+factorisation, then \(h ∘ f^{\prime} = (h ∘ m) ∘ e^{\prime}\) is one
+too, so
+\(\operatorname{im}(h ∘ f^{\prime}) = h ∘ \operatorname{im}(f^{\prime})\).
+The square for \(f^{\prime}\) is a pullback of \(f\) along \(h\), so by
+\xref{it-VII-27.2}{Corollary 27.2}
+\(\operatorname{im}(f^{\prime}) = h^{-1}(\operatorname{im}f)\). Hence
+\(∃_{f}(f^{-1}(h)) = h ∘ h^{-1}(\operatorname{im}f) = h ∩ \operatorname{im}f\).
+∎}
+\answer{27.15}{In \(\mathbf{Set}\) both sides are \{\(z ∈ c\;{:}\;g(z) = f(x)\) for
+some \(x ∈ m\)\}; to prove it in a topos, write \(∃\) as ``image'' and
+ask what pulling back does to an image factorisation.}{Let \(m\;{:}\;s ↣ a\) and factor \(f ∘ m\) as \(s → I → b\), an epic
+\(e\) followed by a monic \(i\), so \(∃_{f}(m) = i\). Pull everything
+back along \(g\). The pullback of \(s\) along \(p\) is \(p^{-1}(m)\),
+and by pasting pullbacks it is also the pullback of \(s\) along \(g\)
+over \(b\); the composite \(q ∘ p^{-1}(m)\) is its arrow to \(c\).
+
+Pasting again, this arrow factors as the pullback of \(e\) (along
+\(g^{-1}(i) → I\)) followed by \(g^{-1}(i)\;{:}\;g^{-1}(I) ↣ c\). By
+\xref{it-VII-27.2}{Corollary 27.2} the first is epic, and \(g^{-1}(i)\)
+is monic. So \(q ∘ p^{-1}(m)\) factors as an epic followed by
+\(g^{-1}(i)\), and this is its image factorisation
+(\xref{sec-VII-7}{section 7}). Hence
+\(∃_{q}(p^{-1}(m)) = g^{-1}(i) = g^{-1}(∃_{f}(m))\). ∎}

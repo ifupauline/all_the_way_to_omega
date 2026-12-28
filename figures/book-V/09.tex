@@ -1,0 +1,28 @@
+% Section V.9
+\newcommand{\figVnineView}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+% left: the category
+\node[hot,label=left:$A$] (A) at (0,0) {}; \node (B) at (2.9,.95) {$B$}; \node (C) at (2.9,-.95) {$B'$};
+\draw[go] (A) to[bend left=38] node[above left=-2pt,text=black] {$p$} (B); \draw[go] (A) to[bend left=12] (B); \draw[go] (A) to[bend right=14] (B);
+\draw[go,dashed] (A) to[bend right=26] node[below left=-2pt,text=black] {$f\circ p$} (C); \draw[go,dashed] (A) to[bend left=10] (C); \draw[act] (B) -- node[right,text=black] {$f$} (C);
+% right: the two sets
+\draw[blob] (7.4,.95) ellipse (1.35 and .55); \draw[blob] (7.4,-.95) ellipse (1.35 and .55);
+\node[right] at (8.85,.95) {$H^A(B)$}; \node[right] at (8.85,-.95) {$H^A(B')$};
+\node[hot,label=left:$p$] (p) at (6.8,.95) {}; \node[hot] (q) at (7.45,1.1) {}; \node[hot] (r) at (8.05,.85) {};
+\node[hot,label=left:$f\circ p$] (u) at (7.3,-.95) {}; \node[hot] (v) at (8.05,-.85) {}; 
+\draw[act] (p) -- (u); \draw[act] (q) -- (u); \draw[act] (r) -- (v);
+\end{tikzpicture}}{\lab{The world as seen from $A$.} Each arrow out of $A$, on the left, is one point on the right. A map $f$ from $B$ to $B'$ carries arrows to arrows, and so points to points.}}
+\newcommand{\figVnineHoms}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3em,row sep=2.6em]
+A \arrow[r, "p"] \arrow[dr, dashed, "f\circ p"'] \& B \arrow[d, "f"] \\ \& B'
+\end{tikzcd}\hspace{6em}\begin{tikzcd}[ampersand replacement=\&,column sep=3em,row sep=2.6em]
+B' \arrow[d, "f"'] \arrow[dr, dashed, "p\circ f"] \& \\ B \arrow[r, "p"'] \& A
+\end{tikzcd}}{\lab{After or before.} Left, $H^A(f)$: a map out of $A$ is continued by $f$. Right, $H_A(f)$: a map into $A$ is preceded by $f$, so it now starts at $B'$ and the direction is reversed.}}
+\newcommand{\figVnineGroups}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4.2em,row sep=2.8em]
+\mathbf{Grp}(\mathbb{Z}, G) \arrow[r, "h\,\circ\,{-}"] \arrow[d, "\varphi\,\mapsto\,\varphi(1)"'] \& \mathbf{Grp}(\mathbb{Z}, G') \arrow[d, "\psi\,\mapsto\,\psi(1)"] \\ U(G) \arrow[r, "U(h)"'] \& U(G')
+\end{tikzcd}\hspace{1.6em}\begin{tikzcd}[ampersand replacement=\&,column sep=2.6em,row sep=2.8em]
+\varphi \arrow[r, mapsto] \arrow[d, mapsto] \& h\circ\varphi \arrow[d, mapsto] \\ \varphi(1) \arrow[r, mapsto] \& h(\varphi(1))
+\end{tikzcd}}}
+\newcommand{\figVnineEmbedding}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.8em]
+\mathcal{A}(B, A) \arrow[r, "(H_f)_B"] \arrow[d, "H_A(b)"'] \& \mathcal{A}(B, A') \arrow[d, "H_{A'}(b)"] \\ \mathcal{A}(B', A) \arrow[r, "(H_f)_{B'}"'] \& \mathcal{A}(B', A')
+\end{tikzcd}\hspace{2em}\begin{tikzcd}[ampersand replacement=\&,column sep=2.6em,row sep=2.8em]
+p \arrow[r, mapsto] \arrow[d, mapsto] \& f\circ p \arrow[d, mapsto] \\ p\circ b \arrow[r, mapsto] \& f\circ p\circ b
+\end{tikzcd}}}

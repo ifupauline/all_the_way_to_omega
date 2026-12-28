@@ -1,0 +1,205 @@
+\gdef\seclabel{Core}\sectionpage{14}{Quotient groups}{after Pinter, chapter 15\par\lab{You need} \xref{sec-II-12}{Sections 12} (cosets) and \xref{sec-II-13}{13} (normal
+subgroups, kernels)}
+
+\head{The question}
+
+When can the cosets of a subgroup be multiplied, so that they form a
+group of their own?
+
+\head{The idea}
+
+The quotient \(G/N\) treats each coset as a single element: everything
+in \(N\) is declared equal to \(e\), and the rest follows.
+
+\figIIfourteenCollapse
+
+The product is computed with representatives, so it must not depend on
+which representatives are chosen. That is exactly what normality
+guarantees, and for a non-normal subgroup the rule breaks down.
+
+The quotient is how algebra builds homomorphic images on demand.
+\(ℤ/⟨n⟩\) is the rigorous construction of \(ℤ_{n}\). Quotienting an
+abelian group by its elements of finite order leaves a group with no
+elements of finite order except \(e\).
+
+\head{Multiplying cosets}
+
+\nexttarget{it-\bookid-14.1}\statement{Theorem 14.1}{}{Pinter, ch. 15, Theorem 1}{If \(N\) is a normal subgroup of \(G\), then $aN = Na$ for every
+\(a ∈ G\). (This is part of \xref{it-II-13.8}{Proposition 13.8}.)}
+
+\nexttarget{it-\bookid-14.2}\statement{Definition 14.2}{Coset multiplication}{}{For a subgroup \(N\) of \(G\), \emph{coset multiplication} is the rule
+
+\display{Na \cdot Nb = N(ab)}}
+
+\nexttarget{it-\bookid-14.3}\statement{Theorem 14.3}{}{Pinter, ch. 15, Theorem 2}{If \(N\) is normal, coset multiplication is well defined: if \(Na = Nc\)
+and $Nb = Nd$, then \(N(ab) = N(cd)\).}
+
+\figIIfourteenProduct
+
+\head{Proof, step by step: coset multiplication is well defined (Theorem 14.3)}
+
+Let \(N\) be normal, \(Na = Nc\) and $Nb = Nd$.
+
+\begin{steps}
+\step{Translate the hypotheses into equations:}{\(a ∈ Na = Nc\), and likewise \(b ∈\) $Nd$.}{\(a = n_{1}c\) and \(b = n_{2}d\) for some \(n_{1}\), \(n_{2} ∈ N\).}
+\step{The obstacle.}{Look at the goal: \(ab ∈ N(cd)\) means \(ab = n(cd)\) for some
+\(n ∈ N\).}{Then \(ab = n_{1}\,c\,n_{2}\,d\). We want an element of \(N\) followed
+by \(cd\), but \(n_{2}\) is stuck between \(c\) and \(d\).}
+\step{Move it across \(c\):}{\(N\) is normal. This is the only place normality is used, and the
+example below shows that it is needed.}{\(c\,n_{2} = (c\,n_{2}\,c^{-1})\,c\), and \(c\,n_{2}\,c^{-1} ∈ N\).}
+\step{Collect.}{Two cosets that share the element $ab$ are equal
+(\xref{it-II-12.3}{Theorem 12.3}).}{So \(ab = n_{1}(c\,n_{2}\,c^{-1})(cd)\), where
+\(n_{1}(c\,n_{2}\,c^{-1}) ∈ N\). Hence $ab$ \(∈ N(cd)\), and
+\(N(ab) = N(cd)\). ∎}
+\end{steps}
+
+\head{The quotient group}
+
+\nexttarget{it-\bookid-14.4}\statement{Theorem 14.4}{Quotient group}{Pinter, ch. 15, Theorem 3}{If \(N\) is normal, the set $G/N = \{Na : a \in G\}$ of all cosets of
+\(N\) is a group under coset multiplication, the \emph{quotient group}
+(or \emph{factor group}) of \(G\) by \(N\). Its identity is \(N = Ne\),
+and the inverse of $Na$ is \(Na^{-1}\).}
+
+\emph{Proof.} \emph{Associative.}
+\((Na · Nb) · Nc = N(ab)c = Na(bc) = Na · (Nb · Nc)\), so the operation
+is associative.
+
+\emph{Identity and inverses.} \(Na · Ne = Na = Ne · Na\), and
+\(Na · Na^{-1} = Ne = Na^{-1} · Na\). ∎
+
+\nexttarget{it-\bookid-14.5}\statement{Theorem 14.5}{Natural homomorphism}{Pinter, ch. 15, Theorem 4}{The map \(π\;{:}\;G → G/N\), \(π(x) = Nx\), is a homomorphism onto
+\(G/N\) with kernel \(N\). So \(G/N\) is a homomorphic image of \(G\).}
+
+\emph{Proof.} \(π(xy) = Nxy = Nx · Ny = π(x)π(y)\), and every coset $Nx$
+is \(π(x)\). The kernel is \(\{x\;{:}\;Nx = N\} = N\), by the next
+proposition. ∎
+
+\nexttarget{it-\bookid-14.6}\statement{Proposition 14.6}{}{Pinter, ch. 15, Theorem 5}{For any subgroup \(H\): \(Ha = Hb\) if and only if \(ab^{-1} ∈ H\), and
+\(Ha = H\) if and only if \(a ∈ H\). (The first is
+\xref{it-II-12.2}{Lemma 12.2}; the second is the case \(b = e\).)}
+
+\head{Example: one subgroup that works, one that does not}
+
+\emph{A normal subgroup.} \(N = \{e, r^{2}\}\) is normal in \(D_{4}\),
+since \(r^{2}\) commutes with everything. Its cosets are \(N\),
+\(Nr = \{r, r^{3}\}\), \(Ns = \{s, r^{2}s\}\) and
+\(Nrs = \{rs, r^{3}s\}\). In the quotient every element squares to
+\(N\): for instance \(Nr · Nr = Nr^{2} = N\). So \(D_{4}/N\) is a group
+of order 4 in which \(x^{2} = e\) for every \(x\): it is
+\(ℤ_{2} × ℤ_{2}\) (\xref{ex-II-14.2}{exercise 14.2}).
+
+\emph{Not a normal subgroup.} By contrast, take the non-normal
+\(H = \{e, s\}\). Then $He = Hs$, but \(H(re) = Hr ≠ H(rs)\), so
+``$Ha \cdot Hb = H(ab)$'' gives two different answers for $Hr \cdot He$
+and \(Hr · Hs\).
+
+\figIIfourteenFails
+
+\head{Making a group abelian}
+
+\nexttarget{it-\bookid-14.7}\statement{Definition 14.7}{Commutator}{}{A \emph{commutator} in \(G\) is an element \(aba^{-1}b^{-1}\) with
+\(a\), \(b ∈ G\). It equals \(e\) exactly when \(ab = ba\).}
+
+\nexttarget{it-\bookid-14.8}\statement{Theorem 14.8}{Abelian quotients}{}{Let \(N\) be a normal subgroup of \(G\). (i) \(G/N\) is abelian if and
+only if \(N\) contains every commutator of \(G\). (ii) If \(G/Z(G)\) is
+cyclic, then \(G\) is abelian. (cf. Pinter, ch. 15, exercises C7 and F)}
+
+\emph{Proof.} (i)
+\(Na · Nb = Nb · Na ⟺ N(ab) = N(ba) ⟺ ab(ba)^{-1} = aba^{-1}b^{-1} ∈ N\),
+by \xref{it-II-14.6}{Proposition 14.6}.
+
+(ii) Write \(Z = Z(G)\) and let \(G/Z = ⟨Zc⟩\). Every element lies in a
+coset \(Zc^{i}\), so it can be written \(zc^{i}\) with \(z ∈ Z\). Then
+\((zc^{i})(z^{\prime}c^{j}) = zz^{\prime}c^{i+j} = (z^{\prime}c^{j})(zc^{i})\),
+since \(z\), \(z^{\prime}\) are central and powers of \(c\) commute. ∎
+
+The subgroup \(G^{\prime}\) generated by all commutators is the
+\emph{commutator subgroup}. It is normal, because a conjugate of a
+commutator is again a commutator (and conjugation by \(x\) is an
+isomorphism \(G → G\), so it sends the subgroup generated by the
+commutators into itself):
+
+\nopagebreak
+
+\display{x(aba^{-1}b^{-1})x^{-1} = (xax^{-1})(xbx^{-1})(xax^{-1})^{-1}(xbx^{-1})^{-1}}
+
+By (i), \(G/N\) is abelian exactly when \(G^{\prime} ⊆ N\). So
+\(G/G^{\prime}\) is abelian, and it is the largest abelian quotient of
+\(G\). Quotienting by the subgroup that the commutators generate makes
+any group abelian.
+
+\begin{mistakes}
+\mistake{Forming \(G/H\) for a non-normal \(H\).}{Check normality first; otherwise the product depends on the
+representatives and there is no group.}
+\mistake{Treating cosets as elements of \(G\).}{An element of \(G/N\) is a whole set; $Nr$ and \(Nr^{3}\) are the same
+element of \(D_{4}/\{e, r^{2}\}\).}
+\mistake{Concluding that \(G\) is abelian because \(G/N\) and \(N\) are.}{This does not follow. \(S_{3}/A_{3} ≅ ℤ_{2}\) and \(A_{3} ≅ ℤ_{3}\) are
+abelian, but \(S_{3}\) is not.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+The natural map \(π\;{:}\;G → G/N\) has a \emph{universal property}:
+every homomorphism \(f\;{:}\;G → H\) whose kernel contains \(N\) factors
+in exactly one way as \(f = g ∘ π\), for a homomorphism
+\(g\;{:}\;G/N → H\).
+
+\figIIfourteenFactor
+
+Category theory defines quotients by such a property (\(G/N\) is a
+\emph{coequaliser}, \xref{sec-V-13}{Book V, section 13}), and any two
+objects with it are isomorphic in exactly one way that respects the maps
+from \(G\).
+
+\xref{sec-II-18}{Section 18} builds quotient rings in the same way, and
+\xref{sec-III-10}{Book III, section 10} builds quotient vector spaces.
+Learning to read constructions through their universal properties is the
+central skill of category theory.
+
+\takeaway{Only normal subgroups can be divided out; the result \(G/N\) is a
+homomorphic image of \(G\) with \(N\) collapsed to \(e\).}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-14.1}{14.1},
+\xref{ex-\bookid-14.5}{14.5}, \xref{ex-\bookid-14.8}{14.8},
+\xref{ex-\bookid-14.12}{14.12}, \xref{ex-\bookid-14.14}{14.14}.
+
+\exercise{14.1}{}{cf. Pinter, ch. 15}{List the elements of \(ℤ_{12}/⟨4⟩\). Which familiar group is it?}
+\exercise{14.2}{}{cf. Pinter, ch. 15}{Write the operation table of \(D_{4}/\{e, r^{2}\}\).}
+\exercise{14.3}{}{cf. Pinter, ch. 15}{Show that \(D_{4}/⟨r⟩\) has two elements, and describe them.}
+\exercise{14.4}{}{}{In \(ℤ × ℤ\) let \(N = \{(n, n)\;{:}\;n ∈ ℤ\}\). Show that \(N\) is a
+normal subgroup, and that \(N + (a, b) ↦ a − b\) is a well-defined
+isomorphism from \((ℤ × ℤ)/N\) to \(ℤ\).}
+\exercise{14.5}{◆}{cf. Pinter, ch. 14}{Prove that if \(G\) is abelian, so is \(G/N\); and if \(G\) is cyclic,
+so is \(G/N\).}
+\exercise{14.6}{}{}{Show that every commutator \(aba^{-1}b^{-1}\) of \(D_{4}\) lies in
+\(\{e, r^{2}\}\). What does this say about \(D_{4}/\{e, r^{2}\}\)?}
+\exercise{14.7}{}{}{In \(G = ℤ_{4} × ℤ_{2}\), let \(H = ⟨(2, 1)⟩\) and \(K = ⟨(2, 0)⟩\).
+Both subgroups have two elements. Show that \(G/H ≅ ℤ_{4}\) and
+\(G/K ≅ ℤ_{2} × ℤ_{2}\).}
+\exercise{14.8}{◆}{}{In \(ℝ/ℤ\), find the order of the coset \(ℤ + 1/3\) and of the coset
+\(ℤ + \sqrt{2}\).}
+\exercise{14.9}{}{}{Show that \(G/G\) has one element and that \(G/\{e\} ≅ G\).}
+\exercise{14.10}{◆}{cf. Pinter, ch. 15}{Prove that if \(N\) is normal of index \(n\), then \(a^{n} ∈ N\) for
+every \(a ∈ G\).}
+\exercise{14.11}{}{}{In \(ℤ_{18}/⟨6⟩\), find the order of the coset \(⟨6⟩ + 4\).}
+\exercise{14.12}{◆}{}{Show that the commutator subgroup of \(S_{3}\) is \(A_{3}\).}
+\exercise{14.13}{◆}{cf. Pinter, ch. 15}{Show that \(ℝ/ℤ\) contains elements of every finite order, and that
+\(ℚ/ℤ\) is exactly the set of its elements of finite order.}
+\exercise{14.14}{◆}{cf. Pinter, ch. 14}{If \(N\) is a normal subgroup with 2 elements, prove that \(N ⊆ Z(G)\).}
+\exercise{14.15}{★}{}{Let \(n ≥ 1\). Prove that \(ℚ/ℤ\) has exactly one subgroup of order
+\(n\), namely the cyclic subgroup generated by \(ℤ + 1/n\).}
+
+\hinthead
+
+\hint{14.5}{\(Na · Nb = N(ab)\).}
+\hint{14.8}{Which multiples of \(1/3\) or \(\sqrt{2}\) are integers?}
+\hint{14.10}{\(G/N\) has \(n\) elements.}
+\hint{14.12}{Commutators are even. Find one that is a 3-cycle.}
+\hint{14.13}{Consider \(ℤ + 1/n\). For the second part, \(ℤ + x\) has finite order
+exactly when some \(nx\) with \(n ≥ 1\) is an integer.}
+\hint{14.14}{\(N = \{e, n\}\): where can \(xnx^{-1}\) go?}
+\hint{14.15}{Write an element as \(ℤ + a/b\) with \(b ≥ 1\) and
+\(\operatorname{gcd}(a, b) = 1\), and show that its order is \(b\). Then
+use \xref{it-II-12.7}{Corollary 12.7} in a subgroup of order \(n\).}

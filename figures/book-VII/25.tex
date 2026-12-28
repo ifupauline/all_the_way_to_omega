@@ -1,0 +1,48 @@
+% Section VII.25
+\newcommand{\figVIItwentyfiveOr}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ac,line width=.8pt,fill=ac!10] (0,0) ellipse (1.6 and .8); \draw[bl,dashed,line width=.8pt,fill=bl!7] (2.4,0) ellipse (1.4 and .8); \draw[ac,line width=.8pt,fill=ac!10] (4.9,0) ellipse (1.7 and .8);
+\draw[bl,dashed,line width=.8pt] (2.4,0) ellipse (1.4 and .8); \draw[ac,line width=.8pt] (0,0) ellipse (1.6 and .8);
+\node at (-.2,0) {$\varphi$}; \node at (2.4,0) {$\psi$}; \node at (5.1,0) {$\varphi$};
+\node[below] at (0,-.8) {$V_1$}; \node[below] at (2.4,-.8) {$V_2$}; \node[below] at (5,-.8) {$V_3$};
+\draw[decorate,decoration={brace,amplitude=5pt},gr,line width=.6pt] (-1.6,1) -- (6.6,1); \node[above] at (2.5,1.15) {$V$ forces $\varphi \vee \psi$};
+\end{tikzpicture}}{\lab{``Or'' is decided piece by piece.} On $V_1$ and $V_3$ (full lines) $\varphi$ holds, on $V_2$ (dashed) $\psi$ holds. The whole of $V$ need not force $\varphi$, and need not force $\psi$. Still, near every point one of them is true.}}
+
+\newcommand{\figVIItwentyfivePictures}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=.8pt] (0,1) ellipse (2.1 and 1.35); \node at (-2,2.1) {$W$};
+\begin{scope}\clip (0,1) ellipse (2.1 and 1.35);
+\foreach \x/\y/\ra/\rb in {-1.35/1.1/1/1.2,.1/1.75/1.15/.8,1.35/1/1/1.2,0/.35/1.3/.85} {\fill[ac!10] (\x,\y) ellipse [x radius=\ra,y radius=\rb];}
+\foreach \x/\y/\ra/\rb in {-1.35/1.1/1/1.2,.1/1.75/1.15/.8,1.35/1/1/1.2,0/.35/1.3/.85} {\draw[ac,line width=.6pt] (\x,\y) ellipse [x radius=\ra,y radius=\rb];}\end{scope}
+\draw[line width=.8pt] (0,1) ellipse (2.1 and 1.35);
+\foreach \x/\y in {-1.45/1.1,0/1.9,1.45/1.1,0/.15} \node at (\x,\y) {$\alpha$};
+\node[align=center] at (0,-1.05) {(a) $\alpha$ holds on the pieces};
+\draw[thinline] (3.6,-1.2) -- (3.6,2.6);
+\begin{scope}[shift={(7,-.3)}]
+\node[pt,label=left:$p$] (p) at (0,0) {}; \node[pt,label=left:$q$] (q) at (-1.1,1) {}; \node[pt] (r) at (1.1,1) {}; \node[hot,label=above:$\alpha$] (a) at (-1.7,2.1) {}; \node[hot,label=above:$\alpha$] (b) at (-.5,2.1) {}; \node[hot,label=above:$\alpha$] (c) at (1.1,2.1) {};
+\foreach \u/\v in {p/q,p/r,q/a,q/b,r/c} \draw[act,shorten <=3pt,shorten >=3pt] (\u) -- (\v);
+\node[align=center] at (0,-.75) {(b) from every stage, $\alpha$ is reached};
+\end{scope}
+\end{tikzpicture}}{\lab{Two ways to be ``locally'' true.} Left: $\alpha$ need not hold on $W$, but $W$ is the union of open sets on which it holds. Right: $\alpha$ does not hold at $p$ or $q$, but above each of them, and above every other stage after $p$, there is a stage where it holds. So $\nabla\alpha$ is true on $W$, and at $p$.}}
+
+\newcommand{\figVIItwentyfiveImage}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.8em,row sep=2.4em,labels={inner sep=.8ex}]
+F \arrow[rr, bend left=32, "h"] \arrow[r, two heads] \arrow[dr] \& S \arrow[r, tail] \arrow[d, dashed, tail] \& G \\ \& T \arrow[ur, tail] \&
+\end{tikzcd}}}
+
+\newcommand{\figVIItwentyfiveRoot}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,4.2,8.6} \fill[bg] (\s,0) circle (1.35);
+\foreach \s in {0,4.2,8.6} \draw[gr!50,dashed,line width=.5pt] (\s,0) circle (1.35);
+\draw[line width=2pt] (0,0) -- (-1.5,0); \draw[line width=2pt] (4.2,0) -- (5.7,0);
+\foreach \s in {0,4.2,8.6} \draw[fill=white,line width=.8pt] (\s,0) circle (.08);
+\draw[act] (-172:.85) arc (-172:172:.85); \draw[act] ($(4.2,0)+(8:.85)$) arc (8:352:.85);
+\node at (0,-1.75) {$V_1$: here $s_1$ is a root}; \node at (4.2,-1.75) {$V_2$: here $s_2$ is a root};
+\begin{scope}[shift={(8.6,0)}] \draw[go] (6:.85) arc (6:350:.85); \node[hot] at (.85,0) {}; \node[right,font=\small,align=left] at (1.4,.35) {start: $s = 1$}; \node[right,font=\small] at (1.4,-.35) {back: $s = -1$}; \draw[thinline] (1.4,.35) -- (.97,.1); \draw[thinline] (1.4,-.35) -- (.97,-.1); \node[below,font=\small,inner sep=2pt] at (0,.8) {$e^{i\pi/4}$}; \node[right,font=\small,inner sep=2pt] at (-.8,0) {$i$}; \node at (0,-1.75) {on all of $I$: no root};\end{scope}
+\end{tikzpicture}}{\lab{One turn changes the sign.} Outside a cut (thick line) there is a continuous choice of $\sqrt{z}$, because no path can go once round $0$. Without a cut, follow $\sqrt{z}$ round the circle: it starts at $1$, passes through $i$ at $z = -1$, and comes back as $-1$.}}
+
+\newcommand{\figVIItwentyfiveMiddle}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,op/.style={circle,draw=black,fill=white,line width=.7pt,inner sep=1.5pt}]
+\draw[->,gr,line width=.6pt] (-3.2,0) -- (3.5,0); \draw[gr!60,dashed,line width=.5pt] (0,1.7) -- (0,-2.75);
+\draw[ac,line width=1.4pt] (-3,0) -- (0,0) -- (1.7,1.7); \node[right] at (1.75,1.6) {$t(x) = \max(x, 0)$};
+\foreach \y in {-.95,-1.7,-2.45} \draw[gr!35,line width=.5pt] (-3,\y) -- (3,\y);
+\draw[bl,line width=2pt] (-3,-.95) -- (0,-.95); \draw[bl,line width=2pt] (0,-1.7) -- (3,-1.7); \draw[bl,line width=2pt] (-3,-2.45) -- (3,-2.45);
+\foreach \y in {-.95,-1.7,-2.45} \node[op] at (0,\y) {};
+\node[left] at (-3.2,-.95) {$t \approx 0$}; \node[left] at (-3.2,-1.7) {${\sim}(t \approx 0)$}; \node[left] at (-3.2,-2.45) {one or the other};
+\node[right] at (3.2,-.95) {$(-\infty, 0)$}; \node[right] at (3.2,-1.7) {$(0, \infty)$}; \node[right] at (3.2,-2.45) {$\mathbb{R} \setminus \{0\}$};
+\end{tikzpicture}}{\lab{Three truth values.} The thick lines show the largest open set on which each statement is forced. The point $0$ is in none of them: near $0$ the function is zero on one side and positive on the other.}}

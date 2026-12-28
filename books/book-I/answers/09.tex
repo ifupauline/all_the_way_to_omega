@@ -1,0 +1,97 @@
+\answerhead{sec-\bookid-9}{9}{Reading definitions, theorems and proofs}
+
+\answer{9.1}{}{Examples: \(4 = 2^{2}\), \(9 = 3^{2}\). Non-examples: 2, \({−}1\). Edge
+cases: \(0 = 0^{2}\) and \(1 = 1^{2}\).}
+\answer{9.2}{}{Example: sin \(x\), with \(T = 2π\). Non-example: \(x ↦ x\). Without
+\(T > 0\), \(T = 0\) would make every function periodic, since
+\(f(x + 0) = f(x)\).}
+\answer{9.3}{}{Hypotheses: \(n\) is an integer and \(n > 1\). Conclusion: there is a
+prime \(p\) that divides \(n\).}
+\answer{9.4}{}{\(n = 1\) is an integer with no prime divisor.}
+\answer{9.5}{You cannot measure the angle, but you can build a triangle where you
+know it, and compare.}{``If the sides of a triangle satisfy \(a^{2} + b^{2} = c^{2}\), then the
+angle opposite \(c\) is a right angle.'' True: build a right triangle
+with legs \(a\) and \(b\). By Pythagoras its third side is
+\(\sqrt{a^{2} + b^{2}} = c\), so the two triangles have the same three
+sides and are congruent. Hence the angle opposite \(c\) is a right
+angle. ∎}
+\answer{9.6}{}{\(7^{2} + 24^{2} = 49 + 576 = 625 = 25^{2}\): yes, by the converse.
+
+\(6^{2} + 7^{2} = 85 ≠ 81 = 9^{2}\), and 9 is the longest side: no, by
+the contrapositive of the theorem (``if \(c^{2} ≠ a^{2} + b^{2}\), then
+not right-angled''). A right angle would have to be opposite the longest
+side, so checking \(c = 9\) is enough. A common mistake is to say this
+second case uses the converse.}
+\answer{9.7}{}{Three times. First, each triangle fits into a corner of the big square,
+with its legs along the sides; this needs its angle between \(a\) and
+\(b\) to be a right angle.
+
+Second, the angles of the inner figure equal 180° minus the two acute
+angles, which sum to 90° only because the third angle is 90°; this makes
+the inner figure a square.
+
+Third, the area of each triangle is \(ab/2\) because the leg \(b\) is
+the height on the leg \(a\), which needs them to be perpendicular.}
+\answer{9.8}{}{On \(ℕ\): \(+\) and \(×\) are; \(−\) is not \((1 − 2 ∉ ℕ)\), nor is
+\(÷ (1 ÷ 2 ∉ ℕ)\). On \(ℚ\): \(+\), \(−\) and \(×\) are; \(÷\) is not,
+since division by 0 is undefined. On \(ℚ ∖ \{0\}\): \(×\) and \(÷\) are,
+but \(+\) and \(−\) are not (\(1 + ({−}1) = 0\) and \(1 − 1 = 0\)).
+Every group starts as a set with a binary operation.}
+\answer{9.9}{}{On \(ℕ\), yes: \(a \mid a\), since \(a = a · 1\) (so also \(0 \mid 0\));
+antisymmetry is \xref{ex-I-14.5}{exercise 14.5}; transitivity is
+\xref{ex-I-10.3}{exercise 10.3}. On \(ℤ\), no: \(2 \mid {−}2\) and
+\({−}2 \mid 2\), but \(2 ≠ {−}2\).}
+\answer{9.10}{}{``An input lands in both \(S\) and \(T\) exactly when it lands in \(S\)
+and also lands in \(T\).''}
+\answer{9.11}{0 is the first extreme case to try whenever a proof cancels or divides.}{\(a = c = 0\), \(b = 4\), \(d = 3\): \(ab = 0 = cd\) and \(a = c\), but
+\(b ≠ d\). The faulty step is the cancellation: cancelling \(a\) means
+dividing by \(a\), which needs \(a ≠ 0\). Corrected: if \(ab = cd\),
+\(a = c\) and \(a ≠ 0\), then \(b = d\). Proof: \(ab = ad\) gives
+\(a(b − d) = 0\), and since \(a ≠ 0\), \(b − d = 0\). ∎}
+\answer{9.12}{}{(a) A conjecture, the twin prime conjecture: it is still unproved.
+
+(b) A definition.
+
+(c) A theorem (\xref{sec-I-12}{section 12}).
+
+(d) An axiom of Euclid's geometry.}
+\answer{9.13}{}{(a) The second. Its hypothesis is weaker, since every odd natural number
+is an odd integer, but not conversely \(({−}3)\); the conclusion is the
+same. It is a generalisation of the first.
+
+(b) The second. The hypotheses are the same, and its conclusion is
+stronger: \(x = {−}1\) implies \(x ≥ {−}1000\), but not the other way.
+Both are true, since \(x^{2} + 2x + 1 = (x + 1)^{2} = 0\) forces
+\(x = {−}1\).}
+\answer{9.14}{The list \(\sqrt{0}\), \(\ldots\), \(\sqrt{10}\) is rational exactly at
+0, 1, 4 and 9.}{(a) \(n = 4\): \(\sqrt{4} = 2 = 2/1\) is rational. (So are \(\sqrt{0}\)
+and \(\sqrt{1}\).)
+
+(b) Yes: 2 is a prime, so the new statement covers \(\sqrt{2}\) and more
+numbers besides. It is also true: \xref{ex-I-12.4}{exercise 12.4} proves
+the case \(p = 3\), and the same proof works for every prime once
+Euclid's lemma (\xref{ex-I-15.9}{exercise 15.9}) is known.
+
+(c) ``\(n\) is not a perfect square'' (\xref{ex-I-9.1}{exercise 9.1}).
+If \(n = m^{2}\), then \(\sqrt{n} = m\) is rational, so this condition
+cannot be weakened further. That \(\sqrt{n}\) is irrational for every
+other \(n ∈ ℕ\) is true too; \xref{ex-I-15.13}{exercise 15.13} proves
+it, using unique factorisation (\xref{it-I-14.6}{Theorem 14.6}).}
+\answer{9.15}{Rewrite every word (``\(≠\)'', ``say'') in terms of definitions and
+quantifiers; the extreme case with an empty set then shows which case
+the ``say'' skipped.}{(a) The first sentence proves ``\(A = B ⇒ (A ∖ B) ∪ (B ∖ A) = ∅\)'',
+which is the contrapositive of ``\((A ∖ B) ∪ (B ∖ A) ≠ ∅ ⇒ A ≠ B\)''.
+The rest proves ``\(A ≠ B ⇒ (A ∖ B) ∪ (B ∖ A) ≠ ∅\)'' directly.
+
+(b) \(A = B\) means \(A ⊆ B\) and \(B ⊆ A\). By De Morgan, \(A ≠ B\)
+means ``not \(A ⊆ B\), or not \(B ⊆ A\)'', and by
+\xref{it-I-7.3}{Theorem 7.3} this is ``some \(x ∈ A\) is not in \(B\),
+or some \(x ∈ B\) is not in \(A\)''. If only the second happens, swap
+the names \(A\) and \(B\): \((A ∖ B) ∪ (B ∖ A)\) does not change, so the
+same argument works. That is the ``without loss of generality'' hidden
+in ``say''.
+
+(c) \(A ≠ B\), and the only element in one set but not the other is
+\(x = 1\), with \(x ∈ B\) and \(x ∉ A\): the case the proof did not
+write out. After the swap, \(x ∈ B ∖ A\), and the union is
+\(\{1\} ≠ ∅\), as claimed.}

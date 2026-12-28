@@ -1,0 +1,43 @@
+% Section VII.2
+\tikzcdset{VIIcd/.style={labels={inner sep=.8ex}}}
+\providecommand{\figVIIcorner}{\arrow[dr, phantom, start anchor=center, end anchor=center, "{\color{gr}\vrule width 5.5pt height .55pt depth 0pt\vrule width .55pt height 6pt depth 0pt}"{pos=.27,inner sep=0pt}]}
+\newcommand{\figVIItwoIdea}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.7 and 1.5); \draw[ac!70,fill=ac!12,line width=.7pt] (-.25,.42) ellipse (1.05 and .72); \node[above] at (0,1.5) {$D$}; \node[ac] at (-.95,.42) {$A$};
+\node[hot] (a) at (-.3,.75) {}; \node[hot] (b) at (.35,.35) {}; \node[pt] (c) at (-.75,-.5) {}; \node[pt] (d) at (.35,-1.05) {}; 
+\draw[blob] (5.6,0) ellipse (.8 and 1.3); \node[above] at (5.6,1.3) {$\{0,1\}$};
+\node[hot,label={[right,xshift=8mm]:$1$: true}] (t) at (5.6,.55) {}; \node[pt,label={[right,xshift=8mm]:$0$: false}] (f) at (5.6,-.6) {};
+\draw[go] (a) -- (t); \draw[go] (b) -- (t); \draw[act] (c) -- (f); \draw[act] (d) -- (f); \node at (3.3,1.15) {$\chi_A$};
+\end{tikzpicture}}{\lab{True here, false there.} The function $\chi_A$ answers one question at every point of $D$: ``are you in $A$?'' The points with the answer $1$ are exactly the points of $A$.}}
+
+\newcommand{\figVIItwoTriangles}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=1.5em,row sep=2.6em]
+a \arrow[rr, dashed, "h"] \arrow[dr, tail, "f"'] \& \& b \arrow[dl, tail, "g"] \\ \& d \&
+\end{tikzcd}\hspace{5.5em}\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=1.5em,row sep=2.6em]
+1 \arrow[rr, dashed] \arrow[dr, "x"'] \& \& a \arrow[dl, tail, "f"] \\ \& d \&
+\end{tikzcd}}{\lab{Two triangles over $d$.} Left: $f\subseteq g$. Right: $x\in f$. In both cases the dashed arrow must exist, and it is then unique.}}
+
+\newcommand{\figVIItwoClassifier}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=4.2em,row sep=3em]
+a \figVIIcorner \arrow[r, "!_a"] \arrow[d, tail, "f"'] \& 1 \arrow[d, "\mathrm{true}"] \\ d \arrow[r, dashed, "\exists!\,\chi_f"'{inner sep=4pt}] \& \Omega
+\end{tikzcd}}{\lab{The $\Omega$-axiom.} Every subobject $f$ of $d$ is the pullback of true along exactly one arrow $\chi_f$, its character. In $\mathbf{Set}$, $\Omega=\{0,1\}$ and $\chi_f$ is the characteristic function.}}
+
+\newcommand{\figVIItwoExactly}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\v/\w in {0/0/pt,6.2/1/hot} {\begin{scope}[shift={(\s,0)}]
+\draw[blob] (0,.15) ellipse (2.35 and 1.15); \draw[ac!70,fill=ac!12,line width=.7pt] (-.95,0) ellipse (.85 and .52); \node[above] at (-2,.85) {$D$}; \node[ac] at (-.95,.78) {$A$};
+\node[hot] at (-1.35,.12) {}; \node at (-1.35,-.2) {$1$}; \node[hot] at (-.6,.12) {}; \node at (-.6,-.2) {$1$};
+\node[\w] at (.6,.12) {}; \node at (.6,-.2) {$\v$}; \node[pt] at (1.45,.12) {}; \node at (1.45,-.2) {$0$};
+\end{scope}}
+\node[align=center] at (0,-1.55) {pullback: this is $\chi_A$}; \node[align=center] at (6.2,-1.55) {commutes, but is not a pullback};
+\end{tikzpicture}}{\lab{Why a commuting square is not enough.} The numbers are the values of a function $D\to\{0,1\}$. Both functions are $1$ on $A$. The right one is also $1$ at a point outside $A$, so its inverse image of $1$ is too large.}}
+
+\newcommand{\figVIItwoUnique}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3.6em,row sep=2.6em]
+1 \figVIIcorner \arrow[r, "1_1"] \arrow[d, "\mathrm{true}"'] \& 1 \figVIIcorner \arrow[r, "1_1"] \arrow[d, "\mathrm{true}'"] \& 1 \arrow[d, "\mathrm{true}"] \\ \Omega \arrow[r, "u'"'] \& \Omega' \arrow[r, "u"'] \& \Omega
+\end{tikzcd}}}
+
+\newcommand{\figVIItwoCompose}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3.6em,row sep=2.6em]
+a' \figVIIcorner \arrow[r] \arrow[d, tail, "f'"'] \& a \figVIIcorner \arrow[r, "!_a"] \arrow[d, tail, "f"] \& 1 \arrow[d, "\mathrm{true}"] \\ e \arrow[r, "h"'] \& d \arrow[r, "\chi_f"'] \& \Omega
+\end{tikzcd}}}
+
+\newcommand{\figVIItwoFour}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (b) at (0,0) {$(0,0)$}; \node (l) at (-1.5,1.1) {$(1,0)$}; \node (r) at (1.5,1.1) {$(0,1)$}; \node (t) at (0,2.2) {$(1,1)$};
+\draw[thinline] (b) -- (l) -- (t) -- (r) -- (b);
+\node[right,gr,font=\small] at (.6,2.3) {true}; \node[right,gr,font=\small] at (.6,-.1) {false everywhere}; \node[left,gr,font=\small] at (-2.1,1.1) {only in the first component}; \node[right,gr,font=\small] at (2.1,1.1) {only in the second component};
+\end{tikzpicture}}{\lab{The four truth values of $\mathbf{Set}^2$.} A line leads from a smaller to a larger one, as in $\mathrm{Sub}(1)$. Neither of the two middle values is smaller than the other.}}

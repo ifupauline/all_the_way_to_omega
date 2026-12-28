@@ -1,0 +1,219 @@
+\answerhead{sec-\bookid-10}{10}{Lawvere–Tierney topologies and their sheaves}
+
+\answer{10.1}{}{\(Ω = \{0, 1\}\), and \(j(1) = 1\). If \(j(0) = 0\), then \(j\) is the
+identity: \(\operatorname{cl}(A) = A\), only the isomorphisms are dense,
+and every set is a sheaf. If \(j(0) = 1\), then \(j\) is constant. It
+satisfies the three equations, every monic is dense, and the sheaves are
+the one-element sets (\xref{it-VII-24.9}{Book VII, Proposition 24.9}).
+So there are exactly two topologies.}
+\answer{10.2}{}{The subobjects of 1 correspond to the sieves on 1: 0 to \(∅\), \(s\) to
+\(s\) and 1 to \(t_{1}\), and closure is given by \(j_{1}\), the table
+of the Example. First line: cl is the identity, all are closed, only 1
+is dense. Second line: \(\operatorname{cl}(0) = 0\) and
+\(\operatorname{cl}(s) = 1\); 0 and 1 are closed, \(s\) and 1 are dense.
+
+Third line: \(\operatorname{cl}(0) = s = \operatorname{cl}(s)\); \(s\)
+and 1 are closed, only 1 is dense. Fourth line: every closure is 1; only
+1 is closed, all are dense.}
+\answer{10.3}{}{``If'' is \xref{it-VIII-10.3}{Lemma 10.3} (c). Conversely, let
+\(\operatorname{cl}(A) = E\). Then \(B ⊆ \operatorname{cl}(A)\), so
+\(A\) is dense in \(B\) by \xref{it-VIII-10.3}{Lemma 10.3} (a). And
+\(\operatorname{cl}(B) ⊇ \operatorname{cl}(A) = E\). ∎}
+\answer{10.4}{}{\(A ⊆ f^{-1}(∃_{f}(A))\), so
+\(E = \operatorname{cl}(A) ⊆ \operatorname{cl}(f^{-1}(∃_{f}(A))) = f^{-1}(\operatorname{cl}(∃_{f}(A)))\).
+This says \(∃_{f}(E) ⊆ \operatorname{cl}(∃_{f}(A))\), and
+\(∃_{f}(E) = B\) because \(f\) is epic. ∎}
+\answer{10.5}{}{An arrow \(χ\;{:}\;E → Ω\) factors through \(J\) if and only if
+\(j ∘ χ = {\operatorname{true}} ∘ {!}\). Since
+\(j ∘ {\operatorname{true}} = \operatorname{true}\), true factors
+through \(J\). The monic \(1 → J\) is the pullback of true along the
+inclusion \(q\;{:}\;J → Ω\), so its character is \(q\). And
+\(j ∘ q = {\operatorname{true}} ∘ {!}\), so \(1 → J\) is dense.
+
+Let \(A\) be a subobject of \(E\). It is dense if and only if
+\(j ∘ χ_{A} = {\operatorname{true}} ∘ {!}\), if and only if
+\(χ_{A} = q ∘ c\) for some \(c\;{:}\;E → J\), and \(c\) is then unique.
+In this case \(A\) is the pullback of true along \(q ∘ c\), that is the
+pullback of \(1 → J\) along \(c\). Conversely, if \(A\) is the pullback
+of \(1 → J\) along \(c^{\prime}\), its character is \(q ∘ c^{\prime}\),
+so \(c^{\prime} = c\). ∎}
+\answer{10.6}{}{\(η_{E}\) is the epic \(θ\) followed by the monic \(E^{\prime} → a(E)\).
+So \(η_{E}\) is monic if and only if \(θ\) is monic, if and only if the
+kernel pair of \(θ\), which is \(\operatorname{cl}(Δ_{E})\), is
+\(Δ_{E}\). By \xref{it-VIII-10.8}{Lemma 10.8} this says that \(E\) is
+separated. If \(η_{E}\) is an isomorphism, \(E\) is isomorphic to a
+sheaf, so it is one. If \(E\) is a sheaf, then \(1_{E}\) has the
+universal property of \(η_{E}\), so \(η_{E}\) is an isomorphism. ∎}
+\answer{10.7}{}{1 is a sheaf, so the first statement is \xref{it-VIII-10.6}{Lemma 10.6}
+(b). The subobject 0 of 1 has character false, and its closure has
+character \(j ∘ \operatorname{false}\). So 0 is closed if and only if
+\(j ∘ {\operatorname{false}} = \operatorname{false}\). ∎}
+\answer{10.8}{}{Two elements \(x\), \(y\) over \(U\) are locally equal if
+\(\{V\;{:}\;x|V = y|V\}\) covers \(U\). If \(x ≠ y\), this set is empty,
+because restrictions are identities, and \(∅\) covers only the empty
+open set. So \(\operatorname{cl}(Δ_{P})\) is \(Δ_{P}\) over \(\{p\}\),
+\(\{q\}\) and \(\{p, q\}\), and contains all four pairs over \(∅\).
+
+So \(P^{\prime}\) has one element over \(∅\) and the two elements \(a\),
+\(b\) over the other three open sets. \(P^{\prime}\) is the presheaf of
+constant functions, a subpresheaf of the sheaf of all functions into
+\(\{a, b\}\). Every function on \(\{p, q\}\) is locally constant, so
+\(P^{\prime}\) is dense in this sheaf, which is therefore \(a(P)\); over
+\(\{p, q\}\) it has 4 elements. Here \(P^{\prime}\) and \(P^{+}\) are
+the same presheaf. ∎
+
+In general \(P^{+}\) is larger than \(P^{\prime}\): for the bounded
+functions \(B\) of \xref{ex-VIII-6.8}{exercise 6.8}, \(B^{\prime} = B\),
+but \(B^{+}\) contains all continuous functions.}
+\answer{10.9}{In the third line of the Example, \(U = s\), and the sheaves are trivial
+over \(U\). ``\(p ∨ u\)'' says that over \(U\) everything is locally
+true, so over \(U\) a sheaf must be terminal.}{For a subobject \(A\) of \(E\), \(\operatorname{cl}(A) = A ∪ (U × E)\),
+where \(U × E\) is the inverse image of \(U\) in \(E\).
+
+\emph{Only if.} Let \(F\) be a sheaf and let \(X\) be an object with an
+arrow to \(U\). Then \(U × X = X\), so \(0 ⊆ X\) has closure \(X\): it
+is dense. So \(\operatorname{Hom}(X, F) ≅ \operatorname{Hom}(0, F)\) has
+exactly one element. For \(X\) over \(U\), arrows \(X → F × U\) over
+\(U\) are arrows \(X → F\). So \(F × U\) is terminal in \(ℰ/U\), that
+is, \(F × U → U\) is an isomorphism.
+
+\emph{If.} Assume this. By the same computation, every \(X\) with an
+arrow to \(U\) has exactly one arrow to \(F\). Let \(A\) be dense in
+\(E\), so \(A ∪ (U × E) = E\). By \xref{ex-VIII-9.11}{exercise 9.11},
+\(E\) is the pushout of \(A\) and \(U × E\) over \(A ∩ (U × E)\). The
+last two objects have arrows to \(U\), so each has exactly one arrow to
+\(F\). So an arrow \(E → F\) is the same thing as an arrow \(A → F\). ∎}
+\answer{10.10}{A sheaf cannot see the difference between \(A\) and \(E\) when \(A\) is
+dense; the sheaf \(Ω_{j}\) is the one that detects density.}{\emph{If.} Let \(m\) be dense. For every sheaf \(F\),
+\(\operatorname{Hom}(a(E), F) ≅ \operatorname{Hom}(E, F) ≅ \operatorname{Hom}(A, F) ≅ \operatorname{Hom}(a(A), F)\),
+and the composite is composition with \(a(m)\). By the Yoneda lemma in
+\(\operatorname{Sh}_{j}(ℰ)\), \(a(m)\) is an isomorphism.
+
+\emph{Only if.} Let \(χ\;{:}\;E → Ω_{j}\) be the arrow that corresponds
+to \(\operatorname{cl}(A)\). Since \(Ω_{j}\) is a sheaf,
+\(χ = \tilde{χ} ∘ η_{E}\). On \(A\), \(χ\) is true, so
+\(\tilde{χ} ∘ a(m) ∘ η_{A} = \tilde{χ} ∘ η_{E} ∘ m = χ ∘ m = {\operatorname{true}_{j}} ∘ {!}\).
+By uniqueness of factorisations through \(η_{A}\),
+\(\tilde{χ} ∘ a(m) = {\operatorname{true}_{j}} ∘ {!}\). As \(a(m)\) is
+an isomorphism, \(\tilde{χ} = {\operatorname{true}_{j}} ∘ {!}\), so
+\(χ = {\operatorname{true}_{j}} ∘ {!}\) and
+\(\operatorname{cl}(A) = E\). ∎}
+\answer{10.11}{This is \xref{it-VIII-7.8}{Theorem 7.8} and
+\xref{ex-VIII-7.14}{exercise 7.14} without elements: ``locally
+surjective'' becomes ``dense image'', and ``locally injective'' becomes
+``kernel pair inside \(\operatorname{cl}(Δ)\)''.}{Factor \(f = m ∘ e\) with \(e\) epic and \(m\;{:}\;I ↣ B\) monic. The
+functor $a$ preserves epics, being a left adjoint, and monics, being
+left exact. So \(a(f) = a(m) ∘ a(e)\) is an epic followed by a monic in
+\(\operatorname{Sh}_{j}(ℰ)\). So \(a(f)\) is epic if and only if
+\(a(m)\) is epic, if and only if \(a(m)\) is an isomorphism (a topos is
+balanced), if and only if \(m\) is dense
+(\xref{ex-VIII-10.10}{exercise 10.10}).
+
+Now let \(k_{1}\), \(k_{2}\;{:}\;K → E\) be the kernel pair of \(f\).
+\emph{If \(a(f)\) is monic:}
+\(a(f) ∘ η_{E} ∘ k_{1} = η_{B} ∘ f ∘ k_{1} = η_{B} ∘ f ∘ k_{2} = a(f) ∘ η_{E} ∘ k_{2}\),
+so \(η_{E} ∘ k_{1} = η_{E} ∘ k_{2}\). So \(K\) is contained in the
+kernel pair of \(η_{E}\), which is \(\operatorname{cl}(Δ_{E})\).
+
+\emph{If \(K ⊆ \operatorname{cl}(Δ_{E})\):} then
+\(Δ_{E} ⊆ K ⊆ \operatorname{cl}(Δ_{E})\), so the arrow \(d\;{:}\;E → K\)
+with \(k_{1} ∘ d = k_{2} ∘ d = 1\) is a dense monic. So \(a(d)\) is an
+isomorphism, and \(a(k_{1}) ∘ a(d) = a(k_{2}) ∘ a(d)\) gives
+\(a(k_{1}) = a(k_{2})\). Since \(a\) is left exact, \(a(k_{1})\),
+\(a(k_{2})\) is the kernel pair of \(a(f)\). An arrow whose kernel pair
+consists of two equal arrows is monic. ∎}
+\answer{10.12}{Move the extension problem from \(ℰ\) to \(\operatorname{Sh}_{j}(ℰ)\)
+with \(a\), solve it there, and come back with \(η\).}{Monics of \(\operatorname{Sh}_{j}(ℰ)\) are monics of \(ℰ\). So if \(F\)
+is injective in \(ℰ\), it is injective in \(\operatorname{Sh}_{j}(ℰ)\).
+Conversely, let \(F\) be injective in \(\operatorname{Sh}_{j}(ℰ)\),
+\(m\;{:}\;S ↣ B\) monic in \(ℰ\) and \(f\;{:}\;S → F\). Write
+\(f = \tilde{f} ∘ η_{S}\). The arrow \(a(m)\) is monic, so
+\(\tilde{f} = g ∘ a(m)\) for some \(g\;{:}\;a(B) → F\). Then
+\(g ∘ η_{B} ∘ m = g ∘ a(m) ∘ η_{S} = f\). So \(F\) is injective in
+\(ℰ\).
+
+For the last statement, a sheaf \(F\) is separated, so
+\(s_{F}\;{:}\;F → (Ω_{j})^{F}\) is monic
+(\xref{it-VIII-10.8}{Lemma 10.8}). The object \((Ω_{j})^{F}\) is a
+sheaf. It is injective:
+\(\operatorname{Hom}({−}, (Ω_{j})^{F}) ≅ \operatorname{Hom}({−} × F, Ω_{j})\),
+the functor \({−} × F\) preserves monics, and \(Ω_{j}\) is injective. ∎}
+\answer{10.13}{An exponential into a sheaf only sees the associated sheaf of the
+exponent, because products pass through \(a\).}{For every \(X\), arrows \(X → F^{a(E)}\) are arrows \(X × a(E) → F\),
+and arrows \(X → F^{E}\) are arrows \(X × E → F\). The arrow in question
+corresponds to composition with \(1 × η_{E}\;{:}\;X × E → X × a(E)\).
+The functor $a$ preserves products, and \(a(η_{E})\) is an isomorphism,
+by \xref{ex-VIII-10.6}{exercise 10.6} and the uniqueness of
+factorisations. So \(a(1 × η_{E})\) is an isomorphism.
+
+For a sheaf \(F\),
+\(\operatorname{Hom}(X × a(E), F) ≅ \operatorname{Hom}(a(X × a(E)), F) ≅ \operatorname{Hom}(a(X × E), F) ≅ \operatorname{Hom}(X × E, F)\).
+So the map is a bijection for every \(X\), naturally in \(X\), and
+\(F^{a(E)} → F^{E}\) is an isomorphism by the Yoneda lemma. ∎}
+\answer{10.14}{More dense monics, fewer sheaves. For the converse one needs one
+\(k\)-sheaf that detects \(k\)-closed subobjects, and that is what
+\(Ω_{k}\) is for.}{(i) \(⇒\) (ii): for every \(p\), \(p ≤ j(p)\) gives \(k(p) ≤ k(j(p))\),
+and \(j(p) ≤ k(p)\) gives \(k(j(p)) ≤ k(k(p)) = k(p)\).
+
+(ii) \(⇒\) (iii): if \(A\) is \(j\)-dense in \(E\), then
+\(j ∘ χ_{A} = {\operatorname{true}} ∘ {!}\), so
+\(k ∘ χ_{A} = k ∘ j ∘ χ_{A} = k ∘ {\operatorname{true}} ∘ {!} = {\operatorname{true}} ∘ {!}\).
+So \(A\) is \(k\)-dense. \mbox{A} \(k\)-sheaf has unique extensions
+along \(k\)-dense monics, hence along \(j\)-dense ones.
+
+(iii) \(⇒\) (i): let \(A ∈ \operatorname{Sub}(E)\) and
+\(D = \operatorname{cl}_{j}(A)\), formed in \(E\). Then \(A\) is
+\(j\)-dense in \(D\). The subobject \(\operatorname{cl}_{k}(A) ∩ D\) of
+\(D\) is \(k\)-closed, so it is classified by an arrow
+\(χ\;{:}\;D → Ω_{k}\). It contains \(A\), so \(χ\) and
+\({\operatorname{true}_{k}} ∘ {!}\) agree on \(A\). By
+\xref{it-VIII-10.6}{Lemma 10.6}, \(Ω_{k}\) is a \(k\)-sheaf, and by
+(iii) it is a \(j\)-sheaf. So \(χ = {\operatorname{true}_{k}} ∘ {!}\),
+and \(D ⊆ \operatorname{cl}_{k}(A)\).
+
+Finally, if \(j\) and \(k\) have the same sheaves, then \(j ≤ k\) and
+\(k ≤ j\). So \(j ∘ χ_{A}\) and \(k ∘ χ_{A}\) classify the same
+subobject for all \(A\), and \(j = k\). ∎}
+\answer{10.15}{``\(u ⇒ p\)'' says that only what happens over \(U\) matters. So a sheaf
+should be known from its part over \(U\), and \(Π_{k}\) rebuilds it from
+there.}{\emph{Topology.} Write \(U × E\) for the inverse image of \(U\) in
+\(E\). Then \(\operatorname{cl}(A) = (U × E ⇒ A)\). By the laws of
+Heyting algebras, \(A ⊆ (V ⇒ A)\),
+\((V ⇒ (V ⇒ A)) = (V ∩ V ⇒ A) = (V ⇒ A)\), and
+\((V ⇒ A ∩ B) = (V ⇒ A) ∩ (V ⇒ B)\). Inverse images preserve \(⇒\)
+(\xref{it-VIII-9.5}{Theorem 9.5}). So \(j\) is a topology by
+\xref{it-VIII-10.1}{Proposition 10.1}.
+
+\emph{Dense monics.} \(A\) is dense in \(E\) if and only if
+\(U × E ⊆ A\). In particular \(U × E\) is dense in \(E\).
+
+\emph{Sheaves.} The canonical arrow \(c\;{:}\;F → F^{U}\) is the
+transpose of the projection \(F × U → F\). For every \(E\), composition
+with \(c\) is the map
+\(\operatorname{Hom}(E, F) → \operatorname{Hom}(E, F^{U}) ≅ \operatorname{Hom}(U × E, F)\),
+which is restriction along \(U × E ↣ E\). If \(F\) is a sheaf, this is a
+bijection for every \(E\), so \(c\) is an isomorphism.
+
+Conversely, let \(c\) be an isomorphism, and let \(A\) be dense in
+\(E\). Then \(U × A = A ∩ (U × E) = U × E\). The restrictions
+\(\operatorname{Hom}(E, F) → \operatorname{Hom}(U × E, F)\) and
+\(\operatorname{Hom}(A, F) → \operatorname{Hom}(U × A, F)\) are
+bijections, and the first is the composite of
+\(\operatorname{Hom}(E, F) → \operatorname{Hom}(A, F)\) and the second.
+So \(\operatorname{Hom}(E, F) → \operatorname{Hom}(A, F)\) is a
+bijection, and \(F\) is a sheaf.
+
+\emph{Equivalence.} Let \(k\;{:}\;U → 1\). For \(X\) over \(U\),
+\(k^{*}(Σ_{k}(X)) = X × U ≅ X\), because \(U → 1\) is monic. So the unit
+\(1 → k^{*} ∘ Σ_{k}\) is an isomorphism. For \(X\) and \(Y\) over \(U\)
+we get
+\(\operatorname{Hom}(X, k^{*}(Π_{k}(Y))) ≅ \operatorname{Hom}(k^{*}(Σ_{k}(X)), Y) ≅ \operatorname{Hom}(X, Y)\),
+and this is composition with the counit \(k^{*} ∘ Π_{k} → 1\). So the
+counit is an isomorphism, and \(Π_{k}\) is full and faithful.
+
+An object \(F\) of \(ℰ\) is isomorphic to some \(Π_{k}(Y)\) if and only
+if the unit \(F → Π_{k}(k^{*}(F))\) is an isomorphism. The object
+\(Π_{k}(k^{*}(F))\) is \(F^{U}\), since
+\(\operatorname{Hom}(E, Π_{k}(k^{*}(F))) ≅ \operatorname{Hom}(k^{*}(E), k^{*}(F)) ≅ \operatorname{Hom}(U × E, F)\),
+and the unit is \(c\). So \(Π_{k}\) is an equivalence from \(ℰ/U\) to
+\(\operatorname{Sh}_{j}(ℰ)\). ∎}

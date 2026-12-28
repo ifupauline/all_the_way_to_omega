@@ -1,0 +1,82 @@
+% Section IV.7
+\newcommand{\figIVsevenCircle}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=1.2pt] (0,0) -- (3,0); \node[hot,inner sep=2.1pt] at (0,0) {}; \node[hot,inner sep=2.1pt] at (3,0) {}; \node[below=3pt] at (0,0) {$0$}; \node[below=3pt] at (3,0) {$1$};
+\draw[act] (3.6,0) -- (4.5,0);
+\begin{scope}[shift={(5.8,0)}]
+\draw[line width=1.2pt] (35:.75) arc (35:325:.75); \node[hot,inner sep=2.1pt] at (35:.75) {}; \node[hot,inner sep=2.1pt] at (-35:.75) {}; \node[above right=0pt] at (35:.75) {$0$}; \node[below right=0pt] at (-35:.75) {$1$};
+\draw[act] (7.4-5.8,0) -- (8.3-5.8,0);
+\end{scope}
+\draw[line width=1.2pt] (9.4,0) circle (.6); \node[hot,inner sep=2.1pt] at (10,0) {}; \node[right=3pt] at (10,0) {$0 \sim 1$};
+\end{tikzpicture}}{\lab{Bend, then glue.} The two ends become one point. Every other point stays alone.}}
+
+\newcommand{\figIVsevenSurfaces}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,ea/.style={ac,line width=1.2pt},eb/.style={bl,line width=1.2pt},
+one/.style={-{Stealth[length=2.6mm]}},two/.style={-{Stealth[length=2.6mm] Stealth[length=2.6mm]}}]
+\foreach \x in {0,4.4,8.8} \fill[bg] (\x-.8,-.8) rectangle (\x+.8,.8);
+% cylinder
+\draw[gr,line width=.7pt] (-.8,-.8) -- (.8,-.8) (-.8,.8) -- (.8,.8); \draw[ea] (-.8,-.8) -- (-.8,.8); \draw[ea,one] (-.8,-.8) -- ($(-.8,-.8)!.62!(-.8,.8)$); \draw[ea] (.8,-.8) -- (.8,.8); \draw[ea,one] (.8,-.8) -- ($(.8,-.8)!.62!(.8,.8)$);
+% Moebius band
+\begin{scope}[shift={(4.4,0)}]\draw[gr,line width=.7pt] (-.8,-.8) -- (.8,-.8) (-.8,.8) -- (.8,.8); \draw[ea] (-.8,-.8) -- (-.8,.8); \draw[ea,one] (-.8,-.8) -- ($(-.8,-.8)!.62!(-.8,.8)$); \draw[ea] (.8,.8) -- (.8,-.8); \draw[ea,one] (.8,.8) -- ($(.8,.8)!.62!(.8,-.8)$);\end{scope}
+% torus
+\begin{scope}[shift={(8.8,0)}]\draw[ea] (-.8,-.8) -- (-.8,.8); \draw[ea,one] (-.8,-.8) -- ($(-.8,-.8)!.62!(-.8,.8)$); \draw[ea] (.8,-.8) -- (.8,.8); \draw[ea,one] (.8,-.8) -- ($(.8,-.8)!.62!(.8,.8)$); \draw[eb] (-.8,-.8) -- (.8,-.8); \draw[eb,two] (-.8,-.8) -- ($(-.8,-.8)!.7!(.8,-.8)$); \draw[eb] (-.8,.8) -- (.8,.8); \draw[eb,two] (-.8,.8) -- ($(-.8,.8)!.7!(.8,.8)$);\end{scope}
+\foreach \x in {0,4.4,8.8} \draw[->,gr,line width=.7pt] (\x,-1.05) -- (\x,-1.6);
+% the surfaces
+\begin{scope}[shift={(0,-2.9)}]
+\fill[bg] (-.8,.65) -- (-.8,-.65) arc (180:360:.8 and .28) -- (.8,.65) arc (0:-180:.8 and .28); \draw[gr,line width=.7pt,fill=white] (0,.65) ellipse (.8 and .28);
+\draw[gr,line width=.7pt] (-.8,.65) -- (-.8,-.65) arc (180:360:.8 and .28) -- (.8,.65); \draw[gr!70,densely dashed,line width=.5pt] (.8,-.65) arc (0:180:.8 and .28);
+\draw[ea] ({.8*cos(-65)},{-.65+.28*sin(-65)}) -- ({.8*cos(-65)},{.65+.28*sin(-65)}); \draw[ea,one] ({.8*cos(-65)},{-.65+.28*sin(-65)}) -- ($({.8*cos(-65)},{-.65+.28*sin(-65)})!.62!({.8*cos(-65)},{.65+.28*sin(-65)})$);
+\end{scope}
+\begin{axis}[at={(4.4cm,-2.9cm)},anchor=center,hide axis,view={25}{38},width=5.6cm,height=5.6cm,axis equal image,clip=false,xmin=-1.5,xmax=1.5,ymin=-1.5,ymax=1.5,zmin=-.8,zmax=.8]
+\addplot3[surf,z buffer=sort,shader=faceted,faceted color=gr!75,colormap={paper}{color=(bg) color=(bg)},line width=.3pt,samples=49,samples y=2,domain=0:360,y domain=-.42:.42] ({(1+y*cos(x/2))*cos(x)},{(1+y*cos(x/2))*sin(x)},{y*sin(x/2)});
+\addplot3[ac,line width=1.2pt,-{Stealth[length=2.6mm]}] coordinates {(.58,0,0) (1.42,0,0)};
+\end{axis}
+\begin{scope}[shift={(8.8,-2.95)},declare function={R=1.12;r=.42;el=40;nn(\t)=sqrt((sin(el)*cos(\t))^2+sin(\t)^2);}]
+\fill[bg,even odd rule] plot[domain=0:360,samples=90,smooth cycle] ({R*cos(\x)+r*sin(el)*cos(\x)/nn(\x)},{R*sin(el)*sin(\x)+r*sin(\x)/nn(\x)}) plot[domain=0:360,samples=90,smooth cycle] ({R*cos(\x)-r*sin(el)*cos(\x)/nn(\x)},{R*sin(el)*sin(\x)-r*sin(\x)/nn(\x)});
+\draw[gr,line width=.7pt] plot[domain=0:360,samples=90] ({R*cos(\x)+r*sin(el)*cos(\x)/nn(\x)},{R*sin(el)*sin(\x)+r*sin(\x)/nn(\x)});
+\draw[gr,line width=.7pt] plot[domain=0:360,samples=90] ({R*cos(\x)-r*sin(el)*cos(\x)/nn(\x)},{R*sin(el)*sin(\x)-r*sin(\x)/nn(\x)});
+\draw[eb] plot[domain=-60:300,samples=90] ({R*cos(\x)},{R*sin(el)*sin(\x)+r*cos(el)});
+\draw[eb,two] plot[domain=-150:-97,samples=30] ({R*cos(\x)},{R*sin(el)*sin(\x)+r*cos(el)});
+\draw[ea] plot[domain=-45.9:134.1,samples=40] ({(R+r*cos(\x))*cos(-60)},{(R+r*cos(\x))*sin(-60)*sin(el)+r*sin(\x)*cos(el)});
+\draw[ea,one] plot[domain=-45.9:45,samples=40] ({(R+r*cos(\x))*cos(-60)},{(R+r*cos(\x))*sin(-60)*sin(el)+r*sin(\x)*cos(el)});
+\draw[ea,line width=.7pt,densely dotted] plot[domain=134.1:314.1,samples=40] ({(R+r*cos(\x))*cos(-60)},{(R+r*cos(\x))*sin(-60)*sin(el)+r*sin(\x)*cos(el)});
+\end{scope}
+\foreach \x/\t in {0/cylinder,4.4/M\"obius band,8.8/torus} \node[font=\small] at (\x,-4.35) {\t};
+\end{tikzpicture}}{\lab{One square, three surfaces.} Edges with the same kind of arrow are glued so that the arrows match. For the M\"obius band the two arrows point in opposite directions, so the strip must be twisted by a half-turn first. The coloured lines show where the edges went.}}
+
+\newcommand{\figIVsevenSaturated}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,ho/.style={circle,draw=ac,fill=white,line width=.8pt,inner sep=1.4pt}]
+\begin{scope}
+\draw[gr,line width=.8pt] (0,0) -- (3,0); \draw[ac,line width=2.2pt] (0,0) -- (1.5,0); \node[hot,inner sep=2pt] at (0,0) {}; \node[ho] at (1.5,0) {}; \node[circle,draw=black,fill=white,line width=.8pt,inner sep=1.4pt] at (3,0) {};
+\node[below=3pt] at (0,0) {$0$}; \node[below=3pt] at (1.5,0) {$1/2$}; \node[below=3pt] at (3,0) {$1$}; \draw[go] (1.5,-.75) -- node[right,text=black] {$p$} (1.5,-1.35);
+\begin{scope}[shift={(1.5,-2.35)}]\draw[gr,line width=.8pt] (0,0) circle (.75); \draw[ac,line width=2.2pt] (.75,0) arc (0:180:.75); \node[ho] at (-.75,0) {}; \node[hot,inner sep=2pt] at (.75,0) {}; \node[right=3pt] at (.75,0) {$[0]=[1]$}; \end{scope}
+\node[font=\small] at (1.5,-3.5) {not saturated: the image is not open};
+\end{scope}
+\begin{scope}[shift={(6.4,0)}]
+\draw[gr,line width=.8pt] (0,0) -- (3,0); \draw[ac,line width=2.2pt] (0,0) -- (.6,0) (2.4,0) -- (3,0); \node[hot,inner sep=2pt] at (0,0) {}; \node[ho] at (.6,0) {}; \node[ho] at (2.4,0) {}; \node[hot,inner sep=2pt] at (3,0) {};
+\node[below=3pt] at (0,0) {$0$}; \node[below=3pt] at (.65,.02) {$r$}; \node[below=3pt] at (2.25,0) {$1-r$}; \node[below=3pt] at (3,0) {$1$}; \draw[go] (1.5,-.75) -- node[right,text=black] {$p$} (1.5,-1.35);
+\begin{scope}[shift={(1.5,-2.35)}]\draw[gr,line width=.8pt] (0,0) circle (.75); \draw[ac,line width=2.2pt] (72:.75) arc (72:-72:.75); \node[ho] at (72:.75) {}; \node[ho] at (-72:.75) {}; \node[hot,inner sep=2pt] at (.75,0) {}; \node[right=3pt] at (.75,0) {$[0]=[1]$}; \end{scope}
+\node[font=\small] at (1.5,-3.5) {saturated: the image is open};
+\end{scope}
+\end{tikzpicture}}{\lab{A neighbourhood of the glued point has two halves.} Both sets are open in $[0,1]$. The left one contains $0$ but not its partner $1$, so its image stops dead at the glued point. The right one contains both.}}
+
+\newcommand{\figIVsevenFactor}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4em,row sep=2.6em]
+X \arrow[r, "g"] \arrow[d, "p"'] \& Z \\ Y \arrow[ur, dashed, "\exists!\,f"'] \&
+\end{tikzcd}}{\lab{Through the glued space.} If $g$ gives glued points the same value, it passes through $Y$ in exactly one way (dashed), and $f$ is continuous as soon as $g$ is.}}
+
+\newcommand{\figIVsevenThree}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,op/.style={dashed,line width=.7pt}]
+\draw[bl,line width=2pt] (-4,2.7) -- (0,2.7); \draw[ac,line width=2pt] (0,2.7) -- (4,2.7); \node[pt,inner sep=2.2pt] at (0,2.7) {}; \node[above=3pt] at (0,2.7) {$0$}; \node[right] at (4.1,2.7) {$\mathbb R$};
+\node[above=2pt,font=\small] at (-2.2,2.7) {$x<0$}; \node[above=2pt,font=\small] at (2.2,2.7) {$x>0$};
+\draw[op,gr,fill=bg] (0,-.12) ellipse (2.8 and 1.45); \draw[op,gr] (0,-.55) ellipse (2 and .66);
+\draw[op,bl,fill=white] (-1.2,-.55) circle (.36); \draw[op,ac,fill=white] (1.2,-.55) circle (.36);
+\node[pt,inner sep=2.2pt] (c) at (0,.65) {}; \node[right=3pt] at (c) {$c$}; \node[hot,fill=bl,inner sep=2.1pt] (b) at (-1.2,-.55) {}; \node[right=11pt] at (b) {$b$}; \node[hot,inner sep=2.1pt] (a) at (1.2,-.55) {}; \node[left=11pt] at (a) {$a$};
+\draw[act] (-2.2,2.5) to[bend right=12] (-1.3,-.32); \draw[go] (2.2,2.5) to[bend left=12] (1.3,-.32); \draw[->,line width=.8pt] (0,2.5) -- node[right,pos=.35] {$p$} (0,.8);
+\node[right] at (2.85,-.1) {$A$};
+\end{tikzpicture}}{\lab{Five open sets.} The dashed curves are the non-empty ones: $\{b\}$, $\{a\}$, $\{a,b\}$ and $A$. The point $c$ lies only in the largest, because every interval around $0$ reaches both sides.}}
+
+\newcommand{\figIVsevenPeriodic}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thinline,densely dashed] (-2.4,0) rectangle (4.8,2.4); \draw[line width=1pt,fill=bg] (0,0) rectangle (2.4,2.4);
+\node[below,font=\small] at (0,0) {$0$}; \node[below,font=\small] at (2.4,0) {$L$};
+\foreach \s in {-2.4,2.4} {\node[circle,draw=ac,fill=white,line width=.8pt,inner sep=1.8pt] at (\s+2.05,.6) {}; \node[circle,draw=bl,fill=white,line width=.8pt,inner sep=1.8pt] at (\s+.45,.85) {};}
+\draw[gr,densely dotted,line width=.8pt] (2.05,.6) -- (.45,.85); \draw[bl,line width=1.1pt] (2.05,.6) -- (2.85,.85);
+\node[hot,inner sep=2.3pt] at (2.05,.6) {}; \node[hot,fill=bl,inner sep=2.3pt] at (.45,.85) {}; \node[below=2pt,font=\small] at (2.0,.6) {$x$}; \node[above=2pt,font=\small] at (.45,.85) {$y$};
+\node[circle,draw=bl,fill=white,line width=.8pt,inner sep=1.8pt] at (2.85,.85) {}; \node[above right=1pt,font=\small] at (2.85,.88) {copy of $y$};
+\draw[go] (1.5,1.75) -- (2.4,1.95); \draw[go] (0,1.95) -- (.9,2.15); \draw[go,densely dotted] (2.4,1.95) -- (3.3,2.15);
+\end{tikzpicture}}{\lab{The box and two of its copies (in dimension two).} A molecule that leaves on the right comes back on the left at the same height (top). The distance from $x$ to $y$ is the short blue one, to the nearest copy of $y$, not the long dotted one.}}

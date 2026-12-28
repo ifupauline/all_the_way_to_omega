@@ -1,0 +1,507 @@
+\gdef\seclabel{When needed}\sectionpage{25}{Giraud's theorem}{after Mac Lane and Moerdijk, Appendix\par\lab{You need} \xref{sec-VIII-6}{Sections 6} (sheaves on a site, the functor $a$),
+\xref{sec-VIII-7}{7} (local surjections, covering families),
+\xref{sec-VIII-9}{9} (epics and images in a topos) and
+\xref{sec-VIII-21}{21} (localic toposes);
+\xref{sec-VII-27}{Book VII, section 27} (change of base)\par\lab{When needed:} for the proof of Giraud's theorem, and to recognise Grothendieck
+toposes; the Companion, \xref{sec-C-15}{section 15} uses
+\xref{it-VIII-25.7}{Theorem 25.7}.}
+
+\head{The question}
+
+A Grothendieck topos was defined by a site, but one topos has many
+sites. Giraud's theorem describes Grothendieck toposes without choosing
+one. It lists the properties of colimits that a category must have. A
+site then appears as a choice of generators.
+\xref{sec-VIII-21}{Section 21} has already used this, in
+\xref{it-VIII-21.2}{Theorem 21.2}.
+
+\head{The idea}
+
+In \(\mathbf{Set}\), coproducts are disjoint unions, and an equivalence
+relation is the same thing as a surjection onto its quotient. Both facts
+survive pulling back. Giraud's theorem says that these facts, with a
+small set of generators, are all there is to a Grothendieck topos.
+
+\figVIIItwentyfiveGlue
+
+\head{Putting pieces side by side}
+
+\nexttarget{it-\bookid-25.1}\statement{Definition 25.1}{Disjoint and stable coproducts}{Mac Lane and Moerdijk, Appendix, §1}{Let \(ℰ\) be a category with finite limits, and let \(E = ∐_{i}E_{i}\)
+be a coproduct in \(ℰ\).
+
+\begin{itemize}
+\tightlist
+\item
+  \(E\) is \emph{disjoint} if every \(E_{i} → E\) is monic and, for
+  \(i ≠ j\), the pullback \(E_{i} ×_{E} E_{j}\) is initial.
+\item
+  \(E\) is \emph{stable} if for every arrow \(E^{\prime} → E\) the
+  pullbacks \(E^{\prime} ×_{E} E_{i} → E^{\prime}\) make \(E^{\prime}\)
+  a coproduct of the \(E^{\prime} ×_{E} E_{i}\).
+\end{itemize}}
+
+If all coproducts are stable, then for arrows \(A_{i} → E\) and
+\(E^{\prime} → E\) we have
+\((∐_{i}A_{i}) ×_{E} E^{\prime} ≅ ∐_{i}(A_{i} ×_{E} E^{\prime})\).
+
+\figVIIItwentyfiveStable
+
+\head{Gluing: equivalence relations and quotients}
+
+\nexttarget{it-\bookid-25.2}\statement{Definition 25.2}{Equivalence relation, exact fork}{Mac Lane and Moerdijk, Appendix, §1}{An \emph{equivalence relation} on \(E\) is a subobject \(R\) of
+\(E × E\) such that for every object \(X\) the pairs
+\((a, b)\;{:}\;X → E × E\) that factor through \(R\) form an equivalence
+relation on \(ℰ(X, E)\). The \emph{kernel pair} of \(u\;{:}\;E → D\) is
+the pullback of \(u\) along itself; it is an equivalence relation
+(\xref{ex-VIII-25.3}{exercise 25.3}). A \emph{quotient} of \(R\) is a
+coequaliser \(E → E/R\) of its two projections.
+
+A diagram
+
+\figVIIItwentyfiveFork
+
+is an \emph{exact fork} if \(q\) is the coequaliser of the two arrows
+and they form the kernel pair of \(q\). It is \emph{stably exact} if its
+pullback along every arrow \(Q^{\prime} → Q\) is again exact:
+\(E ×_{Q} Q^{\prime} → Q^{\prime}\) is then the coequaliser of the two
+arrows \(R ×_{Q} Q^{\prime} ⇉ E ×_{Q} Q^{\prime}\), and these are its
+kernel pair.}
+
+(Many texts say \emph{universal} for ``stable'', and call an equivalence
+relation \emph{effective} if it is the kernel pair of its quotient.)
+
+\figVIIItwentyfiveLadder
+
+\head{Enough pieces: generators}
+
+\nexttarget{it-\bookid-25.3}\statement{Definition 25.3}{Generators}{Mac Lane and Moerdijk, Appendix, §1}{A set \(𝒢\) of objects \emph{generates} \(ℰ\) if for every object \(E\)
+the arrows \(G → E\), with \(G ∈ 𝒢\), are jointly epic.}
+
+\head{Giraud's theorem}
+
+\nexttarget{it-\bookid-25.4}\statement{Theorem 25.4}{Giraud}{Mac Lane and Moerdijk, Appendix, Theorem 1.1}{A category \(ℰ\) with small hom-sets and finite limits is a Grothendieck
+topos if and only if:
+
+\nopagebreak
+
+(i) \(ℰ\) has all small coproducts, and they are disjoint and stable;
+
+(ii) every epimorphism of \(ℰ\) is a coequaliser;
+
+(iii) every equivalence relation in \(ℰ\) is a kernel pair and has a
+quotient;
+
+(iv) every exact fork is stably exact;
+
+(v) \(ℰ\) has a small set of generators.}
+
+Conditions (i) and (iii) say how to build objects: put pieces side by
+side, then glue them. Conditions (ii) and (iv) say that gluing works
+well: every epic is a gluing, and gluing commutes with pulling back.
+Condition (v) says that a set of pieces is enough.
+
+The theorem is also a practical test. Often one meets a category and
+suspects that it is a topos. It is easier to check (i)--(v) than to
+invent a site.
+
+\head{From a site to the five conditions}
+
+\emph{Proof that a Grothendieck topos satisfies (i)--(v).} The
+conditions (i)--(iv) hold in \(\mathbf{Set}\), so they hold in
+\(\operatorname{PSh}(𝒞)\), where limits and colimits are computed
+pointwise. Let \(ℰ = \operatorname{Sh}(𝒞, J)\). The functor $a$
+preserves colimits and finite limits, and a colimit of sheaves is $a$
+applied to the colimit of presheaves.
+
+\emph{(i) Coproducts.} So a coproduct in \(ℰ\) is $a$ applied to a
+disjoint one, and it is disjoint. It is stable because pulling back in
+the topos \(ℰ\) has a right adjoint
+(\xref{it-VII-27.1}{Book VII, Theorem 27.1}
+(\xref{sec-VII-27}{section 27})). This gives (i).
+
+\emph{(ii) Epics.} Let \(e\;{:}\;F → G\) be epic in \(ℰ\), and \(I\) its
+image as a presheaf. Then \(F → I\) is the coequaliser of the kernel
+pair of \(e\), and \(a(I) = G\). Applying $a$ gives (ii).
+
+\emph{(iii) Equivalence relations.} Let \(R\) be an equivalence relation
+on \(F\) in \(ℰ\). It is one in \(\operatorname{PSh}(𝒞)\), with quotient
+\(P\), and \(R\) is the kernel pair of \(F → P\). Applying $a$ gives
+(iii).
+
+\emph{(iv) and (v).} For (iv), pull back an exact fork along
+\(Q^{\prime} → Q\). Kernel pairs and epics are preserved by pullback in
+a topos, and by (ii) an epic is the coequaliser of its kernel pair.
+Finally the objects \(ay(C)\) form a small generating set
+(\xref{ex-VIII-25.6}{exercise 25.6}). ∎
+
+The other direction is the walkthrough. It uses the following lemma.
+
+\head{What the conditions give at once}
+
+\nexttarget{it-\bookid-25.5}\statement{Lemma 25.5}{Epics, images and 0}{Mac Lane and Moerdijk, Appendix, Lemma 2.2}{Let \(ℰ\) have finite limits and satisfy (i)--(iv).
+
+(a) Every epic is the coequaliser of its kernel pair, and pullbacks of
+epics are epic.
+
+(b) Every arrow factors as an epic followed by a monic.
+
+(c) Every arrow \(C → 0\) is an isomorphism.}
+
+\emph{Proof.} (a) An arrow that is a coequaliser of some pair is also
+the coequaliser of its kernel pair. So by (ii) an epic is part of an
+exact fork, and by (iv) its pullbacks are coequalisers, hence epic.
+
+(b) Let \(R\) be the kernel pair of \(u\;{:}\;E → A\). By (iii) it has a
+quotient \(p\;{:}\;E → Q\), and \(u = v ∘ p\). We show that \(v\) is
+monic. Let \(a\), \(b\;{:}\;X → Q\) with \(v ∘ a = v ∘ b\). Pull back
+\(p\) along $a$, and then along \(b\). By (a) this gives an epic
+\(t\;{:}\;X^{\prime} → X\) and arrows \(x_{1}\),
+\(x_{2}\;{:}\;X^{\prime} → E\) with \(p ∘ x_{1} = a ∘ t\) and
+\(p ∘ x_{2} = b ∘ t\).
+
+\figVIIItwentyfiveLift
+
+Then \(u ∘ x_{1} = v ∘ a ∘ t = v ∘ b ∘ t = u ∘ x_{2}\). So
+\((x_{1}, x_{2})\) factors through \(R\), and \(p ∘ x_{1} = p ∘ x_{2}\).
+Hence \(a ∘ t = b ∘ t\), and \(a = b\).
+
+(c) 0 is the coproduct of the empty family. By stability its pullback
+along \(C → 0\), which is \(C\), is the coproduct of the empty family.
+So \(C\) is initial. ∎
+
+\head{From the five conditions to a site}
+
+\nexttarget{it-\bookid-25.6}\statement{Corollary 25.6}{Generators give sites}{Mac Lane and Moerdijk, Appendix, Corollaries 4.1 and 4.2}{Let \(ℰ\) be a Grothendieck topos.
+
+(a) Let \(𝒞\) be a small full subcategory of \(ℰ\) whose objects
+generate \(ℰ\). Let \(J\) be the topology in which a sieve on \(C\)
+covers if its arrows are jointly epic in \(ℰ\). Then \(J\) is
+subcanonical, and \(E ↦ ℰ({−}, E)\) is an equivalence
+\(ℰ ≃ \operatorname{Sh}(𝒞, J)\).
+
+(b) \(ℰ\) has a small subcanonical site that is closed under finite
+limits in \(ℰ\).}
+
+\emph{Proof.} (a) is what the walkthrough proves. For (b), see
+\xref{ex-VIII-25.9}{exercise 25.9}. ∎
+
+Read in this way, as gluing, a sheaf on \(𝒞\) is a set of instructions
+for gluing objects of \(𝒞\). The theorem says that in \(ℰ\) all such
+instructions can be carried out, and that every object arises in this
+way. This is why any generating set may serve as a site. A space has the
+same sheaves whether one uses all opens or only a basis.
+
+\head{Proof, step by step: Giraud's conditions give a site (Theorem 25.4)}
+
+Let \(ℰ\) satisfy (i)--(v). Let \(𝒞\) be the full subcategory on a small
+generating set, and let \(J\) be as in
+\xref{it-VIII-25.6}{Corollary 25.6} (a).
+
+\begin{steps}
+\step{\(J\) is a topology.}{}{The maximal sieve contains an identity, and composites of jointly epic
+families are jointly epic, which gives transitivity.
+
+For stability let \(S\) cover \(C\) and \(h\;{:}\;C^{\prime} → C\).
+Coproducts and epics are stable, so the pullbacks of the \(D → C\) in
+\(S\) are jointly epic onto \(C^{\prime}\). Each pullback
+\(D ×_{C} C^{\prime}\) receives a jointly epic family from objects of
+\(𝒞\). The composites into \(C^{\prime}\) belong to \(h^{*}(S)\), so
+\(h^{*}(S)\) covers.}
+\step{Gluing.}{The arrow \(∐_{i}D_{i} → E\) is epic, so it is the coequaliser of its
+kernel pair. By stability this kernel pair is the coproduct of the
+\(D_{i} ×_{E} D_{j}\). Each of these receives a jointly epic family from
+objects of \(𝒞\), and on these arrows \(x_{i}\) and \(x_{j}\) agree. So
+the \(x_{i}\) together coequalise the kernel pair.}{Let \((r_{i}\;{:}\;D_{i} → E)\) be a jointly epic family with all
+\(D_{i}\) in \(𝒞\). Let \(x_{i}\;{:}\;D_{i} → E^{\prime}\) be arrows
+such that \(x_{i} ∘ h = x_{j} ∘ k\) whenever \(r_{i} ∘ h = r_{j} ∘ k\),
+for \(h\), \(k\) with a common domain in \(𝒞\). Then there is exactly
+one \(x\;{:}\;E → E^{\prime}\) with \(x ∘ r_{i} = x_{i}\) for all \(i\).
+
+\figVIIItwentyfiveDescend}
+\step{\(N(E) = ℰ({−}, E)\) is a sheaf on \(𝒞\).}{A matching family for a covering sieve on \(C\) is exactly the
+hypothesis of step 2, with \(E\) replaced by \(C\).}{In particular \(J\) is subcanonical.}
+\step{\(N\;{:}\;ℰ → \operatorname{Sh}(𝒞, J)\) is full and faithful.}{}{Let \(ν\;{:}\;N(E) → N(E^{\prime})\). The family of all
+\(r\;{:}\;D → E\) with \(D\) in \(𝒞\) is jointly epic, by (v). The
+arrows \(ν(r)\) satisfy the condition of step 2: if
+\(r ∘ h = r^{\prime} ∘ k\), then
+\(ν(r) ∘ h = ν(r ∘ h) = ν(r^{\prime} ∘ k) = ν(r^{\prime}) ∘ k\). So
+exactly one \(x\;{:}\;E → E^{\prime}\) has \(x ∘ r = ν(r)\) for all
+\(r\), that is, \(N(x) = ν\).}
+\step{\(N\) preserves finite limits, monics and epics.}{}{Limits are clear. Let \(u\;{:}\;E^{\prime} → E\) be epic and
+\(r\;{:}\;C → E\). The pullback \(E^{\prime} ×_{E} C → C\) is epic by
+\xref{it-VIII-25.5}{Lemma 25.5} (a), and \(E^{\prime} ×_{E} C\) receives
+a jointly epic family from objects of \(𝒞\). So \(C\) has a cover by
+arrows \(h\) for which \(r ∘ h\) factors through \(u\). Thus \(N(u)\) is
+locally surjective, hence epic (\xref{sec-VIII-7}{section 7}).}
+\step{\(N\) preserves coproducts.}{}{Let \(E = ∐_{i}E_{i}\). The \(N(E_{i})\) are subsheaves of \(N(E)\).
+Their pairwise intersections are \(N(0)\). By
+\xref{it-VIII-25.5}{Lemma 25.5} (c), \(N(0)(C)\) is empty unless
+\(C ≅ 0\), and then the empty sieve covers \(C\). So \(N(0)\) is the
+initial sheaf, and the \(N(E_{i})\) are disjoint.
+
+They cover \(N(E)\): for \(r\;{:}\;C → E\), stability makes \(C\) the
+coproduct of the pullbacks \(C ×_{E} E_{i}\), and arrows from \(𝒞\) into
+these pullbacks give a cover of \(C\) on which \(r\) lies in some
+\(N(E_{i})\). In the topos \(\operatorname{Sh}(𝒞, J)\), a family of
+disjoint subobjects with union everything is a coproduct.}
+\step{Subobjects of \(N(E)\) come from \(ℰ\).}{Images in a topos are unique.}{Let \(K\) be a subsheaf of \(N(E)\). Its elements give an epic
+\(∐_{j}N(D_{j}) → K\) with \(D_{j}\) in \(𝒞\). By steps 6 and 4 the
+composite \(∐_{j}N(D_{j}) ≅ N(∐_{j}D_{j}) → N(E)\) is \(N(d)\) for some
+\(d\;{:}\;∐_{j}D_{j} → E\). Factor \(d\) as an epic followed by a monic
+\(I → E\). By step 5, \(N(I)\) is the image of \(N(d)\), so
+\(K = N(I)\).}
+\step{Every sheaf \(R\) is isomorphic to some \(N(Q)\).}{}{As in step 7 there is an epic \(N(E) → R\), where \(E\) is a coproduct
+of objects of \(𝒞\). Its kernel pair is a subobject of
+\(N(E) × N(E) ≅ N(E × E)\), so it is \(N(I)\) for a subobject \(I\) of
+\(E × E\). As \(N\) is full, faithful and left exact, \(I\) is an
+equivalence relation on \(E\). (For \(X\) in \(ℰ\), the pairs \(X → E\)
+in \(I\) correspond to the pairs \(N(X) → N(E)\) in \(N(I)\).)
+
+By (iii) it has a quotient \(q\;{:}\;E → Q\) with kernel pair \(I\).
+Then \(N(q)\) is epic with kernel pair \(N(I)\).
+
+\figVIIItwentyfiveSheaf
+
+This is enough: \(N(E) → R\) and \(N(q)\) are epics with the same kernel
+pair in a topos, so they are coequalisers of the same pair, and
+\(N(Q) ≅ R\).}
+\step{Conclusion.}{}{\(N\) is full, faithful and essentially surjective, so
+\(ℰ ≃ \operatorname{Sh}(𝒞, J)\). ∎}
+\end{steps}
+
+It follows that a category with (i)--(v) has all small colimits. The
+original proof builds coequalisers first (Mac Lane and Moerdijk,
+Appendix, Proposition 2.1), and then uses the tensor products of
+\xref{sec-VIII-15}{section 15}.
+
+\head{Changing the site: the Comparison Lemma}
+
+\nexttarget{it-\bookid-25.7}\statement{Theorem 25.7}{The Comparison Lemma}{Mac Lane and Moerdijk, Appendix, Corollary 4.3}{Let \((𝒞, J)\) be a small subcanonical site and \(𝒜\) a full subcategory
+of \(𝒞\). Suppose every object \(C\) of \(𝒞\) has a \(J\)-cover in which
+every arrow factors through an object of \(𝒜\). Let a sieve \(S\) on
+\(A\) in \(𝒜\) be a \(J^{\prime}\)-cover if the sieve that \(S\)
+generates in \(𝒞\) is a \(J\)-cover. Then \(J^{\prime}\) is a topology
+on \(𝒜\), and restriction is an equivalence
+
+\display{\mathrm{Sh}(\mathcal{C}, J) \simeq \mathrm{Sh}(\mathcal{A}, J'), \qquad F \mapsto F|_{\mathcal{A}} .}}
+
+\figVIIItwentyfiveCompare
+
+\emph{Proof.} Put \(ℰ = \operatorname{Sh}(𝒞, J)\). As \(J\) is
+subcanonical, \(y\) embeds \(𝒞\), and hence \(𝒜\), as a full subcategory
+of \(ℰ\).
+
+\emph{The objects \(y(A)\) generate \(ℰ\).} The \(y(C)\) generate \(ℰ\).
+Fix \(C\) and a cover as in the hypothesis. The arrows \(y(D) → y(C)\)
+of the cover are jointly epic. Each factors through some \(y(A)\), so
+the arrows \(y(A) → y(C)\) are jointly epic too. Composites of jointly
+epic families are jointly epic.
+
+\emph{The topology.} By \xref{it-VIII-25.6}{Corollary 25.6},
+\(F ↦ ℰ(y({−}), F)\) is an equivalence
+\(ℰ ≃ \operatorname{Sh}(𝒜, J^{\prime\prime})\), where a sieve \(S\) on
+\(A\) covers for \(J^{\prime\prime}\) if the arrows \(y(u)\), \(u ∈ S\),
+are jointly epic in \(ℰ\). By the Yoneda lemma this functor is
+\(F ↦ F|𝒜\). And the \(y(u)\), \(u ∈ S\), are jointly epic in \(ℰ\) iff
+the sieve generated by \(S\) in \(𝒞\) is a \(J\)-cover
+(\xref{it-VIII-7.8}{Theorem 7.8} (b)). So
+\(J^{\prime\prime} = J^{\prime}\). ∎
+
+(The lemma also holds when \(J\) is not subcanonical; see Johnstone,
+\emph{Sketches of an Elephant}, section C2.2.)
+
+\head{Which elementary toposes are Grothendieck toposes?}
+
+\nexttarget{it-\bookid-25.8}\statement{Theorem 25.8}{Which elementary toposes are Grothendieck toposes}{Mac Lane and Moerdijk, Appendix, Proposition 4.4 and Lemma 4.5}{An elementary topos \(ℰ\) with small hom-sets is a Grothendieck topos if
+and only if it has all small coproducts and a small set of generators.}
+
+\emph{Proof.} A Grothendieck topos has both, by
+\xref{it-VIII-25.4}{Theorem 25.4}. Conversely let \(ℰ\) be a topos with
+small coproducts and a small generating set. We check (i)--(iv).
+
+\emph{(i)} Binary coproducts in a topos are disjoint
+(\xref{ex-VIII-9.10}{exercise 9.10}). For a small coproduct write
+\(E = E_{i} + E^{\prime}\), where \(E^{\prime}\) is the coproduct of the
+other summands. So \(E_{i} → E\) is monic, and \(E_{i} ×_{E} E_{j}\) is
+contained in \(E_{i} ×_{E} E^{\prime} = 0\) for \(j ≠ i\). Coproducts
+are stable, because pulling back has a right adjoint
+(\xref{it-VII-27.1}{Book VII, Theorem 27.1}
+(\xref{sec-VII-27}{section 27})).
+
+\emph{(ii)} In a topos every epic is the coequaliser of its kernel pair
+(\xref{it-VIII-9.9}{Theorem 9.9}).
+
+\emph{(iii)} A topos has coequalisers. Let \(R\) be an equivalence
+relation on \(E\), with character \(χ\;{:}\;E × E → Ω\), and let
+\(φ\;{:}\;E → Ω^{E}\) be the arrow with
+\(φ(b) = \{e\;{:}\;(e, b) ∈ R\}\). We claim that \(R\) is the kernel
+pair of \(φ\).
+
+Let \(a\), \(b\;{:}\;X → E\). A subobject of \(E × X\) is determined by
+the pairs that factor through it. So \(φ ∘ a = φ ∘ b\) holds iff for all
+\(u\;{:}\;Y → X\) and \(e\;{:}\;Y → E\)
+
+\display{(e, a \circ u) \in R \iff (e, b \circ u) \in R .}
+
+If \((a, b) ∈ R\), this follows from symmetry and transitivity.
+Conversely, let it hold, and take \(u = 1\) and \(e = a\). Then
+\((a, a) ∈ R\) by reflexivity, so \((a, b) ∈ R\). This proves the claim.
+
+Let \(q\;{:}\;E → Q\) be the coequaliser of \(R\). Then \(φ\) factors
+through \(q\), so the kernel pair of \(q\) is contained in that of
+\(φ\), which is \(R\). It also contains \(R\). So \(R\) is the kernel
+pair of its quotient.
+
+\emph{(iv)} Pulling back preserves kernel pairs and epics
+(\xref{it-VII-7.8}{Book VII, Theorem 7.8}
+(\xref{sec-VII-7}{section 7})). By (ii) the pulled back fork is exact. ∎
+
+\head{Example: abelian groups are not a topos}
+
+The category \(\mathbf{Ab}\) looks promising. It has all small limits
+and colimits. We test Giraud's conditions.
+
+\emph{(v)} holds: \(ℤ\) generates, since arrows \(ℤ → A\) are the
+elements of \(A\).
+
+\emph{(ii)} holds: an epic \(B → A\) is surjective, and it is the
+coequaliser of its kernel pair, because \(A ≅ B/K\) for the kernel
+\(K\).
+
+\emph{(iii)} holds: let \(R ⊆ A × A\) be a subgroup that is an
+equivalence relation, and \(N = \{a\;{:}\;(a, 0) ∈ R\}\). Then
+\((a, b) ∈ R\) iff \((a − b, 0) ∈ R\), so \(R\) is the kernel pair of
+\(A → A/N\).
+
+\emph{(iv)} holds, because surjections are stable under pullback.
+
+\emph{Coproducts are disjoint.} The coproduct is \(A ⊕ B\). The pullback
+of its two injections is \(\{(a, b)\;{:}\;(a, 0) = (0, b)\} = 0\), which
+is initial in \(\mathbf{Ab}\).
+
+\emph{But they are not stable.} Pull back \(ℤ ⊕ ℤ\) along the diagonal
+\(δ\;{:}\;ℤ → ℤ ⊕ ℤ\), \(δ(n) = (n, n)\). The pullback of the first
+injection is \{\(n\;{:}\;(n, n) = (m, 0)\) for some \(m\)\} \(= 0\), and
+that of the second is 0 as well. If the coproduct were stable, \(ℤ\)
+would be \(0 ⊕ 0 = 0\). So (i) fails, and \(\mathbf{Ab}\) is not a
+Grothendieck topos. In a union of two sets every point lies in one of
+the two. In a direct sum most elements lie in neither.
+
+\figVIIItwentyfiveAb
+
+\begin{mistakes}
+\mistake{Checking that coproducts are disjoint and forgetting stability.}{\(\mathbf{Ab}\) has disjoint coproducts and is not a topos (Example).}
+\mistake{Leaving out condition (v).}{Without a small generating set there is no small site. An elementary
+topos with small coproducts and small hom-sets is a Grothendieck topos
+only if it has a small generating set
+(\xref{it-VIII-25.8}{Theorem 25.8}).}
+\mistake{Speaking of ``the site'' of a topos.}{Every small full generating subcategory, with its jointly epic families,
+is a site for the same topos.}
+\mistake{Applying the Comparison Lemma to an arbitrary full subcategory \(𝒜\).}{Every object of \(𝒞\) must be \(J\)-covered by objects of \(𝒜\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{it-VIII-25.6}{Corollary 25.6} (a) is used whenever an author
+replaces one site by another. In algebraic geometry one passes in this
+way from all schemes to affine ones. \xref{sec-VIII-28}{Section 28} uses
+gluing along covers for stacks. Lurie's \emph{Higher Topos Theory}
+(2009), Theorem 6.1.0.6, characterises \(∞\)-toposes by conditions of
+the same kind: disjoint coproducts, stable colimits, effective groupoids
+and a smallness condition.
+
+\takeaway{A category with finite limits and small hom-sets is a Grothendieck topos
+exactly when small coproducts are disjoint and stable, epics are
+coequalisers, equivalence relations have effective and stable quotients,
+and there is a small generating set. Any small full generating
+subcategory, with the jointly epic families as covers, is a site for it.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-25.2}{25.2},
+\xref{ex-\bookid-25.5}{25.5}, \xref{ex-\bookid-25.8}{25.8},
+\xref{ex-\bookid-25.12}{25.12}, \xref{ex-\bookid-25.13}{25.13}.
+
+\exercise{25.1}{}{}{Show that coproducts in \(\mathbf{Set}\) are disjoint and stable.}
+\exercise{25.2}{}{}{In the category of commutative rings, show that the coproduct injection
+\(ℤ/2 → ℤ/2 ⊗ ℤ/3\) is not monic. Which of Giraud's conditions fails?}
+\exercise{25.3}{}{}{Show that a kernel pair is an equivalence relation in the sense of
+\xref{it-VIII-25.2}{Definition 25.2}.}
+\exercise{25.4}{}{}{Show that condition (ii) fails in \(\mathbf{Top}\), the category of
+topological spaces.}
+\exercise{25.5}{}{}{Which of Giraud's conditions fail in the category of finite sets?}
+\exercise{25.6}{}{}{Show that the objects \(ay(C)\), for \(C\) in \(𝒞\), generate
+\(\operatorname{Sh}(𝒞, J)\).}
+\exercise{25.7}{}{}{Apply \xref{it-VIII-25.6}{Corollary 25.6} (a) to \(ℰ = \mathbf{Set}\)
+and the full subcategory with the single object 1. Describe \(J\), and
+check that the result is right.}
+\exercise{25.8}{}{}{Let \(G\) be a group. Show that \(BG\) is generated by the single object
+\(G\), acting on itself by right multiplication, and find the site that
+\xref{it-VIII-25.6}{Corollary 25.6} (a) gives.}
+\exercise{25.9}{}{}{Prove \xref{it-VIII-25.6}{Corollary 25.6} (b).}
+\exercise{25.10}{◆}{}{Let \(ℰ\) have finite limits and stable coproducts. Suppose that its
+initial object is also terminal. Show that every object of \(ℰ\) is
+initial. Deduce again that \(\mathbf{Ab}\) is not a topos.}
+\exercise{25.11}{◆}{}{Show that in the category of torsion-free abelian groups there is an
+equivalence relation that is not a kernel pair.}
+\exercise{25.12}{◆}{}{Let \(ℰ\) be a Grothendieck topos and \(E\) an object of \(ℰ\). Use
+Giraud's theorem to show that \(ℰ/E\) is a Grothendieck topos.}
+\exercise{25.13}{◆}{}{Let \(ℬ\) be a basis of a space \(X\), ordered by inclusion, with the
+topology in which a sieve on \(B\) covers if the union of its members is
+\(B\). Deduce from the Comparison Lemma that
+\(\operatorname{Sh}(X) ≃ \operatorname{Sh}(ℬ)\), and describe the sheaf
+\(F\) on \(X\) that corresponds to a sheaf \(G\) on \(ℬ\).}
+\exercise{25.14}{◆}{cf. Mac Lane and Moerdijk, Appendix, §4}{Let \(P\) be a poset that is \emph{separative}: if \(q ≰ p\), there is
+\(r ≤ q\) such that no \(s\) satisfies \(s ≤ r\) and \(s ≤ p\). Call
+\(U ⊆ P\) a \emph{closed ideal} if it is a down-set and contains every
+\(p\) for which \(\{q ∈ U\;{:}\;q ≤ p\}\) is dense below \(p\). (A set
+\(D\) is dense below \(p\) if every \(r ≤ p\) has some \(s ≤ r\) in
+\(D\).) Assume that the closed ideals form a complete Boolean algebra
+\(B(P)\), in which the join of a family is the smallest closed ideal
+containing it. Show that sheaves on \(P\) for the dense topology are
+equivalent to \(\operatorname{Sh}(B(P))\).}
+\exercise{25.15}{★}{}{Let \(ℰ\) be a Grothendieck topos, \(ℱ\) a topos with small hom-sets and
+all small colimits, and \(F\;{:}\;ℰ → ℱ\) a functor that preserves
+finite limits and all small colimits. Show that \(F\) is the inverse
+image of a geometric morphism \(ℱ → ℰ\).}
+
+\hinthead
+
+\hint{25.10}{Look at the arrow from an object to the terminal object, and use
+stability of the empty coproduct.}
+\hint{25.11}{Take \(E = ℤ\) and a congruence whose quotient has torsion.}
+\hint{25.12}{As generators take all arrows \(G → E\), for \(G\) in a generating set
+of \(ℰ\).}
+\hint{25.13}{Every open \(U\) is covered by the basic open sets it contains.}
+\hint{25.14}{Show that the principal ideals \(\mathord{\downarrow}p\) are closed, and
+apply the Comparison Lemma to them inside \(B(P)\).}
+\hint{25.15}{If a right adjoint \(H\) exists, what must \(H(Y)(C)\) be? Use
+\(\operatorname{Hom}(ay(C), H(Y))\).}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  An open geometric morphism preserves the interpretation of every
+  first-order formula (\xref{it-VIII-23.5}{Theorem 23.5}).
+\item
+  Homomorphisms preserve geometric formulas
+  (\xref{it-VIII-23.8}{Theorem 23.8}).
+\item
+  The equivalence
+  \(\operatorname{Hom}(ℰ, ℬ(T)) ≃ \operatorname{Mod}(T, ℰ)\), assuming
+  that geometric morphisms into sheaves on a site with finite limits are
+  continuous left exact functors (\xref{it-VIII-24.6}{Theorem 24.6}).
+\item
+  A geometric sequent holds in the generic model if and only if it is
+  provable, and completeness follows from Deligne's theorem
+  (\xref{it-VIII-24.7}{Theorems 24.7} and \xref{it-VIII-24.8}{24.8}).
+\item
+  Giraud's conditions imply that \(ℰ({−}, E)\) is a sheaf for the
+  jointly epic families, and that \(E ↦ ℰ({−}, E)\) is full and faithful
+  (\xref{it-VIII-25.4}{Theorem 25.4}, steps 1--4).
+\item
+  The Comparison Lemma, assuming Giraud's theorem
+  (\xref{it-VIII-25.7}{Theorem 25.7}).
+\end{enumerate}}

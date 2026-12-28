@@ -1,0 +1,481 @@
+\gdef\bmplain{19 – Partial elements, Ω-sets and higher-order logic}\gdef\seclabel{When needed}\sectionpage{19}{Partial elements, $Ω$-sets and higher-order logic}{after Goldblatt, §11.8--11.10\par\lab{You need} \xref{sec-VII-4}{Sections 4} (bundles), \xref{sec-VII-6}{6} (power
+objects), \xref{sec-VII-11}{11} (Boolean toposes) and
+\xref{sec-VII-17}{17} (models in a topos);
+\xref{sec-IV-11}{Book IV, section 11} (frames)\par\lab{When needed:} for partial elements, used once in \xref{sec-VII-20}{section 20}.}
+
+\head{The question}
+
+Many objects of a topos have no elements at all and are still far from
+initial. How can we speak about what is inside them?
+
+\head{The idea}
+
+In \(\mathbf{Set}\) every non-empty set has an element, so a model with
+a non-empty carrier is all one needs. In a topos this fails: a bundle
+with some stalks empty and some not is not initial, yet it has no global
+section. Its elements exist only \emph{partially}, over the part of
+\(I\) where they are defined. The extent of a partial element is a truth
+value, so ``\(x\) exists'' becomes a proposition with a truth value like
+any other.
+
+\figVIInineteenLocal
+
+The partial arrow classifier says that partiality can be made total: a
+partial arrow \(d ⇀ a\) is the same as a total arrow \(d → \tilde{a}\),
+where \(\tilde{a}\) is \(a\) with ``undefined'' added. In
+\(\mathbf{Set}\), ``undefined'' is one new point.
+
+\figVIInineteenPartial
+
+In a non-Boolean topos \(\tilde{a}\) is in general not \(a + 1\)
+(already not for \(a = 1\), where \(\tilde{a}\) is \(Ω\)), because
+``defined or undefined'' is not a decidable alternative there.
+
+\head{Empty domains and free logic}
+
+In \xref{sec-VII-17}{section 17} a model in a topos needed a
+\emph{non-empty} carrier: an object \(a\) with at least one element
+\(1 → a\). This section explains why, and what can be done instead. The
+objects without elements still have something; what they do have is
+\emph{partial} elements.
+
+\emph{Empty domains.} Take a language without constants, and allow the
+empty set as the carrier of a model in \(\mathbf{Set}\). An open formula
+is true in a model when it is true under every assignment of elements to
+its variables. The empty model has no assignments, so every open formula
+is true there, among them \(v_{1} ≈ v_{1}\) and
+\((v_{1} ≈ v_{1}) ⊃ ∃v_{1}(v_{1} ≈ v_{1})\), an instance of existential
+generalisation; but the sentence \(∃v_{1}(v_{1} ≈ v_{1})\) is false
+there. So detachment fails (\xref{ex-VII-17.10}{exercise 17.10};
+Goldblatt credits the observation to Mostowski).
+
+There are two ways out: forbid empty carriers, as
+\xref{sec-VII-17}{section 17} does, or weaken the logic. The second way
+adds an \emph{existence predicate} \(E\), read \(E(t)\) as ``\(t\)
+exists'', and weakens the quantifier axioms to
+\((∀v\,φ ∧ E(t)) ⊃ φ(v/t)\) and \((φ(v/t) ∧ E(t)) ⊃ ∃v\,φ\). This
+\emph{free logic} (Scott; Fourman and Scott) is the logic of partial
+elements.
+
+\head{Partial elements}
+
+\nexttarget{it-\bookid-19.1}\statement{Definition 19.1}{Partial element}{Goldblatt, §11.8}{Let \(a\) be an object of a topos \(ℰ\). A \emph{partial element} of
+\(a\) is a pair \((u, x)\) of a monic \(u\;{:}\;c ↣ 1\) and an arrow
+\(x\;{:}\;c → a\). Its \emph{extent} is the truth value
+\(χ_{u}\;{:}\;1 → Ω\), the character of \(u\). An element
+\(x\;{:}\;1 → a\) is the partial element \((1_{1}, x)\), with extent
+true.}
+
+In \(\mathbf{Bn}(I)\) a subobject of 1 is a subset \(D ⊆ I\), so a
+partial element of a bundle \(p\;{:}\;A → I\) is a \emph{local section}
+over \(D\): a function \(s\;{:}\;D → A\) with \(p(s(i)) = i\) for
+\(i ∈ D\). Its extent is \(D\). In \(\mathbf{Top}(I)\) the same holds
+with \(D\) open and \(s\) continuous.
+
+\head{Partial arrows}
+
+\nexttarget{it-\bookid-19.2}\statement{Definition 19.2}{Partial arrow; partial arrow classifier}{Goldblatt, §11.8}{A \emph{partial arrow} from \(d\) to \(a\) is a pair \((m, g)\) of a
+monic \(m\;{:}\;d^{\prime} ↣ d\) and an arrow
+\(g\;{:}\;d^{\prime} → a\). A \emph{partial arrow classifier} for \(a\)
+is a monic \(η_{a}\;{:}\;a ↣ \tilde{a}\) such that for every partial
+arrow \((m, g)\) from \(d\) to a there is exactly one arrow
+\(k\;{:}\;d → \tilde{a}\) such that \(k ∘ m = η_{a} ∘ g\) and the square
+formed by \(g\), \(m\), \(η_{a}\) and \(k\) is a pullback:
+
+\nopagebreak
+
+\display{k \circ m = \eta_a \circ g, \qquad d' \text{ is the pullback of } \eta_a \text{ along } k, \text{ with projections } m \text{ and } g .}
+
+\figVIInineteenSquare}
+
+In \(\mathbf{Set}\), \(k\) sends each point where \((m, g)\) is defined
+to its value, and every other point to a point of \(\tilde{a}\) outside
+\(a\).
+
+Two partial arrows \((m, g)\) and \((m ∘ h, g ∘ h)\), with \(h\) an
+isomorphism, are classified by the same \(k\), and we count them as the
+same partial arrow. With this convention, arrows \(d → \tilde{a}\)
+correspond exactly to partial arrows from \(d\) to \(a\). A partial
+element of \(a\) is a partial arrow from 1 to \(a\), so the elements of
+\(\tilde{a}\) are the partial elements of \(a\).
+
+\nexttarget{it-\bookid-19.3}\statement{Theorem 19.3}{}{Goldblatt, §11.8}{In a topos, every object has a partial arrow classifier.}
+
+We do not prove this. Goldblatt, following Kock and Wraith, builds
+\(\tilde{a}\) inside the power object \(Ω^{a}\) as the object of
+``subsets of \(a\) with at most one element'', with \(η_{a}\) the
+singleton arrow \(a → Ω^{a}\).
+
+\nexttarget{it-\bookid-19.4}\statement{Proposition 19.4}{Partial arrows in Set}{}{In \(\mathbf{Set}\), let \(∗\) be a point not in \(A\). The inclusion
+\(η_{A}\;{:}\;A → A + \{∗\}\) is a partial arrow classifier for \(A\).}
+
+\head{Proof, step by step: partial arrows in Set (Proposition 19.4)}
+
+Let \(\tilde{a} = A + \{∗\}\) and let \(η_{A}\) be the inclusion of
+\(A\).
+
+\begin{steps}
+\step{From a partial function to a total one.}{\(∗\) records ``undefined''.}{Let \((m, g)\) be a partial arrow from \(D\) to \(A\); we may take \(m\)
+to be the inclusion of a subset \(D^{\prime} ⊆ D\) and
+\(g\;{:}\;D^{\prime} → A\). Define \(k\;{:}\;D → \tilde{a}\) by
+\(k(x) = g(x)\) for \(x ∈ D^{\prime}\) and \(k(x) = ∗\) for
+\(x ∉ D^{\prime}\).}
+\step{The square is a pullback.}{In \(\mathbf{Set}\) the pullback of an inclusion is the preimage, with
+the restricted map.}{The pullback of \(η_{A}\) along \(k\) is
+\(\{x ∈ D\;{:}\;k(x) ∈ A\} = D^{\prime}\), with the map
+\(x ↦ k(x) = g(x)\).}
+\step{\(k\) is the only such arrow.}{The pullback property fixes \(k^{\prime}\) on \(D^{\prime}\), and the
+only point outside \(A\) is \(∗\).}{Let \(k^{\prime}\;{:}\;D → \tilde{a}\) make the square a pullback. Then
+the preimage of \(A\) under \(k^{\prime}\) is \(D^{\prime}\) and
+\(k^{\prime}\) agrees with \(g\) on \(D^{\prime}\); every
+\(x ∉ D^{\prime}\) has \(k^{\prime}(x) ∉ A\), so \(k^{\prime}(x) = ∗\).
+Hence \(k^{\prime} = k\).}
+\step{Back again.}{This is step 2 read backwards; so arrows \(D → \tilde{a}\) and partial
+arrows from \(D\) to \(A\) correspond. ∎}{Every \(h\;{:}\;D → \tilde{a}\) comes from a partial arrow: the
+restriction of \(h\) to \(h^{-1}(A)\).}
+\end{steps}
+
+\nexttarget{it-\bookid-19.5}\statement{Proposition 19.5}{}{}{In every topos, true : \(1 → Ω\) is a partial arrow classifier for 1.}
+
+\emph{Proof.} In a partial arrow \((m, g)\) from \(d\) to 1, \(g\) is
+the unique arrow \(d^{\prime} → 1\); so a partial arrow into 1 is just a
+subobject \(m\) of \(d\). The condition of
+\xref{it-VII-19.2}{Definition 19.2} asks for exactly one
+\(k\;{:}\;d → Ω\) such that \(m\) is the pullback of true along \(k\).
+That is the \(Ω\)-axiom (\xref{sec-VII-2}{section 2}). ∎
+
+For \(A = 1\) we get \(\tilde{a} = 1 + 1 = 2 ≅ Ω\), with
+\(η = \operatorname{true}\): \xref{it-VII-19.5}{Proposition 19.5} in
+\(\mathbf{Set}\).
+
+\head{Is ``undefined'' just one more point?}
+
+\nexttarget{it-\bookid-19.6}\statement{Theorem 19.6}{}{Goldblatt, §11.8}{For an object \(a\) of a topos, let \(0_{a}\;{:}\;1 → \tilde{a}\) be the
+arrow that classifies the partial arrow \((0 ↣ 1, 0 → a)\), whose domain
+is empty.
+
+\figVIInineteenTriangle
+
+The following are equivalent:
+
+\nopagebreak
+
+(a) for every object \(a\), \([η_{a}, 0_{a}]\;{:}\;a + 1 → \tilde{a}\)
+is an isomorphism;
+
+(b) {[}true, false{]} : \(1 + 1 → Ω\) is an isomorphism;
+
+(c) \(ℰ\) is Boolean.}
+
+\head{Proof of Theorem 19.6}
+
+\begin{steps}
+\step{The choice of \(\tilde{a}\) does not matter.}{}{Partial arrow classifiers are unique up to a unique isomorphism that
+commutes with \(η\) (\xref{ex-VII-19.12}{exercise 19.12}), and (a) does
+not depend on the choice.}
+\step{(a) implies (b): the case \(a = 1\).}{}{For \(a = 1\) take \(\tilde{a} = Ω\) and \(η_{1} = \operatorname{true}\)
+(\xref{it-VII-19.5}{Proposition 19.5}). Then \(0_{1}\) is the arrow
+\(1 → Ω\) along which the pullback of true is \(0 ↣ 1\), that is false.
+So (a) for \(a = 1\) is (b), and (a) implies (b).}
+\step{(b) and (c).}{}{(b) and (c) are equivalent by \xref{it-VII-11.4}{Theorem 11.4}.}
+\step{In every topos, \(0_{a}\) is the pseudo-complement of \(η_{a}\).}{}{For (c) implies (a), we first show that in every topos \(0_{a}\) is
+\({−}η_{a}\), the largest subobject of \(\tilde{a}\) disjoint from
+\(η_{a}\) (\xref{it-VII-10.10}{Theorem 10.10}). It is disjoint from
+\(η_{a}\) by its definition.
+
+Let \(h\;{:}\;d ↣ \tilde{a}\) be disjoint from \(η_{a}\). Then \(h\)
+classifies the partial arrow \((0 ↣ d, 0 → a)\). So does
+\(0_{a} ∘ {!}_{d}\), because the pullback of \(0 ↣ 1\) along \({!}_{d}\)
+is 0 (\xref{it-VII-1.7}{Theorem 1.7}). So \(h = 0_{a} ∘ {!}_{d}\), that
+is \(h ⊆ 0_{a}\).}
+\step{(c) implies (a).}{}{If \(ℰ\) is Boolean, then \(η_{a} ∪ 0_{a} ≃ 1_{\tilde{a}}\), so
+\(η_{a}\) and \(0_{a}\) are disjoint monics whose union is everything,
+and \([η_{a}, 0_{a}]\) is an isomorphism
+(\xref{ex-VII-10.12}{exercise 10.12}). ∎}
+\end{steps}
+
+So \(\tilde{a} ≅ a + 1\) for every \(a\) only in a Boolean topos. In
+\(\mathbf{Bn}(I)\), which is Boolean, \(\tilde{a}\) is the bundle
+\(a + 1\) (\xref{ex-VII-19.11}{exercise 19.11}).
+
+\figVIInineteenThird
+
+\head{\(Ω\)-sets: equality with degrees}
+
+\(Ω\)-sets push this into set theory with truth values. An element \(x\)
+can exist to the degree \(E(x)\), and \(x\) and \(y\) can be equal to
+the degree \([x ≈ y]\), measured in a complete Heyting algebra such as
+the open sets of a space.
+
+Recall that a \emph{complete Heyting algebra} is a Heyting algebra in
+which every family has a join and a meet
+(\xref{it-VI-11.11}{Book VI, Definition 11.11}); these are exactly the
+frames of \xref{it-IV-11.3}{Book IV, Definition 11.3}. Following
+Goldblatt, we call a complete Heyting algebra \(Ω\), because it plays
+the part of the truth values, and write \(⊤\) and \(⊥\) for its top and
+bottom.
+
+\nexttarget{it-\bookid-19.7}\statement{Definition 19.7}{\(Ω\)-set}{Goldblatt, §11.9}{Let \(Ω\) be a complete Heyting algebra. An \emph{\(Ω\)-set} is a set
+\(A\) together with a function \(A × A → Ω\), \((x, y) ↦ [x ≈ y]\), the
+\emph{degree of equality}, such that for all \(x\), \(y\), \(z ∈ A\):
+
+\nopagebreak
+
+\display{[x \approx y] = [y \approx x] \qquad [x \approx y] \wedge [y \approx z] \le [x \approx z]}}
+
+The \emph{extent} of \(x\) is \(E(x) = [x ≈ x]\), the degree to which
+\(x\) exists. The \emph{degree of equivalence} is
+\([x ≡ y] = (E(x) ∨ E(y)) ⇒ [x ≈ y]\).
+
+There is no axiom \([x ≈ x] = ⊤\): an element may exist only partly. Two
+examples.
+
+(1) The local sections of a bundle \(p\;{:}\;A → I\), over arbitrary
+subsets of \(I\), form a \(𝒫(I)\)-set with
+\([s ≈ t] = \{i ∈ \operatorname{dom}s ∩ \operatorname{dom}t\;{:}\;s(i) = t(i)\}\)
+and \(E(s) = \operatorname{dom}s\) (\xref{ex-VII-19.4}{exercise 19.4}).
+
+(2) \(Ω\) itself is an \(Ω\)-set with \([p ≈ q] = (p ⇒ q) ∧ (q ⇒ p)\)
+(\xref{ex-VII-19.13}{exercise 19.13}).
+
+\nexttarget{it-\bookid-19.8}\statement{Theorem 19.8}{Higgs; Fourman and Scott}{Goldblatt, §11.9 and §14.7}{With suitable arrows (\(Ω\)-valued functional relations), the \(Ω\)-sets
+form a topos, and this topos is equivalent to the topos of sheaves on
+\(Ω\).}
+
+We do not prove this; \xref{sec-VII-26}{section 26} studies the sheaves
+on \(Ω\) as ``complete'' \(Ω\)-sets.
+
+\head{Equality implies existence}
+
+Equality needs existence: you cannot be equal to something where you do
+not exist (\xref{it-VII-19.9}{Proposition 19.9}). Equivalence \(≡\) is
+weaker: two things are equivalent wherever, \emph{if} one of them
+exists, they are equal; two things that exist nowhere are fully
+equivalent (\xref{ex-VII-19.2}{exercise 19.2}).
+
+\nexttarget{it-\bookid-19.9}\statement{Proposition 19.9}{Equality implies existence}{}{(Goldblatt, §11.9.) In an \(Ω\)-set, for all \(x\) and \(y\),
+
+\display{[x \approx y] \le E(x) \wedge E(y)}}
+
+\emph{Proof.} By symmetry and transitivity,
+\([x ≈ y] = [x ≈ y] ∧ [y ≈ x] ≤ [x ≈ x] = E(x)\). In the same way
+\([x ≈ y] = [y ≈ x] ∧ [x ≈ y] ≤ [y ≈ y] = E(y)\). So \([x ≈ y]\) is
+below both, hence below their meet. ∎
+
+\head{Example: continuous partial functions}
+
+Let \(Ω = 𝒪(ℝ)\), the frame of open subsets of \(ℝ\)
+(\xref{sec-IV-11}{Book IV, section 11}). Let \(A\) be the set of all
+continuous functions \(f\;{:}\;V → ℝ\) defined on some open
+\(V = \operatorname{dom}f\), and put
+
+\display{[f \approx g] = \text{the interior of } \{\, i \in \operatorname{dom} f \cap \operatorname{dom} g : f(i) = g(i) \,\}}
+
+The interior is needed because the set where two continuous functions
+agree need not be open, and truth values must be open sets.
+
+\emph{It is an \(Ω\)-set.} Symmetry is clear. If \(i\) lies in the set
+where \(f\) and \(g\) agree and in the set where \(g\) and \(h\) agree,
+then \(f(i) = g(i) = h(i)\). So the intersection of the two agreement
+sets lies in the agreement set of \(f\) and \(h\), and taking interiors
+(which preserves \(∩\) and \(⊆\)) gives \([f ≈ g] ∧ [g ≈ h] ≤ [f ≈ h]\).
+
+\emph{Extent.} \(E(f)\) is the interior of \(\operatorname{dom}f\),
+which is \(\operatorname{dom}f\) because \(\operatorname{dom}f\) is
+open: \(f\) exists exactly where it is defined
+(\xref{ex-VII-19.7}{exercise 19.7}).
+
+\emph{A computation.} Take \(f(x) = x\) and \(g(x) = | x|\) on \(ℝ\).
+They agree on \([0, ∞)\), whose interior is \((0, ∞)\). So
+\([f ≈ g] = (0, ∞)\): the two functions are equal to the extent
+\((0, ∞)\), and not at 0, although \(f(0) = g(0)\). Both functions exist
+on all of \(ℝ\), so
+\([f ≡ g] = (ℝ ∨ ℝ) ⇒ (0, ∞) = ℝ ⇒ (0, ∞) = (0, ∞)\).
+
+\figVIInineteenAgree
+
+This \(Ω\)-set is the sheaf \(V ↦ C(V)\) of continuous real functions
+(\xref{it-IV-12.15}{Book IV, Corollary 12.15}) seen as an \(Ω\)-set;
+\xref{sec-VII-26}{section 26} makes the passage between sheaves and
+\(Ω\)-sets precise.
+
+\head{Higher-order logic}
+
+(Goldblatt, §11.10.) A higher-order language has several \emph{types}:
+types of individuals, a type of truth values, and for each type \(A\) a
+\emph{power type} \(P(A)\) whose variables \(X\) range over ``subsets''
+of \(A\), with \(x ∈ X\) as an atomic formula. In a topos, interpret
+
+\begin{itemize}
+\tightlist
+\item
+  each type of individuals as an object \(a\) with an element (as in
+  \xref{sec-VII-17}{section 17}; without one, the logic must be weakened
+  as in free logic),
+\item
+  the type of truth values as \(Ω\),
+\item
+  the type \(P(A)\) as the power object \(Ω^{a}\), and
+\item
+  \(∈\) by the evaluation arrow ev : \(Ω^{a} × a → Ω\).
+\end{itemize}
+
+Every topos is then a model of \emph{intuitionistic} higher-order logic,
+and the \emph{comprehension scheme}
+
+\display{\exists X\, \forall x\, (x \in X \Longleftrightarrow \varphi(x))}
+
+holds, where \(φ ⟺ ψ\) abbreviates \((φ ⊃ ψ) ∧ (ψ ⊃ φ)\) and \(X\) is
+not free in \(φ\) (\xref{ex-VII-19.14}{exercise 19.14}).
+
+Conversely, for a consistent higher-order theory \(Γ\) one can build a
+topos in which \(Γ\) has a model, so toposes and higher-order
+intuitionistic theories are two sides of one subject.
+
+Goldblatt also interprets \emph{definite descriptions} ``the unique
+\(v\) such that \(φ(v)\)'' as partial elements, using the partial arrow
+classifier. We only state these facts; Goldblatt reports them from work
+of Fourman, Boileau and others.
+
+\head{In practice: optional values in programming}
+
+Many programming languages have an \emph{option type}: Haskell's
+\texttt{Maybe\ a} has the values \texttt{Nothing} and \texttt{Just\ x}
+for \(x\) of type \(a\), and Rust's \texttt{Option} is the same idea. A
+partial function from \(d\) to \(a\) is programmed as a total function
+from \(d\) to the option type: \texttt{Nothing} means ``undefined
+here''. This is \xref{it-VII-19.4}{Proposition 19.4}, with
+\texttt{Nothing} as the point \(∗\) and \texttt{Just} as \(η_{a}\).
+
+\begin{mistakes}
+\mistake{Assuming \(E(x) = [x ≈ x] = ⊤\) in an \(Ω\)-set.}{The axioms do not ask this; an element may exist only to a degree, as a
+partial function exists only on its domain.}
+\mistake{Confusing equality with equivalence.}{\([x ≈ y] ≤ E(x) ∧ E(y)\), so equality needs existence; \([x ≡ y] = ⊤\)
+whenever neither exists.}
+\mistake{Thinking \(\tilde{a} ≅ a + 1\) in every topos.}{\([η_{a}, 0_{a}]\;{:}\;a + 1 → \tilde{a}\) is an isomorphism for every
+\(a\) exactly when the topos is Boolean
+(\xref{it-VII-19.6}{Theorem 19.6}).}
+\mistake{Thinking that an object with no element \(1 → a\) is initial.}{It may still have many partial elements, and need not be initial
+(\xref{ex-VII-19.9}{exercise 19.9}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VII-20}{Section 20} uses partial elements to define
+\emph{weakly extensional} toposes, in which arrows are told apart by
+partial elements. \xref{sec-VII-26}{Section 26} shows that the sheaves
+on a complete Heyting algebra \(Ω\) are the same as the \emph{complete}
+\(Ω\)-sets, and so gives \xref{it-VII-19.8}{Theorem 19.8} a concrete
+meaning. When \(Ω\) is a complete Boolean algebra, \(Ω\)-valued sets
+lead to the Boolean-valued models of set theory, a second form of the
+forcing of \xref{sec-VI-12}{Book VI, section 12}. The internal language
+of a topos, which makes the higher-order logic above precise, is the
+subject of Mac Lane and Moerdijk, chapter VI.
+
+\takeaway{Objects of a topos have partial elements, whose extents are truth
+values; partial arrows into \(a\) are classified by \(\tilde{a}\), which
+is \(a + 1\) for every \(a\) only in Boolean toposes. \(Ω\)-sets measure
+existence and equality by truth values in a complete Heyting algebra,
+and every topos interprets intuitionistic higher-order logic, with power
+objects for the power types.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-19.1}{19.1},
+\xref{ex-\bookid-19.3}{19.3}, \xref{ex-\bookid-19.9}{19.9},
+\xref{ex-\bookid-19.10}{19.10}, \xref{ex-\bookid-19.13}{19.13}.
+
+\exercise{19.1}{}{}{Let \(D\) have \(m\) elements and \(A\) have \(n\) elements. Use
+\xref{it-VII-19.4}{Proposition 19.4} to count the partial functions from
+\(D\) to \(A\), and check your count for \(m = 2\), \(n = 1\) by listing
+them.}
+\exercise{19.2}{}{}{In an \(Ω\)-set, show that \([x ≡ y] = ⊤\) whenever \(E(x) = E(y) = ⊥\).}
+\exercise{19.3}{}{}{Let \(I = \{1, 2, 3\}\), \(A = \{a_{1}, b_{1}, a_{2}, a_{3}\}\) and
+\(p\;{:}\;A → I\) with \(p(a_{1}) = p(b_{1}) = 1\), \(p(a_{2}) = 2\),
+\(p(a_{3}) = 3\). Let \(s\) be the local section over \(\{1, 2\}\) with
+\(s(1) = a_{1}\), \(s(2) = a_{2}\), and \(t\) the section over \(I\)
+with \(t(1) = b_{1}\), \(t(2) = a_{2}\), \(t(3) = a_{3}\). Compute
+\([s ≈ t]\), \(E(s)\) and \(E(t)\) in the \(𝒫(I)\)-set of local
+sections.}
+\exercise{19.4}{}{}{Show that the local sections of a bundle \(p\;{:}\;A → I\), with
+\([s ≈ t] = \{i ∈ \operatorname{dom}s ∩ \operatorname{dom}t\;{:}\;s(i) = t(i)\}\),
+form a \(𝒫(I)\)-set, and that \(E(s) = \operatorname{dom}s\).}
+\exercise{19.5}{}{}{In the Example, compute \([f ≈ g]\) for \(f(x) = x\) and
+\(g(x) = x^{2}\) on \(ℝ\).}
+\exercise{19.6}{}{}{In a topos, show that a partial element \((u, x)\) of \(a\) has extent
+true if and only if \(u\) is an isomorphism, and that in this case
+\(x ∘ u^{-1}\) is an element of \(a\).}
+\exercise{19.7}{}{}{In the Example, show that \(E(f) = \operatorname{dom}f\).}
+\exercise{19.8}{}{}{Show that every set \(A\) becomes an \(Ω\)-set with \([x ≈ y] = ⊤\) if
+\(x = y\) and \([x ≈ y] = ⊥\) otherwise, and compute \(E(x)\).}
+\exercise{19.9}{◆}{}{In \(\mathbf{Bn}(I)\) with \(I = \{0, 1\}\), let \(A = \{a, b\}\) and
+\(p(a) = p(b) = 0\). Show that the bundle \((A, p)\) is not initial and
+has no element \(1 → (A, p)\), and list its partial elements with their
+extents.}
+\exercise{19.10}{◆}{}{Let \(Ω = \{⊥, ⊤\}\) be the two-element Boolean algebra. Show that an
+\(Ω\)-set is the same as a set \(A\) with a symmetric and transitive
+relation \(∼\), and that the elements with \(E(x) = ⊤\), taken modulo
+\(∼\), form an ordinary set.}
+\exercise{19.11}{◆}{}{Let \(p\;{:}\;A → I\) be a bundle. Show that the bundle
+\(q\;{:}\;A + I → I\), equal to \(p\) on \(A\) and to the identity on
+\(I\), with \(η\) the inclusion of \(A\), is a partial arrow classifier
+for \((A, p)\) in \(\mathbf{Bn}(I)\).}
+\exercise{19.12}{◆}{}{Let \(η\;{:}\;a ↣ \tilde{a}\) and
+\(η^{\prime}\;{:}\;a ↣ \tilde{a}^{\prime}\) be two partial arrow
+classifiers for \(a\). Show that there is exactly one isomorphism
+\(k\;{:}\;\tilde{a}^{\prime} → \tilde{a}\) with \(k ∘ η^{\prime} = η\).}
+\exercise{19.13}{◆}{}{Let \(Ω\) be a complete Heyting algebra and put
+\([p ≈ q] = (p ⇒ q) ∧ (q ⇒ p)\) for \(p\), \(q ∈ Ω\). Show that this
+makes \(Ω\) an \(Ω\)-set, and compute \(E(p)\), \([p ≈ ⊤]\) and
+\([p ≈ ⊥]\) (cf. Goldblatt, §11.9).}
+\exercise{19.14}{◆}{}{Let \(φ(x)\) be a formula with one free variable \(x\) of type \(A\),
+interpreted in a topos as \(⟦φ⟧\;{:}\;a → Ω\). Find an element
+\(X\;{:}\;1 → Ω^{a}\) with
+\({\operatorname{ev}} ∘ ⟨X ∘ {!}_{a}, 1_{a}⟩ = ⟦φ⟧\), and explain why
+the comprehension instance \(∃X\,∀x\,(x ∈ X ⟺ φ(x))\) is then true.}
+\exercise{19.15}{★}{}{In an \(Ω\)-set, show that \([x ≈ y] = [x ≡ y] ∧ E(x) ∧ E(y)\).}
+
+\hinthead
+
+\hint{19.9}{An element of \((A, p)\) is a section over all of \(I\). A subobject of
+the terminal bundle is a subset of \(I\).}
+\hint{19.10}{Translate the two axioms for a relation that only takes the values \(⊥\)
+and \(⊤\); then use \xref{it-VII-19.9}{Proposition 19.9}.}
+\hint{19.11}{Send each point of the domain that lies outside the given sub-bundle to
+the new point over the same point of \(I\).}
+\hint{19.12}{Classify the partial arrow \((η^{\prime}, 1_{a})\) in \(\tilde{a}\), and
+the partial arrow \((η, 1_{a})\) in \(\tilde{a}^{\prime}\); then use
+uniqueness twice.}
+\hint{19.13}{For transitivity, show \((p ⇒ q) ∧ (q ⇒ r) ≤ (p ⇒ r)\) using
+\(c ≤ (a ⇒ b)\) if and only if \(c ∧ a ≤ b\).}
+\hint{19.14}{Take for \(X\) the name of \(⟦φ⟧\), the exponential adjoint of
+\(⟦φ⟧ ∘ \operatorname{pr}_{2}\;{:}\;1 × a → Ω\).}
+\hint{19.15}{For ``\(≤\)'' use \(b ≤ (c ⇒ b)\); for ``\(≥\)'' use \((c ⇒ q) ∧ c ≤ q\)
+with \(c = E(x) ∨ E(y)\).}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  For a classical model viewed as a model in \(\mathbf{Set}\), the topos
+  interpretation of \(∀v_{2}\,φ\) through \(∀_{A}\) agrees with Tarski's
+  clause, and \(∃_{A}\) is the character of the image of the membership
+  relation under the first projection (\xref{sec-VII-17}{section 17}).
+\item
+  Detachment preserves validity in every topos
+  (\xref{it-VII-18.7}{Theorem 18.7}).
+\item
+  A topos that validates \(φ ∨ {∼}φ\) for every formula \(φ\), open
+  formulas included, is Boolean (\xref{it-VII-18.6}{Theorem 18.6}).
+\item
+  \(A → A + \{∗\}\) is a partial arrow classifier in \(\mathbf{Set}\),
+  and true : \(1 → Ω\) is a partial arrow classifier for 1 in every
+  topos (\xref{it-VII-19.4}{Propositions 19.4} and
+  \xref{it-VII-19.5}{19.5}).
+\item
+  In an \(Ω\)-set, equality implies existence, and
+  \([x ≈ y] = [x ≡ y] ∧ E(x) ∧ E(y)\)
+  (\xref{it-VII-19.9}{Proposition 19.9} and
+  \xref{ex-VII-19.15}{exercise 19.15}).
+\end{enumerate}}

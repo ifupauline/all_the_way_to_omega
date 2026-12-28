@@ -1,0 +1,59 @@
+% Section V.7
+\newcommand{\figVsevenIdea}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+% an element is a map from 1
+\draw[blob] (0,0) ellipse (.5 and .5); \draw[blob] (2.9,0) ellipse (1.05 and 1.15);
+\node[above] at (0,1.2) {$1$}; \node[above] at (2.9,1.2) {$A$};
+\node[hot,label=below:$\star$] (s) at (0,.1) {}; \node[hot,label=below:$a$] (a) at (2.7,.1) {};
+\node[pt] at (3.3,.65) {}; \node[pt] at (3.45,-.35) {}; \node[pt] at (2.55,-.75) {}; \node[pt] at (2.45,.75) {};
+\draw[go] (s) -- (a);
+% a subset is a map into 2
+\begin{scope}[xshift=6.6cm]
+\draw[blob] (0,0) ellipse (1.35 and 1.15);
+\begin{scope}\clip (0,0) ellipse (1.35 and 1.15); \fill[ac!14] (-1.5,.05) rectangle (1.5,1.3); \draw[ac!60,line width=.6pt] (-1.5,.05) -- (1.5,.05);\end{scope}
+\draw[gr!60,line width=.6pt] (0,0) ellipse (1.35 and 1.15);
+\draw[blob] (3.6,0) ellipse (.95 and .9);
+\node[above] at (0,1.2) {$A$}; \node[above] at (3.6,1.2) {$2$}; \node at (-.8,.4) {$U$};
+\node[hot] (u1) at (-.1,.8) {}; \node[hot] (u2) at (.5,.4) {}; \node[pt] (v1) at (.45,-.35) {}; \node[pt] (v2) at (-.2,-.75) {};
+\node[hot,label={[font=\small]right:true}] (t) at (3.1,.35) {}; \node[pt,label={[font=\small]right:false}] (f) at (3.1,-.35) {};
+\draw[go] (u1) to[bend left=8] (t); \draw[go] (u2) -- (t); \draw[act,dashed] (v1) -- (f); \draw[act,dashed] (v2) to[bend right=8] (f);
+\end{scope}
+\end{tikzpicture}}{\lab{A set, seen from outside.} Left: a map $1 \to A$ points at one element. Right: a map $A \to 2$ separates a subset $U$ (sent to true) from the rest (sent to false).}}
+\newcommand{\figVsevenProdSum}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=2.4em,row sep=2.8em]
+ \& C \arrow[dl, "f"'] \arrow[d, dashed, "h"] \arrow[dr, "g"] \& \\ A \& A \times B \arrow[l, "p_1"] \arrow[r, "p_2"'] \& B
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,column sep=2.4em,row sep=2.8em]
+A \arrow[r, "i"] \arrow[dr, "f"'] \& A + B \arrow[d, dashed, "h"] \& B \arrow[l, "j"'] \arrow[dl, "g"] \\ \& C \&
+\end{tikzcd}}{\lab{Two mirror images.} Into a product, out of a sum: in each case the dashed map $h$ exists, and is the only one, because of $f$ and $g$.}}
+\newcommand{\figVsevenChi}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4.2em,row sep=2.8em]
+\mathcal{P}(A) \arrow[r, "f^{-1}"] \arrow[d, "\chi"'] \& \mathcal{P}(A') \arrow[d, "\chi"] \\ \mathbf{Set}(A, 2) \arrow[r, "{-}\,\circ\, f"'] \& \mathbf{Set}(A', 2)
+\end{tikzcd}\hspace{2em}\begin{tikzcd}[ampersand replacement=\&,column sep=2.6em,row sep=2.8em]
+U \arrow[r, mapsto] \arrow[d, mapsto] \& f^{-1}(U) \arrow[d, mapsto] \\ \chi_U \arrow[r, mapsto] \& \chi_U \circ f
+\end{tikzcd}}}
+\newcommand{\figVsevenEqualiser}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.4em,row sep=2.6em]
+E \arrow[r, "e"] \& A \arrow[r, shift left, "f"] \arrow[r, shift right, "g"'] \& B \\ C \arrow[u, dashed, "\bar h"] \arrow[ur, "h"'] \& \&
+\end{tikzcd}}{\lab{Where two maps agree.} A map $h$ into $A$ that does not feel the difference between $f$ and $g$ is a map into $E$.}}
+\newcommand{\figVsevenRecursion}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=2.8em,row sep=1.9em]
+\mathbb{N}\,: \arrow[d, dashed, "u"'] \&[-1.7em] 0 \arrow[r, mapsto, "s"] \arrow[d, dashed, mapsto] \& 1 \arrow[r, mapsto, "s"] \arrow[d, dashed, mapsto] \& 2 \arrow[r, mapsto, "s"] \arrow[d, dashed, mapsto] \& 3 \arrow[r, mapsto, "s"] \arrow[d, dashed, mapsto] \& \cdots \\
+X\,: \& x_0 \arrow[r, mapsto, "f"'] \& f(x_0) \arrow[r, mapsto, "f"'] \& f(f(x_0)) \arrow[r, mapsto, "f"'] \& f(f(f(x_0))) \arrow[r, mapsto, "f"'] \& \cdots
+\end{tikzcd}}{\lab{Walk along both rows.} $0 \mapsto x_0$ is given; each square ($u \circ s = f \circ u$) forces the next value.}}
+\newcommand{\figVsevenSection}{\drawing{\begin{tikzpicture}[x=1cm,y=.86cm]
+\draw[blob] (0,1.9) ellipse (2.5 and 1.05); \draw[blob] (0,-.35) ellipse (2.5 and .42);
+\node[right] at (2.55,1.9) {$A$}; \node[right] at (2.55,-.35) {$B$};
+\node[pt] (p) at (-1.4,-.35) {}; \node[pt] (q) at (0,-.35) {}; \node[pt] (r) at (1.4,-.35) {};
+\foreach \x/\y in {-1.4/2.3,-1.4/1.9,0/2.6,0/1.8,0/1.4,1.4/1.5} \node[pt] at (\x,\y) {};
+\node[hot] (a1) at (-1.4,1.5) {}; \node[hot] (a2) at (0,2.2) {}; \node[hot] (a3) at (1.4,2.1) {};
+\draw[thinline,dashed] (-1.4,1.9) ellipse (.3 and .62); \draw[thinline,dashed] (0,2) ellipse (.3 and .82); \draw[thinline,dashed] (1.4,1.8) ellipse (.3 and .52);
+\draw[act] (-3.05,1.55) -- node[left,text=black] {$f$} (-3.05,-.2);
+\draw[go,dashed] (p) to[bend left=12] (a1); \draw[go,dashed] (q) to[bend right=24] (a2); \draw[go,dashed] (r) to[bend right=24] node[right,text=black,pos=.3] {$i$} (a3);
+\end{tikzpicture}}{\lab{A section chooses.} Above each point of $B$, it picks one of the points that $f$ sends there.}}
+\newcommand{\figVsevenQuotient}{\drawing{\begin{tikzpicture}[x=1cm,y=.86cm]
+\draw[blob,rounded corners=9pt] (-2.1,1.5) rectangle (2.1,3);
+\draw[gr!60,line width=.6pt] (-.75,1.5) -- (-.75,3) (.65,1.5) -- (.65,3);
+\foreach \x/\y in {-1.6/2.6,-1.2/2.05,-1.65/1.8,-.3/2.55,.2/1.95,1.1/2.6,1.6/2.3,1.2/1.85} \node[pt] at (\x,\y) {};
+\draw[blob,rounded corners=9pt] (-2.1,-.35) rectangle (2.1,.35);
+\node[hot] at (-1.42,0) {}; \node[hot] at (-.05,0) {}; \node[hot] at (1.37,0) {};
+\node[left] at (-2.2,2.25) {$A$}; \node[left] at (-2.2,0) {$A/{\sim}$};
+\draw[act] (-1.42,1.42) -- (-1.42,.12); \draw[act] (-.05,1.42) -- node[right,text=black,pos=.45] {$\pi$} (-.05,.12); \draw[act] (1.37,1.42) -- (1.37,.12);
+\draw[blob] (5.6,1.15) ellipse (.95 and 1.05); \node[right] at (6.6,1.15) {$X$};
+\node[pt] at (5.4,1.65) {}; \node[pt] at (5.85,1.15) {}; \node[pt] at (5.35,.65) {};
+\draw[go] (2.2,2.25) -- node[above,text=black] {$g$} (4.72,1.55); \draw[go,dashed] (2.2,0) -- node[below,text=black] {$\bar g$} (4.72,.75);
+\end{tikzpicture}}{\lab{Collapse first, map afterwards.} If $g$ is constant on each class, it passes through $A/{\sim}$.}}

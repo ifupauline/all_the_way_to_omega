@@ -1,0 +1,80 @@
+\answerhead{sec-\bookid-18}{18}{Equivalence relations}
+
+\answer{18.1}{}{(a) reflexive, transitive, not symmetric.
+
+(b) reflexive, transitive, not symmetric.
+
+(c) symmetric only: \(1 ≠ 1\) is false, and \(1 ≠ 2\), \(2 ≠ 1\) do not
+give \(1 ≠ 1\).
+
+(d) all three: an equivalence relation.}
+\answer{18.2}{}{\(n \mid 0 = a − a\). If \(n \mid a − b\), then \(n \mid b − a\). If
+\(n \mid a − b\) and \(n \mid b − c\), then
+\(n \mid (a − b) + (b − c) = a − c\). ∎}
+\answer{18.3}{}{From \(ad = bc\) and \(cf = de\): \(adf = bcf = bde\), so
+\(d(af - be) = 0\). Since \(d ≠ 0\), \(af = be\), that is \((a, b)\)
+\textasciitilde{} \((e, f)\). ∎}
+\answer{18.4}{}{Reflexive only: \(x\) \textasciitilde{} \(y\) when \(y − x\) is 0 or 1
+(0 \textasciitilde{} 1 but not 1 \textasciitilde{} 0; 0
+\textasciitilde{} 1 and 1 \textasciitilde{} 2 but not 0
+\textasciitilde{} 2). Symmetric only: \(≠\). Transitive only: \(<\).}
+\answer{18.5}{}{The class of a point is the circle centred at the origin passing through
+it; the origin is a class on its own.}
+\answer{18.6}{}{Yes: \(0 ∈ ℤ\); \(x − y ∈ ℤ\) gives \(y − x ∈ ℤ\); sums of integers are
+integers. The class of \(x\) is \(\{\ldots, x − 1, x, x + 1, \ldots\}\),
+with exactly one representative in {[}0, 1). The quotient is {[}0, 1{]}
+with 0 glued to 1: a circle.}
+\answer{18.7}{}{It assumes \(a\) is related to some \(b\). If \(a\) is related to
+nothing, nothing forces \(a\,R\,a\). Example: on \(\{1, 2\}\),
+\(R = \{(1, 1)\}\) is symmetric and transitive, but \(2\,R\,2\) fails.}
+\answer{18.8}{}{5, one per partition: \(\{1, 2, 3\}\); \(\{1\}\), \(\{2\}\), \(\{3\}\);
+\(\{1, 2\}\), \(\{3\}\); \(\{1, 3\}\), \(\{2\}\); \(\{2, 3\}\),
+\(\{1\}\).}
+\answer{18.9}{}{\(f\) is not: {[}0{]} \(=\) {[}8{]} in \(ℤ_{8}\), but the rule gives
+{[}0{]} and {[}16{]} \(=\) {[}4{]} in \(ℤ_{6}\). \(g\) is: if
+\(x ≡ x^{\prime}\) (mod 6), then \(6 \mid x − x^{\prime}\), so
+\(3 \mid x − x^{\prime}\) and {[}\(x\){]} \(=\) {[}\(x^{\prime}\){]} in
+\(ℤ_{3}\). It works because 3 divides 6.}
+\answer{18.10}{}{If {[}\(a\){]} \(=\) {[}\(a^{\prime}\){]} and {[}\(b\){]} \(=\)
+{[}\(b^{\prime}\){]}, then \(n \mid a − a^{\prime}\) and
+\(n \mid b − b^{\prime}\), so
+\(n \mid (a + b) − (a^{\prime} + b^{\prime})\), so {[}\(a + b\){]} \(=\)
+{[}\(a^{\prime} + b^{\prime}\){]}. The sum does not depend on the
+representatives. ∎}
+\answer{18.11}{}{Every \(a\) lies in exactly one part; call it \(S(a)\). Then \(a\)
+\textasciitilde{} \(b\) means \(S(a) = S(b)\), and reflexivity, symmetry
+and transitivity follow from the same properties of equality. The class
+of \(a\) is \(\{x\;{:}\;S(x) = S(a)\}\). If \(x ∈ S(a)\), then \(S(a)\)
+is a part containing \(x\), so \(S(x) = S(a)\); and if \(S(x) = S(a)\),
+then \(x ∈ S(x) = S(a)\). So \([a] = S(a)\). Every part is non-empty, so
+it is \(S(a)\) for any \(a\) in it, and the classes are exactly the
+parts. ∎}
+\answer{18.12}{Test reflexivity: \(x\) \textasciitilde{} \(x\) means \(3 \mid 3x\),
+always true. That suggests working modulo 3, where \(2 ≡ {−}1\).}{\(x + 2y = (x − y) + 3y\), so \(3 \mid x + 2y\) if and only if
+\(3 \mid x − y\) (\xref{it-I-14.2}{Proposition 14.2}). So
+\textasciitilde{} is congruence modulo 3, an equivalence relation
+(\xref{ex-I-18.2}{exercise 18.2}), with the three classes {[}0{]},
+{[}1{]}, {[}2{]} of the example in this section. ∎}
+\answer{18.13}{}{No. {[}1{]} \(=\) {[}4{]} in \(ℤ_{3}\), but \(1^{2} = 1\) and
+\(4^{2} = 16 ≡ 7\) (mod 9), so the rule gives {[}1{]} and {[}7{]}, which
+differ in \(ℤ_{9}\).}
+\answer{18.14}{}{If \(x ≡ x^{\prime}\) (mod \(n\)), then \(x^{2} ≡ x^{\prime 2}\) and
+\(x^{2} + x ≡ x^{\prime 2} + x^{\prime}\) (mod \(n\)) by
+\xref{it-I-16.3}{Theorem 16.3}. So {[}\(x^{2} + x\){]} \(=\)
+{[}\(x^{\prime 2} + x^{\prime}\){]}. ∎}
+\answer{18.15}{In \(ℤ_{6}\), look at the rows of the multiplication table. The row of 5
+contains every element once; the row of 2 repeats values. The inverse of
+\(a\) undoes multiplication by \(a\).}{Well defined: if {[}\(a\){]} \(=\) {[}\(a^{\prime}\){]} and {[}\(b\){]}
+\(=\) {[}\(b^{\prime}\){]}, then \(ab ≡ a^{\prime}b^{\prime}\)
+(\xref{it-I-16.3}{Theorem 16.3}), so \([ab] = [a'b']\). In particular
+\(F\)({[}\(x\){]}) \(=\) {[}\(a\){]}{[}\(x\){]} is well defined.
+
+If \(\operatorname{gcd}(a, n) = 1\), take \(b\) with \(ab ≡ 1\) (mod
+\(n\)) (\xref{it-I-16.5}{Theorem 16.5}), and let \(G([x]) = [bx]\); it
+is well defined by the same argument. Then \(G(F([x])) = [bax] = [x]\)
+and \(F(G([x])) = [abx] = [x]\), so \(G\) is an inverse of \(F\), and
+\(F\) is a bijection (\xref{it-I-17.3}{Theorem 17.3}).
+
+Conversely, if \(F\) is a bijection, it is surjective, so \([ax] = [1]\)
+for some \(x\). Then \(ax ≡ 1\) (mod \(n\)), and
+\(\operatorname{gcd}(a, n) = 1\) by \xref{it-I-16.5}{Theorem 16.5}. ∎}

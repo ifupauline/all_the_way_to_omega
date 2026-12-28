@@ -1,0 +1,35 @@
+% Section V.19 – Filtered colimits
+\newcommand{\figVnineteenMerge}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \c in {0,2.9,5.8,9.6} \draw[blob] (\c,0) ellipse (.8 and 1.5);
+\node[above] at (0,1.55) {$D(0)$}; \node[above] at (2.9,1.55) {$D(1)$}; \node[above] at (5.8,1.55) {$D(2)$}; \node[above] at (9.6,1.55) {$\operatorname{colim} D$};
+\node[hot,label={[label distance=-1pt]left:$x$}] (x0) at (.15,.9) {}; \node[hot,label={[label distance=-1pt]left:$y$}] (y0) at (.15,.25) {}; \node[pt,label={[label distance=-1pt]left:$z$}] (z0) at (.15,-.4) {};
+\node[hot] (x1) at (2.9,.8) {}; \node[hot] (y1) at (2.9,.35) {}; \node[pt] (z1) at (2.9,-.4) {}; \node[pt,label={[label distance=-1pt]left:$w$}] (w1) at (2.9,-1) {};
+\node[hot] (x2) at (5.8,.58) {}; \node[pt] (z2) at (5.8,-.4) {}; \node[pt] (w2) at (5.8,-1) {};
+\node[hot] (x3) at (9.6,.58) {}; \node[pt] (z3) at (9.6,-.4) {}; \node[pt] (w3) at (9.6,-1) {};
+\node[right] at (10.45,.58) {$[0,x]=[0,y]$}; \node[right] at (10.45,-.4) {$[0,z]$}; \node[right] at (10.45,-1) {$[1,w]$};
+\foreach \a/\b in {x0/x1,y0/y1,x1/x2,y1/x2} \draw[go,shorten >=1pt] (\a) -- (\b);
+\foreach \a/\b in {z0/z1,z1/z2,w1/w2} \draw[act,shorten >=1pt] (\a) -- (\b);
+\draw[go] (x2) -- (7.25,.58); \draw[act] (z2) -- (7.25,-.4); \draw[act] (w2) -- (7.25,-1);
+\foreach \y in {.58,-.4,-1} \node at (7.7,\y) {$\cdots$};
+\draw[go] (8.15,.58) -- (x3); \draw[act] (8.15,-.4) -- (z3); \draw[act] (8.15,-1) -- (w3);
+\end{tikzpicture}}{\lab{Equal later means equal at infinity.} The elements $x$ and $y$ are different at stages 0 and 1 and meet at stage 2, so they give one element of the colimit. The element $w$ appears only at stage 1.}}
+\newcommand{\figVnineteenConditions}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.4em,row sep=1.1em]
+i \arrow[dr, dashed] \& \\ \& k \\ j \arrow[ur, dashed] \&
+\end{tikzcd}\hspace{5.5em}\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=1.1em]
+\& \& \\ i \arrow[r, shift left=.55ex, "u"] \arrow[r, shift right=.55ex, "v"'] \& j \arrow[r, dashed, "w"] \& k \\ \& \&
+\end{tikzcd}}{\lab{Two ways to go further.} Left, condition (b): two places have a common later place. Right, condition (c): two parallel maps become equal after a further map $w$. The dashed maps are the ones that must exist.}}
+\newcommand{\figVnineteenCommon}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=2.6em,row sep=2.2em]
+i \arrow[dr, "u"'] \& \& j \arrow[dl, "v"] \arrow[dr, "v'"'] \& \& l \arrow[dl, "w"] \\
+\& k \arrow[dr, dashed, "a"'] \& \& k' \arrow[dl, dashed, "b"] \& \\
+\& \& m \arrow[r, dashed, "c"'] \& n \&
+\end{tikzcd}}}
+\newcommand{\figVnineteenBoth}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.2em,row sep=.9em]
+\& k \arrow[dr, dashed, "a"] \& \& \\ i \arrow[ur, "u"] \arrow[dr, "v"'] \& \& m \arrow[r, dashed, "c"] \& n \\ \& l \arrow[ur, dashed, "b"'] \& \&
+\end{tikzcd}}}
+\newcommand{\figVnineteenGerms}{\drawing{\begin{tikzpicture}[x=1.55cm,y=1.05cm]
+\fill[bg] (-1,-.32) rectangle (1,1.35); \draw[thinline,dashed] (-1,-.32) -- (-1,1.35) (1,-.32) -- (1,1.35);
+\draw[thinline,->] (-2.75,0) -- (2.85,0) node[right,text=black] {$t$};
+\draw[ac,line width=1.3pt] (-2.35,1.35) -- (-1,0) -- (1,0) -- (2.35,1.35) node[right,text=black] {$g(t)=\max(0,|t|-1)$};
+\draw[bl,line width=1.1pt,dash pattern=on 4pt off 3pt] (-2.55,0) -- (2.55,0); \node[below] at (2.2,-.05) {$0$};
+\node[pt] at (0,0) {}; \node[above] at (0,.05) {$x=0$}; \node[below] at (-1,-.32) {$-1$}; \node[below] at (1,-.32) {$1$}; \node[below] at (0,-.32) {$W$};
+\end{tikzpicture}}{\lab{Two functions, one germ.} The function $g$ (solid) and the function 0 (dashed) differ far away, but on the neighbourhood $W = (-1, 1)$ of 0 they are the same.}}

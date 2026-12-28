@@ -1,0 +1,510 @@
+\gdef\seclabel{Core}\sectionpage{9}{Truth arrows and topos semantics}{after Goldblatt, §6.1--6.7\par\lab{You need} \xref{sec-VII-2}{Sections 2} (characters), \xref{sec-VII-5}{5}
+(\(M\)-sets, for the example), \xref{sec-VII-7}{7} (images) and
+\xref{sec-VII-8}{8} (true and false, bivalent toposes);
+\xref{sec-VI-2}{Book VI, sections 2} to 4 (classical propositional
+logic) and \xref{sec-VI-11}{11} (Boolean and Heyting algebras)}
+
+\head{The question}
+
+In classical logic a sentence is true or false, and a tautology is true
+under every valuation. In a topos the truth values are the arrows
+\(1 → Ω\), and there may be more than two of them. What does it mean
+that a sentence is true in a topos, and which sentences are true in all
+of them?
+
+\head{The idea}
+
+The truth arrows give every topos its own propositional logic. A
+sentence is read as a truth value \(1 → Ω\), and it is valid if it comes
+out true whatever truth values the letters get. The truth arrows are not
+chosen by hand: each one is the character of the subobject that defines
+the corresponding truth function in \(\mathbf{Set}\), and the
+\(Ω\)-axiom transports that definition to any topos.
+
+Two things then happen. First, the classical values true and false sit
+inside every topos, and the truth arrows treat them classically
+(\xref{it-VII-9.9}{Theorem 9.9}). So whatever a non-degenerate topos
+validates is a classical tautology (\xref{it-VII-9.11}{Theorem 9.11}
+below): no such topos validates something that classical logic rejects.
+
+Second, a topos may have more truth values than true and false, and then
+some tautologies can fail, as excluded middle fails in
+\(\mathbf{Set}^{→}\) at the middle truth value. When there are only two
+truth values, the topos validates exactly the tautologies
+(\xref{it-VII-9.10}{Theorem 9.10}), whatever else is going on inside it.
+
+\figVIInineMiddle
+
+Book VI met the same idea with Heyting algebras
+(\xref{sec-VI-11}{Book VI, section 11}): replace \(\{0, 1\}\) by a
+richer algebra of truth values. Here the algebra is not given in
+advance; it comes from the topos. \xref{sec-VII-13}{Section 13} shows
+that it is always a Heyting algebra.
+
+\head{Classical logic in Goldblatt's notation}
+
+Book VI treated classical propositional logic in full: formulas and
+valuations (\xref{sec-VI-1}{Book VI, sections 1}--\xref{sec-VI-2}{2}),
+natural deduction (\xref{sec-VI-3}{Book VI, section 3}), soundness and
+completeness (\xref{it-VI-4.1}{Book VI, Theorems 4.1} and
+\xref{it-VI-4.9}{4.9}), and Boolean algebras
+(\xref{sec-VI-11}{Book VI, section 11}). We recall only Goldblatt's
+notation and his axiom system, which later sections use, and then turn
+to what is new: every topos has its own truth tables.
+
+\emph{Sentences.} Goldblatt's language PL has \emph{sentence letters}
+\(π_{0}\), \(π_{1}\), \(π_{2}\), \(\ldots\), the connectives \(∼\)
+(not), \(∧\) (and), \(∨\) (or), \(⊃\) (implies), and brackets. Every
+letter is a sentence, and if \(α\), \(β\) are sentences, so are ${∼}α$,
+\((α ∧ β)\), \((α ∨ β)\) and \((α ⊃ β)\).
+
+\emph{Notation.} Book VI writes \(p_{0}\), \(p_{1}\), \(\ldots\) for the
+letters, \(→\) for implication and \(¬φ\) for \(φ → ⊥\). In this Book we
+keep Goldblatt's \(∼\) and \(⊃\) for sentences, and we use \(¬\) and
+\(⇒\) for the truth arrows on \(Ω\) and for the operations of Heyting
+and Boolean algebras.
+
+\emph{Valuations.} A \emph{classical valuation} \(V\) assigns 0 or 1 to
+each letter and extends to all sentences by the truth tables; \(α\) is a
+\emph{tautology}, \(⊨ α\), if \(V(α) = 1\) for every \(V\). This is
+\xref{it-VI-2.4}{Book VI, Definition 2.4}, with ${∼}α$ read as \(α → ⊥\)
+and \(⊃\) as \(→\).
+
+\nexttarget{it-\bookid-9.1}\statement{Definition 9.1}{The system CL}{Goldblatt, §6.3}{The axioms of CL are all instances of the twelve schemes below, for
+arbitrary sentences \(α\), \(β\), \(γ\). Its only rule is
+\emph{detachment}: from \(α\) and \(α ⊃ β\), derive \(β\). A
+\emph{CL-theorem} is the last sentence of a finite sequence in which
+every sentence is an axiom or follows from two earlier ones by
+detachment; we write \(⊢_{\mathrm{CL}} α\).}
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}llll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} } & \leavevmode{\sffamily\bfseries\color{ac} Axiom} & \leavevmode{\sffamily\bfseries\color{ac} } & \leavevmode{\sffamily\bfseries\color{ac} Axiom} \\\midrule
+I & \(α ⊃ (α ∧ α)\) & VII & \(α ⊃ (α ∨ β)\) \\
+II & \((α ∧ β) ⊃ (β ∧ α)\) & VIII & \((α ∨ β) ⊃ (β ∨ α)\) \\
+III & \((α ⊃ β) ⊃ ((α ∧ γ) ⊃ (β ∧ γ))\) & IX & \(((α ⊃ γ) ∧ (β ⊃ γ)) ⊃ ((α ∨ β) ⊃ γ)\) \\
+IV & \(((α ⊃ β) ∧ (β ⊃ γ)) ⊃ (α ⊃ γ)\) & X & ${∼}α ⊃ (α ⊃ β)$ \\
+V & \(β ⊃ (α ⊃ β)\) & XI & $((α ⊃ β) ∧ (α ⊃ {∼}β)) ⊃ {∼}α$ \\
+VI & \((α ∧ (α ⊃ β)) ⊃ β\) & XII & $α ∨ {∼}α$ \\
+\bottomrule\end{tabular}}\par\vspace{8pt}
+
+Axioms I--XI alone, with detachment, form Goldblatt's system IL for
+intuitionistic logic (\xref{sec-VII-13}{section 13}).
+
+\nexttarget{it-\bookid-9.2}\statement{Theorem 9.2}{Soundness and completeness of CL}{Goldblatt, §6.3}{\(⊢_{\mathrm{CL}} α\) if and only if \(⊨ α\).}
+
+\emph{Proof of soundness.} Each axiom is a tautology, by a finite check
+of truth tables; for instance $V(α ∨ {∼}α) = 1$ whether \(V(α)\) is 0 or
+1. If \(V(α) = 1\) and \(V(α ⊃ β) = 1\), then \(V(β) = 1\), since
+\(1 ⇒ 0 = 0\); so detachment turns tautologies into tautologies. By
+induction along a proof sequence, every CL-theorem is a tautology. ∎
+
+Completeness (Post, 1921) is quoted by Goldblatt without proof, and we
+do not prove it either. It is the same statement as
+\xref{it-VI-4.9}{Book VI, Theorem 4.9}, for a different proof system; to
+deduce it from that theorem one checks that CL derives every sentence
+that natural deduction derives.
+
+\head{Boolean algebras}
+
+\nexttarget{it-\bookid-9.3}\statement{Definition 9.3}{Boolean algebra, after Goldblatt}{Goldblatt, §6.4}{A lattice (\xref{it-VI-11.1}{Book VI, Definition 11.1}) is
+\emph{bounded} if it has a least element 0 and a greatest element 1, and
+\emph{distributive} if \(x ∧ (y ∨ z) = (x ∧ y) ∨ (x ∧ z)\) for all
+\(x\), \(y\), \(z\). A \emph{complement} of \(x\) is an element \(y\)
+with \(x ∧ y = 0\) and \(x ∨ y = 1\).
+
+Goldblatt calls a bounded distributive lattice in which every element
+has a complement a \emph{Boolean algebra}, and writes \(x^{\prime}\) for
+the complement of \(x\).}
+
+\nexttarget{it-\bookid-9.4}\statement{Proposition 9.4}{}{}{(a) In a bounded distributive lattice, an element has at most one
+complement.
+
+(b) Let \(B\) be a bounded distributive lattice in which every element
+has a complement. Then for all \(x\), \(y\), \(z\): \(x ∧ z ≤ y\) if and
+only if \(z ≤ x^{\prime} ∨ y\). So \(B\) is a Heyting algebra with
+\(x ⇒ y = x^{\prime} ∨ y\) and \(¬x = x^{\prime}\), and \(¬¬x = x\): it
+is a Boolean algebra in the sense of
+\xref{it-VI-11.4}{Book VI, Definition 11.4}.
+
+Conversely, every Boolean algebra in that sense is a bounded
+distributive lattice in which \(¬x\) is a complement of \(x\). So the
+two definitions agree.}
+
+\emph{Proof.} (a) If \(y\) and \(z\) are complements of \(x\), then
+\(y = y ∧ (x ∨ z) = (y ∧ x) ∨ (y ∧ z) = 0 ∨ (y ∧ z) = y ∧ z\), so
+\(y ≤ z\); by symmetry \(z ≤ y\).
+
+(b) If \(z ≤ x^{\prime} ∨ y\), then
+\(x ∧ z ≤ x ∧ (x^{\prime} ∨ y) = (x ∧ x^{\prime}) ∨ (x ∧ y) = x ∧ y ≤ y\).
+If \(x ∧ z ≤ y\), then
+\(z = z ∧ (x ∨ x^{\prime}) = (z ∧ x) ∨ (z ∧ x^{\prime}) ≤ y ∨ x^{\prime}\).
+So \(x^{\prime} ∨ y\) satisfies the condition of
+\xref{it-VI-11.1}{Book VI, Definition 11.1}, for \(x ⇒ y\); then
+\(¬x = x^{\prime} ∨ 0 = x^{\prime}\), and \(x\) is a complement of
+\(x^{\prime}\), so \(x^{\prime\prime} = x\) by (a).
+
+Conversely, in a Boolean algebra of Book VI, the lattice is distributive
+and \(a ∧ ¬a = ⊥\) (\xref{it-VI-11.2}{Book VI, Proposition 11.2} (d),
+(e)), and \(a ∨ ¬a = ⊤\) (\xref{it-VI-11.5}{Book VI, Proposition 11.5}
+(a)). ∎
+
+So from now on ``Boolean algebra'' means either description, and
+\(x^{\prime} = ¬x\).
+
+\nexttarget{it-\bookid-9.5}\statement{Definition 9.5}{\(B\)-valuation}{Goldblatt, §6.5}{Let \(B\) be a Boolean algebra. A \emph{\(B\)-valuation} \(V\) assigns
+to each letter an element of \(B\), and extends to all sentences by
+$V({∼}α) = V(α)'$, \(V(α ∧ β) = V(α) ∧ V(β)\),
+\(V(α ∨ β) = V(α) ∨ V(β)\) and
+\(V(α ⊃ β) = V(α) ⇒ V(β) = V(α)^{\prime} ∨ V(β)\). A sentence \(α\) is
+\emph{\(B\)-valid} if \(V(α) = 1\) for every \(B\)-valuation \(V\).}
+
+\nexttarget{it-\bookid-9.6}\statement{Theorem 9.6}{}{Goldblatt, §6.5}{Let \(B\) be a Boolean algebra with \(0 ≠ 1\). Then \(α\) is \(B\)-valid
+if and only if \(α\) is a tautology.}
+
+\emph{Proof.} Let \(⊨ α\). By \xref{it-VI-4.9}{Book VI, Theorem 4.9},
+\(α\) (read with \(→\) for \(⊃\) and \(¬\) for \(∼\)) is derivable by
+natural deduction, so by \xref{it-VI-11.8}{Book VI, Theorem 11.8} with
+\(Γ = ∅\), it has value \(⊤\) under every valuation in the Boolean
+algebra \(B\). By \xref{it-VII-9.4}{Proposition 9.4} (b), the valuations
+of \xref{it-VI-11.6}{Book VI, Definition 11.6}, in \(B\) are exactly the
+\(B\)-valuations. So \(α\) is \(B\)-valid.
+
+Conversely, since \(0 ≠ 1\), the subset \(\{0, 1\}\) of \(B\) has two
+elements and is closed under \(∧\), \(∨\) and ′, so it is a copy of the
+two-element algebra of truth tables. A classical valuation is then a
+\(B\)-valuation with values in \(\{0, 1\}\), computing the same values.
+If \(α\) is \(B\)-valid, every classical valuation gives \(α\) the value
+1, so \(α\) is a tautology. ∎
+
+In the one-element Boolean algebra, where \(0 = 1\), every sentence is
+valid; this is why the hypothesis \(0 ≠ 1\) is needed.
+
+\head{Truth tables as characters}
+
+In \(\mathbf{Set}\), \(Ω = \{0, 1\}\) and true picks 1. Each truth
+function is a characteristic function
+(\xref{ex-VII-9.1}{exercises 9.1}--\xref{ex-VII-9.4}{9.4}):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(¬\;{:}\;\{0, 1\} → \{0, 1\}\) is the character of \(\{0\}\), the
+  image of false;
+\item
+  \(∧\) is the character of \(\{(1, 1)\}\);
+\item
+  \(⇒\) is the character of \(\{(x, y)\;{:}\;x ≤ y\}\), which is the
+  equaliser of \(∧\) and the first projection \(\operatorname{pr}_{1}\);
+\item
+  and \(∨\) is the character of \(\{(1, 1), (1, 0), (0, 1)\}\), the
+  image of the function from \(\{0, 1\} + \{0, 1\}\) to \(\{0, 1\}^{2}\)
+  that sends \(x\) in the first copy to \((1, x)\) and \(x\) in the
+  second copy to \((x, 1)\).
+\end{itemize}
+
+\figVIInineTables
+
+These descriptions use no elements, so they make sense in every topos.
+
+\head{The truth arrows of a topos}
+
+\nexttarget{it-\bookid-9.7}\statement{Definition 9.7}{Truth arrows}{Goldblatt, §6.6}{In a topos \(ℰ\):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(¬\;{:}\;Ω → Ω\) is the character of false : \(1 ↣ Ω\);
+\item
+  \(∧\;{:}\;Ω × Ω → Ω\) is the character of ⟨true, true⟩ :
+  \(1 ↣ Ω × Ω\);
+\item
+  \(⇒\;{:}\;Ω × Ω → Ω\) is the character of the equaliser \(e\) of \(∧\)
+  and \(\operatorname{pr}_{1}\), a monic into \(Ω × Ω\);
+\item
+  \(∨\;{:}\;Ω × Ω → Ω\) is the character of the image of
+  \([⟨\operatorname{true}_{Ω}, 1_{Ω}⟩, ⟨1_{Ω}, \operatorname{true}_{Ω}⟩]\;{:}\;Ω + Ω → Ω × Ω\).
+\end{itemize}}
+
+\figVIInineArrows
+
+Arrows with domain 1 are monic, equalisers are monic and images are
+monic, so these characters exist. For truth values \(x\),
+\(y\;{:}\;1 → Ω\) we write \(¬x = ¬ ∘ x\), \(x ∧ y = {∧} ∘ ⟨x, y⟩\), and
+similarly \(x ∨ y\) and \(x ⇒ y\).
+
+\head{Validity in a topos}
+
+\nexttarget{it-\bookid-9.8}\statement{Definition 9.8}{\(ℰ\)-valuation; \(ℰ\)-validity}{Goldblatt, §6.7}{An \emph{\(ℰ\)-valuation} \(V\) assigns to each letter \(π\) a truth
+value \(V(π)\;{:}\;1 → Ω\), and extends to all sentences by
+
+\display{\begin{gathered} V({\sim}\alpha) = \neg \circ V(\alpha) \qquad V(\alpha \wedge \beta) = \wedge \circ \langle V(\alpha), V(\beta) \rangle \\ V(\alpha \vee \beta) = \vee \circ \langle V(\alpha), V(\beta) \rangle \qquad V(\alpha \supset \beta) = {\Rightarrow} \circ \langle V(\alpha), V(\beta) \rangle \end{gathered}}
+
+A sentence \(α\) is \emph{\(ℰ\)-valid}, written \(ℰ ⊨ α\), if
+\(V(α) = \operatorname{true}\) for every \(ℰ\)-valuation \(V\).}
+
+\nexttarget{it-\bookid-9.9}\statement{Theorem 9.9}{}{Goldblatt, Theorem 6.7.1}{In every topos, the truth arrows act on true and false by the classical
+truth tables, with true for 1 and false for 0:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(¬{\operatorname{true}} = \operatorname{false}\) and
+  \(¬{\operatorname{false}} = \operatorname{true}\);
+\item
+  \(x ∧ y = \operatorname{true}\) if \(x = y = \operatorname{true}\),
+  and \(x ∧ y = \operatorname{false}\) otherwise;
+\item
+  \(x ∨ y = \operatorname{false}\) if \(x = y = \operatorname{false}\),
+  and \(x ∨ y = \operatorname{true}\) otherwise;
+\item
+  \(x ⇒ y = \operatorname{false}\) if \(x = \operatorname{true}\) and
+  \(y = \operatorname{false}\), and \(x ⇒ y = \operatorname{true}\)
+  otherwise (for \(x\), \(y ∈\) \{true, false\}).
+\end{itemize}}
+
+The walkthrough below proves the two equations for \(¬\), and
+\xref{ex-VII-9.9}{exercise 9.9} the table of \(∧\). The tables of \(∨\)
+and \(⇒\) need the lattice of subobjects of 1; Goldblatt proves them in
+§7.6, and so do we, in Theorem 12.6, using only the definitions of this
+section.
+
+\head{Proof, step by step: negation on true and false (Theorem 9.9, for $¬$)}
+
+\begin{steps}
+\step{\(¬ ∘ {\operatorname{false}} = \operatorname{true}\).}{Every character satisfies \(χ_{f} ∘ f = {\operatorname{true}} ∘ {!}\).}{\(¬\) is the character of false, so the pullback square that defines
+\(¬\) commutes:
+\(¬ ∘ {\operatorname{false}} = {\operatorname{true}} ∘ {!}_{1} = \operatorname{true}\).}
+\step{The pullback of false along true is 0.}{The pullback of true along false is 0 by the definition of false
+(\xref{it-VII-8.4}{Definition 8.4}), and the initial object is strict
+(\xref{sec-VII-1}{section 1}).}{A commuting square from \(c\) over true and false gives
+\({\operatorname{true}} ∘ {!}_{c} = {\operatorname{false}} ∘ {!}_{c}\),
+so \({!}_{c}\) factors through the pullback of true along false, which
+is 0; then \(c ≅ 0\). So \(0 ↣ 1\), with its two legs to 1, is the
+pullback.}
+\step{Paste two squares.}{The right side of the first square is false, which is the left side of
+the second.}{Place the square of step 2 (corners 0, 1, 1, \(Ω\); it says that 0 is
+the pullback of false along true) to the left of the square that defines
+\(¬\) (corners 1, 1, \(Ω\), \(Ω\); it says that false is the pullback of
+true along \(¬\)).
+
+\figVIIninePaste
+
+They share the side false : \(1 → Ω\), and the bottom of the combined
+rectangle is \(¬ ∘ \operatorname{true}\).}
+\step{Read off the character.}{A subobject has exactly one character (\xref{sec-VII-2}{section 2}).}{By the pullback lemma (\xref{sec-VII-1}{section 1}), the outer rectangle
+is a pullback: \(0 ↣ 1\) is the pullback of true along
+\(¬ ∘ \operatorname{true}\). So \(¬ ∘ \operatorname{true}\) is the
+character of \(0 ↣ 1\), which is false. ∎}
+\end{steps}
+
+\head{Two truth values: exactly the tautologies}
+
+\nexttarget{it-\bookid-9.10}\statement{Theorem 9.10}{}{Goldblatt, Theorem 6.7.3}{If \(ℰ\) is bivalent, then \(ℰ ⊨ α\) if and only if \(α\) is a
+tautology, if and only if \(⊢_{\mathrm{CL}} α\).}
+
+\emph{Proof.} In a bivalent topos, every \(ℰ\)-valuation takes each
+letter to true or false, so \(ℰ\)-valuations \(V^{\prime}\) correspond
+to classical valuations \(V\), with
+\(V^{\prime}(π) = \operatorname{true}\) exactly when \(V(π) = 1\). By
+\xref{it-VII-9.9}{Theorem 9.9} and induction on sentences,
+\(V^{\prime}(α)\) is always true or false, and
+\(V^{\prime}(α) = \operatorname{true}\) exactly when \(V(α) = 1\).
+
+Since \({\operatorname{true}} ≠ \operatorname{false}\)
+(\xref{it-VII-8.6}{Proposition 8.6}), \(ℰ ⊨ α\) if and only if
+\(V(α) = 1\) for every classical valuation \(V\). The last equivalence
+is \xref{it-VII-9.2}{Theorem 9.2}. ∎
+
+\head{In general: only tautologies}
+
+\nexttarget{it-\bookid-9.11}\statement{Theorem 9.11}{Topos-valid sentences are tautologies}{Goldblatt, Theorem 6.7.2}{If \(ℰ\) is non-degenerate and \(ℰ ⊨ α\), then \(α\) is a tautology, so
+\(⊢_{\mathrm{CL}} α\).}
+
+(Goldblatt leaves the hypothesis ``non-degenerate'' implicit, but it is
+needed, because in a degenerate topos
+\({\operatorname{true}} = \operatorname{false}\) and every sentence is
+valid.)
+
+\emph{Proof.} Let \(V\) be a classical valuation, and define an
+\(ℰ\)-valuation \(V^{\prime}\) by
+\(V^{\prime}(π) = \operatorname{true}\) if \(V(π) = 1\) and
+\(V^{\prime}(π) = \operatorname{false}\) if \(V(π) = 0\). By
+\xref{it-VII-9.9}{Theorem 9.9} and induction on \(α\), \(V^{\prime}(α)\)
+is true or false, and \(V^{\prime}(α) = \operatorname{true}\) exactly
+when \(V(α) = 1\).
+
+If \(ℰ ⊨ α\), then \(V^{\prime}(α) = \operatorname{true}\). Since
+\({\operatorname{true}} ≠ \operatorname{false}\) in a non-degenerate
+topos (\xref{it-VII-8.6}{Proposition 8.6}), this is possible only if
+\(V(α) = 1\). This holds for every \(V\), so \(⊨ α\), and
+\(⊢_{\mathrm{CL}} α\) by \xref{it-VII-9.2}{Theorem 9.2}. ∎
+
+The axioms of CL need not all be \(ℰ\)-valid: in \(\mathbf{Set}^{→}\),
+$π ∨ {∼}π$ is not valid (\xref{ex-VII-9.15}{exercise 9.15}).
+\xref{sec-VII-11}{Section 11} finds exactly when they are.
+
+\head{Example: the truth arrows of \(M_{2}\)}
+
+Let \(M\) be a monoid. In \(M\)-\(\mathbf{Set}\), \(Ω\) is the set \(L\)
+of left ideals with the action \(ω(m, B) = \{n\;{:}\;n \ast m ∈ B\}\),
+and the character of a sub-\(M\)-set \(X ⊆ Y\) is
+\(y ↦ \{m\;{:}\;m·y ∈ X\}\) (\xref{sec-VII-5}{section 5}). Products
+carry the action coordinatewise.
+
+Note that \(ω(m, B) = M\) exactly when \(m ∈ B\): if \(m ∈ B\), then
+\(n \ast m ∈ B\) for every \(n\), and conversely \(e ∈ ω(m, B)\) means
+\(m ∈ B\).
+
+\begin{itemize}
+\tightlist
+\item
+  \(¬\) is the character of \(\{∅\} ⊆ L\), so
+  \(¬B = \{m\;{:}\;ω(m, B) = ∅\}\).
+\item
+  \(∧\) is the character of \(\{(M, M)\} ⊆ L × L\), so \(B ∧ C =\)
+  \{\(m\;{:}\;ω(m, B) = M\) and \(ω(m, C) = M\)\} \(= B ∩ C\).
+\item
+  \(⇒\) is the character of the equaliser of \(∩\) and
+  \(\operatorname{pr}_{1}\), which is \(\{(B, C)\;{:}\;B ⊆ C\}\); so
+  \(B ⇒ C = \{m\;{:}\;ω(m, B) ⊆ ω(m, C)\}\).
+\item
+  \(∨\) is the character of the image of the map \(L + L → L × L\)
+  sending \(B\) to \((M, B)\) in the first copy and to \((B, M)\) in the
+  second. The image is \{\((B, C)\;{:}\;B = M\) or \(C = M\)\}
+  (\xref{sec-VII-7}{section 7}, Example), so \(B ∨ C = B ∪ C\).
+\end{itemize}
+
+\emph{The case \(M_{2}\)} (cf. Goldblatt, §6.6). Now take \(M_{2}\),
+with \(L = \{∅, \{0\}, \{0, 1\}\}\). Here \(ω(1, B) = B\), and
+\(ω(0, B)\) is \(\{0, 1\}\) if \(0 ∈ B\) and \(∅\) otherwise. So
+\(¬\{0, 1\} = ∅\) and \(¬∅ = \{0, 1\}\), as
+\xref{it-VII-9.9}{Theorem 9.9} predicts; and \(¬\{0\} = ∅\), because
+\(ω(1, \{0\}) = \{0\}\) and \(ω(0, \{0\}) = \{0, 1\}\) are both
+non-empty. Hence
+
+\display{\neg\neg\{0\} = \{0, 1\} \neq \{0\} \qquad \{0\} \vee \neg\{0\} = \{0\} \neq \{0, 1\}}
+
+\figVIInineMtwo
+
+So \(¬ ∘ ¬\) is not \(1_{Ω}\) (it is the arrow \(f\) of the Example of
+\xref{sec-VII-8}{section 8}), and \({∨} ∘ ⟨1_{Ω}, ¬⟩\) is not
+\(\operatorname{true}_{Ω}\): excluded middle fails at the point
+\(\{0\}\) of \(Ω\).
+
+Yet \(M_{2}\) is bivalent (\xref{sec-VII-8}{section 8}), so by
+\xref{it-VII-9.10}{Theorem 9.10} it validates every tautology,
+$α ∨ {∼}α$ included. The failure is visible in the arrows on \(Ω\), but
+not in the truth values \(1 → Ω\), because \(\{0\}\) is not a truth
+value.
+
+\begin{mistakes}
+\mistake{Defining \(⇒\) in a topos as the arrow \({∨} ∘ (¬ × 1_{Ω})\), as the
+classical law ``\(α ⊃ β\) means ${∼}α ∨ β$'' suggests.}{\(⇒\) is the character of the equaliser of \(∧\) and
+\(\operatorname{pr}_{1}\), and the two arrows are equal only in Boolean
+toposes (\xref{sec-VII-12}{section 12}). In \(M_{2}\), at the point
+(\(\{0\}\), \(\{0\}\)) of \(Ω × Ω\), \(⇒\) gives
+\(\{0\} ⇒ \{0\} = \{0, 1\}\) (\xref{ex-VII-9.11}{exercise 9.11}), while
+\(¬\{0\} ∨ \{0\} = ∅ ∪ \{0\} = \{0\}\).}
+\mistake{Reading \xref{it-VII-9.11}{Theorem 9.11} in both directions.}{Every topos-valid sentence is a tautology (in a non-degenerate topos),
+but not every tautology is topos-valid: $π ∨ {∼}π$ fails in
+\(\mathbf{Set}^{→}\).}
+\mistake{Letting a valuation take values in all ``points'' of \(Ω\).}{An \(ℰ\)-valuation takes values in the truth values \(1 → Ω\). In
+\(M_{2}\) the point \(\{0\}\) of \(Ω\) is not a truth value, and that is
+why \(M_{2}\) still validates excluded middle.}
+\mistake{Confusing the connective \(∼\) of a sentence with the arrow
+\(¬\;{:}\;Ω → Ω\).}{\(∼\) is a symbol of the language; \(¬\) interprets it, through
+$V({∼}α) = ¬ ∘ V(α)$.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VII-10}{Section 10} uses the truth arrows to define
+intersection, union and complement of subobjects, and
+\xref{sec-VII-12}{section 12} does the same for implication and finishes
+the proof of \xref{it-VII-9.9}{Theorem 9.9}.
+\xref{sec-VII-11}{Section 11} separates the \emph{external} logic (truth
+values \(1 → Ω\), which in \(M_{2}\) look classical) from the
+\emph{internal} logic (equations between arrows on \(Ω\), which in
+\(M_{2}\) do not), and finds exactly when $ℰ ⊨ α ∨ {∼}α$.
+\xref{sec-VII-13}{Section 13} shows that \(ℰ\)-validity is validity in
+the Heyting algebra \(\operatorname{Sub}(1)\), and that every topos
+validates IL. In Book VIII the truth arrows make \(Ω\) an \emph{internal
+Heyting algebra} (Mac Lane and Moerdijk, chapter IV).
+
+\takeaway{Every topos has truth arrows on \(Ω\), defined as characters of the
+subobjects that define the truth functions in \(\mathbf{Set}\); a
+sentence valid in a non-degenerate topos is a classical tautology, and
+in a bivalent topos the valid sentences are exactly the tautologies.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-9.3}{9.3},
+\xref{ex-\bookid-9.5}{9.5}, \xref{ex-\bookid-9.9}{9.9},
+\xref{ex-\bookid-9.14}{9.14}, \xref{ex-\bookid-9.15}{9.15}.
+
+\exercise{9.1}{}{}{In \(\mathbf{Set}\), check that \(¬\;{:}\;\{0, 1\} → \{0, 1\}\) is the
+character of false.}
+\exercise{9.2}{}{}{In \(\mathbf{Set}\), check that \(∧ \;{:}\;\{0, 1\}^{2} → \{0, 1\}\) is
+the character of ⟨true, true⟩.}
+\exercise{9.3}{}{}{In \(\mathbf{Set}\), show that \(\{(x, y)\;{:}\;x ≤ y\} ⊆ \{0, 1\}^{2}\)
+is the equaliser of \(∧\) and \(\operatorname{pr}_{1}\), and that its
+character is the truth function of \(⊃\).}
+\exercise{9.4}{}{}{In \(\mathbf{Set}\), show that \(\{(1, 1), (1, 0), (0, 1)\}\) is the
+image of the function \(\{0, 1\} + \{0, 1\} → \{0, 1\}^{2}\) described
+before \xref{it-VII-9.7}{Definition 9.7}, and that its character is the
+truth function of \(∨\).}
+\exercise{9.5}{}{}{Describe \(Ω\) and the four truth arrows of \(\mathbf{Set}^{2}\).}
+\exercise{9.6}{}{}{Let \(M\) be the monoid \(\{0, 1, 2\}\) with
+\(m \ast n = \operatorname{min}(m, n)\), whose identity is 2. List the
+left ideals of \(M\), and write the tables of \(¬\) and \(∧\) on \(Ω\)
+in \(M\)-\(\mathbf{Set}\).}
+\exercise{9.7}{}{}{In \(\mathbf{Set}^{2}\), compute $V(π ∨ {∼}π)$ for the
+\(\mathbf{Set}^{2}\)-valuation with \(V(π) =\) (true, false).}
+\exercise{9.8}{}{}{In \(\mathbf{Bn}(I)\), describe \(¬\) and \(∧\) stalk by stalk.}
+\exercise{9.9}{◆}{}{In a topos, let \(x\), \(y\;{:}\;1 → Ω\) be truth values classifying the
+subobjects \(s\) and \(t\) of 1. Show that \(x ∧ y\) classifies the
+pullback of \(s\) and \(t\). Deduce the table of \(∧\) in
+\xref{it-VII-9.9}{Theorem 9.9}.}
+\exercise{9.10}{◆}{}{In \(M\)-\(\mathbf{Set}\), show that \(¬B = \{m\;{:}\;ω(m, B) = ∅\}\) is
+a left ideal, and that it is the largest left ideal disjoint from \(B\).}
+\exercise{9.11}{◆}{}{In \(M_{2}\), compute \(\{0\} ⇒ ∅\), \(\{0, 1\} ⇒ \{0\}\) and
+\(\{0\} ⇒ \{0\}\).}
+\exercise{9.12}{◆}{}{Let \(ℰ_{1}\) and \(ℰ_{2}\) be non-degenerate toposes. Show that
+\(ℰ_{1} × ℰ_{2} ⊨ α\) if and only if \(ℰ_{1} ⊨ α\) and \(ℰ_{2} ⊨ α\).
+Deduce that \(\mathbf{Set} × \mathbf{Set}^{→}\) validates the same
+sentences as \(\mathbf{Set}^{→}\).}
+\exercise{9.13}{◆}{}{Show that the left ideals of \(M_{2}\), ordered by \(⊆\), form a bounded
+distributive lattice in which \(\{0\}\) has no complement. Is it a
+Heyting algebra?}
+\exercise{9.14}{◆}{}{Let \(ℤ_{2} = (\{0, 1\}, + , 0)\), the group of order 2. Describe \(Ω\)
+and the truth arrows of \(ℤ_{2}\)-\(\mathbf{Set}\), and decide whether
+\(ℤ_{2}\)-\(\mathbf{Set}\) is bivalent and classical.}
+\exercise{9.15}{★}{cf. Goldblatt, §6.7}{In \(\mathbf{Set}^{→}\), let \(m = (\tfrac12, 1)\) be the truth value
+between false and true (\xref{sec-VII-3}{section 3}). Show that
+\(¬ ∘ m = \operatorname{false}\), and deduce that $π ∨ {∼}π$ is not
+valid in \(\mathbf{Set}^{→}\).}
+
+\hinthead
+
+\hint{9.9}{Stack the pullback of ⟨true, true⟩ along \(⟨x, y⟩\) on the square that
+defines \(∧\), and use the pullback lemma.}
+\hint{9.10}{Use \(ω(n \ast m, B) = ω(n, ω(m, B))\), and the fact that
+\(e ∈ ω(b, B)\) when \(b ∈ B\).}
+\hint{9.11}{Use \(B ⇒ C = \{m\;{:}\;ω(m, B) ⊆ ω(m, C)\}\) for \(m = 1\) and
+\(m = 0\).}
+\hint{9.12}{A valuation in \(ℰ_{1} × ℰ_{2}\) is a pair of valuations. For the last
+part, use \xref{it-VII-9.11}{Theorem 9.11}.}
+\hint{9.13}{A complement of \(\{0\}\) would have to be \(\{1\}\). For the last
+question, look at the shape of the lattice and recall
+\xref{ex-VI-11.1}{Book VI, exercise 11.1}.}
+\hint{9.14}{By \xref{it-VII-5.6}{Theorem 5.6}, a group has only two left ideals.}
+\hint{9.15}{Pullbacks in \(\mathbf{Set}^{→}\) are computed in each coordinate. For
+the second part, find the image of
+\([⟨\operatorname{true}_{Ω}, 1_{Ω}⟩, ⟨1_{Ω}, \operatorname{true}_{Ω}⟩]\)
+coordinate by coordinate, and use \xref{it-VII-7.1}{Lemma 7.1}.}

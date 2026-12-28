@@ -1,0 +1,53 @@
+\specialpage{summary}{Summary sheet}
+
+\textbf{The common thread.} Sets and functions are the language
+(\xref{sec-I-1}{sections 1}--\xref{sec-I-2}{2}). Logic is the grammar
+that turns them into statements (5--8). Proof techniques turn statements
+into theorems (9--13). Part V applies everything to the integers, to
+functions and to relations (14--18), and its last idea, gluing
+equivalent elements into classes, is exactly where the quotient groups
+of Book II begin (\xref{sec-II-14}{Book II, section 14}).
+\xref{sec-I-19}{Section 19} shows how to choose among all these tools.
+
+\subhead{Language, logic and proofs}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.796\hsize\raggedright\arraybackslash}X>{\hsize=1.291\hsize\raggedright\arraybackslash}X>{\hsize=0.913\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Section} & \leavevmode{\sffamily\bfseries\color{ac} Key statement} & \leavevmode{\sffamily\bfseries\color{ac} Typical move} \\\midrule
+1 -- Sets & \(A = B ⇔ A ⊆ B\) and \(B ⊆ A\) (\xref{it-I-1.4}{Proposition 1.4}) & Double inclusion \\
+2 -- Functions & Domain \(+\) codomain \(+\) rule; \(f^{-1}(S)\) always exists
+(\xref{it-I-2.3}{Definition 2.3}) and respects \(∪\) and \(∩\)
+(\xref{it-I-2.6}{Theorem 2.6}) & Check well-definedness \\
+3 -- Reading and writing & A proof is a text for a sceptical reader & Sentences, defined symbols, forward logic \\
+4 -- Solving problems & Understand, plan, carry out, look back (Pólya) & Try small cases first \\
+5 -- Connectives & \(¬(P ∧ Q) ≡ ¬P ∨ ¬Q\) (\xref{it-I-5.4}{Theorem 5.4}) & Negate with De Morgan \\
+6 -- Implications & \(P ⇒ Q ≡ ¬Q ⇒ ¬P\), but \(P ⇒ Q\) is not equivalent to its converse or
+its inverse (\xref{it-I-6.4}{Theorem 6.4}) & Prove both directions for \(⇔\) \\
+7 -- Quantifiers & \(¬∀ ≡ ∃¬\) and \(¬∃ ≡ ∀¬\) (\xref{it-I-7.3}{Theorem 7.3}) & The game: opponent picks for \(∀\), you pick for \(∃\) \\
+8 -- Counterexamples & One counterexample disproves \(∀\) (\xref{it-I-8.3}{Proposition 8.3}) & Create and collect your own examples \\
+9 -- Definitions, theorems, proofs & Find where each hypothesis is used & Run the three checklists \\
+10 -- Direct proof & Assume \(P\), deduce \(Q\) & Unpack the definitions \\
+11 -- Cases & Exhaustive cases, each proved & Parity, sign, remainders \\
+12 -- Contradiction, contrapositive & Assume \(¬S\), reach \(R ∧ ¬R\); for \(P ⇒ Q\), prove \(¬Q ⇒ ¬P\)
+instead & ``Suppose, for contradiction\(\ldots\)'' \\
+13 -- Induction & \(P(n_{0})\), and \(P(k) ⇒ P(k + 1)\) for all \(k ≥ n_{0}\)
+(\xref{it-I-13.1}{Theorem 13.1}) & Base case, then step \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\subhead{Integers, functions, relations, and everything together}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.721\hsize\raggedright\arraybackslash}X>{\hsize=1.423\hsize\raggedright\arraybackslash}X>{\hsize=0.856\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Section} & \leavevmode{\sffamily\bfseries\color{ac} Key statement} & \leavevmode{\sffamily\bfseries\color{ac} Typical move} \\\midrule
+14 -- Divisors & \(a = qb + r\), \(0 ≤ r < b\), for \(b ≥ 1\)
+(\xref{it-I-14.3}{Theorem 14.3}); infinitely many primes
+(\xref{it-I-14.7}{Theorem 14.7}) & Write \(b = ak\) \\
+15 -- Euclidean algorithm & \(\operatorname{gcd}(a, b) = \operatorname{gcd}(b, r)\)
+(\xref{it-I-15.2}{Lemma 15.2}) \({} = ax + by\) for some \(x\),
+\(y ∈ ℤ\) (\xref{it-I-15.4}{Theorem 15.4}); unique factorisation
+(\xref{it-I-15.8}{Theorem 15.8}) & Divide until remainder 0 (\xref{it-I-15.3}{Theorem 15.3}) \\
+16 -- Modular arithmetic & Sums and products depend only on remainders
+(\xref{it-I-16.3}{Theorem 16.3}); Fermat
+(\xref{it-I-16.7}{Theorem 16.7}) & Reduce at every step \\
+17 -- Injective, surjective & Bijective \(⇔\) has an inverse (\xref{it-I-17.3}{Theorem 17.3}) & Solve \(f(x) = y\) for \(x\) \\
+18 -- Equivalence relations & Classes partition the set (\xref{it-I-18.5}{Theorem 18.5}) & Check reflexive, symmetric, transitive \\
+19 -- Putting it together & The shape of a statement suggests the method & Generalise and specialise \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}

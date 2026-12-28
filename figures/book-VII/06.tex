@@ -1,0 +1,41 @@
+% Section VII.6
+\providecommand{\VIIpb}{\tikz[baseline=0pt]{\draw[-,gr,line width=.6pt] (0,0) -- (.17,0) -- (.17,.17);}}
+\tikzcdset{VIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIsixIdea}{\drawing{\begin{tikzpicture}[x=.82cm,y=.72cm]
+\fill[ac!14,rounded corners=4pt] (1.6,.5) rectangle (2.4,4.5);
+\foreach \x in {1,2,3,4} \foreach \y in {1,2,3,4} \node[circle,draw=gr!60,inner sep=1.3pt,line width=.5pt] at (\x,\y) {};
+\foreach \x/\y in {1/1,1/2,1/3,1/4,2/2,2/4,3/3,4/4} \node[hot] at (\x,\y) {};
+\foreach \n in {1,2,3,4} {\node[below] at (\n,.45) {$\n$}; \node[left] at (.45,\n) {$\n$};}
+\node[below] at (2.5,-.35) {$x \in B$}; \node[left] at (-.2,2.5) {$y \in A$}; \node[above] at (2.5,4.75) {$R \subseteq B \times A$};
+\draw[act] (5.2,2.5) -- node[above,text=black] {$f_R$} (6.6,2.5);
+\begin{scope}[shift={(7.4,0)}]
+\node[above] at (1.9,4.75) {values in $\mathcal{P}(A)$};
+\fill[ac!14,rounded corners=4pt] (-.15,2.62) rectangle (3.75,3.38);
+\node[right] at (0,4) {$1 \mapsto \{1,2,3,4\}$}; \node[right] at (0,3) {$2 \mapsto \{2,4\}$}; \node[right] at (0,2) {$3 \mapsto \{3\}$}; \node[right] at (0,1) {$4 \mapsto \{4\}$};
+\end{scope}
+\end{tikzpicture}}{\lab{A relation, read column by column.} Here $R$ is the relation ``$x$ divides $y$'' on $\{1,2,3,4\}$. The filled points above $x$ form a subset of $A$: the relation is the same as a function that gives each $x$ its column.}}
+
+\newcommand{\figVIIsixPower}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=6em,row sep=2.9em]
+R \arrow[r, dashed] \arrow[d, tail, "r"'] \arrow[dr, phantom, "\VIIpb", pos=.16] \& E_a \arrow[d, tail, "{\in_a}"] \\ b \times a \arrow[r, dashed, "f_r \times 1_a"'] \& \mathcal{P}(a) \times a
+\end{tikzcd}}{\lab{Every relation is a pullback of membership.} The angle marks a pullback. There is exactly one $f_r$ that makes this square a pullback; it sends $x$ to ``the set of all $y$ related to $x$''.}}
+
+\newcommand{\figVIIsixPaste}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=5em,row sep=2.9em]
+R \arrow[r, dashed] \arrow[d, tail, "r"'] \arrow[rr, bend left=26, "!_R"] \& E_a \arrow[r] \arrow[d, tail, "{\in_a}"] \arrow[dr, phantom, "\VIIpb", pos=.16] \& 1 \arrow[d, "\mathrm{true}"] \\
+b \times a \arrow[r, "f_r \times 1_a"'] \arrow[rr, bend right=36, "\chi_r"'] \& \Omega^a \times a \arrow[r, "\mathrm{ev}"'] \& \Omega
+\end{tikzcd}}}
+
+\newcommand{\figVIIsixComprehension}{\drawing{\begin{minipage}{.5\linewidth}\centering\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.45 and 1.35); \draw[draw=ac,fill=ac!12,line width=.6pt] (0,.42) ellipse (1.12 and .66); \draw[blob] (3.7,0) ellipse (.95 and 1.3);
+\node[above] at (0,1.3) {$b$}; \node[above] at (3.7,1.3) {$\Omega$}; \node at (-.36,.42) {\small$\{x : \varphi\}$};
+\node[hot] (p) at (.52,.66) {}; \node[hot] (q) at (.55,.2) {}; \node[pt] (r) at (.3,-.6) {}; \node[pt] (s) at (-.35,-.88) {};
+\node[hot] (t) at (3.35,.42) {}; \node[right] at (3.4,.42) {\small true}; \node[pt] (o) at (3.35,-.6) {}; \node[pt] (u) at (3.6,-.95) {};
+\draw[go] (p) -- (t); \draw[go] (q) -- (t); \draw[->,gr,line width=.6pt] (r) -- (o); \draw[->,gr,line width=.6pt] (s) -- (u); \node[above] at (2.0,.65) {$\varphi$};
+\end{tikzpicture}\end{minipage}\begin{minipage}{.44\linewidth}\centering\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3.6em,row sep=2.9em]
+\{x : \varphi\} \arrow[r, "!"] \arrow[d, tail] \arrow[dr, phantom, "\VIIpb", pos=.16] \& 1 \arrow[d, "\mathrm{true}"] \\ b \arrow[r, "\varphi"'] \& \Omega
+\end{tikzcd}\end{minipage}}{\lab{A property cuts out a subobject.} The part $\{x : \varphi\}$ is all of $b$ that $\varphi$ sends to true. The other points may go to several different truth values.}}
+
+\newcommand{\figVIIsixTerminal}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3.6em,row sep=2.6em]
+R \arrow[r] \arrow[d, tail, "g"'] \arrow[dr, phantom, "\VIIpb", pos=.16] \& E_1 \arrow[d, tail, "m"] \\ d \arrow[r, dashed, "\exists!\;f"'] \& \mathcal{P}(1)
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3.6em,row sep=2.6em]
+d \arrow[r, "u"] \arrow[d, "1_d"'] \arrow[dr, phantom, "\VIIpb", pos=.16] \& E_1 \arrow[d, tail, "m"] \\ d \arrow[r, "m\, \circ\, u"'] \& \mathcal{P}(1)
+\end{tikzcd}\par\vspace{2pt}{\small\color{gr}On the left, the statement $(*)$; on the right, the square of this step.}}}

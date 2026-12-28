@@ -1,0 +1,176 @@
+\specialpage{mixed}{Mixed problems}
+
+These problems come in no particular order, and none of them says which
+method to use. Deciding is part of the exercise: a problem about a group
+may need a ring, and a problem about rings may need Lagrange's theorem.
+If you are stuck, the hint names the method and the first step.
+
+\exerciseheadplain{Problems}
+
+\exercise{M1}{}{}{Consider the group \(ℤ_{12} × ℤ_{18}\).
+
+(a) What is the largest order of an element?
+
+(b) Is the group cyclic?
+
+(c) How many elements of order 2 does it have?}
+\exercise{M2}{}{}{Let \(A\) be a ring in which \(x^{2} = x\) for every \(x\). Prove that
+\(x + x = 0\) for every \(x ∈ A\), and that \(A\) is commutative. Give
+an example of such a ring with four elements.}
+\exercise{M3}{}{}{In \(S_{6}\), products are composed from right to left. Write \(σ =\)
+$(1\;2\;3\;4)(3\;4\;5\;6)$ and \(τ =\) $(3\;4\;5\;6)(1\;2\;3\;4)$ as
+products of disjoint cycles. Find the order and the parity of \(σ\), and
+compute \(σ^{100}\). Is \(σ = τ\)?}
+\exercise{M4}{}{}{Find all ideals of \(ℤ_{12}\). Which of them are prime, and which are
+maximal?}
+\exercise{M5}{}{}{Let \(G\) be a group in which \(x^{2} = e\) for every \(x ∈ G\). Prove
+that \(G\) is abelian.}
+\exercise{M6}{}{}{Let \(f\;{:}\;G → H\) be a homomorphism between finite groups. Prove
+that the order of the range \(f(G)\) divides both \(| G|\) and \(| H|\).
+Deduce that every homomorphism from \(ℤ_{7}\) to \(S_{4}\) is trivial.}
+\exercise{M7}{}{}{Find all homomorphisms from \(ℤ_{12}\) to \(ℤ_{18}\), and the kernel and
+the range of each.}
+\exercise{M8}{}{}{Let \(P\) be the group of positive real numbers under multiplication,
+and \(M\) the group of positive rational numbers under multiplication.
+Prove that \((ℝ, + ) ≅ P\), but that \((ℚ, + )\) is not isomorphic to
+\(M\).}
+\exercise{M9}{}{}{Let \(H\) be a subgroup of index 2 in a group \(G\). Prove that \(H\) is
+a normal subgroup. Deduce that the alternating group \(A_{n}\) is normal
+in \(S_{n}\) for \(n ≥ 2\).}
+\exercise{M10}{}{}{Let \(D\) be an integral domain and \(a\), \(b ∈ D\) with
+\(a^{2} = b^{2}\) and \(a^{3} = b^{3}\). Prove that \(a = b\). Show by
+an example that the hypothesis ``integral domain'' cannot be dropped.}
+\exercise{M11}{}{}{Let \(p\) be a prime and \(G\) a group of order \(p^{2}\) that is not
+cyclic. Prove that every element other than \(e\) has order \(p\), and
+that \(G\) has exactly \(p + 1\) subgroups of order \(p\). Check your
+count on \(ℤ_{2} × ℤ_{2}\).}
+\exercise{M12}{}{}{Show that the invertible elements of \(ℤ_{15}\) form a group of order 8
+under multiplication, and that \(x^{4} = 1\) for every element \(x\) of
+this group. Deduce that the group is not cyclic, and find \(7^{100}\)
+modulo 15.}
+\exercise{M13}{}{}{Prove that \(n ↦\) (\(n\) mod 2, \(n\) mod 3) induces a ring isomorphism
+\(ℤ_{6} ≅ ℤ_{2} × ℤ_{3}\). Is \(ℤ_{4}\) isomorphic to \(ℤ_{2} × ℤ_{2}\)
+as a ring?}
+\exercise{M14}{}{}{Let \(H\) and \(K\) be subgroups of a group \(G\). Prove that \(H ∪ K\)
+is a subgroup of \(G\) if and only if \(H ⊆ K\) or \(K ⊆ H\).}
+\exercise{M15}{}{}{Prove that \((ℤ × ℤ)/⟨(2, 2)⟩ ≅ ℤ × ℤ_{2}\). Is this quotient group
+cyclic?}
+\exercise{M16}{}{}{Let \(a\) and \(b\) be elements of a group. Prove that $ab$ and $ba$
+have the same order (both may be infinite).}
+\exercise{M17}{}{}{Let \(ℤ[i] = \{a + bi\;{:}\;a, b ∈ ℤ\}\), a subring of \(ℂ\). Prove that
+\(ℤ[i]/⟨2 + i⟩ ≅ ℤ_{5}\), and deduce that \(⟨2 + i⟩\) is a maximal ideal
+of \(ℤ[i]\).}
+\exercise{M18}{}{}{Let \(H\) be a subgroup of a group \(G\), and \(N\) the intersection of
+all the conjugates \(xHx^{-1} = \{xhx^{-1}\;{:}\;h ∈ H\}\), \(x ∈ G\).
+Prove that \(N\) is a normal subgroup of \(G\) contained in \(H\), and
+that it contains every normal subgroup of \(G\) contained in \(H\). Find
+\(N\) for \(H = \{e, s\}\) in \(D_{4}\).}
+
+\hinthead
+
+\hint{M1}{Orders in a direct product: the order of \((a, b)\) is the lcm of the
+orders of \(a\) and \(b\). Start by listing the possible orders in each
+factor.}
+\hint{M2}{Ring identities: apply \(x^{2} = x\) to the element \(x + x\), and then
+to \(x + y\), and expand.}
+\hint{M3}{Permutations: follow each number through the right factor first, then
+the left one. The order of a product of disjoint cycles is the lcm of
+their lengths.}
+\hint{M4}{Ideals of \(ℤ_{12}\) are additive subgroups first, so start from the
+subgroups \(⟨d⟩\) with \(d \mid 12\). Then compute each quotient ring
+and ask whether it is a domain or a field.}
+\hint{M5}{Inverses: \(x^{2} = e\) says \(x^{-1} = x\). Apply it to \(a\), \(b\)
+and $ab$.}
+\hint{M6}{Fundamental homomorphism theorem and Lagrange's theorem, once in \(G\)
+and once in \(H\).}
+\hint{M7}{Homomorphisms out of a cyclic group: such a homomorphism is determined
+by the image \(a\) of 1, and \(a\) must satisfy \(12a = 0\) in
+\(ℤ_{18}\).}
+\hint{M8}{Isomorphism and invariants. For \(ℝ\), use the exponential function. For
+\(ℚ\), notice that every element of \((ℚ, + )\) is a sum \(y + y\), and
+translate this property into \(M\).}
+\hint{M9}{Cosets: there are only two left cosets and two right cosets. Write down
+what they are.}
+\hint{M10}{Cancellation in a domain. Treat \(b = 0\) first; otherwise factor
+\(a^{3} − b^{3}\) using \(a^{2} = b^{2}\).}
+\hint{M11}{Lagrange's theorem: the order of an element divides \(p^{2}\). Then
+count the non-identity elements, subgroup by subgroup.}
+\hint{M12}{Lagrange's theorem in the group of units: list the 8 elements, then
+check \(x^{2}\) first; the rest follows.}
+\hint{M13}{Fundamental homomorphism theorem for rings, applied to a homomorphism
+out of \(ℤ\). For \(ℤ_{4}\), compare the additive orders of elements.}
+\hint{M14}{Contradiction: if neither contains the other, pick \(h ∈ H ∖ K\) and
+\(k ∈ K ∖ H\), and ask where \(hk\) lies.}
+\hint{M15}{Fundamental homomorphism theorem. Look for a homomorphism from \(ℤ × ℤ\)
+onto \(ℤ × ℤ_{2}\) whose kernel is \(⟨(2, 2)⟩\): start with
+\((a, b) ↦ a − b\).}
+\hint{M16}{Conjugation: \(ba = a^{-1}(ab)a\). Compute $(ba)^n$.}
+\hint{M17}{Fundamental homomorphism theorem for rings. In the quotient,
+\(2 + i = 0\), so \(i\) behaves like \({−}2\); define the homomorphism
+by \(a + bi ↦ a − 2b\) modulo 5.}
+\hint{M18}{Normality: conjugate an element of \(N\) by \(g\), and note that as
+\(x\) runs over \(G\), so does \(gx\). Each \(xHx^{-1}\) is a subgroup,
+because conjugation by \(x\) is an isomorphism.}
+
+\head{Bridge to Book III}
+
+\enlargethispage{2\baselineskip}
+
+These three problems preview linear algebra using only the tools of this
+Book: groups, subgroups and homomorphisms. A \emph{vector space} is an
+abelian group with a scalar multiplication;
+\xref{sec-III-2}{Book III, section 2} starts from there. The problems
+are small cases of what Book III studies in general: subspaces
+(\xref{sec-III-3}{Book III, section 3}), linear maps
+(\xref{sec-III-7}{Book III, section 7}), and their null spaces and
+ranges (\xref{sec-III-8}{Book III, section 8}).
+
+\exerciseheadplain{Problems}
+
+\exercise{B1}{}{}{Let \(V = ℤ_{2}^{3}\), the set of triples \((a, b, c)\) with entries in
+\(ℤ_{2}\), with componentwise addition.
+
+(a) Show that \(V\) is an abelian group of order 8 in which every
+element is its own inverse.
+
+(b) For \(k ∈ ℤ_{2}\) and \(v ∈ V\), let \(kv\) be \(v\) multiplied
+componentwise by \(k\). Show that every subgroup of \(V\) is closed
+under this scalar multiplication.
+
+(c) Show that the subgroups of order 4 are exactly the sets
+\(\{0, u, v, u + v\}\) with \(u\), \(v\) different non-zero elements,
+and count them.}
+\exercise{B2}{}{}{In the group \((ℝ^{2}, + )\), call a subgroup \(H\) \emph{closed under
+scalars} if \(tv ∈ H\) for every \(t ∈ ℝ\) and \(v ∈ H\).
+
+(a) Show that \(ℤ^{2}\) is a subgroup of \(ℝ^{2}\) that is not closed
+under scalars.
+
+(b) For \(v ≠ 0\), show that the line \(ℝv = \{tv\;{:}\;t ∈ ℝ\}\) is a
+subgroup closed under scalars.
+
+(c) Prove that the only subgroups closed under scalars are \(\{0\}\),
+the lines \(ℝv\) with \(v ≠ 0\), and \(ℝ^{2}\) itself.}
+\exercise{B3}{}{}{(a) Let \(f\;{:}\;ℝ^{2} → ℝ^{2}\) be a group homomorphism with
+\(f(tv) = tf(v)\) for all \(t ∈ ℝ\) and \(v ∈ ℝ^{2}\). Write
+\(f(1, 0) = (a, c)\) and \(f(0, 1) = (b, d)\). Show that
+$f(x, y) = (ax + by,\, cx + dy)$ for all \(x\), \(y\).
+
+(b) For \(f(x, y) = (x + 2y, 2x + 4y)\), find the kernel and the range
+of \(f\), and describe the cosets of the kernel geometrically.
+
+(c) Show that a map of the form in (a) is injective if and only if
+\(ad − bc ≠ 0\).}
+
+\hinthead
+
+\hint{B1}{Addition in each coordinate is addition in \(ℤ_{2}\), where
+\(1 + 1 = 0\). For (b), there are only two scalars, 0 and 1. For (c),
+every non-zero element has order 2 by (a); start from two different
+non-zero elements of the subgroup.}
+\hint{B2}{For (c), suppose \(H\) contains two non-zero vectors \(u\) and \(v\)
+that are not multiples of each other, and show that every vector
+\((x, y)\) is \(su + tv\) for some real \(s\), \(t\).}
+\hint{B3}{For (a), write \((x, y) = x(1, 0) + y(0, 1)\). For (b), solve
+\(f(x, y) = (0, 0)\), and use the fundamental homomorphism theorem. For
+(c), an injective homomorphism has kernel \(\{0\}\).}

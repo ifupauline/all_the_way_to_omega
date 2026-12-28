@@ -1,0 +1,76 @@
+\answerhead{sec-\bookid-10}{10}{Direct proof and common mistakes}
+
+\answer{10.1}{}{Let \(m = 2k\) and \(n = 2l\) with \(k\), \(l\) integers. Then
+\(m + n = 2(k + l)\), and \(k + l\) is an integer, so \(m + n\) is even.
+∎}
+\answer{10.2}{}{Let \(n = 2k + 1\). Then \(n^{2} − 1 = 4k^{2} + 4k = 4(k^{2} + k)\),
+divisible by 4. ∎}
+\answer{10.3}{}{\(b = ak\) and \(c = bl\) for integers \(k\), \(l\), so
+\(c = (ak)l = a(kl)\), and \(kl\) is an integer. ∎}
+\answer{10.4}{}{\((x − y)^{2} ≥ 0\), and expanding gives \(x^{2} − 2xy + y^{2} ≥ 0\), so
+\(x^{2} + y^{2} ≥ 2\)\(xy\). ∎}
+\answer{10.5}{On scratch paper,
+\(x/(x^{2} + 1) ≤ 1/2 ⇔ 2x ≤ x^{2} + 1 ⇔ 0 ≤ (x − 1)^{2}\), and each
+step reverses because \(x^{2} + 1 > 0\).}{\((x − 1)^{2} ≥ 0\) gives \(x^{2} + 1 ≥ 2x\). Dividing by
+\(2(x^{2} + 1)\), which is positive, gives \(x/(x^{2} + 1) ≤ 1/2\). ∎}
+\answer{10.6}{}{The proof starts from ``\(n\) is divisible by 4'' and reaches
+``\(n^{2}\) is divisible by 4''. So it proves the converse, not the
+claim. The claim is false: for \(n = 2\), \(n^{2} = 4\) is divisible by
+4, but 2 is not.}
+\answer{10.7}{}{Take \(n = 11k\) with \(k ≥ 1\). Then
+\(n^{2} − n + 11 = 121k^{2} − 11k + 11 = 11(11k^{2} − k + 1)\). The
+second factor is greater than 1, because \(11k^{2} > k\). So the number
+is a product of two factors greater than 1, and it is not prime. There
+are infinitely many such \(n\). For \(n = 11\) it is \(121 = 11^{2}\). ∎}
+\answer{10.8}{}{Squaring can add solutions. Check them: \(x = 2\) gives \(\sqrt{4} = 2\)
+✓, but \(x = {−}1\) gives \(\sqrt{1} = 1 ≠ {−}1\). The only solution is
+\(x = 2\).}
+\answer{10.9}{}{Multiplying by \(x\) reverses the inequality when \(x < 0\):
+\(x = {−}1\) satisfies \(1/x < 5\) but not \(x > 1/5\). Correct solution
+by cases: if \(x > 0\), then \(1/x < 5 ⇔ 1 < 5x ⇔ x > 1/5\); if
+\(x < 0\), then \(1/x < 0 < 5\) always.
+
+So \(1/x < 5\) exactly when \(x < 0\) or \(x > 1/5\).}
+\answer{10.10}{}{\(h = he = h(gk) = (hg)k = ek = k\), using the identity, \(gk = e\),
+associativity, \(hg = e\) and the identity again. ∎}
+\answer{10.11}{}{The argument shows only that \(({−}2 = 2) ⇒ (4 = 4)\). A true conclusion
+says nothing about the hypothesis. The first implication cannot be
+reversed: from \(a^{2} = b^{2}\) we can only conclude \(a = b\) or
+\(a = {−}b\), and here the second is the true one, since
+\({−}2 = −\)(2). The claim is false.}
+\answer{10.12}{}{Scratch work:
+\((a + b)/2 ≥ \sqrt{ab} ⇐ a + b ≥ 2\sqrt{ab} ⇐ a − 2\sqrt{a}\sqrt{b} + b ≥ 0 ⇐ (\sqrt{a} − \sqrt{b})^{2} ≥ 0\).
+Proof: \((\sqrt{a} − \sqrt{b})^{2} ≥ 0\). Expanding,
+\(a − 2\sqrt{a}\sqrt{b} + b ≥ 0\). Since \(a\), \(b ≥ 0\),
+\(\sqrt{a}\sqrt{b} = \sqrt{ab}\), so \(a + b ≥ 2\sqrt{ab}\), and
+dividing by 2 gives the claim. ∎
+
+Equality holds exactly when \(\sqrt{a} = \sqrt{b}\), that is \(a = b\).}
+\answer{10.13}{The only rule that produces a product \(({−}1)({−}1)\) from known facts
+is the distributive law, so look for a sum that equals 0 and contains
+\({−}1\), namely \(1 + ({−}1)\).}{First, \(({−}1) · 1 = 1 · ({−}1) = {−}1\).
+
+Then
+\(0 = ({−}1) · 0 = ({−}1)(1 + ({−}1)) = ({−}1) · 1 + ({−}1)({−}1) = {−}1 + ({−}1)({−}1)\).
+Adding 1 to both sides and using associativity,
+\(1 = (1 + ({−}1)) + ({−}1)({−}1) = 0 + ({−}1)({−}1) = ({−}1)({−}1)\). ∎
+
+Then
+\(({−}x)({−}y) = (({−}1)x)(({−}1)y) = (({−}1)({−}1))(xy) = 1 · xy = xy\),
+by \mbox{commutativity} and associativity. ∎
+
+In particular, if \(a\), \(b < 0\), write \(a = {−}x\) and \(b = {−}y\)
+with \(x\), \(y > 0\): then \(ab = xy > 0\).}
+\answer{10.14}{Use the hypothesis to reduce three letters to two, then expand; the
+factor \(a + b\) appears on its own.}{Since \(c = {−}(a + b)\),
+\(a^{3} + b^{3} + c^{3} = a^{3} + b^{3} − (a + b)^{3} = a^{3} + b^{3} − a^{3} − 3a^{2}b − 3ab^{2} − b^{3} = {−}3ab(a + b) = 3ab · ({−}(a + b)) = 3\)\(abc\).
+∎}
+\answer{10.15}{The product is the goal, but nothing is known about products of the
+\(d_{i}\); their sum, in contrast, can be computed exactly.}{Let \(d_{i} = x_{i} − i\). Their sum is
+\((x_{1} + \cdots + x_{n}) − (1 + \cdots + n) = 0\), because the
+\(x_{i}\) are the numbers 1, \(\ldots\), \(n\) in another order.
+
+Suppose every \(d_{i}\) were odd, \(d_{i} = 2k_{i} + 1\). Then their sum
+would be \(2(k_{1} + \cdots + k_{n}) + n\), which is odd because \(n\)
+is odd. But 0 is even. So some \(d_{i}\) is even, and then the whole
+product is even. ∎}

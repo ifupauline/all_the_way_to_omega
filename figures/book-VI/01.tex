@@ -1,0 +1,58 @@
+% Section VI.1
+\tikzset{VIcon/.style={circle,draw=gr!60,fill=bg,line width=.6pt,inner sep=0pt,minimum size=18pt}, VIroot/.style={circle,draw=ac,fill=ac!12,line width=.9pt,inner sep=0pt,minimum size=18pt}, VIleaf/.style={inner sep=2.5pt}, VIbr/.style={gr,line width=.6pt}}
+\newcommand{\figVIoneTree}{\drawing{\begin{tikzpicture}[x=.66cm,y=.95cm]
+\foreach \x/\s in {1/(,2/(,3/p_0,4/\wedge,5/p_1,6/),8/(,9/p_0,10/\to,11/\bot,12/),13/)} \node[inner sep=2pt] (s\x) at (\x,0) {$\s$};
+\node[inner sep=2pt,ac] (s7) at (7,0) {$\boldsymbol{\to}$};
+\node[VIroot] (r) at (7,3.1) {$\to$}; \node[VIcon] (a) at (4,2.2) {$\wedge$}; \node[VIcon] (i) at (10,2.2) {$\to$};
+\node[VIleaf] (l3) at (3,1.15) {$p_0$}; \node[VIleaf] (l5) at (5,1.15) {$p_1$}; \node[VIleaf] (l9) at (9,1.15) {$p_0$}; \node[VIleaf] (l11) at (11,1.15) {$\bot$};
+\draw[VIbr] (r) -- (a) (r) -- (i) (a) -- (l3) (a) -- (l5) (i) -- (l9) (i) -- (l11);
+\foreach \n/\x in {l3/3,a/4,l5/5,l9/9,i/10,l11/11} \draw[gr!70,dotted,line width=.7pt] (\n) -- (s\x);
+\draw[ac,dotted,line width=.8pt] (r) -- (s7);
+\draw[bl,line width=.8pt] (2,-.32) -- (2,-.45) -- (6,-.45) -- (6,-.32); \draw[bl,line width=.8pt] (8,-.32) -- (8,-.45) -- (12,-.45) -- (12,-.32);
+\draw[ac,line width=.8pt] (1,-.32) -- (1,-.68) -- (13,-.68) -- (13,-.32);
+\end{tikzpicture}}{\lab{A tree on one line.} Each atom and each connective of the string stands under its place in the tree. A pair of brackets, joined below the line, encloses exactly one connective together with everything that hangs from it; the outer pair belongs to the root.}}
+
+\newcommand{\figVIoneTwoTrees}{\drawing{\begin{tikzpicture}[x=1cm,y=.95cm]
+\node[VIroot] (r) at (0,0) {$\vee$}; \node[VIcon] (a) at (-.9,-1) {$\wedge$}; \node[VIleaf] (c) at (.9,-1) {$p_2$};
+\node[VIleaf] (x) at (-1.6,-2) {$p_0$}; \node[VIleaf] (y) at (-.2,-2) {$p_1$};
+\draw[VIbr] (r) -- (a) (r) -- (c) (a) -- (x) (a) -- (y); \node at (-.2,-2.75) {$(p_0 \wedge p_1) \vee p_2$};
+\begin{scope}[shift={(5.6,0)}]
+\node[VIroot] (r) at (0,0) {$\wedge$}; \node[VIleaf] (c) at (-.9,-1) {$p_0$}; \node[VIcon] (a) at (.9,-1) {$\vee$};
+\node[VIleaf] (x) at (.2,-2) {$p_1$}; \node[VIleaf] (y) at (1.6,-2) {$p_2$};
+\draw[VIbr] (r) -- (a) (r) -- (c) (a) -- (x) (a) -- (y); \node at (.2,-2.75) {$p_0 \wedge (p_1 \vee p_2)$};
+\end{scope}
+\end{tikzpicture}}{\lab{Same symbols, two trees.} Both formulas read $p_0,\wedge,p_1,\vee,p_2$ from left to right. Only the brackets say which connective is at the root.}}
+
+\newcommand{\figVIoneLayers}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob,rounded corners=9pt] (-.95,-2.1) rectangle (10.1,2.1); \draw[blob,fill=ac!5,rounded corners=8pt] (-.8,-1.95) rectangle (4.5,1.95); \draw[blob,fill=ac!11,rounded corners=7pt] (-.65,-1.8) rectangle (.65,1.8);
+\node (p) at (0,1.35) {$p_0$}; \node (q) at (0,.45) {$p_1$}; \node (b) at (0,-.45) {$\bot$}; \node at (0,-1.3) {$\cdots$};
+\node (c) at (3,.9) {$(p_0 \wedge p_1)$}; \node (d) at (3,-.45) {$(p_0 \to \bot)$}; \node at (3,-1.3) {$\cdots$};
+\node (e) at (7.7,.25) {$((p_0 \wedge p_1) \to (p_0 \to \bot))$}; \node at (7.7,-1.3) {$\cdots$};
+\draw[go] (p) -- (c); \draw[go] (q) -- (c); \draw[act] (p) to[bend right=8] (d); \draw[act] (b) -- (d); \draw[go] (c) -- (e.170); \draw[go] (d) -- (e.190);
+\node[below,font=\small] at (0,-2.1) {atoms}; \node[below,font=\small] at (3,-2.1) {after one step}; \node[below,font=\small] at (7.7,-2.1) {after two steps};
+\end{tikzpicture}}{\lab{A property travels along the arrows.} Every formula is reached from atoms in finitely many steps. If the atoms have the property, and each step hands it on, then every formula has it.}}
+
+\newcommand{\figVIoneCount}{\drawing{\begin{tikzpicture}[x=.72cm,y=.72cm]
+\foreach \y in {0,1,2} {\draw[thinline,gr!35] (.5,\y) -- (13.5,\y); \node[left,font=\small] at (.4,\y) {$\y$};}
+\foreach \x/\s in {1/(,2/(,3/p_0,4/\wedge,5/p_1,6/),8/(,9/p_0,10/\to,11/\bot,12/),13/)} \node at (\x,-.75) {$\s$};
+\node[ac] at (7,-.75) {$\boldsymbol\to$};
+\draw[ac!45,line width=3.5pt] (7,-.4) -- (7,.8);
+\draw[gr,line width=.8pt] (1,1) -- (2,2) -- (5,2) -- (6,1) -- (7,1) -- (8,2) -- (11,2) -- (12,1) -- (13,0);
+\foreach \x/\y in {1/1,2/2,3/2,4/2,5/2,6/1,8/2,9/2,10/2,11/2,12/1,13/0} \node[pt] at (\x,\y) {};
+\node[hot,inner sep=2.4pt] at (7,1) {};
+\node[above,font=\small] at (4,2.05) {inside $\varphi_1$}; \node[above,font=\small] at (10,2.05) {inside $\varphi_2$};
+\end{tikzpicture}}{\lab{Counting the brackets.} The height above each symbol is the number of opening minus closing brackets read so far. It is at least $1$ until the last bracket brings it to $0$. The main connective is the first connective at height $1$.}}
+
+\newcommand{\figVIoneSubst}{\drawing{\begin{tikzpicture}[x=1cm,y=.95cm]
+\node[VIcon] (r) at (0,0) {$\to$}; \node[VIleaf,draw=ac,line width=.7pt] (c) at (-.9,-1) {$p_0$}; \node[VIcon] (a) at (.9,-1) {$\wedge$};
+\node[VIleaf] (x) at (.2,-2) {$p_1$}; \node[VIleaf,draw=ac,line width=.7pt] (y) at (1.6,-2) {$p_0$};
+\draw[VIbr] (r) -- (a) (r) -- (c) (a) -- (x) (a) -- (y);
+\draw[act] (2.3,-1) -- node[above,text=black,font=\small] {$[\neg p_2/p_0]$} (3.9,-1);
+\begin{scope}[shift={(6.4,0)}]
+\fill[ac!10,rounded corners=6pt] (-1.4,-.62) rectangle (-2.75+2.75-.02,-2.35); \fill[ac!10,rounded corners=6pt] (1.35,-1.62) rectangle (2.75,-3.35);
+\node[VIcon] (r) at (0.35,0) {$\to$}; \node[VIcon] (c) at (-.7,-1) {$\to$}; \node[VIcon] (a) at (1.4,-1) {$\wedge$};
+\node[VIleaf] (u) at (-1.15,-2) {$p_2$}; \node[VIleaf] (v) at (-.25,-2) {$\bot$};
+\node[VIleaf] (x) at (.75,-2) {$p_1$}; \node[VIcon] (y) at (2.05,-2) {$\to$}; \node[VIleaf] (s) at (1.6,-3) {$p_2$}; \node[VIleaf] (t) at (2.5,-3) {$\bot$};
+\draw[VIbr] (r) -- (a) (r) -- (c) (a) -- (x) (a) -- (y) (c) -- (u) (c) -- (v) (y) -- (s) (y) -- (t);
+\end{scope}
+\end{tikzpicture}}{\lab{A tree grafted onto leaves.} On the left $p_0 \to (p_1 \wedge p_0)$. Every leaf $p_0$ is cut off, and a copy of the tree of $\neg p_2 = (p_2 \to \bot)$ grows in its place.}}

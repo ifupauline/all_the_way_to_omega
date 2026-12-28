@@ -1,0 +1,24 @@
+% Section I.8
+\tikzset{Iset/.style={draw=ac,fill=ac!14,line width=.8pt}, Ibset/.style={draw=bl,fill=bl!9,line width=.8pt}}
+\newcommand{\figIeightCounter}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\draw[Ibset] (0,0) ellipse (2.1 and 1.15); \draw[Iset] (-.35,-.05) ellipse (1 and .65); \node[text=ac] at (-.35,-.05) {$H$}; \node[text=bl] at (1.35,0) {$C$}; \node[font=\small] at (0,-1.55) {the claim is true};
+\end{scope}
+\begin{scope}[xshift=6.2cm]
+\draw[Ibset] (.5,0) ellipse (1.7 and 1.15); \draw[Iset,fill opacity=.55] (-1.05,-.05) ellipse (1.15 and .7); \draw[ac,line width=.8pt] (-1.05,-.05) ellipse (1.15 and .7); \node[text=ac] at (-.5,-.05) {$H$}; \node[text=bl] at (1.2,0) {$C$}; \node[hot] (p) at (-1.7,-.05) {}; \draw[thinline] (p) -- (-2.35,.85) node[above,text=black,font=\small] {counterexample}; \node[font=\small] at (0,-1.55) {the claim is false};
+\end{scope}
+\end{tikzpicture}}{\lab{The claim ``if $H$, then $C$''.} It is true when all of $H$ lies inside $C$. One single point of $H$ outside $C$ is enough to destroy it.}}
+
+\newcommand{\figIeightParabola}{\drawing{\begin{tikzpicture}[x=1.35cm,y=.75cm]
+\draw[thinline,->] (-2.1,0) -- (2.2,0); \draw[thinline,->] (0,-.2) -- (0,3.3);
+\draw[bl,line width=1pt,domain=-1.75:1.75,samples=60] plot (\x,{\x*\x}); \node[text=bl,right] at (1.7,2.7) {$y = x^2$};
+\draw[ac,line width=.7pt,densely dashed] (-1,0) -- (-1,1) -- (1,1) -- (1,0); \node[hot] at (-1,1) {}; \node[hot] at (1,1) {};
+\node[font=\small,below] at (-1,0) {$-1$}; \node[font=\small,below] at (1,0) {$1$}; \node[font=\small,above right] at (0,1) {$1$};
+\end{tikzpicture}}{\lab{Two numbers, one square.} The numbers $1$ and $-1$ are different, but their squares are equal. If we keep only the right half of the curve, each height is reached once: that is the repair below.}}
+
+\newcommand{\figIeightEuler}{\par\vspace{2pt}{\centering\begin{tikzpicture}[x=.285cm,y=.285cm]
+\foreach \i in {0,...,39} \draw[bl!60,fill=bl!10,line width=.4pt] (\i,0) rectangle (\i+1,1);
+\draw[ac,fill=ac,line width=.4pt] (40,0) rectangle (41,1);
+\foreach \i in {0,10,20,30} \node[font=\footnotesize,below] at (\i+.5,0) {$\i$}; \node[font=\footnotesize,below,text=ac] at (40.5,0) {$40$};
+\node[font=\footnotesize,above] at (20,1) {forty primes in a row}; \node[font=\footnotesize,above,text=ac] at (39.6,1) {$41 \cdot 41$};
+\end{tikzpicture}\par}}

@@ -1,0 +1,503 @@
+\gdef\seclabel{When needed}\sectionpage{8}{Power objects, exponentials and finite colimits}{after Mac Lane and Moerdijk, §IV.1--5\par\lab{You need} \xref{sec-VII-2}{Book VII, sections 2}, \xref{sec-VII-3}{3} and
+\xref{sec-VII-6}{6} (\(Ω\), toposes, power objects);
+\xref{sec-V-10}{Book V, sections 10} (the Yoneda lemma) and
+\xref{sec-V-21}{21} (monads and Beck's theorem)\par\lab{When needed:} for the proof that power objects give colimits;
+\xref{sec-VIII-9}{sections 9} and \xref{sec-VIII-10}{10} use only its
+definitions and statements.}
+
+\head{The question}
+
+\xref{it-VII-3.1}{Book VII, Definition 3.1} asks four things of a topos:
+finite limits, finite colimits, exponentials and a subobject classifier.
+This list is redundant. Here we start from less, finite limits and power
+objects, and \emph{construct} exponentials and finite colimits.
+\xref{it-VII-6.3}{Book VII, Theorem 6.3} stated this without proof.
+
+\head{The idea}
+
+Why do power objects contain so much? A function is a relation whose
+fibres are singletons. So the object of functions from \(B\) to \(C\)
+can be cut out of the object of relations between \(B\) and \(C\), by an
+equation. This is \xref{it-VIII-8.8}{Theorem 8.8}.
+
+\figVIIIeightRelations
+
+Colimits are more surprising, because the axioms speak only of limits.
+The idea is to describe an object by its power object. A quotient \(Q\)
+of \(B\) is hard to describe directly, but its subsets are easy: they
+are the subsets of \(B\) that respect the identifications.
+
+\figVIIIeightQuotient
+
+In general, maps \emph{out of} a colimit become maps into a limit: \(P\)
+turns colimits into limits. So we compute the limit that ought to be
+\(P\)(colimit), and we must then recover an object from its power
+object. Monadicity says that this is possible: an object of
+\(ℰ^{\mathrm{op}}\) is the same thing as an algebra, that is a power
+object with its algebraic structure.
+
+In \(\mathbf{Set}\) the algebraic structure is that of a complete atomic
+Boolean algebra, and a set is recovered as the set of atoms of its power
+set. In a general topos there may be no atoms, and Boolean algebras are
+not enough. Beck's theorem does the work without asking what the
+algebras look like.
+
+\head{Power objects}
+
+In this section ``topos'' means only the following.
+
+\nexttarget{it-\bookid-8.1}\statement{Definition 8.1}{Topos}{Mac Lane and Moerdijk, §IV.1}{A \emph{topos} is a category \(ℰ\) with finite limits, together with:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  a subobject classifier true : \(1 → Ω\)
+  (\xref{it-VII-2.4}{Book VII, Definition 2.4});
+\item
+  for each object \(B\) a \emph{power object} \(P(B)\) and an arrow
+  \({∈_{B}}\;{:}\;B × P(B) → Ω\), such that for every arrow
+  \(f\;{:}\;B × A → Ω\) there is exactly one arrow \(g\;{:}\;A → P(B)\)
+  with \(f = {∈_{B}} ∘ (1_{B} × g)\). We call \(g\) the \emph{transpose}
+  of \(f\).
+\end{itemize}}
+
+So there are bijections, natural in \(A\):
+
+\nopagebreak
+
+\display{\operatorname{Sub}(B\times A)\;\cong\;\operatorname{Hom}(B\times A,\Omega)\;\cong\;\operatorname{Hom}(A,P(B)).}
+
+A subobject \(S ↣ B × A\) is a \emph{relation}, or a family of
+subobjects of \(B\) indexed by \(A\). If \(g\;{:}\;A → P(B)\)
+corresponds to \(S\), we say that \(g\) \emph{names} \(S\).
+
+\figVIIIeightNames
+
+For \(A = 1\) this gives
+\(\operatorname{Hom}(1, P(B)) ≅ \operatorname{Sub}(B)\). This is
+\xref{it-VII-6.1}{Book VII, Definition 6.1} with the two factors
+exchanged.
+
+Conversely, natural bijections
+\(\operatorname{Sub}(B × A) ≅ \operatorname{Hom}(A, P(B))\) for all
+\(B\) are enough to make \(ℰ\) a topos, with \(Ω = P(1)\)
+(\xref{it-VII-6.6}{Book VII, Theorem 6.6}).
+
+\head{Inverse images: \(P\) is a functor}
+
+\nexttarget{it-\bookid-8.2}\statement{Lemma 8.2}{\(P\) is a functor}{Mac Lane and Moerdijk, §IV.1}{For \(h\;{:}\;B → C\) there is exactly one arrow
+\(P(h)\;{:}\;P(C) → P(B)\) such that, whenever \(g\;{:}\;A → P(C)\)
+names \(S ↣ C × A\), the arrow \(P(h) ∘ g\) names the pullback
+\((h × 1_{A})^{-1}(S) ↣ B × A\). This makes \(P\) a functor
+\(ℰ^{\mathrm{op}} → ℰ\). In \(\mathbf{Set}\), \(P(h)\) is the inverse
+image \(U ↦ h^{-1}(U)\).}
+
+\figVIIIeightInverse
+
+\emph{Proof.} The maps
+\((h × 1_{A})^{-1}\;{:}\;\operatorname{Sub}(C × A) → \operatorname{Sub}(B × A)\)
+are natural in \(A\), because pullbacks can be pasted. So they are given
+by composition with exactly one arrow \(P(h)\), by the Yoneda lemma.
+Pulling back along \(h ∘ k\) is pulling back along \(h\) and then along
+\(k\), so \(P(h ∘ k) = P(k) ∘ P(h)\). ∎
+
+\head{Singletons}
+
+\nexttarget{it-\bookid-8.3}\statement{Lemma 8.3}{Singletons}{Mac Lane and Moerdijk, Lemma IV.1.1 and Proposition IV.1.2}{Let \(δ_{B}\;{:}\;B × B → Ω\) be the character of the diagonal, and let
+\(\{·\}_{B}\;{:}\;B → P(B)\) be its transpose.
+
+(a) For \(b\;{:}\;X → B\), the arrow \(\{·\}_{B} ∘ b\) names the graph
+\(⟨b, 1_{X}⟩\;{:}\;X ↣ B × X\).
+
+(b) \(\{·\}_{B}\) is monic.
+
+(c) Every monic is an equaliser, and an arrow that is monic and epic is
+an isomorphism: a topos is \emph{balanced}.}
+
+\emph{Proof.} (a) \(\{·\}_{B}\) names the diagonal
+\(⟨1_{B}, 1_{B}⟩\;{:}\;B ↣ B × B\). Its pullback along \(1_{B} × b\) is
+\(⟨b, 1_{X}⟩\).
+
+(b) If \(\{·\}_{B} ∘ b = \{·\}_{B} ∘ b^{\prime}\), then \(⟨b, 1_{X}⟩\)
+and \(⟨b^{\prime}, 1_{X}⟩\) are the same subobject:
+\(⟨b, 1_{X}⟩ = ⟨b^{\prime}, 1_{X}⟩ ∘ i\) for an isomorphism \(i\). The
+second components give \(i = 1_{X}\), and then \(b = b^{\prime}\).
+
+(c) This is \xref{it-VII-7.2}{Book VII, Theorem 7.2} and
+\xref{it-VII-7.3}{Corollary 7.3}; their proofs use only \(Ω\) and finite
+limits. ∎
+
+\head{Direct images along monics}
+
+The construction of colimits needs one more operation. It is the image
+of a subobject, in the easy case where the arrow is monic, so that no
+factorisation is required.
+
+\nexttarget{it-\bookid-8.4}\statement{Definition 8.4}{Direct image along a monic}{Mac Lane and Moerdijk, §IV.3}{Let \(k\;{:}\;B^{\prime} ↣ B\) be monic. Then
+\(∃_{k}\;{:}\;P(B^{\prime}) → P(B)\) is the arrow such that, whenever
+\(g\;{:}\;A → P(B^{\prime})\) names \(S ↣ B^{\prime} × A\), the arrow
+\(∃_{k} ∘ g\) names the composite \(S ↣ B^{\prime} × A ↣ B × A\).}
+
+It exists by the Yoneda lemma, as in \xref{it-VIII-8.2}{Lemma 8.2}: for
+\(h\;{:}\;A^{\prime} → A\), the square with sides \(k × 1\) and
+\(1 × h\) is a pullback, so composing with \(k × 1\) commutes with
+pulling back along \(1 × h\).
+
+\nexttarget{it-\bookid-8.5}\statement{Lemma 8.5}{Beck--Chevalley condition for monics}{Mac Lane and Moerdijk, Proposition IV.3.2 and Corollary IV.3.3}{Let the left square be a pullback with \(k\) monic. Then the right
+square commutes. In particular \(P(k) ∘ ∃_{k} = 1\) for every monic
+\(k\).
+
+\figVIIIeightBeck}
+
+\emph{Proof.} Let \(S ↣ B^{\prime} × A\). By the pullback lemma, applied
+to the pullback of \(S\) along \(g^{\prime} × 1\) and to the left square
+times \(A\), the pullback of \((k × 1) ∘ S\) along \(g × 1\) is
+\((m × 1) ∘ (g^{\prime} × 1)^{-1}(S)\). So both composites name the same
+relation, for every \(S\).
+
+For the last statement take \(g = k\): since \(k\) is monic, the
+pullback of \(k\) along itself has \(g^{\prime} = m = 1\). ∎
+
+\head{Finite colimits}
+
+\nexttarget{it-\bookid-8.6}\statement{Theorem 8.6}{Finite colimits}{Mac Lane and Moerdijk, Theorems IV.5.1, IV.5.3, Corollary IV.5.4}{Let \(ℰ\) be a topos.
+
+(a) \(P\;{:}\;ℰ^{\mathrm{op}} → ℰ\) has the left adjoint
+\(P^{\mathrm{op}}\;{:}\;ℰ → ℰ^{\mathrm{op}}\), the same functor seen in
+the opposite categories.
+
+(b) \(P\) is monadic: \(ℰ^{\mathrm{op}}\) is equivalent to the category
+of algebras of the monad \(T = P ∘ P^{\mathrm{op}}\) on \(ℰ\).
+
+(c) \(ℰ\) has all finite colimits.}
+
+This generalises Paré's theorem for \(\mathbf{Set}\)
+(\xref{it-V-21.8}{Book V, Theorem 21.8}). The walkthrough proves it.
+Exponentials are \xref{it-VIII-8.8}{Theorem 8.8} below. Together they
+give what we announced.
+
+\head{Proof, step by step: finite colimits from power objects (Theorem 8.6)}
+
+\begin{steps}
+\step{The adjunction.}{A relation between \(A\) and \(B\) is the same thing as a relation
+between \(B\) and \(A\). In \(\mathbf{Set}\), the unit \(A → P(P(A))\)
+sends \(a\) to \(\{U ⊆ A\;{:}\;a ∈ U\}\).}{Exchanging factors gives natural bijections
+\(\operatorname{Hom}(A, P(B)) ≅ \operatorname{Sub}(B × A) ≅ \operatorname{Sub}(A × B) ≅ \operatorname{Hom}(B, P(A))\),
+and \(\operatorname{Hom}(B, P(A))\) in \(ℰ\) is
+\(\operatorname{Hom}(P(A), B)\) in \(ℰ^{\mathrm{op}}\). So
+\(P^{\mathrm{op}} ⊣ P\).}
+\step{\(P\) is faithful.}{A function is determined by the inverse images of singletons.}{Let \(h\;{:}\;B → A\). By \xref{it-VIII-8.3}{Lemma 8.3}, \(\{·\}_{A}\)
+names the diagonal of \(A × A\). So \(P(h) ∘ \{·\}_{A}\) names its
+pullback along \(h × 1\), which is the graph
+\(⟨1_{B}, h⟩\;{:}\;B ↣ B × A\). If \(P(h) = P(k)\), then \(h\) and \(k\)
+have the same graph, so \(h = k\).}
+\step{\(P\) reflects isomorphisms.}{A topos is balanced (\xref{it-VIII-8.3}{Lemma 8.3}).}{A faithful functor reflects monics and epics
+(\xref{it-VII-28.2}{Book VII, Proposition 28.2}). So if \(P(h)\) is an
+isomorphism, \(h\) is monic and epic in \(ℰ\), and \(h\) is an
+isomorphism.}
+\step{Reflexive pairs in \(ℰ^{\mathrm{op}}\).}{If \(h ∘ x = k ∘ y\), compose with \(d\) to get \(x = y\); so \(x\)
+equalises \(h\) and \(k\), and it factors uniquely through \(g\).}{A coequaliser of a reflexive pair in \(ℰ^{\mathrm{op}}\) is an equaliser
+\(g\;{:}\;C → B\) in \(ℰ\) of two arrows \(h\), \(k\;{:}\;B → A\) with a
+common left inverse \(d\), so \(d ∘ h = d ∘ k = 1_{B}\). It exists,
+because \(ℰ\) has equalisers. The arrows \(h\) and \(k\) are monic,
+because of \(d\). And the following square is a pullback:
+
+\figVIIIeightReflexive}
+\step{\(P\) preserves these coequalisers.}{\xref{it-V-21.3}{Book V, Definition 21.3} and
+\xref{it-V-21.4}{Lemma 21.4}. This is the heart of the proof: for sets,
+choosing the \emph{smallest} subset of \(B\) with a given trace on \(C\)
+is a splitting.}{\xref{it-VIII-8.5}{Lemma 8.5} gives three equations:
+
+\display{P(k)\circ\exists_h=\exists_g\circ P(g),\qquad P(g)\circ\exists_g=1,\qquad P(h)\circ\exists_h=1.}
+
+Also \(P(g) ∘ P(h) = P(g) ∘ P(k)\), because \(h ∘ g = k ∘ g\).
+
+These four equations say that \(P(k)\), \(P(h)\;{:}\;P(A) ⇉ P(B)\) and
+\(P(g)\;{:}\;P(B) → P(C)\) form a split coequaliser, with splittings
+\(∃_{g}\) and \(∃_{h}\). So \(P(g)\) is a coequaliser of \(P(h)\) and
+\(P(k)\).
+
+\figVIIIeightSplit}
+\step{\(P\) is monadic.}{This is Beck's theorem in the form of \xref{it-VIII-8.9}{Theorem 8.9}
+below.}{\(P\) has a left adjoint (step 1), \(ℰ^{\mathrm{op}}\) has coequalisers
+of reflexive pairs (step 4), \(P\) preserves them (step 5), and \(P\)
+reflects isomorphisms (step 3).}
+\step{Conclusion.}{\xref{it-V-21.11}{Book V, Proposition 21.11}.}{The forgetful functor from algebras to \(ℰ\) creates limits, and \(ℰ\)
+has finite limits. So the category of algebras has finite limits, and so
+has the equivalent category \(ℰ^{\mathrm{op}}\). A finite limit in
+\(ℰ^{\mathrm{op}}\) is a finite colimit in \(ℰ\). ∎}
+\end{steps}
+
+\head{One notion of topos}
+
+A category is a topos in the sense of \xref{it-VIII-8.1}{Definition 8.1}
+if and only if it is one in the sense of
+\xref{it-VII-3.1}{Book VII, Definition 3.1}. In one direction use
+\xref{it-VIII-8.6}{Theorems 8.6} and \xref{it-VIII-8.8}{8.8}, in the
+other \(P(B) = Ω^{B}\) (\xref{ex-VIII-8.7}{exercise 8.7}). So from now
+on everything that Book VII proved for toposes is available.
+
+\nexttarget{it-\bookid-8.7}\statement{Definition 8.7}{Logical functor}{Mac Lane and Moerdijk, §IV.2}{A functor \(T\;{:}\;ℰ → ℱ\) between toposes is \emph{logical} if it
+preserves finite limits, the subobject classifier and exponentials, all
+up to isomorphism: \(T\)(true) is a subobject classifier of \(ℱ\), and
+\(T\)(ev) is an evaluation that makes \(T(C^{B})\) an exponential of
+\(T(C)\) by \(T(B)\). By the proof of \xref{it-VIII-8.8}{Theorem 8.8} it
+is enough to preserve finite limits and power objects.}
+
+\head{Exponentials from power objects}
+
+\nexttarget{it-\bookid-8.8}\statement{Theorem 8.8}{Exponentials from power objects}{Mac Lane and Moerdijk, Theorem IV.2.1}{Every topos has exponentials. For objects \(B\) and \(C\), \(C^{B}\) is
+a subobject of \(P(C × B)\): ``the relations that are graphs of
+functions''.}
+
+\emph{Proof.} We construct an object \(C^{B}\) and bijections
+\(\operatorname{Hom}(B × A, C) ≅ \operatorname{Hom}(A, C^{B})\), natural
+in \(A\). That is what an exponential is.
+
+\emph{Step 1: functions as families of singletons.} Let
+\(σ_{C}\;{:}\;P(C) → Ω\) be the character of the monic \(\{·\}_{C}\); it
+says ``is a singleton''. By the pullback property, \(f ↦ \{·\}_{C} ∘ f\)
+is a bijection between the arrows \(f\;{:}\;B × A → C\) and the arrows
+\(w\;{:}\;B × A → P(C)\) with
+\(σ_{C} ∘ w = {\operatorname{true}} ∘ {!}\).
+
+\emph{Step 2: families of subobjects of \(C\) as relations.} Let
+\(v\;{:}\;B × P(C × B) → P(C)\) be the transpose of
+\(∈ \;{:}\;C × B × P(C × B) → Ω\). In \(\mathbf{Set}\),
+\(v(b, S) = \{c\;{:}\;(c, b) ∈ S\}\). For \(h\;{:}\;A → P(C × B)\), the
+arrows \(h\) and \(v ∘ (1_{B} × h)\) correspond to the same relation in
+\(\operatorname{Sub}(C × B × A)\). So \(h ↦ v ∘ (1_{B} × h)\) is a
+bijection
+\(\operatorname{Hom}(A, P(C × B)) ≅ \operatorname{Hom}(B × A, P(C))\).
+
+\emph{Step 3: the condition as an equation.} We want those \(h\) for
+which \(w = v ∘ (1_{B} × h)\) satisfies
+\(σ_{C} ∘ w = {\operatorname{true}} ∘ {!}\). Let
+\(u\;{:}\;P(C × B) → P(B)\) be the transpose of \(σ_{C} ∘ v\). In
+\(\mathbf{Set}\), \(u(S) =\) \{\(b\;{:}\;v(b, S)\) is a singleton\}.
+
+Then \(u ∘ h\) is the transpose of \(σ_{C} ∘ v ∘ (1_{B} × h)\). Let
+\(⌜B⌝\;{:}\;1 → P(B)\) be the name of the largest subobject \(1_{B}\) of
+\(B\). The transpose of \({\operatorname{true}} ∘ {!}\;{:}\;B × A → Ω\)
+is \(⌜B⌝ ∘ {!}_{A}\). So the condition is \(u ∘ h = ⌜B⌝ ∘ {!}_{A}\).
+
+\emph{Step 4: cut out the graphs.} Let \(C^{B}\) be the pullback of
+\(⌜B⌝\) along \(u\):
+
+\nopagebreak
+
+\figVIIIeightExponential
+
+The arrows \(h\) with \(u ∘ h = ⌜B⌝ ∘ {!}_{A}\) are the arrows
+\(A → C^{B}\). Putting the steps together we get the bijection
+\(\operatorname{Hom}(B × A, C) ≅ \operatorname{Hom}(A, C^{B})\). Each
+step is natural in \(A\), because each is given by composition with a
+fixed arrow. ∎
+
+\head{Beck's theorem for reflexive pairs}
+
+\nexttarget{it-\bookid-8.9}\statement{Theorem 8.9}{Beck's theorem for reflexive pairs}{}{(Mac Lane and Moerdijk, Theorem IV.4.2 and Corollary IV.4.3; stated
+without proof in \xref{it-V-21.7}{Book V, Proposition 21.7}.) Let
+\(G\;{:}\;𝒟 → 𝒞\) have a left adjoint \(F\). Suppose that \(𝒟\) has
+coequalisers of reflexive pairs, that \(G\) preserves them, and that
+\(G\) reflects isomorphisms. Then \(G\) is monadic.}
+
+\emph{Proof.} Let \(T = G ∘ F\), with unit \(η\), counit \(ε\) and
+\(μ_{A} = G(ε_{FA})\). The comparison functor \(K\) sends \(D\) to the
+algebra \((G(D), G(ε_{D}))\). We use one fact from
+\xref{sec-V-21}{Book V, section 21} (step 2 of the walkthrough): for
+every algebra \((A, a)\), the arrow \(a\;{:}\;TA → A\) is a split
+coequaliser of \(T(a)\) and \(μ_{A}\).
+
+\emph{Each \(ε_{D}\) is a coequaliser.} The arrows \(FG(ε_{D})\),
+\(ε_{FGD}\) : $FGFG(D)$ \(⇉ FG(D)\) have the common right inverse
+\(F(η_{GD})\), so they have a coequaliser \(e\;{:}\;FG(D) → Q\). By
+naturality \(ε_{D} ∘ FG(ε_{D}) = ε_{D} ∘ ε_{FGD}\), so \(ε_{D} = k ∘ e\)
+for exactly one \(k\).
+
+Apply \(G\). The pair becomes \(T(G(ε_{D}))\), \(μ_{GD}\). By hypothesis
+\(G(e)\) is a coequaliser of it, and so is \(G(ε_{D})\), by the fact
+above for the algebra \(K(D)\). So \(G(k)\) is an isomorphism, \(k\) is
+an isomorphism, and \(ε_{D}\) is a coequaliser of the pair.
+
+\figVIIIeightBeckProof
+
+\emph{\(K\) is faithful.} If \(G(f) = G(g)\) for \(f\),
+\(g\;{:}\;D → D^{\prime}\), then
+\(f ∘ ε_{D} = ε_{D^{\prime}} ∘ FG(f) = ε_{D^{\prime}} ∘ FG(g) = g ∘ ε_{D}\),
+and \(ε_{D}\) is epic. So \(f = g\).
+
+\emph{\(K\) is full.} Let \(t\;{:}\;G(D) → G(D^{\prime})\) be an algebra
+map: \(t ∘ G(ε_{D}) = G(ε_{D^{\prime}}) ∘ GF(t)\). Put
+\(s = ε_{D^{\prime}} ∘ F(t)\;{:}\;FG(D) → D^{\prime}\). Then
+
+\display{\begin{gathered} s\circ FG(\varepsilon_D)=\varepsilon_{D'}\circ F(t\circ G(\varepsilon_D))=\varepsilon_{D'}\circ FG(\varepsilon_{D'})\circ FGF(t) \\ =\varepsilon_{D'}\circ\varepsilon_{FGD'}\circ FGF(t)=\varepsilon_{D'}\circ F(t)\circ\varepsilon_{FGD}=s\circ\varepsilon_{FGD}. \end{gathered}}
+
+So \(s = f ∘ ε_{D}\) for some \(f\;{:}\;D → D^{\prime}\). Then
+\(G(f) ∘ G(ε_{D}) = G(ε_{D^{\prime}}) ∘ GF(t) = t ∘ G(ε_{D})\), and
+\(G(ε_{D})\) is split epic, so \(G(f) = t\).
+
+\emph{\(K\) is essentially surjective.} Let \((A, a)\) be an algebra.
+The pair \(F(a)\), \(ε_{FA}\;{:}\;FGF(A) ⇉ F(A)\) has the common right
+inverse \(F(η_{A})\). Let \(e\;{:}\;F(A) → L\) be its coequaliser. \(G\)
+sends the pair to \(T(a)\), \(μ_{A}\), so \(G(e)\) is a coequaliser of
+these, and so is \(a\). So there is an isomorphism \(λ\;{:}\;A → G(L)\)
+with \(λ ∘ a = G(e)\).
+
+It remains to see that \(λ\) is an algebra map:
+\(G(ε_{L}) ∘ T(λ) = λ ∘ a\). Since \(T(a)\) is split epic, we may
+compose both sides with \(T(a)\). The left side becomes
+\(G(ε_{L}) ∘ GFG(e) = G(e ∘ ε_{FA}) = G(e) ∘ μ_{A} = G(e) ∘ T(a)\), and
+the right side is \(λ ∘ a ∘ T(a) = G(e) ∘ T(a)\). So
+\(λ\;{:}\;(A, a) → K(L)\) is an isomorphism of algebras.
+
+So \(K\) is full, faithful and essentially surjective, hence an
+equivalence. ∎
+
+\head{Example: the empty set, built from power sets}
+
+The proof of \xref{it-VIII-8.6}{Theorem 8.6} is a recipe. Let \(D\) be a
+finite diagram in \(ℰ\). First take the limit \(t\) of the diagram
+\(P(D)\). It carries an algebra structure \(h\;{:}\;P(P(t)) → t\). The
+object of \(ℰ^{\mathrm{op}}\) that corresponds to \((t, h)\) is the
+coequaliser \(L\) of the last proof. Read in \(ℰ\), this says
+
+\display{\operatorname{colim} D \;=\; \text{the equaliser of}\quad P(h),\ \eta_{P(t)} : P(t)\rightrightarrows P(P(P(t))).}
+
+Let us run this in \(\mathbf{Set}\) for the empty diagram, whose colimit
+is the initial object.
+
+\emph{The algebra.} The limit of the empty diagram is \(t = 1 = \{∗\}\).
+\(P(t)\) has two elements, \(∅\) and 1, and \(P(P(t))\) has four. The
+structure map \(h\;{:}\;P(P(1)) → 1\) is the only possible one.
+
+\emph{The first arrow.} \(P(h)\) is the inverse image along \(h\). It
+sends \(∅\) to \(∅\) and 1 to the whole set \(P(P(1))\), which has four
+elements.
+
+\emph{The second arrow.} The unit sends \(s ∈ P(1)\) to the set of all
+\(𝒰 ⊆ P(1)\) with \(s ∈ 𝒰\). This set has two elements, for \(s = ∅\)
+and also for \(s = 1\).
+
+\figVIIIeightEmpty
+
+\emph{The equaliser.} \(P(h)(s)\) has 0 or 4 elements, and the unit at
+\(s\) has 2. So they never agree, and the equaliser is empty. We have
+found \(∅\) without asking for it: the axioms contain no initial object,
+and the finite limits together with \(P\) produce one.
+
+\begin{mistakes}
+\mistake{Thinking that finite colimits are an axiom that one must check.}{They follow from finite limits and power objects
+(\xref{it-VIII-8.6}{Theorem 8.6}). To show that a category is a topos,
+finite limits and natural bijections
+\(\operatorname{Sub}(B × A) ≅ \operatorname{Hom}(A, P(B))\) are enough.}
+\mistake{Reading \(P\) as a covariant functor.}{\(P(h)\) is the inverse image, and goes backwards. The covariant direct
+image \(∃_{k}\) was defined here only for monic \(k\); for a general
+arrow it needs images (\xref{sec-VIII-9}{section 9}).}
+\mistake{Treating \(P^{\mathrm{op}} ⊣ P\) as an adjunction between two different
+functors.}{It is one contravariant functor, adjoint to itself, and the adjunction
+is the symmetry \(A × B ≅ B × A\).}
+\mistake{Thinking that Beck's theorem needs \(P\) to preserve all coequalisers of
+\(ℰ^{\mathrm{op}}\).}{Only those of reflexive pairs. For these the common left inverse \(d\)
+makes the arrows monic and the square of step 4 a pullback, which is
+what \xref{it-VIII-8.5}{Lemma 8.5} needs.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+With finite colimits we have images and unions.
+\xref{sec-VIII-9}{Section 9} uses them to prove the facts that
+\xref{sec-VII-7}{Book VII, sections 7} and \xref{sec-VII-27}{27} only
+stated: slices are toposes, and epics and coproducts are stable under
+pullback. \xref{sec-VIII-11}{Section 11} uses monads and comonads again,
+to build toposes of coalgebras.
+
+Power objects are the types ``set of elements of \(B\)'' in the internal
+language of a topos (\xref{sec-VIII-13}{section 13}). Logical functors
+are the morphisms of toposes that logicians use (J. Lambek and P. Scott,
+\emph{Introduction to Higher Order Categorical Logic}), while geometers
+use geometric morphisms (\xref{sec-VIII-15}{section 15}), whose inverse
+images preserve much less.
+
+\takeaway{A topos is a category with finite limits in which subobjects of
+\(B × A\) correspond to arrows \(A → P(B)\). Exponentials are cut out of
+power objects as the relations that are graphs. The functor \(P\) is
+adjoint to itself and monadic, so finite colimits of \(ℰ\) are finite
+limits of algebras, and they exist.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-8.1}{8.1},
+\xref{ex-\bookid-8.4}{8.4}, \xref{ex-\bookid-8.9}{8.9},
+\xref{ex-\bookid-8.11}{8.11}, \xref{ex-\bookid-8.12}{8.12}.
+
+\exercise{8.1}{}{}{In \(\mathbf{Set}\), take \(B = \{1, 2\}\) and \(A = \{a, b, c\}\), and
+the relation \(S = \{(1, a), (1, b), (2, b)\} ⊆ B × A\). Write down the
+arrow \(A → P(B)\) that names \(S\), and the arrow \(B → P(A)\) that
+corresponds to it under the adjunction.}
+\exercise{8.2}{}{}{Prove from \xref{it-VIII-8.1}{Definition 8.1} that
+\({∈_{B}} ∘ (1_{B} × P(h)) = {∈_{C}} ∘ (h × 1)\) for \(h\;{:}\;B → C\),
+both arrows \(B × P(C) → Ω\), and that this equation determines
+\(P(h)\).}
+\exercise{8.3}{}{}{Let \(k\;{:}\;\{1, 2\} → \{1, 2, 3\}\) be the inclusion. Write down
+\(∃_{k}\) and \(P(k)\) as functions, and check \(P(k) ∘ ∃_{k} = 1\).
+Compute \(∃_{k} ∘ P(k)\).}
+\exercise{8.4}{}{}{Let \(B = \{0, 1\}\) and let \(C\) have three elements. For the arrow
+\(u\;{:}\;P(C × B) → P(B)\) of \xref{it-VIII-8.8}{Theorem 8.8}, find how
+many elements of \(P(C × B)\) are sent to each element of \(P(B)\), and
+check that \(C^{B}\) has nine elements.}
+\exercise{8.5}{}{}{Verify \xref{it-VIII-8.5}{Lemma 8.5} in \(\mathbf{Set}\) by computing
+both composites on a subset \(U ⊆ B^{\prime}\).}
+\exercise{8.6}{}{}{Let \(A = \{a, b\}\). How many elements has \(P(P(A))\)? Write down the
+unit \(A → P(P(A))\).}
+\exercise{8.7}{}{}{Show that a cartesian closed category with equalisers and a subobject
+classifier is a topos in the sense of
+\xref{it-VIII-8.1}{Definition 8.1}, with \(P(B) = Ω^{B}\).}
+\exercise{8.8}{}{}{Show that a logical functor \(T\) sends the singleton arrow of \(B\) to
+the singleton arrow of \(T(B)\), up to the isomorphism
+\(T(P(B)) ≅ P(T(B))\).}
+\exercise{8.9}{◆}{}{Show that \(P(0) ≅ 1\) and \(P(A + B) ≅ P(A) × P(B)\) in every topos.
+Which subsets of \(A + B\) does this describe in \(\mathbf{Set}\)?}
+\exercise{8.10}{◆}{}{Show that an arrow \(f\;{:}\;A → B\) of a topos is epic if and only if
+\(P(f)\) is monic (cf. Mac Lane and Moerdijk, ch. IV, ex. 6).}
+\exercise{8.11}{◆}{}{Let \(q\;{:}\;B → Q\) be the coequaliser of \(f\), \(g\;{:}\;A ⇉ B\) in
+a topos. Show that \(P(q)\) is the equaliser of \(P(f)\) and \(P(g)\).
+In \(\mathbf{Set}\), use this to find the number of elements of \(Q\)
+when \(A = \{1\}\), \(B = \{x, y, z\}\), \(f(1) = x\) and \(g(1) = y\).}
+\exercise{8.12}{◆}{}{Let \(ℰ\) be a topos such that \(ℰ^{\mathrm{op}}\) is also a topos. Show
+that \(ℰ\) is degenerate. Deduce that \(\mathbf{Set}^{\mathrm{op}}\) is
+not a topos, although it has all finite limits and colimits.}
+\exercise{8.13}{◆}{}{Let \(ℰ\) have finite limits. Let \(M(ℰ)\) be the category whose objects
+are the monics of \(ℰ\) and whose arrows are the pullback squares
+between them. Show that a subobject classifier of \(ℰ\) is the same
+thing as a terminal object of \(M(ℰ)\) (cf. Mac Lane and Moerdijk, ch.
+IV, ex. 1).}
+\exercise{8.14}{★}{}{Show that a logical functor \(T\;{:}\;ℰ → ℱ\) preserves finite colimits.}
+\exercise{8.15}{★}{}{Let \((A, a)\) be an algebra of the monad \(T = P ∘ P^{\mathrm{op}}\) on
+\(\mathbf{Set}\), so \(a\;{:}\;P(P(A)) → A\). Let \(X\) be the set of
+all \(U ⊆ A\) such that, for every \(𝒰 ⊆ P(A)\), \(a(𝒰) ∈ U\) if and
+only if \(U ∈ 𝒰\). Show that \(x ↦ \{U ∈ X\;{:}\;x ∈ U\}\) is a
+bijection \(A → P(X)\).}
+
+\hinthead
+
+\hint{8.9}{\(P\) has a left adjoint. Write \(\operatorname{Hom}(X, P(A + B))\) with
+the adjunction.}
+\hint{8.10}{A right adjoint preserves monics. For the other direction use that \(P\)
+is faithful.}
+\hint{8.11}{\(P\;{:}\;ℰ^{\mathrm{op}} → ℰ\) is a right adjoint, so it preserves
+limits of \(ℰ^{\mathrm{op}}\).}
+\hint{8.12}{The initial object of \(ℰ^{\mathrm{op}}\) is 1. Apply
+\xref{it-VII-1.7}{Book VII, Theorem 1.7} in \(ℰ^{\mathrm{op}}\) to the
+arrow true : \(1 → Ω\).}
+\hint{8.13}{If \(t\;{:}\;W ↣ Ω\) is terminal in \(M(ℰ)\), look at the arrows from
+the identity monics \(1_{B}\) to \(t\) in order to show that \(W\) is
+terminal in \(ℰ\).}
+\hint{8.14}{Compare the colimit of \(T(D)\) with \(T\) of the colimit of \(D\),
+apply \(P\) to the comparison arrow, and use that \(P\) reflects
+isomorphisms.}
+\hint{8.15}{Show that \(X\) is the equaliser of \(P(a)\) and the unit of \(P(A)\),
+and follow the last part of the proof of
+\xref{it-VIII-8.9}{Theorem 8.9}.}

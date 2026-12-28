@@ -1,0 +1,64 @@
+% Section IV.11
+\tikzset{ivop/.style={circle,draw=#1,fill=white,line width=.7pt,inner sep=1.3pt}}
+\newcommand{\figIVelevenNot}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[bl!9] (0,0) rectangle (8,3.4);
+\filldraw[fill=white,draw=black,dashed,line width=.8pt] (2.9,1.7) ellipse (1.9 and 1.3); \fill[ac!14] (2.9,1.7) ellipse (1.87 and 1.27);
+\draw[gr,line width=.8pt] (0,0) rectangle (8,3.4); \node[right] at (8.05,3.1) {$X$};
+\node at (1.6,1.9) {$U$}; \node at (7.35,.5) {$\neg U$};
+\node[pt] at (2.7,1.35) {}; \draw[ac,densely dashed,line width=.8pt] (2.7,1.35) circle (.42); \node[font=\small,above=12pt] at (2.7,1.35) {in $U$};
+\node[pt] at (6.1,2.55) {}; \draw[bl,densely dashed,line width=.8pt] (6.1,2.55) circle (.42); \node[font=\small,anchor=west] at (6.55,2.55) {in $\neg U$};
+\node[hot] at (4.8,1.7) {}; \draw[densely dashed,line width=.8pt] (4.8,1.7) circle (.42); \node[font=\small,anchor=west] at (5.25,1.3) {in neither};
+\end{tikzpicture}}{\lab{Robustly in, robustly out, or neither.} A point of $U$ has a whole neighbourhood in $U$, and a point of $\neg U$ has one outside $U$. Every neighbourhood of a boundary point meets $U$, however small it is, and the point itself is not in $U$.}}
+
+\newcommand{\figIVelevenShrink}{\drawing{\begin{tikzpicture}[x=3.4cm,y=1cm]
+\draw[line width=.9pt] (-1.25,0) -- (1.25,0) node[right] {$\mathbb R$};
+\foreach \n in {1,2,3,4,5,6} {\draw[bl,line width=.9pt] ({-1/\n},{.32+.36*(6-\n)}) -- ({1/\n},{.32+.36*(6-\n)}); \node[ivop=bl] at ({-1/\n},{.32+.36*(6-\n)}) {}; \node[ivop=bl] at ({1/\n},{.32+.36*(6-\n)}) {};}
+\draw[thinline,dashed] (0,.2) -- (0,2.3); \node[hot,label=below:$0$] at (0,0) {};
+\node[font=\small,anchor=west] at (1.03,2.12) {$n=1$}; \node[font=\small,anchor=west] at (.53,1.76) {$n=2$}; \node[font=\small,anchor=west] at (.37,1.4) {$n=3$};
+\end{tikzpicture}}{\lab{Smaller and smaller intervals.} The intervals $(-1/n,1/n)$ have only the point $0$ in common. No open set fits inside $\{0\}$ except $\emptyset$, so $\emptyset$ is the best open lower bound.}}
+
+\newcommand{\figIVelevenImplies}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\fill[ac!16] (0,0) rectangle (6.6,3.4);
+\begin{scope}\clip (0,0) rectangle (6.6,3.4) (4.05,1.7) circle (1.2); \fill[white] (2.5,1.7) circle (1.2); \end{scope}
+\begin{scope}\clip (4.05,1.7) circle (1.2); \fill[ac!16] (0,0) rectangle (6.6,3.4); \end{scope}
+\end{scope}
+\draw[gr,line width=.8pt] (0,0) rectangle (6.6,3.4); \node[right] at (6.65,3.1) {$X$};
+\draw[dashed,line width=.8pt] (2.5,1.7) circle (1.2); \draw[dashed,line width=.8pt] (4.05,1.7) circle (1.2);
+\begin{scope}\clip (2.5,1.7) circle (1.2); \draw[line width=1.5pt] (4.05,1.7) circle (1.2); \end{scope}
+\begin{scope}\clip (0,0) rectangle (3.27,3.4); \draw[line width=1.5pt] (2.5,1.7) circle (1.2); \end{scope}
+\node at (1.6,3.05) {$U$}; \node at (4.95,3.05) {$V$}; \node[font=\small] at (5.75,.4) {$U\Rightarrow V$}; \node[font=\small] at (2.05,1.7) {$U\setminus V$};
+\end{tikzpicture}}{\lab{If in $U$, then in $V$.} The implication fails only on the white part $U \setminus V$. The shaded set is $U \Rightarrow V$: we remove the white part together with its edge (thick), because the points of the edge are not robustly outside it.}}
+
+\newcommand{\figIVelevenDouble}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\l in {0/{$U$},-.75/{$\neg U$},-1.5/{$\neg\neg U$}} {\draw[thinline,dashed] (-3.6,\y) -- (3.6,\y); \node[anchor=east] at (-4,\y) {\l};}
+\draw[ac,line width=2pt] (-3.6,0) -- (3.6,0); \node[ivop=ac] at (0,0) {}; \node[above=3pt,font=\small] at (0,0) {$0$};
+\draw[ac,line width=2pt] (-3.6,-1.5) -- (3.6,-1.5);
+\node[anchor=west,font=\small] at (4,0) {everything except $0$}; \node[anchor=west,font=\small] at (4,-.75) {$\{0\}^\circ=\emptyset$}; \node[anchor=west,font=\small] at (4,-1.5) {everything};
+\end{tikzpicture}}{\lab{Not not $U$ is more than $U$.} No interval fits into the single point that $U$ leaves out, so $\neg U$ is empty, and the hole is filled when we negate again.}}
+
+\newcommand{\figIVelevenSierpinski}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (2.1 and 1.5); \node at (-1.75,1.4) {$X$};
+\filldraw[fill=ac!16,draw=ac,dashed,line width=.8pt] (.35,.4) ellipse (1.05 and .72); \node at (-.25,.45) {$U$};
+\node[pt] (u) at (.7,.5) {}; \node[pt] (v) at (.4,-.85) {};
+\draw[blob] (6,0) ellipse (.95 and 1.5); \node at (7.1,1.3) {$S$};
+\filldraw[fill=ac!16,draw=ac,dashed,line width=.8pt] (6,.65) circle (.45); \node[hot,label=right:$1$] (o) at (5.9,.65) {}; \node[pt,label=right:$0$] (z) at (5.9,-.7) {};
+\draw[go] (u) -- node[above,text=black] {$\chi_U$} (o); \draw[act] (v) -- (z);
+\node[font=\small,anchor=west] at (7.3,.65) {true: $\{1\}$ is open}; \node[font=\small,anchor=west] at (7.3,-.7) {false: $\{0\}$ is not};
+\end{tikzpicture}}{\lab{An open set is a map to $S$.} The points of $U$ go to $1$, all others to $0$. The preimage of the open set $\{1\}$ is $U$, so the map is continuous exactly when $U$ is open.}}
+
+\newcommand{\figIVelevenThree}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob,rounded corners=10pt] (-1.7,-1.55) rectangle (1.7,1.55);
+\draw[ac,densely dashed,line width=.7pt,rounded corners=9pt] (-1.45,-.15) rectangle (1.45,1.3); \draw[ac,densely dashed,line width=.7pt] (-.75,.55) circle (.48); \draw[ac,densely dashed,line width=.7pt] (.75,.55) circle (.48);
+\node[pt,label=right:$a$] at (-.9,.55) {}; \node[pt,label=right:$b$] at (.6,.55) {}; \node[pt,label=right:$c$] at (-.1,-.85) {};
+\node[font=\small] at (0,-2.1) {the five open sets};
+\begin{scope}[shift={(4.3,0)}]
+\node (c) at (0,-.8) {$c$}; \node (a) at (-.8,.6) {$a$}; \node (b) at (.8,.6) {$b$}; \draw[thinline] (c) -- (a) (c) -- (b);
+\node[font=\small] at (0,-2.1) {the order of $X$};
+\end{scope}
+\begin{scope}[shift={(8.4,-.1)}]
+\node (e) at (0,-1.35) {$\emptyset$}; \node (A) at (-.95,-.45) {$\{a\}$}; \node (B) at (.95,-.45) {$\{b\}$}; \node (AB) at (0,.45) {$\{a,b\}$}; \node (X) at (0,1.45) {$X$};
+\draw[thinline] (e) -- (A) (e) -- (B) (A) -- (AB) (B) -- (AB) (AB) -- (X); \draw[bl,line width=.8pt,<->] (A) -- node[above=-1pt,font=\small,text=black] {$\neg$} (B);
+\node[font=\small] at (0,-2) {the order of $\mathcal O(X)$};
+\end{scope}
+\end{tikzpicture}}{\lab{One space, three pictures.} Left, the open sets drawn around the points. Middle, the specialisation preorder: $c$ lies below $a$ and $b$. Right, the truth values from $\emptyset$ (false) up to $X$ (true); $\{a\}$ and $\{b\}$ are each other's negation.}}

@@ -1,0 +1,71 @@
+\specialpage{next}{From here to topos theory}
+
+Many Looking ahead paragraphs of this Book point to toposes. Together
+they give the definition of an elementary topos, its main examples and
+the tools that Books VII and VIII use.
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.858\hsize\raggedright\arraybackslash}Xl>{\hsize=1.142\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Idea in this Book} & \leavevmode{\sffamily\bfseries\color{ac} Section} & \leavevmode{\sffamily\bfseries\color{ac} What it becomes in topos theory} \\\midrule
+Elements as maps from 1; generalised elements & 7, 9 & Global and generalised elements of an object \\
+Subsets as maps to 2; Sub as a presheaf & 7, 11 & Subobject classifier \(Ω\), true : \(1 → Ω\) \\
+Function sets, currying; cartesian closed categories & 4, 7, 17 & Exponentials \(B^{A}\) in a topos \\
+Power set \(𝒫(A) ≅ \mathbf{Set}(A, 2)\) & 7 & Power object \(Ω^{A}\) \\
+\(ℕ\) and definition by recursion & 7 & Natural numbers object \\
+Axiom of choice, excluded middle & 7, 17 & Both fail in general: the internal logic is intuitionistic \\
+Presheaf categories \([𝒜^{\mathrm{op}}, \mathbf{Set}]\) & 9, 16, 17 & The basic examples of toposes \\
+Yoneda lemma & 10 & Computing \(Ω\) (sieves) and exponentials of presheaves \\
+Finite limits, pullbacks, monics & 12 & First axiom of a topos; pulling back subobjects \\
+Colimits, epics & 13 & Finite colimits and epi--mono factorisation in a topos \\
+Left exact functors & 14 & Inverse image functors of geometric morphisms \\
+\(∃_{f} ⊣ f^{-1} ⊣ ∀_{f}\) & 15, 18 & Quantifiers of the internal logic \\
+Density theorem & 16, 22 & Every presheaf is a colimit of representables; colimit-preserving
+functors out of \([𝒜^{\mathrm{op}}, \mathbf{Set}]\) \\
+Implication as a right adjoint & 17 & Heyting algebras of subobjects \\
+Slices, \(Σ_{f} ⊣ f^{*} ⊣ Π_{f}\) & 18 & Every slice of a topos is a topos \\
+Filtered colimits & 19 & Stalks; points of a topos; flat functors \\
+Monads, Beck's theorem, Paré's theorem & 20, 21 & Finite colimits in a topos from the power object \\
+Left exact comonads & 21 & Toposes of coalgebras; surjective geometric morphisms \\
+Kan extensions, \(L_{F} ⊣ N_{F}\) & 22 & Tensor products and geometric morphisms into presheaf toposes \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\textbf{The definition you are now ready for.} An \emph{elementary
+topos} is a category \(ℰ\) that has finite limits, is cartesian closed,
+and has a \emph{subobject classifier}: an object \(Ω\) with a map true :
+\(1 → Ω\) such that for every monic \(m\;{:}\;S → A\) there is exactly
+one \(χ\;{:}\;A → Ω\) for which \(m\) is a pullback of true along \(χ\).
+\(\mathbf{Set}\) is a topos, with \(Ω = 2\); so is every presheaf
+category \([𝒜^{\mathrm{op}}, \mathbf{Set}]\) with \(𝒜\) small, and so is
+the category of sheaves on any topological space. Book VIII proves that
+a topos also has all finite colimits (its \mbox{section 8}, which uses
+\xref{sec-V-21}{section 21} of this Book) and that all its slices are
+toposes (its \mbox{section 9}; for slices, see
+\xref{sec-V-18}{section 18} of this Book).
+
+\textbf{What to do next.} The rest of the book uses this Book as its
+language.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Book VI (Logic)} studies propositional and predicate logic,
+  proofs and their semantics, and intuitionistic logic, whose algebras
+  are the Heyting algebras of \xref{sec-V-17}{section 17} and of
+  \xref{sec-IV-11}{Book IV, section 11}
+  (\xref{ex-V-17.10}{exercises 17.10} and \xref{ex-V-17.11}{17.11} are a
+  preview: excluded middle fails for the open sets of \(ℝ\)).
+\item
+  \emph{Book VII (Toposes and Logic)} follows Goldblatt's \emph{Topoi}:
+  it starts from the definition above, with finite colimits added to the
+  list, and reads their internal logic. Before starting, reread
+  \xref{sec-V-7}{sections 7}, \xref{sec-V-10}{10}, \xref{sec-V-11}{11},
+  \xref{sec-V-12}{12} and \xref{sec-V-17}{17} and their Looking ahead
+  paragraphs.
+\item
+  \emph{Book VIII (Sheaves, Geometry and Logic)} follows Mac Lane and
+  Moerdijk: sheaves on spaces and on sites, Grothendieck toposes and
+  geometric morphisms. It uses all of Part VII: slices
+  (\xref{sec-V-18}{section 18}), filtered colimits and stalks
+  (\xref{sec-V-19}{section 19}), monads and comonads
+  (\xref{sec-V-20}{sections 20} and \xref{sec-V-21}{21}) and Kan
+  extensions as tensor products (\xref{sec-V-22}{section 22}).
+\end{itemize}

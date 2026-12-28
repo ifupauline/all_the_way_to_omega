@@ -1,0 +1,538 @@
+\gdef\seclabel{When needed}\sectionpage{22}{The theorems of Barr and Deligne}{after Mac Lane and Moerdijk, §IX.9--11\par\lab{You need} \xref{sec-VIII-16}{Sections 16} (surjections), \xref{sec-VIII-17}{17}
+(morphisms into sheaves on a site), \xref{sec-VIII-20}{20} (sublocales,
+nuclei) and \xref{sec-VIII-21}{21} (localic toposes, open surjections);
+\xref{sec-VII-28}{Book VII, section 28} (points of a topos);
+\xref{sec-IV-10}{Book IV, section 10} (ultrafilters)\par\lab{When needed:} for the theorems of Barr and Deligne, before the Companion,
+\xref{sec-C-15}{section 15}; \xref{sec-VIII-23}{sections 23} and
+\xref{sec-VIII-24}{24} use only the statements.}
+
+\head{The question}
+
+Book VII stated two theorems about surjections without proof. Barr's
+theorem covers every Grothendieck topos by a Boolean one. Deligne's
+theorem gives a coherent topos enough points. This section proves both.
+
+\head{The idea}
+
+A Grothendieck topos can be far from a space: \(BG\) has two open sets.
+Barr's theorem says that it is nevertheless covered by a topos made of
+open sets only, and even of open sets that obey classical logic. A cover
+here is a surjection \(f\), so \(f^{*}\) is faithful: an equation
+between arrows that holds upstairs holds downstairs. This is why
+classical arguments can prove geometric statements in any Grothendieck
+topos.
+
+The Boolean cover may have no points. Deligne's theorem says that this
+obstacle disappears for coherent toposes.
+
+The route is: strings of arrows give a localic cover; a locale has a
+Boolean cover; for coherent toposes a Boolean cover can be replaced by a
+compact Hausdorff space, which has points.
+
+\figVIIItwentytwoRoute
+
+\head{Strings of arrows}
+
+\nexttarget{it-\bookid-22.1}\statement{Definition 22.1}{Strings}{Mac Lane and Moerdijk, §IX.9}{Let \((𝒞, J)\) be a small site. A \emph{string} in \(𝒞\) is a finite
+sequence of composable arrows
+
+\display{s = \left( C_n \xrightarrow{\alpha_n} C_{n-1} \to \cdots \xrightarrow{\alpha_1} C_0 \right), \qquad n \ge 0.}}
+
+Let \(\operatorname{String}(𝒞)\) be the set of strings, ordered by
+\(t ≤ s\) if \(t\) extends \(s\) on the left. Put \(π(s) = C_{n}\), the
+last object reached. If \(t ≤ s\), let \(π(t ≤ s)\;{:}\;π(t) → π(s)\) be
+the composite of the arrows that were added. This is a functor
+\(π\;{:}\;\operatorname{String}(𝒞) → 𝒞\)
+(\xref{ex-VIII-22.1}{exercise 22.1}).
+
+\figVIIItwentytwoStrings
+
+A sieve \(U\) on \(s\) covers \(s\) for the topology \(K\) if, for every
+\(t ≤ s\), the arrows \(π(t^{\prime} ≤ t)\) with \(t^{\prime} ∈ U\) and
+\(t^{\prime} ≤ t\) form a \(J\)-covering sieve on \(π(t)\).
+
+\xref{it-VIII-22.8}{Theorem 22.8} below shows that \(π\) induces an open
+surjection from \(\operatorname{Sh}(\operatorname{String}(𝒞), K)\) onto
+\(\operatorname{Sh}(𝒞, J)\). The left side is localic, because
+\(\operatorname{String}(𝒞)\) is a poset.
+
+\head{Barr's theorem: a Boolean cover}
+
+\nexttarget{it-\bookid-22.2}\statement{Lemma 22.2}{A locale has a Boolean cover}{Mac Lane and Moerdijk, Lemma IX.9.3}{For every locale \(X\) there are a complete Boolean algebra \(B\) and an
+injective frame map \(𝒪(X) → B\), that is, a surjection of locales onto
+\(X\).}
+
+\nexttarget{it-\bookid-22.3}\statement{Theorem 22.3}{Barr}{Mac Lane and Moerdijk, Theorem IX.9.2}{For every Grothendieck topos \(ℰ\) there are a complete Boolean algebra
+\(B\) and a surjective geometric morphism \(\operatorname{Sh}(B) → ℰ\).}
+
+This is \xref{it-VII-28.9}{Book VII, Theorem 28.9}
+(\xref{sec-VII-28}{section 28}), now with a proof. (\(B\) may be
+\(\{0\}\), when \(ℰ\) is degenerate.) In \(\operatorname{Sh}(B)\) every
+epimorphism splits (\xref{it-VIII-12.10}{Theorem 12.10}, with
+\xref{it-VIII-21.2}{Theorem 21.2}), so \(\operatorname{Sh}(B)\)
+satisfies the axiom of choice as well as excluded middle.
+
+\head{Proof, step by step: Barr's theorem (Theorem 22.3)}
+
+Let \(ℰ\) be a Grothendieck topos.
+
+\begin{steps}
+\step{A localic cover.}{\xref{it-VIII-22.8}{Theorem 22.8} below.}{There are a locale \(X\) and a surjection \(\operatorname{Sh}(X) → ℰ\).}
+\step{One Boolean piece for each open \(U\).}{These are the nuclei of a closed sublocale and of a double-negation
+sublocale (\xref{sec-VIII-20}{section 20}).}{Consider the frame \({↑}U = \{V\;{:}\;U ≤ V\}\), which is the closed
+sublocale \(X − U\) (\xref{sec-VIII-20}{section 20}). Let \(B_{U}\) be
+the set of its elements fixed by double negation, computed in \({↑}U\).
+It is a complete Boolean algebra, and \(V ↦ ¬¬(V ∨ U)\) is a frame map
+\(q_{U}\;{:}\;𝒪(X) → B_{U}\).}
+\step{Glue the pieces.}{Order, joins, meets and complements in a product are computed in each
+component (\xref{ex-VIII-22.3}{exercise 22.3}).}{Let \(B\) be the product of all \(B_{U}\), for \(U ∈ 𝒪(X)\), and let
+\(q\;{:}\;𝒪(X) → B\) have the components \(q_{U}\). Then \(B\) is a
+complete Boolean algebra and \(q\) is a frame map.}
+\step{\(q\) is injective.}{In any Heyting algebra \(¬¬0 = 0\) and \(x ≤ ¬¬x\).}{Suppose \(V ≰ V^{\prime}\), and take the component \(U = V^{\prime}\).
+
+\figVIIItwentytwoSeparate
+
+The least element of \({↑}V^{\prime}\) is \(V^{\prime}\). So
+\(q_{U}(V^{\prime}) = ¬¬V^{\prime} = V^{\prime}\), while
+\(q_{U}(V) = ¬¬(V ∨ V^{\prime}) ≥ V ∨ V^{\prime}\), which is strictly
+larger than \(V^{\prime}\). So \(q(V) ≰ q(V^{\prime})\). This proves
+\xref{it-VIII-22.2}{Lemma 22.2}.}
+\step{Compose.}{A composite of faithful functors is faithful.}{The frame map \(q\) is a surjection from the locale of \(B\) to \(X\),
+so it gives a surjection
+\(\operatorname{Sh}(B) → \operatorname{Sh}(X)\), by
+\xref{it-VIII-21.5}{Proposition 21.5}. The composite
+\(\operatorname{Sh}(B) → \operatorname{Sh}(X) → ℰ\) is a surjection. ∎}
+\end{steps}
+
+\emph{Barr's theorem and geometric logic.} It also completes the proof
+of \xref{it-VII-29.7}{Book VII, Theorem 29.7}
+(\xref{sec-VII-29}{section 29}): if a geometric sequent \(θ\) holds in
+every model of a geometric theory \(T\) in every topos
+\(\operatorname{Sh}(B)\), then it holds in every model of \(T\) in every
+Grothendieck topos. In particular this applies when \(θ\) has a
+classical derivation from \(T\).
+
+But the derivation must use rules that are sound when a sort is
+interpreted by 0. The usual textbook rules are not
+(\xref{ex-VIII-22.13}{exercise 22.13}). \xref{sec-VIII-23}{Section 23}
+gives correct rules.
+
+\head{The Stone space: adding the points}
+
+The Boolean algebra \(B\) sits inside its Stone space, which has very
+many points. A coherent topos has only finite covers to respect, and
+finite covers survive the passage from \(B\) to \(\mathrm{Stone}(B)\).
+
+\nexttarget{it-\bookid-22.4}\statement{Definition 22.4}{Stone space}{Mac Lane and Moerdijk, §IX.10}{Let \(B\) be a Boolean algebra. A \emph{filter} in \(B\) is a subset
+\(F\) that contains 1 but not 0, is closed upwards, and is closed under
+\(∧\). It is \emph{maximal} if no filter properly contains it. For
+\(b ∈ B\) let \(D(b)\) be the set of maximal filters \(m\) with
+\(b ∈ m\). The \emph{Stone space} \(\mathrm{Stone}(B)\) is the set of
+maximal filters, with the topology whose basis is the sets \(D(b)\).}
+
+\figVIIItwentytwoStone
+
+\nexttarget{it-\bookid-22.5}\statement{Lemma 22.5}{Maximal filters}{Mac Lane and Moerdijk, Lemmas IX.10.1 and IX.10.2}{Let \(B\) be a Boolean algebra.
+
+(a) For a filter \(m\) the following are equivalent: \(m\) is maximal;
+for each \(b\), \(b ∈ m\) or \(¬b ∈ m\); if \(a ∨ b ∈ m\), then
+$a \in m$ or \(b ∈ m\).
+
+(b) Every non-zero element of \(B\) lies in a maximal filter.
+
+(c) \(D(a ∧ b) = D(a) ∩ D(b)\), \(D(a ∨ b) = D(a) ∪ D(b)\), and
+\(D(a) ⊆ D(b)\) if and only if \(a ≤ b\).
+
+(d) \(\mathrm{Stone}(B)\) is a compact Hausdorff space, and each
+\(D(b)\) is open and closed.}
+
+\emph{Proof.} (a) Let \(m\) be maximal, \(a ∨ b ∈ m\) and $a \notin m$.
+The set \{\(y\;{:}\;x ∧ a ≤ y\) for some \(x ∈ m\)\} contains \(m\) and
+\(a\). It is closed upwards and under \(∧\), so by maximality it
+contains 0: some \(x ∈ m\) has \(x ∧ a = 0\). Then
+\(x ∧ (a ∨ b) = x ∧ b\) is in \(m\), so \(b ∈ m\). This is the third
+condition.
+
+It implies the second, since \(b ∨ ¬b = 1\). Finally let the second
+hold, and let \(F\) be a filter with \(m ⊆ F\) and \(b ∈ F\). If
+\(b ∉ m\), then \(¬b ∈ m ⊆ F\) and \(0 = b ∧ ¬b ∈ F\), a contradiction.
+So \(F = m\).
+
+(b) If \(a ≠ 0\), then \(\{y\;{:}\;a ≤ y\}\) is a filter. A union of a
+chain of filters is a filter, so Zorn's lemma gives a maximal filter
+containing it.
+
+(c) The first equation is the definition of a filter, and the second
+follows from (a). If \(a ≤ b\), then \(D(a) ⊆ D(b)\). If \(a ≰ b\), then
+\(a ∧ ¬b ≠ 0\), and by (b) some maximal \(m\) contains it. So
+\(m ∈ D(a)\), and \(m ∉ D(b)\) because \(b ∧ ¬b = 0\).
+
+(d) See \xref{ex-VIII-22.4}{exercises 22.4} and
+\xref{ex-VIII-22.9}{22.9}. ∎
+
+\emph{Finiteness is the whole point.} A maximal filter that contains
+\(b_{1} ∨ b_{2}\) contains \(b_{1}\) or \(b_{2}\). A maximal filter that
+contains an infinite join need not contain any of its members.
+
+\figVIIItwentytwoEscape
+
+\nexttarget{it-\bookid-22.6}\statement{Proposition 22.6}{\(B\) inside its Stone space}{Mac Lane and Moerdijk, Proposition IX.10.3}{Let \(B\) be a complete Boolean algebra. Then
+\(φ(W) = ⋁\{b\;{:}\;D(b) ⊆ W\}\) defines a surjective frame map
+\(\varphi : \mathcal{O}(\mathrm{Stone}(B)) \to B\), with
+\(φ(D(b)) = b\). So it induces an embedding
+\(i : \mathrm{Sh}(B) \to \mathrm{Sh}(\mathrm{Stone}(B))\), with
+
+\display{i_*(F)(W) = F(\varphi(W)).}}
+
+\emph{Proof.} \(φ(D(b)) = b\) by \xref{it-VIII-22.5}{Lemma 22.5} (c), so
+\(φ\) is onto, and \(φ\) preserves the top.
+
+\emph{Binary meets.} For binary meets, use the infinite distributive
+law: \(φ(W) ∧ φ(W^{\prime})\) is the join of the \(a ∧ b\) with
+\(D(a) ⊆ W\) and \(D(b) ⊆ W^{\prime}\). For these,
+\(D(a ∧ b) ⊆ W ∩ W^{\prime}\). So
+\(φ(W) ∧ φ(W^{\prime}) ≤ φ(W ∩ W^{\prime})\), and the other inequality
+is clear.
+
+\emph{Joins.} For joins, let \(W = ⋃_{i}W_{i}\) and
+\(c = ⋁_{i}φ(W_{i})\). Clearly \(c ≤ φ(W)\). Let \(D(b) ⊆ W\) and
+suppose \(b ≰ c\). By \xref{it-VIII-22.5}{Lemma 22.5} (b) some maximal
+\(m\) contains \(b ∧ ¬c\). Then \(m ∈ D(b)\), so \(m ∈ W_{i}\) for some
+\(i\), and \(m ∈ D(a) ⊆ W_{i}\) for some $a$. So \(a ≤ φ(W_{i}) ≤ c\),
+and \(c ∈ m\), a contradiction. Hence \(φ(W) ≤ c\).
+
+\emph{The embedding.} A surjective frame map is an embedding of locales,
+so \(i\) is an embedding by \xref{it-VIII-21.5}{Proposition 21.5}. The
+formula for \(i_{*}\) is \xref{it-VIII-17.9}{Theorem 17.9} (a). ∎
+
+\Needspace{15\baselineskip}
+
+\head{Coherent toposes: only finite covers}
+
+\nexttarget{it-\bookid-22.7}\statement{Definition 22.7}{Coherent topos}{Mac Lane and Moerdijk, §IX.11}{A small site is \emph{of finite type} if its category has finite limits
+and its topology is generated by a basis in which every covering family
+is finite. A topos is \emph{coherent} if it is equivalent to
+\(\operatorname{Sh}(𝒞, J)\) for a site of finite type.
+(\xref{it-VII-28.6}{Book VII, Definition 28.6}
+(\xref{sec-VII-28}{section 28}), says \emph{finitary site}.)}
+
+The Zariski topos is coherent (\xref{ex-VIII-22.8}{exercise 22.8}). So
+is the classifying topos of every geometric theory with finite
+disjunctions (\xref{sec-VIII-24}{section 24}). A coherent topos also has
+sites that are not of finite type.
+
+\head{The Diaconescu cover}
+
+The first step of Barr's theorem is still open. The poset of strings now
+does its work.
+
+\nexttarget{it-\bookid-22.8}\statement{Theorem 22.8}{The Diaconescu cover}{Mac Lane and Moerdijk, Theorem IX.9.1}{For every Grothendieck topos \(ℰ\) there are a locale \(X\) and an open
+surjection \(\operatorname{Sh}(X) → ℰ\).}
+
+\head{Proof of Theorem 22.8, step by step}
+
+Let \(ℰ = \operatorname{Sh}(𝒞, J)\) for a small site. We use
+\(\operatorname{String}(𝒞)\), \(π\) and \(K\) from
+\xref{it-VIII-22.1}{Definition 22.1}.
+
+\begin{steps}
+\step{A remark on extensions.}{}{Let \(t\) be a string. Every arrow \(k\;{:}\;D → π(t)\) of \(𝒞\) equals
+\(π(t^{\prime} ≤ t)\) for a string \(t^{\prime} ≤ t\), namely \(t\) with
+\(k\) added on the left. So if \(U\) is closed under extension, the
+arrows \(π(t^{\prime} ≤ t)\), with \(t^{\prime} ∈ U\) and
+\(t^{\prime} ≤ t\), form a sieve on \(π(t)\). Call it \(U_{t}\).}
+\step{\(K\) is a topology: maximal sieves and stability.}{}{If \(U\) is the maximal sieve on \(s\), then \(U_{t}\) contains the
+identity of \(π(t)\), so it is maximal. Stability holds because the
+definition quantifies over all \(t ≤ s\).}
+\step{\(K\) is a topology: transitivity.}{}{For transitivity, let \(U\) cover \(s\), and let \(W\) be a sieve on
+\(s\) such that \(W\) restricted to \({↓}t\) covers \(t\), for each
+\(t ∈ U\). Let \(r ≤ s\). We show that \(W_{r}\) covers \(π(r)\). The
+sieve \(U_{r}\) covers \(π(r)\). Let \(g ∈ U_{r}\), so \(g = π(t ≤ r)\)
+with \(t ∈ U\) and \(t ≤ r\). The arrows \(π(t^{\prime} ≤ t)\), with
+\(t^{\prime} ∈ W\) and \(t^{\prime} ≤ t\), cover \(π(t)\). Each
+satisfies \(g ∘ π(t^{\prime} ≤ t) = π(t^{\prime} ≤ r) ∈ W_{r}\).
+
+So \(g^{*}(W_{r})\) covers \(π(t)\) for every \(g ∈ U_{r}\). By
+transitivity of \(J\), \(W_{r}\) covers \(π(r)\).}
+\step{The hypotheses (3) and (2) of \xref{it-VIII-21.10}{Theorem 21.10}.}{}{(3) is the remark on extensions. (2) Taking \(t = s\) in the definition
+of \(K\), \(π\) sends a \(K\)-cover of \(s\) to a \(J\)-cover of
+\(π(s)\).}
+\step{The hypothesis (1) of \xref{it-VIII-21.10}{Theorem 21.10}: covers lift.}{}{Let \(R\) be a \(J\)-cover of \(π(s)\), and let \(U\) be the set of
+\(t^{\prime} ≤ s\) with \(π(t^{\prime} ≤ s) ∈ R\). This is a sieve on
+\(s\), and \(π\) sends it into \(R\). It covers \(s\): let \(t ≤ s\) and
+\(g = π(t ≤ s)\). By the remark on extensions,
+\(U_{t} = \{k\;{:}\;g ∘ k ∈ R\} = g^{*}(R)\), which is a \(J\)-cover by
+stability.}
+\step{Conclusion.}{}{Finally \(π\) is surjective on objects, since \(C\) is \(π\) of the
+string $(C)$ with \(n = 0\). By \xref{it-VIII-21.10}{Theorem 21.10},
+\(π\) induces an open surjection
+\(\operatorname{Sh}(\operatorname{String}(𝒞), K) → \operatorname{Sh}(𝒞, J)\).
+By \xref{it-VIII-21.2}{Theorem 21.2} its domain is
+\(\operatorname{Sh}(X)\) for a locale \(X\). ∎}
+\end{steps}
+
+\head{Deligne's theorem: enough points}
+
+\nexttarget{it-\bookid-22.9}\statement{Theorem 22.9}{Deligne's theorem}{Mac Lane and Moerdijk, Lemma IX.10.4, Theorem IX.11.1 and Corollaries IX.11.2 and IX.11.3}{Let \(ℰ\) be a coherent topos.
+
+(a) For a complete Boolean algebra \(B\), every geometric morphism
+\(f\;{:}\;\operatorname{Sh}(B) → ℰ\) extends along the embedding \(i\)
+of \xref{it-VIII-22.6}{Proposition 22.6}: there is
+\(g : \mathrm{Sh}(\mathrm{Stone}(B)) \to \mathcal{E}\) with
+\(g ∘ i ≅ f\).
+
+(b) There are a complete Boolean algebra \(B\) and a surjection
+\(g : \mathrm{Sh}(\mathrm{Stone}(B)) \to \mathcal{E}\).
+
+(c) With \(g\) as in (b), the points \(g ∘ \hat{m}\), for
+\(m\in\mathrm{Stone}(B)\), form a sufficient set of points. In
+particular \(ℰ\) has enough points.}
+
+\figVIIItwentytwoExtend
+
+Deligne's theorem is the completeness theorem of logic in geometric
+dress. The points of a classifying topos are the models in
+\(\mathbf{Set}\). ``Enough points'' means ``enough models to refute
+whatever is not provable''. \xref{sec-VIII-24}{Section 24} makes this
+precise.
+
+\head{Proof of Theorem 22.9, step by step}
+
+Steps 1 to 4 show that \(i_{*}\) preserves finite epimorphic families.
+This is where finiteness enters.
+
+\begin{steps}
+\step{The claim.}{}{Let \(\{α_{k}\;{:}\;F_{k} → F\}\), \(k = 1\), \(\ldots\), \(n\), be an
+epimorphic family in \(\operatorname{Sh}(B)\). We claim: for \(b ∈ B\)
+and \(x ∈ F(b)\) there are \(c_{1}\), \(\ldots\), \(c_{n} ∈ B\) with
+join \(b\), and \(z_{k} ∈ F_{k}(c_{k})\) with \(α_{k}(z_{k}) = x\)
+restricted to \(c_{k}\).}
+\step{Collect the pieces with the same index \(k\).}{}{An epimorphic family of sheaves is locally surjective
+(\xref{sec-VIII-7}{section 7}). So \(b = ⋁_{j}b_{j}\), and for each
+\(j\) there are an index \(k(j)\) and \(v_{j} ∈ F_{k}(b_{j})\), for
+\(k = k(j)\), whose image is \(x\) restricted to \(b_{j}\). Let
+\(c_{k}\) be the join of the \(b_{j}\) with \(k(j) = k\).}
+\step{Make the pieces disjoint, then glue.}{}{Fix \(k\). Well-order the indices \(j\) with \(k(j) = k\), and put
+\(b_{j}^{\prime} = b_{j} ∧ ¬⋁\)\{\(b_{l}\;{:}\;l\) before \(j\)\}. The
+\(b_{j}^{\prime}\) are pairwise disjoint.
+
+\figVIIItwentytwoDisjoint
+
+Their join is still \(c_{k}\): if \(d ≤ c_{k}\) is disjoint from every
+\(b_{j}^{\prime}\), then \(d ∧ b_{j} = 0\) for all \(j\), by induction
+along the well-order, so \(d = 0\). Restrict \(v_{j}\) to
+\(b_{j}^{\prime}\). These elements form a matching family, because
+\(F_{k}(0)\) has one element. So they glue to \(z_{k} ∈ F_{k}(c_{k})\).
+Its image and \(x\) agree on each \(b_{j}^{\prime}\), so they agree on
+\(c_{k}\). This proves the claim.}
+\step{Pass to the stalks.}{}{Now let \(m\in\mathrm{Stone}(B)\). Since \(φ(D(b)) = b\), the stalk of
+\(i_{*}(F)\) at \(m\) is the colimit of the sets \(F(b)\), \(b ∈ m\).
+Take an element of it, the class of \(x ∈ F(b)\) with \(b ∈ m\). By the
+claim \(c_{1} ∨ \cdots ∨ c_{n} = b ∈ m\). By
+\xref{it-VIII-22.5}{Lemma 22.5} (a), and because \(n\) is finite, some
+\(c_{k} ∈ m\). Then the class of \(z_{k}\) is sent to the class of
+\(x\).
+
+So the arrows \(i_{*}(α_{k})\) are jointly surjective on every stalk,
+hence jointly epic. (If \(n = 0\), then \(b = 0\), which is not in
+\(m\). So the stalk is empty and there is nothing to prove.)}
+\step{Part (a): define \(g\).}{}{Let \(ℰ = \operatorname{Sh}(𝒞, J)\) with the site of finite type. By
+\xref{it-VIII-17.7}{Theorem 17.7}, \(f\) corresponds to a continuous
+left exact functor \(A\;{:}\;𝒞 → \operatorname{Sh}(B)\), with
+\(A ≅ f^{*} ∘ a ∘ y\). Put \(A^{\prime} = i_{*} ∘ A\). It is left exact,
+because \(i_{*}\) is a right adjoint. It sends each finite covering
+family of the basis to an epimorphic family, by step 4, so it is
+continuous. Let \(g\) be the geometric morphism that corresponds to
+\(A^{\prime}\).}
+\step{Part (a): \(g\) extends \(f\).}{}{Then \(i^{*} ∘ g^{*} ∘ a ∘ y ≅ i^{*} ∘ i_{*} ∘ A ≅ A\), since \(i\) is
+an embedding. So \(g ∘ i\) and \(f\) correspond to the same functor, and
+\(g ∘ i ≅ f\).}
+\step{Part (b).}{}{By Barr's theorem there is a surjection
+\(f\;{:}\;\operatorname{Sh}(B) → ℰ\). Extend it to \(g\). As
+\(i^{*} ∘ g^{*} ≅ f^{*}\) is faithful, \(g^{*}\) is faithful.}
+\step{Part (c).}{}{Let \(a ≠ b\) be parallel arrows of \(ℰ\). Then \(g^{*}(a) ≠ g^{*}(b)\).
+The points \(\hat{m}\) of the space \(\mathrm{Stone}(B)\), whose inverse
+images are the stalks, form a sufficient class for
+\(\mathrm{Sh}(\mathrm{Stone}(B))\)
+(\xref{sec-VII-28}{Book VII, section 28}). So some stalk separates
+\(g^{*}(a)\) and \(g^{*}(b)\), that is,
+\((g ∘ \hat{m})^{*}(a) ≠ (g ∘ \hat{m})^{*}(b)\). By
+\xref{ex-VII-28.12}{Book VII, exercise 28.12}, the set of these points
+is sufficient. ∎}
+\end{steps}
+
+\head{Example: ultraproducts are stalks}
+
+Take \(B = 𝒫(ℕ)\).
+
+\emph{The topos \(\operatorname{Sh}(B)\).} Every \(A ⊆ ℕ\) is the
+disjoint union of its points. So a sheaf \(F\) on \(B\) is determined by
+the sets \(F_{n} = F(\{n\})\), and \(F(A)\) is the product of the
+\(F_{n}\) with \(n ∈ A\). Thus
+\(\operatorname{Sh}(B) ≃ \mathbf{Set}^{ℕ}\).
+
+\emph{The Stone space.} Its points are the ultrafilters on \(ℕ\)
+(\xref{it-IV-10.5}{Book IV, Definition 10.5}
+(\xref{sec-IV-10}{section 10})). For each \(n\) there is the principal
+ultrafilter of all sets containing \(n\). The others are the
+non-principal ones.
+
+\emph{The stalks.} Let \(m\) be an ultrafilter. An element of the stalk
+of \(i_{*}(F)\) at \(m\) is the class of a family \((x_{n})\),
+\(n ∈ A\), for some \(A ∈ m\). Two families are identified if they agree
+on a set that belongs to \(m\).
+
+\figVIIItwentytwoThreads
+
+If all \(F_{n}\) are non-empty, every class contains a family defined on
+all of \(ℕ\). This stalk is the \emph{ultraproduct} of the \(F_{n}\)
+modulo \(m\). For the principal ultrafilter at \(n\) it is \(F_{n}\).
+
+\emph{Numbers.} If every \(F_{n} = \{0, 1\}\) and \(s\) is a family on
+\(A ∈ m\), then \(A = s^{-1}(0) ∪ s^{-1}(1)\), so one of the two pieces
+is in \(m\), and \(s\) is equal to a constant. The stalk has 2 elements.
+If every \(F_{n} = ℕ\) and \(m\) is non-principal, the class of (0, 1,
+2, \(\ldots\)) differs from every constant \(c\), because the two agree
+only on \(\{c\}\), which is not in \(m\). The stalk is strictly larger
+than \(ℕ\).
+
+\emph{Finite families survive, infinite ones do not.} Let \(F = 1\), and
+for \(k ∈ ℕ\) let \(y(\{k\}) → 1\) be the subobject living at \(k\).
+These infinitely many arrows are jointly epic in
+\(\operatorname{Sh}(B)\). At a non-principal \(m\), the stalk of
+\(i_{*}(y(\{k\}))\) is non-empty iff \(\{k\} ∈ m\), which never happens.
+The stalk of \(i_{*}(1)\) is one point. So \(i_{*}\) does not preserve
+this infinite epimorphic family. This is the reason why
+\xref{it-VIII-22.9}{Theorem 22.9} needs finite covers.
+
+\begin{mistakes}
+\mistake{Reading Barr's theorem as ``every Grothendieck topos has enough
+points''.}{The cover \(\operatorname{Sh}(B)\) may have no points at all. A topos
+such as \(\operatorname{Sh}(B)\), \(B\) atomless with \(0 ≠ 1\), is its
+own Boolean cover and has none.}
+\mistake{Using Deligne's theorem for a site with infinite covers.}{The site must be of finite type, because \(i_{*}\) preserves only finite
+epimorphic families (Example).}
+\mistake{Saying ``enough points'' without saying which points.}{\xref{it-VIII-22.9}{Theorem 22.9} gives a sufficient \emph{set}, the
+composites \(g ∘ \hat{m}\) for \(m\) in one Stone space. For a space
+\(X\), the points \(\hat{x}\) with \(x ∈ X\) are already sufficient.}
+\mistake{Combining Barr's theorem with a classical calculus that assumes
+non-empty domains.}{Use rules that are sound when a sort is interpreted by 0
+(\xref{ex-VIII-22.13}{exercise 22.13}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VIII-24}{Section 24} applies Deligne's theorem to classifying
+toposes, and obtains completeness: a geometric sequent (finite
+disjunctions) that is true in all \(\mathbf{Set}\)-models is provable.
+The converse direction, from completeness to Deligne, is
+\xref{ex-VIII-24.15}{exercise 24.15}. Makkai and Reyes, \emph{First
+Order Categorical Logic} (1977), develop this side. Butz and Moerdijk
+(``Representing topoi by topological groupoids'', 1998) show that every
+topos with enough points is described by a topological groupoid. Without
+coherence, Barr's theorem is the best general replacement for points.
+
+\takeaway{Every Grothendieck topos has an open surjection from a localic topos
+(strings of arrows) and a surjection from \(\operatorname{Sh}(B)\) for a
+complete Boolean algebra \(B\) (Barr). For a coherent topos the Boolean
+cover extends to a surjection from sheaves on a Stone space. So a
+coherent topos has a sufficient set of points (Deligne).}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-22.2}{22.2},
+\xref{ex-\bookid-22.6}{22.6}, \xref{ex-\bookid-22.12}{22.12},
+\xref{ex-\bookid-22.13}{22.13}, \xref{ex-\bookid-22.15}{22.15}.
+
+\exercise{22.1}{}{}{Show that \(\operatorname{String}(𝒞)\) is a poset and that \(π\) is a
+functor.}
+\exercise{22.2}{}{}{Let \(X\) be the Sierpiński space, with \(𝒪(X) = \{0 < a < 1\}\).
+Compute the Boolean algebra \(B\) and the injection \(q\;{:}\;𝒪(X) → B\)
+of the walkthrough.}
+\exercise{22.3}{}{}{Show that a product of complete Boolean algebras is a complete Boolean
+algebra, and that a map into it is a frame map if and only if all its
+components are.}
+\exercise{22.4}{}{}{Show that \(\mathrm{Stone}(B)\) is Hausdorff and that each \(D(b)\) is
+both open and closed.}
+\exercise{22.5}{}{}{For \(B = 𝒫(S)\), show that the principal ultrafilters form a dense
+subset of \(\mathrm{Stone}(B)\), on which the subspace topology is
+discrete.}
+\exercise{22.6}{}{}{Let \(f\;{:}\;ℱ → ℰ\) be a surjection and \(𝒫\) a sufficient class of
+points of \(ℱ\). Show that the points \(f ∘ p\), \(p ∈ 𝒫\), form a
+sufficient class of points of \(ℰ\).}
+\exercise{22.7}{}{}{Show that a coherent topos in which \(0 ≇ 1\) has at least one point.}
+\exercise{22.8}{}{}{Show that the Zariski topos is coherent. Deduce that for subobjects
+\(A\), \(A^{\prime}\) of an object \(E\) of it, \(A ⊆ A^{\prime}\) if
+and only if \(p^{*}(A) ⊆ p^{*}(A^{\prime})\) for every point \(p\) given
+by a local ring in \(\mathbf{Set}\).}
+\exercise{22.9}{◆}{}{Show that \(\mathrm{Stone}(B)\) is compact.}
+\exercise{22.10}{◆}{}{Let \(J\) be the trivial topology on \(𝒞\) (only maximal sieves cover).
+Show that for every string \(s\) the sieve of all \(t ≤ s\) with
+\(t ≠ s\) covers \(s\) for \(K\). So \(K\) is not the trivial topology.}
+\exercise{22.11}{◆}{}{Let \(B\) be a complete Boolean algebra. Show that \(D(⋁_{i}b_{i})\) is
+the closure of \(⋃_{i}D(b_{i})\), and that the nucleus on
+\(\mathcal{O}(\mathrm{Stone}(B))\) defined by the embedding \(i\) is
+\(W ↦ ¬¬W\).}
+\exercise{22.12}{◆}{}{Let \(B\) be a complete Boolean algebra without atoms, with \(0 ≠ 1\).
+Show that \(\operatorname{Sh}(B)\) is not coherent.}
+\exercise{22.13}{◆}{}{Let \(T\) be the theory with one sort \(X\), no other symbols and no
+axioms.
+
+(a) Show that \(∃x\,(x = x)\) is derivable in the classical natural
+deduction of \xref{sec-VI-7}{Book VI, section 7}.
+
+(b) Show that the sequent \(⊤ ⇒ ∃x\,(x = x)\) fails in a model of \(T\)
+in \(\mathbf{Set}\).
+
+(c) Why does this not contradict \xref{it-VIII-22.3}{Theorem 22.3}?}
+\exercise{22.14}{◆}{}{Let \(ℰ = \operatorname{Sh}(𝒞, J)\) with a site of finite type, let
+\(p_{n}\) \((n ∈ ℕ)\) be points of \(ℰ\), and let \(m\) be an
+ultrafilter on \(ℕ\). Show that there is a point \(p\) of \(ℰ\) such
+that, for every object \(C\) of \(𝒞\), \(p^{*}(ay(C))\) is the stalk at
+\(m\) built, as in the Example, from the sets \(p_{n}^{*}(ay(C))\).}
+\exercise{22.15}{★}{}{Show that a Grothendieck topos \(ℰ\) has enough points if and only if
+there are a set \(I\) and a surjection \(\mathbf{Set}/I → ℰ\).}
+
+\hinthead
+
+\hint{22.9}{It is enough to treat covers by sets \(D(b)\). If no finite join of the
+$b$\textquotesingle{}\(s\) is 1, look at the complements.}
+\hint{22.10}{For \(t ≤ s\), add an identity arrow to \(t\).}
+\hint{22.11}{If \(D(c)\) misses every \(D(b_{i})\), then \(c ∧ ⋁_{i}b_{i} = 0\). The
+right adjoint of \(φ\) is \(b ↦ D(b)\).}
+\hint{22.12}{What are the points of \(\operatorname{Sh}(B)\)?}
+\hint{22.13}{The rule for \(∃\) introduction accepts any term, and a variable is a
+term. Which sets are allowed as domains in Book VI?}
+\hint{22.14}{Combine the \(p_{n}\) into one geometric morphism from
+\(\mathbf{Set}^{ℕ}\) and extend it.}
+\hint{22.15}{Choose enough points to detect the proper subobjects of the generators
+\(ay(C)\). There is only a set of these.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  Loc is left adjoint to pt: continuous maps
+  \(S → \operatorname{pt}(X)\) correspond to locale maps
+  \(\operatorname{Loc}(S) → X\) (\xref{it-VIII-20.5}{Theorem 20.5}).
+\item
+  Every map of locales factors as a surjection followed by an embedding,
+  and the embedding is given by a nucleus
+  (\xref{it-VIII-20.10}{Theorem 20.10}).
+\item
+  The localic reflection:
+  \(\operatorname{Hom}(ℰ, \operatorname{Sh}(Y)) ≃\) Maps(Loc \(ℰ\),
+  \(Y\)) for a cocomplete topos \(ℰ\)
+  (\xref{it-VIII-21.3}{Theorem 21.3}).
+\item
+  An open geometric morphism has an inverse image that preserves \(∀\),
+  and the converse for a cocomplete codomain
+  (\xref{it-VIII-21.9}{Theorem 21.9}).
+\item
+  Barr's theorem, assuming the Diaconescu cover
+  (\xref{it-VIII-22.3}{Theorem 22.3}).
+\item
+  Deligne's theorem, assuming Barr's theorem
+  (\xref{it-VIII-22.9}{Theorem 22.9}).
+\end{enumerate}}

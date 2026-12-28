@@ -1,0 +1,414 @@
+\gdef\seclabel{When needed}\sectionpage{9}{Compact spaces}{after Munkres, §26--§27\par\lab{You need} \xref{sec-IV-3}{Sections 3} (subspaces and products), \xref{sec-IV-4}{4}
+(closed sets, Hausdorff spaces) and \xref{sec-IV-5}{5} (continuous maps,
+homeomorphisms); \xref{sec-IV-8}{section 8} (suprema in \(ℝ\))\par\lab{When needed:} for compact spaces, before \xref{sec-VIII-22}{Book VIII, section 22}.}
+
+\head{The question}
+
+A real-valued function on a finite set is always bounded. On an infinite
+space this can fail: \(1/x\) is continuous on \((0, 1]\), and it is not
+bounded. Which infinite spaces behave like finite ones, and how do we
+recognise them?
+
+\head{The idea}
+
+Compactness is the topological stand-in for finiteness. A finite space
+has only finitely many points to check. A compact space may have
+infinitely many, but whatever an open cover (a family of open sets that
+together fill the space) says locally, around each point, can be said
+with finitely many of its sets.
+
+\figIVnineCover
+
+This turns local information into global information: if every point of
+a compact space has a neighbourhood on which a function is bounded,
+finitely many neighbourhoods cover the space, and the function is
+bounded.
+
+\head{What compact means}
+
+\nexttarget{it-\bookid-9.1}\statement{Definition 9.1}{Compact space}{Munkres, §26}{A \emph{cover} of a space \(X\) is a family \(𝒜\) of subsets of \(X\)
+whose union is \(X\); it is an \emph{open cover} if its members are
+open. A \emph{subcover} of \(𝒜\) is a subfamily that is still a cover.
+The space \(X\) is \emph{compact} if every open cover of \(X\) has a
+finite subcover. A subset of \(X\) is \emph{compact} if it is compact as
+a subspace.}
+
+The definition says \emph{every} open cover. Every space has \emph{some}
+finite open cover, namely \(\{X\}\), so that alone would say nothing.
+
+The interval \((0, 1]\) is not compact: the open sets \((1/n, 1]\),
+\(n ≥ 1\), cover it, but finitely many of them only reach down to some
+\(1/N\). The cover creeps towards the missing endpoint 0 without
+arriving. In \([0, 1]\), any open set containing 0 swallows a whole tail
+\([0, ε)\), and this is the heart of the proof that \([a, b]\) is
+compact.
+
+\figIVnineCreep
+
+For a subset \(Y\) of \(X\), there are two kinds of open sets one could
+cover it with: those of \(Y\) and those of \(X\). The next lemma says
+that it does not matter.
+
+\nexttarget{it-\bookid-9.2}\statement{Lemma 9.2}{}{Munkres, Lemma 26.1}{A subset \(Y ⊆ X\) is compact if and only if every family of open sets
+of \(X\) whose union contains \(Y\) has a finite subfamily whose union
+contains \(Y\).}
+
+\emph{Proof.} The open sets of \(Y\) are the sets \(V ∩ Y\) with \(V\)
+open in \(X\) (\xref{sec-IV-3}{section 3}). If \(Y\) is compact and the
+open sets \(V_{i}\) of \(X\) cover \(Y\), then the sets \(V_{i} ∩ Y\)
+form an open cover of \(Y\); finitely many of them cover \(Y\), and the
+corresponding \(V_{i}\) do too.
+
+Conversely, given an open cover of \(Y\) by sets \(W_{i}\), write
+\(W_{i} = V_{i} ∩ Y\) with \(V_{i}\) open in \(X\); finitely many
+\(V_{i}\) cover \(Y\) by hypothesis, and then the corresponding
+\(W_{i}\) cover \(Y\). ∎
+
+\head{Closed subsets and continuous images}
+
+\nexttarget{it-\bookid-9.3}\statement{Theorem 9.3}{}{Munkres, Theorem 26.2}{Every closed subset of a compact space is compact.}
+
+\emph{Proof.} Let \(Y\) be closed in the compact space \(X\), and let
+\(𝒜\) be a family of open sets of \(X\) whose union contains \(Y\).
+Adding the open set \(X ∖ Y\) to \(𝒜\) gives an open cover of \(X\). A
+finite subcover exists; removing \(X ∖ Y\) from it leaves finitely many
+members of \(𝒜\) whose union contains \(Y\). By
+\xref{it-IV-9.2}{Lemma 9.2}, \(Y\) is compact. ∎
+
+\nexttarget{it-\bookid-9.4}\statement{Theorem 9.4}{}{Munkres, Theorem 26.5}{If \(f\;{:}\;X → Y\) is continuous and \(X\) is compact, then \(f(X)\)
+is compact.}
+
+\emph{Proof.} Let \(𝒜\) be a family of open sets of \(Y\) whose union
+contains \(f(X)\). The sets \(f^{-1}(A)\), \(A ∈ 𝒜\), are open and cover
+\(X\), so finitely many, \(f^{-1}(A_{1})\), \(\ldots\),
+\(f^{-1}(A_{n})\), cover \(X\). Then \(A_{1}\), \(\ldots\), \(A_{n}\)
+cover \(f(X)\). By \xref{it-IV-9.2}{Lemma 9.2}, \(f(X)\) is compact. ∎
+
+\head{When a continuous bijection is a homeomorphism}
+
+\nexttarget{it-\bookid-9.5}\statement{Theorem 9.5}{}{Munkres, Theorem 26.6}{Let \(f\;{:}\;X → Y\) be a continuous bijection. If \(X\) is compact and
+\(Y\) is Hausdorff, then \(f\) is a homeomorphism.}
+
+\xref{it-IV-9.5}{Theorem 9.5} is the working tool: to show that a
+continuous bijection is a homeomorphism, you need not examine the
+inverse at all; it is enough that the source is compact and the target
+Hausdorff.
+
+\emph{Proof.} Let \(g = f^{-1}\;{:}\;Y → X\). For a closed set
+\(C ⊆ X\), \(g^{-1}(C) = f(C)\). Now \(C\) is compact
+(\xref{it-IV-9.3}{Theorem 9.3}), so \(f(C)\) is compact
+(\xref{it-IV-9.4}{Theorem 9.4}), so \(f(C)\) is closed in \(Y\)
+(\xref{it-IV-9.12}{Theorem 9.12} below). Preimages of closed sets under
+\(g\) are closed, so \(g\) is continuous
+(\xref{it-IV-5.4}{Theorem 5.4}). ∎
+
+\head{The tube lemma}
+
+\nexttarget{it-\bookid-9.6}\statement{Lemma 9.6}{Tube lemma}{Munkres, Lemma 26.8}{Let \(X\) and \(Y\) be spaces with \(Y\) compact, let \(x_{0} ∈ X\), and
+let \(N\) be an open subset of \(X × Y\) that contains the slice
+\(\{x_{0}\} × Y\). Then there is an open set \(W ∋ x_{0}\) of \(X\) with
+\(W × Y ⊆ N\). (The proof is in \xref{it-IV-9.13}{Theorem 9.13} below.)}
+
+\figIVnineTube
+
+The tube lemma fails when \(Y\) is not compact. In \(ℝ^{2}\), the open
+set \(N = \{(x, y)\;{:}\; | x| < 1/(1 + y^{2})\}\) contains the line
+\(\{0\} × ℝ\), but no tube \(W × ℝ\), since \(N\) gets arbitrarily thin
+as \(| y|\) grows.
+
+\head{The same idea with closed sets}
+
+\nexttarget{it-\bookid-9.7}\statement{Definition 9.7}{Finite intersection property}{}{A family \(𝒞\) of subsets of \(X\) has the \emph{finite intersection
+property} if every finite subfamily \(C_{1}\), \(\ldots\), \(C_{n}\) of
+\(𝒞\) \((n ≥ 1)\) has non-empty intersection.}
+
+\nexttarget{it-\bookid-9.8}\statement{Theorem 9.8}{}{Munkres, Theorem 26.9}{A non-empty space \(X\) is compact if and only if every family of closed
+sets of \(X\) with the finite intersection property has non-empty
+intersection.}
+
+\emph{Proof.} Pass to complements. By De Morgan's law, a family of open
+sets covers \(X\) exactly when the family of their complements has empty
+intersection, and the same holds for finite subfamilies; as \(X ≠ ∅\),
+the empty subfamily never covers \(X\), so only subfamilies with
+\(n ≥ 1\) matter, as in \xref{it-IV-9.7}{Definition 9.7}. So ``every
+open family with no finite subcover fails to cover \(X\)'', which is
+compactness, says the same as ``every closed family with the finite
+intersection property has non-empty intersection''. ∎
+
+In particular, if \(C_{1} ⊇ C_{2} ⊇ \cdots\) are non-empty closed sets
+in a compact space, their intersection is non-empty
+(\xref{ex-IV-9.12}{exercise 9.12}).
+
+\head{Closed intervals are compact}
+
+\nexttarget{it-\bookid-9.9}\statement{Theorem 9.9}{}{Munkres, Theorem 27.1 and Corollary 27.2}{Every closed interval \([a, b]\) of \(ℝ\) is compact.}
+
+\head{Proof, step by step: closed intervals are compact (Theorem 9.9)}
+
+Let \(a < b\) (if \(a = b\), \([a, b]\) is a point), and let \(𝒜\) be a
+family of open sets of \(ℝ\) whose union contains \([a, b]\). By
+\xref{it-IV-9.2}{Lemma 9.2} we must find finitely many members of \(𝒜\)
+whose union contains \([a, b]\).
+
+Call \(y ∈ [a, b]\) \emph{good} if \([a, y]\) is covered by finitely
+many members of \(𝒜\), and let \(C\) be the set of good points. The plan
+is to walk from \(a\) to the right, and to show that nothing can stop us
+before \(b\).
+
+\figIVnineSup
+
+\begin{steps}
+\step{The good points have a supremum.}{\(a\) lies in some member of \(𝒜\), and the least upper bound property
+(\xref{sec-IV-8}{section 8}) applies to the non-empty set \(C\).}{\(a\) is good, and \(C\) is bounded above by \(b\), so
+\(c = \operatorname{sup}C\) exists, with \(a ≤ c ≤ b\).}
+\step{Cover \(c\) with room to spare.}{\(A\) is open in \(ℝ\), and the open intervals form a basis of its
+topology (\xref{it-IV-2.5}{Definition 2.5}).}{Choose \(A ∈ 𝒜\) containing \(c\), and \(δ > 0\) with
+\((c − δ, c + δ) ⊆ A\).}
+\step{\(c\) is good.}{The property of the supremum stated in \xref{sec-IV-8}{section 8}.}{Since \(c − δ < c = \operatorname{sup}C\), some good point \(z\)
+satisfies \(c − δ < z ≤ c\). Finitely many members of \(𝒜\) cover
+\([a, z]\), and \([z, c] ⊆ A\), so one more member covers \([a, c]\).}
+\step{\(c = b\).}{The set \(A\) that finished \([a, c]\) reaches a little beyond \(c\).}{Otherwise \(c < b\); let \(y\) be the smaller of \(c + δ/2\) and \(b\).
+Then \([c, y] ⊆ A\), so \([a, y]\) is covered by finitely many members,
+\(y\) is good, and \(y > c\): this contradicts that \(c\) is an upper
+bound of \(C\).}
+\step{Conclusion.}{Step 3 with \(c = b\).}{So \(b\) is good, and finitely many members of \(𝒜\) cover \([a, b]\). ∎}
+\end{steps}
+
+Steps 1 and 3 use the least upper bound property. Over \(ℚ\) the
+argument breaks at step 1: the set \(C\) can fail to have a rational
+supremum, and indeed \([0, 2] ∩ ℚ\) is not compact.
+
+\head{Compact subsets of \(ℝ^{n}\), and largest values}
+
+\nexttarget{it-\bookid-9.10}\statement{Theorem 9.10}{Heine--Borel}{Munkres, Theorem 27.3}{Call \(A ⊆ ℝ^{n}\) \emph{bounded} if \(A ⊆ [{−}M, M]^{n}\) for some
+\(M\). A subset of \(ℝ^{n}\) is compact if and only if it is closed and
+bounded.}
+
+\emph{Proof.} \emph{Compact implies closed and bounded.} Let \(A\) be
+compact. \(ℝ^{n}\) is Hausdorff (\xref{it-IV-4.12}{Theorem 4.12}), so
+\(A\) is closed (\xref{it-IV-9.12}{Theorem 9.12}). The open cubes
+\(({−}m, m)^{n}\), \(m ≥ 1\), are open in \(ℝ^{n}\)
+(\xref{it-IV-3.12}{Theorem 3.12}) and their union is \(ℝ^{n}\), so
+finitely many of them contain \(A\), and as they increase with \(m\), a
+single one does: \(A ⊆ ({−}m, m)^{n} ⊆ [{−}m, m]^{n}\).
+
+\emph{Closed and bounded implies compact.} Conversely, let \(A\) be
+closed with \(A ⊆ [{−}M, M]^{n}\). The cube is compact by
+\xref{it-IV-9.9}{Theorems 9.9} and \xref{it-IV-9.13}{9.13}, and \(A\) is
+closed in it (\(A = A ∩ [{−}M, M]^{n}\), \xref{it-IV-4.3}{Theorem 4.3}),
+so \(A\) is compact by \xref{it-IV-9.3}{Theorem 9.3}. ∎
+
+\nexttarget{it-\bookid-9.11}\statement{Theorem 9.11}{Extreme value theorem}{Munkres, Theorem 27.4}{Let \(X\) be a non-empty compact space and \(f\;{:}\;X → ℝ\) continuous.
+Then there are \(c\), \(d ∈ X\) with \(f(c) ≤ f(x) ≤ f(d)\) for every
+\(x ∈ X\).}
+
+\emph{Proof.} \(K = f(X)\) is compact (\xref{it-IV-9.4}{Theorem 9.4})
+and non-empty. Suppose \(K\) has no largest element. Then every
+\(y ∈ K\) lies below some \(a ∈ K\), so the open rays \(({−}∞, a)\),
+\(a ∈ K\), cover \(K\). Finitely many cover \(K\), say for
+\(a = a_{1}\), \(\ldots\), \(a_{k}\); but the largest of the \(a_{i}\)
+lies in \(K\) and in none of these rays. So \(K\) has a largest element
+\(f(d)\), and in the same way a smallest element \(f(c)\). ∎
+
+\head{Compact sets in Hausdorff spaces are closed}
+
+In a Hausdorff space a compact set behaves like a single point: it can
+be separated from any point outside it by open sets
+(\xref{it-IV-9.12}{Theorem 9.12}), and it is closed.
+
+\nexttarget{it-\bookid-9.12}\statement{Theorem 9.12}{Point and compact set}{Munkres, Lemma 26.4 and Theorem 26.3}{Let \(Y\) be a compact subset of a Hausdorff space \(X\), and
+\(x ∈ X ∖ Y\). Then there are disjoint open sets \(U\) and \(V\) with
+\(x ∈ U\) and \(Y ⊆ V\). Consequently \(Y\) is closed in \(X\).}
+
+\figIVnineSeparate
+
+\emph{Proof.} For each \(y ∈ Y\) the Hausdorff condition gives disjoint
+open sets \(U_{y} ∋ x\) and \(V_{y} ∋ y\). The sets \(V_{y}\) cover
+\(Y\), so by \xref{it-IV-9.2}{Lemma 9.2} finitely many do, say for
+\(y = y_{1}\), \(\ldots\), \(y_{n}\); write \(U_{i}\) and \(V_{i}\) for
+the sets chosen for \(y_{i}\). Let \(V = V_{1} ∪ \cdots ∪ V_{n}\) and
+\(U = U_{1} ∩ \cdots ∩ U_{n}\). Both are open (\(U\) is a finite
+intersection), \(x ∈ U\) and \(Y ⊆ V\).
+
+If \(z ∈ U ∩ V\), then \(z ∈ V_{i}\) for some \(i\), and also
+\(z ∈ U ⊆ U_{i}\), which is impossible since \(U_{i} ∩ V_{i} = ∅\). So
+\(U\) and \(V\) are disjoint.
+
+Every point of \(X ∖ Y\) therefore has an open neighbourhood \(U\)
+inside \(X ∖ Y\), so \(X ∖ Y\) is open and \(Y\) is closed. ∎
+
+Without the Hausdorff condition this can fail. In the Sierpiński space
+\(S\), the set \(\{1\}\) is compact, being finite, but not closed.
+
+\head{Finite products of compact spaces}
+
+\nexttarget{it-\bookid-9.13}\statement{Theorem 9.13}{Finite products of compact spaces}{Munkres, Theorem 26.7}{If \(X\) and \(Y\) are compact, so is \(X × Y\). By induction, every
+finite product of compact spaces is compact.}
+
+\emph{Proof of the tube lemma (\xref{it-IV-9.6}{Lemma 9.6}).} Let \(Y\)
+be compact and \(N\) an open set containing \(\{x_{0}\} × Y\). Each
+point \((x_{0}, y)\) lies in a basic open set \(U × V ⊆ N\)
+(\xref{it-IV-3.5}{Definition 3.5}). The slice \(\{x_{0}\} × Y\) is
+homeomorphic to \(Y\), so compact, and finitely many such sets
+\(U_{1} × V_{1}\), \(\ldots\), \(U_{n} × V_{n}\) cover it; we may assume
+each meets the slice, so \(x_{0} ∈ U_{i}\). Then
+\(W = U_{1} ∩ \cdots ∩ U_{n}\) is open and contains \(x_{0}\).
+
+For \((x, y) ∈ W × Y\), the point \((x_{0}, y)\) lies in some
+\(U_{i} × V_{i}\), so \(y ∈ V_{i}\), and \(x ∈ W ⊆ U_{i}\); hence
+\((x, y) ∈ U_{i} × V_{i} ⊆ N\). So \(W × Y ⊆ N\). ∎
+
+\emph{Proof of the theorem.} Let \(𝒜\) be an open cover of \(X × Y\).
+For \(x ∈ X\), the compact slice \(\{x\} × Y\) is covered by finitely
+many members of \(𝒜\); their union \(N_{x}\) is open and contains the
+slice, so by the tube lemma it contains a tube \(W_{x} × Y\) with
+\(W_{x}\) open and \(x ∈ W_{x}\). Thus each tube \(W_{x} × Y\) is
+covered by finitely many members of \(𝒜\).
+
+The sets \(W_{x}\) cover \(X\), and \(X\) is compact, so finitely many
+tubes cover \(X × Y\), and so do finitely many members of \(𝒜\). For
+\(n\) factors, use
+\(X_{1} × \cdots × X_{n} ≅ (X_{1} × \cdots × X_{n-1}) × X_{n}\). ∎
+
+(Every product of compact spaces is compact: this is Tychonoff's
+theorem, Munkres, §37, which we do not need.)
+
+\head{Example: gluing the ends of an interval gives a circle}
+
+Let \(Z\) be the quotient space of \([0, 1]\) in which 0 and 1 are
+identified and nothing else, with quotient map \(q\;{:}\;[0, 1] → Z\)
+(\xref{sec-IV-7}{section 7}). We show that \(Z\) is homeomorphic to the
+circle \(S^{1}\).
+
+\figIVnineCircle
+
+\begin{enumerate}
+\tightlist
+\item
+  Let \(f\;{:}\;[0, 1] → S^{1}\), \(f(t) =\) (cos \(2πt\), sin \(2πt\)).
+  It is continuous, because its components are
+  (\xref{it-IV-3.9}{Theorem 3.9}). It is onto, \(f(0) = f(1) = (1, 0)\),
+  and \(f\) is injective on \([0, 1)\), because each point of the circle
+  has exactly one angle in \([0, 2π)\).
+\item
+  \(f\) takes the same value on 0 and 1, so it is constant on the
+  classes of the identification. By the universal property of quotients
+  (\xref{it-IV-7.9}{Theorem 7.9}) there is exactly one map
+  \(g\;{:}\;Z → S^{1}\) with \(g ∘ q = f\), and \(g\) is continuous. By
+  step 1, \(g\) is a bijection. (So far this is
+  \xref{ex-IV-7.8}{exercise 7.8}.)
+\item
+  \(Z = q([0, 1])\) is compact by \xref{it-IV-9.9}{Theorems 9.9} and
+  \xref{it-IV-9.4}{9.4}, and \(S^{1}\) is Hausdorff, as a subspace of
+  the metric space \(ℝ^{2}\) (\xref{it-IV-6.8}{Proposition 6.8} and
+  \xref{it-IV-4.12}{Theorem 4.12}). By \xref{it-IV-9.5}{Theorem 9.5},
+  \(g\) is a homeomorphism.
+\end{enumerate}
+
+At no point did we have to look at the inverse of \(g\). By contrast,
+the restriction of \(f\) to \([0, 1)\) is also a continuous bijection
+onto \(S^{1}\), but it is not a homeomorphism
+(\xref{ex-IV-9.11}{exercise 9.11}): the compactness of the source is
+what makes the argument work.
+
+\begin{mistakes}
+\mistake{Producing one finite cover.}{Every space has the finite open cover \(\{X\}\); compactness says that
+\emph{every} open cover has a finite subcover.}
+\mistake{Thinking closed sets are compact.}{Closed subsets of a \emph{compact} space are compact
+(\xref{it-IV-9.3}{Theorem 9.3}); \(ℝ\) and \([0, ∞)\) are closed in
+\(ℝ\) but not compact.}
+\mistake{Thinking compact sets are always closed.}{This holds in every Hausdorff space (\xref{it-IV-9.12}{Theorem 9.12}),
+but not in every space. In the Sierpiński space, \(\{1\}\) is compact
+and not closed.}
+\mistake{Using ``closed and bounded'' outside \(ℝ^{n}\).}{\leavevmode\xref{it-IV-9.10}{Theorem 9.10} is about \(ℝ^{n}\). The
+metric space \(ℚ ∩ [0, 1]\) is closed and bounded in itself, but it is
+not compact.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{ex-IV-10.14}{Exercise 10.14} restates compactness with the
+ultrafilters of \xref{sec-IV-10}{section 10}: \(X\) is compact if and
+only if every ultrafilter on \(X\) converges.
+
+Compactness can also be read off the open sets alone: \(X\) is compact
+exactly when every family of open sets whose union is \(X\) has a finite
+subfamily whose union is \(X\). In \xref{sec-IV-11}{section 11},
+\(𝒪(X)\) becomes an algebra of truth values, and this sentence says that
+its top element \(X\) is ``finitely reachable''; that is how compactness
+is defined for locales, the point-free spaces of Book VIII.
+
+Compact Hausdorff spaces form a category of their own, and in the
+language of adjunctions (\xref{sec-V-4}{Book V, section 4}) its
+inclusion into all spaces has a left adjoint, the Stone--Čech
+compactification, which we do not construct.
+
+\takeaway{A space is compact when every open cover has a finite subcover. Closed
+subsets and continuous images of compact spaces are compact, compact
+subsets of Hausdorff spaces are closed, and in \(ℝ^{n}\) the compact
+sets are exactly the closed bounded ones.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-9.2}{9.2},
+\xref{ex-\bookid-9.3}{9.3}, \xref{ex-\bookid-9.7}{9.7},
+\xref{ex-\bookid-9.11}{9.11}, \xref{ex-\bookid-9.13}{9.13}.
+
+\exercise{9.1}{}{}{Show directly from the definition that \((0, 1]\) and \(ℝ\) are not
+compact.}
+\exercise{9.2}{}{}{Show that every finite space is compact, and that a discrete space is
+compact if and only if it is finite.}
+\exercise{9.3}{}{cf. Munkres, §26}{Show directly from the definition that
+\(K = \{0\} ∪ \{1/n\;{:}\;n ∈ ℤ_{+}\}\) is a compact subset of \(ℝ\).}
+\exercise{9.4}{}{cf. Munkres, §26, ex. 3}{Prove that a union of finitely many compact subsets of \(X\) is compact.}
+\exercise{9.5}{}{}{Which of these subsets of \(ℝ^{2}\) are compact: the square
+\([0, 1] × [2, 3]\); the circle \(S^{1}\); the hyperbola
+\(\{(x, y)\;{:}\;xy = 1\}\); the closed unit disc without its centre?
+And is \([0, 1] ∩ ℚ\) a compact subset of \(ℝ\)?}
+\exercise{9.6}{}{}{(a) Let \(A\) be a compact and \(C\) a closed subset of a space \(X\).
+Show that \(A ∩ C\) is compact.
+
+(b) Deduce that in a Hausdorff space, the intersection of any non-empty
+family of compact subsets is compact.}
+\exercise{9.7}{◆}{cf. Munkres, §26, ex. 2}{Give \(ℝ\) the finite complement topology
+(\xref{it-IV-1.2}{Definition 1.2}). Show that every subset of \(ℝ\) is
+compact.}
+\exercise{9.8}{}{cf. Munkres, §26, ex. 1}{Let \(𝒯 ⊆ 𝒯^{\prime}\) be two topologies on \(X\). If \(X\) is compact
+in \(𝒯^{\prime}\), is it compact in \(𝒯\)? And conversely?}
+\exercise{9.9}{◆}{cf. Munkres, §26, ex. 6}{Let \(f\;{:}\;X → Y\) be continuous, with \(X\) compact and \(Y\)
+Hausdorff. Prove that \(f\) is a \emph{closed map}: \(f(C)\) is closed
+in \(Y\) for every closed \(C ⊆ X\).}
+\exercise{9.10}{◆}{cf. Munkres, §26, ex. 5}{Let \(A\) and \(B\) be disjoint compact subsets of a Hausdorff space
+\(X\). Prove that there are disjoint open sets \(U ⊇ A\) and \(V ⊇ B\).}
+\exercise{9.11}{◆}{}{Show that \(f\;{:}\;[0, 1) → S^{1}\), \(f(t) =\) (cos \(2πt\), sin
+\(2πt\)), is a continuous bijection but not a homeomorphism. Why does
+\xref{it-IV-9.5}{Theorem 9.5} not apply?}
+\exercise{9.12}{}{}{Let \(C_{1} ⊇ C_{2} ⊇ C_{3} ⊇ \cdots\) be non-empty closed subsets of a
+compact space \(X\). Prove that their intersection is non-empty. Show by
+an example that this fails for closed subsets of \(ℝ\).}
+\exercise{9.13}{◆}{cf. Munkres, §26, ex. 7}{Let \(Y\) be compact. Prove that the projection \(π\;{:}\;X × Y → X\) is
+a closed map.}
+\exercise{9.14}{★}{cf. Munkres, §26, ex. 8}{Let \(Y\) be compact Hausdorff and \(f\;{:}\;X → Y\) a function. Prove
+that \(f\) is continuous if and only if its graph
+\(G = \{(x, f(x))\;{:}\;x ∈ X\}\) is closed in \(X × Y\).}
+\exercise{9.15}{★}{cf. Munkres, Theorem 27.7}{Let \(X\) be a non-empty compact Hausdorff space in which no one-point
+set is open. Prove that \(X\) is uncountable: no map \(ℤ_{+} → X\) is
+onto. Deduce that \([0, 1]\) is uncountable.}
+
+\hinthead
+
+\hint{9.7}{A single non-empty member of the cover already contains all but finitely
+many points of \(ℝ\).}
+\hint{9.9}{Follow the proof of \xref{it-IV-9.5}{Theorem 9.5}.}
+\hint{9.10}{Apply the first part of \xref{it-IV-9.12}{Theorem 9.12} to each point of
+\(A\) and to \(B\), and then cover \(A\).}
+\hint{9.11}{If \(f\) were a homeomorphism, what would \(f^{-1}\) do to the compact
+space \(S^{1}\)?}
+\hint{9.13}{Take \(x ∉ π(F)\), with \(F\) closed, and apply the tube lemma to the
+complement of \(F\).}
+\hint{9.14}{For ``closed implies continuous'', write \(X ∖ f^{-1}(V)\) as the
+projection of a closed subset of \(X × Y\), and use
+\xref{ex-IV-9.13}{exercise 9.13}.}
+\hint{9.15}{Given a list \(x_{1}\), \(x_{2}\), \(\ldots\) of points, build non-empty
+open sets \(V_{1} ⊇ V_{2} ⊇ \cdots\) with \(x_{n} ∉ \bar{V}_{n}\), then
+apply \xref{it-IV-9.8}{Theorem 9.8} to the closures.}

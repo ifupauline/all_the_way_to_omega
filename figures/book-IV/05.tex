@@ -1,0 +1,80 @@
+% Section IV.5
+\newcommand{\figIVfiveIdea}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,op/.style={draw=ac,dashed,line width=.7pt,fill=ac!10}]
+\draw[blob] (0,0) ellipse (2.3 and 1.5); \draw[blob] (7,0) ellipse (2.3 and 1.5);
+\node[above] at (0,1.5) {$X$}; \node[above] at (7,1.5) {$Y$};
+\draw[op] (7.1,-.05) circle (.95); \draw[op] plot[smooth cycle,tension=.75] coordinates {(-1.5,.1) (-.75,.95) (.6,.9) (1.55,.15) (.8,-.85) (-.7,-.8)};
+\draw[draw=bl,dashed,line width=.7pt,fill=bl!12] (.35,-.05) circle (.48);
+\node[hot] (x) at (.35,-.05) {}; \node[below=1pt] at (x) {$x$}; \node[hot] (y) at (7.05,.05) {}; \node[below=1pt] at (y) {$f(x)$};
+\node at (-.72,.32) {$f^{-1}(V)$}; \node[bl] at (1.1,-.24) {$U$}; \node at (7.1,.62) {$V$};
+\draw[go] (x) to[bend left=20] node[above,text=black,pos=.52] {$f$} (y);
+\end{tikzpicture}}{\lab{Everything near $x$ lands in $V$.} Choose any open $V$ around $f(x)$. The points sent into $V$ form the set $f^{-1}(V)$; continuity asks that it contain a whole open set $U$ around $x$. (An open set is drawn with a dashed border.)}}
+
+\newcommand{\figIVfiveSquare}{\drawing{\begin{tikzpicture}[x=1.75cm,y=1.75cm,ho/.style={circle,draw=##1,fill=white,line width=.8pt,inner sep=1.3pt},bar/.style={line width=2pt}]
+\begin{scope}
+\draw[thinline,->] (-1.55,0) -- (1.6,0) node[right] {$x$}; \draw[thinline,->] (0,-.2) -- (0,1.75);
+\draw[black,line width=.8pt,domain=-1.27:1.27,samples=60] plot (\x,{\x*\x});
+\draw[gr,densely dotted] (-1,0) -- (-1,1) -- (1,1) -- (1,0) (-.5,0) -- (-.5,.25) -- (.5,.25) -- (.5,0);
+\draw[bar,bl] (0,.25) -- (0,1); \node[ho=bl] at (0,.25) {}; \node[ho=bl] at (0,1) {}; \node[right,font=\small,bl] at (.02,.64) {$V$};
+\draw[bar,ac] (-1,0) -- (-.5,0) (.5,0) -- (1,0); \foreach \p in {-1,-.5,.5,1} \node[ho=ac] at (\p,0) {};
+\node[below=3pt,font=\small] at (-1,0) {$-1$}; \node[below=3pt,font=\small] at (-.5,0) {$-1/2$}; \node[below=3pt,font=\small] at (.5,0) {$1/2$}; \node[below=3pt,font=\small] at (1,0) {$1$};
+\node[font=\small] at (0,-.62) {preimage of $V=(1/4,1)$: open};
+\end{scope}
+\begin{scope}[shift={(3.9,0)}]
+\draw[thinline,->] (-1.55,0) -- (1.6,0) node[right] {$x$}; \draw[thinline,->] (0,-.2) -- (0,1.75);
+\draw[black,line width=.8pt,domain=-1.27:1.27,samples=60] plot (\x,{\x*\x});
+\draw[gr,densely dotted] (-1,0) -- (-1,1) -- (1,1) -- (1,0);
+\draw[bar,bl] (-1,0) -- (1,0); \node[ho=bl] at (-1,0) {}; \node[ho=bl] at (1,0) {};
+\draw[bar,ac] (0,0) -- (0,1); \node[hot,inner sep=2pt] at (0,0) {}; \node[ho=ac] at (0,1) {};
+\node[below=3pt,font=\small] at (-1,0) {$-1$}; \node[below=3pt,font=\small] at (1,0) {$1$}; \node[below right=1pt,font=\small] at (0,0) {$0$}; \node[above left=0pt,font=\small] at (0,1) {$1$};
+\node[font=\small] at (0,-.62) {image of $(-1,1)$: $[0,1)$, not open};
+\end{scope}
+\end{tikzpicture}}{\lab{The same map, $x \mapsto x^2$, read in two directions.} Left, from the vertical axis back to the horizontal one: an open interval comes from an open set. Right, forwards: the end point $0$ belongs to the image, but no point below it does.}}
+
+\newcommand{\figIVfiveLamp}{\drawing{\begin{tikzpicture}[x=1.4cm,y=1.75cm,ho/.style={circle,draw=ac,fill=white,line width=.8pt,inner sep=1.3pt}]
+\draw[->,line width=.6pt] (-3.7,0) -- (4,0) node[right] {$\mathbb R$};
+\foreach \t in {-3,-2,-1,1,2,3} {\draw[thinline] (\t,.05) -- (\t,-.05); \node[below=2pt,font=\small] at (\t,0) {$\t$};} \node[below=2pt,font=\small] at (0,0) {$0$};
+\draw[act,dashed] (0,1) -- (1,0); \draw[act,dashed] (0,1) -- (3,0); \draw[act,dashed] (0,1) -- (-2,0);
+\draw[ac,line width=1.3pt] (-1,1) -- (0,0) -- (1,1); \node[ho] at (-1,1) {}; \node[ho] at (1,1) {};
+\node[pt] at (.5,.5) {}; \node[pt] at (.75,.75) {}; \node[pt] at (-.6667,.6667) {};
+\node[left=5pt] at (.5,.42) {\small$1/2$}; \node[right=5pt] at (.75,.8) {\small$3/4$}; \node[left=5pt] at (-.6667,.72) {\small$-2/3$};
+\node[hot,fill=bl,label={above:lamp}] at (0,1) {};
+\node[right,font=\small] at (1.08,1.02) {$x=1$ is missing}; \node[left,font=\small] at (-1.08,1.02) {$x=-1$ is missing};
+\end{tikzpicture}}{\lab{A short interval covers the whole line.} Fold $(-1,1)$ into a V: the point $x$ is lifted to height $|x|$. A lamp at height $1$ throws the shadow of $x$ onto the point $x/(1-|x|)$. Here $1/2$ goes to $1$, $3/4$ to $3$ and $-2/3$ to $-2$; near the missing ends the shadow runs off to infinity.}}
+
+\newcommand{\figIVfivePaste}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,ho/.style={circle,draw=##1,fill=white,line width=.8pt,inner sep=1.4pt}]
+\begin{scope}
+\draw[ac,line width=1.2pt] (-2,.75) to[out=15,in=205] node[above,text=black] {$f$} (0,1.45); \draw[bl,line width=1.2pt] (0,1.45) to[out=-35,in=190] node[above,text=black] {$g$} (2,1.1);
+\draw[gr,densely dotted] (0,0) -- (0,1.45); \node[pt,inner sep=1.7pt] at (0,1.45) {};
+\draw[ac,line width=2pt] (-2,.05) -- (0,.05); \draw[bl,line width=2pt] (0,-.05) -- (2,-.05); \node[pt,inner sep=1.7pt] at (0,0) {};
+\node[below=3pt] at (-1,0) {$A$}; \node[below=3pt] at (1,0) {$B$}; \node[font=\small] at (0,-.9) {both closed, equal on $A \cap B$};
+\end{scope}
+\begin{scope}[shift={(6,0)}]
+\draw[ac,line width=1.2pt] (-2,.75) to[out=15,in=200] node[above,text=black] {$f$} (0,1.05); \draw[bl,line width=1.2pt] (0,1.75) to[out=-35,in=190] node[above,text=black] {$g$} (2,1.35);
+\draw[gr,densely dotted] (0,0) -- (0,1.75); \node[ho=ac] at (0,1.05) {}; \node[hot,fill=bl] at (0,1.75) {};
+\draw[ac,line width=2pt] (-2,0) -- (0,0); \draw[bl,line width=2pt] (0,0) -- (2,0); \node[hot,fill=bl] at (0,0) {};
+\node[below=3pt] at (-1,0) {$A$}; \node[below=3pt] at (1,0) {$B$}; \node[font=\small] at (0,-.9) {$A$ is not closed: a jump is possible};
+\end{scope}
+\end{tikzpicture}}{\lab{Two graphs, one graph.} Left: the closed pieces $A$ and $B$ share a point, and there the two functions must agree. Right: $A$ stops just before $B$ begins. The pieces share no point, so nothing forces $f$ and $g$ to meet.}}
+
+\newcommand{\figIVfiveProduct}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (A) at (0,2.1) {$A$}; \node (P) at (0,.1) {$\prod X_\alpha$}; \node (X) at (2.7,.1) {$X_\alpha$};
+\draw[go,dashed] (A) -- node[left,text=black] {$\exists!\,f$} (P); \draw[go] (P) -- node[below,text=black] {$\pi_\alpha$} (X); \draw[go] (A) -- node[above right=-2pt,text=black] {$f_\alpha$} (X);
+\begin{scope}[shift={(5.6,-.35)}]
+\draw[blob] (0,0) rectangle (4.2,2.6); \node[above] at (3.7,2.6) {$X \times Y$};
+\draw[line width=1.2pt] (4.2,-.35) -- (0,-.35); \node[right] at (4.25,-.35) {$X$}; \draw[line width=1.2pt] (-.35,0) -- (-.35,2.6); \node[above] at (-.35,2.6) {$Y$};
+\draw[black,line width=1pt] (.5,.5) .. controls (1.3,3) and (2.1,2.2) .. (2.6,1.5) .. controls (3,.95) and (3.5,.7) .. (3.8,1.5);
+\coordinate (q) at (2.6,1.5); \draw[act,dashed] (q) -- (2.6,-.33); \draw[act,dashed] (q) -- (-.33,1.5);
+\node[hot] at (q) {}; \node[above right=0pt] at (q) {$f(a)$}; \node[pt] at (2.6,-.35) {}; \node[pt] at (-.35,1.5) {};
+\node[below=2pt] at (2.6,-.35) {$f_1(a)$}; \node[left=2pt] at (-.35,1.5) {$f_2(a)$};
+\end{scope}
+\end{tikzpicture}}{\lab{A map into a product is a family of shadows.} Left: the maps $f_\alpha$ determine $f$. Right, for two factors: the point $f(a)$ moves continuously in the rectangle exactly when both of its shadows move continuously.}}
+
+\newcommand{\figIVfiveGlue}{\drawing{\begin{tikzpicture}[x=2.3cm,y=1cm,ho/.style={circle,draw=##1,fill=white,line width=.8pt,inner sep=1.4pt}]
+\draw[thinline] (-.3,1.7) -- (3.3,1.7); \draw[thinline] (-.3,0) -- (3.3,0); \node[left] at (-.35,1.7) {$X$}; \node[left] at (-.35,0) {$Y$};
+\draw[ac,line width=2.2pt] (0,1.7) -- (1,1.7) (0,0) -- (1,0); \draw[bl,line width=2.2pt] (2,1.7) -- (3,1.7) (1,0) -- (2,0);
+\node[hot,inner sep=2pt] at (0,1.7) {}; \node[ho=ac] at (1,1.7) {}; \node[hot,fill=bl,inner sep=2pt] at (2,1.7) {}; \node[ho=bl] at (3,1.7) {};
+\node[hot,inner sep=2pt] at (0,0) {}; \node[hot,fill=bl,inner sep=2pt] at (1,0) {}; \node[ho=bl] at (2,0) {};
+\foreach \t in {0,1,2,3} {\node[above=3pt,font=\small] at (\t,1.7) {$\t$};} \foreach \t in {0,1,2} {\node[below=4pt,font=\small] at (\t,0) {$\t$};}
+\draw[go] (.5,1.5) -- node[left,text=black] {$x$} (.5,.2); \draw[act] (2.5,1.5) -- node[right=6pt,text=black] {$x-1$} (1.5,.2);
+\draw[decorate,decoration={brace,mirror,amplitude=4pt},gr] (.78,-.58) -- (1.22,-.58); \node[below=3pt,font=\small] at (1,-.68) {every open set around $1$ reaches both colours};
+\end{tikzpicture}}{\lab{Two pieces become one.} In $X$ the piece $[2,3)$ is open. Its image $[1,2)$ is not open in $Y$: points just to the left of $1$ are arbitrarily close to it.}}

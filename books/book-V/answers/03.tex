@@ -1,0 +1,109 @@
+\answerhead{sec-\bookid-3}{3}{Natural transformations}
+
+\answer{3.1}{}{For \(f\;{:}\;A → B\), \(F(f) ∘ 1_{FA} = F(f) = 1_{FB} ∘ F(f)\). ∎}
+\answer{3.2}{}{A natural transformation has a single component \(α\;{:}\;X(⋆) → Y(⋆)\),
+since \(G\) has one object, and naturality for the map \(g\) says
+\(Y(g) ∘ α = α ∘ X(g)\), that is \(α(g · x) = g · α(x)\): equivariance.
+∎}
+\answer{3.3}{}{A component \(f(p) → g(p)\) exists exactly when \(f(p) ≤ g(p)\), and it
+is unique. The naturality squares commute automatically, since any two
+maps between the same two objects are equal. ∎}
+\answer{3.4}{}{For $A=\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)$,
+\(\operatorname{det}(φ(A)) = φ(a)φ(d) − φ(b)φ(c) = φ(ad − bc) = φ\)(det
+\(A\)). ∎}
+\answer{3.5}{}{For \(α\;{:}\;F ⇒ G\), \(β\;{:}\;G ⇒ H\) and \(f\;{:}\;A → B\):
+\(H(f) ∘ (β_{A} ∘ α_{A}) = β_{B} ∘ G(f) ∘ α_{A} = (β_{B} ∘ α_{B}) ∘ F(f)\),
+using the naturality of \(β\) and then of \(α\). ∎}
+\answer{3.6}{}{For \(T\;{:}\;V → W\) and \(v ∈ V\),
+\(T^{**}(Λ_{V}\,v) = (Λ_{V}\,v) ∘ T^{*}\) sends \(φ ∈ W^{*}\) to
+\((Λ_{V}\,v)(φ ∘ T) = φ(Tv)\), and \(Λ_{W}(Tv)\) sends \(φ\) to
+\(φ(Tv)\) too. So \(T^{**} ∘ Λ_{V} = Λ_{W} ∘ T\), which is the
+naturality square (it is part of
+\xref{it-III-11.16}{Book III, Theorem 11.16}). ∎}
+\answer{3.7}{\xref{it-V-3.7}{Proposition 3.7} avoids building the functor
+\(\mathbf{FDVect}_{k} → \mathbf{Mat}_{k}\), which is exactly where the
+choices of bases hide.}{Let \(F\;{:}\;\mathbf{Mat}_{k} → \mathbf{FDVect}_{k}\) send \(n\) to
+\(k^{n}\) and an \(m × n\) matrix \(A\) to the linear map \(x ↦ Ax\)
+from \(k^{n}\) to \(k^{m}\) (vectors as columns). \(F\) is a functor,
+since \((BA)x = B(Ax)\) and \(Ix = x\). \(F\) is full and faithful: a
+linear map \(T\;{:}\;k^{n} → k^{m}\) is determined by the vectors
+\(T(e_{1})\), \(\ldots\), \(T(e_{n})\), which can be any vectors of
+\(k^{m}\) (\xref{it-III-7.2}{Book III, Lemma 7.2}), and the matrix with
+these columns is the unique \(A\) with \(F(A) = T\). \(F\) is
+essentially surjective, because a space of dimension \(n\) is isomorphic
+to \(k^{n}\) (\xref{it-III-9.7}{Book III, Theorem 9.7}).
+
+By \xref{it-V-3.7}{Proposition 3.7}, \(F\) is an equivalence. \(F\) is
+canonical; a functor in the other direction needs a choice of basis for
+every space. ∎}
+\answer{3.8}{Look for a property stated with objects, isomorphisms and equality of
+objects only; it is respected by isomorphisms of categories and ignored
+by equivalences.}{An isomorphism of categories is a bijection on objects which, with its
+inverse, preserves isomorphism of objects
+(\xref{it-V-2.7}{Proposition 2.7}). So it preserves the property
+``isomorphic objects are equal''. \(\mathbf{Mat}_{k}\) has this
+property: an invertible \(m × n\) matrix gives an isomorphism
+\(k^{n} ≅ k^{m}\), so \(n = m\)
+(\xref{it-III-9.7}{Book III, Theorem 9.7}). \(\mathbf{FDVect}_{k}\) does
+not: \(k^{2}\) and the subspace \(\{(x, y, 0)\}\) of \(k^{3}\) are
+isomorphic and different. ∎}
+\answer{3.9}{}{It is isomorphic to \(𝒜\): a functor \(\mathbf{1} → 𝒜\) is an object of
+\(𝒜\), and a natural transformation between the functors picking out
+\(A\) and \(B\) is a single map \(A → B\) (naturality for the identity
+map is automatic).}
+\answer{3.10}{}{Its objects are the functions \(f\;{:}\;X_{0} → X_{1}\); a map from
+\(f\) to \(f^{\prime}\;{:}\;X_{0}^{\prime} → X_{1}^{\prime}\) is a pair
+of functions \((u_{0}, u_{1})\) with \(u_{1} ∘ f = f^{\prime} ∘ u_{0}\),
+a commutative square.}
+\answer{3.11}{}{Any family of maps \(α_{d}\;{:}\;F(d) → G(d)\): the only maps of \(D\)
+are identities, so naturality is automatic.}
+\answer{3.12}{An element of \(X\) is a map \(1 → X\) (\xref{sec-V-7}{section 7} makes
+this a principle), and naturality with respect to these maps pins down
+every \(α_{X}\).}{Let \(α\;{:}\;1 ⇒ 1\) be natural. For \(x ∈ X\), let
+\(\hat{x}\;{:}\;1 → X\) pick out \(x\). Naturality at \(\hat{x}\) gives
+\(α_{X} ∘ \hat{x} = \hat{x} ∘ α_{1}\), and \(α_{1}\) is the identity,
+the only function \(1 → 1\). So \(α_{X}(x) = x\) for every \(x\). ∎}
+\answer{3.13}{There is only one way to get from \(A\) to \(GG^{\prime}F^{\prime}F(A)\)
+with the maps at hand: first \(η\), then \(G\) applied to
+\(η^{\prime}\).}{Let \(F\;{:}\;𝒜 → ℬ\) and \(G\), with \(η\;{:}\;1 ⇒ GF\) and
+\(ε\;{:}\;FG ⇒ 1\), and \(F^{\prime}\;{:}\;ℬ → 𝒞\) and \(G^{\prime}\),
+with \(η^{\prime}\) and \(ε^{\prime}\), be equivalences. For an object
+\(A\) of \(𝒜\) put
+\(θ_{A} = G(η_{FA}^{\prime}) ∘ η_{A}\;{:}\;A → GF(A) → GG^{\prime}F^{\prime}F(A)\).
+It is an isomorphism (\xref{it-V-2.7}{Proposition 2.7} and
+\xref{ex-V-1.4}{exercise 1.4}).
+
+It is natural: for \(f\;{:}\;A → A^{\prime}\), applying \(G\) to the
+naturality square of \(η^{\prime}\) at \(F(f)\) gives
+\(GG^{\prime}F^{\prime}F(f) ∘ G(η_{FA}^{\prime}) = G(η_{FA^{\prime}}^{\prime}) ∘ GF(f)\),
+and \(GF(f) ∘ η_{A} = η_{A^{\prime}} ∘ f\). So
+\(θ\;{:}\;1 ⇒ (GG^{\prime})(F^{\prime}F)\) is a natural isomorphism.
+
+In the same way, the maps
+\(ε_{C}^{\prime} ∘ F^{\prime}(ε_{G^{\prime}(C)})\;{:}\;F^{\prime}FGG^{\prime}(C) → F^{\prime}G^{\prime}(C) → C\)
+give a natural isomorphism \((F^{\prime}F)(GG^{\prime}) ⇒ 1\). ∎}
+\answer{3.14}{Fullness is the only tool that produces maps in \(𝒜\), and faithfulness
+the only tool that proves equations there.}{By fullness, \(F(f)^{-1} = F(g)\) for some \(g\). Then
+\(F(g ∘ f) = F(g) ∘ F(f) = 1 = F(1)\), so \(g ∘ f = 1\) by faithfulness,
+and likewise \(f ∘ g = 1\). ∎}
+\answer{3.15}{Homomorphisms \(ℤ → G\) are the same as elements of \(G\), so naturality
+at all of them determines \(α\) from the single element \(α_{ℤ}(1)\);
+this is the idea behind the Yoneda lemma (\xref{sec-V-10}{section 10}).
+Then test the candidates \(g ↦ g^{n}\) on non-abelian groups with
+elements of large enough order, such as the dihedral groups.}{Two: the trivial one (every \(α_{G}\) sends everything to \(e\)) and the
+identity. Let \(α\) be natural and \(n = α_{ℤ}(1) ∈ ℤ\). For \(g ∈ G\),
+let \(\hat{g}\;{:}\;ℤ → G\) be the homomorphism \(k ↦ g^{k}\).
+Naturality at \(\hat{g}\) gives
+\(α_{G}(g) = α_{G}(\hat{g}(1)) = \hat{g}(α_{ℤ}(1)) = \hat{g}(n) = g^{n}\).
+
+So \(α_{G}(g) = g^{n}\) for every group \(G\), and this must be a
+homomorphism: \((ab)^{n} = a^{n}b^{n}\) in every group. Suppose
+\(n ≠ 0\), 1, and let \(m = | n| + 2 ≥ 3\). In the dihedral group
+\(D_{m}\) (\xref{sec-II-6}{Book II, section 6}) the rotation \(r\) has
+order \(m\), and \(rs\) is a reflection, so \((rs)^{2} = e = s^{2}\).
+
+If \(n\) is even, \((rs)^{n} = e\), but \(r^{n}s^{n} = r^{n} ≠ e\),
+because \(0 < | n| < m\). If \(n\) is odd, \((rs)^{n} = rs\), but
+\(r^{n}s^{n} = r^{n}s ≠ rs\), because \(r^{n-1} ≠ e\)
+\((0 < | n − 1| < m)\). So \(n = 0\) or \(n = 1\), and both \(g ↦ e\)
+and \(g ↦ g\) are natural. ∎}

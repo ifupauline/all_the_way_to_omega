@@ -1,0 +1,29 @@
+% Section II.16
+\newcommand{\figIIsixteenArea}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[draw=none,fill=ac!12] (0,0) rectangle (2.6,1.15); \draw[draw=none,fill=bl!9] (2.6,0) rectangle (4.4,1.15); \draw[gr,line width=.7pt] (0,0) rectangle (4.4,1.15) (2.6,0) -- (2.6,1.15);
+\node at (1.3,.57) {$ab$}; \node at (3.5,.57) {$ac$}; \node[left] at (-.05,.57) {$a$}; \node[anchor=base] at (1.3,1.33) {$b$}; \node[anchor=base] at (3.5,1.33) {$c$};
+\end{tikzpicture}}{\lab{The law that joins plus and times.} A rectangle, cut in two: $a(b + c) = ab + ac$.}}
+
+\newcommand{\figIIsixteenKinds}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gr,fill=white,rounded corners=8pt,line width=.6pt] (0,0) rectangle (12.4,4); \draw[blob,rounded corners=8pt] (3.2,.25) rectangle (12.1,3.35); \draw[gr,fill=ac!7,rounded corners=8pt,line width=.6pt] (5.7,.5) rectangle (11.8,2.7); \draw[gr,fill=ac!16,rounded corners=8pt,line width=.6pt] (8.1,.75) rectangle (11.5,2.05);
+\begin{scope}[every node/.style={anchor=base west,font=\small}]
+\node at (.25,3.6) {rings}; \node at (3.45,2.95) {commutative rings with unity $1 \neq 0$}; \node at (5.95,2.3) {integral domains}; \node at (8.35,1.65) {fields};
+\end{scope}
+\node at (1.6,2.35) {$2\mathbb Z$}; \node[font=\small,align=center] at (1.6,1.15) {$2\times 2$ real\\matrices}; \node at (4.45,1.4) {$\mathbb Z_6$}; \node at (6.9,1.4) {$\mathbb Z$}; \node at (9.8,1.15) {$\mathbb Q,\ \mathbb R,\ \mathbb Z_5$};
+\end{tikzpicture}}{\lab{Each box adds a demand.} Going inwards, first the product becomes commutative, with a $1$. Then divisors of zero are forbidden. Then one can divide by every non-zero element. Each example stands in the smallest box that contains it.}}
+
+\newcommand{\figIIsixteenTimes}{\drawing{\begin{tikzpicture}[x=1cm,y=.62cm]
+\draw[blob,rounded corners=6pt] (-.75,-5.55) rectangle (.45,.55); \draw[blob,rounded corners=6pt] (2.55,-5.55) rectangle (3.75,.55);
+\foreach \k in {0,...,5} {\node[pt] (a\k) at (.15,-\k) {}; \node[pt] (b\k) at (2.85,-\k) {}; \node[left,font=\small] at (.1,-\k) {$\k$}; \node[right,font=\small] at (2.9,-\k) {$\k$};}
+\foreach \k/\l in {0/0,1/2,2/4} \draw[go,shorten >=2pt,shorten <=2pt] (a\k) -- (b\l); \foreach \k/\l in {3/0,4/2,5/4} \draw[act,shorten >=2pt,shorten <=2pt] (a\k) -- (b\l);
+\draw[blob,rounded corners=6pt] (5.95,-5.05) rectangle (7.15,.05); \draw[blob,rounded corners=6pt] (9.25,-5.05) rectangle (10.45,.05);
+\foreach \k in {0,...,4} {\node[pt] (c\k) at (6.85,-\k-.5) {}; \node[pt] (d\k) at (9.55,-\k-.5) {}; \node[left,font=\small] at (6.8,-\k-.5) {$\k$}; \node[right,font=\small] at (9.6,-\k-.5) {$\k$};}
+\foreach \k/\l in {0/0,1/2,2/4,3/1,4/3} \draw[go,shorten >=2pt,shorten <=2pt] (c\k) -- (d\l);
+\node[font=\small] at (1.5,1.15) {times $2$ in $\mathbb Z_6$}; \node[font=\small] at (8.2,1.15) {times $2$ in $\mathbb Z_5$};
+\end{tikzpicture}}{\lab{Collisions, or none.} In $\mathbb Z_6$, multiplying by $2$ sends two numbers to the same place, so $2$ cannot be cancelled. In $\mathbb Z_5$ every number is hit once: $1$ is hit too, from $3$, so $3$ is the inverse of $2$.}}
+
+\newcommand{\figIIsixteenCycle}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (i) at (90:1.05) {$i$}; \node (j) at (-30:1.05) {$j$}; \node (k) at (210:1.05) {$k$};
+\draw[go] (72:1.05) arc (72:-12:1.05); \draw[go] (-48:1.05) arc (-48:-132:1.05); \draw[go] (192:1.05) arc (192:108:1.05);
+\node[anchor=west] at (2.4,.45) {along the arrows: $ij = k,\quad jk = i,\quad ki = j$}; \node[anchor=west] at (2.4,-.35) {against them: $ji = -k,\quad kj = -i,\quad ik = -j$};
+\end{tikzpicture}}{\lab{A circle that remembers the products.} Two neighbours multiply to the third. Going against the arrows changes the sign, so the order of the factors matters.}}

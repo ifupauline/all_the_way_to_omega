@@ -1,0 +1,26 @@
+% Section III.2
+\newcommand{\figIIItwoSpaces}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\foreach \o in {0,4.6,9.2} {\draw[gr!70,line width=.5pt] (\o,0) -- (\o+3.3,0);}
+\foreach \x/\h in {.7/1.5,1.6/.5,2.5/1} {\draw[bl,line width=.8pt] (\x,0) -- (\x,\h); \node[hot] at (\x,\h) {};}
+\foreach \x/\l in {.7/1,1.6/2,2.5/3} \node[below] at (\x,-.03) {$\l$};
+\foreach \k in {1,...,6} {\pgfmathsetmacro\h{1.6/\k}\draw[bl,line width=.8pt] (4.45+.45*\k,0) -- (4.45+.45*\k,\h); \node[hot] at (4.45+.45*\k,\h) {}; \node[below] at (4.45+.45*\k,-.03) {$\k$};}
+\node at (7.65,.25) {$\cdots$}; \node[below] at (7.6,-.13) {$\cdots$};
+\draw[go,-,line width=1.1pt] plot[domain=0:1,samples=60,smooth] ({9.5+2.7*\x},{.75+.65*sin(360*\x)});
+\foreach \x/\l in {9.5/0,12.2/1} {\draw[gr!70,line width=.5pt] (\x,-.06) -- (\x,.06); \node[below] at (\x,-.03) {$\l$};}
+\node at (1.6,-.85) {a list $(3,1,2)$}; \node at (6.15,-.85) {a sequence $(x_1,x_2,\ldots)$}; \node at (10.85,-.85) {a function on $[0,1]$};
+\end{tikzpicture}}{\lab{Three kinds of vectors.} A list gives a number at each place $1, 2, 3$; a sequence, at each place $1, 2, 3, \ldots$; a function, at each point. In all three cases we add the numbers that stand at the same place.}}
+
+\newcommand{\figIIItwoPointwise}{\drawing{\begin{tikzpicture}[x=5.4cm,y=1.75cm]
+\draw[IIIax] (-.05,0) -- (1.12,0) node[right,text=black,font=\small] {$x$}; \draw[IIIax] (0,-.1) -- (0,2.05); \draw[thinline] (1,-.05) -- (1,.05); \node[font=\small,below] at (1,-.05) {$1$}; \node[font=\small,below left] at (0,0) {$0$};
+\draw[bl,line width=.9pt] plot[domain=0:1,samples=40,smooth] (\x,{\x*\x}); \draw[bl,line width=.9pt,densely dashed] plot[domain=0:1,samples=40,smooth] (\x,{sin(deg(\x))});
+\draw[ac,line width=1.2pt] plot[domain=0:1,samples=40,smooth] (\x,{\x*\x+sin(deg(\x))});
+\draw[gr!70,line width=.5pt] (.7,0) -- (.7,1.134); \node[font=\small,below] at (.7,-.02) {$x_0$};
+\node[pt] at (.7,.49) {}; \node[pt] at (.7,.644) {}; \node[hot] at (.7,1.134) {};
+\node[right,font=\small] at (1.01,1.05) {$f(x)=x^2$}; \node[right,font=\small] at (1.01,.78) {$g(x)=\sin x$}; \node[right,font=\small] at (1.01,1.84) {$f+g$};
+\end{tikzpicture}}{\lab{Add the heights.} Over each point $x_0$, the height of $f+g$ is the height of $f$ plus the height of $g$.}}
+
+\newcommand{\figIIItwoMultiples}{\drawing{\begin{tikzpicture}[x=1.7cm,y=.55cm]
+\draw[gr!70,line width=.5pt] (-2,-1) -- (3,1.5);
+\foreach \t/\l in {-1/{(-1)v=-v},0/{0v=0},1/{1v=v},2/{2v}} {\node[pt] at (\t,.5*\t) {}; \node[font=\small,above left=1pt and -4pt] at (\t,.5*\t+.12) {$\l$};}
+\draw[act] (0,0) -- (1,.5); \draw[go] (0,0) -- (-1,-.5); \node[hot] at (0,0) {};
+\end{tikzpicture}}{\lab{The multiples of one vector.} They lie on a line through the vector $0$. The scalar $0$ sends $v$ to this point, and the scalar $-1$ sends $v$ to the opposite side.}}

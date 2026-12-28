@@ -1,0 +1,153 @@
+\answerhead{sec-\bookid-19}{19}{Filtered colimits}
+
+\answer{19.1}{}{\(ℕ\) is non-empty, \(\operatorname{max}(m, n)\) is an upper bound of
+\(m\) and \(n\), and there is at most one map between two objects, so
+(c) holds. In the discrete category with two objects, no object receives
+maps from both, so (b) fails. For the parallel maps \(u\),
+\(v\;{:}\;i → j\), the only map out of \(j\) is \(1_{j}\), and
+\(1_{j} ∘ u ≠ 1_{j} ∘ v\), so (c) fails.}
+\answer{19.2}{}{The category is non-empty; any \(i\) and \(j\) have maps to \(t\); and
+for \(u\), \(v\;{:}\;i → j\), the composites of \(u\) and \(v\) with the
+map \(j → t\) are both the unique map \(i → t\). By 19.3 (i), every
+\([i, x]\) equals \([t, D({!}_{i})(x)]\), where \({!}_{i}\;{:}\;i → t\).
+If \([t, y] = [t, y^{\prime}]\), then by 19.3 (ii) there is
+\(u\;{:}\;t → k\) with \(D(u)(y) = D(u)(y^{\prime})\); applying
+\(D({!}_{k})\) and using \({!}_{k} ∘ u = 1_{t}\) gives
+\(y = y^{\prime}\). So \(y ↦ [t, y]\) is a bijection
+\(D(t) → \operatorname{colim}D\). ∎}
+\answer{19.3}{}{\(∅\) is a finite subset, and \(F ∪ G\) is a finite upper bound of \(F\)
+and \(G\). By \xref{it-V-19.3}{Proposition 19.3}, the colimit consists
+of classes \([F, x]\) with \(x ∈ F\), and \([F, x] = [G, y]\) exactly
+when \(x\) and \(y\) become equal in some finite set containing
+\(F ∪ G\), that is when \(x = y\). So \([F, x] ↦ x\) is a bijection onto
+\(S\) (each \(x\) lies in \(\{x\}\)), compatible with the inclusions. ∎}
+\answer{19.4}{}{(a) and (b) hold with \(k = ⋆\) and identity maps. For (c), a parallel
+pair is a pair of elements of \(\{1, e\}\); equal pairs are equalised by
+1, and for the pair \((1, e)\) the map \(w = e\) works, since
+\(e ∘ 1 = e = e ∘ e\). ∎}
+\answer{19.5}{}{The elements are classes \([n, x]\) with \([n, x] = [n + 1, 2x]\). The
+map \([n, x] ↦ x/2^{n}\) is well defined, since replacing \((n, x)\) by
+\((n + 1, 2x)\) does not change \(x/2^{n}\), and it is onto the set of
+dyadic rationals \(\{x/2^{n}\;{:}\;x ∈ ℤ, n ∈ ℕ\}\). It is one-to-one:
+if \(x/2^{n} = y/2^{m}\) with \(n ≤ m\), then \(y = 2^{m-n}x\) and
+\([n, x] = [m, 2^{m-n}x] = [m, y]\). So the colimit is the set of dyadic
+rationals.}
+\answer{19.6}{}{At 0: no, since on any interval \(({−}δ, δ)\) the functions differ at
+\({−}δ/2\). At 1: yes, since they agree on \((0, ∞)\). At \({−}1\): no,
+since their values at \({−}1\) are \({−}1\) and 1.}
+\answer{19.7}{}{Take \(A = B = C = D = 1\): the left side has 4 elements, the right side
+2. With \(X = (A, B)\) and \(Y = (C, D)\) diagrams over the discrete
+category with two objects, the colimit of \(X × Y = (A × C, B × D)\) is
+\((A × C) + (B × D)\), while the product of the colimits is
+\((A + B) × (C + D)\); the canonical map between them is not onto. The
+discrete category is not filtered (\xref{ex-V-19.1}{exercise 19.1}).}
+\answer{19.8}{}{\(X\) is a neighbourhood of \(x\), and \(U ∩ V\) is an upper bound of
+\(U\) and \(V\). The stalk consists of the germs \([U, s]\) with
+\(x ∈ U\) and \(s\;{:}\;U → ℝ\) continuous, where
+\([U, s] = [V, s^{\prime}]\) exactly when \(s\) and \(s^{\prime}\) agree
+on some open \(W\) with \(x ∈ W ⊆ U ∩ V\).}
+\answer{19.9}{A cocone needs a common target (condition (b)) and commuting triangles
+(condition (c)); deal with them in that order, one at a time.}{If every finite diagram has a cocone: the empty diagram gives an object,
+the diagram with objects \(i\) and \(j\) gives (b), and a cocone
+\((c_{i}, c_{j})\) on the diagram \(u\), \(v\;{:}\;i ⇉ j\) satisfies
+\(c_{j} ∘ u = c_{i} = c_{j} ∘ v\), which gives (c) with \(w = c_{j}\).
+
+Conversely, let \(I\) be filtered and \(D\;{:}\;J → I\) finite, with
+objects \(j_{1}\), \(\ldots\), \(j_{n}\). Using (b) repeatedly (or (a)
+if \(n = 0\)), choose an object \(k\) and maps
+\(a_{r}\;{:}\;D(j_{r}) → k\). For each of the finitely many maps
+\(m\;{:}\;j_{r} → j_{s}\) of \(J\), the maps \(a_{s} ∘ D(m)\) and
+\(a_{r}\) are parallel.
+
+Equalise the first such pair by \(w_{1}\;{:}\;k → k_{1}\), then the
+second pair composed with \(w_{1}\) by \(w_{2}\;{:}\;k_{1} → k_{2}\),
+and so on; earlier equations stay true after composing. With \(w\) the
+composite of all these maps, the maps \(w ∘ a_{r}\) satisfy
+\((w ∘ a_{s}) ∘ D(m) = w ∘ a_{r}\) for every \(m\): a cocone. ∎}
+\answer{19.10}{}{For objects \(i\) and \(j\), (b) gives \(i → k ← j\), a chain. A cocone
+on the constant diagram with value \(A\) and vertex \(B\) is a family
+\(f_{i}\;{:}\;A → B\) with \(f_{j} ∘ 1_{A} = f_{i}\) for every map
+\(i → j\), so \(f_{i} = f_{j}\) whenever \(i\) and \(j\) are joined by a
+map, hence, by connectedness, all \(f_{i}\) are one map \(f\); and there
+is at least one object. So cocones with vertex \(B\) are the same as
+maps \(A → B\), and \(A\) with identity maps is the colimit. ∎}
+\answer{19.11}{}{The induced map sends \([i, x]\) to \([i, α_{i}(x)]\); it is well
+defined by naturality, since \(α_{k}(X(u)(x)) = Y(u)(α_{i}(x))\).
+Suppose two elements have the same image. By 19.3 (iii) write them
+\([i, x]\) and \([i, x^{\prime}]\) with the same \(i\). Then
+\([i, α_{i}(x)] = [i, α_{i}(x^{\prime})]\), so by 19.3 (ii) there is
+\(u\;{:}\;i → k\) with \(Y(u)(α_{i}(x)) = Y(u)(α_{i}(x^{\prime}))\),
+that is \(α_{k}(X(u)(x)) = α_{k}(X(u)(x^{\prime}))\). Since \(α_{k}\) is
+injective, \(X(u)(x) = X(u)(x^{\prime})\), and
+\([i, x] = [i, x^{\prime}]\). ∎}
+\answer{19.12}{}{By induction, \(F\) preserves all finite products: a product of
+\(n + 1\) objects is a product of \(n\) of them times the last one, and
+the empty product is terminal. Let \(D\) be a finite diagram with limit
+\(L\), built as in \xref{it-V-12.7}{Theorem 12.7}: \(L → P\) is an
+equaliser of \(s\), \(t\;{:}\;P ⇉ Q\), where \(P\) and \(Q\) are finite
+products.
+
+\(F(P)\) and \(F(Q)\), with the images of the projections, are products
+of the \(F(D(I))\), and \(F(s)\), \(F(t)\) have the components
+\(F(D(u)) ∘ \operatorname{pr}\) and pr; \(F(L) → F(P)\) is their
+equaliser.
+
+So cones on \(F ∘ D\) with vertex \(B\) correspond to maps \(B → F(P)\)
+equalising \(F(s)\) and \(F(t)\), hence to maps \(B → F(L)\): \(F(L)\),
+with the images of the projections of \(L\), is a limit of \(F ∘ D\).
+Any other limit cone on \(D\) is isomorphic to this one, so its image is
+a limit cone too. ∎}
+\answer{19.13}{Infinitely many conditions, each true eventually, need not be true at a
+common stage; build a diagram in which the \(m\)-th condition becomes
+true only at stage \(m + 1\).}{Over \(I = (ℕ, ≤ )\), for each \(m ∈ ℕ\) let \(D_{m}(n) = \{0, 1\}\) if
+\(n ≤ m\) and \(D_{m}(n) = 1\) if \(n > m\), with the identity for
+\(n ≤ n^{\prime} ≤ m\) and the unique map otherwise. Each colimit of
+\(D_{m}\) is a one-element set (every element ends up in
+\(D_{m}(m + 1) = 1\)), so the product over \(m\) of the colimits has one
+element.
+
+But the product over \(m\) of the \(D_{m}(n)\) is the set of 0--1
+sequences indexed by the \(m ≥ n\), the map from stage \(n\) to stage
+\(n^{\prime}\) forgets the entries with \(m < n^{\prime}\), and by
+\xref{it-V-19.3}{Proposition 19.3} two sequences have the same class
+exactly when they agree from some point on.
+
+The all-0 and all-1 sequences have different classes, so the colimit of
+the products has at least two elements, and \(κ\) is not a bijection. ∎}
+\answer{19.14}{The operation must be computed at a single stage, and 19.3 (iii) says
+that a single stage is always available for finitely many elements.}{Write \(L\) for the colimit of the underlying sets. If the coprojections
+are homomorphisms, then for \(x\), \(y ∈ D(k)\),
+\([k, x] · [k, y] = [k, xy]\); by 19.3 (iii) any two elements can be
+written in this way, so there is at most one such structure.
+
+Existence: define \([i, x] · [j, y] = [k, D(u)(x)\,D(v)(y)]\) for any
+\(u\;{:}\;i → k\), \(v\;{:}\;j → k\). This does not depend on the
+choices: two choices can be moved to a common later stage on which the
+maps from \(i\) (and from \(j\)) agree, by (b) and (c), and the maps
+\(D({−})\) are homomorphisms; the same argument handles a change of
+representatives, using 19.3 (i).
+
+The group laws hold because any three elements have representatives in
+one \(D(k)\), where they hold; the identity is \([i, e]\) for any \(i\),
+and \([i, x]^{-1} = [i, x^{-1}]\). The coprojections are homomorphisms
+by construction.
+
+Given homomorphisms \(f_{i}\;{:}\;D(i) → H\) forming a cocone, the
+unique function \(φ\;{:}\;L → H\) with \(φ[i, x] = f_{i}(x)\) is a
+homomorphism:
+\(φ([i, x] · [j, y]) = f_{k}(D(u)(x)\,D(v)(y)) = f_{k}(D(u)(x))\,f_{k}(D(v)(y)) = f_{i}(x)\,f_{j}(y)\).
+So \(L\) is a colimit in \(\mathbf{Grp}\), and \(U\) preserves filtered
+colimits. ∎}
+\answer{19.15}{An element of a filtered colimit lives at some finite stage; a map out
+of an infinite set \(S\) can need all stages at once.}{If \(S\) has \(n\) elements, \(\mathbf{Set}(S, X) ≅ X^{n}\) naturally in
+\(X\), a finite product (terminal for \(n = 0\)), so by
+\xref{it-V-19.4}{Theorem 19.4} \(\mathbf{Set}(S, {−})\) preserves
+filtered colimits.
+
+If \(S\) is infinite, take the directed set of its finite subsets and
+the diagram \(F ↦ F\), whose colimit is \(S\)
+(\xref{ex-V-19.3}{exercise 19.3}). An element of the colimit of the sets
+\(\mathbf{Set}(S, F)\) is a class \([F, g]\) with \(g\;{:}\;S → F\), and
+it is sent to \(g\) followed by the inclusion \(F ⊆ S\), a function with
+finite image. So \(1_{S}\) is not in the image, and
+\(\mathbf{Set}(S, {−})\) does not preserve this filtered colimit. ∎}

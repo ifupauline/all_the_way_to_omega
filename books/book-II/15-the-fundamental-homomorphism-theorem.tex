@@ -1,0 +1,261 @@
+\gdef\seclabel{Core}\sectionpage{15}{The fundamental homomorphism theorem}{after Pinter, chapter 16\par\lab{You need} \xref{sec-II-13}{Sections 13} (homomorphisms, kernels) and
+\xref{sec-II-14}{14} (quotient groups)}
+
+\head{The question}
+
+What is the quotient of a group by the kernel of a homomorphism?
+
+\head{The idea}
+
+The theorem ties the last three sections into one statement. Two
+elements have the same image exactly when they lie in the same coset of
+the kernel. So, when \(f\) is onto \(H\), the cosets of \(K\) correspond
+one-to-one to the elements of \(H\), and this correspondence respects
+products.
+
+\figIIfifteenIdea
+
+\head{The theorem}
+
+\nexttarget{it-\bookid-15.1}\statement{Theorem 15.1}{}{Pinter, ch. 16, Theorem 1}{Let \(f\;{:}\;G → H\) be a homomorphism with kernel \(K\). Then
+\(f(a) = f(b)\) if and only if \(Ka = Kb\). So two elements have the
+same image exactly when they lie in the same coset of the kernel. The
+proof is step 1 of the walkthrough below.}
+
+\nexttarget{it-\bookid-15.2}\statement{Theorem 15.2}{Fundamental homomorphism theorem}{Pinter, ch. 16, Theorem 2}{Let \(f\;{:}\;G → H\) be a homomorphism onto \(H\), with kernel \(K\).
+Then \(φ(Kx) = f(x)\) defines an isomorphism
+
+\display{G/K \cong H \quad \text{via } \varphi(Kx) = f(x)}}
+
+\figIIfifteenTriangle
+
+The only care needed is to check that \(φ\) is well defined, which is
+exactly \xref{it-II-15.1}{Theorem 15.1}. Elsewhere this is often called
+the \emph{first isomorphism theorem}.
+
+\head{Proof, step by step: the fundamental homomorphism theorem (Theorem 15.2)}
+
+Let \(f\;{:}\;G → H\) be onto, with kernel \(K\), and \(φ(Kx) = f(x)\).
+
+\begin{steps}
+\step{Well defined and injective, in one chain.}{The first step is \xref{it-II-14.6}{Proposition 14.6}, the second the
+definition of the kernel, the third \xref{it-II-13.2}{Theorem 13.2}.
+This chain is \xref{it-II-15.1}{Theorem 15.1}.}{For \(x\), \(y ∈ G\):
+
+\display{\begin{aligned} Kx = Ky &\iff xy^{-1} \in K \iff f(xy^{-1}) = e \\ &\iff f(x)f(y)^{-1} = e \iff f(x) = f(y) \end{aligned}}
+
+Read from left to right, the chain says \(φ\) does not depend on the
+representative. Read from right to left, it says \(φ\) is injective.}
+\step{Onto:}{\(f\) is onto \(H\).}{every \(h ∈ H\) is some \(f(x)\), and then \(h = φ(Kx)\).}
+\step{Homomorphism:}{Coset multiplication, then the definition of \(φ\), then \(f\) is a
+homomorphism.}{\(φ(Kx · Ky) = φ(Kxy) = f(xy) = f(x)f(y) = φ(Kx)φ(Ky)\). ∎}
+\end{steps}
+
+The heart of the proof is step 1: one chain of equivalences does two
+jobs.
+
+\emph{The same proof in the language of
+\xref{it-I-18.6}{Book I, Theorem 18.6}.} The cosets of \(K\) are the
+classes of a relation, and \(f\) respects it, because \(Kx = Ky\)
+implies \(f(x) = f(y)\). So \(f\) passes through \(G/K\) in exactly one
+way: this gives \(φ\). It is injective because \(f\) separates the
+cosets, and onto because \(f\) is.
+
+\head{In practice: how to identify a quotient}
+
+To identify a quotient \(G/K\), find a homomorphism out of \(G\) that is
+onto some known group and has kernel \(K\). Examples:
+\(ℤ_{6}/⟨3⟩ ≅ ℤ_{3}\); \((G × H)/(G × \{e\}) ≅ H\); \(ℝ/ℤ ≅\) the circle
+group, via \(x ↦ e^{2πix}\).
+
+\head{Example: the diagonals of the square again}
+
+The diagonal homomorphism \(f\;{:}\;D_{4} → S_{2}\) of
+\xref{sec-II-13}{section 13} is onto, with kernel
+\(K = \{e, r^{2}, rs, r^{3}s\}\). The theorem gives
+\(D_{4}/K ≅ S_{2} ≅ ℤ_{2}\): the two cosets are ``symmetries that keep
+the diagonals'' and ``symmetries that swap them''. Everything about the
+square except its effect on the diagonals has been divided out.
+
+\head{When the homomorphism is not onto}
+
+\nexttarget{it-\bookid-15.3}\statement{Corollary 15.3}{}{}{(i) For every homomorphism \(f\;{:}\;G → H\),
+\(G/\operatorname{ker}f ≅ f(G)\). (ii) A group \(H\) is a homomorphic
+image of \(G\) if and only if \(H\) is isomorphic to a quotient \(G/N\)
+for some normal subgroup \(N\) of \(G\).}
+
+\emph{Proof.} (i) \(f\) is a homomorphism onto its range \(f(G)\), a
+subgroup of \(H\) (\xref{it-II-13.5}{Theorem 13.5}); apply
+\xref{it-II-15.2}{Theorem 15.2}.
+
+(ii) If \(f\) is onto \(H\), then \(H ≅ G/\operatorname{ker}f\).
+Conversely, if \(ψ\;{:}\;G/N → H\) is an isomorphism, then \(ψ ∘ π\) is
+a homomorphism from \(G\) onto \(H\) (\xref{it-II-14.5}{Theorem 14.5}).
+∎
+
+\head{Two more isomorphism theorems}
+
+\xref{it-II-15.4}{Theorems 15.4}--\xref{it-II-15.6}{15.6} go further
+than Pinter's main text, which leaves them to his exercise sets F to J:
+the second and third isomorphism theorems and the correspondence
+theorem. They are worth a careful look after a first pass.
+
+\nexttarget{it-\bookid-15.4}\statement{Theorem 15.4}{Second isomorphism theorem}{cf. Pinter, ch. 16, exercise F}{Let \(H\) be a subgroup and \(N\) a normal subgroup of \(G\). Then
+\(HN\) is a subgroup, \(N\) is normal in \(HN\), \(H ∩ N\) is normal in
+\(H\), and
+
+\display{HN/N \cong H/(H \cap N)}}
+
+\figIIfifteenDiamond
+
+\emph{Proof.} \emph{The subgroups.} \(HN\) is a subgroup by
+\xref{ex-II-13.13}{exercise 13.13}. It contains \(N\), and \(N\) is
+normal in it because conjugating by elements of \(HN ⊆ G\) keeps \(N\)
+in place. Also \(HN = NH\), since \(hn = (hnh^{-1})h\) and
+\(nh = h(h^{-1}nh)\).
+
+\emph{A homomorphism onto \(HN/N\).} Define \(f\;{:}\;H → HN/N\) by
+\(f(h) = Nh\); it is a homomorphism, because it is the natural map of
+\(HN\) restricted to \(H\). It is onto: an element of \(HN = NH\) has
+the form \(nh\), and \(N(nh) = Nh\).
+
+\emph{Its kernel.} Its kernel is \(\{h ∈ H\;{:}\;Nh = N\} = H ∩ N\),
+which is therefore normal in \(H\) (\xref{it-II-13.5}{Theorem 13.5}).
+\xref{it-II-15.2}{Theorem 15.2} does the rest. ∎
+
+\nexttarget{it-\bookid-15.5}\statement{Theorem 15.5}{Third isomorphism theorem}{cf. Pinter, ch. 16, exercise I}{Let \(N ⊆ K\) be normal subgroups of \(G\). Then \(K/N\) is a normal
+subgroup of \(G/N\), and
+
+\display{(G/N)/(K/N) \cong G/K}}
+
+\emph{Proof.} Define \(f\;{:}\;G/N → G/K\) by \(f(Nx) = Kx\). It is well
+defined: \(Nx = Ny\) gives \(xy^{-1} ∈ N ⊆ K\), so \(Kx = Ky\). It is a
+homomorphism, since \(f(Nx · Ny) = Kxy = Kx · Ky\), and it is onto.
+
+Its kernel is $\{Nx : Kx = K\} = \{Nx : x \in K\} = K/N$, which is
+therefore normal in \(G/N\). Apply \xref{it-II-15.2}{Theorem 15.2}. ∎
+
+Pinter's chapter 16 calls Theorem 15.4 the \emph{first} isomorphism
+theorem (exercise F) and \xref{it-II-15.5}{Theorem 15.5} the
+\emph{second} (exercise I). Most other books use the names above.
+
+\head{The subgroups of a quotient}
+
+\nexttarget{it-\bookid-15.6}\statement{Theorem 15.6}{Correspondence theorem}{}{Let \(N\) be normal in \(G\) and \(π\;{:}\;G → G/N\) the natural map.
+Then \(H ↦ π(H) = H/N\) is a bijection from the subgroups of \(G\) that
+contain \(N\) to the subgroups of \(G/N\), with inverse
+\(S ↦ π^{-1}(S)\). It preserves inclusion and normality in both
+directions. If \(G\) is finite, \(| π^{-1}(S)| = | S| · | N|\). (cf.
+Pinter, ch. 16, exercise J)}
+
+\figIIfifteenLattice
+
+\emph{Proof.} \emph{The maps go where they should.} Images and preimages
+of subgroups are subgroups (\xref{it-II-13.7}{Proposition 13.7}), and
+\(π^{-1}(S)\) contains \(π^{-1}(\{N\}) = N\), since the identity \(N\)
+of \(G/N\) lies in \(S\).
+
+\emph{They are inverse to each other.} \(π(π^{-1}(S)) = S\) because
+\(π\) is onto. If \(N ⊆ H\), then \(x ∈ π^{-1}(π(H)) ⟺ Nx = Nh\) for
+some \(h ∈ H ⟺ x ∈ NH\); and \(NH = H\) because \(N ⊆ H\). So the two
+maps are inverse to each other.
+
+\emph{Inclusion, normality, size.} Images and preimages preserve
+inclusion, and they preserve normality by
+\xref{it-II-13.7}{Proposition 13.7} (\(π\) is onto). Finally
+\(π^{-1}(S)\) is the union of the \(| S|\) cosets that are elements of
+\(S\), each with \(| N|\) elements. ∎
+
+\begin{mistakes}
+\mistake{Applying the theorem to a map that is not onto.}{Then \(G/\operatorname{ker}f\) is isomorphic to the \emph{range} of
+\(f\) (\xref{it-II-15.3}{Corollary 15.3}), not to the whole target.}
+\mistake{Defining a map on \(G/K\) by a formula in \(x\) without checking that it
+does not depend on the representative.}{Check \(Kx = Ky ⇒\) (same value) first, as in step 1 of the walkthrough.}
+\mistake{Using the correspondence theorem for subgroups that do not contain
+\(N\).}{It only describes the subgroups between \(N\) and \(G\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+The theorem says that every homomorphism factors as a surjection
+followed by an injection: \(G → G/K → H\), the second map being an
+isomorphism onto the image. The same pattern runs through the rest of
+this Book: \xref{sec-II-18}{section 18} proves it for rings, together
+with a correspondence theorem for ideals
+(\xref{it-II-18.6}{Theorem 18.6}).
+\xref{sec-III-10}{Book III, section 10} proves it for linear maps, and
+in category theory this \emph{image factorisation} exists in every topos
+(Book VII).
+
+\takeaway{Image \(≅ G/\)kernel: to recognize a quotient, find a surjective
+homomorphism with that kernel.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-15.3}{15.3},
+\xref{ex-\bookid-15.8}{15.8}, \xref{ex-\bookid-15.9}{15.9},
+\xref{ex-\bookid-15.12}{15.12}, \xref{ex-\bookid-15.13}{15.13}.
+
+\exercise{15.1}{}{}{Use the theorem to prove that \(ℤ/nℤ ≅ ℤ_{n}\).}
+\exercise{15.2}{}{cf. Pinter, ch. 16}{Show that \(ℝ/ℤ\) is isomorphic to the circle group
+\(\{z ∈ ℂ\;{:}\; | z| = 1\}\) under multiplication.}
+\exercise{15.3}{}{}{Show that the invertible \(2 × 2\) matrices modulo those of determinant
+1 form a group isomorphic to \(ℝ^{*}\).}
+\exercise{15.4}{}{cf. Pinter, ch. 16}{Use \(f\;{:}\;ℤ_{12} → ℤ_{4}\), \(x ↦ x\) mod 4, to identify
+\(ℤ_{12}/⟨4⟩\).}
+\exercise{15.5}{}{}{Prove that \((G × H)/(G × \{e\}) ≅ H\).}
+\exercise{15.6}{◆}{cf. Pinter, ch. 14}{Prove that every homomorphic image of a cyclic group is cyclic, and list
+the homomorphic images of \(ℤ_{6}\) up to isomorphism.}
+\exercise{15.7}{◆}{}{Prove that there is no homomorphism from \(ℤ_{6}\) onto \(ℤ_{4}\).}
+\exercise{15.8}{◆}{cf. Pinter, ch. 16}{For \(a ∈ G\), let \(φ_{a}(x) = axa^{-1}\). Show that \(a ↦ φ_{a}\) is a
+homomorphism from \(G\) to the group of bijections of \(G\), with kernel
+the centre \(Z(G)\). How many distinct maps \(φ_{a}\) does \(D_{4}\)
+have?}
+\exercise{15.9}{◆}{}{How many homomorphisms are there from \(ℤ\) to \(ℤ\)? From \(ℤ_{6}\) to
+\(ℤ_{4}\)?}
+\exercise{15.10}{}{cf. Pinter, ch. 16}{Find a homomorphism from \(S_{3}\) onto \(ℤ_{2}\) and identify its
+kernel. What is \(S_{3}/A_{3}\)?}
+\exercise{15.11}{}{}{Check the third isomorphism theorem on \(G = ℤ\), \(N = 12ℤ\),
+\(K = 6ℤ\).}
+\exercise{15.12}{◆}{}{Use the second isomorphism theorem with \(G = ℤ\), \(H = 4ℤ\),
+\(N = 6ℤ\), and identify both sides.}
+\exercise{15.13}{◆}{}{Using the correspondence theorem, list the subgroups of \(ℤ_{12}\) that
+contain \(⟨6⟩\).}
+\exercise{15.14}{}{}{Using \xref{ex-II-14.2}{exercise 14.2} and the correspondence theorem,
+list the subgroups of \(D_{4}\) that contain \(\{e, r^{2}\}\).}
+\exercise{15.15}{★}{cf. Pinter, ch. 13}{Prove that every group of order 6 is isomorphic to \(ℤ_{6}\) or to
+\(S_{3}\).}
+
+\hinthead
+
+\hint{15.6}{\(f(a^{k}) = f(a)^{k}\).}
+\hint{15.7}{The image of \(ℤ_{6}\) is isomorphic to a quotient of \(ℤ_{6}\).}
+\hint{15.8}{Show \(φ_{a} ∘ φ_{b} = φ_{ab}\), then compute the kernel.}
+\hint{15.9}{A homomorphism from \(ℤ\) or \(ℤ_{6}\) is fixed by the image of 1.}
+\hint{15.12}{\(4ℤ + 6ℤ\) and \(4ℤ ∩ 6ℤ\) are subgroups of \(ℤ\) you already know.}
+\hint{15.13}{Subgroups of \(ℤ_{12}/⟨6⟩ ≅ ℤ_{6}\).}
+\hint{15.15}{Take \(a\) of order 3 and \(b\) of order 2
+(\xref{ex-II-12.12}{exercise 12.12}). \(⟨a⟩\) has index 2, so
+\(bab^{-1}\) is \(a\) or \(a^{2}\).}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  The classes of an equivalence relation partition the set
+  (\xref{it-II-11.4}{Theorem 11.4}).
+\item
+  Lagrange's theorem (\xref{it-II-12.6}{Theorem 12.6}).
+\item
+  The kernel of a homomorphism is a normal subgroup
+  (\xref{it-II-13.5}{Theorem 13.5}).
+\item
+  Coset multiplication is well defined when \(N\) is normal
+  (\xref{it-II-14.3}{Theorem 14.3}).
+\item
+  The fundamental homomorphism theorem
+  (\xref{it-II-15.2}{Theorem 15.2}).
+\item
+  The correspondence theorem (\xref{it-II-15.6}{Theorem 15.6}).
+\end{enumerate}}

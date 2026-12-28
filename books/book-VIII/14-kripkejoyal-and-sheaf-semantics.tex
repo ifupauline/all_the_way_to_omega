@@ -1,0 +1,504 @@
+\gdef\seclabel{Core}\sectionpage{14}{Kripke–Joyal and sheaf semantics}{after Mac Lane and Moerdijk, §VI.6--7\par\lab{You need} \xref{sec-VIII-7}{Sections 7} (closed subpresheaves),
+\xref{sec-VIII-9}{9} (images and quantifiers), \xref{sec-VIII-12}{12}
+(the Cohen topos) and \xref{sec-VIII-13}{13} (the language);
+\xref{sec-VII-18}{Book VII, sections 18} (Kripke models) and
+\xref{sec-VII-25}{25} (Kripke--Joyal semantics over a space)}
+
+\head{The question}
+
+\xref{sec-VIII-13}{Section 13} interprets a formula \(φ(x)\) by a
+subobject \(\{x \mid φ(x)\}\). Here we learn to read off what that
+subobject is. The method is to ask which generalised elements belong to
+it.
+
+\head{The idea}
+
+To decide whether an element \(α\) has a property, unwind the property
+one symbol at a time. At the end only equations between arrows are left.
+This is how one proves things about toposes without drawing large
+diagrams.
+
+We write \(U\) for the stage over which the element \(α\) is defined.
+Two clauses are the interesting ones.
+
+\emph{Or, there exists.} For \(∨\) and \(∃\) it is enough to have an
+answer \emph{locally}: after passing to a cover, possibly different
+answers on different pieces. So ``there exists \(y\)'' does not give a
+\(y\) defined on \(U\).
+
+\figVIIIfourteenLocal
+
+\emph{If, not, for all.} And for \(⇒\), \(¬\) and \(∀\) one must look at
+\emph{all later stages}, not only at \(U\). An implication is a promise
+about the future.
+
+\figVIIIfourteenFuture
+
+If the witness is unique, it does exist on \(U\) itself: unique local
+witnesses agree on overlaps and glue
+(\xref{ex-VIII-14.10}{exercise 14.10}). This is another view of unique
+choice (\xref{it-VIII-13.8}{Theorem 13.8}).
+
+For different toposes the same theorem gives different classical
+semantics: Kripke's for presheaves on a poset, ``true on an open cover''
+for a space, and Cohen's forcing for \(¬¬\)-sheaves on a poset.
+
+\head{What forcing means}
+
+\nexttarget{it-\bookid-14.1}\statement{Definition 14.1}{Forcing}{Mac Lane and Moerdijk, §VI.6}{Let \(φ(x)\) be a formula of the language of a topos \(ℰ\), with \(x\)
+of type \(X\), and \(α\;{:}\;U → X\) a generalised element. We say that
+\(U\) \emph{forces} \(φ(α)\), and write \(U ⊩ φ(α)\), if \(α\) factors
+through \(\{x \mid φ(x)\} ↣ X\).
+
+\figVIIIfourteenForces}
+
+For several variables, use \(⟨α, β⟩\;{:}\;U → X × Y\). For a sentence
+\(φ\) there is no \(α\), and \(U ⊩ φ\) means that \(U → 1\) factors
+through the subobject of 1 given by \(φ\).
+
+So \(φ(x)\) is valid if and only if \(U ⊩ φ(α)\) for all
+\(α\;{:}\;U → X\), and a sentence \(φ\) is valid if and only if
+\(1 ⊩ φ\) (\xref{ex-VIII-14.1}{exercise 14.1}).
+
+\head{Two general rules}
+
+Truth passes to later stages, and it can be checked on a cover.
+
+\nexttarget{it-\bookid-14.2}\statement{Proposition 14.2}{}{Mac Lane and Moerdijk, §VI.6}{Let \(α\;{:}\;U → X\) and \(p\;{:}\;V → U\).
+
+(a) \emph{Monotonicity.} If \(U ⊩ φ(α)\), then \(V ⊩ φ(α ∘ p)\).
+
+(b) \emph{Local character.} If \(p\) is epic and \(V ⊩ φ(α ∘ p)\), then
+\(U ⊩ φ(α)\).}
+
+\emph{Proof.} (a) If \(α\) factors through a subobject \(S\), so does
+\(α ∘ p\).
+
+(b) Let \(S = \{x \mid φ(x)\}\). As \(α ∘ p\) factors through \(S\),
+\(p\) factors through \(α^{-1}(S) ↣ U\). This monic is then also epic,
+because \(p\) is, so it is an isomorphism, and \(α\) factors through
+\(S\). ∎
+
+\figVIIIfourteenCharacter
+
+\head{The clauses, symbol by symbol}
+
+\nexttarget{it-\bookid-14.3}\statement{Theorem 14.3}{Kripke--Joyal semantics}{Mac Lane and Moerdijk, VI.6.1 and VI.6.2}{Let \(α\;{:}\;U → X\), let \(φ(x)\), \(ψ(x)\) and \(χ(x, y)\) be
+formulas, and \(σ(x)\), \(τ(x)\) terms of the same type.
+
+(a) \(U ⊩ σ(α) = τ(α)\) if and only if \(σ ∘ α = τ ∘ α\). Always
+\(U ⊩ ⊤\), and \(U ⊩ ⊥\) if and only if \(U ≅ 0\).
+
+(b) \(U ⊩ φ(α) ∧ ψ(α)\) if and only if \(U ⊩ φ(α)\) and \(U ⊩ ψ(α)\).
+
+(c) \(U ⊩ φ(α) ∨ ψ(α)\) if and only if there are arrows
+\(p\;{:}\;V → U\) and \(q\;{:}\;W → U\) such that
+\([p, q]\;{:}\;V + W → U\) is epic, \(V ⊩ φ(α ∘ p)\) and
+\(W ⊩ ψ(α ∘ q)\).
+
+(d) \(U ⊩ φ(α) ⇒ ψ(α)\) if and only if, for every \(p\;{:}\;V → U\),
+\(V ⊩ φ(α ∘ p)\) implies \(V ⊩ ψ(α ∘ p)\).
+
+(e) \(U ⊩ ¬φ(α)\) if and only if, for every \(p\;{:}\;V → U\),
+\(V ⊩ φ(α ∘ p)\) implies \(V ≅ 0\).
+
+(f) \(U ⊩ ∃y\,χ(α, y)\) if and only if there are an epic
+\(p\;{:}\;V → U\) and an element \(β\;{:}\;V → Y\) with
+\(V ⊩ χ(α ∘ p, β)\).
+
+(g) \(U ⊩ ∀y\,χ(α, y)\) if and only if, for every \(p\;{:}\;V → U\) and
+every \(β\;{:}\;V → Y\), \(V ⊩ χ(α ∘ p, β)\). It is enough to check
+\(V = U × Y\) with \(p = π_{1}\) and \(β = π_{2}\).}
+
+The table sorts the symbols by the place where one has to look:
+
+\nopagebreak
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}ll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Symbol} & \leavevmode{\sffamily\bfseries\color{ac} Where the answer is found} \\\midrule
+\(=\), \(⊤\), \(∧\) & at \(U\) itself \\
+\(∨\), \(∃\) & on a cover of \(U\) \\
+\(⇒\), \(¬\), \(∀\) & at every stage \(V → U\) \\
+\bottomrule\end{tabular}}\par\vspace{8pt}
+
+\head{Proof, step by step: Kripke–Joyal semantics (Theorem 14.3)}
+
+Let \(S = \{x \mid φ\}\), \(T = \{x \mid ψ\} ⊆ X\) and
+\(R = \{(x, y) \mid χ\} ⊆ X × Y\). Note that \(U ⊩ φ(α)\) means
+\(α^{-1}(S) = U\).
+
+\begin{steps}
+\step{Equality, \(⊤\) and \(⊥\).}{The initial object of a topos is strict (\xref{sec-VIII-9}{section 9}).}{\(\{x \mid σ(x) = τ(x)\}\) is the equaliser of \(σ\) and \(τ\), so \(α\)
+factors through it if and only if \(σ ∘ α = τ ∘ α\). If \(α\) factors
+through \(0 ↣ X\), there is an arrow \(U → 0\), so \(U ≅ 0\).}
+\step{Conjunction.}{The meet is a pullback.}{\(α\) factors through \(S ∧ T\) if and only if it factors through \(S\)
+and through \(T\).}
+\step{Disjunction, only if.}{Inverse images preserve joins, and the join is the image of \(V + W\).}{Let \(V = α^{-1}(S)\) and \(W = α^{-1}(T)\), with inclusions \(p\) and
+\(q\) into \(U\). If \(U ⊩ φ(α) ∨ ψ(α)\), then
+\(V ∨ W = α^{-1}(S ∨ T) = U\). So \([p, q]\) is epic.}
+\step{Disjunction, if.}{Maps out of a coproduct are given on its parts. Now \([p, q]\) is epic,
+so by local character \(U ⊩ φ(α) ∨ ψ(α)\).}{Both \(α ∘ p\) and \(α ∘ q\) factor through \(S ∨ T\), so \(α ∘ [p, q]\)
+does.}
+\step{Implication, only if.}{Monotonicity, and the law of implication in \(\operatorname{Sub}(X)\).}{If \(α\) factors through \(S ⇒ T\) and \(α ∘ p\) through \(S\), then
+\(α ∘ p\) factors through \(S ∧ (S ⇒ T) ⊆ T\).}
+\step{Implication, if.}{Inverse images preserve implication (\xref{sec-VIII-9}{section 9}).}{Take \(p\;{:}\;α^{-1}(S) ↣ U\). Then \(α ∘ p\) factors through \(S\),
+hence by hypothesis through \(T\). So \(α^{-1}(S) ⊆ α^{-1}(T)\), and
+\(α^{-1}(S ⇒ T) = (α^{-1}(S) ⇒ α^{-1}(T)) = U\). The clause for \(¬φ\)
+is the case \(ψ = ⊥\).}
+\step{Existence, only if.}{Epics are stable under pullback, and the square commutes over \(X\).}{\(\{x \mid ∃y\,χ\}\) is the image \(M\) of \(R → X\). If \(α\) factors
+through \(M\), pull the epic \(R → M\) back along \(U → M\). This gives
+an epic \(p\;{:}\;V → U\) and an arrow \(V → R\), whose components are
+\(α ∘ p\) and some \(β\;{:}\;V → Y\).
+
+\figVIIIfourteenExists}
+\step{Existence, if.}{\(p\) is epic.}{If \(⟨α ∘ p, β⟩\) factors through \(R\), then \(α ∘ p\) factors through
+\(M\), and local character gives the claim.}
+\step{Universal quantifier: the special case.}{\(π^{\prime -1} ⊣ ∀_{π^{\prime}}\).}{By the Beck--Chevalley condition,
+\(α^{-1}(∀_{π}R) = ∀_{π^{\prime}}((α × 1)^{-1}(R))\), where
+\(π^{\prime}\;{:}\;U × Y → U\). This is \(U\) if and only if
+\(U × Y = (α × 1)^{-1}(R)\), that is, \(α × 1_{Y}\) factors through
+\(R\). Since \(α × 1_{Y} = ⟨α ∘ π_{1}, π_{2}⟩\), this is
+\(U × Y ⊩ χ(α ∘ π_{1}, π_{2})\).}
+\step{Every stage.}{Monotonicity.}{For arbitrary \(p\;{:}\;V → U\) and \(β\;{:}\;V → Y\),
+\(⟨α ∘ p, β⟩ = (α × 1_{Y}) ∘ ⟨p, β⟩\). So the special case of step 9
+implies the general one. ∎}
+\end{steps}
+
+\head{Over a site}
+
+Now let \(ℰ = \operatorname{Sh}(𝒞, J)\). By the Yoneda lemma an element
+\(α ∈ X(C)\) is an arrow \(y(C) → X\), or \(a(y(C)) → X\). We write
+\(C ⊩ φ(α)\) if \(a(y(C)) ⊩ φ(α)\), that is, if
+\(α ∈ \{x \mid φ(x)\}(C)\). A \emph{cover} of \(C\) is a family
+\(\{f_{i}\;{:}\;C_{i} → C\}\) that generates a covering sieve.
+
+So on a site only the objects of \(𝒞\) are needed as stages.
+
+\note{\textbf{The dictionary.} The stage \(U\) becomes an object \(C\) of the
+site, \(α ∘ p\) becomes the restriction \(α·f\), and ``there is an epic
+\(V → U\)'' becomes ``\(C\) has a cover''.}
+
+\nexttarget{it-\bookid-14.4}\statement{Theorem 14.4}{Sheaf semantics}{Mac Lane and Moerdijk, Theorem VI.7.1}{Let \(X\) and \(Y\) be sheaves on \((𝒞, J)\), \(α ∈ X(C)\), and \(φ\),
+\(ψ\), \(χ\) as before. Forcing is monotone (\(C ⊩ φ(α)\) implies
+\(D ⊩ φ(α·f)\) for \(f\;{:}\;D → C\)) and local (if
+\(C_{i} ⊩ φ(α·f_{i})\) for all members of a cover, then \(C ⊩ φ(α)\)).
+Moreover:
+
+\nopagebreak
+
+(a) \(C ⊩ φ(α) ∧ ψ(α)\) if and only if \(C ⊩ φ(α)\) and \(C ⊩ ψ(α)\);
+and \(C ⊩ ⊥\) if and only if the empty family covers \(C\).
+
+(b) \(C ⊩ φ(α) ∨ ψ(α)\) if and only if \(C\) has a cover
+\(\{f_{i}\;{:}\;C_{i} → C\}\) such that, for each \(i\),
+\(C_{i} ⊩ φ(α·f_{i})\) or \(C_{i} ⊩ ψ(α·f_{i})\).
+
+(c) \(C ⊩ φ(α) ⇒ ψ(α)\) if and only if, for every \(f\;{:}\;D → C\),
+\(D ⊩ φ(α·f)\) implies \(D ⊩ ψ(α·f)\).
+
+(d) \(C ⊩ ¬φ(α)\) if and only if, for every \(f\;{:}\;D → C\) with
+\(D ⊩ φ(α·f)\), the empty family covers \(D\).
+
+(e) \(C ⊩ ∃y\,χ(α, y)\) if and only if \(C\) has a cover
+\(\{f_{i}\;{:}\;C_{i} → C\}\) with elements \(β_{i} ∈ Y(C_{i})\) such
+that \(C_{i} ⊩ χ(α·f_{i}, β_{i})\) for each \(i\).
+
+(f) \(C ⊩ ∀y\,χ(α, y)\) if and only if, for every \(f\;{:}\;D → C\) and
+every \(β ∈ Y(D)\), \(D ⊩ χ(α·f, β)\).}
+
+\head{Proof of Theorem 14.4, clause by clause}
+
+Let \(S = \{x \mid φ\}\), \(T = \{x \mid ψ\}\) and
+\(R = \{(x, y) \mid χ\}\), subsheaves of \(X\), \(X\) and \(X × Y\).
+Monotonicity and local character say that \(S\) is a subpresheaf and is
+closed. Recall that a subpresheaf of a sheaf is a sheaf if and only if
+it is closed, that is, if it contains every element that it contains on
+a cover (\xref{sec-VIII-7}{section 7}).
+
+\begin{steps}
+\step{(a) Conjunction and \(⊥\).}{}{Meets of subsheaves are computed at each \(C\). The least subsheaf of
+\(X\) contains \(α ∈ X(C)\) if and only if the empty family covers
+\(C\).}
+\step{(b) Disjunction.}{}{The join is the smallest closed subpresheaf containing \(S ∪ T\). So it
+consists of the \(α\) for which the \(f\) with \(α·f ∈ S\) or
+\(α·f ∈ T\) form a covering sieve.}
+\step{(c) Implication: the right-hand side is a subsheaf.}{}{Let \(I(C)\) be the set of \(α\) with the property on the right. It is a
+subpresheaf. It is closed: let \(α·f_{i} ∈ I\) for a cover
+\(\{f_{i}\}\), and let \(α·g ∈ S(D)\) for some \(g\;{:}\;D → C\). Pull
+the cover back along \(g\). On each arrow \(h\) of the pulled back
+sieve, \(α·g·h\) lies in \(S\), hence in \(T\). As \(T\) is closed,
+\(α·g ∈ T\). So \(α ∈ I(C)\).}
+\step{(c) and (d) It is the implication.}{}{For a subsheaf \(Q\), \(Q ⊆ I\) holds if and only if \(Q ∩ S ⊆ T\). So
+\(I\) is the implication. (d) follows from (c) and (a).}
+\step{(e) Existence.}{}{The image of \(R\) in \(X\) is the closure of the pointwise image
+(\xref{sec-VIII-7}{section 7}).}
+\step{(f) Universal quantifier.}{}{Let \(A(C)\) be the set of \(α\) with the property on the right. As in
+(c), it is a subpresheaf, and it is closed because \(R\) is. For a
+subsheaf \(Q\) of \(X\), \(Q ⊆ A\) if and only if \(Q × Y ⊆ R\), that is
+\(π^{-1}(Q) ⊆ R\). So \(A = ∀_{π}(R)\). ∎}
+\end{steps}
+
+This also proves the two clauses, for \(⇒\) and \(∀\), that
+\xref{it-VII-25.8}{Book VII, Theorem 25.8} left unproved.
+
+\head{Two special cases: Kripke and Cohen}
+
+\nexttarget{it-\bookid-14.5}\statement{Corollary 14.5}{Two special cases}{Mac Lane and Moerdijk, §VI.7}{(a) In \(\operatorname{PSh}(𝒞)\) every cover of \(C\) contains a split
+epic. So
+
+\begin{itemize}
+\tightlist
+\item
+  \(C ⊩ φ ∨ ψ\) if and only if \(C ⊩ φ\) or \(C ⊩ ψ\);
+\item
+  \(C ⊩ ∃y\,χ(α, y)\) if and only if \(C ⊩ χ(α, β)\) for some
+  \(β ∈ Y(C)\);
+\item
+  \(C ⊩ ¬φ\) if and only if no \(f\;{:}\;D → C\) has \(D ⊩ φ(α·f)\).
+\end{itemize}
+
+For a poset these are the clauses of Kripke models
+(\xref{it-VII-18.3}{Book VII, Definition 18.3}).
+
+(b) \emph{Cohen's forcing.} In \(\operatorname{Sh}(P, ¬¬)\), with \(P\)
+a poset:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(p ⊩ φ ∨ ψ\) if and only if the \(q ≤ p\) with \(q ⊩ φ\) or \(q ⊩ ψ\)
+  are dense below \(p\).
+\item
+  \(p ⊩ ∃y\,χ(α, y)\) if and only if the \(q ≤ p\) with
+  \(q ⊩ χ(α·q, β)\) for some \(β ∈ Y(q)\) are dense below \(p\).
+\item
+  \(p ⊩ ¬φ\) if and only if no \(q ≤ p\) has \(q ⊩ φ\).
+\end{itemize}
+
+(We write \(α·q\) for the restriction of \(α\) to \(q\).) The clauses
+for \(∧\), \(⇒\) and \(∀\) are those of
+\xref{it-VIII-14.4}{Theorem 14.4}.}
+
+\emph{Proof.} (a) A cover generates the maximal sieve, so
+\(1_{C} = f_{i} ∘ g\) for some \(i\) and \(g\). If \(C_{i}\) forces
+something about \(α·f_{i}\), then by monotonicity \(C\) forces it about
+\(α·f_{i}·g = α\). No \(C\) is covered by the empty family.
+
+(b) Covers are dense sets, and the empty set is not dense. ∎
+
+\figVIIIfourteenCohen
+
+Clause (b) of \xref{it-VIII-14.5}{Corollary 14.5} is where the name
+\emph{forcing} comes from: a condition \(p\) forces a statement if \(p\)
+contains enough information to make it true.
+
+\head{Example: when is a continuous function invertible?}
+
+Let \(R\) be the sheaf of continuous real functions on \(ℝ\), a ring
+object of \(\operatorname{Sh}(ℝ)\) (compare
+\xref{it-VII-25.10}{Book VII, Proposition 25.10}). Write
+\(\operatorname{inv}(a)\) for the formula \(∃b ∈ R\,(ab = 1)\). Let
+\(U\) be open and \(a ∈ R(U)\).
+
+\figVIIIfourteenInvertible
+
+\emph{\(U ⊩ \operatorname{inv}(a)\) if and only if \(a\) has no zero on
+\(U\).} By clause (e) of \xref{it-VIII-14.4}{Theorem 14.4}, \(U\) has a
+cover \(\{U_{i}\}\) with \(b_{i} ∈ R(U_{i})\) and \(a·b_{i} = 1\) on
+\(U_{i}\). Then \(a\) has no zero. Conversely, if \(a\) has no zero,
+\(1/a\) is continuous on \(U\).
+
+\emph{\(U ⊩ ¬\operatorname{inv}(a)\) if and only if \(a = 0\) on \(U\).}
+By clause (d), \(U ⊩ ¬\operatorname{inv}(a)\) says that no non-empty
+open \(W ⊆ U\) has a without zeros on \(W\). If \(a(x) ≠ 0\) for some
+\(x ∈ U\), then \(a\) has no zero near \(x\). So \(a = 0\).
+
+\emph{One form of ``\(R\) is a field'' holds.} By the last point,
+\(∀a ∈ R\,(¬\operatorname{inv}(a) ⇒ a = 0)\) is valid.
+
+\emph{Another form fails.} Consider
+\(∀a ∈ R\,(a = 0 ∨ \operatorname{inv}(a))\), and test it on \(ℝ\) with
+\(a = t\), the identity function. If
+\(ℝ ⊩ t = 0 ∨ \operatorname{inv}(t)\), then some open \(W ∋ 0\) forces
+\(t = 0\) or \(\operatorname{inv}(t)\). But \(t\) is not 0 on \(W\), and
+it has a zero in \(W\). So the sentence is not valid.
+
+In \(\mathbf{Set}\) the two sentences are equivalent. In
+\(\operatorname{Sh}(ℝ)\) one must say which one is meant.
+
+\head{The internal axiom of choice is a formula}
+
+\nexttarget{it-\bookid-14.6}\statement{Theorem 14.6}{The internal axiom of choice is a formula}{Mac Lane and Moerdijk, §VI.6}{A topos \(ℰ\) satisfies IAC (\xref{it-VIII-13.1}{Definition 13.1}) if
+and only if, for all objects \(X\) and \(Y\), the sentence
+
+\display{\forall f \in Y^X\ \big(\,\forall y \in Y\, \exists x \in X\ f(x) = y \;\Rightarrow\; \exists s \in X^Y\ \forall y \in Y\ f(s(y)) = y \,\big)}
+
+is valid.}
+
+In words: every surjective \(f\) has a section \(s\). By the clauses for
+\(⇒\) and \(∃\), the section need only exist on a cover.
+
+\head{Proof of Theorem 14.6}
+
+We write \(α^{\prime}\) for the exponential transpose of \(α\).
+
+\begin{steps}
+\step{IAC implies the sentence: what we must find.}{}{By clauses (g) and (d), let \(α\;{:}\;U → Y^{X}\) with
+\(U ⊩ ∀y\,∃x\,(α(x) = y)\). We must show \(U ⊩ ∃s\,∀y\,(α(s(y)) = y)\).}
+\step{A section after passing to a cover.}{}{By \xref{ex-VIII-13.7}{exercise 13.7} and
+\xref{it-VIII-12.7}{Lemma 12.7}, the arrow
+\(e = ⟨π_{1}, α^{\prime}⟩\;{:}\;U × X → U × Y\) is epic. By IAC,
+\(e^{Y}\) is epic. Pull it back along the transpose \(U → (U × Y)^{Y}\)
+of the identity of \(U × Y\). We get an epic \(r\;{:}\;V → U\) and an
+arrow \(V → (U × X)^{Y}\), whose transpose \(k\;{:}\;V × Y → U × X\)
+satisfies \(e ∘ k = r × 1_{Y}\).
+
+\figVIIIfourteenSection}
+\step{Read off \(s\).}{}{The first component of \(k\) is therefore \(r ∘ π_{1}\). Let
+\(σ^{\prime}\;{:}\;V × Y → X\) be the second. Then
+\(α^{\prime}(r(v), σ^{\prime}(v, y)) = y\) for generalised elements
+\(v\) and \(y\). With \(σ\;{:}\;V → X^{Y}\) the transpose of
+\(σ^{\prime}\), this says \(V ⊩ ∀y\,((α ∘ r)(σ(y)) = y)\). As \(r\) is
+epic, clause (f) gives the claim.}
+\step{The sentence implies IAC: a local section.}{}{Let \(g\;{:}\;X → Y\) be epic and \(E\) an object. We show that
+\(g^{E}\;{:}\;X^{E} → Y^{E}\) is epic. By
+\xref{ex-VIII-13.6}{exercise 13.6}, \(1 ⊩ ∀y\,∃x\,(g(x) = y)\). So
+\(1 ⊩ ∃s\,∀y\,(g(s(y)) = y)\). By clause (f) there are an epic \(V → 1\)
+and an arrow \(s\;{:}\;V → X^{Y}\) with \(g(s(v)(y)) = y\) for all
+generalised elements \(v\) and \(y\).}
+\step{Lift every function through \(s\).}{}{Define \(l\;{:}\;V × Y^{E} → X^{E}\) by \(l(v, t)(e) = s(v)(t(e))\).
+Then \((g^{E} ∘ l)(v, t)(e) = g(s(v)(t(e))) = t(e)\), so
+\(g^{E} ∘ l = π_{2}\;{:}\;V × Y^{E} → Y^{E}\). This projection is epic,
+being a pullback of \(V → 1\). So \(g^{E}\) is epic. ∎}
+\end{steps}
+
+\begin{mistakes}
+\mistake{Asking for a witness of \(∃\) on \(U\) itself.}{A witness on a cover is enough, and in general there is none on \(U\).}
+\mistake{Checking an implication only at \(U\).}{\(⇒\), \(¬\) and \(∀\) speak about every \(V → U\).}
+\mistake{Reading \(U ⊩ ¬φ\) as ``\(U\) does not force \(φ\)''.}{It means that no non-zero \(V → U\) forces \(φ\). Often \(U\) forces
+neither \(φ\) nor \(¬φ\).}
+\mistake{Forgetting the empty cover.}{In \(\operatorname{Sh}(X)\) the open set \(∅\) forces everything, even
+\(⊥\), because the empty family covers it.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VIII-23}{Section 23} defines models of a theory in a topos,
+and this section is the way to compute with them. For geometric
+formulas, built from equations and relations with \(∧\), \(∨\) and
+\(∃\), the subobject \(\{x \mid φ(x)\}\) is preserved by inverse images.
+\xref{sec-VIII-29}{Section 29} uses the semantics systematically to
+translate statements about sheaves of rings and modules into statements
+of ordinary algebra, as in Blechschmidt's thesis \emph{Using the
+internal language of toposes in algebraic geometry}. In set theory, a
+variant of the clauses of \xref{it-VIII-14.5}{Corollary 14.5} (b) is the
+definition of forcing from which Cohen's method starts.
+
+\takeaway{\(U ⊩ φ(α)\) means that \(α\) belongs to \(\{x \mid φ(x)\}\). Forcing is
+monotone and local; \(∨\) and \(∃\) are decided on a cover; \(⇒\), \(¬\)
+and \(∀\) look at all later stages. For a Grothendieck topos, the stages
+are the objects of the site and the covers are its covers.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-14.2}{14.2},
+\xref{ex-\bookid-14.5}{14.5}, \xref{ex-\bookid-14.9}{14.9},
+\xref{ex-\bookid-14.11}{14.11}, \xref{ex-\bookid-14.14}{14.14}.
+
+\exercise{14.1}{}{}{Show that for a formula \(φ(x)\) the following are equivalent: \(φ(x)\)
+is valid; \(X ⊩ φ(1_{X})\); \(U ⊩ φ(α)\) for all \(α\;{:}\;U → X\);
+\(1 ⊩ ∀x\,φ(x)\).}
+\exercise{14.2}{}{}{Show that \(U ⊩ ¬¬φ(α)\) if and only if for every \(p\;{:}\;V → U\) with
+\(V\) not 0 there is \(q\;{:}\;W → V\) with \(W\) not 0 and
+\(W ⊩ φ(α ∘ p ∘ q)\).}
+\exercise{14.3}{}{}{Use \xref{it-VIII-14.3}{Theorem 14.3} to show again that
+\(f\;{:}\;X → Y\) is monic if and only if
+\(∀x\,∀x^{\prime}\,(f(x) = f(x^{\prime}) ⇒ x = x^{\prime})\) is valid.}
+\exercise{14.4}{}{}{Write out the clauses of \xref{it-VIII-14.4}{Theorem 14.4} for the site
+of a space \(X\), and compare them with
+\xref{it-VII-25.8}{Book VII, Theorem 25.8}.}
+\exercise{14.5}{}{}{Compute the object \(D(X)\) of the Example of
+\xref{sec-VIII-13}{section 13} again, with
+\xref{it-VIII-14.5}{Corollary 14.5} (a).}
+\exercise{14.6}{}{}{Let \(R\) be the sheaf of continuous real functions on \(ℝ\), and
+\(t ∈ R(ℝ)\) the identity. Find the largest open \(U\) with
+\(U ⊩ ∃y ∈ R\,(y^{2} = t)\).}
+\exercise{14.7}{}{}{In \(\operatorname{Sh}(P, ¬¬)\), show that \(p ⊩ ¬¬φ(α)\) implies
+\(p ⊩ φ(α)\), and that \(p ⊩ φ(α) ∨ ¬φ(α)\) for every \(p\).}
+\exercise{14.8}{}{}{Let \(Y\) be a sheaf on \((𝒞, J)\). Show that \(C ⊩ ∃y ∈ Y\,(y = y)\) if
+and only if \(C\) has a cover \(\{C_{i} → C\}\) with \(Y(C_{i}) ≠ ∅\)
+for each \(i\).}
+\exercise{14.9}{◆}{}{Let \(N = aΔ(ℕ)\) be the NNO of \(\operatorname{Sh}(𝒞, J)\), and write
+\(n\) also for the element of \(N(C)\) given by \(n ∈ ℕ\). Show that
+\(C ⊩ ∀n ∈ N\,φ(n)\) if and only if \(C ⊩ φ(n)\) for every \(n ∈ ℕ\),
+and that \(C ⊩ ∃n ∈ N\,φ(n)\) if and only if \(C\) has a cover
+\(\{f_{i}\;{:}\;C_{i} → C\}\) with numbers \(n_{i} ∈ ℕ\) and
+\(C_{i} ⊩ φ(n_{i})\).}
+\exercise{14.10}{◆}{}{Suppose that \(U ⊩ ∃y\,χ(α, y)\) and that
+\(U ⊩ ∀y\,∀y^{\prime}\,(χ(α, y) ∧ χ(α, y^{\prime}) ⇒ y = y^{\prime})\).
+Show that there is exactly one \(β\;{:}\;U → Y\) with \(U ⊩ χ(α, β)\).}
+\exercise{14.11}{◆}{}{Let \(X\) be a space. Show that \(∀p ∈ Ω\,(¬p ∨ ¬¬p)\) is valid in
+\(\operatorname{Sh}(X)\) if and only if the closure of every open subset
+of \(X\) is open.}
+\exercise{14.12}{◆}{}{Let \(R\) be the sheaf of continuous real functions on a space \(X\).
+Show that \(\operatorname{Sh}(X)\) validates
+\(∀a ∈ R\,(\operatorname{inv}(a) ∨ \operatorname{inv}(1 − a))\), with
+inv as in the Example.}
+\exercise{14.13}{◆}{}{In the Cohen topos, let \(g\;{:}\;c(B) ↣ Ω^{N}\) be the monic of
+\xref{it-VIII-12.5}{Proposition 12.5}. Show that \(p ⊩ n ∈ g(b)\) if and
+only if \(p(b, n) = 1\), that \(p ⊩ ¬(n ∈ g(b))\) if and only if
+\(p(b, n) = 0\), and that for \(b ≠ b^{\prime}\) every condition forces
+\(¬(g(b) = g(b^{\prime}))\).}
+\exercise{14.14}{★}{}{For \(n ∈ ℕ\) let \(F_{n}\) be the sheaf on \(ℝ\) of sections of
+\(∐I → ℝ\), the disjoint union of all open intervals \(I\) of length
+1\(/(n + 1)\). Let \(F\) be the coproduct of the \(F_{n}\) and
+\(q\;{:}\;F → N\) the arrow that sends \(F_{n}\) to \(n\). Show that
+\(∀n ∈ N\,∃x ∈ F\,(q(x) = n)\) is valid in \(\operatorname{Sh}(ℝ)\), but
+that no non-empty open set forces \(∃s ∈ F^{N}\,∀n ∈ N\,(q(s(n)) = n)\).
+So even countable choice fails in \(\operatorname{Sh}(ℝ)\).}
+\exercise{14.15}{★}{}{\emph{Maximum principle.} Let \(P\) be a poset and \(p ⊩ ∃y\,χ(α, y)\)
+in \(\operatorname{Sh}(P, ¬¬)\). Show that there is \(β ∈ Y(p)\) with
+\(p ⊩ χ(α, β)\).}
+
+\hinthead
+
+\hint{14.9}{An element of the sheaf \(N(D)\) is, on a cover, given by elements of
+\(ℕ\).}
+\hint{14.10}{A witness on \(V\) agrees with itself on the kernel pair of \(V → U\).}
+\hint{14.11}{A truth value over \(U\) is an open \(W ⊆ U\). When does \(U\) force
+\(¬W\), and \(¬¬W\)?}
+\hint{14.12}{At every point one of \(a\) and \(1 − a\) is not zero.}
+\hint{14.13}{\(p ⊩ n ∈ g(b)\) means that \((b, n) ∈ A(p)\).}
+\hint{14.14}{An interval is connected, so a section of a disjoint union over it stays
+in one piece.}
+\hint{14.15}{Choose a maximal set of pairwise incompatible conditions below \(p\)
+that have witnesses, and glue the witnesses.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  \(¬¬\) is a Lawvere--Tierney topology, and its sheaves form a Boolean
+  topos (\xref{it-VIII-12.3}{Theorem 12.3}).
+\item
+  In the Cohen topos there is a monic \(c(B) ↣ Ω^{N}\)
+  (\xref{it-VIII-12.5}{Proposition 12.5}).
+\item
+  A Boolean topos with complete lattices of subobjects that is generated
+  by subobjects of 1 satisfies the axiom of choice
+  (\xref{it-VIII-12.10}{Theorem 12.10}).
+\item
+  If \(ℰ\) has the Souslin property, \(S\) and \(T\) are infinite and
+  there is no surjection \(S → T\), then
+  \(\operatorname{Epi}(c(S), c(T)) ≅ 0\)
+  (\xref{it-VIII-12.11}{Theorem 12.11}).
+\item
+  Unique choice holds in every topos
+  (\xref{it-VIII-13.8}{Theorem 13.8}).
+\item
+  The Kripke--Joyal clauses for \(∨\), \(⇒\) and \(∃\)
+  (\xref{it-VIII-14.3}{Theorem 14.3}).
+\end{enumerate}}

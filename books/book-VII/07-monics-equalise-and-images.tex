@@ -1,0 +1,401 @@
+\gdef\seclabel{Core}\sectionpage{7}{Monics equalise, and images}{after Goldblatt, §5.1--5.3\par\lab{You need} \xref{sec-VII-1}{Sections 1} (the pullback lemma, monics and epics),
+\xref{sec-VII-2}{2} (characters) and \xref{sec-VII-3}{3} (toposes have
+pushouts); \xref{sec-V-12}{Book V, sections 12} and \xref{sec-V-13}{13}
+(equalisers, pullbacks and pushouts)}
+
+\head{The question}
+
+In \(\mathbf{Set}\), a function that is both injective and surjective is
+a bijection, and every function is a surjection onto its image followed
+by an inclusion. Do these two facts survive in a topos, where an arrow
+has no elements to look at?
+
+\head{The idea}
+
+In \(\mathbf{Set}\), a subset \(A ⊆ B\) is the solution set of an
+equation: \(A = \{x\;{:}\;χ_{A}(x) = 1\}\).
+\xref{it-VII-7.2}{Theorem 7.2} says the same in every topos: each
+subobject is cut out by the equation ``character
+\(= \operatorname{true}\)''.
+
+This has a striking consequence. In many categories an arrow can be
+monic and epic without being an isomorphism: the inclusion \(ℤ → ℚ\) in
+the category of rings (\xref{ex-V-13.10}{Book V, exercise 13.10}), or
+the arrow \(0 → 1\) in the poset \(\{0 < 1\}\). In a topos this cannot
+happen (\xref{it-VII-7.3}{Corollary 7.3}).
+
+Images work as in \(\mathbf{Set}\). The image \(f(a)\) is the part of
+\(b\) that \(f\) actually reaches, and every arrow splits as a
+``surjection'' \(e_{f}\) onto its image followed by an ``inclusion''
+\(\operatorname{im}f\).
+
+The definition by the cokernel pair (\xref{it-VII-7.4}{Definition 7.4})
+is a trick to describe ``the part reached by \(f\)'' without elements:
+two copies of \(b\) are glued along the image, and the image is
+recovered as the place where the two copies agree.
+
+\figVIIsevenGlue
+
+\head{Every monic is an equaliser}
+
+Throughout, \(ℰ\) is a topos, with subobject classifier true : \(1 → Ω\)
+(\xref{sec-VII-2}{section 2}). For a monic \(f\;{:}\;a ↣ d\),
+\(χ_{f}\;{:}\;d → Ω\) is its character, and
+\({\operatorname{true}_{d}} = {\operatorname{true}} ∘ {!}_{d}\). Recall
+from \xref{sec-VII-2}{section 2} that \(f\) is the pullback of true
+along \(χ_{f}\), and that every arrow \(d → Ω\) is the character of
+exactly one subobject of \(d\).
+
+\nexttarget{it-\bookid-7.1}\statement{Lemma 7.1}{Factoring through a subobject}{}{Let \(f\;{:}\;a ↣ d\) be monic and \(h\;{:}\;c → d\) any arrow. Then
+\(h\) factors through \(f\) if and only if
+\(χ_{f} ∘ h = \operatorname{true}_{c}\), and then the factorisation
+\(h = f ∘ k\) is unique.}
+
+\emph{Proof.} If \(h = f ∘ k\), then
+\(χ_{f} ∘ h = {\operatorname{true}} ∘ {!}_{a} ∘ k = {\operatorname{true}} ∘ {!}_{c}\),
+since there is only one arrow \(c → 1\). Conversely, if
+\(χ_{f} ∘ h = {\operatorname{true}} ∘ {!}_{c}\), then \(h\) and
+\({!}_{c}\) form a commuting square over \(χ_{f}\) and true; since \(f\)
+is the pullback of true along \(χ_{f}\), \(h = f ∘ k\) for exactly one
+\(k\). ∎
+
+\nexttarget{it-\bookid-7.2}\statement{Theorem 7.2}{Monics equalise}{Goldblatt, Theorem 5.1.1}{Every monic \(f\;{:}\;a ↣ b\) is an equaliser of \(χ_{f}\) and
+\(\operatorname{true}_{b}\).}
+
+\figVIIsevenEqualiser
+
+\emph{Proof.}
+\(χ_{f} ∘ f = {\operatorname{true}} ∘ {!}_{a} = {\operatorname{true}} ∘ {!}_{b} ∘ f = {\operatorname{true}_{b}} ∘ f\).
+If \(g\;{:}\;c → b\) satisfies
+\(χ_{f} ∘ g = {\operatorname{true}_{b}} ∘ g\), then
+\(χ_{f} ∘ g = {\operatorname{true}} ∘ {!}_{b} ∘ g = \operatorname{true}_{c}\),
+so \(g\) factors through \(f\) in exactly one way, by
+\xref{it-VII-7.1}{Lemma 7.1}. ∎
+
+\nexttarget{it-\bookid-7.3}\statement{Corollary 7.3}{}{Goldblatt, §5.1}{In a topos, an arrow is an isomorphism if and only if it is monic and
+epic.}
+
+\emph{Proof.} An isomorphism is monic and epic in any category.
+Conversely, let \(i\;{:}\;a → b\) be monic and epic. By
+\xref{it-VII-7.2}{Theorem 7.2}, \(i\) is an equaliser of some pair
+\(s\), \(t\;{:}\;b → c\). Since \(s ∘ i = t ∘ i\) and \(i\) is epic,
+\(s = t\).
+
+Then \(1_{b}\) also equalises \(s\) and \(t\), so \(1_{b} = i ∘ k\) for
+some \(k\;{:}\;b → a\). Now \(i ∘ k ∘ i = i = i ∘ 1_{a}\), and \(i\) is
+monic, so \(k ∘ i = 1_{a}\). So \(k\) is an inverse of \(i\). ∎
+
+The second half of the proof repeats the small fact of
+\xref{sec-VII-1}{section 1} that an epic equaliser is an isomorphism
+(\xref{it-VII-1.6}{Proposition 1.6} (c)).
+
+\head{The image of an arrow}
+
+\nexttarget{it-\bookid-7.4}\statement{Definition 7.4}{Cokernel pair; image}{Goldblatt, §5.2}{Let \(f\;{:}\;a → b\). A topos has pushouts
+(\xref{sec-VII-3}{section 3};
+\xref{it-V-13.4}{Book V, Definition 13.4}). The pushout of \(f\) with
+itself is an object \(r\) with two arrows \(p\), \(q\;{:}\;b → r\) such
+that \(p ∘ f = q ∘ f\), universal with this property: if \(s\),
+\(t\;{:}\;b → c\) satisfy \(s ∘ f = t ∘ f\), there is exactly one
+\(h\;{:}\;r → c\) with \(h ∘ p = s\) and \(h ∘ q = t\).
+
+The pair \((p, q)\) is the \emph{cokernel pair} of \(f\). The
+\emph{image} of \(f\) is the equaliser
+
+\display{\mathrm{im}\, f : f(a) \rightarrowtail b \quad \text{of } p \text{ and } q}}
+
+It is monic (\xref{ex-V-12.12}{Book V, exercise 12.12}). Since
+\(p ∘ f = q ∘ f\), \(f\) factors through it: there is exactly one
+\(e_{f}\;{:}\;a → f(a)\) with \(\operatorname{im}f ∘ e_{f} = f\).
+
+\figVIIsevenImage
+
+Goldblatt marks \(e_{f}\) with a star; in this Book the star is kept for
+pulling back (\xref{sec-VII-2}{section 2}). As a subobject of \(b\),
+\(\operatorname{im}f\) is determined up to \(≃\), because the cokernel
+pair and the equaliser are determined up to isomorphism.
+
+\head{The image is the smallest subobject}
+
+\xref{it-VII-7.5}{Theorem 7.5} is the useful description: the image is
+the smallest subobject through which \(f\) factors. The walkthrough
+below proves it.
+
+\nexttarget{it-\bookid-7.5}\statement{Theorem 7.5}{The image is the smallest subobject}{Goldblatt, Theorem 5.2.1}{Let \(f\;{:}\;a → b\), and suppose \(f = v ∘ u\) with \(v\;{:}\;c ↣ b\)
+monic. Then there is exactly one \(k\;{:}\;f(a) → c\) with
+\(v ∘ k = \operatorname{im}f\), and it satisfies \(k ∘ e_{f} = u\). In
+particular \(\operatorname{im}f ⊆ v\) in \(\operatorname{Sub}(b)\).}
+
+\head{Proof, step by step: the image is the smallest subobject (Theorem 7.5)}
+
+Let \(f = v ∘ u\) with \(v\;{:}\;c ↣ b\) monic, and let \((p, q)\) be
+the cokernel pair of \(f\). The dashed arrows below are the two that the
+proof finds: first \(h\), then \(k\).
+
+\figVIIsevenSmallest
+
+\begin{steps}
+\step{\(v\) is an equaliser.}{Every monic in a topos is an equaliser, here of \(χ_{v}\) and
+\(\operatorname{true}_{b}\).}{By \xref{it-VII-7.2}{Theorem 7.2}, \(v\) is an equaliser of some pair
+\(s\), \(t\;{:}\;b → d\).}
+\step{\(s\) and \(t\) agree after \(f\).}{\(s ∘ v = t ∘ v\).}{\(s ∘ f = s ∘ v ∘ u = t ∘ v ∘ u = t ∘ f\).}
+\step{So \(s\) and \(t\) come from \(p\) and \(q\).}{\(s\) and \(t\) agree after \(f\), which is exactly what the cokernel
+pair is universal for.}{By the pushout property there is \(h\;{:}\;r → d\) with \(h ∘ p = s\)
+and \(h ∘ q = t\).}
+\step{\(s\) and \(t\) agree on the image.}{\(\operatorname{im}f\) equalises \(p\) and \(q\).}{\(s ∘ \operatorname{im}f = h ∘ p ∘ \operatorname{im}f = h ∘ q ∘ \operatorname{im}f = t ∘ \operatorname{im}f\).}
+\step{So the image factors through \(v\).}{Step 4 says \(\operatorname{im}f\) is a fork on \(s\) and \(t\).}{Since \(v\) equalises \(s\) and \(t\), there is exactly one
+\(k\;{:}\;f(a) → c\) with \(v ∘ k = \operatorname{im}f\).}
+\step{The other triangle commutes too.}{Monics can be cancelled on the left.}{\(v ∘ k ∘ e_{f} = \operatorname{im}f ∘ e_{f} = f = v ∘ u\), and \(v\) is
+monic, so \(k ∘ e_{f} = u\). ∎}
+\end{steps}
+
+\head{Epic, then monic}
+
+\nexttarget{it-\bookid-7.6}\statement{Corollary 7.6}{}{Goldblatt, §5.2}{For every \(f\;{:}\;a → b\), the arrow \(e_{f}\;{:}\;a → f(a)\) is epic.}
+
+\emph{Proof.} Let \(g\), \(h\;{:}\;f(a) → c\) with
+\(g ∘ e_{f} = h ∘ e_{f}\), and let \(n\;{:}\;z ↣ f(a)\) be an equaliser
+of \(g\) and \(h\). Then \(e_{f} = n ∘ u\) for some \(u\), so
+\(f = (\operatorname{im}f ∘ n) ∘ u\), and \(\operatorname{im}f ∘ n\) is
+monic, as a composite of monics.
+
+By \xref{it-VII-7.5}{Theorem 7.5},
+\(\operatorname{im}f = \operatorname{im}f ∘ n ∘ k\) for some \(k\).
+Since \(\operatorname{im}f\) is monic, \(n ∘ k = 1\), and so
+\(g = g ∘ n ∘ k = h ∘ n ∘ k = h\). ∎
+
+\nexttarget{it-\bookid-7.7}\statement{Theorem 7.7}{Epi--monic factorisation}{Goldblatt, Theorem 5.2.2}{Every arrow \(f\) factors as \(f = \operatorname{im}f ∘ e_{f}\) with
+\(e_{f}\) epic and \(\operatorname{im}f\) monic. If also \(f = m ∘ e\)
+with \(e\;{:}\;a → c\) epic and \(m\;{:}\;c ↣ b\) monic, there is
+exactly one isomorphism \(k\;{:}\;f(a) → c\) with
+\(m ∘ k = \operatorname{im}f\) and \(k ∘ e_{f} = e\).}
+
+\emph{Proof.} The first sentence is \xref{it-VII-7.4}{Definition 7.4}
+and \xref{it-VII-7.6}{Corollary 7.6}. By \xref{it-VII-7.5}{Theorem 7.5}
+applied to \(f = m ∘ e\), there is exactly one \(k\) with
+\(m ∘ k = \operatorname{im}f\), and \(k ∘ e_{f} = e\). Since \(m ∘ k\)
+is monic, \(k\) is monic (\xref{ex-VII-7.6}{exercise 7.6}). Since
+\(k ∘ e_{f} = e\) is epic, \(k\) is epic
+(\xref{ex-VII-7.7}{exercise 7.7}). So \(k\) is an isomorphism by
+\xref{it-VII-7.3}{Corollary 7.3}. ∎
+
+So ``the'' epi--monic factorisation of \(f\) is determined up to a
+unique isomorphism, and any factorisation of \(f\) as an epic followed
+by a monic can serve as its image factorisation.
+
+\head{Two facts about pulling back}
+
+The next two facts are consequences of the \emph{fundamental theorem of
+toposes} (for every object $a$ of a topos \(ℰ\), the slice \(ℰ↓a\) is a
+topos; \xref{sec-VII-4}{section 4}). Goldblatt states them without proof
+in §5.3, and so do we.
+
+\xref{sec-VII-27}{Section 27} derives them from a fuller form of the
+fundamental theorem (pulling back is a left adjoint, so it preserves
+colimits), but that theorem is itself quoted without proof. Book VIII
+proves it (Mac Lane and Moerdijk, chapter IV).
+
+\nexttarget{it-\bookid-7.8}\statement{Theorem 7.8}{Pullbacks preserve epics}{Goldblatt, §5.3, Fact 1}{In a topos, if \(e\;{:}\;a → b\) is epic and \(h\;{:}\;c → b\) is any
+arrow, then the pullback of \(e\) along \(h\) is epic.}
+
+\nexttarget{it-\bookid-7.9}\statement{Theorem 7.9}{Coproducts are stable under pullback}{Goldblatt, §5.3, Fact 2}{Let \(f\;{:}\;a → d\), \(g\;{:}\;c → d\) and \(h\;{:}\;e → d\) be arrows
+of a topos. Let \(f^{\prime}\;{:}\;a^{\prime} → e\), with
+\(k\;{:}\;a^{\prime} → a\), be a pullback of \(f\) along \(h\), and let
+\(g^{\prime}\;{:}\;c^{\prime} → e\), with \(l\;{:}\;c^{\prime} → c\), be
+a pullback of \(g\) along \(h\). Then
+\([f^{\prime}, g^{\prime}]\;{:}\;a^{\prime} + c^{\prime} → e\), with
+\(k + l\;{:}\;a^{\prime} + c^{\prime} → a + c\), is a pullback of
+\([f, g]\;{:}\;a + c → d\) along \(h\).}
+
+Here \(k + l = [i_{a} ∘ k, i_{c} ∘ l]\), where \(i_{a}\) and \(i_{c}\)
+are the coproduct injections.
+
+\figVIIsevenFact
+
+Facts 1 and 2 say that pulling back respects epics and coproducts. They
+are the tools that make unions of subobjects behave well
+(\xref{sec-VII-10}{section 10}) and that make the disjoint union
+\(1 + 1\) sit inside \(Ω\) (\xref{sec-VII-8}{section 8}). In
+\(\mathbf{Set}\) both facts are easy (\xref{ex-VII-7.8}{exercises 7.8}
+and \xref{ex-VII-7.14}{7.14}). In a general category both can fail.
+
+\head{Images are stable under pullback}
+
+\nexttarget{it-\bookid-7.10}\statement{Theorem 7.10}{Images are stable under pullback}{cf. Goldblatt, §7.1, Lemma}{Let \(f\;{:}\;a → b\) and \(h\;{:}\;e → b\), and let
+\(f^{\prime}\;{:}\;a^{\prime} → e\), with \(k\;{:}\;a^{\prime} → a\), be
+a pullback of \(f\) along \(h\). Let \(m\;{:}\;P ↣ e\), with
+\(l\;{:}\;P → f(a)\), be a pullback of \(\operatorname{im}f\) along
+\(h\). Then there is \(u\;{:}\;a^{\prime} → P\) with
+\(f^{\prime} = m ∘ u\), and \(f^{\prime} = m ∘ u\) is an epi--monic
+factorisation. So the pullback of \(\operatorname{im}f\) along \(h\) is
+the image of \(f^{\prime}\).}
+
+\head{Proof of Theorem 7.10}
+
+\begin{steps}
+\step{The arrow \(u\).}{}{We have \(h ∘ f^{\prime} = f ∘ k = \operatorname{im}f ∘ (e_{f} ∘ k)\),
+so the pullback property of \(P\) gives exactly one
+\(u\;{:}\;a^{\prime} → P\) with \(m ∘ u = f^{\prime}\) and
+\(l ∘ u = e_{f} ∘ k\).}
+\step{Two squares side by side.}{}{Consider the two squares side by side: on the left,
+\(u\;{:}\;a^{\prime} → P\) on top, \(k\;{:}\;a^{\prime} → a\) and
+\(l\;{:}\;P → f(a)\) down the sides, \(e_{f}\;{:}\;a → f(a)\) at the
+bottom; on the right, \(m\;{:}\;P → e\) on top, \(l\) and \(h\) down the
+sides, \(\operatorname{im}f\) at the bottom.
+
+\figVIIsevenStable
+
+The right square is a pullback by choice of \(P\), and the outer
+rectangle, with top \(m ∘ u = f^{\prime}\) and bottom
+\(\operatorname{im}f ∘ e_{f} = f\), is the pullback defining
+\(f^{\prime}\). By the pullback lemma (\xref{sec-VII-1}{section 1}), the
+left square is a pullback.}
+\step{\(u\) is epic and \(m\) is monic.}{}{So \(u\) is a pullback of the epic \(e_{f}\)
+(\xref{it-VII-7.6}{Corollary 7.6}), hence epic by
+\xref{it-VII-7.8}{Theorem 7.8}. And \(m\) is monic, as a pullback of the
+monic \(\operatorname{im}f\) (\xref{sec-VII-1}{section 1}). By
+\xref{it-VII-7.7}{Theorem 7.7}, \(m\) is the image of \(f^{\prime}\). ∎}
+\end{steps}
+
+\head{Example: images in three toposes}
+
+\begin{itemize}
+\item
+  \emph{In} \(\mathbf{Set}\). Let \(f\;{:}\;\{1, 2, 3\} → \{x, y, z\}\)
+  with \(f(1) = f(2) = x\) and \(f(3) = y\), as in the first drawing.
+  The pushout of \(f\) with itself is two copies of \(\{x, y, z\}\)
+  glued along \(\{x, y\}\): \(r = \{x, y, z_{1}, z_{2}\}\), with \(p\)
+  and \(q\) fixing \(x\) and \(y\) and sending \(z\) to \(z_{1}\) and to
+  \(z_{2}\) respectively.
+
+  The equaliser of \(p\) and \(q\) is \(\{x, y\}\), so the image object
+  is \(\{x, y\}\), \(\operatorname{im}f\) is its inclusion, and
+  \(e_{f}\) is \(f\) with its codomain cut down to \(\{x, y\}\). In
+  general the image is the usual one, \(\{f(t)\;{:}\;t ∈ A\}\)
+  (\xref{ex-VII-7.3}{exercise 7.3}).
+\item
+  \emph{In} \(M\)-\(\mathbf{Set}\) (\xref{sec-VII-5}{section 5}). The
+  image of an equivariant map \(f\;{:}\;X → Y\) is the set \(f(X)\),
+  which is closed under the action, since \(m·f(x) = f(m·x)\)
+  (\xref{ex-VII-7.4}{exercise 7.4}).
+
+  For instance, in \(M_{2}\)-\(\mathbf{Set}\) let \(Y = \{x, y, z\}\)
+  with \(0·x = 0·y = 0·z = x\), and \(X = \{u, v\}\) with
+  \(0·u = 0·v = u\). The map \(f(u) = x\), \(f(v) = y\) is equivariant
+  \((f(0·v) = f(u) = x = 0·y)\), and its image \(\{x, y\}\) is a
+  sub-\(M_{2}\)-set of \(Y\), because \(0·y = x\) lies in it.
+\item
+  \emph{In} \(\mathbf{Bn}(I)\) (\xref{sec-VII-4}{section 4}). A map of
+  bundles sends the stalk over \(i\) into the stalk over \(i\), and the
+  image is computed stalk by stalk (\xref{ex-VII-7.5}{exercise 7.5}).
+\end{itemize}
+
+In each case the image factorisation is the one of \(\mathbf{Set}\),
+with the extra structure carried along. This is no accident: in each of
+these toposes an arrow that is surjective on the underlying sets is
+epic, and one that is injective is monic, so the factorisation computed
+in \(\mathbf{Set}\) is an epi--monic factorisation, and
+\xref{it-VII-7.7}{Theorem 7.7} says that it is the image.
+
+\begin{mistakes}
+\mistake{``Monic and epic implies iso'' in every category.}{It holds in a topos (\xref{it-VII-7.3}{Corollary 7.3}), but not in the
+category of rings, where \(ℤ → ℚ\) is monic and epic, nor in a poset
+with two comparable elements.}
+\mistake{Taking the coproduct \(a + b\), or the domain \(a\), for the image of
+\(f\;{:}\;a → b\).}{The image is a subobject of the codomain \(b\), determined up to \(≃\)
+together with its monic \(\operatorname{im}f\).}
+\mistake{Using Fact 1 or Fact 2 in an arbitrary category.}{They are theorems about toposes. For abelian groups, where the coproduct
+is the direct sum, Fact 2 fails: pulling back \([1, 1]\;{:}\;ℤ ⊕ ℤ → ℤ\)
+along \(0 → ℤ\) gives its kernel \(\{(n, {−}n)\;{:}\;n ∈ ℤ\} ≅ ℤ\),
+while pulling back each copy of 1 : \(ℤ → ℤ\) along \(0 → ℤ\) gives 0,
+and \(0 ⊕ 0 = 0\).}
+\mistake{Writing \(e_{f}\) for the arrow \(f\) with a different codomain and
+forgetting that it must be epic.}{\(e_{f}\) is epic by \xref{it-VII-7.6}{Corollary 7.6}; this is what
+makes the image the smallest subobject and not just some subobject
+through which \(f\) factors.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Images give the union of two subobjects,
+\(f ∪ g = \operatorname{im}[f, g]\) (\xref{sec-VII-10}{section 10}), and
+\xref{it-VII-7.10}{Theorem 7.10} together with Fact 2 is what makes that
+union computable by the truth arrow \(∨\). Images also give the
+existential quantifier: for \(f\;{:}\;a → b\), sending a subobject of
+\(a\) to the image of its composite with \(f\) is the left adjoint of
+pulling back along \(f\) (\xref{sec-VII-27}{section 27};
+\xref{ex-V-15.15}{Book V, exercise 15.15} for \(\mathbf{Set}\)). Book
+VIII proves Facts 1 and 2 and constructs from power objects the finite
+colimits that images need (Mac Lane and Moerdijk, chapter IV).
+
+\takeaway{In a topos every monic is an equaliser, so monic and epic arrows are
+isomorphisms, and every arrow factors, uniquely up to unique
+isomorphism, as an epic onto its image followed by a monic; the image is
+the smallest subobject through which the arrow factors.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-7.3}{7.3},
+\xref{ex-\bookid-7.7}{7.7}, \xref{ex-\bookid-7.12}{7.12},
+\xref{ex-\bookid-7.14}{7.14}, \xref{ex-\bookid-7.15}{7.15}.
+
+\exercise{7.1}{}{}{In \(\mathbf{Set}\), show directly that an injection \(f\;{:}\;A → B\)
+is an equaliser of the characteristic function of \(f(A)\) and the
+constant function \(B → \{0, 1\}\) with value 1.}
+\exercise{7.2}{}{}{Find the epi--monic factorisation of the function \(ℤ → ℤ\),
+\(x ↦ x^{2}\).}
+\exercise{7.3}{}{cf. Goldblatt, §5.2}{In \(\mathbf{Set}\), describe the cokernel pair of a function
+\(f\;{:}\;A → B\), and check that the equaliser of \(p\) and \(q\) is
+the inclusion of \(\{f(t)\;{:}\;t ∈ A\}\).}
+\exercise{7.4}{}{}{In \(M\)-\(\mathbf{Set}\), show that the image \(f(X)\) of an
+equivariant map \(f\;{:}\;X → Y\) is closed under the action, and that
+\(X → f(X) → Y\) is an epi--monic factorisation in
+\(M\)-\(\mathbf{Set}\).}
+\exercise{7.5}{}{}{In \(\mathbf{Bn}(I)\), describe the image of an arrow from
+\(p\;{:}\;A → I\) to \(q\;{:}\;B → I\) stalk by stalk.}
+\exercise{7.6}{}{}{In any category, show that if \(v ∘ k\) is monic, then \(k\) is monic.}
+\exercise{7.7}{}{}{In any category, show that a composite of epics is epic, and that if
+\(g ∘ f\) is epic, then \(g\) is epic.}
+\exercise{7.8}{}{}{In \(\mathbf{Set}\), check Fact 1: if \(e\;{:}\;A → B\) is surjective
+and \(h\;{:}\;C → B\) is any function, the pullback
+\(\{(t, c) ∈ A × C\;{:}\;e(t) = h(c)\} → C\) is surjective.}
+\exercise{7.9}{◆}{cf. Goldblatt, §5.1}{Show that true : \(1 → Ω\) is an equaliser of \(1_{Ω}\) and
+\(\operatorname{true}_{Ω}\).}
+\exercise{7.10}{◆}{}{Let \(\mathbf{Pos}\) be the category of posets and order-preserving
+functions. Let \(D\) be the set \(\{0, 1\}\) with 0 and 1 incomparable,
+and let \(E\) be the same set with \(0 < 1\). Show that the function
+\(D → E\) that sends 0 to 0 and 1 to 1 is monic and epic in
+\(\mathbf{Pos}\), but not an isomorphism. Deduce that \(\mathbf{Pos}\)
+is not a topos. Why does the test \(0 ≅ 1\) of
+\xref{it-VII-1.7}{Theorem 1.7} (c) not help here?}
+\exercise{7.11}{◆}{}{Let \((p, q)\) be the cokernel pair of \(f\) in a topos. Show that \(f\)
+is epic if and only if \(p = q\).}
+\exercise{7.12}{◆}{}{In a topos, show that \(f\) is epic if and only if
+\(\operatorname{im}f\) is an isomorphism.}
+\exercise{7.13}{◆}{}{In a topos, show that if \(f\) is monic, then \(e_{f}\) is an
+isomorphism, and \(\operatorname{im}f ≃ f\) as subobjects.}
+\exercise{7.14}{◆}{}{In \(\mathbf{Set}\), check Fact 2: with the notation of
+\xref{it-VII-7.9}{Theorem 7.9}, show that \(a^{\prime} + c^{\prime}\)
+(disjoint union) with \([f^{\prime}, g^{\prime}]\) and \(k + l\) is a
+pullback of \([f, g]\) along \(h\).}
+\exercise{7.15}{★}{}{In a topos, let \(f\;{:}\;a → b\) and \(g\;{:}\;b → c\). Show that
+\(\operatorname{im}(g ∘ f) ⊆ \operatorname{im}g\) in
+\(\operatorname{Sub}(c)\), and that
+\(\operatorname{im}(g ∘ f) ≃ \operatorname{im}g\) when \(f\) is epic.}
+
+\hinthead
+
+\hint{7.9}{The character of the subobject true : \(1 ↣ Ω\) is \(1_{Ω}\)
+(\xref{sec-VII-2}{section 2}).}
+\hint{7.10}{The function is a bijection. What about its inverse?}
+\hint{7.11}{One direction is the definition of epic; for the other, use the
+universal property of the pushout.}
+\hint{7.12}{Use \(f = \operatorname{im}f ∘ e_{f}\) with \(e_{f}\) epic, and
+\xref{it-VII-7.3}{Corollary 7.3}.}
+\hint{7.13}{\(f\) factors through itself, so \xref{it-VII-7.5}{Theorem 7.5} applies
+with \(v = f\).}
+\hint{7.14}{Compute the pullback of \([f, g]\) along \(h\) as a set of pairs, and
+split it according to whether the first coordinate comes from \(a\) or
+from \(c\).}
+\hint{7.15}{\(g ∘ f = \operatorname{im}g ∘ (e_{g} ∘ f)\). For the second part, ask
+whether this is an epi--monic factorisation.}

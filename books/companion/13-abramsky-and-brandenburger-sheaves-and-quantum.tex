@@ -1,0 +1,141 @@
+\sectionpage{13}{Abramsky and Brandenburger: sheaves and quantum mechanics}{}
+
+\head{The paper}
+
+Samson Abramsky and Adam Brandenburger, ``The sheaf-theoretic structure
+of non-locality and contextuality'', \emph{New Journal of Physics} 13
+(2011), 113036. Free: arXiv 1102.0264.
+
+\head{Why this one}
+
+It uses only the first page of sheaf theory: a presheaf, a cover,
+matching families, and the question whether they can be glued. With it
+the authors explain a central fact of quantum physics. Some experiments
+give results that fit together wherever they can be compared, and that
+still cannot come from one joint description. In our words: \emph{a
+matching family without amalgamation}. No physics is needed.
+
+\head{Know first}
+
+\xref{sec-VII-23}{Book VII, section 23}, or
+\xref{sec-VIII-2}{Book VIII, sections 2} and \xref{sec-VIII-6}{6}. The
+example of the square root on \(ℂ ∖ \{0\}\)
+(\xref{sec-VII-25}{Book VII, section 25}) is the right picture to have
+in mind.
+
+\head{Dictionary}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.617\hsize\raggedright\arraybackslash}X>{\hsize=1.383\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} In the paper} & \leavevmode{\sffamily\bfseries\color{ac} In the Books} \\\midrule
+\(X\), a finite set of \emph{measurements} & a finite discrete space \\
+\(O\), the \emph{outcomes} & a finite set \\
+\(ℰ(U) = O^{U}\), the \emph{sheaf of events} & all functions \(U → O\); a sheaf on \(X\) \\
+\(ℳ\), a \emph{measurement cover} & a cover of \(X\); its members \(C\) are the sets of measurements that
+can be made together \\
+\(𝒟_{R}(S)\), distributions on \(S\) & functions \(S → R\) with finite support and total 1. For
+\(R = \mathbb{R}_{\geq 0}\) these are probabilities, for
+\(R = \{0, 1\}\) with ``or'' and ``and'' the non-empty finite subsets of
+\(S\) \\
+\(𝒟_{R}\,ℰ\) & a presheaf on \(X\): restriction adds up the probabilities
+(\emph{marginals}) \\
+\emph{empirical model} & a matching family for the cover \(ℳ\) in the presheaf \(𝒟_{R}\,ℰ\) \\
+\emph{no-signalling} & the matching condition \\
+\emph{global section} & an amalgamation, that is, an element of \(𝒟_{R}\,ℰ(X)\) \\
+\emph{contextual} & having no amalgamation \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+The word ``sheaf'' in the title is about \(ℰ\). The presheaf
+\(𝒟_{R}\,ℰ\) is \emph{not} a sheaf, and this is the whole point.
+
+\head{The basic situation}
+
+The situation has two people. The first can measure \(a\) or
+\(a^{\prime}\), the second \(b\) or \(b^{\prime}\), each result is 0 or
+1, and \(ℳ\) consists of the four pairs \(\{a, b\}\),
+\(\{a^{\prime}, b\}\), \(\{a, b^{\prime}\}\),
+\(\{a^{\prime}, b^{\prime}\}\). A model is a table. Here are two of the
+paper's tables; the columns are the results \((0, 0)\), \((1, 0)\),
+\((0, 1)\), \((1, 1)\).
+
+\nopagebreak
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}lllll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Bell} & \leavevmode{\sffamily\bfseries\color{ac} 00} & \leavevmode{\sffamily\bfseries\color{ac} 10} & \leavevmode{\sffamily\bfseries\color{ac} 01} & \leavevmode{\sffamily\bfseries\color{ac} 11} \\\midrule
+\(a\), \(b\) & \(1/2\) & 0 & 0 & \(1/2\) \\
+\(a^{\prime}\), \(b\) & \(3/8\) & \(1/8\) & \(1/8\) & \(3/8\) \\
+\(a\), \(b^{\prime}\) & \(3/8\) & \(1/8\) & \(1/8\) & \(3/8\) \\
+\(a^{\prime}\), \(b^{\prime}\) & \(1/8\) & \(3/8\) & \(3/8\) & \(1/8\) \\
+\bottomrule\end{tabular}}\par\vspace{8pt}
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}lllll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} PR box} & \leavevmode{\sffamily\bfseries\color{ac} 00} & \leavevmode{\sffamily\bfseries\color{ac} 10} & \leavevmode{\sffamily\bfseries\color{ac} 01} & \leavevmode{\sffamily\bfseries\color{ac} 11} \\\midrule
+\(a\), \(b\) & \(1/2\) & 0 & 0 & \(1/2\) \\
+\(a^{\prime}\), \(b\) & \(1/2\) & 0 & 0 & \(1/2\) \\
+\(a\), \(b^{\prime}\) & \(1/2\) & 0 & 0 & \(1/2\) \\
+\(a^{\prime}\), \(b^{\prime}\) & 0 & \(1/2\) & \(1/2\) & 0 \\
+\bottomrule\end{tabular}}\par\vspace{8pt}
+
+\figCthirteenBundle
+
+Quantum mechanics predicts the first table, and experiments of this kind
+have been made. The second is not possible in quantum mechanics, but it
+is a matching family.
+
+\head{Reading plan}
+
+\begin{enumerate}
+\tightlist
+\item
+  Read §1 and §2 and check the dictionary against the definitions.
+\item
+  Do \xref{ex-C-13.1}{exercises 13.1}--\xref{ex-C-13.4}{13.4} below.
+  Then §4 is easy: it proves the same statements with a matrix, which
+  decides the question for every table.
+\item
+  Read the \emph{statements} of §5 (what happens if negative
+  probabilities are allowed; compare \xref{ex-C-13.6}{exercise 13.6})
+  and of §6 (\emph{strong} contextuality; compare
+  \xref{ex-C-13.3}{exercise 13.3}).
+\item
+  §8 explains why ``no global section'' is what physicists call ``no
+  local hidden variables''. Its theorem is the bridge to physics. Read
+  it slowly.
+\item
+  Skip §7 at first, on the Kochen--Specker theorem, and §9, which needs
+  Hilbert spaces.
+\end{enumerate}
+
+\head{Look for}
+
+The authors never need the topos of sheaves, only presheaves on a finite
+discrete space. Ask yourself what a cohomology of sheaves could add: a
+later paper by Abramsky, Mansfield and Barbosa, ``The cohomology of
+non-locality and contextuality'' (2011), begins there.
+
+\exerciseheadplain{Exercises}
+
+\exercise{13.1}{}{}{Let \(X = \{a, b\}\) and \(O = \{0, 1\}\), with the cover \(\{a\}\),
+\(\{b\}\). Give two different distributions on \(O^{X}\) with the same
+restrictions to \(\{a\}\) and to \(\{b\}\). So \(𝒟ℰ\) is not separated.}
+\exercise{13.2}{}{}{Check that the PR box satisfies the matching condition.}
+\exercise{13.3}{}{}{Show that no function
+\(g\;{:}\;\{a, a^{\prime}, b, b^{\prime}\} → \{0, 1\}\) has \(g\)
+restricted to \(C\) possible (of probability \(> 0\)) for all four rows
+\(C\) of the PR box. Deduce that the PR box has no global section.}
+\exercise{13.4}{}{}{Show that Bell's table has no global section. (Compare the probabilities
+of \(a ≠ b\), \(a^{\prime} ≠ b\), \(a ≠ b^{\prime}\) and
+\(a^{\prime} ≠ b^{\prime}\).)}
+\exercise{13.5}{}{}{In Hardy's table only ``possible'' (1) and ``impossible'' (0) are
+recorded, with the same columns: \(a\), \(b\): 1 1 1 1; \(a^{\prime}\),
+\(b\): 0 1 1 1; \(a\), \(b^{\prime}\): 0 1 1 1; \(a^{\prime}\),
+\(b^{\prime}\): 1 1 1 0. Show that the possible result \((0, 0)\) for
+\(a\), \(b\) does not extend to a function \(g\) on all four
+measurements with possible restrictions. Show that some other results do
+extend.}
+\exercise{13.6}{}{}{For \(g\;{:}\;\{a, a^{\prime}, b, b^{\prime}\} → \{1, {−}1\}\), write
+\(g_{a}\), \(\ldots\) for its values, and put
+\(w(g) = (1 + g_{a}\,g_{b} + g_{a^{\prime}}\,g_{b} + g_{a}\,g_{b^{\prime}} − g_{a^{\prime}}\,g_{b^{\prime}}) /\)
+16. Show that \(w\) has only the values \(3/16\) and \({−}1/16\), that
+its total is 1, and that its restrictions are the PR box (with 1,
+\({−}1\) in place of 0, 1). So the PR box has a global section if
+negative probabilities are allowed.}

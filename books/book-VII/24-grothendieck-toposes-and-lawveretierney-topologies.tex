@@ -1,0 +1,388 @@
+\gdef\seclabel{Core}\sectionpage{24}{Grothendieck toposes and Lawvere–Tierney topologies}{after Goldblatt, §14.3--14.4\par\lab{You need} \xref{sec-VII-9}{Sections 9} and \xref{sec-VII-10}{10} (truth arrows,
+intersection of subobjects), \xref{sec-VII-14}{14} and
+\xref{sec-VII-15}{15} (presheaf toposes, \(Ω\) for the chain \(ω\)) and
+\xref{sec-VII-23}{23} (sheaves on a space);
+\xref{sec-VI-11}{Book VI, section 11} (Heyting algebras)}
+
+\head{The question}
+
+Sheaves on a space need open sets and open covers. What remains of the
+idea when there is no space: on an arbitrary category, or inside an
+arbitrary topos?
+
+\head{The idea}
+
+\xref{sec-VII-23}{Section 23} built sheaves on a space from two
+ingredients: the category \(𝒪\) of open sets, and the notion of an open
+\emph{cover}. Grothendieck's idea is to keep the second ingredient and
+replace \(𝒪\) by any category. Lawvere and Tierney then put all the
+information into one arrow \(j\;{:}\;Ω → Ω\).
+
+The sheaf condition only needs to know which families of arrows count as
+covers. So any category can play the role of the open sets of a space.
+
+This is how Grothendieck built the étale and crystalline toposes of
+algebraic geometry, in which a ``cover'' of a variety is a family of
+maps that need not be inclusions of open sets.
+
+\figVIItwentyfourIdea
+
+Lawvere and Tierney noticed that all this information sits in a single
+arrow \(j\;{:}\;Ω → Ω\), a \emph{modal operator} on truth values.
+
+\head{Covers without a space}
+
+\nexttarget{it-\bookid-24.1}\statement{Definition 24.1}{Pretopology; site}{Goldblatt, §14.3}{Let \(𝒞\) be a category with pullbacks. A \emph{pretopology} Cov on
+\(𝒞\) assigns to each object $a$ a set \(\operatorname{Cov}(a)\) of
+families \(\{f_{x}\;{:}\;a_{x} → a\}\) of arrows with codomain \(a\),
+called \emph{covers} of \(a\), such that:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  (A) \(\{1_{a}\}\) is a cover of \(a\);
+\item
+  (B) if \(\{f_{x}\;{:}\;a_{x} → a\}\) covers \(a\), and for each \(x\)
+  a family covering \(a_{x}\) is given, then the composites of each
+  \(f_{x}\) with the members of the family covering \(a_{x}\) together
+  cover \(a\);
+\item
+  (C) if \(\{f_{x}\;{:}\;a_{x} → a\}\) covers \(a\) and
+  \(g\;{:}\;b → a\) is any arrow, then the pullbacks of the \(f_{x}\)
+  along \(g\) cover \(b\).
+\end{itemize}}
+
+\figVIItwentyfourRules
+
+The pair (\(𝒞\), Cov) is a \emph{site}.
+
+\nexttarget{it-\bookid-24.2}\statement{Definition 24.2}{Sheaf on a site; Grothendieck topos}{Goldblatt, §14.3}{Let \(F\;{:}\;𝒞^{\mathrm{op}} → \mathbf{Set}\) be a presheaf and
+\(\{f_{x}\;{:}\;a_{x} → a\}\) a cover.
+
+A family of elements \(s_{x} ∈ F(a_{x})\) is \emph{compatible} if for
+all \(x\) and \(y\), \(s_{x}\) and \(s_{y}\) have the same image in
+\(F(p)\), where \(p\), with its projections to \(a_{x}\) and \(a_{y}\),
+is the pullback of \(f_{x}\) and \(f_{y}\).
+
+\(F\) is a \emph{sheaf} on the site if for every cover and every
+compatible family there is exactly one \(s ∈ F(a)\) with
+\(F(f_{x})(s) = s_{x}\) for every \(x\).
+
+The sheaves form the full subcategory \(\operatorname{Sh}\)(\(𝒞\), Cov)
+of the presheaves. A \emph{Grothendieck topos} is a category equivalent
+to \(\operatorname{Sh}\)(\(𝒞\), Cov) for some site with \(𝒞\) small.}
+
+\figVIItwentyfourMatch
+
+For \(𝒪\) with open covers, the pullback of two open sets is their
+intersection, and this is COM of \xref{sec-VII-23}{section 23}
+(\xref{ex-VII-24.1}{exercise 24.1}).
+
+The presheaves on a small category \(𝒞\) with pullbacks form a
+Grothendieck topos: take as covers the families consisting of one
+isomorphism (\xref{ex-VII-24.2}{exercise 24.2}).
+
+When \(𝒞\) has no pullbacks, covers are described by cribles instead
+(Mac Lane and Moerdijk, chapter III), and the statement holds for every
+small \(𝒞\). \xref{sec-VII-26}{Section 26} gives the sheaves on a
+complete Heyting algebra.
+
+\head{One arrow that says ``locally''}
+
+\nexttarget{it-\bookid-24.3}\statement{Definition 24.3}{Lawvere--Tierney topology}{Goldblatt, §14.4}{A \emph{topology} on a topos \(ℰ\) is an arrow \(j\;{:}\;Ω → Ω\) such
+that
+
+\display{j \circ \mathrm{true} = \mathrm{true} \qquad j \circ j = j \qquad j \circ \wedge = \wedge \circ (j \times j)}}
+
+The pair \((ℰ, j)\) is an \emph{elementary site}. Read \(j(p)\) as
+``\(p\) holds locally''.
+
+The three equations say: what is true is locally true
+(\xref{it-VII-24.4}{Theorem 24.4}), ``locally locally'' is ``locally'',
+and ``locally (\(p\) and \(q\))'' is ``locally \(p\) and locally
+\(q\)''.
+
+\nexttarget{it-\bookid-24.4}\statement{Theorem 24.4}{}{Goldblatt, Theorem 14.4.1}{For any arrow \(j\;{:}\;Ω → Ω\),
+\(j ∘ {\operatorname{true}} = \operatorname{true}\) if and only if
+\({∧} ∘ ⟨1_{Ω}, j⟩ = 1_{Ω}\).}
+
+The second equation says \(p ∧ j(p) = p\), that is \(p ≤ j(p)\): what is
+true is locally true. The walkthrough below proves it.
+
+\head{Proof, step by step: a topology is inflationary (Theorem 24.4)}
+
+Let \(j\;{:}\;Ω → Ω\), and let \(J ↣ Ω\) be the subobject whose
+character is \(j\), the pullback of true along \(j\).
+
+\begin{steps}
+\step{Characters.}{The pullback of true along \(1_{Ω}\) is true itself.}{\(1_{Ω}\) is the character of the subobject true : \(1 ↣ Ω\).}
+\step{The meet.}{This is the definition of \(∩\) by characters
+(\xref{sec-VII-10}{section 10}).}{\({∧} ∘ ⟨1_{Ω}, j⟩ = {∧} ∘ ⟨χ_{\mathrm{true}}, χ_{J}⟩\) is the character
+of the intersection \({\operatorname{true}} ∩ J\) in
+\(\operatorname{Sub}(Ω)\).}
+\step{Translate the equation.}{Two subobjects are equal exactly when their characters are, and
+\(f ∩ g ≃ f\) if and only if \(f ⊆ g\) (\xref{sec-VII-10}{section 10}).}{So \({∧} ∘ ⟨1_{Ω}, j⟩ = 1_{Ω}\) says
+\({\operatorname{true}} ∩ J ≃ \operatorname{true}\), that is
+\({\operatorname{true}} ⊆ J\).}
+\step{Translate again.}{An arrow \(x\;{:}\;1 → Ω\) factors through the pullback of true along
+\(j\) exactly when \(j ∘ x = \operatorname{true}\).}{\({\operatorname{true}} ⊆ J\) means that true : \(1 → Ω\) factors
+through \(J\), and by the pullback property of \(J\) this happens if and
+only if \(j ∘ {\operatorname{true}} = \operatorname{true}\).
+
+\figVIItwentyfourJ}
+\step{Conclusion.}{This is the reading ``\(p ≤ j(p)\)'' for every generalised truth value
+\(p = χ_{f}\).}{Steps 3 and 4 give the equivalence. Composing
+\({∧} ∘ ⟨1_{Ω}, j⟩ = 1_{Ω}\) with the character \(χ_{f}\) of any
+\(f\;{:}\;a ↣ d\) gives \({∧} ∘ ⟨χ_{f}, j ∘ χ_{f}⟩ = χ_{f}\), that is
+\(f ∩ J(f) ≃ f\), so \(f ⊆ J(f)\), where \(J(f)\) is the subobject of
+\(d\) with character \(j ∘ χ_{f}\). ∎}
+\end{steps}
+
+\head{Dense: locally everything}
+
+\nexttarget{it-\bookid-24.5}\statement{Definition 24.5}{Closure; dense monic}{Goldblatt, §14.4}{Let \(j\) be a topology on \(ℰ\). For a subobject \(f\;{:}\;a ↣ d\), let
+\(J(f)\) be the subobject of \(d\) whose character is \(j ∘ χ_{f}\). The
+monic \(f\) is \emph{dense} if \(J(f) ≃ 1_{d}\), that is, if
+\(j ∘ χ_{f} = \operatorname{true}_{d}\).}
+
+A dense subobject is one that is locally everything.
+
+The map \(f ↦ J(f)\) is a \emph{closure operator} on
+\(\operatorname{Sub}(d)\): \(f ⊆ J(f)\), \(J(J(f)) = J(f)\) and
+\(J(f ∩ g) = J(f) ∩ J(g)\) (\xref{ex-VII-24.10}{exercise 24.10}).
+
+\head{Sheaves for a topology}
+
+\nexttarget{it-\bookid-24.6}\statement{Definition 24.6}{\(j\)-sheaf}{Goldblatt, §14.4}{An object \(b\) of \(ℰ\) is a \emph{\(j\)-sheaf} if for every dense
+monic \(f\;{:}\;a ↣ d\) and every arrow \(g\;{:}\;a → b\) there is
+exactly one \(g^{\prime}\;{:}\;d → b\) with \(g^{\prime} ∘ f = g\). The
+\(j\)-sheaves form the full subcategory $\mathrm{sh}_j(\mathcal{E})$ of
+\(ℰ\).}
+
+\figVIItwentyfourExtend
+
+A sheaf is an object that cannot tell the difference between a dense
+subobject and the whole: any map defined on a dense part extends, in
+exactly one way.
+
+\nexttarget{it-\bookid-24.7}\statement{Theorem 24.7}{Lawvere and Tierney}{Goldblatt, §14.4}{Let \(j\) be a topology on a topos \(ℰ\). Then:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  $\mathrm{sh}_j(\mathcal{E})$ is a topos, and its subobject classifier
+  is \(Ω_{j}\), the equaliser of \(j\) and \(1_{Ω}\), with true
+  factoring through it;
+\item
+  the inclusion $\mathrm{sh}_j(\mathcal{E})$ \(→ ℰ\) has a left adjoint,
+  \emph{sheafification}, which preserves finite limits;
+\item
+  for \(j = ¬ ∘ ¬\), the topos $\mathrm{sh}_j(\mathcal{E})$ is Boolean.
+\end{itemize}}
+
+We do not prove this theorem; Goldblatt sketches it and refers to the
+literature.
+
+\head{Grothendieck toposes are a special case}
+
+\nexttarget{it-\bookid-24.8}\statement{Proposition 24.8}{}{Goldblatt, §14.3--14.4}{Let (\(𝒞\), Cov) be a site with \(𝒞\) small. In the presheaf topos on
+\(𝒞\), \(Ω(a)\) is the set of \emph{cribles} on \(a\): sets \(C\) of
+arrows with codomain \(a\) such that \(f ∈ C\) implies \(f ∘ g ∈ C\) for
+every \(g\).
+
+Let \(j_{\operatorname{Cov}}(C)\) be the crible of arrows
+\(f\;{:}\;b → a\) for which some cover \(\{g_{y}\;{:}\;b_{y} → b\}\) of
+\(b\) has every \(f ∘ g_{y}\) in \(C\) (``\(f\) is locally in \(C\)'').
+
+Then \(j_{\operatorname{Cov}}\) is a topology, and its \(j\)-sheaves are
+exactly the sheaves on the site. Hence, by
+\xref{it-VII-24.7}{Theorem 24.7}, every Grothendieck topos is a topos.}
+
+We do not prove this. Goldblatt leaves the three equations for
+\(j_{\operatorname{Cov}}\) as an exercise (§14.3) and refers to the
+literature for the statement about sheaves. For open covers on \(𝒪\),
+\(j_{\operatorname{Cov}}\) is the arrow \(j\) of
+\xref{sec-VII-23}{section 23} (\xref{it-VII-23.8}{Definition 23.8}), and
+\xref{it-VII-24.8}{Proposition 24.8} contains Lawvere's
+\xref{it-VII-23.9}{Theorem 23.9}.
+
+\head{The trivial topology: everything is locally true}
+
+\nexttarget{it-\bookid-24.9}\statement{Proposition 24.9}{The trivial topology}{cf. Goldblatt, §14.4}{Let \(j = {\operatorname{true}} ∘ {!}_{Ω}\), the arrow that sends
+everything to true. Then \(j\) is a topology, every monic is dense, and
+an object is a \(j\)-sheaf if and only if it is terminal.}
+
+\emph{Proof.} The three equations hold because both sides of each are
+constant with value true. For every \(f\),
+\(j ∘ χ_{f} = \operatorname{true}_{d}\), so every monic is dense. The
+terminal object 1 is a \(j\)-sheaf: along any monic \(f\;{:}\;a ↣ d\),
+the arrow \(a → 1\) extends to \(d → 1\), and only in one way.
+
+Conversely, let \(b\) be a \(j\)-sheaf. The diagonal
+\(⟨1_{b}, 1_{b}⟩\;{:}\;b ↣ b × b\) is dense, and both projections
+\(\operatorname{pr}_{1}\), \(\operatorname{pr}_{2}\;{:}\;b × b → b\)
+extend \(1_{b}\) along it. By uniqueness
+\({\operatorname{pr}_{1}} = \operatorname{pr}_{2}\).
+
+So for any two arrows \(x\), \(y\;{:}\;c → b\) we get
+\(x = {\operatorname{pr}_{1}} ∘ ⟨x, y⟩ = {\operatorname{pr}_{2}} ∘ ⟨x, y⟩ = y\),
+and \({!}_{b}\;{:}\;b → 1\) is monic. The subobject \(0 ↣ 1\) is dense,
+so the arrow \(0 → b\) extends to some \(x\;{:}\;1 → b\). Then
+\({!}_{b} ∘ x = 1_{1}\), so \({!}_{b}\) is a monic with a right inverse,
+hence an isomorphism. ∎
+
+So $\mathrm{sh}_j(\mathcal{E})$ is the degenerate topos with one object
+up to isomorphism: if everything is locally true, the logic collapses.
+
+\head{Double negation: what cannot be refuted}
+
+The choice \(j = ¬¬\) reads ``locally \(p\)'' as ``not not \(p\)'', that
+is ``\(p\) cannot be refuted''. Its sheaves always form a Boolean topos,
+because a truth value fixed by \(¬¬\) is \emph{regular}, and the regular
+elements of a Heyting algebra form a Boolean algebra
+(\xref{it-VI-11.13}{Book VI, Proposition 11.13}).
+
+This is how Cohen's forcing becomes topos theory: start with presheaves
+on a poset of forcing conditions, then pass to \(¬¬\)-sheaves.
+
+\head{Example: double negation on \(\mathbf{Set}^{ω}\)}
+
+In \(\mathbf{Set}^{ω}\) (Goldblatt's covariant functors on
+\(ω = \{0 ≤ 1 ≤ 2 ≤ \cdots\}\)), \(Ω\) at stage \(m\) is the set of
+hereditary subsets of \(\{m, m + 1, \ldots\}\), which
+\xref{sec-VII-15}{section 15} labels \(\{m, m + 1, \ldots\} ∪ \{∞\}\):
+the label \(n\) stands for \(\{n, n + 1, \ldots\}\) (``true from stage
+\(n\) on'') and \(∞\) for \(∅\) (``never true''). Here true is \(m\) and
+false is \(∞\).
+
+\emph{Negation.} At stage \(m\), \(¬S\) is the largest hereditary set
+disjoint from \(S\). For a finite label \(n\), every stage \(p ≥ m\) has
+the stage \(\operatorname{max}(p, n) ≥ p\) inside
+\(\{n, n + 1, \ldots\}\), so no non-empty hereditary set is disjoint
+from it: \(¬n = ∞\). And \(¬∞ = m\), since everything is disjoint from
+\(∅\).
+
+\figVIItwentyfourOmega
+
+\emph{Double negation.} So \(¬¬n = ¬∞ = m\) for every finite \(n\), and
+\(¬¬∞ = ¬m = ∞\). Under \(j = ¬¬\), ``true from some stage on'' becomes
+``true now'': eventually true means locally true.
+
+\emph{Its sheaves.} The labels fixed by \(¬¬\) at stage \(m\) are \(m\)
+and \(∞\), that is true and false. So \(Ω_{j}\) is two-valued at every
+stage, the classifier of a Boolean topos, as
+\xref{it-VII-24.7}{Theorem 24.7} predicts. A subobject \(F\) of 1 with
+\(F_{m}\) empty for \(m < 3\) and a point for \(m ≥ 3\) is \(¬¬\)-dense
+but not all of 1 (\xref{ex-VII-24.14}{exercise 24.14}):
+a $\neg\neg$-sheaf cannot tell it from 1.
+
+\begin{mistakes}
+\mistake{Thinking a Grothendieck topology is a topology on a set.}{It is a notion of cover on a category; the open covers of a space are
+only the first example.}
+\mistake{Thinking the pretopology is determined by its sheaves.}{Different pretopologies can have the same sheaves (adding to
+\(\operatorname{Cov}(a)\) every family that contains a cover changes
+nothing); only the topology \(j_{\operatorname{Cov}}\) is determined by
+which presheaves are sheaves.}
+\mistake{Thinking a sheaf extends every arrow along every monic.}{It extends uniquely along \emph{dense} monics only; along other monics
+an extension may fail to exist or fail to be unique.}
+\mistake{Reading \(j ∘ {\operatorname{true}} = \operatorname{true}\) as ``\(j\)
+is the identity on true values only''.}{By \xref{it-VII-24.4}{Theorem 24.4} it is equivalent to \(p ≤ j(p)\) for
+every generalised truth value \(p\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VII-25}{Section 25} studies \(j\) as a modal operator
+(``geometric modality'') and gives the Kripke--Joyal reading of truth in
+a sheaf topos. \xref{sec-VII-26}{Section 26} describes the sheaves on a
+complete Heyting algebra as complete \(Ω\)-sets, and
+\xref{sec-VII-28}{section 28} defines geometric morphisms: by
+\xref{it-VII-24.7}{Theorem 24.7}, sheafification and the inclusion of
+$\mathrm{sh}_j(\mathcal{E})$ form one, from $\mathrm{sh}_j(\mathcal{E})$
+to \(ℰ\).
+
+Book VIII proves \xref{it-VII-24.7}{Theorem 24.7} and
+\xref{it-VII-24.8}{Proposition 24.8} (Mac Lane and Moerdijk, chapters
+III and V), and uses presheaves on forcing conditions followed by
+\(¬¬\)-sheaves to build a Boolean topos in which the continuum
+hypothesis fails (Mac Lane and Moerdijk, chapter VI), the topos version
+of \xref{sec-VI-12}{Book VI, section 12}.
+
+Giraud's theorem characterises the Grothendieck toposes among all
+categories by intrinsic properties.
+
+\takeaway{A Grothendieck topos is the category of sheaves on a site, a category
+with a notion of cover. A Lawvere--Tierney topology \(j\;{:}\;Ω → Ω\)
+expresses the same idea inside any topos, as the modality ``locally'';
+its sheaves always form a topos, degenerate when \(j\) is constantly
+true and Boolean when \(j = ¬¬\).}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-24.3}{24.3},
+\xref{ex-\bookid-24.7}{24.7}, \xref{ex-\bookid-24.9}{24.9},
+\xref{ex-\bookid-24.12}{24.12}, \xref{ex-\bookid-24.15}{24.15}.
+
+\exercise{24.1}{}{}{Show that open covers form a pretopology on \(𝒪\), and that its sheaves
+are the sheaves of \xref{sec-VII-23}{section 23}.}
+\exercise{24.2}{}{}{On any category \(𝒞\) with pullbacks, let \(\operatorname{Cov}(a)\)
+consist of the families \(\{h\}\) with \(h\;{:}\;b → a\) a single
+isomorphism. Show that this is a pretopology and that every presheaf is
+a sheaf for it.}
+\exercise{24.3}{}{}{Show that \(j = 1_{Ω}\) is a topology, that its dense monics are the
+isomorphisms, and that every object is a \(j\)-sheaf.}
+\exercise{24.4}{}{}{Show that the arrow \(j\) of \xref{sec-VII-23}{section 23}
+(\xref{it-VII-23.8}{Definition 23.8}) satisfies the three equations of
+\xref{it-VII-24.3}{Definition 24.3}.}
+\exercise{24.5}{}{}{For open covers on \(𝒪\), show that a \(V\)-crible \(C\) satisfies
+\(j_{V}(C) = \operatorname{true}_{V}\) if and only if the members of
+\(C\) cover \(V\).}
+\exercise{24.6}{}{}{Let \(e\;{:}\;a ↣ b\) be the equaliser of \(u\), \(v\;{:}\;b → c\),
+where \(b\) and \(c\) are \(j\)-sheaves. Show that \(a\) is a
+\(j\)-sheaf.}
+\exercise{24.7}{}{}{Show that 1 is a \(j\)-sheaf for every topology \(j\), and that
+\(b × c\) is a \(j\)-sheaf whenever \(b\) and \(c\) are.}
+\exercise{24.8}{}{}{How many Lawvere--Tierney topologies are there on \(\mathbf{Set}\), and
+how many on \(\mathbf{Set}^{2}\)? Describe the sheaves for each of them.}
+\exercise{24.9}{◆}{}{Show that \(¬ ∘ ¬\) is a topology on every topos.}
+\exercise{24.10}{◆}{}{Show that \(f ⊆ J(f)\), \(J(J(f)) = J(f)\) and
+\(J(f ∩ g) = J(f) ∩ J(g)\), and deduce that \(f ⊆ g\) implies
+\(J(f) ⊆ J(g)\).}
+\exercise{24.11}{◆}{}{Show that for every monic \(f\;{:}\;a ↣ d\), the subobject \(f ∪ {−}f\)
+is \(¬¬\)-dense.}
+\exercise{24.12}{◆}{}{Let \(𝒞\) be the poset \(0 < 1\), with
+\(\operatorname{Cov}(0) = \{\{1_{0}\}\}\) and
+\(\operatorname{Cov}(1) = \{\{1_{1}\}, \{0 → 1\}\}\). Show that this is
+a pretopology, and that a presheaf \(F\) is a sheaf if and only if the
+restriction \(F(1) → F(0)\) is a bijection.}
+\exercise{24.13}{◆}{}{Let \(u\;{:}\;1 → Ω\) be a truth value. Show that
+\(j = {∨} ∘ ⟨1_{Ω}, u ∘ {!}_{Ω}⟩\), that is \(p ↦ p ∨ u\), is a topology
+(the \emph{closed} topology of \(u\)).}
+\exercise{24.14}{◆}{}{Show that a monic \(f\;{:}\;a ↣ d\) is \(¬¬\)-dense if and only if
+\({−}f ≃ 0_{d}\). In \(\mathbf{Set}^{ω}\), show that the subobject \(F\)
+of 1 with \(F_{m} = ∅\) for \(m < 3\) and \(F_{m} = 1\) for \(m ≥ 3\) is
+\(¬¬\)-dense.}
+\exercise{24.15}{★}{}{Show that a dense monic between two \(j\)-sheaves is an isomorphism.}
+
+\hinthead
+
+\hint{24.9}{Two arrows \(Ω → Ω\) are equal when the subobjects of \(Ω\) they
+classify are equal; apply the Heyting identities of
+\xref{it-VI-11.13}{Book VI, Proposition 11.13} in
+\(\operatorname{Sub}(Ω)\) and \(\operatorname{Sub}(Ω × Ω)\).}
+\hint{24.10}{Compute the characters of \(J(f)\), \(J(J(f))\) and \(J(f ∩ g)\), and
+use \xref{it-VII-24.4}{Theorem 24.4}.}
+\hint{24.11}{In a Heyting algebra, \(¬(p ∨ ¬p) = ¬p ∧ ¬¬p = ⊥\).}
+\hint{24.12}{The pullback of \(0 → 1\) along itself is 0, so a single element of
+\(F(0)\) is always a compatible family.}
+\hint{24.13}{Translate each equation into an equation between subobjects of \(Ω\) or
+\(Ω × Ω\), and use the distributive law in \(\operatorname{Sub}(d)\).}
+\hint{24.14}{\({−}{−}f ≃ 1_{d}\) forces \({−}f ≃ {−}{−}{−}f ≃ {−}1_{d}\). For
+\(\mathbf{Set}^{ω}\), compute \({−}F\) as the largest subobject of 1
+disjoint from \(F\).}
+\hint{24.15}{Extend \(1_{a}\) along \(f\); then compare \(f ∘ g\) and \(1_{b}\),
+which both extend \(f\) along \(f\).}

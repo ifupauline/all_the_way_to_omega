@@ -1,0 +1,413 @@
+\gdef\seclabel{Core}\sectionpage{22}{Kan extensions}{after Riehl, sections 6.1--6.3 and 6.5\par\lab{You need} \xref{sec-V-13}{Sections 13} (colimits), \xref{sec-V-16}{16} (presheaves
+as colimits) and \xref{sec-V-18}{18} (comma categories)}
+
+\head{The question}
+
+Restricting a functor along \(K\) is easy; extending it is not, and
+usually no exact extension exists. What is then the best approximation?
+The case we need most is extension along the Yoneda embedding, from
+\(𝒞\) to the presheaves on \(𝒞\).
+
+\head{The idea}
+
+The left Kan extension is the best approximation from the left. To
+define it at \(D\), look at all the ways in which \(D\) is approached by
+objects of \(𝒞\), the maps \(K(C) → D\), and glue the values \(F(C)\)
+together with a colimit. The right Kan extension uses the maps
+\(D → K(C)\) and a limit.
+
+In an ordered set, a map is an inequality, a colimit is a least upper
+bound, and a limit is a greatest lower bound. So one can see both
+extensions in a graph.
+
+\figVtwentytwoSteps
+
+\head{The definition}
+
+Let \(K\;{:}\;𝒞 → 𝒟\) and \(F\;{:}\;𝒞 → ℰ\) be functors, and write
+\(K^{*}\;{:}\;[𝒟, ℰ] → [𝒞, ℰ]\) for \emph{restriction along \(K\)},
+\(G ↦ G ∘ K\).
+
+\nexttarget{it-\bookid-22.1}\statement{Definition 22.1}{Kan extensions}{Riehl 6.1.1}{A \emph{left Kan extension} of \(F\) along \(K\) is a functor
+\(\operatorname{Lan}_{K}F\;{:}\;𝒟 → ℰ\) with a natural transformation
+\(η\;{:}\;F ⇒ (\operatorname{Lan}_{K}F) ∘ K\) such that for every
+functor \(G\;{:}\;𝒟 → ℰ\) and every \(γ\;{:}\;F ⇒ G ∘ K\) there is
+exactly one \(α\;{:}\;\operatorname{Lan}_{K}F ⇒ G\) with
+\(α_{KC} ∘ η_{C} = γ_{C}\) for all \(C\). In other words, composing with
+\(η\) is a bijection, natural in \(G\),
+
+\display{[\mathcal{D}, \mathcal{E}](\mathrm{Lan}_K F, G) \cong [\mathcal{C}, \mathcal{E}](F, G \circ K)}}
+
+\figVtwentytwoDefinition
+
+Dually, a \emph{right Kan extension} is a functor
+\(\operatorname{Ran}_{K}F\;{:}\;𝒟 → ℰ\) with
+\(ε\;{:}\;(\operatorname{Ran}_{K}F) ∘ K ⇒ F\) such that every
+\(δ\;{:}\;G ∘ K ⇒ F\) factors as \(δ_{C} = ε_{C} ∘ α_{KC}\) for exactly
+one \(α\;{:}\;G ⇒ \operatorname{Ran}_{K}F\).
+
+The bijection of \xref{it-V-22.1}{Definition 22.1} is an adjunction in
+disguise: \(\operatorname{Lan}_{K}\) and \(\operatorname{Ran}_{K}\) are
+the two adjoints of restriction (\xref{it-V-22.2}{Proposition 22.2}).
+
+\nexttarget{it-\bookid-22.2}\statement{Proposition 22.2}{}{Riehl 6.1.5}{If \(\operatorname{Lan}_{K}F\) exists for every \(F\), then
+\(\operatorname{Lan}_{K}\) is a functor \([𝒞, ℰ] → [𝒟, ℰ]\), left
+adjoint to \(K^{*}\) (\xref{ex-V-22.11}{exercise 22.11}); dually for
+\(\operatorname{Ran}_{K}\). So, when both exist,
+
+\display{\mathrm{Lan}_K \;\dashv\; K^* \;\dashv\; \mathrm{Ran}_K}}
+
+For families of sets they are exactly \(Σ_{f}\) and \(Π_{f}\) of
+\xref{sec-V-18}{section 18} (\xref{ex-V-22.8}{exercise 22.8}).
+
+\head{How to compute it}
+
+\(K ↓ D\) is the category of all approaches to \(D\). To compute the
+left Kan extension at \(D\), put \(F(C)\) in the place of each approach,
+and take the colimit.
+
+\note{\textbf{Recall.} From \xref{sec-V-18}{section 18}: the objects of
+\(K ↓ D\) are the pairs \((C, f)\) with \(f\;{:}\;K(C) → D\), and its
+maps \((C, f) → (C^{\prime}, f^{\prime})\) are the maps
+\(h\;{:}\;C → C^{\prime}\) with \(f^{\prime} ∘ K(h) = f\).}
+
+\figVtwentytwoGlue
+
+\nexttarget{it-\bookid-22.3}\statement{Theorem 22.3}{The colimit formula}{Riehl 6.2.1 and 6.2.9}{Suppose that for every object \(D\) of \(𝒟\) the diagram \(K ↓ D → ℰ\),
+\((C, f) ↦ F(C)\), has a colimit. Then
+
+\display{(\mathrm{Lan}_K F)(D) = \operatorname*{colim}_{(C, f) \in K \downarrow D}\, F(C)}
+
+is a left Kan extension of \(F\) along \(K\), with \(η_{C}\) the
+coprojection at \((C, 1_{KC})\). Dually,
+\((\operatorname{Ran}_{K}F)(D)\) is the limit of the \(F(C)\) over
+\(D ↓ K\), whose objects are the pairs \((C, f)\) with
+\(f\;{:}\;D → K(C)\).}
+
+In particular, if \(𝒞\) is small, \(𝒟\) is locally small and \(ℰ\) has
+all small colimits (or limits), then \(\operatorname{Lan}_{K}F\) (or
+\(\operatorname{Ran}_{K}F\)) exists for every \(F\). Kan extensions
+given by these formulas are called \emph{pointwise}.
+
+\head{Proof, step by step: the colimit formula (Theorem 22.3)}
+
+For each \(D\) choose a colimit \(L(D)\) of the diagram
+\((C, f) ↦ F(C)\) over \(K ↓ D\), with coprojections
+\(c_{D}(C, f)\;{:}\;F(C) → L(D)\).
+
+\begin{steps}
+\step{\(L\) is a functor.}{The universal property of the colimit \(L(D)\).}{A map \(g\;{:}\;D → D^{\prime}\) sends objects \((C, f)\) of \(K ↓ D\)
+to objects \((C, g ∘ f)\) of \(K ↓ D^{\prime}\), and maps to the same
+maps, so the \(c_{D^{\prime}}(C, g ∘ f)\) form a cocone over \(K ↓ D\).
+Let \(L(g)\) be the unique map with
+\(L(g) ∘ c_{D}(C, f) = c_{D^{\prime}}(C, g ∘ f)\). Uniqueness gives
+\(L(g^{\prime} ∘ g) = L(g^{\prime}) ∘ L(g)\) and \(L(1) = 1\).}
+\step{The transformation \(η\).}{The first claim is step 1 with \(g = f\); in the naturality, the middle
+equality holds because \(u\) is a map \((C, K(u)) → (C^{\prime}, 1)\) of
+\(K ↓ K(C^{\prime})\).}{Put \(η_{C} = c_{KC}(C, 1_{KC})\). Then \(c_{D}(C, f) = L(f) ∘ η_{C}\)
+for every \((C, f)\), and \(η\) is natural: for
+\(u\;{:}\;C → C^{\prime}\),
+
+\display{\begin{aligned} L(K(u)) \circ \eta_C &= c_{KC'}(C, K(u)) \\ &= c_{KC'}(C', 1) \circ F(u) = \eta_{C'} \circ F(u). \end{aligned}}}
+\step{Existence of \(α\), the key step.}{Naturality of \(γ\), then \(f^{\prime} ∘ K(h) = f\).}{Let \(γ\;{:}\;F ⇒ G ∘ K\). For each \(D\), the maps
+\(G(f) ∘ γ_{C}\;{:}\;F(C) → G(D)\) form a cocone over \(K ↓ D\): for
+\(h\;{:}\;(C, f) → (C^{\prime}, f^{\prime})\),
+
+\display{G(f') \circ \gamma_{C'} \circ F(h) = G(f') \circ G(K(h)) \circ \gamma_C = G(f) \circ \gamma_C.}
+
+So there is exactly one \(α_{D}\;{:}\;L(D) → G(D)\) with
+\(α_{D} ∘ c_{D}(C, f) = G(f) ∘ γ_{C}\), and with
+\((C, f) = (C, 1_{KC})\) this says \(α_{KC} ∘ η_{C} = γ_{C}\).
+
+\figVtwentytwoAlpha}
+\step{\(α\) is natural.}{Maps out of a colimit are determined by their composites with the
+coprojections.}{For \(g\;{:}\;D → D^{\prime}\), both \(G(g) ∘ α_{D}\) and
+\(α_{D^{\prime}} ∘ L(g)\), composed with \(c_{D}(C, f)\), give
+\(G(g ∘ f) ∘ γ_{C}\), so they are equal.}
+\step{\(α\) is unique.}{The uniqueness in step 3.}{If \(α^{\prime}\) also satisfies \(α_{KC}^{\prime} ∘ η_{C} = γ_{C}\),
+then by step 2 and naturality of \(α^{\prime}\),
+
+\display{\begin{aligned} \alpha'_D \circ c_D(C, f) &= \alpha'_D \circ L(f) \circ \eta_C \\ &= G(f) \circ \alpha'_{KC} \circ \eta_C = G(f) \circ \gamma_C, \end{aligned}}
+
+so \(α_{D}^{\prime} = α_{D}\). ∎}
+\end{steps}
+
+\nexttarget{it-\bookid-22.4}\statement{Proposition 22.4}{}{Riehl 6.2.16}{If \(K\) is full and faithful, then the \(η\) of
+\xref{it-V-22.3}{Theorem 22.3} is a natural isomorphism, so the
+pointwise \(\operatorname{Lan}_{K}F\) really extends \(F\):
+\((\operatorname{Lan}_{K}F) ∘ K ≅ F\) (\xref{ex-V-22.3}{exercise 22.3}).
+Dually for \(\operatorname{Ran}_{K}\).}
+
+In the graph above, this is why both extensions pass through the given
+points.
+
+\head{Example: free and cofree \(G\)-sets}
+
+Let \(G\) be a group, seen as a category with one object \(⋆\), so that
+\([G, \mathbf{Set}]\) is the category of left \(G\)-sets, and let
+\(K\;{:}\;\mathbf{1} → G\) be the unique functor, from the category with
+one object \(•\) and one map. Restriction along \(K\) forgets the
+action, and a functor \(\mathbf{1} → \mathbf{Set}\) is a set \(X\).
+
+\emph{Left Kan extension.} The objects of \(K ↓ ⋆\) are the maps
+\(K(•) = ⋆ → ⋆\), that is the elements \(g ∈ G\), and its only maps are
+identities, because \(\mathbf{1}\) has only the identity: \(K ↓ ⋆\) is
+the discrete category \(G\). So \((\operatorname{Lan}_{K}X)(⋆)\) is the
+sum of copies of \(X\) indexed by \(G\), that is \(G × X\).
+
+By step 1 of the walkthrough, an element \(k ∈ G\) sends the object
+\(g\) to \(k ∘ g\), so \(k\) acts by \(k \cdot (g, x) = (kg, x)\). This
+is the free \(G\)-set on \(X\), and \({\operatorname{Lan}_{K}} ⊣ K^{*}\)
+says that \(G\)-maps \(G × X → Y\) are the same as functions \(X → Y\).
+
+\figVtwentytwoFree
+
+\emph{Right Kan extension.} \(⋆ ↓ K\) is again the discrete category
+\(G\), so \((\operatorname{Ran}_{K}X)(⋆)\) is the product of copies of
+\(X\) indexed by \(G\), the set of functions \(φ\;{:}\;G → X\). Here
+\(k\) sends the object \(g\) to \(g ∘ k\), and \(k\) acts by
+\((k · φ)(g) = φ(gk)\).
+
+This is the cofree \(G\)-set on \(X\), and
+\(K^{*} ⊣ \operatorname{Ran}_{K}\) says that \(G\)-maps
+\(Y → \operatorname{Ran}_{K}X\) are the same as functions \(Y → X\).
+\xref{ex-V-21.14}{Exercise 21.14} met this adjoint already.
+
+\head{All concepts are Kan extensions}
+
+Mac Lane titled a section ``All concepts are Kan extensions'' (Mac Lane,
+§X.7), and \xref{it-V-22.5}{Proposition 22.5} shows why: a colimit is a
+left Kan extension along the functor to \(\mathbf{1}\), a limit a right
+one, and adjoints are Kan extensions of identities; the Yoneda lemma can
+be written in the same way (Riehl, section 6.5).
+
+\nexttarget{it-\bookid-22.5}\statement{Proposition 22.5}{All concepts are Kan extensions}{Riehl 6.5.1 and 6.5.3}{(i) For the unique functor \({!}\;{:}\;𝒞 → \mathbf{1}\), a left Kan
+extension of \(F\) along ! is the same thing as a colimit of \(F\), and
+a right Kan extension the same thing as a limit of \(F\).
+
+(ii) If \(L\;{:}\;𝒞 → 𝒟\) is left adjoint to \(R\;{:}\;𝒟 → 𝒞\), with
+unit \(η\) and counit \(ε\), then \((R, η)\) is a left Kan extension of
+\(1_{𝒞}\) along \(L\), and \((L, ε)\) is a right Kan extension of
+\(1_{𝒟}\) along \(R\).}
+
+\figVtwentytwoConcepts
+
+\head{Extension along the Yoneda embedding}
+
+The most important case for this book is extension along the Yoneda
+embedding, \xref{it-V-22.6}{Theorem 22.6} below.
+
+Every presheaf is a colimit of representables
+(\xref{it-V-16.9}{Theorem 16.9}), so a colimit-preserving functor out of
+presheaves is determined, up to isomorphism, by its restriction to the
+representables, and any functor \(𝒞 → ℰ\) can be used as this
+restriction if \(𝒞\) is small and \(ℰ\) is locally small with all small
+colimits (\xref{it-V-22.6}{Theorem 22.6}).
+
+\figVtwentytwoYoneda
+
+\nexttarget{it-\bookid-22.6}\statement{Theorem 22.6}{Extension along the Yoneda embedding}{}{Let \(𝒞\) be small, \(ℰ\) locally small with all small colimits, and
+\(F\;{:}\;𝒞 → ℰ\). For a presheaf \(X\) on \(𝒞\) and an object \(E\) of
+\(ℰ\) put
+
+\display{L_F(X) = \operatorname*{colim}_{(A, x) \in E(X)}\, F(A), \qquad N_F(E) = \mathcal{E}(F(-), E)}
+
+where the colimit is over the category of elements of \(X\), and
+\(N_{F}(E)\) acts on \(f\;{:}\;A^{\prime} → A\) by \(φ ↦ φ ∘ F(f)\).
+Then (Riehl 6.5.12):
+
+\nopagebreak
+
+(i) \(L_{F}\) is the left Kan extension of \(F\) along \(H_{•}\), and
+\(L_{F}(H_{A}) ≅ F(A)\);
+
+(ii) \(L_{F} ⊣ N_{F}\);
+
+(iii) every colimit-preserving functor
+\(M\;{:}\;[𝒞^{\mathrm{op}}, \mathbf{Set}] → ℰ\) is isomorphic to
+\(L_{F^{\prime}}\) for \(F^{\prime} = M ∘ H_{•}\).
+
+So, up to isomorphism, functors \(𝒞 → ℰ\) and colimit-preserving
+functors \([𝒞^{\mathrm{op}}, \mathbf{Set}] → ℰ\) are the same thing.}
+
+\head{Proof of Theorem 22.6, step by step}
+
+\begin{steps}
+\step{(i) \(L_{F}\) is a Kan extension.}{}{By \xref{it-V-18.3}{Proposition 18.3}, \(H_{•} ↓ X\) is isomorphic to
+\(E(X)\), compatibly with the projections to \(𝒞\), so \(L_{F}\) is the
+pointwise left Kan extension of \xref{it-V-22.3}{Theorem 22.3}. The
+Yoneda embedding is full and faithful
+(\xref{it-V-11.3}{Corollary 11.3}), so \(L_{F}(H_{A}) ≅ F(A)\) by
+\xref{it-V-22.4}{Proposition 22.4}.}
+\step{(ii) Maps into \(N_{F}(E)\) are families of maps.}{}{A natural transformation \(τ\;{:}\;X ⇒ N_{F}(E)\) has components
+\(τ_{A}\) sending each \(x ∈ X(A)\) to a map
+\(τ_{A}(x)\;{:}\;F(A) → E\), and naturality at
+\(f\;{:}\;A^{\prime} → A\) says
+\(τ_{A^{\prime}}(X(f)(x)) = τ_{A}(x) ∘ F(f)\).}
+\step{(ii) The families are cocones.}{}{A map \((A^{\prime}, x^{\prime}) → (A, x)\) of \(E(X)\) is an \(f\) with
+\(X(f)(x) = x^{\prime}\), so this is exactly the condition for the maps
+\(τ_{A}(x)\) to form a cocone on \((A, x) ↦ F(A)\) with vertex \(E\).
+
+\figVtwentytwoCocone}
+\step{(ii) The adjunction.}{}{Cocones with vertex \(E\) are the same as maps \(L_{F}(X) → E\). So
+\([𝒞^{\mathrm{op}}, \mathbf{Set}](X, N_{F}(E)) ≅ ℰ(L_{F}(X), E)\), and
+since both sides change by composition when \(X\) or \(E\) changes, the
+bijection is natural.}
+\step{(iii) There are no others.}{}{By the density theorem (\xref{it-V-16.9}{Theorem 16.9}), \(X\) is the
+colimit of the \(H_{A}\) over \(E(X)\). \(M\) preserves this colimit, so
+\(M(X) ≅ \operatorname{colim}M(H_{A}) = L_{F^{\prime}}(X)\). These
+isomorphisms are natural in \(X\); we omit this check. ∎}
+\end{steps}
+
+\begin{mistakes}
+\mistake{Expecting \((\operatorname{Lan}_{K}F) ∘ K = F\).}{\(η\;{:}\;F ⇒ (\operatorname{Lan}_{K}F) ∘ K\) is only a natural
+transformation; it is an isomorphism when \(K\) is full and faithful and
+the extension is pointwise (\xref{it-V-22.4}{Proposition 22.4}), but not
+in general (\xref{ex-V-22.7}{exercise 22.7}).}
+\mistake{Using the wrong comma category.}{\((\operatorname{Lan}_{K}F)(D)\) is a colimit over the maps
+\(K(C) → D\), that is over \(K ↓ D\); \((\operatorname{Ran}_{K}F)(D)\)
+is a limit over the maps \(D → K(C)\), that is over \(D ↓ K\).}
+\mistake{Thinking that \(L_{F}\) preserves limits because it is defined by a
+universal property.}{\(L_{F}\) is a left adjoint, so it preserves colimits; it preserves
+finite limits only for special \(F\), the flat functors of Book VIII.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Book VIII writes \(L_{F}(X)\) as a \emph{tensor product} \(X ⊗_{𝒞} F\),
+and the adjunction of \xref{it-V-22.6}{Theorem 22.6} is its
+\emph{Hom–tensor adjunction}.
+
+For a topos \(ℰ\) with all small colimits, Book VIII shows that
+geometric morphisms from \(ℰ\) to the presheaf topos
+\([𝒞^{\mathrm{op}}, \mathbf{Set}]\) correspond to the functors
+\(F\;{:}\;𝒞 → ℰ\) for which \(L_{F}\) preserves finite limits, the
+\emph{flat} functors; with \(ℰ = \mathbf{Set}\), the points of a
+presheaf topos are the flat functors \(𝒞 → \mathbf{Set}\).
+
+A functor \(φ\;{:}\;𝒞 → 𝒟\) gives restriction of presheaves along \(φ\),
+whose left and right adjoints are left and right Kan extension
+(\xref{it-V-22.2}{Proposition 22.2}): Book VIII calls this an
+\emph{essential} geometric morphism.
+
+\figVtwentytwoEssential
+
+Finally, \xref{it-V-22.6}{Theorem 22.6} for the functor \(U ↦ (U ⊆ X)\)
+gives an adjunction between presheaves on \(X\) and spaces over \(X\)
+(\xref{ex-V-22.12}{exercise 22.12}), which Book VIII restricts to an
+equivalence between sheaves and local homeomorphisms
+(\xref{sec-IV-12}{Book IV, section 12}).
+
+\takeaway{A Kan extension is the best extension of one functor along another,
+computed pointwise by a colimit over \(K ↓ D\) (left) or a limit over
+\(D ↓ K\) (right) whenever these exist.
+
+Along the Yoneda embedding of a small \(𝒞\), and if \(ℰ\) is locally
+small and has all small colimits, it turns any functor \(F\;{:}\;𝒞 → ℰ\)
+into a colimit-preserving functor on presheaves, with right adjoint
+\(E ↦ ℰ(F({−}), E)\).}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-22.4}{22.4},
+\xref{ex-\bookid-22.5}{22.5}, \xref{ex-\bookid-22.7}{22.7},
+\xref{ex-\bookid-22.10}{22.10}, \xref{ex-\bookid-22.12}{22.12}.
+
+\exercise{22.1}{}{}{Show that \((F, 1_{F})\) is a left Kan extension of \(F\) along the
+identity functor of \(𝒞\).}
+\exercise{22.2}{}{cf. Riehl 6.5.1}{Let \({!}\;{:}\;𝒞 → \mathbf{1}\). Show that a left Kan extension of
+\(F\) along ! is the same as a colimit of \(F\).}
+\exercise{22.3}{}{}{Prove \xref{it-V-22.4}{Proposition 22.4}.}
+\exercise{22.4}{}{}{Let \(\mathbf{2}\) be the category with objects 0 and 1 and one map
+\(0 → 1\) besides the identities, and \(K\) the inclusion into
+\(\mathbf{2}\) of the discrete category on \(\{0, 1\}\). For
+\(F = (X_{0}, X_{1})\), compute \(\operatorname{Lan}_{K}F\) and
+\(\operatorname{Ran}_{K}F\).}
+\exercise{22.5}{}{}{Let \(𝒞 = \mathbf{1}\) and let \(F\;{:}\;\mathbf{1} → ℰ\) pick out an
+object \(E_{0}\). Show that
+\([\mathbf{1}^{\mathrm{op}}, \mathbf{Set}] ≅ \mathbf{Set}\), that
+\(L_{F}(S)\) is the sum of copies of \(E_{0}\) indexed by \(S\), and
+that \(N_{F}(E) = ℰ(E_{0}, E)\). Check the adjunction \(L_{F} ⊣ N_{F}\)
+directly.}
+\exercise{22.6}{}{}{Show that \(L_{F}\) preserves colimits, and that \(L_{F}(1)\), for the
+terminal presheaf 1, is the colimit of \(F\).}
+\exercise{22.7}{}{}{Let \(K\) be the functor from the discrete category on \(\{0, 1\}\) to
+\(\mathbf{1}\), and \(F = (X_{0}, X_{1})\) with \(X_{0} = 1\) and
+\(X_{1} = ∅\). Compute \(\operatorname{Lan}_{K}F\) and show that
+\((\operatorname{Lan}_{K}F) ∘ K\) is not isomorphic to \(F\).}
+\exercise{22.8}{◆}{}{Let \(f\;{:}\;A → B\) be a function, seen as a functor between discrete
+categories. Using \([B, \mathbf{Set}] ≃ \mathbf{Set}/B\)
+(\xref{ex-V-18.5}{exercise 18.5}), show that restriction along \(f\)
+corresponds to \(f^{*}\), and that \(\operatorname{Lan}_{f}\) and
+\(\operatorname{Ran}_{f}\) correspond to \(Σ_{f}\) and \(Π_{f}\).}
+\exercise{22.9}{◆}{cf. Riehl 6.5.3}{Prove the first half of \xref{it-V-22.5}{Proposition 22.5} (ii): if
+\(L ⊣ R\) with unit \(η\) and counit \(ε\), then \((R, η)\) is a left
+Kan extension of \(1_{𝒞}\) along \(L\).}
+\exercise{22.10}{◆}{}{Let \(K\;{:}\;ℤ → ℝ\) be the inclusion of ordered sets. Compute
+\(\operatorname{Lan}_{K}1_{ℤ}\) and \(\operatorname{Ran}_{K}1_{ℤ}\), as
+functors \(ℝ → ℤ\), and compare with \xref{ex-V-4.6}{exercise 4.6} and
+\xref{it-V-22.5}{Proposition 22.5} (ii).}
+\exercise{22.11}{◆}{}{Prove \xref{it-V-22.2}{Proposition 22.2} using
+\xref{it-V-6.2}{Theorem 6.2}: show that \((\operatorname{Lan}_{K}F, η)\)
+is an initial object of the comma category \((F ⇒ K^{*})\).}
+\exercise{22.12}{◆}{cf. Riehl, 6.5, ex. 6.5.iv}{Let \(X\) be a space and \(F\;{:}\;𝒪(X) → \mathbf{Top}/X\) send an open
+set \(U\) to its inclusion \(U → X\). Describe \(N_{F}(E, p)\) for a
+space \(p\;{:}\;E → X\) over \(X\).}
+\exercise{22.13}{◆}{}{Let \(M\;{:}\;[𝒞^{\mathrm{op}}, \mathbf{Set}] → ℰ\) have a right adjoint
+\(R\). Show that \(R ≅ N_{F^{\prime}}\) for \(F^{\prime} = M ∘ H_{•}\).}
+\exercise{22.14}{★}{cf. Riehl 6.1.6}{Let \(H\) be a subgroup of a group \(G\) and \(i\;{:}\;H → G\) the
+inclusion, as a functor between one-object categories. For a left
+\(H\)-set \(X\), use \xref{it-V-22.3}{Theorem 22.3} to show that
+\((\operatorname{Lan}_{i}X)(⋆)\) is the set of pairs \((g, x) ∈ G × X\)
+modulo \((gh, x) ∼ (g, h · x)\) for \(h ∈ H\), with \(G\) acting by
+\(k \cdot [g, x] = [kg, x]\).}
+\exercise{22.15}{★}{cf. Riehl 6.3.2}{Show that left adjoints preserve left Kan extensions: if
+\((\operatorname{Lan}_{K}F, η)\) is a left Kan extension of
+\(F\;{:}\;𝒞 → ℰ\) along \(K\), and \(M\;{:}\;ℰ → ℱ\) has a right adjoint
+\(R\), then \((M ∘ \operatorname{Lan}_{K}F, Mη)\) is a left Kan
+extension of \(M ∘ F\) along \(K\).}
+
+\hinthead
+
+\hint{22.8}{In the comma category \(f ↓ b\) there are no maps except identities.}
+\hint{22.9}{Given \(γ\;{:}\;1_{𝒞} ⇒ H ∘ L\), try \(α_{D} = H(ε_{D}) ∘ γ_{RD}\).}
+\hint{22.10}{In an ordered set a colimit is a least upper bound, and \(K ↓ x\) is the
+set of integers \(n ≤ x\).}
+\hint{22.11}{An object of \((F ⇒ K^{*})\) is a pair \((G, γ)\) with
+\(γ\;{:}\;F ⇒ G ∘ K\).}
+\hint{22.12}{A map over \(X\) from the inclusion of \(U\) to \(p\) is a continuous
+\(s\;{:}\;U → E\) with \(p ∘ s\) the inclusion.}
+\hint{22.13}{Compute \(R(E)\) at \(A\) with the Yoneda lemma.}
+\hint{22.14}{The objects of \(i ↓ ⋆\) are the elements \(g ∈ G\), and \(h ∈ H\) is a
+map from \(gh\) to \(g\).}
+\hint{22.15}{Composing with \(M\) and with \(R\) gives an adjunction between
+\([𝒟, ℰ]\) and \([𝒟, ℱ]\); transpose before and after using the Kan
+property.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  Composing is left adjoint to pulling back
+  (\xref{it-V-18.5}{Theorem 18.5}), and the exponential of a slice is
+  \(Π_{a}\,a^{*}\) (\xref{it-V-18.9}{Proposition 18.9}).
+\item
+  Two elements of a filtered colimit of sets are equal when they become
+  equal at a later stage (\xref{it-V-19.3}{Proposition 19.3}), and
+  filtered colimits commute with binary products and equalisers in
+  \(\mathbf{Set}\) (\xref{it-V-19.4}{Theorem 19.4}).
+\item
+  The free algebra functor is left adjoint to the forgetful functor
+  (\xref{it-V-20.8}{Proposition 20.8}), and the algebras of the
+  power-set monad are the complete lattices
+  (\xref{it-V-20.7}{Proposition 20.7}).
+\item
+  Every algebra \((A, a)\) is the split coequaliser of \(T(a)\) and
+  \(μ_{A}\) (step 2 of the walkthrough of \xref{sec-V-21}{section 21}),
+  and \(U^{T}\) creates limits (\xref{it-V-21.11}{Proposition 21.11}).
+\item
+  The colimit formula for left Kan extensions
+  (\xref{it-V-22.3}{Theorem 22.3}), and the adjunction \(L_{F} ⊣ N_{F}\)
+  (\xref{it-V-22.6}{Theorem 22.6}).
+\end{enumerate}}

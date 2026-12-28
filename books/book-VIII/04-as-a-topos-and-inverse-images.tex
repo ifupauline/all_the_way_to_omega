@@ -1,0 +1,471 @@
+\gdef\bmplain{4 – Sh(X) as a topos, and inverse images}\gdef\seclabel{When needed}\sectionpage{4}{$\operatorname{Sh}(X)$ as a topos, and inverse images}{after Mac Lane and Moerdijk, §II.7--9\par\lab{You need} \xref{sec-VIII-1}{Sections 1} (exponentials and \(Ω\) of presheaves),
+\xref{sec-VIII-2}{2} (subsheaves) and \xref{sec-VIII-3}{3} (étale
+spaces, stalks, the associated sheaf);
+\xref{sec-VII-28}{Book VII, section 28} (geometric morphisms and points)\par\lab{When needed:} for inverse images of sheaves on spaces, before
+\xref{sec-VIII-15}{section 15}.}
+
+\head{The question}
+
+This section proves two facts that Book VII only stated. First,
+\(\operatorname{Sh}(X)\) is a topos whose truth values are the open sets
+(\xref{it-VII-4.10}{Book VII, Theorems 4.10} and
+\xref{it-VII-23.7}{23.7}). Second, a continuous map \(f\) gives adjoint
+functors \(f^{*} ⊣ f_{*}\) between sheaves, with \(f^{*}\) left exact
+(\xref{sec-VII-28}{Book VII, section 28}).
+
+\head{The idea}
+
+The proof that \(\operatorname{Sh}(X)\) is a topos shows where each part
+comes from. The sheaf condition is a condition about arrows \emph{into}
+\(F\). So limits and exponentials of sheaves, which are described by
+arrows into them, are computed as for presheaves. Colimits are described
+by arrows \emph{out}, and the presheaf colimit must be repaired by
+\(a\).
+
+The truth value changes in a way that is easy to remember. For a
+presheaf, the truth value of ``\(x\) is in \(S\)'' is the sieve of all
+open sets on which it is true. For a sheaf, truth on each member of a
+cover is truth on the union, so this sieve is principal, and one open
+set says everything: the place where \(x\) is in \(S\).
+
+\figVIIIfourTruth
+
+A continuous map moves sheaves in both directions. Pushing forward uses
+the functorial picture: a section of \(f_{*}F\) over \(V\) is a section
+of \(F\) over \(f^{-1}(V)\). Pulling back uses the geometric picture:
+attach to \(x\) the stalk at \(f(x)\). The two are adjoint, and the
+pulled-back stalks explain why \(f^{*}\) preserves finite limits and all
+colimits.
+
+\figVIIIfourPushPull
+
+\head{Exponentials}
+
+\nexttarget{it-\bookid-4.1}\statement{Proposition 4.1}{Exponentials}{Mac Lane and Moerdijk, Proposition II.8.1}{Let \(P\) be a presheaf and \(F\) a sheaf on \(X\). The exponential
+\(F^{P}\) of presheaves (\xref{it-VIII-1.5}{Theorem 1.5}) is a sheaf.
+Its value at \(U\) is the set of arrows \(P|U → F|U\) of presheaves on
+\(U\). If \(P\) is a sheaf too, \(F^{P}\) is the exponential in
+\(\operatorname{Sh}(X)\).}
+
+\emph{Proof.} The set \((y(U) × P)(V)\) is \(P(V)\) if \(V ⊆ U\), and
+empty otherwise. So an element of the exponential over \(U\) is a family
+of functions \(α_{V}\;{:}\;P(V) → F(V)\), for \(V ⊆ U\), compatible with
+restriction. Restricting to \(U^{\prime} ⊆ U\) forgets the \(V\) not
+contained in \(U^{\prime}\).
+
+Let \((U_{i})\) cover \(U\), and let \(α_{i}\;{:}\;P|U_{i} → F|U_{i}\)
+be a compatible family: \(α_{i}\) and \(α_{j}\) agree on open subsets of
+\(U_{i} ∩ U_{j}\). Let \(V ⊆ U\) and \(p ∈ P(V)\). The elements
+\(α_{i}(p|V ∩ U_{i}) ∈ F(V ∩ U_{i})\) agree on the overlaps, so they
+glue to exactly one element \(α_{V}(p) ∈ F(V)\):
+
+\nopagebreak
+
+\figVIIIfourGlueArrow
+
+By uniqueness of gluing, \(α\) is compatible with restriction. It
+restricts to each \(α_{i}\), and it is the only arrow that does.
+
+Products of sheaves are products of presheaves
+(\xref{it-VIII-2.6}{Proposition 2.6}), and \(\operatorname{Sh}(X)\) is a
+full subcategory. So the universal property of \(F^{P}\) in
+\(\operatorname{PSh}(X)\) gives the one in \(\operatorname{Sh}(X)\). ∎
+
+\Needspace{16\baselineskip}
+
+\head{Truth values are open sets}
+
+\nexttarget{it-\bookid-4.2}\statement{Theorem 4.2}{Truth values}{Mac Lane and Moerdijk, Theorem II.8.2}{Let \(Ω(U)\) be the set of open subsets of \(U\), with restriction
+\(W ↦ W ∩ V\) for \(V ⊆ U\), and let \({\operatorname{true}_{U}} = U\).
+Then \(Ω\) is a sheaf, and true : \(1 → Ω\) is a subobject classifier of
+\(\operatorname{Sh}(X)\). The character of a subsheaf \(S ⊆ F\) sends
+\(x ∈ F(U)\) to
+
+\display{\chi_U(x) = \text{the largest open } W \subseteq U \text{ with } x|W \in S(W)}}
+
+\figVIIIfourClassifier
+
+The walkthrough below proves this.
+
+\head{Proof, step by step: open sets classify subsheaves (Theorem 4.2)}
+
+Let \(S ⊆ F\) be a subsheaf. Every subobject of \(F\) is one, by
+\xref{it-VIII-2.7}{Corollary 2.7}.
+
+\begin{steps}
+\step{\(Ω\) is a sheaf.}{\xref{it-VII-23.6}{Book VII, Proposition 23.6}.}{Compatible open sets \(W_{i} ⊆ U_{i}\) glue to their union.}
+\step{\(χ_{U}(x)\) exists.}{Membership in a subsheaf is local (\xref{it-VIII-2.2}{Proposition 2.2}).}{Let \(W\) be the union of all open \(V ⊆ U\) with \(x|V ∈ S(V)\). Then
+\(x|W ∈ S(W)\), so \(W\) is the largest such set.}
+\step{A formula for all smaller sets.}{``If'' is the definition of \(W\), and ``only if'' holds because \(S\)
+is closed under restriction.}{For \(V ⊆ U\) open, \(V ⊆ χ_{U}(x)\) if and only if \(x|V ∈ S(V)\).}
+\step{\(χ\) is natural.}{Use step 3 for \(U^{\prime}\) and for \(U\); an open set is determined
+by the open sets it contains.}{For \(U^{\prime} ⊆ U\) and \(V ⊆ U^{\prime}\):
+\(V ⊆ χ_{U^{\prime}}(x|U^{\prime})\) iff \(x|V ∈ S(V)\) iff
+\(V ⊆ χ_{U}(x)\) iff \(V ⊆ χ_{U}(x) ∩ U^{\prime}\). So
+\(χ_{U^{\prime}}(x|U^{\prime}) = χ_{U}(x) ∩ U^{\prime}\).}
+\step{\(S\) is the pullback of true along \(χ\).}{Put \(V = U\) in step 3. Pullbacks of sheaves are pointwise.}{\(χ_{U}(x) = U\) if and only if \(x ∈ S(U)\).}
+\step{Uniqueness.}{The second equivalence is the naturality of \(ψ\).}{Let \(ψ\;{:}\;F → Ω\) also pull true back to \(S\), so that
+\(ψ_{V}(y) = V\) iff \(y ∈ S(V)\). For \(V ⊆ U\), \(V ⊆ ψ_{U}(x)\) iff
+\(ψ_{U}(x) ∩ V = V\) iff \(ψ_{V}(x|V) = V\) iff \(x|V ∈ S(V)\) iff
+\(V ⊆ χ_{U}(x)\). So \(ψ_{U}(x) = χ_{U}(x)\). ∎}
+\end{steps}
+
+\head{Colimits, and the topos of sheaves}
+
+\nexttarget{it-\bookid-4.3}\statement{Proposition 4.3}{Colimits of sheaves}{Mac Lane and Moerdijk, §II.8}{\(\operatorname{Sh}(X)\) has all small colimits. The colimit of a
+diagram of sheaves is \(a(Q)\), where \(Q\) is its pointwise colimit in
+\(\operatorname{PSh}(X)\) and \(a\) is the associated sheaf functor
+(\xref{it-VIII-3.8}{Theorem 3.8}).}
+
+\emph{Proof.} For a sheaf \(G\),
+\(\operatorname{Hom}(a(Q), G) ≅ \operatorname{Hom}(Q, G)\) by
+\xref{it-VIII-3.8}{Theorem 3.8}. The right side is the set of cocones
+with vertex \(G\) on the diagram, in \(\operatorname{PSh}(X)\), and
+hence in the full subcategory \(\operatorname{Sh}(X)\). ∎
+
+\nexttarget{it-\bookid-4.4}\statement{Theorem 4.4}{}{Mac Lane and Moerdijk, §II.8}{For every space \(X\), \(\operatorname{Sh}(X)\) is a topos, with all
+small limits and colimits. So is the equivalent category
+\(\mathbf{Et}(X)\).}
+
+\emph{Proof.} Limits are \xref{it-VIII-2.6}{Proposition 2.6}, colimits
+\xref{it-VIII-4.3}{Proposition 4.3}, exponentials
+\xref{it-VIII-4.1}{Proposition 4.1} and the subobject classifier
+\xref{it-VIII-4.2}{Theorem 4.2}. These properties pass along an
+equivalence (\xref{it-VIII-3.7}{Corollary 3.7}). ∎
+
+\head{Pulling a sheaf back along a map}
+
+\nexttarget{it-\bookid-4.5}\statement{Definition 4.5}{Inverse image}{Mac Lane and Moerdijk, §II.9}{Let \(f\;{:}\;X → Y\) be continuous and \(G\) a sheaf on \(Y\). The
+pullback \(X ×_{Y} Λ(G) → X\) of the étale space of \(G\) along \(f\) is
+étale (\xref{ex-VII-28.9}{Book VII, exercise 28.9}). The \emph{inverse
+image} \(f^{*}G\) is its sheaf of sections.}
+
+So an element of \((f^{*}G)(U)\) is a continuous map
+\(t\;{:}\;U → Λ(G)\) with \(p ∘ t = f|U\), a \emph{lift} of \(f|U\).
+
+\figVIIIfourPullback
+
+The fibre of the pullback over \(x\) is the fibre of \(Λ(G)\) over
+\(f(x)\):
+
+\nopagebreak
+
+\display{(f^{*}G)_x \cong G_{f(x)}, \qquad \text{naturally in } G}
+
+Each \(s ∈ G(V)\) gives the element \(t_{s} = \dot{s} ∘ f\) of
+\((f^{*}G)(f^{-1}(V))\), whose germ at \(x\) corresponds to the germ of
+\(s\) at \(f(x)\).
+
+\nexttarget{it-\bookid-4.6}\statement{Proposition 4.6}{Inverse images are left exact}{Mac Lane and Moerdijk, Proposition II.9.3}{\(f^{*}\;{:}\;\operatorname{Sh}(Y) → \operatorname{Sh}(X)\) preserves
+finite limits.}
+
+\emph{Proof.} Let \(L\) be the limit of a finite diagram of sheaves
+\(G_{k}\) on \(Y\). Let \(c\) be the canonical arrow from \(f^{*}L\) to
+the limit of the \(f^{*}G_{k}\). Stalks preserve finite limits
+(\xref{it-VIII-3.8}{Theorem 3.8} (c), proof). So on the stalk at \(x\),
+up to the bijections of \xref{it-VIII-4.5}{Definition 4.5}, \(c_{x}\) is
+the bijection from \(L_{y}\) to the limit of the \((G_{k})_{y}\), for
+\(y = f(x)\). An arrow of sheaves that is bijective on all stalks is an
+isomorphism (\xref{ex-VII-28.11}{Book VII, exercise 28.11}). ∎
+
+\head{Algebra in a topos of sheaves}
+
+In geometry most sheaves carry algebra: functions can be added and
+multiplied.
+
+\nexttarget{it-\bookid-4.7}\statement{Definition 4.7}{Group objects and sheaves of groups}{Mac Lane and Moerdijk, §II.7}{Let \(ℰ\) be a category with finite products. An \emph{abelian group
+object} in \(ℰ\) is an object \(A\) with arrows \(+ \;{:}\;A × A → A\),
+\({−}\;{:}\;A → A\) and 0 : \(1 → A\) that satisfy the laws of an
+abelian group, written as commutative diagrams. For example, the law
+\(x + ({−}x) = 0\) says that \(A → A × A → A\), with arrows \(⟨1, {−}⟩\)
+and \(+\), equals \(A → 1 → A\):
+
+\nopagebreak
+
+\figVIIIfourGroup
+
+\emph{Ring objects} and \emph{module objects} are defined in the same
+way. A \emph{sheaf of abelian groups}, or of rings, on \(X\) is such an
+object in \(\operatorname{Sh}(X)\). A \emph{ringed space} is a space
+\(X\) with a sheaf of rings \(𝒪_{X}\) on \(X\).}
+
+Since products of sheaves are pointwise, a sheaf of abelian groups is a
+functor from \(𝒪(X)^{\mathrm{op}}\) to abelian groups whose underlying
+presheaf of sets is a sheaf (\xref{ex-VIII-4.1}{exercise 4.1}).
+
+\nexttarget{it-\bookid-4.8}\statement{Proposition 4.8}{}{Mac Lane and Moerdijk, §II.7}{A functor that preserves finite products sends abelian group objects to
+abelian group objects, and likewise for rings and modules. So the
+functors \(a\), \(f_{*}\), \(f^{*}\) and \(F ↦ F_{x}\) send sheaves (or
+presheaves, for \(a\)) of rings to sheaves of rings, or to rings.}
+
+\emph{Proof.} The structure is given by arrows out of finite products,
+and the laws are equalities between composites of such arrows. Both are
+preserved. The functors listed preserve finite products: \(a\) by
+\xref{it-VIII-3.8}{Theorem 3.8}, \(f_{*}\) as a right adjoint, \(f^{*}\)
+by \xref{it-VIII-4.6}{Proposition 4.6}, stalks because they are filtered
+colimits. ∎
+
+\xref{it-VIII-4.8}{Proposition 4.8} says that this costs nothing. A ring
+in the topos \(\operatorname{Sh}(X)\) is a sheaf of rings, and all the
+functors above respect it. From the inside of the topos it is just a
+ring. Part IV makes this precise.
+
+\head{Inverse image is left adjoint to direct image}
+
+\nexttarget{it-\bookid-4.9}\statement{Theorem 4.9}{Inverse image is left adjoint to direct image}{}{(Mac Lane and Moerdijk, Theorem II.9.2.) Let \(f\;{:}\;X → Y\) be
+continuous. For sheaves \(G\) on \(Y\) and \(F\) on \(X\) there is a
+bijection, natural in both,
+
+\display{\mathrm{Hom}(f^{*}G,\, F) \;\cong\; \mathrm{Hom}(G,\, f_{*}F)}}
+
+\emph{Proof.} We describe both sides by the same data: families of
+functions
+
+\display{k_x : G_{f(x)} \to F_x \qquad (x \in X)}
+
+such that \((∗)\) for every open \(V ⊆ Y\) and every \(s ∈ G(V)\), the
+function \(x ↦ k_{x}\)(germ of \(s\) at \(f(x)\)) is a continuous
+section of \(Λ(F)\) over \(f^{-1}(V)\).
+
+\emph{Left side.} By \xref{it-VIII-3.7}{Corollary 3.7} (b), an arrow
+\(f^{*}G → F\) is a continuous map \(k\;{:}\;Λ(f^{*}G) → Λ(F)\) over
+\(X\). As a function over \(X\) it is a family \((k_{x})\) as above,
+since the stalk of \(f^{*}G\) at \(x\) is that of \(G\) at \(f(x)\). The
+sections \(t_{s}\), for all \(V\) and all \(s ∈ G(V)\), have images that
+cover \(Λ(f^{*}G)\), because every germ of \(G\) at \(f(x)\) is the germ
+of some \(s\). By \xref{it-VIII-3.5}{Proposition 3.5} (d), \(k\) is
+continuous if and only if \(k ∘ t_{s}\) is continuous for every \(s\).
+That is \((∗)\).
+
+\emph{Right side.} Given \(τ\;{:}\;G → f_{*}F\), with components
+\(τ_{V}\;{:}\;G(V) → F(f^{-1}(V))\), put \(k_{x}\)(germ of \(s\) at
+\(f(x)\)) \(= \mathrm{germ}_{x}(τ_{V}(s))\):
+
+\nopagebreak
+
+\figVIIIfourStalkSquare
+
+This is well defined. Let \(s^{\prime} ∈ G(W)\) have the same germ at
+\(f(x)\), so that \(s|V^{\prime} = s^{\prime}|V^{\prime}\) for some open
+\(V^{\prime} ∋ f(x)\). By naturality of \(τ\), the elements \(τ_{V}(s)\)
+and \(τ_{W}(s^{\prime})\) have the same restriction to
+\(f^{-1}(V^{\prime}) ∋ x\). Condition \((∗)\) holds, because the
+function in question is the section of \(Λ(F)\) given by \(τ_{V}(s)\).
+
+Conversely, let \((k_{x})\) satisfy \((∗)\). Since \(F\) is a sheaf, the
+section \(x ↦ k_{x}\)(germ of \(s\) at \(f(x)\)) over \(f^{-1}(V)\)
+comes from exactly one element of \(F(f^{-1}(V))\)
+(\xref{it-VIII-3.6}{Theorem 3.6}). Call it \(τ_{V}(s)\). Then \(τ\) is
+compatible with restriction, and the two constructions are inverse to
+each other.
+
+\emph{Naturality.} An arrow \(m\;{:}\;F → F^{\prime}\) changes \(k_{x}\)
+to \(m_{x} ∘ k_{x}\) and \(τ\) to \(f_{*}(m) ∘ τ\). An arrow
+\(n\;{:}\;G^{\prime} → G\) changes \(k_{x}\) to its composite with \(n\)
+on the stalk at \(f(x)\), and \(τ\) to \(τ ∘ n\). These changes
+correspond. ∎
+
+The unit \(G → f_{*}f^{*}G\) sends \(s ∈ G(V)\) to \(t_{s}\).
+
+\head{Every continuous map gives a geometric morphism}
+
+Together, \xref{it-VIII-4.6}{Proposition 4.6} and
+\xref{it-VIII-4.9}{Theorem 4.9} say: \emph{every continuous map
+\(f\;{:}\;X → Y\) gives a geometric morphism
+\(\operatorname{Sh}(X) → \operatorname{Sh}(Y)\)}, with inverse image
+\(f^{*}\) and direct image \(f_{*}\)
+(\xref{it-VII-28.3}{Book VII, Definition 28.3}).
+
+\figVIIIfourGeometric
+
+Four cases return all the time:
+
+\nopagebreak
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.953\hsize\raggedright\arraybackslash}X>{\hsize=0.816\hsize\raggedright\arraybackslash}X>{\hsize=1.231\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} \(f\)} & \leavevmode{\sffamily\bfseries\color{ac} \(f_{*}\)} & \leavevmode{\sffamily\bfseries\color{ac} \(f^{*}\)} \\\midrule
+inclusion \(j\) of an open \(U\) in \(X\) & \((j_{*}G)(V) = G(V ∩ U)\) & restriction of \(F\) to \(U\) \\
+a point \(x\) of \(X\), as a map \(1 → X\) & skyscraper sheaf & the stalk at \(x\) \\
+\(X → 1\) & global sections \(F ↦ F(X)\) & \(S ↦\) locally constant functions into \(S\) \\
+étale map \(X → Y\) & \(F ↦ (V ↦ F(f^{-1}(V)))\) & pullback; it also has a left adjoint
+(\xref{ex-VIII-4.11}{exercise 4.11}) \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\head{Example: every functor over the Sierpiński space}
+
+Let \(X = \{0, 1\}\) with open sets \(∅\), \(\{1\}\), \(X\). A sheaf
+\(F\) is a function \(r\;{:}\;F(X) → F(\{1\})\)
+(\xref{sec-VIII-2}{section 2}). We compute the functors of the table.
+
+\figVIIIfourSierpinski
+
+\emph{The map \(X → 1\).} Its direct image is \(Γ(F) = F(X)\). Its
+inverse image \(ΔS\) is the sheaf of locally constant functions into
+\(S\). Every open subset of \(X\) is connected, so for the non-empty
+ones these are constant, and \(ΔS\) is the identity \(S → S\). Check
+\(Δ ⊣ Γ\): a commuting square from \(S → S\) to \(r\) is a function
+\(S → F(X)\).
+
+\emph{The closed point.} Let \(i\;{:}\;1 → X\) have value 0. The stalk
+at 0 is \(F(X)\), because \(X\) is the only neighbourhood of 0. The
+skyscraper is \(i_{*}A = (A → \{∗\})\). An arrow from \(r\) to
+\(A → \{∗\}\) is a function \(F(X) → A\). So \(i^{*} = Γ\), and we get
+three adjoint functors
+
+\display{\Delta \;\dashv\; \Gamma = i^{*} \;\dashv\; i_{*}}
+
+\emph{The open point.} Let \(j\;{:}\;1 → X\) have value 1. The stalk at
+1 is \(F(\{1\})\), so \(j^{*}F = F(\{1\})\). The direct image is
+\(j_{*}A = (A → A)\), the identity. Restriction to an open subset also
+has a left adjoint \(j_{!}\) (\xref{ex-VIII-4.14}{exercise 4.14}), here
+\(j_{!}A = (∅ → A)\). Check: an arrow from \(∅ → A\) to \(r\) is a
+function \(A → F(\{1\})\). So \(j_{!} ⊣ j^{*} ⊣ j_{*}\).
+
+\emph{Points detect isomorphisms.} The pair \((i^{*}F, j^{*}F)\)
+consists of the two sets of \(F\), without the function \(r\) between
+them. An arrow is an isomorphism when it is so on both stalks, but the
+stalks alone do not give back \(F\). The missing datum \(r\) says how
+the stalk at 0 maps to the stalk at nearby points.
+
+\begin{mistakes}
+\mistake{Computing a coproduct or a quotient of sheaves on each open set.}{Take the presheaf colimit, then apply \(a\). An element of \(F + G\)
+over \(U\) can lie in \(F\) on one part of \(U\) and in \(G\) on another
+(\xref{ex-VIII-4.3}{exercise 4.3}).}
+\mistake{Mixing up \(f^{*}\) and \(f_{*}\).}{\(f_{*}\) is given by a formula on open sets and is the right adjoint.
+\(f^{*}\) is given by stalks and is the left adjoint. The value of
+\(f^{*}G\) on \(U\) is in general not the value of \(G\) on any one open
+set (\xref{ex-VIII-4.15}{exercise 4.15}).}
+\mistake{Expecting \(f_{*}\) to preserve epic arrows.}{It preserves limits, so monic arrows. For \(X → 1\) it is the global
+section functor, which does not preserve epic arrows in general
+(\xref{ex-VIII-4.10}{exercise 4.10}).}
+\mistake{Thinking that sheaves of abelian groups form a topos.}{They are objects \emph{in} a topos. Their category has no subobject
+classifier when \(X\) is not empty (\xref{ex-VIII-4.9}{exercise 4.9}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+The pair \((f^{*}, f_{*})\) is the model of a geometric morphism,
+studied from \xref{sec-VIII-15}{section 15} on. For a sober space \(Y\),
+\emph{every} geometric morphism
+\(\operatorname{Sh}(X) → \operatorname{Sh}(Y)\) comes from exactly one
+continuous map \(X → Y\), up to isomorphism
+(\xref{it-VIII-15.3}{Theorem 15.3}; \xref{sec-VIII-21}{section 21}
+proves the same for locales). So toposes generalise sober spaces without
+losing maps. \xref{it-VIII-4.1}{Proposition 4.1} and
+\xref{it-VIII-4.2}{Theorem 4.2} are proved again for all sites in
+\xref{sec-VIII-6}{sections 6} and \xref{sec-VIII-7}{7}. Sheaves of
+modules over a ringed space are the basic objects of \mbox{J.-P.}
+Serre's ``Faisceaux algébriques cohérents'' (1955) and of algebraic
+geometry since then; \xref{sec-VIII-19}{section 19} studies rings and
+local rings in a topos.
+
+\takeaway{\(\operatorname{Sh}(X)\) is a topos: limits and exponentials are those
+of presheaves, colimits are sheafified, and \(Ω(U)\) is the set of open
+subsets of \(U\). A continuous map \(f\;{:}\;X → Y\) gives
+\(f^{*} ⊣ f_{*}\), with \((f^{*}G)_{x} = G\) at \(f(x)\), so \(f^{*}\)
+preserves finite limits: a geometric morphism.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-4.3}{4.3},
+\xref{ex-\bookid-4.8}{4.8}, \xref{ex-\bookid-4.10}{4.10},
+\xref{ex-\bookid-4.14}{4.14}, \xref{ex-\bookid-4.15}{4.15}.
+
+\exercise{4.1}{}{}{Show that an abelian group object in \(\mathbf{Set}\) is an abelian
+group, and that an abelian group object in \(\operatorname{Sh}(X)\) is a
+sheaf \(A\) with an abelian group structure on each \(A(U)\) for which
+the restriction maps are homomorphisms.}
+\exercise{4.2}{}{}{Let \(A\) be a presheaf of abelian groups on \(X\). For an open cover
+\((U_{i})\) of \(U\), let \(d\) be the map from the product of the
+\(A(U_{i})\) to the product of the \(A(U_{i} ∩ U_{j})\) sending
+\((a_{i})\) to the family of all
+\(a_{j}|U_{i} ∩ U_{j} − a_{i}|U_{i} ∩ U_{j}\). Show that \(A\) is a
+sheaf if and only if, for every open cover, \(e\;{:}\;A(U) → ∏A(U_{i})\)
+is injective with image the kernel of \(d\).}
+\exercise{4.3}{}{}{Show that an element of the coproduct \(F + G\) in
+\(\operatorname{Sh}(X)\) over \(U\) is a triple \((V, s, t)\) where
+\(V ⊆ U\) is both open and closed in \(U\), \(s ∈ F(V)\) and
+\(t ∈ G(U ∖ V)\). Compute \((1 + 1)(U)\).}
+\exercise{4.4}{}{}{Show that \(j^{*}F ≅ F|U\) for the inclusion \(j\;{:}\;U → X\) of an
+open subset.}
+\exercise{4.5}{}{}{For a point \(x\) of \(X\), seen as a map \(\hat{x}\;{:}\;1 → X\), show
+that \((\hat{x})^{*}G\) is the stalk \(G_{x}\) and that
+\((\hat{x})_{*}A\) is the skyscraper sheaf with value \(A\) on the open
+sets containing \(x\) and a one-element value on the others.}
+\exercise{4.6}{}{}{For \(f\;{:}\;X → 1\), show that \(f_{*}F = F(X)\) and that \(f^{*}S\)
+is the sheaf of locally constant functions into \(S\). How many global
+sections has \(f^{*}S\) for \(S = \{a, b\}\) and
+\(X = (0, 1) ∪ (2, 3)\)?}
+\exercise{4.7}{}{}{Show that \((g ∘ f)^{*} ≅ f^{*} ∘ g^{*}\) for continuous
+\(f\;{:}\;X → Y\) and \(g\;{:}\;Y → Z\).}
+\exercise{4.8}{}{}{Let \(C\) be the sheaf of continuous real functions on \(ℝ\). Show that
+the zero functions form a subsheaf 0, and that the positive functions
+form a subsheaf \(C^{+}\). Compute the truth values of ``\(h\) is in 0''
+and of ``\(h\) is in \(C^{+}\)'' for
+\(h(x) = \operatorname{max}(x, 0)\).}
+\exercise{4.9}{◆}{cf. Mac Lane and Moerdijk, ch. II, ex. 11}{Let \(X\) be a non-empty space. Show that the category of sheaves of
+abelian groups on \(X\) has no subobject classifier.}
+\exercise{4.10}{◆}{}{Show that \(f^{*}\) preserves epic and monic arrows, and that \(f_{*}\)
+preserves monic arrows. Give an example where \(f_{*}\) does not
+preserve an epic arrow.}
+\exercise{4.11}{◆}{cf. Mac Lane and Moerdijk, ch. II, ex. 9}{Let \(f\;{:}\;X → Y\) be étale. Show that
+\(f^{*}\;{:}\;\mathbf{Et}(Y) → \mathbf{Et}(X)\) has a left adjoint,
+given by composing with \(f\).}
+\exercise{4.12}{◆}{cf. Mac Lane and Moerdijk, ch. II, ex. 9}{Show that the stalk functor \(F ↦ F_{0}\) on \(\operatorname{Sh}(ℝ)\)
+does not preserve infinite products, and deduce that it has no left
+adjoint.}
+\exercise{4.13}{◆}{}{Show that the topos \(\operatorname{Sh}(X)\) is Boolean if and only if
+every open subset of \(X\) is closed.}
+\exercise{4.14}{◆}{}{Let \(j\;{:}\;U → X\) be the inclusion of an open subset. For a sheaf
+\(F\) on \(U\) put \((j_{!}F)(V) = F(V)\) if \(V ⊆ U\) and
+\((j_{!}F)(V) = ∅\) otherwise. Show that \(j_{!}F\) is a sheaf and that
+\(j_{!} ⊣ j^{*}\).}
+\exercise{4.15}{★}{}{Let \(f\;{:}\;X → Y\) be continuous and \(G\) a sheaf on \(Y\). For
+\(U ⊆ X\) open let \(P(U)\) be the colimit of the sets \(G(V)\) over the
+open \(V ⊆ Y\) with \(f(U) ⊆ V\), ordered by reverse inclusion. Show
+that \(P\) is a presheaf and that \(f^{*}G\) is the associated sheaf of
+\(P\). Give an example where \(P\) is not a sheaf.}
+
+\hinthead
+
+\hint{4.9}{In this category the terminal object is 0. What is the pullback of true
+: \(0 → Ω\) along an arrow \(A → Ω\)? Apply it to a constant sheaf on a
+very large group.}
+\hint{4.10}{For \(f^{*}\), use stalks. For \(f_{*}\), use
+\xref{ex-VIII-3.10}{exercise 3.10}.}
+\hint{4.11}{Use the universal property of the pullback, and
+\xref{ex-VIII-3.9}{exercise 3.9} or composition of local homeomorphisms.}
+\hint{4.12}{Take the subsheaves of 1 given by the intervals \(({−}1/n, 1/n)\).}
+\hint{4.13}{For ``if'', let \(W = χ_{U}(x)\) and cover \(U\) by \(W\) and \(U ∖ W\).}
+\hint{4.14}{If \(V\) is not contained in \(U\), what does a cover of \(V\) look
+like?}
+\hint{4.15}{Send the class of \(s ∈ G(V)\) in \(P(U)\) to the restriction of
+\(t_{s}\) to \(U\), and compare stalks.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  The category \(\operatorname{PSh}(𝒞)\) is cartesian closed: the
+  formula for \(Q^{P}\), evaluation, and the unique factorisation
+  through it (\xref{it-VIII-1.5}{Theorem 1.5}).
+\item
+  A presheaf on a space is a sheaf if and only if every arrow from a
+  covering sieve \(S\) on \(U\) extends uniquely to \(y(U)\)
+  (\xref{it-VIII-2.5}{Theorem 2.5}).
+\item
+  The functor \(Λ\) is left adjoint to \(Γ\), and the adjunction
+  restricts to an equivalence between sheaves and étale bundles
+  (\xref{it-VIII-3.6}{Theorem 3.6}).
+\item
+  An arrow of sheaves is epic if and only if it is surjective on all
+  stalks, if and only if every element is locally in its image
+  (\xref{it-VIII-3.9}{Theorem 3.9}).
+\item
+  The open subsets of \(U\) form the subobject classifier of
+  \(\operatorname{Sh}(X)\) (\xref{it-VIII-4.2}{Theorem 4.2}).
+\item
+  The functor \(f^{*}\) is left adjoint to \(f_{*}\)
+  (\xref{it-VIII-4.9}{Theorem 4.9}).
+\end{enumerate}}

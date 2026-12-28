@@ -1,0 +1,111 @@
+\sectionpage{14}{Birkedal and others: recursion in the topos of trees}{}
+
+\head{The paper}
+
+Lars Birkedal, Rasmus Ejlers Møgelberg, Jan Schwinghammer and Kristian
+Støvring, ``First steps in synthetic guarded domain theory:
+step-indexing in the topos of trees'', \emph{Logical Methods in Computer
+Science} 8 (4:1), 2012, 45 pages. Free: arXiv 1208.3596.
+
+\head{Why this one}
+
+It is a paper of computer science that works inside one concrete topos,
+and you know its close relative: sets with stages. Here the maps go the
+other way. It shows what an internal language is good for. In this topos
+one may define things by equations that refer to themselves, provided
+that the reference is to ``later'', and the internal logic has a rule
+that proves such definitions correct.
+
+\head{Know first}
+
+\xref{sec-VII-14}{Book VII, sections 14} and \xref{sec-VII-15}{15}, and
+\xref{sec-VIII-1}{Book VIII, sections 1} and \xref{sec-VIII-14}{14}. The
+paper's §4 also uses slices (\xref{sec-VIII-9}{Book VIII, section 9}).
+
+\head{A warning about the direction of time}
+
+In Book VII, sets through time are functors
+\(X(0) → X(1) → X(2) → \cdots\): elements are carried forward. The paper
+uses \emph{presheaves} on \(1 ≤ 2 ≤ 3 ≤ \ldots\), that is
+
+\display{X(1) \leftarrow X(2) \leftarrow X(3) \leftarrow \cdots}
+
+Here \(X(n)\) is ``what can be seen of \(X\) with \(n\) steps of
+computation'', and the arrows forget the last step. More steps give more
+detail. A global element \(1 → X\) is a sequence of better and better
+approximations. The two toposes are really different.
+
+\figCfourteenTime
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=1.010\hsize\raggedright\arraybackslash}X>{\hsize=0.903\hsize\raggedright\arraybackslash}X>{\hsize=1.087\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} } & \leavevmode{\sffamily\bfseries\color{ac} Book VII: \(\mathbf{Set}^{ω}\)} & \leavevmode{\sffamily\bfseries\color{ac} The paper: \(𝒮\)} \\\midrule
+arrows go & forward in time & back to less detail \\
+\(Ω\) at stage \(n\) & \(\{n, n + 1, \ldots\}\) and \(∞\) & \(\{0, 1, \ldots, n\}\) \\
+the value \(m\) means & true from stage \(m\) on & true at the stages 1, \(\ldots\), \(m\) \\
+``true'' is & \(n\) & \(n\) \\
+``false'' is & \(∞\) & 0 \\
+a truth value, once true, & stays true later & is true at all earlier stages \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\head{Dictionary}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.882\hsize\raggedright\arraybackslash}X>{\hsize=1.118\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} In the paper} & \leavevmode{\sffamily\bfseries\color{ac} In the Books} \\\midrule
+\(𝒮\), the \emph{topos of trees} & PSh of the poset \(1 ≤ 2 ≤ 3 ≤ \ldots\), stages from 1 \\
+restriction maps \(r_{n}\;{:}\;X(n + 1) → X(n)\) & restriction along \(n ≤ n + 1\) \\
+\(Ω(n) = \{0, \ldots, n\}\), with
+\(r_{n}(x) = \operatorname{min}(n, x)\) & the sieves on \(n\), each named by its number of elements \\
+▶\(X\), ``later \(X\)'' & ▶\(X(1) = \{⋆\}\) and ▶\(X(n + 1) = X(n)\) \\
+next : \(X →\) ▶\(X\) & the natural transformation given by the restrictions \\
+\(▷p\), ``\(p\) holds later'' & an arrow \(Ω → Ω\): at stage \(n\), \(m ↦ \operatorname{min}(m + 1, n)\) \\
+\emph{contractive} \(f\;{:}\;X → X\) & \(f =\) \(g \circ \mathrm{next}\) for some \(g\) : ▶\(X → X\) \\
+\emph{Löb's rule} & if \(▷ p\) implies \(p\), then \(p\) \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\figCfourteenLater
+
+\head{Reading plan}
+
+\begin{enumerate}
+\tightlist
+\item
+  §1, then the first part of §2, up to the theorem on fixed points
+  (number 2.4). Do
+  \xref{ex-C-14.1}{exercises 14.1}--\xref{ex-C-14.4}{14.4} with it.
+\item
+  §2 again, for the rules of the internal logic (number 2.7) and the
+  Kripke--Joyal clauses. Compare them with
+  \xref{it-VIII-14.5}{Book VIII, Corollary 14.5}.
+\item
+  The example of streams (numbers 2.1 and 2.16). This is where the idea
+  pays off.
+\item
+  Then choose. §3 is the application to programming languages and
+  assumes that you know operational semantics. §4 is about dependent
+  types, and is a good exercise in slices. §8 replaces \(ω\) by other
+  complete Heyting algebras, and reads well after
+  \xref{sec-VIII-20}{Book VIII, sections 20} and \xref{sec-VIII-21}{21}.
+\item
+  Skip §5--7 at first.
+\end{enumerate}
+
+\exerciseheadplain{Exercises}
+
+\exercise{14.1}{}{}{Compute \(¬\) and \(¬¬\) on \(Ω(n)\) in \(𝒮\). Is \(¬¬\) related to
+``eventually'', as it was in \(\mathbf{Set}^{ω}\)
+(\xref{sec-VII-24}{Book VII, section 24})?}
+\exercise{14.2}{}{}{Show that \(n ⊩ ▷ φ\) if and only if \(n = 1\) or \(n − 1 ⊩ φ\). Deduce
+that \(▷ ⊥\) is not \(⊥\).}
+\exercise{14.3}{}{}{Check Löb's rule: the arrow \(p ↦ ((▷p ⇒ p) ⇒ p)\) is constantly true on
+\(Ω\).}
+\exercise{14.4}{}{}{Let \(f =\) \(g \circ \mathrm{next}\) with \(g\) : ▶\(X → X\). Show that
+there is exactly one global element \(x\) of \(X\) with \(f(x) = x\).}
+\exercise{14.5}{}{}{Let \(\mathrm{Str}(n) = \mathbb{N}^n\), with restriction maps that
+forget the last number. Show that
+\(\mathrm{Str} \cong \mathbb{N} \times \blacktriangleright\mathrm{Str}\),
+where \(ℕ\) is the constant presheaf. What are the global elements of
+Str? Use \xref{ex-C-14.4}{exercise 14.4} to define the stream 0, 0, 0,
+\(\ldots\).}
+\exercise{14.6}{}{}{Which of the three laws of a Lawvere--Tierney topology
+(\xref{sec-VII-24}{Book VII, section 24};
+\xref{sec-VIII-10}{Book VIII, section 10}) does \(▷\) satisfy?}

@@ -1,0 +1,29 @@
+% Section II.17
+\newcommand{\figIIseventeenAbsorb}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,6} {\draw[blob] (\s,0) ellipse (2.4 and 1.45); \draw[gr,fill=ac!12,line width=.6pt] (\s-.6,-.1) ellipse (1.45 and .95);}
+\node at (2,1.35) {$\mathbb Z$}; \node at (8,1.35) {$\mathbb Q$}; \node[font=\small] at (-.6,1.08) {even}; \node[font=\small] at (5.4,1.1) {$\mathbb Z$};
+\node[pt,label=left:$4$] at (-1.3,0) {}; \node[hot,label=right:$12$] at (.15,0) {}; \draw[go,shorten >=3pt,shorten <=3pt] (-1.3,0) -- node[below,text=black,font=\small] {times $3$} (.15,0);
+\node[pt,label=left:$1$] at (4.8,0) {}; \node[pt,label=right:$\frac12$] at (7.3,0) {}; \draw[act,shorten >=3pt,shorten <=3pt] (4.8,0) -- node[below,text=black,font=\small,pos=.32] {times $\frac12$} (7.3,0);
+\node[font=\small,anchor=base] at (0,-1.95) {an ideal}; \node[font=\small,anchor=base] at (6,-1.95) {a subring, not an ideal};
+\end{tikzpicture}}{\lab{An ideal swallows products.} Left: multiply an even number by any integer, and you stay in the even numbers. Right: multiply the integer $1$ by the rational number $\tfrac12$, and you leave the integers.}}
+
+\newcommand{\figIIseventeenEvaluate}{\drawing{\begin{tikzpicture}[x=1.7cm,y=1cm]
+\draw[->,gr,line width=.6pt] (-.6,0) -- (2.7,0); \draw[->,gr,line width=.6pt] (0,-1.3) -- (0,1.75);
+\begin{scope}\clip (-.6,-1.25) rectangle (2.6,1.65);
+\draw[ac,line width=1pt,domain=-.6:2.6,samples=50] plot (\x,{\x-1}); \draw[bl,line width=1pt,domain=-.6:2.6,samples=60] plot (\x,{1.1*(1-\x*\x)}); \draw[gr,dashed,line width=1pt,domain=-.6:2.6,samples=80] plot (\x,{1.1*sin(180*\x)});
+\end{scope}
+\node[circle,fill=black,inner sep=1.9pt] at (1,0) {}; \node[circle,fill=black,inner sep=1.9pt] at (1,0) {}; \node[anchor=base] at (1.06,.32) {$1$}; \node[fill=white,inner sep=1pt] at (-.17,-.25) {$0$};
+\end{tikzpicture}}{\lab{All zero at the same point.} Three functions of the kernel: their graphs may do anything, but they pass through the point $1$ on the axis. Multiply such a function by any other function, and the product still vanishes at $1$.}}
+
+\newcommand{\figIIseventeenField}{\inlinedrawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gr,fill=ac!10,line width=.6pt,rounded corners=10pt] (-1,-.55) rectangle (6.4,.75); \node at (-.65,.42) {$J$};
+\node (u) at (0,0) {$u$}; \node (o) at (2.7,0) {$1$}; \node (x) at (5.4,0) {$x$};
+\draw[go] (u) -- node[above,text=black,font=\small] {times $u^{-1}$} (o); \draw[go] (o) -- node[above,text=black,font=\small] {times $x$} (x);
+\end{tikzpicture}}}
+
+\newcommand{\figIIseventeenLines}{\drawing{\begin{tikzpicture}[x=.37cm,y=.72cm]
+\foreach \r/\s/\l in {0/4/{\langle 4\rangle},1/6/{\langle 6\rangle},2/2/{\langle 4\rangle+\langle 6\rangle},3/12/{\langle 4\rangle\cap\langle 6\rangle}} {
+ \draw[ln,line width=.6pt] (-1,-\r) -- (25,-\r); \foreach \k in {0,...,24} \fill[gr!55] (\k,-\r) circle (.7pt); \node[anchor=east] at (-1.6,-\r) {$\l$};
+ \foreach \k in {0,\s,...,24} \node[circle,fill=ac,inner sep=1.9pt] at (\k,-\r) {};}
+\foreach \k in {0,2,4,6,8,12,18,24} \node[font=\footnotesize,anchor=base] at (\k,.45) {$\k$};
+\end{tikzpicture}}{\lab{Four ideals of the integers.} The large points are the members, from $0$ to $24$. The sum of $\langle 4\rangle$ and $\langle 6\rangle$ is larger than both: it is $\langle 2\rangle$. The intersection is smaller than both: it is $\langle 12\rangle$.}}

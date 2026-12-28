@@ -1,0 +1,147 @@
+\answerhead{sec-\bookid-18}{18}{Slices, comma categories and locally cartesian closed categories}
+
+\answer{18.1}{}{\(P/b\) is the down-set \(\{x\;{:}\;x ≤ b\}\) with the order of \(P\):
+each \(x ≤ b\) has exactly one map to \(b\), and a map over \(b\) is
+just \(x ≤ y\). Dually, \(b/P\) is the up-set \(\{x\;{:}\;b ≤ x\}\).}
+\answer{18.2}{}{A map \((X, p) → (B, 1_{B})\) is \(f\;{:}\;X → B\) with
+\(1_{B} ∘ f = p\), so \(f = p\): there is exactly one. If 1 is terminal,
+each \(X\) has exactly one map \({!}_{X}\) to 1, so the objects of
+\(𝒞/1\) are the \((X, {!}_{X})\), and every \(f\;{:}\;X → Y\) satisfies
+\({!}_Y \circ f = {!}_X\). So \((X, {!}_{X}) ↦ X\), \(f ↦ f\) is an
+isomorphism \(𝒞/1 → 𝒞\). ∎}
+\answer{18.3}{}{An object of \(A ↓ G\) is \((⋆, B, f)\) with \(f\;{:}\;A → G(B)\), and a
+map is \((1_{⋆}, h)\) with \(f^{\prime} ∘ 1_{A} = G(h) ∘ f\): these are
+the objects and maps of \((A ⇒ G)\), the \(⋆\) carrying no information.
+
+In \(1_{𝒞} ↓ B\), an object is \((X, ⋆, p)\) with \(p\;{:}\;X → B\) and
+a map is \((f, 1_{⋆})\) with \(p^{\prime} ∘ f = 1_{B} ∘ p\): the slice.
+\(B ↓ 1_{𝒞}\) is the same with arrows out of \(B\).
+
+The interesting projections are \((A ⇒ G) → ℬ\), \((B, f) ↦ B\);
+\(𝒞/B → 𝒞\), \((X, p) ↦ X\); and \(B/𝒞 → 𝒞\), \((X, i) ↦ X\). The other
+projections go to \(\mathbf{1}\).}
+\answer{18.4}{}{Let \(P = X ×_{B} Y\) with projections \(π_{X}\), \(π_{Y}\), and
+\(r = p ∘ π_{X} = q ∘ π_{Y}\). Then \(π_{X}\) and \(π_{Y}\) are maps
+over \(B\).
+
+Given \((W, w)\) and maps \(u\;{:}\;W → X\), \(v\;{:}\;W → Y\) over
+\(B\), we have \(p ∘ u = w = q ∘ v\), so there is exactly one
+\(k\;{:}\;W → P\) with \(π_{X} ∘ k = u\) and \(π_{Y} ∘ k = v\), and
+\(r ∘ k = p ∘ u = w\), so \(k\) is over \(B\). Any map over \(B\) with
+these projections is such a \(k\). So \((P, r)\) is a product in
+\(𝒞/B\). ∎}
+\answer{18.5}{}{Send \((X, p)\) to the family \((p^{-1}(b))\), and a map \(f\) over
+\(B\) to its restrictions \(p^{-1}(b) → q^{-1}(b)\), which are defined
+because \(q ∘ f = p\). In the other direction, send \((X_{b})\) to
+\(\{(b, x)\;{:}\;b ∈ B, x ∈ X_{b}\}\) with \((b, x) ↦ b\). Going around,
+\(\{(b, x)\;{:}\;x ∈ p^{-1}(b)\} → X\), \((b, x) ↦ x\), is a bijection
+over \(B\), and the fibre over \(b\) of the disjoint union is
+\(\{b\} × X_{b} ≅ X_{b}\). These bijections are natural, so the two
+functors form an equivalence. ∎}
+\answer{18.6}{}{\(A ×_{B} X = \{(a, x)\;{:}\;a = p(x)\}\), and \((a, x) ↦ x\) is a
+bijection onto \(p^{-1}(A)\), with inverse \(x ↦ (p(x), x)\). Under it,
+\(π_{A}\) becomes the restriction of \(p\). ∎}
+\answer{18.7}{}{\(\mathbf{Set}/1 ≅ \mathbf{Set}\) by \xref{ex-V-18.2}{exercise 18.2}.
+\(f^{*}(X) = A × X\) with the projection to \(A\): the constant family
+with value \(X\). \(Σ_{f}(Y, q) = Y\), the disjoint union of the fibres
+\(q^{-1}(a)\). \(Π_{f}(Y, q)\) is the product of the fibres, that is the
+set of sections \(s\;{:}\;A → Y\) with \(q ∘ s = 1_{A}\). Indeed a map
+\(A × X → Y\) over \(A\) is a function \(g\) with \(q(g(a, x)) = a\),
+which is the same as a function from \(X\) to the set of sections,
+\(x ↦ g({−}, x)\).}
+\answer{18.8}{}{An object is a function \(1 → X\), that is an element \(x_{0} ∈ X\); a
+map from \((X, x_{0})\) to \((Y, y_{0})\) is \(g\;{:}\;X → Y\) with
+\(g ∘ x_{0} = y_{0}\), that is \(g(x_{0}) = y_{0}\).}
+\answer{18.9}{}{Objects of \(H_{•} ↓ X\) are pairs \((A, α)\) with \(α\;{:}\;H_{A} ⇒ X\)
+(the entry from \(\mathbf{1}\) carries nothing), and by the Yoneda lemma
+\(α = \tilde{x}\) for exactly one \(x ∈ X(A)\).
+
+A map \((A^{\prime}, \tilde{x}^{\prime}) → (A, \tilde{x})\) is an
+\(f\;{:}\;A^{\prime} → A\) with
+\(\tilde{x} ∘ H_{f} = \tilde{x}^{\prime}\). The element corresponding to
+\(\tilde{x} ∘ H_{f}\) is the value of its component at \(A^{\prime}\) on
+\(1_{A^{\prime}}\), which is \(\tilde{x}_{A^{\prime}}(f) = X(f)(x)\). So
+\(\tilde{x} ∘ H_{f} = \tilde{x}^{\prime}\) exactly when
+\(X(f)(x) = x^{\prime}\), which is the definition of a map
+\((A^{\prime}, x^{\prime}) → (A, x)\) in \(E(X)\). Composition is that
+of \(𝒞\) on both sides, so \((A, x) ↦ (A, \tilde{x})\) is an isomorphism
+of categories. ∎}
+\answer{18.10}{}{The category of elements of \(𝒟(K({−}), D)\) has objects \((C, f)\) with
+\(f\;{:}\;K(C) → D\), and maps \((C^{\prime}, f^{\prime}) → (C, f)\) the
+maps \(h\;{:}\;C^{\prime} → C\) with \(𝒟(K(h), D)(f) = f ∘ K(h)\) equal
+to \(f^{\prime}\). In \(K ↓ D\), an object is \((C, ⋆, f)\) with
+\(f\;{:}\;K(C) → D\), and a map
+\((C^{\prime}, ⋆, f^{\prime}) → (C, ⋆, f)\) is \((h, 1_{⋆})\) with
+\(f ∘ K(h) = 1_{D} ∘ f^{\prime}\). Same objects, same maps, same
+composition. ∎}
+\answer{18.11}{Use the fibre formulas of ``The idea''; \(Π_{f}\), a right adjoint,
+sends monics to monics, while \(Σ_{f}\) needs an image to give a subset.}{\(Σ_{f}(U)\) is \(U\) with the restriction of \(f\). Its fibre over
+\(b\) is \(U ∩ f^{-1}(b)\), which may have several elements, so
+\(Σ_{f}(U)\) is not a subset of \(B\) in general; its image is
+\(f(U) = ∃_{f}U\).
+
+The fibre of \(Π_{f}(U)\) over \(b\) is the product, over the \(a\) with
+\(f(a) = b\), of sets with one element \((a ∈ U)\) or none \((a ∉ U)\).
+This product has one element if every such \(a\) lies in \(U\),
+including when there is none, and is empty otherwise. So \(Π_{f}(U)\) is
+isomorphic to the subset \(∀_{f}U = \{b\;{:}\;f^{-1}(b) ⊆ U\}\).}
+\answer{18.12}{}{By \xref{it-V-18.7}{Theorem 18.7}, \(f^{*}\) has a right adjoint
+\(Π_{f}\), and left adjoints preserve colimits
+(\xref{it-V-17.1}{Theorem 17.1}).
+
+In \(\mathbf{Set}/B\), the sum of \((X, p)\) and \((Y, q)\) is \(X + Y\)
+with the map that is \(p\) on \(X\) and \(q\) on \(Y\), since a map out
+of it over \(B\) is a pair of maps over \(B\); the same holds in
+\(\mathbf{Set}/A\).
+\(\mathbf{Set} ≅ [\mathbf{1}^{\mathrm{op}}, \mathbf{Set}]\) is locally
+cartesian closed (\xref{it-V-18.8}{Proposition 18.8}), so \(f^{*}\)
+sends this sum to the sum of \(f^{*}(X, p)\) and \(f^{*}(Y, q)\): on
+underlying sets, \(A ×_{B} (X + Y) ≅ (A ×_{B} X) + (A ×_{B} Y)\), the
+pair \((a, z)\) going to the summand that contains \(z\). ∎}
+\answer{18.13}{}{Let \(p\;{:}\;X → C\) and \(q\;{:}\;Y → C\). The slice \(𝒞/C\) is
+cartesian closed, so \((X, p)\) and \((Y, q)\) have a product \((P, r)\)
+with projections \(π_{X}\), \(π_{Y}\) over \(C\); then
+\(p ∘ π_{X} = r = q ∘ π_{Y}\).
+
+Given \(u\;{:}\;W → X\) and \(v\;{:}\;W → Y\) with \(p ∘ u = q ∘ v\),
+the maps \(u\) and \(v\) are maps over \(C\) from \((W, p ∘ u)\), so
+there is exactly one \(k\;{:}\;W → P\) over \(C\) with \(π_{X} ∘ k = u\)
+and \(π_{Y} ∘ k = v\). Any \(k\) with these two equations is over \(C\),
+since \(r ∘ k = p ∘ π_{X} ∘ k = p ∘ u\). So \(P\) is a pullback.
+
+If \(𝒞\) has a terminal object 1, then \(𝒞 ≅ 𝒞/1\)
+(\xref{ex-V-18.2}{exercise 18.2}) is cartesian closed, and a category
+with pullbacks and a terminal object has all finite limits
+(\xref{ex-V-12.15}{exercise 12.15}). ∎}
+\answer{18.14}{A category in which the initial and the terminal object coincide is far
+from \(\mathbf{Set}\); \xref{ex-V-17.5}{exercise 17.5} is the test that
+makes this precise.}{In \(\mathbf{Grp}\), the trivial group 0 is both initial and terminal.
+If \(\mathbf{Grp}\) were locally cartesian closed, it would be cartesian
+closed by \xref{ex-V-18.13}{exercise 18.13}, and then \(0 × A ≅ 0\) for
+every \(A\) (\xref{ex-V-17.5}{exercise 17.5}). But 0 is also terminal,
+so \(0 × A ≅ A\). So every group would be trivial, which is false. The
+same argument works in \(\mathbf{Vect}_{k}\) with the zero space. ∎}
+\answer{18.15}{In \xref{ex-V-18.5}{exercise 18.5} the slice over a set is a category of
+families indexed by its elements; here the elements of \(X\) are
+organised into the category \(E(X)\), so the families become presheaves
+on \(E(X)\).}{Define \(Φ\) from the slice to presheaves on \(E(X)\): for
+\(a\;{:}\;Y ⇒ X\), \(Φ(Y, a)(A, x) = a_{A}^{-1}(x) ⊆ Y(A)\).
+
+For a map \(f\;{:}\;(A^{\prime}, x^{\prime}) → (A, x)\) of \(E(X)\), so
+\(X(f)(x) = x^{\prime}\), and \(y ∈ a_{A}^{-1}(x)\), naturality of \(a\)
+gives \(a_{A^{\prime}}(Y(f)(y)) = X(f)(a_{A}(y)) = x^{\prime}\); so
+\(Y(f)\) restricts to a map
+\(a_{A}^{-1}(x) → a_{A^{\prime}}^{-1}(x^{\prime})\), and \(Φ(Y, a)\) is
+a presheaf. A map over \(X\) restricts to the fibres, so \(Φ\) is a
+functor.
+
+In the other direction, for a presheaf \(F\) on \(E(X)\) let
+\(Ψ(F)(A) = \{(x, z)\;{:}\;x ∈ X(A), z ∈ F(A, x)\}\), with
+\(Ψ(F)(f)(x, z) = (X(f)(x), F(f)(z))\) for \(f\;{:}\;A^{\prime} → A\)
+(here \(f\) is a map \((A^{\prime}, X(f)(x)) → (A, x)\) of \(E(X)\)),
+and the projection \((x, z) ↦ x\) to \(X\).
+
+Then \(ΦΨ(F)(A, x) = \{x\} × F(A, x) ≅ F(A, x)\), and
+\(ΨΦ(Y, a)(A) = \{(x, y)\;{:}\;a_{A}(y) = x\} ≅ Y(A)\) by
+\((x, y) ↦ y\), over \(X\). Both isomorphisms are natural, so \(Φ\) is
+an equivalence. ∎}

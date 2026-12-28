@@ -1,0 +1,125 @@
+\answerhead{special-\bookid-mixed}{}{Bridge to Book VII}
+
+\answer{B1}{}{(a) Intersection and union are the meet and the join for \(⊆\), \(∅\) is
+the least and \(X\) the greatest element. For \(→\) we need:
+\(C ∩ A ⊆ B\) if and only if \(C ⊆ (X ∖ A) ∪ B\).
+
+If \(C ∩ A ⊆ B\) and \(x ∈ C\), then either \(x ∉ A\), so \(x ∈ X ∖ A\),
+or \(x ∈ A\), so \(x ∈ C ∩ A ⊆ B\). Conversely, if \(C ⊆ (X ∖ A) ∪ B\)
+and \(x ∈ C ∩ A\), then \(x ∉ X ∖ A\), so \(x ∈ B\). So \(𝒫(X)\) is a
+Heyting algebra.
+
+Its negation is \(¬A = A ⇒ ∅ = X ∖ A\), so \(¬¬A = X ∖ (X ∖ A) = A\),
+and \(A ∪ ¬A = X\): it is a Boolean algebra
+(\xref{sec-VI-11}{section 11}).
+
+(b) By the clauses of satisfaction (\xref{sec-VI-6}{section 6}):
+\(a ∈ ⟦φ ∧ ψ⟧\) iff \((φ ∧ ψ)(\bar{a})\) is true iff \(φ(\bar{a})\) and
+\(ψ(\bar{a})\) are true iff \(a ∈ ⟦φ⟧ ∩ ⟦ψ⟧\).
+
+Next, \(a ∈ ⟦φ → ψ⟧\) iff \(φ(\bar{a})\) is false or \(ψ(\bar{a})\) is
+true iff \(a ∈ (X ∖ ⟦φ⟧) ∪ ⟦ψ⟧\). For \(¬\), use the clause for \(¬\),
+or read \(¬φ\) as \(φ → ⊥\) with \(⟦⊥⟧ = ∅\).
+
+Finally, \(a ∈ ⟦∃y\,φ(x, y)⟧\) iff there is \(b ∈ X\) with
+\(φ(\bar{a}, \bar{b})\) true iff \(a\) lies in some \(⟦φ(x, \bar{b})⟧\);
+and the same with ``every \(b\)'' and the intersection.
+
+So the truth value of a property of elements of \(X\) is a subset of
+\(X\), the connectives are the Heyting operations of \(𝒫(X)\), and \(∃\)
+and \(∀\) are joins and meets, as \xref{sec-VI-11}{section 11} says for
+complete Heyting algebras.
+
+(c) The characteristic function of \(A ∩ B\) takes the value 1 at a iff
+\(a ∈ A\) and \(a ∈ B\) iff \(χ_{A}(a) = 1\) and \(χ_{B}(a) = 1\) iff
+\(χ_{A}(a) ∧ χ_{B}(a) = 1\) by the truth table of \(∧\). The same
+argument works for \(∪\) with \(∨\), for \((X ∖ A) ∪ B\) with \(→\), and
+for \(X ∖ A\) with \(¬\) (whose table sends 0 to 1 and 1 to 0).
+
+So a truth value is a map \(X → \{0, 1\}\), and the connectives act on
+these maps pointwise by the truth tables of \xref{sec-VI-2}{section 2}.
+A valuation of \xref{sec-VI-2}{section 2} is the case of a one-point set
+\(X\).
+
+(d) \(y ∈ f^{-1}(A ∩ B)\) iff \(f(y) ∈ A\) and \(f(y) ∈ B\) iff
+\(y ∈ f^{-1}(A) ∩ f^{-1}(B)\); similarly for \(∪\), and
+\(y ∈ f^{-1}(X ∖ A)\) iff \(f(y) ∉ A\) iff \(y ∈ Y ∖ f^{-1}(A)\). As
+\(⇒\) is built from \(∪\) and complement, it is preserved too.
+
+Lastly \(χ_{A}(f(y)) = 1\) iff \(f(y) ∈ A\) iff \(y ∈ f^{-1}(A)\). This
+is \xref{it-V-7.6}{Book V, Proposition 7.6}: subsets of \(X\) are maps
+\(X → 2\), and pulling back along \(f\) is composing with \(f\).
+
+Book VII calls \(\{0, 1\}\) the subobject classifier \(Ω\) of
+\(\mathbf{Set}\); because \(𝒫(X)\) is Boolean, the logic of
+\(\mathbf{Set}\) is classical.}
+\answer{B2}{}{(a) An up-set containing 0 contains 1, so the up-sets are \(⊥ = ∅\),
+\(m = \{1\}\) and \(⊤ = \{0, 1\}\), with \(∅ ⊂ \{1\} ⊂ \{0, 1\}\). In a
+chain, \(a ⇒ b = ⊤\) if \(a ≤ b\) and \(b\) otherwise (mixed
+\xref{ex-VI-M15}{problem M15}). So \(⊥ ⇒ x = ⊤\) for every \(x\);
+\(m ⇒ ⊥ = ⊥\), \(m ⇒ m = ⊤\), \(m ⇒ ⊤ = ⊤\); \(⊤ ⇒ ⊥ = ⊥\),
+\(⊤ ⇒ m = m\), \(⊤ ⇒ ⊤ = ⊤\). Hence \(¬⊥ = ⊤\), \(¬m = ⊥\) and
+\(¬⊤ = ⊥\).
+
+(b) \(p ∨ ¬p\) has the value \(m ∨ ⊥ = m ≠ ⊤\). \(¬¬p\) has the value
+\(¬⊥ = ⊤\), and \(¬¬p → p\) has the value \(⊤ ⇒ m = m ≠ ⊤\). The
+corresponding Kripke model has nodes \(0 < 1\) with \(p\) true at 1
+only. The set of nodes forcing each formula is its value: \(¬p\) is
+forced nowhere, since the node 1 above 0 forces \(p\), so \(p ∨ ¬p\) is
+forced only at 1; and \(¬¬p\) is forced at both nodes, while \(p\) is
+not forced at 0.
+
+(c) A sub-object of 1 is a pair \((S_{0}, S_{1})\) of subsets of
+\(\{∗\}\) with \(S_{0} ⊆ S_{1}\), because the map is the identity. Of
+the four pairs, \((\{∗\}, ∅)\) fails the condition, which leaves
+\((∅, ∅)\), \((∅, \{∗\})\) and \((\{∗\}, \{∗\})\). Ordered by inclusion
+in both components, they form a chain. The map
+\((S_{0}, S_{1}) ↦ \{i\;{:}\;S_{i} ≠ ∅\}\) sends them to \(∅\),
+\(\{1\}\) and \(\{0, 1\}\): exactly the up-sets of (a), in the same
+order. So the sub-objects of 1, the truth values of the arrow category,
+are ``false'', ``true from stage 1 on'' and ``true from stage 0 on''.
+
+(d) If the stage-0 version \(a\) lies in \(S_{0}\), then
+\(f(a) ∈ f(S_{0}) ⊆ S_{1}\), so the stage-1 version lies in \(S_{1}\)
+too. So the set is \(∅\), \(\{1\}\) or \(\{0, 1\}\), an up-set. ∎
+
+This is persistence (\xref{sec-VI-10}{section 10}): once an element is
+in the sub-object, it stays in it. In Book VII, these three values
+reappear as the truth values of the arrow category, and its logic is the
+intuitionistic logic of the two-node Kripke model.}
+\answer{B3}{}{(a) The up-sets of 2 are \(∅\), \(\{1\}\) and \(\{0, 1\} = S\) (answer
+to B2), which are exactly the open sets of S. Unions and intersections
+are the same in both, so \(𝒪(S)\) and the up-sets of 2 are the same
+Heyting algebra.
+
+The specialisation order of \(S\) is \(0 ≤ 1\)
+(\xref{sec-IV-11}{Book IV, section 11}), and for a finite space the open
+sets are the up-sets of that order
+(\xref{it-IV-1.10}{Book IV, Theorem 1.10}).
+
+(b) By the tables of B2 with \(p = m = \{1\}\):
+\(p ∨ ¬p = \{1\} ∪ ∅ = \{1\} ≠ S\), and \(¬¬p → p\) has the value
+\(S ⇒ \{1\} = \{1\} ≠ S\).
+
+But \((p → q) ∨ (q → p) = S\) for every value of \(q\), because \(𝒪(S)\)
+is a chain (mixed \xref{ex-VI-M15}{problem M15}). So by soundness for
+Heyting algebras (\xref{sec-VI-11}{section 11}), \(𝒪(S)\) shows that
+\(p ∨ ¬p\) and \(¬¬p → p\) are not intuitionistically derivable; it
+cannot refute \((p → q) ∨ (q → p)\), which needs a branching poset.
+
+(c) \(𝒪(1) = \{∅, 1\}\) is Boolean, and there are two continuous maps
+\(1 → S\), the two points of \(S\): a point carries only the classical
+values ``true'' and ``false''.
+
+By \xref{it-IV-11.9}{Book IV, Theorem 11.9}, the open sets of \(S\)
+correspond to the continuous maps \(S → S\), \(U ↦ χ_{U}\). The constant
+map 0 corresponds to \(∅\), the identity map to \(\{1\}\), and the
+constant map 1 to \(S\). (The fourth function, swapping 0 and 1, is not
+continuous: its preimage of \(\{1\}\) is \(\{0\}\), which is not open.)
+
+So the third truth value is the identity map of \(S\), the ``generic''
+truth value: it is true at the point 1 and false at the point 0, so it
+is neither of the two constant values that the one-point space sees. In
+Book VII the object \(Ω\) plays the role of \(S\): subobjects of \(X\)
+correspond to maps \(X → Ω\), and the truth values of \(X\) form a
+Heyting algebra.}

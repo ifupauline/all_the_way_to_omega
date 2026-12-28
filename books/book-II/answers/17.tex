@@ -1,0 +1,96 @@
+\answerhead{sec-\bookid-17}{17}{Ideals and homomorphisms}
+
+\answer{17.1}{}{(a) Yes.
+
+(b) Yes: closed under subtraction and products, as in
+\xref{ex-II-16.1}{exercise 16.1} (e).
+
+(c) Yes: \(a/2^{n} − b/2^{m}\) and \((a/2^{n})(b/2^{m})\) again have a
+power of 2 as denominator.
+
+(d) No: \(\sqrt[3]{2} · \sqrt[3]{2} = \sqrt[3]{4}\) is not of the form
+\(a + b\sqrt[3]{2}\).
+
+Indeed, put \(t = \sqrt[3]{2}\) and suppose \(t^{2} = a + bt\) with
+\(a\), \(b ∈ ℤ\). Multiplying by \(t\),
+$2 = at + bt^2 = ab + (a + b^2)t$. Since \(t\) is irrational (if
+\(t = m/k\) in lowest terms, then \(m^{3} = 2k^{3}\) makes \(m\) even,
+and then \(8 \mid 2k^{3}\) makes \(k\) even), \(a + b^{2} = 0\) and
+\(ab = 2\), so \(a = {−}b^{2}\) and \(b^{3} = {−}2\), which no integer
+satisfies.
+
+(e) No: not closed under negatives.}
+\answer{17.2}{}{(b) is an ideal, hence a subring: a difference of two such functions is
+zero at 0 and at 1, and so is \(gf\) for every function \(g\).
+
+(a), (c) and (d) are subrings but not ideals. The conditions are kept by
+differences and products. But each of the three sets contains the
+constant function 1, and an ideal that contains 1 contains every
+function \(g = g · 1\). Not every function is in the set: \(g(x) = x\)
+is not in (a) or (c), and the constant function \(1/2\) is not in (d).}
+\answer{17.3}{}{One for each positive divisor of 12: \(⟨0⟩ = \{0\}\), \(⟨6⟩\), \(⟨4⟩\),
+\(⟨3⟩\), \(⟨2⟩\), \(⟨1⟩ = ℤ_{12}\). The additive subgroups of the cyclic
+group \(ℤ_{12}\) are cyclic (\xref{sec-II-10}{section 10}), and every
+subgroup \(⟨d⟩\) absorbs products, since \(x · kd = (xk)d\).}
+\answer{17.4}{}{\(K\) is non-empty since \(f(0) = 0\). If \(f(a) = f(b) = 0\), then
+\(f(a − b) = f(a) − f(b) = 0\). If \(f(a) = 0\) and \(x ∈ A\), then
+\(f(xa) = f(x) · 0 = 0\) and \(f(ax) = 0 · f(x) = 0\). ∎}
+\answer{17.5}{}{If \(J\) is an ideal, then \(0 = j − j ∈ J\), \({−}b = 0 − b ∈ J\) and
+\(a + b = a − ({−}b) ∈ J\); it absorbs products by definition.
+Conversely, if \(J\) is closed under addition and absorbs products, then
+\({−}b = ({−}1)b ∈ J\) (\xref{ex-II-16.5}{exercise 16.5}), so
+\(a − b = a + ({−}b) ∈ J\). ∎}
+\answer{17.6}{}{\((f + g)(c) = f(c) + g(c)\) and \((fg)(c) = f(c)g(c)\). It is onto,
+since constant functions take every value. The kernel is
+\(\{f\;{:}\;f(c) = 0\}\).}
+\answer{17.7}{}{\(2(m + n) = 2m + 2n\), but \(2(mn) ≠ (2m)(2n)\) in general: for
+\(m = n = 1\), \(2 ≠ 4\).}
+\answer{17.8}{}{It is a bijection (its own inverse), and the conjugate of \(z + w\) is
+the sum of the conjugates.
+\((a + bi)(c + di) = (ac − bd) + (ad + bc)i\), and
+\((a − bi)(c − di) = (ac − bd) − (ad + bc)i\), its conjugate. ∎}
+\answer{17.9}{}{If \(a\), \(b\) lie in \(I ∩ J\), so does \(a − b\); if \(a\) lies in
+both, so do $xa$ and $ax$. For \(I + J\):
+\((i + j) − (i^{\prime} + j^{\prime}) = (i − i^{\prime}) + (j − j^{\prime})\),
+and \(x(i + j) = xi + xj\), \((i + j)x = ix + jx\). A multiple of 4 and
+of 6 has the factors \(2^{2}\) and 3, so it is a multiple of 12;
+conversely 12 is a multiple of both. ∎}
+\answer{17.10}{}{\(f(n) = f(1 + \cdots + 1) = n\,f(1)\) for \(n ≥ 1\), \(f(0) = 0\) and
+\(f({−}n) = {−}f(n)\), so \(f\) is determined by \(f(1)\). Also
+\(f(1) = f(1 · 1) = f(1)^{2}\), and in the domain \(ℤ\), \(x^{2} = x\)
+only for \(x = 0\), 1 (\xref{ex-II-19.8}{exercise 19.8}). This gives the
+zero map and the identity. ∎}
+\answer{17.11}{}{6, \(10 ∈ ⟨6⟩ + ⟨10⟩\), so \(10 − 6 = 4\) and \(6 − 4 = 2\) lie in it,
+hence \(⟨2⟩ ⊆ ⟨6⟩ + ⟨10⟩\); and every element \(6x + 10y\) is even. A
+common multiple of \(6 = 2 · 3\) and \(10 = 2 · 5\) is a multiple of 30,
+and 30 is a common multiple, so \(⟨6⟩ ∩ ⟨10⟩ = ⟨30⟩\).}
+\answer{17.12}{}{\(ℤ × \{0\}\) is closed under subtraction, and
+\((x, y)(n, 0) = (xn, 0) = (n, 0)(x, y)\). The diagonal is closed under
+subtraction and products, but \((1, 0)(1, 1) = (1, 0)\) is not on it. ∎}
+\answer{17.13}{}{\(⟨a, b⟩ = \{xa + yb\;{:}\;x, y ∈ ℤ\}\) is an ideal
+(\xref{it-II-17.7}{Theorem 17.7}), and it is not \(\{0\}\). It is an
+additive subgroup of \(ℤ\), so by \xref{it-II-10.4}{Corollary 10.4} it
+equals \(dℤ = ⟨d⟩\) for some \(d ≥ 1\), and \(d\) is its least positive
+element. By Bézout's identity (\xref{it-I-15.4}{Book I, Theorem 15.4}),
+the least positive integer of the form \(xa + yb\) is
+\(\operatorname{gcd}(a, b)\). So
+\(⟨a, b⟩ = ⟨\operatorname{gcd}(a, b)⟩\). ∎}
+\answer{17.14}{Closure under products is easy; for the difference, the binomial theorem
+is the only tool that expands a power of \(a − b\), and the exponent
+just has to be large enough to kill every term.}{0 is nilpotent. Let \(a^{m} = 0\) and \(b^{n} = 0\). Each term of the
+binomial expansion of \((a − b)^{m+n}\) (valid in a commutative ring)
+contains \(a^{i}b^{j}\) with \(i + j = m + n\), so \(i ≥ m\) or
+\(j ≥ n\), and the term is 0. So \(a − b\) is nilpotent. And
+\((xa)^{m} = x^{m}a^{m} = 0\) by commutativity. ∎}
+\answer{17.15}{As in \xref{ex-II-17.10}{exercise 17.10}, a homomorphism out of \(ℤ\) is
+fixed by the image of 1. The multiplicative condition reduces to one
+equation on that image, \(e^{2} = e\), which you solve by testing the
+six elements.}{\(f(n) = n · e\) with \(e = f(1)\), and \(e = f(1 · 1) = e^{2}\).
+Conversely, if \(e^{2} = e\), then \(n ↦ n · e\) is additive, and
+\((mn) · e = (mn) · e^{2} = (m · e)(n · e)\), so it is a ring
+homomorphism.
+
+The idempotents of \(ℤ_{6}\) are 0, 1, 3, 4 (\(3^{2} = 9 ≡ 3\),
+\(4^{2} = 16 ≡ 4\), while \(2^{2} = 4\) and \(5^{2} ≡ 1\)). So there are
+four homomorphisms: \(n ↦ 0\), \(n ↦ n\) mod 6, \(n ↦ 3n\) mod 6 and
+\(n ↦ 4n\) mod 6.}

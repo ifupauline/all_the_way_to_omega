@@ -1,0 +1,291 @@
+\gdef\seclabel{Core}\sectionpage{2}{Functors}{after Leinster, section 1.2\par\lab{You need} \xref{sec-V-1}{Section 1} (categories, opposite categories, groups as
+categories); \xref{sec-II-13}{Book II, section 13} (homomorphisms);
+\xref{sec-III-11}{Book III, section 11} (duality)}
+
+\head{The question}
+
+In many categories of \xref{sec-V-1}{section 1}, the maps preserve the
+structure of the objects. What is a structure-preserving map between two
+whole categories?
+
+\head{The idea}
+
+A functor is a structure-preserving map between categories: it sends
+objects to objects and arrows to arrows, and respects composition and
+identities.
+
+\figVtwoFunctor
+
+Most constructions you already know are functors. Forgetting structure
+(a group to its set of elements), building free structures, taking duals
+(\xref{sec-III-11}{Book III, section 11}), taking power sets: each one
+sends maps to maps compatibly with composition.
+
+\Needspace{10\baselineskip}
+
+\head{What a functor is}
+
+\nexttarget{it-\bookid-2.1}\statement{Definition 2.1}{Functor}{Leinster 1.2.1}{Let \(𝒜\) and \(ℬ\) be categories. A \emph{functor} \(F\;{:}\;𝒜 → ℬ\)
+assigns to each object \(A\) of \(𝒜\) an object \(F(A)\) of \(ℬ\), and
+to each map \(f\;{:}\;A → A^{\prime}\) of \(𝒜\) a map
+\(F(f)\;{:}\;F(A) → F(A^{\prime})\) of \(ℬ\), such that
+
+\display{F(g \circ f) = F(g) \circ F(f) \qquad F(1_A) = 1_{F(A)}}}
+
+In words: \(F\) sends objects to objects and arrows to arrows, and it
+respects composition and identities.
+
+\nexttarget{it-\bookid-2.2}\statement{Definition 2.2}{Composite functor, isomorphism of categories}{Leinster 1.2.2, 1.2.23}{Functors \(F\;{:}\;𝒜 → ℬ\) and \(G\;{:}\;ℬ → 𝒞\) have a composite
+\(G ∘ F\;{:}\;𝒜 → 𝒞\), given by \(A ↦ G(F(A))\) and \(f ↦ G(F(f))\); it
+is again a functor (\xref{ex-V-2.9}{exercise 2.9}). Every category \(𝒜\)
+has an identity functor \(1_{𝒜}\). Categories \(𝒜\) and \(ℬ\) are
+\emph{isomorphic} if there are functors \(F\;{:}\;𝒜 → ℬ\) and
+\(G\;{:}\;ℬ → 𝒜\) with \(G ∘ F = 1_{𝒜}\) and \(F ∘ G = 1_{ℬ}\).}
+
+\head{First examples}
+
+\emph{Examples (Leinster 1.2.3, 1.2.4, 1.2.7--1.2.9).} The first ones
+come from forgetting structure, from building it freely, and from groups
+and orders seen as categories.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Forgetful} functors, such as
+  \(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\), which sends a group to its
+  set of elements and a homomorphism to the same function. Likewise
+  \(\mathbf{Vect}_{k} → \mathbf{Set}\), \(\mathbf{Ring} → \mathbf{Ab}\)
+  (forget the multiplication) and the inclusion
+  \(\mathbf{Ab} → \mathbf{Grp}\).
+\item
+  \emph{Free} functors, such as
+  \(F\;{:}\;\mathbf{Set} → \mathbf{Vect}_{k}\), which sends a set \(S\)
+  to a space with basis \(S\) (\xref{sec-V-4}{section 4} gives the
+  details).
+\item
+  A functor between one-object categories is a monoid homomorphism;
+  between groups, a group homomorphism (\xref{ex-V-2.2}{exercise 2.2}).
+  A functor between preordered sets is an order-preserving map
+  (\xref{ex-V-2.3}{exercise 2.3}).
+\item
+  For a group \(G\) seen as a category, a functor \(G → \mathbf{Set}\)
+  is an \emph{action} of \(G\) on a set \(X\): a rule \((g, x) ↦ g · x\)
+  with \((gh) · x = g · (h · x)\) and \(e · x = x\)
+  (\xref{ex-V-2.11}{exercise 2.11}). A functor \(G → \mathbf{Vect}_{k}\)
+  is a \emph{linear representation} of \(G\).
+\end{itemize}
+
+Seeing a group as a category turns three familiar notions into one.
+Homomorphisms, actions and linear representations of \(G\) are all
+functors out of \(G\): into another group, into \(\mathbf{Set}\) and
+into \(\mathbf{Vect}_{k}\).
+
+\Needspace{9\baselineskip}
+
+\head{Contravariant functors}
+
+\nexttarget{it-\bookid-2.3}\statement{Definition 2.3}{Contravariant functor}{Leinster 1.2.10}{A \emph{contravariant functor} from \(𝒜\) to \(ℬ\) is a functor
+\(𝒜^{\mathrm{op}} → ℬ\). Concretely, it sends each map
+\(f\;{:}\;A → A^{\prime}\) to a map \(F(f)\;{:}\;F(A^{\prime}) → F(A)\)
+in the opposite direction, with \(F(g ∘ f) = F(f) ∘ F(g)\).}
+
+\figVtwoContra
+
+Examples: the dual space \(V^{*} = \mathbf{Vect}_{k}(V, k)\), with
+\(T ↦ T^{*}\), \(T^{*}(φ) = φ ∘ T\) (Leinster 1.2.12;
+\xref{sec-III-11}{Book III, section 11} writes \(V^{\prime}\) and
+\(T^{\prime}\)), and the power set \(A ↦ 𝒫(A)\) with \(f ↦ f^{-1}\), the
+inverse image (\xref{ex-V-2.7}{exercise 2.7}).
+
+\Needspace{7\baselineskip}
+
+\head{Presheaves}
+
+\nexttarget{it-\bookid-2.4}\statement{Definition 2.4}{Presheaf}{Leinster 1.2.15}{A \emph{presheaf} on \(𝒜\) is a functor
+\(𝒜^{\mathrm{op}} → \mathbf{Set}\).}
+
+For instance, for a space \(X\) let \(𝒪(X)\) be the ordered set of its
+open sets under \(⊆\) (\xref{sec-IV-11}{Book IV, section 11}), seen as a
+category. Sending \(U\) to the set of continuous functions \(U → ℝ\),
+and an inclusion \(U ⊆ U^{\prime}\) to ``restrict a function on
+\(U^{\prime}\) to \(U\)'', is a presheaf on \(𝒪(X)\).
+
+\figVtwoPresheaf
+
+\Needspace{10\baselineskip}
+
+\head{Faithful, full, and subcategories}
+
+\nexttarget{it-\bookid-2.5}\statement{Definition 2.5}{Faithful, full}{Leinster 1.2.16}{A functor \(F\;{:}\;𝒜 → ℬ\) is \emph{faithful} if for all objects \(A\),
+\(A^{\prime}\) the function
+\(𝒜(A, A^{\prime}) → ℬ(F(A), F(A^{\prime}))\), \(f ↦ F(f)\), is
+injective, and \emph{full} if it is surjective. The objects \(A\) and
+\(A^{\prime}\) are fixed: a faithful functor may send two maps with
+different domains to the same map (Leinster 1.2.17).}
+
+\figVtwoFaithful
+
+\nexttarget{it-\bookid-2.6}\statement{Definition 2.6}{Subcategory}{Leinster 1.2.18}{A \emph{subcategory} \(𝒮\) of \(𝒜\) is a choice of some objects of \(𝒜\)
+and, for any two of them \(S\), \(S^{\prime}\), some maps
+\(S → S^{\prime}\), containing the identities and closed under
+composition. It is \emph{full} if it contains all the maps of \(𝒜\)
+between its objects. The inclusion functor \(𝒮 → 𝒜\) is faithful, and it
+is full exactly when \(𝒮\) is a full subcategory. For example,
+\(\mathbf{Ab}\) is a full subcategory of \(\mathbf{Grp}\).}
+
+\Needspace{8\baselineskip}
+
+\head{Functors preserve isomorphisms}
+
+\nexttarget{it-\bookid-2.7}\statement{Proposition 2.7}{Functors preserve isomorphisms}{Leinster 1.2.21}{If \(f\;{:}\;A → B\) is an isomorphism and \(F\) is a functor, then
+\(F(f)\) is an isomorphism, with \(F(f)^{-1} = F(f^{-1})\). In
+particular, \(A ≅ B\) implies \(F(A) ≅ F(B)\).}
+
+\head{Proof, step by step: functors preserve isomorphisms (Proposition 2.7)}
+
+\begin{steps}
+\step{One composite is an identity.}{The first functor axiom, then the second.}{\(F(f^{-1}) ∘ F(f) = F(f^{-1} ∘ f) = F(1_{A})\), which is the identity
+of \(F(A)\).}
+\step{So is the other.}{The same two axioms, with \(f\) and \(f^{-1}\) exchanged.}{In the same way, \(F(f) ∘ F(f^{-1}) = F(f ∘ f^{-1}) = F(1_{B})\), the
+identity of \(F(B)\).}
+\step{Conclusion.}{This is \xref{it-V-1.2}{Definition 1.2} for \(F(f)\).}{So \(F(f^{-1})\) is an inverse of \(F(f)\), and by
+\xref{it-V-1.3}{Proposition 1.3} it is the inverse. ∎}
+\end{steps}
+
+Both axioms were used. Respecting composition alone would only give that
+\(F(f^{-1}) ∘ F(f)\) is \(F(1_{A})\), whatever that is.
+
+\head{Functors as invariants}
+
+The axioms are what make functors useful as \emph{invariants}. By
+\xref{it-V-2.7}{Proposition 2.7}, if \(F(A) ≇ F(B)\), then \(A ≇ B\).
+For instance, two groups whose sets of elements have different sizes are
+not isomorphic, because \(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) is a
+functor. The converse fails: a functor can send a map that is not an
+isomorphism to one that is (\xref{ex-V-2.5}{exercise 2.5}).
+
+\head{Example: the square acts on its vertices}
+
+The symmetries of the square act on its vertices. Number the vertices as
+in \xref{sec-II-6}{Book II, section 6}, so that \(r =\) (1~2~3~4) and
+\(s =\) (1~2)(3~4). As a functor \(X\;{:}\;D_{4} → \mathbf{Set}\), the
+single object goes to \(\{1, 2, 3, 4\}\), the map \(r\) goes to the
+permutation (1~2~3~4), \(s\) to (1~2)(3~4), and every other symmetry to
+the permutation it induces. The functor axioms say that
+\(X(gh) = X(g) ∘ X(h)\) and \(X(e) =\) identity: exactly the axioms of a
+group action.
+
+Composing with the functor that sends a permutation \(σ\) of
+\(\{1, 2, 3, 4\}\) to the linear map of \(ℝ^{4}\) with
+\(e_{k} ↦ e_{σ(k)}\) gives a functor \(D_{4} → \mathbf{Vect}_{ℝ}\), a
+linear representation of \(D_{4}\).
+
+\head{In practice: databases as functors}
+
+A database schema can be drawn as a small category: one object for each
+table, and one arrow for each column that points into another table (a
+\emph{foreign key}), such as Employee \(→\) Department, ``works in'',
+and Department \(→\) Employee, ``manager''.
+
+Equations between paths record rules, such as ``every manager works in
+the department they manage'': manager followed by works in is the
+identity of Department.
+
+The actual data, an \emph{instance} of the schema, is then a functor
+from this category to \(\mathbf{Set}\). Each table goes to its set of
+rows and each foreign key to a function between them, and since a
+functor respects composition, the rules hold in the data.
+
+\figVtwoDatabase
+
+A functor between schemas moves data from one to the other; the
+open-source tool CQL (Categorical Query Language, after the work of
+Spivak and Wisnesky) translates data between schemas in this way. Most
+databases in use are not built like this, but the description is exact.
+
+\begin{mistakes}
+\mistake{Forgetting to check that \(F\) sends identities to identities.}{Check both axioms. Respecting composition does not imply
+\(F(1_{A}) = 1_{FA}\): on the monoid \((\{0, 1\}, · )\) seen as a
+category, sending both maps to 0 respects composition, but sends the
+identity 1 to 0.}
+\mistake{Treating a contravariant functor as covariant.}{The dual of \(T\;{:}\;V → W\) goes from \(W^{*}\) to \(V^{*}\), and
+\((S ∘ T)^{*} = T^{*} ∘ S^{*}\).}
+\mistake{Thinking ``full and faithful'' means injective on objects.}{It is a condition on the maps between two fixed objects only
+(\xref{ex-V-2.14}{exercise 2.14}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Presheaves, the functors \(𝒜^{\mathrm{op}} → \mathbf{Set}\), are the
+most important functors in this Book. The presheaves on a small category
+\(𝒜\) form a category \([𝒜^{\mathrm{op}}, \mathbf{Set}]\)
+(\xref{sec-V-3}{section 3}). The simplest ones, \(𝒜({−}, A)\), are the
+representable functors of \xref{sec-V-9}{section 9}, and the Yoneda
+lemma (\xref{sec-V-10}{section 10}, \xref{it-V-10.1}{Theorem 10.1}) says
+how every presheaf is seen by them. Every presheaf category on a small
+\(𝒜\) is a topos (Book VII).
+
+On the open sets of a space, presheaves are ``data that can be
+restricted to smaller open sets'', and sheaves (Book VIII) are the
+presheaves whose data can also be glued.
+
+\takeaway{A functor sends objects to objects and maps to maps, respecting
+composition and identities; homomorphisms, actions, duals and free
+constructions are all functors.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-2.1}{2.1},
+\xref{ex-\bookid-2.3}{2.3}, \xref{ex-\bookid-2.7}{2.7},
+\xref{ex-\bookid-2.11}{2.11}, \xref{ex-\bookid-2.15}{2.15}.
+
+\exercise{2.1}{}{}{Show that the forgetful functor \(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\)
+is faithful but not full.}
+\exercise{2.2}{}{}{Show that functors between groups (as one-object categories) are exactly
+the group homomorphisms.}
+\exercise{2.3}{◆}{cf. Leinster, 1.2}{Show that functors between preordered sets are exactly the
+order-preserving maps.}
+\exercise{2.4}{}{}{Describe a functor from the group \(ℤ_{4}\) (as a category) to
+\(\mathbf{Set}\) that rotates the four vertices of a square.}
+\exercise{2.5}{◆}{}{Give a functor that sends a map which is not an isomorphism to an
+isomorphism. (So the converse of \xref{it-V-2.7}{Proposition 2.7} is
+false.)}
+\exercise{2.6}{}{}{Regard the ordered sets \(\{0 < 1\}\) and \(\{0 < 1 < 2\}\) as
+categories. How many functors are there from the first to the second?
+Which of them are faithful, and which are full?}
+\exercise{2.7}{◆}{}{Show that \(A ↦ 𝒫(A)\), \(f ↦ f^{-1}\) (inverse image) is a functor
+\(\mathbf{Set}^{\mathrm{op}} → \mathbf{Set}\), and that \(A ↦ 𝒫(A)\),
+\(f ↦ (S ↦ f(S))\) is a functor \(\mathbf{Set} → \mathbf{Set}\).}
+\exercise{2.8}{}{}{Show that \(V ↦ V^{*}\), \(T ↦ T^{*}\) (the dual map) is a functor
+\((\mathbf{Vect}_{k})^{\mathrm{op}} → \mathbf{Vect}_{k}\).}
+\exercise{2.9}{}{}{Show that the composite of two functors is a functor.}
+\exercise{2.10}{}{}{Show that the forgetful functor \(\mathbf{Vect}_{k} → \mathbf{Set}\) is
+faithful but not full.}
+\exercise{2.11}{}{}{For a group \(G\), show that a functor \(G → \mathbf{Set}\) is the same
+thing as an action of \(G\) on a set.}
+\exercise{2.12}{}{}{For a commutative ring \(R\), let \(\operatorname{GL}_{n}(R)\) be the
+group of invertible \(n × n\) matrices with entries in \(R\). For a ring
+homomorphism \(φ\;{:}\;R → S\), show that \((a_{ij}) ↦ (φ(a_{ij}))\) is
+a group homomorphism
+\(\operatorname{GL}_{n}(R) → \operatorname{GL}_{n}(S)\), and that this
+makes \(\operatorname{GL}_{n}\) a functor
+\(\mathbf{CRing} → \mathbf{Grp}\).}
+\exercise{2.13}{◆}{cf. Leinster, 1.2}{Show that the image of a functor need not be a subcategory: find
+\(F\;{:}\;𝒜 → ℬ\) such that two maps in the image compose to a map that
+is not in the image.}
+\exercise{2.14}{◆}{}{Find a full and faithful functor that is not injective on objects.}
+\exercise{2.15}{★}{cf. Leinster, 1.2}{Show that there is no functor \(Z\;{:}\;\mathbf{Grp} → \mathbf{Grp}\)
+such that \(Z(G)\) is the centre of \(G\) for every group \(G\),
+whatever \(Z\) does on maps.}
+
+\hinthead
+
+\hint{2.3}{In a preordered set there is at most one map between two objects.}
+\hint{2.5}{Use a functor to the category \(\mathbf{1}\), or the forgetful functor
+\(\mathbf{Top} → \mathbf{Set}\).}
+\hint{2.7}{Compare \((g ∘ f)^{-1}(S)\) with \(f^{-1}(g^{-1}(S))\).}
+\hint{2.13}{Send two maps that are not composable in \(𝒜\) to two maps that are
+composable in \(ℬ\).}
+\hint{2.14}{Use a category with two isomorphic objects.}
+\hint{2.15}{Look at \(S_{2} → S_{3} → S_{2}\) (inclusion, then the sign), whose
+composite is the identity.}

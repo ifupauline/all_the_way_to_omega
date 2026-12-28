@@ -1,0 +1,68 @@
+\answerhead{sec-\bookid-7}{7}{The vector space of linear maps}
+
+\answer{7.1}{}{(a) Yes.
+
+(b) No: \((0, 0) ↦ (1, 0)\), against \xref{it-III-7.7}{Proposition 7.7}.
+
+(c) No: \((2, 2) ↦ (4, 0)\), but \(2 · T(1, 1) = (2, 0)\).
+
+(d) Yes.}
+\answer{7.2}{}{$\operatorname{conj}(z + w) = \operatorname{conj} z + \operatorname{conj} w$
+and $\operatorname{conj}(rz) = r \operatorname{conj} z$ for real \(r\),
+so it is \(ℝ\)-linear. But $\operatorname{conj}(i \cdot 1) = -i$ while
+$i \cdot \operatorname{conj}(1) = i$, so it is not \(ℂ\)-linear. ∎}
+\answer{7.3}{}{\(T(x, y) = xT(1, 0) + yT(0, 1) = x(1, 2, 3) + y(0, 1, 1) = (x, 2x + y, 3x + y)\),
+so \(T(2, 5) = (2, 9, 11)\).}
+\answer{7.4}{}{\((x, y) = ((x + y)/2)(1, 1) + ((x − y)/2)(1, {−}1)\), so
+\(T(x, y) = ((x + y)/2) · 2 + ((x − y)/2) · 0 = x + y\).}
+\answer{7.5}{}{No: \((1, 1) = (1, 0) + (0, 1)\), so linearity forces
+\(T(1, 1) = T(1, 0) + T(0, 1) = 2\).}
+\answer{7.6}{}{\(D^{2}(x^{3}) = 6x\) and \(D^{4}(x^{3}) = 0\).}
+\answer{7.7}{}{\(T({−}v) = T(({−}1)v) = ({−}1)Tv = {−}Tv\). ∎}
+\answer{7.8}{}{\(ST(x, y) = S(x, 0) = (0, x)\) and \(TS(x, y) = T(y, x) = (y, 0)\). So
+\(ST ≠ TS\).}
+\answer{7.9}{}{If \(Σa_{k}v_{k} = 0\) with not all \(a_{k} = 0\), then
+\(Σa_{k}Tv_{k} = T(Σa_{k}v_{k}) = T(0) = 0\), a non-trivial relation
+among the \(Tv_{k}\). ∎
+
+The converse is false: the zero map sends every list, even an
+independent one, to a dependent list of zeros.}
+\answer{7.10}{}{Let \(v = T(1)\). Then $T(a) = T(a \cdot 1) = a\,T(1) = av$. If also
+\(T(a) = av^{\prime}\) for all \(a\), then \(a = 1\) gives
+\(v^{\prime} = v\). ∎}
+\answer{7.11}{}{Let \(c_{k} = φ(e_{k})\), where \(e_{1}\), \(\ldots\), \(e_{n}\) is the
+standard basis. Then
+\(φ(x) = φ(Σx_{k}e_{k}) = Σx_{k}φ(e_{k}) = Σc_{k}x_{k}\). ∎}
+\answer{7.12}{}{\((S + T)v = Sv + Tv\) and \((λT)v = λ(Tv)\) by
+\xref{it-III-7.3}{Definition 7.3}, which is exactly linearity of
+\(T ↦ Tv\). ∎}
+\answer{7.13}{The only tool for building linear maps is \xref{it-III-7.2}{Lemma 7.2},
+which needs a basis of all of \(V\); the natural basis is one that
+contains a basis of \(U\), where the values are already given.}{Let \(u_{1}\), \(\ldots\), \(u_{m}\) be a basis of \(U\) (\(U\) is
+finite-dimensional as a subspace of \(V\)), and extend it to a basis
+\(u_{1}\), \(\ldots\), \(u_{m}\), \(v_{1}\), \(\ldots\), \(v_{n}\) of
+\(V\). By \xref{it-III-7.2}{Lemma 7.2} there is \(T ∈ ℒ(V, W)\) with
+\(Tu_{i} = Su_{i}\) and \(Tv_{j} = 0\). \(T\) restricted to \(U\) and
+\(S\) are linear maps on \(U\) that agree on a basis of \(U\), so they
+agree on \(U\). ∎}
+\answer{7.14}{}{If \(v = Σa_{k}v_{k}\), then \(Tv = Σa_{k}Tv_{k}\), so the values on a
+spanning list determine \(T\). But they cannot be chosen freely: for the
+spanning list \((1, 0)\), \((0, 1)\), \((1, 1)\) of \(ℝ^{2}\),
+\(T(1, 1)\) must equal \(T(1, 0) + T(0, 1)\)
+(\xref{ex-III-7.5}{exercise 7.5}). Free choice needs an independent
+list, and a basis gives both.}
+\answer{7.15}{Commuting with \emph{every} \(S\) is a strong condition, so test it on
+cleverly chosen \(S\). A map that fixes \(v\) and kills $Tv$ can only
+commute with \(T\) if $Tv$ is already a multiple of \(v\).}{If \(V = \{0\}\) there is nothing to prove. Let \(v ≠ 0\). Suppose \(v\)
+and $Tv$ were independent; extend them to a basis and, by
+\xref{it-III-7.2}{Lemma 7.2}, choose \(S\) with \(Sv = v\) and
+\(S(Tv) = 0\). Then \(Tv = TSv = STv = 0\), contradicting independence.
+So \(Tv = a(v)v\) for some scalar \(a(v)\).
+
+For independent \(v\), \(w\):
+\(a(v + w)v + a(v + w)w = T(v + w) = a(v)v + a(w)w\), so
+\(a(v) = a(v + w) = a(w)\).
+
+For \(w = cv\) with \(c ≠ 0\): \(T(cv) = cTv = a(v)(cv)\), so
+\(a(cv) = a(v)\). So \(a(v)\) is the same scalar \(a\) for every
+\(v ≠ 0\), and \(T = aI\) (also at 0). ∎}

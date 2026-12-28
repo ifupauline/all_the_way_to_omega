@@ -1,0 +1,49 @@
+% Section VIII.14
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIIfourteenLocal}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[bg] (0,.35) rectangle (9,2.9); \draw[line width=1pt] (0,0) -- (9,0); \node[right] at (9.05,0) {$U$}; \node[right] at (9.05,1.6) {$Y$};
+\draw[ac,line width=1.2pt] (0,1) .. controls (1.2,1.5) and (2.4,1.4) .. (3.6,.8); \draw[bl,line width=1.2pt] (2.7,1.9) .. controls (3.8,2.5) and (5.2,2.5) .. (6.4,1.9); \draw[ac,line width=1.2pt] (5.6,1) .. controls (6.6,1.4) and (7.8,1.6) .. (9,1.2);
+\draw[ac,line width=1.6pt] (0,-.35) -- (3.6,-.35); \draw[bl,line width=1.6pt] (2.7,-.6) -- (6.4,-.6); \draw[ac,line width=1.6pt] (5.6,-.35) -- (9,-.35);
+\node[below] at (1.5,-.4) {$V_1$}; \node[below] at (4.5,-.65) {$V_2$}; \node[below] at (7.7,-.4) {$V_3$}; \node[above] at (1.3,1.3) {$\beta_1$}; \node[above] at (4.6,2.3) {$\beta_2$}; \node[above] at (7.4,1.45) {$\beta_3$};
+\end{tikzpicture}}{\lab{``There exists $y$'' is a local statement.} Each piece $V_i$ of a cover of $U$ has a witness $\beta_i$ of its own. On the overlaps the witnesses need not agree. So in general they do not glue to one witness over $U$.}}
+
+\newcommand{\figVIIIfourteenFuture}{\drawing{\begin{tikzpicture}[x=1cm,y=.95cm,nn/.style={circle,draw=gr!70,fill=white,inner sep=1.7pt}]
+\foreach \s/\t in {0/{$U$ forces $\varphi\Rightarrow\psi$},6.6/{$U$ does not force $\varphi\Rightarrow\psi$}} {\begin{scope}[shift={(\s,0)}]
+\foreach \a/\b/\c/\d in {0/0/-1.3/-1,0/0/1.3/-1,-1.3/-1/-2/-2,-1.3/-1/-.7/-2,1.3/-1/.7/-2,1.3/-1/2/-2} \draw[thinline] (\a,\b) -- (\c,\d);
+\node[nn,label=above:$U$] at (0,0) {}; \node[nn] at (-1.3,-1) {}; \node[nn] at (-.7,-2) {}; \node[hot,label=right:{$\varphi,\psi$}] at (1.3,-1) {}; \node[hot] at (2,-2) {}; \node[hot] at (.7,-2) {}; \node at (0,-3.1) {\t};
+\end{scope}}
+\node[hot] at (-2,-2) {}; \node[below] at (-2,-2.1) {$\varphi,\psi$}; \node[below] at (.7,-2.1) {$\varphi,\psi$}; \node[below] at (2,-2.1) {$\varphi,\psi$};
+\node[draw=ac,line width=1pt,fill=white,inner sep=2.6pt] at (4.6,-2) {}; \node[below] at (4.6,-2.1) {only $\varphi$}; \node[below] at (7.3,-2.1) {$\varphi,\psi$}; \node[below] at (8.6,-2.1) {$\varphi,\psi$};
+\end{tikzpicture}}{\lab{A promise about the future.} Later stages are drawn below. At the white circles $\varphi$ does not hold (yet). Left: wherever $\varphi$ appears, $\psi$ holds too. Right: one later stage (the square) has $\varphi$ without $\psi$, and the promise made at $U$ is broken.}}
+
+\newcommand{\figVIIIfourteenForces}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.4em,row sep=2.7em]
+\& \{x\mid\varphi(x)\} \figVIIcorner \arrow[r] \arrow[d, tail] \& 1 \arrow[d, tail, "\mathrm{true}"] \\ U \arrow[r, "\alpha"'] \arrow[ur, dashed] \& X \arrow[r, "\varphi"'] \& \Omega
+\end{tikzcd}}{\lab{When $U$ forces $\varphi(\alpha)$.} The dashed arrow exists. Equivalently, the composite $U\to\Omega$ in the lower row is ``true''.}}
+
+\newcommand{\figVIIIfourteenCharacter}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.2em,row sep=2.7em]
+\& \& S \arrow[d, tail] \\ V \arrow[r, "p"'] \arrow[urr, dashed, bend left=14] \& U \arrow[r, "\alpha"'] \arrow[ur] \& X
+\end{tikzcd}\hspace{4.5em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.2em,row sep=2.7em]
+\& \& S \arrow[d, tail] \\ V \arrow[r, two heads, "p"'] \arrow[urr, bend left=14] \& U \arrow[r, "\alpha"'] \arrow[ur, dashed] \& X
+\end{tikzcd}}{\lab{Monotonicity and local character.} The dashed arrow exists because of the others. Left: from $U$ to a later stage $V$. Right: from a cover $V$ back to $U$; here $p$ must be epic.}}
+
+\newcommand{\figVIIIfourteenExists}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.4em,row sep=2.5em]
+V \figVIIcorner \arrow[r] \arrow[d, two heads, "p"'] \& R \arrow[r, tail] \arrow[d, two heads] \& X\times Y \arrow[d, "\pi_1"] \\ U \arrow[r] \arrow[rr, bend right=28, "\alpha"'] \& M \arrow[r, tail] \& X
+\end{tikzcd}}}
+
+\newcommand{\figVIIIfourteenCohen}{\drawing{\begin{tikzpicture}[x=1cm,y=.9cm,bb/.style={rectangle,fill=bl,inner sep=2.1pt}]
+\foreach \a/\b/\c/\d in {0/0/-2.4/-1,0/0/2.4/-1,-2.4/-1/-3.6/-2,-2.4/-1/-1.2/-2,2.4/-1/1.2/-2,2.4/-1/3.6/-2,-1.2/-2/-1.8/-3,-1.2/-2/-.6/-3,1.2/-2/.6/-3,1.2/-2/1.8/-3} \draw[thinline] (\a,\b) -- (\c,\d);
+\node[pt,label=above:{$p\Vdash\varphi\vee\psi$}] at (0,0) {}; \node[pt] at (-2.4,-1) {}; \node[pt] at (2.4,-1) {}; \node[pt] at (-1.2,-2) {}; \node[pt] at (1.2,-2) {};
+\node[hot,label=left:$\varphi$] at (-3.6,-2) {}; \node[bb,label=right:$\psi$] at (3.6,-2) {}; \node[bb,label=below:$\psi$] at (-1.8,-3) {}; \node[hot,label=below:$\varphi$] at (-.6,-3) {}; \node[hot,label=below:$\varphi$] at (.6,-3) {}; \node[bb,label=below:$\psi$] at (1.8,-3) {};
+\end{tikzpicture}}{\lab{A disjunction in Cohen's forcing.} Neither $\varphi$ nor $\psi$ is decided at $p$ itself. But every way down from $p$ comes to a condition that forces $\varphi$ (red points) or one that forces $\psi$ (blue squares). This is enough.}}
+
+\newcommand{\figVIIIfourteenInvertible}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=.7pt,gr] (0,0) -- (10,0); \node[right] at (10.05,0) {$\mathbb{R}$};
+\draw[ac,line width=1.3pt] (0,1.3) .. controls (1.4,1.2) and (2.3,.1) .. (3.5,0) -- (6.2,0) .. controls (7,.05) and (7.4,-.6) .. (8,-.6) .. controls (8.6,-.6) and (9,-.1) .. (9.3,.4) .. controls (9.5,.7) and (9.7,.9) .. (10,1.1); \node at (.9,1.45) {$a$};
+\foreach \x in {3.5,6.2,9.03} \draw[thinline,dashed] (\x,1.3) -- (\x,-1.6);
+\draw[bl,line width=2pt] (0,-1.15) -- (3.38,-1.15) (6.32,-1.15) -- (8.91,-1.15) (9.15,-1.15) -- (10,-1.15); \draw[ac,line width=2pt] (3.62,-1.15) -- (6.08,-1.15);
+\node[below] at (1.7,-1.2) {inv$(a)$}; \node[below] at (4.85,-1.2) {$\neg\,$inv$(a)$}; \node[below] at (7.6,-1.2) {inv$(a)$}; \node[below] at (9.65,-1.2) {inv$(a)$};
+\end{tikzpicture}}{\lab{Where is $a$ invertible?} The open sets on which inv$(a)$ is forced are those where $a$ has no zero; $\neg\,$inv$(a)$ is forced where $a$ is $0$ on a whole open set. No neighbourhood of a point on a dashed line forces either of them.}}
+
+\newcommand{\figVIIIfourteenSection}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.4em,row sep=2.6em]
+\& U\times X \arrow[d, two heads, "{e=\langle\pi_1,\alpha'\rangle}"] \\ V\times Y \arrow[ur, dashed, "k"] \arrow[r, two heads, "r\times 1_Y"'] \& U\times Y
+\end{tikzcd}}}

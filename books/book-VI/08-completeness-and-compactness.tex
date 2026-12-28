@@ -1,0 +1,549 @@
+\gdef\seclabel{When needed}\sectionpage{8}{Completeness and compactness}{after van Dalen, §4.1--§4.2\par\lab{You need} \xref{sec-VI-4}{Section 4} (completeness for propositional logic,
+maximally consistent sets), \xref{sec-VI-6}{section 6} (truth in a
+structure) and \xref{sec-VI-7}{section 7} (derivations, the witness
+formula); \xref{sec-IV-10}{Book IV, section 10} (Zorn's lemma)\par\lab{When needed:} for completeness and compactness, before
+\xref{sec-VIII-22}{Book VIII, section 22}.}
+
+\head{The question}
+
+Soundness (\xref{it-VI-7.5}{Theorem 7.5}) says that \(⊢\) proves only
+consequences. Does it prove all of them? If a sentence is true in every
+model of \(Γ\), must there be a derivation of it from \(Γ\)?
+
+\head{The idea}
+
+\(Γ ⊨ φ\) is a statement about all structures, of every size, a totality
+we cannot survey. \(Γ ⊢ φ\) is a statement about one finite object, a
+derivation. The completeness theorem says they are the same.
+
+So the rules of \xref{sec-VI-7}{section 7} are enough: every argument
+that is valid because of its logical form alone can be written out as a
+derivation. Mathematicians rely on this every day without saying so; it
+is why ``this follows logically from the axioms of a group'' has a
+definite meaning.
+
+This section proves the converse, Gödel's completeness theorem, by the
+method of \xref{sec-VI-4}{section 4}: a consistent set is enlarged until
+it describes a structure completely, and the structure is then built out
+of the syntax itself. Two new problems appear. The structure needs
+elements, and we make them from closed terms. And if the set contains
+\(∃x\,φ\), the structure must contain a witness, so we add names for
+witnesses. The proof follows Henkin (1949).
+
+\figVIeightPlan
+
+The proof makes a model out of words. Call the enlarged set \(Δ\). The
+elements are the closed terms, with two terms identified when \(Δ\) says
+they are equal; the relations are what \(Δ\) says they are. Two things
+make this work.
+
+\begin{itemize}
+\tightlist
+\item
+  Maximality decides every sentence, as in \xref{sec-VI-4}{section 4}.
+\item
+  Witnesses make \(∃\) honest: if \(Δ\) says \(∃x\,φ\), then the model
+  needs an element satisfying \(φ\), and the only elements are closed
+  terms, so some closed term \(c\) must have \(φ(c) ∈ Δ\).
+\end{itemize}
+
+\head{Sets that decide every sentence}
+
+Throughout this section \(Γ\), \(Δ\) are sets of \emph{sentences}, and
+\(K\) denotes a language that may have more constant symbols than our
+fixed language \(L\).
+
+\nexttarget{it-\bookid-8.1}\statement{Definition 8.1}{Maximally consistent sets and witnesses}{van Dalen, Definition 4.1.4}{Let \(Δ\) be a set of sentences of \(K\).
+
+\begin{itemize}
+\tightlist
+\item
+  \(Δ\) is \emph{maximally consistent in \(K\)} if \(Δ\) is consistent
+  and no consistent set of sentences of \(K\) properly contains \(Δ\).
+\item
+  \(Δ\) \emph{has witnesses} (is a \emph{Henkin set}) if for every
+  sentence \(∃x\,φ\) of \(K\) there is a constant symbol \(c\) of \(K\)
+  with \((∃x\,φ → φ[c/x]) ∈ Δ\). Such a \(c\) is a \emph{witness} for
+  \(∃x\,φ\).
+\end{itemize}}
+
+Van Dalen works with \emph{theories}, sets of sentences closed under
+\(⊢\). A maximally consistent set is automatically one, by
+\xref{it-VI-8.2}{Lemma 8.2}.
+
+\nexttarget{it-\bookid-8.2}\statement{Lemma 8.2}{Maximally consistent sets of sentences}{cf. Lemma 4.7}{If \(Δ\) is maximally consistent in \(K\), then the six properties of
+\xref{it-VI-4.7}{Lemma 4.7} hold for all sentences \(φ\), \(ψ\) of
+\(K\). In particular, a sentence \(φ\) of \(K\) with \(Δ ⊢ φ\) belongs
+to \(Δ\), and exactly one of \(φ\) and \(¬φ\) belongs to \(Δ\).}
+
+\emph{Proof.} The proof of \xref{it-VI-4.7}{Lemma 4.7} uses only the
+rules of \xref{sec-VI-3}{section 3} and \xref{it-VI-4.3}{Lemma 4.3}, and
+every set it adds a formula to is a set of sentences of \(K\). So it
+applies word for word. ∎
+
+\nexttarget{it-\bookid-8.3}\statement{Lemma 8.3}{Lindenbaum}{van Dalen, Lemma 4.1.9}{Every consistent set \(Γ\) of sentences of \(K\) is contained in a set
+that is maximally consistent in \(K\).}
+
+\emph{Proof.} Let \(P\) be the set of consistent sets of sentences of
+\(K\) that contain \(Γ\), ordered by \(⊆\). \(P\) contains \(Γ\), so it
+is not empty.
+
+Let \(C\) be a non-empty chain in \(P\) and \(U\) its union. \(U\)
+contains \(Γ\). If \(U\) were inconsistent, a derivation of \(⊥\) from
+\(U\) would use finitely many hypotheses (\xref{it-VI-3.4}{Lemma 3.4}
+(e)), each in some member of \(C\). Since \(C\) is a chain, one member
+contains them all, and that member would be inconsistent. So \(U ∈ P\)
+is an upper bound of \(C\).
+
+By Zorn's lemma (\xref{it-IV-10.4}{Book IV, Theorem 10.4}), \(P\) has a
+maximal element, which is a maximally consistent set in \(K\) containing
+\(Γ\). ∎
+
+If \(K\) has countably many symbols, the enumeration of
+\xref{it-VI-4.6}{Lemma 4.6} does the same without Zorn's lemma, because
+then there are countably many sentences
+(\xref{ex-VI-5.13}{exercise 5.13}).
+
+\head{Adding a witness for every ``there exists''}
+
+Adding a constant for each existential sentence creates new existential
+sentences, so the process is repeated \(ω\) times.
+\xref{it-VI-7.7}{Theorem 7.7} is what makes each new constant harmless:
+classically there is always an element that serves as a witness if
+anything does.
+
+\figVIeightStages
+
+\nexttarget{it-\bookid-8.4}\statement{Lemma 8.4}{Adding witnesses}{van Dalen, Lemmas 4.1.7 and 4.1.8}{For a language \(K\), let \(K^{w}\) be \(K\) together with a new
+constant symbol \(c_{φ}\) for each sentence \(∃x\,φ\) of \(K\)
+(different constants for different sentences), and for a set \(Γ\) of
+sentences of \(K\) let
+
+\display{\Gamma^w = \Gamma \cup \{\, \exists x\,\varphi \to \varphi[c_\varphi/x] \;:\; \exists x\,\varphi \text{ a sentence of } K \,\}}
+
+(a) If \(Γ\) is consistent, so is \(Γ^{w}\).
+
+(b) Let \(L_{0} = L\), \(Γ_{0} = Γ\), \(L_{n+1} = (L_{n})^{w}\) and
+\(Γ_{n+1} = (Γ_{n})^{w}\), and let \(L_{ω}\) and \(Γ_{ω}\) be the unions
+of the \(L_{n}\) and of the \(Γ_{n}\). If \(Γ\) is consistent, then
+\(Γ_{ω}\) is a consistent set of sentences of \(L_{ω}\), and every
+sentence \(∃x\,φ\) of \(L_{ω}\) has a witness whose witness sentence
+lies in \(Γ_{ω}\).}
+
+\head{Proof, step by step: adding witnesses (Lemma 8.4)}
+
+\begin{steps}
+\step{A larger language is harmless.}{So ``consistent'' means the same in \(L\), in \(L_{n}\) and in
+\(L_{ω}\).}{First, consistency does not depend on the language: if a derivation of
+\(⊥\) from \(Γ\) uses constants that do not occur in \(Γ\), replace each
+of them by a variable not occurring in the derivation
+(\xref{it-VI-7.4}{Theorem 7.4} (i)); the result is a derivation of \(⊥\)
+from \(Γ\) in the language of \(Γ\).}
+\step{(a) Only finitely many witness sentences matter.}{We shall remove the witness sentences one at a time.}{Suppose \(Γ^{w} ⊢ ⊥\). A derivation uses finitely many of the new
+sentences (\xref{it-VI-3.4}{Lemma 3.4} (e)), so
+\(Γ ∪ \{σ_{1}, \ldots, σ_{n}\} ⊢ ⊥\), where
+\(σ_{i} = ∃x_{i}\,φ_{i} → φ_{i}[c_{i}/x_{i}]\) with distinct constants
+\(c_{i}\). We show by induction on \(n\) that then \(Γ ⊢ ⊥\),
+contradicting the consistency of \(Γ\). For \(n = 0\) there is nothing
+to do.}
+\step{(a) The last constant becomes a variable.}{Nothing was assumed about \(c\), so what is proved of \(c\) holds for
+every \(y\).}{Let \(Γ^{\prime} = Γ ∪ \{σ_{1}, \ldots, σ_{n-1}\}\), so that
+\(Γ^{\prime}\), \(σ_{n} ⊢ ⊥\), and write \(σ_{n} = ∃x\,φ → φ[c/x]\). By
+\({→}\mathrm{I}\), \(Γ^{\prime} ⊢ ¬σ_{n}\). The constant \(c\) does not
+occur in \(Γ^{\prime}\): \(Γ\) and the \(φ_{i}\) are in \(K\), and the
+other \(c_{i}\) are different from \(c\).
+
+Take a derivation of \(¬σ_{n}\) from \(Γ^{\prime}\) and a variable \(y\)
+not occurring in it. By \xref{it-VI-7.4}{Theorem 7.4} (ii),
+\(Γ^{\prime} ⊢ ∀y\,¬(∃x\,φ → φ[y/x])\), since \(c\) does not occur in
+\(φ\).}
+\step{(a) But some \(y\) is a witness.}{``No \(y\) is a witness'' contradicts the witness formula.}{By \xref{it-VI-7.7}{Theorem 7.7}, \(⊢ ∃y(∃x\,φ → φ[y/x])\), since \(y\)
+does not occur in \(φ\). Write \(χ\) for \(∃x\,φ → φ[y/x]\). From the
+hypothesis \(χ\) and \(∀y\,¬χ\), \({∀}\mathrm{E}\) and \({→}\mathrm{E}\)
+give \(⊥\), and \({∃}\mathrm{E}\) from \(∃y\,χ\) then gives \(⊥\) (\(y\)
+is not free in \(⊥\) or in \(∀y\,¬χ\)). So \(Γ^{\prime} ⊢ ⊥\), and by
+the induction hypothesis \(Γ ⊢ ⊥\).}
+\step{(b) The union is consistent.}{A derivation is finite, so it lives at some stage \(n\).}{By (a) and induction on \(n\), every \(Γ_{n}\) is consistent. A
+derivation of \(⊥\) from \(Γ_{ω}\) would use finitely many sentences,
+all in one \(Γ_{n}\) because the \(Γ_{n}\) increase; so \(Γ_{ω}\) is
+consistent.}
+\step{(b) Every sentence \(∃x\,φ\) has its witness.}{The constant that is missing at stage \(n\) is added at stage \(n + 1\).}{A sentence \(∃x\,φ\) of \(L_{ω}\) has finitely many symbols, so it is a
+sentence of some \(L_{n}\), and its witness sentence
+\(∃x\,φ → φ[c_{φ}/x]\) lies in \(Γ_{n+1} ⊆ Γ_{ω}\). ∎}
+\end{steps}
+
+\head{The model made of words}
+
+\nexttarget{it-\bookid-8.5}\statement{Lemma 8.5}{The term model}{van Dalen, proof of Lemma 4.1.11}{Let \(Δ\) be a set of sentences of \(K\) that is maximally consistent in
+\(K\) and has witnesses. For closed terms \(t\), \(s\) of \(K\) put
+\(t ∼ s\) if \((t = s) ∈ Δ\), and write \([t]\) for the class of \(t\).
+Let \(𝔗\), the \emph{term model} of \(Δ\), be the structure with
+universe \{\([t]\;{:}\;t\) a closed term of \(K\)\} and
+
+\display{P^{\mathfrak{T}}([t_1], \dots, [t_k]) \iff P(t_1, \dots, t_k) \in \Delta, \qquad f^{\mathfrak{T}}([t_1], \dots, [t_k]) = [f(t_1, \dots, t_k)], \qquad c^{\mathfrak{T}} = [c]}
+
+Then \(𝔗\) is a well-defined structure, \(t^{𝔗} = [t]\) for every closed
+term \(t\) of \(K\), and for every sentence \(σ\) of \(K\):
+
+\nopagebreak
+
+\display{\mathfrak{T} \models \sigma \iff \sigma \in \Delta}}
+
+\figVIeightTerms
+
+\head{Proof, step by step: the term model (Lemma 8.5)}
+
+\begin{steps}
+\step{\(∼\) is an equivalence relation, compatible with the symbols.}{The identity rules say exactly that \(=\) is a congruence, so we may
+divide by it (\xref{it-VI-6.9}{Proposition 6.9} shows the same for
+structures).}{\(t = t ∈ Δ\) by \(\mathrm{RI}_{1}\), and \(\mathrm{RI}_{2}\),
+\(\mathrm{RI}_{3}\) give symmetry and transitivity; each derived
+sentence lies in \(Δ\) by \xref{it-VI-8.2}{Lemma 8.2}.
+
+If \(t_{i} ∼ s_{i}\) for all \(i\) and \(P(t_{1}, \ldots, t_{k}) ∈ Δ\),
+then \(k\) applications of \(\mathrm{RI}_{4}\), one argument at a time,
+give \(P(s_{1}, \ldots, s_{k}) ∈ Δ\); likewise
+\(f(t_{1}, \ldots, t_{k}) = f(s_{1}, \ldots, s_{k}) ∈ Δ\)
+(\xref{ex-VI-8.6}{exercise 8.6}). So the definitions do not depend on
+the chosen terms.
+
+The universe is not empty: \(∃x(x = x)\) is a sentence of \(K\), so it
+has a witness, and \(K\) has a constant symbol.}
+\step{Every closed term denotes its own class.}{The operations were defined to copy the syntax.}{By induction on \(t\): \(c^{𝔗} = [c]\), and
+\(f(t_{1}, \ldots, t_{k})^{𝔗} = f^{𝔗}([t_{1}], \ldots, [t_{k}]) = [f(t_{1}, \ldots, t_{k})]\).
+In particular every element \([t]\) of the universe is the value of a
+closed term of \(K\).}
+\step{Atoms.}{The relations were defined by membership in \(Δ\).}{\(𝔗 ⊨ P(t_{1}, \ldots, t_{k})\) iff
+\(([t_{1}], \ldots, [t_{k}]) ∈ P^{𝔗}\) iff
+\(P(t_{1}, \ldots, t_{k}) ∈ Δ\), by step 2. \(𝔗 ⊨ t = s\) iff
+\([t] = [s]\) iff \((t = s) ∈ Δ\). \(⊥\) is false in \(𝔗\) and not in
+\(Δ\).}
+\step{Connectives.}{Membership in a maximally consistent set follows the truth tables.}{As in step 4 of the walkthrough of \xref{it-VI-4.9}{Theorem 4.9}: for
+instance \(𝔗 ⊨ φ → ψ\) iff \(𝔗 ⊭ φ\) or \(𝔗 ⊨ ψ\) iff (induction
+hypothesis) \(φ ∉ Δ\) or \(ψ ∈ Δ\) iff \((φ → ψ) ∈ Δ\), by
+\xref{it-VI-8.2}{Lemma 8.2} and \xref{it-VI-4.7}{Lemma 4.7} (e). \(∧\)
+and \(∨\) use \xref{it-VI-4.7}{Lemma 4.7} (c) and (d).}
+\step{Quantifiers, reduced to closed terms.}{Every element is named by a closed term, and a closed term can replace
+the name of its value.}{By step 2 and \xref{it-VI-6.4}{Lemma 6.4}, \(𝔗 ⊨ ∀x\,φ\) iff
+\(𝔗 ⊨ φ[t/x]\) for every closed term \(t\) of \(K\), and \(𝔗 ⊨ ∃x\,φ\)
+iff \(𝔗 ⊨ φ[t/x]\) for some \(t\).}
+\step{\(∃\).}{The witness turns ``something satisfies \(φ\)'' into an element that
+does.}{If \(∃x\,φ ∈ Δ\), let \(c\) be its witness. Then \(φ[c/x] ∈ Δ\) by
+\xref{it-VI-4.7}{Lemma 4.7} (e), so \(𝔗 ⊨ φ[c/x]\) by the induction
+hypothesis, and \(𝔗 ⊨ ∃x\,φ\).
+
+Conversely, if \(𝔗 ⊨ φ[t/x]\), then \(φ[t/x] ∈ Δ\) by the induction
+hypothesis, and \({∃}\mathrm{I}\) gives \(∃x\,φ ∈ Δ\).}
+\step{\(∀\).}{A universal sentence that fails must fail at a witness; this uses RAA,
+through \xref{ex-VI-7.11}{exercise 7.11}.}{If \(∀x\,φ ∈ Δ\), then \({∀}\mathrm{E}\) gives \(φ[t/x] ∈ Δ\) for every
+closed \(t\), so \(𝔗 ⊨ ∀x\,φ\) by the induction hypothesis and step 5.
+
+If \(∀x\,φ ∉ Δ\), then \(¬∀x\,φ ∈ Δ\), so \(∃x\,¬φ ∈ Δ\) by
+\xref{ex-VI-7.11}{exercise 7.11}. Its witness \(c\) gives
+\(¬φ[c/x] ∈ Δ\), so \(φ[c/x] ∉ Δ\), so \(𝔗 ⊭ φ[c/x]\) by the induction
+hypothesis, and \(𝔗 ⊭ ∀x\,φ\).}
+\step{The induction.}{The instances of a quantified sentence are its ``parts'' for the
+purposes of truth.}{Steps 6 and 7 apply the induction hypothesis to \(φ[t/x]\), which is not
+a subformula of \(∀x\,φ\) but has fewer connectives and quantifiers
+(\xref{ex-VI-5.8}{exercise 5.8}). So the induction is on that number, as
+in \xref{it-VI-6.4}{Lemma 6.4}. ∎}
+\end{steps}
+
+\head{Completeness}
+
+\nexttarget{it-\bookid-8.6}\statement{Theorem 8.6}{Model existence}{van Dalen, Lemma 4.1.11}{Every consistent set \(Γ\) of sentences of \(L\) has a model.}
+
+\emph{Proof.} By \xref{it-VI-8.4}{Lemma 8.4}, \(Γ ⊆ Γ_{ω}\), a
+consistent set of sentences of \(L_{ω}\) with witnesses for every
+sentence \(∃x\,φ\) of \(L_{ω}\). By \xref{it-VI-8.3}{Lemma 8.3},
+\(Γ_{ω} ⊆ Δ\) for some \(Δ\) maximally consistent in \(L_{ω}\). \(Δ\)
+still has witnesses, since the witness sentences of \(Γ_{ω}\) lie in
+\(Δ\) and the language has not changed. By \xref{it-VI-8.5}{Lemma 8.5},
+\(𝔗\) is a model of \(Δ\), hence of \(Γ\).
+
+Finally forget the constants of \(L_{ω}\) that are not in \(L\): the
+resulting structure \(𝔄\) for \(L\) has the same universe and the same
+interpretation of the symbols of \(L\), and a sentence of \(L\) is true
+in \(𝔄\) iff it is true in \(𝔗\), because
+\xref{it-VI-6.2}{Definition 6.2} only looks at the symbols that occur in
+the sentence. So \(𝔄 ⊨ Γ\). ∎
+
+\nexttarget{it-\bookid-8.7}\statement{Theorem 8.7}{Completeness theorem; Gödel, 1929}{van Dalen, Theorem 4.1.3}{For every set \(Γ\) of sentences and every sentence \(φ\), \(Γ ⊢ φ\) if
+and only if \(Γ ⊨ φ\). In particular, \(⊢ φ\) if and only if \(⊨ φ\).}
+
+\emph{Proof.} ``Only if'' is soundness (\xref{it-VI-7.5}{Theorem 7.5}).
+Suppose \(Γ ⊬ φ\). By \xref{it-VI-4.3}{Lemma 4.3} (d), \(Γ ∪ \{¬φ\}\) is
+consistent, so by \xref{it-VI-8.6}{Theorem 8.6} it has a model \(𝔄\).
+Then \(𝔄 ⊨ Γ\) and \(𝔄 ⊭ φ\), so \(Γ ⊭ φ\). ∎
+
+The same holds for formulas with free variables
+(\xref{ex-VI-8.9}{exercise 8.9}).
+
+\head{Compactness}
+
+\nexttarget{it-\bookid-8.8}\statement{Theorem 8.8}{Compactness theorem}{van Dalen, Theorem 4.2.1}{A set \(Γ\) of sentences has a model if and only if every finite subset
+of \(Γ\) has a model.}
+
+\emph{Proof.} A model of \(Γ\) is a model of each of its subsets.
+Conversely, suppose \(Γ\) has no model. By
+\xref{it-VI-8.6}{Theorem 8.6}, \(Γ\) is inconsistent, \(Γ ⊢ ⊥\). By
+\xref{it-VI-3.4}{Lemma 3.4} (e), \(Γ_{0} ⊢ ⊥\) for some finite
+\(Γ_{0} ⊆ Γ\), and by soundness (\xref{it-VI-7.6}{Corollary 7.6})
+\(Γ_{0}\) has no model. ∎
+
+Compactness is a statement about truth alone, with no mention of proofs.
+But its proof uses proofs, through their finiteness: a contradiction
+uses only finitely many hypotheses. Its typical use is to build strange
+models: if every finite part of a wish list can be met, the whole list
+can.
+
+\head{Models of every size}
+
+\nexttarget{it-\bookid-8.9}\statement{Theorem 8.9}{Löwenheim--Skolem}{van Dalen, Lemma 4.1.12 and Theorems 4.2.3 and 4.2.4}{(a) If \(L\) has countably many symbols, every consistent set of
+sentences of \(L\) has a model whose universe is countable (finite or
+countably infinite).
+
+(b) If \(L\) has at most \(κ\) symbols, \(κ\) an infinite cardinal,
+every consistent set of sentences of \(L\) has a model of cardinality at
+most \(κ\).
+
+(c) If a set \(Γ\) of sentences of such an \(L\) has an infinite model,
+then it has a model of every cardinality \(λ ≥ κ\).}
+
+The Löwenheim--Skolem theorem shows the price of this power. A
+first-order theory in a countable language with an infinite model has
+models of every infinite size, so no first-order theory pins down \(ℕ\),
+\(ℝ\) or any infinite structure up to isomorphism.
+
+\emph{Proof of (a).} In \xref{it-VI-8.4}{Lemma 8.4}, if \(L_{n}\) is
+countable, it has countably many sentences
+(\xref{ex-VI-5.13}{exercise 5.13}), so \(L_{n+1}\) adds countably many
+constants and is countable again. So \(L_{ω}\), a union of countably
+many countable sets of symbols, is countable, and so is its set of
+closed terms (\xref{ex-VI-5.13}{exercise 5.13} again). The universe of
+\(𝔗\) is the image of this set under \(t ↦ [t]\), so it is countable. ∎
+
+Parts (b) and (c) need cardinal arithmetic, and we only state them. The
+idea of (b) is the same count; for (c), add \(λ\) new constants with
+axioms \(¬(c_{i} = c_{j})\) for \(i ≠ j\), use compactness to get a
+model (any finite part is satisfied in the infinite model of \(Γ\)), and
+then (b) to cut it down to cardinality exactly \(λ\).
+
+\Needspace{14\baselineskip}
+
+\head{Finite and infinite models}
+
+\nexttarget{it-\bookid-8.10}\statement{Corollary 8.10}{Finite and infinite models}{van Dalen, Lemma 4.2.6 and Corollary 4.2.7}{If a set \(Γ\) of sentences has arbitrarily large finite models (for
+every \(n\), a finite model with at least \(n\) elements), then \(Γ\)
+has an infinite model. Consequently there is no set of sentences whose
+models are exactly the finite models of \(Γ\). In particular, no set of
+sentences has exactly the finite sets as models, and none has exactly
+the finite groups.}
+
+\head{Proof of Corollary 8.10}
+
+\begin{steps}
+\step{Ask for infinitely many elements.}{A model of \(Γ^{\prime}\) is an infinite model of \(Γ\).}{Let \(Γ^{\prime} = Γ ∪ \{λ_{n}\;{:}\;n ≥ 1\}\), with \(λ_{n}\) the
+sentence ``there are at least \(n\) elements''
+(\xref{ex-VI-5.10}{exercise 5.10}).}
+\step{Every finite part can be met.}{}{Let \(Γ_{0} ⊆ Γ^{\prime}\) be finite, and let \(m\) be the largest \(n\)
+with \(λ_{n} ∈ Γ_{0}\) (or \(m = 1\) if there is none). By hypothesis
+\(Γ\) has a finite model with at least \(m\) elements. It satisfies
+\(λ_{n}\) for every \(n ≤ m\), so it is a model of \(Γ_{0}\).}
+\step{So the whole can be met.}{}{By compactness (\xref{it-VI-8.8}{Theorem 8.8}), \(Γ^{\prime}\) has a
+model. It satisfies every \(λ_{n}\), so it is infinite, and it is a
+model of \(Γ\).}
+\step{No axioms for the finite models.}{}{For the second claim, suppose \(Σ\) were a set of sentences whose models
+are exactly the finite models of \(Γ\). Then \(Σ\) has arbitrarily large
+finite models, so by the first part it has an infinite model, which is
+not a finite model of \(Γ\): a contradiction.}
+\step{Sets and groups.}{}{Take \(Γ = ∅\) in the language of identity for finite sets, and \(Γ =\)
+the group axioms for finite groups, which have the arbitrarily large
+finite models \(ℤ/nℤ\). ∎}
+\end{steps}
+
+\head{Example: a non-standard model of arithmetic}
+
+Let \(𝔑 = ⟨ℕ, + , · , S, 0⟩\), let \(c\) be a new constant symbol, and
+let
+
+\display{\Sigma = \mathrm{Th}(\mathfrak{N}) \cup \{\, S^n(0) < c \;:\; n \in \mathbb{N} \,\}}
+
+where \(x < y\) is \(∃z(x + S(z) = y)\), as in
+\xref{sec-VI-6}{section 6}.
+
+\emph{Every finite part has a model.} A finite \(Σ_{0} ⊆ Σ\) contains
+\(S^{n}(0) < c\) only for \(n\) below some \(N\). Interpret \(c\) in
+\(𝔑\) as \(N\). All of \(\operatorname{Th}(𝔑)\) is true there, and so is
+each \(S^{n}(0) < \bar{N}\) with \(n < N\), because \(n + S(z) = N\) has
+the solution \(z = N − n − 1\). By \xref{it-VI-8.8}{Theorem 8.8}, \(Σ\)
+has a model \(𝔐\), and by \xref{it-VI-8.9}{Theorem 8.9} (a) we may take
+\(𝔐\) countable.
+
+\emph{\(𝔐\) looks like \(ℕ\).} \(𝔐 ⊨ \operatorname{Th}(𝔑)\), so every
+sentence true in \(ℕ\) is true in \(𝔐\): the Peano axioms with the whole
+induction schema, \(∀x(x = 0 ∨ ∃y(x = S(y)))\), ``every non-zero element
+has a predecessor'', the laws of \(+\) and \(·\), and so on.
+
+\emph{But \(𝔐\) is not \(ℕ\).} Write \(ν(n)\) for the value of
+\(S^{n}(0)\) in \(𝔐\). These are distinct, because
+\(¬(S^{n}(0) = S^{m}(0))\) is true in \(𝔑\) for \(n ≠ m\), hence in
+\(𝔐\). The element \(c^{𝔐}\) is none of them: if \(c^{𝔐} = ν(n)\), then
+\xref{it-VI-6.4}{Lemma 6.4} turns \(𝔐 ⊨ S^{n}(0) < c\) into
+\(𝔐 ⊨ S^{n}(0) < S^{n}(0)\), contradicting \(∀x\,¬(x < x)\), which is in
+\(\operatorname{Th}(𝔑)\).
+
+An isomorphism \(𝔑 → 𝔐\) would have to send \(n\) to \(ν(n)\) (by
+induction on \(n\), since it preserves 0 and \(S\)), and would then miss
+\(c^{𝔐}\). So \(𝔐\) is not isomorphic to \(𝔑\).
+
+\figVIeightNonstandard
+
+The moral: ``every element is 0, \(S(0)\), \(S(S(0))\), \(\ldots\)'' is
+not a first-order property. The induction schema speaks only about sets
+defined by formulas, and in \(𝔐\) the set of standard elements \(ν(n)\)
+is not one of them (if it were, induction would make it everything).
+
+\begin{mistakes}
+\mistake{Confusing the completeness of the \emph{proof system} with the
+completeness of a \emph{theory}.}{\xref{it-VI-8.7}{Theorem 8.7} says that every consequence of \(Γ\) is
+derivable; it does not say that \(Γ\) decides every sentence. The group
+axioms decide neither \(∀x∀y(x · y = y · x)\) nor its negation.}
+\mistake{Forgetting the witnesses.}{In the language with one constant \(c\) and a unary \(P\), the set
+\(\{P(c), ∃x\,¬P(x)\}\) is consistent, but in the term model of any
+maximally consistent extension without new constants the only element is
+\([c]\), and \(∃x\,¬P(x)\) would be false. The new constants of
+\xref{it-VI-8.4}{Lemma 8.4} are essential.}
+\mistake{Reading compactness as a statement about finite models.}{It says that \(Γ\) has a model if every finite \emph{subset} of \(Γ\)
+has one; it says nothing about the size of the models. In the proof of
+\xref{it-VI-8.10}{Corollary 8.10} every finite subset of \(Γ^{\prime}\)
+has a finite model, but \(Γ^{\prime}\) itself has only infinite ones.}
+\mistake{Thinking that a countable model of a theory proving ``there is an
+uncountable set'' is a contradiction.}{``uncountable'' inside the model means that the model contains no
+bijection with its \(ℕ\); a bijection may exist outside the model.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VI-10}{Section 10} proves completeness of intuitionistic
+propositional logic for Kripke models in the same spirit, with
+``maximally consistent'' replaced by ``prime''
+(\xref{it-VI-10.10}{Definition 10.10}: \(φ ∨ ψ\) in the set implies
+\(φ\) or \(ψ\) in it), because without RAA a set need not decide every
+formula. For intuitionistic predicate logic the proof also adds
+witnesses, as here; \xref{sec-VI-10}{section 10} only states that case
+(\xref{it-VI-10.11}{Theorem 10.11}).
+
+\xref{sec-VI-11}{Section 11} divides the formulas by provable
+equivalence to get the Lindenbaum--Tarski algebra, another way of
+building a model from syntax. \xref{sec-VI-12}{Section 12} meets
+Skolem's paradox: if the axioms of set theory have a model, they have a
+countable one, by \xref{it-VI-8.9}{Theorem 8.9} (a), although they prove
+that uncountable sets exist.
+
+Lindenbaum's lemma is a cousin of the ultrafilter lemma
+(\xref{it-IV-10.7}{Book IV, Theorem 10.7}), proved with the same Zorn's
+lemma. Book VIII builds, from a geometric theory, a topos in which the
+theory holds in a universal way: a term model one level up.
+
+\takeaway{Gödel's completeness theorem: \(Γ ⊢ φ\) if and only if \(Γ ⊨ φ\). The
+proof adds witness constants, extends to a maximally consistent set and
+builds the term model out of closed terms. Compactness follows because
+derivations are finite, and with it come the Löwenheim--Skolem theorem,
+non-standard models and the fact that finiteness is not first-order.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-8.2}{8.2},
+\xref{ex-\bookid-8.4}{8.4}, \xref{ex-\bookid-8.7}{8.7},
+\xref{ex-\bookid-8.13}{8.13}, \xref{ex-\bookid-8.14}{8.14}.
+
+\exercise{8.1}{}{}{Show that a set \(Γ\) of sentences is consistent if and only if it has a
+model.}
+\exercise{8.2}{}{}{Show that \(Γ ⊨ φ\) (\(Γ\) and \(φ\) sentences) if and only if
+\(Γ_{0} ⊨ φ\) for some finite \(Γ_{0} ⊆ Γ\).}
+\exercise{8.3}{}{}{Show that the union of a chain of consistent sets of sentences is
+consistent, but that the union of two consistent sets need not be.}
+\exercise{8.4}{}{}{Show that \(\operatorname{Th}(𝔄)\) is maximally consistent in \(L\) for
+every structure \(𝔄\), and that every set \(Δ\) that is maximally
+consistent in \(L\) is \(\operatorname{Th}(𝔄)\) for some \(𝔄\).}
+\exercise{8.5}{}{}{In the language of identity, show that a sentence \(σ\) is true in every
+structure with at least \(n\) elements if and only if \(λ_{n} ⊢ σ\).
+Then show that if \(σ\) is true in every infinite structure, there is an
+\(n\) such that \(σ\) is true in every structure with at least \(n\)
+elements (cf. van Dalen, §4.1, ex. 3).}
+\exercise{8.6}{}{}{In the proof of \xref{it-VI-8.5}{Lemma 8.5}, let \(f\) be a binary
+function symbol and suppose \((t_{1} = s_{1})\),
+\((t_{2} = s_{2}) ∈ Δ\). Show that
+\((f(t_{1}, t_{2}) = f(s_{1}, s_{2})) ∈ Δ\).}
+\exercise{8.7}{}{}{Show that \(\operatorname{Th}(⟨ℤ, < , 0⟩)\) does not have witnesses in
+its own language (cf. van Dalen, §4.1, ex. 1).}
+\exercise{8.8}{}{}{Show that there is a countable structure for the language of rings that
+satisfies exactly the same sentences as \(⟨ℝ, + , · , {−}, 0, 1⟩\), and
+that it is not isomorphic to \(⟨ℚ, + , · , {−}, 0, 1⟩\).}
+\exercise{8.9}{◆}{}{Extend \xref{it-VI-8.7}{Theorem 8.7} to formulas: for every set \(Γ\) of
+formulas and every formula \(φ\), \(Γ ⊢ φ\) if and only if \(Γ ⊨ φ\).}
+\exercise{8.10}{◆}{}{Show that the class of fields of characteristic 0 is axiomatisable but
+not by finitely many sentences (cf. van Dalen, Corollary 4.2.12).}
+\exercise{8.11}{◆}{}{Show that the class of infinite groups is axiomatisable but not by
+finitely many sentences.}
+\exercise{8.12}{◆}{}{Show that there is no formula \(φ(x)\) in the language of groups such
+that, in every group \(G\), \(G ⊨ φ(\bar{a})\) if and only if \(a\) has
+finite order.}
+\exercise{8.13}{◆}{}{Let \(σ\) be a sentence in the language of rings that is true in every
+field of characteristic 0. Show that there is an \(N\) such that \(σ\)
+is true in every field of characteristic \(p\) for every prime
+\(p > N\).}
+\exercise{8.14}{◆}{}{Show that there is a structure \(⟨M, < ⟩\) that satisfies every sentence
+true in \(⟨ℕ, < ⟩\) and has an infinite descending sequence
+\(a_{0} > a_{1} > a_{2} > \cdots\). Conclude that ``\(<\) is a
+well-ordering'' is not expressible by first-order sentences.}
+\exercise{8.15}{★}{}{A graph \((V, E)\) is \emph{\(k\)-colourable} if there is a map
+\(κ\;{:}\;V → \{1, \ldots, k\}\) with \(κ(v) ≠ κ(w)\) whenever
+\(\{v, w\} ∈ E\). Prove, with the compactness theorem, that a graph is
+\(k\)-colourable if every finite subgraph is (the de Bruijn--Erdős
+theorem). \(V\) may be uncountable.}
+
+\hinthead
+
+\hint{8.9}{Replace the free variables by new constants, apply
+\xref{it-VI-8.7}{Theorem 8.7}, and turn the constants back into
+variables with \xref{it-VI-7.4}{Theorem 7.4}.}
+\hint{8.10}{If one sentence \(σ\) axiomatised them, compactness would give finitely
+many of the sentences ``\(p · 1 ≠ 0\)'' that imply \(σ\).}
+\hint{8.11}{If a finite set did, its negated conjunction together with the group
+axioms would axiomatise the finite groups.}
+\hint{8.12}{Add a constant \(c\) with \(φ(c)\) and the sentences \(¬(c^{n} = e)\)
+for all \(n ≥ 1\), and use cyclic groups.}
+\hint{8.13}{Apply \xref{ex-VI-8.2}{exercise 8.2} to the axioms for fields of
+characteristic 0.}
+\hint{8.14}{Add constants \(c_{0}\), \(c_{1}\), \(\ldots\) with the sentences
+\(c_{n+1} < c_{n}\).}
+\hint{8.15}{Use a constant for each vertex and unary predicates \(C_{1}\),
+\(\ldots\), \(C_{k}\) for the colours.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  A closed term and the name of its value can replace each other
+  (\xref{it-VI-6.4}{Lemma 6.4}).
+\item
+  The quantifier rules are sound: the cases \({∀}\mathrm{I}\),
+  \({∀}\mathrm{E}\) and \({∃}\mathrm{E}\) of
+  \xref{it-VI-7.5}{Theorem 7.5}.
+\item
+  \(⊢∃y(∃x\,φ → φ[y/x])\) for \(y\) not occurring in \(φ\)
+  (\xref{it-VI-7.7}{Theorem 7.7}).
+\item
+  Adding a witness keeps a set consistent (\xref{it-VI-8.4}{Lemma 8.4}
+  (a)).
+\item
+  The term model of a maximally consistent set with witnesses satisfies
+  exactly that set (\xref{it-VI-8.5}{Lemma 8.5}).
+\item
+  Compactness, and the existence of an infinite model for a set with
+  arbitrarily large finite models (\xref{it-VI-8.8}{Theorem 8.8} and
+  \xref{it-VI-8.10}{Corollary 8.10}).
+\end{enumerate}}

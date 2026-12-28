@@ -1,0 +1,56 @@
+% Section VII.8
+\providecommand{\VIIpb}{\tikz[baseline=0pt]{\draw[-,gr,line width=.6pt] (0,0) -- (.17,0) -- (.17,.17);}}
+\tikzcdset{VIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIeightOmegas}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,fa/.style={circle,fill=bl,inner sep=1.7pt},un/.style={circle,draw=black,fill=white,line width=.8pt,inner sep=1.7pt},cp/.style={font=\small,align=center,text=black,anchor=north}]
+\draw[blob] (0,.75) ellipse (.55 and 1.15);
+\node[hot,label=right:{\small $1$}] at (-.1,1.35) {}; \node[fa,label=right:{\small $0$}] at (-.1,.15) {};
+\node[cp] at (0,-.5) {\vphantom{$^{\to}_2$}\textbf{Set}\\2 truth values\\$\Omega = 1+1$};
+\begin{scope}[shift={(3.35,0)}]
+\foreach \x in {-.68,.68} {\draw[blob] (\x,.75) ellipse (.5 and 1.15); \node[hot,label=right:{\small $1$}] at (\x-.12,1.35) {}; \node[fa,label=right:{\small $0$}] at (\x-.12,.15) {};}
+\node[cp] at (0,-.5) {\vphantom{$^{\to}_2$}\textbf{Set}$^2$\\4 truth values\\$\Omega = 1+1$};
+\end{scope}
+\begin{scope}[shift={(7,0)}]
+\draw[blob] (-.75,.75) ellipse (.55 and 1.15); \draw[blob] (.85,.75) ellipse (.5 and 1.15);
+\node[hot,label=left:{\small $1$}] (a) at (-.62,1.35) {}; \node[un,label=left:{\small $\frac12$}] (h) at (-.62,.75) {}; \node[fa,label=left:{\small $0$}] (z) at (-.62,.15) {};
+\node[hot,label=right:{\small $1$}] (b) at (.75,1.35) {}; \node[fa,label=right:{\small $0$}] (y) at (.75,.15) {};
+\foreach \s/\t in {a/b,h/b,z/y} \draw[->,gr,line width=.6pt,shorten <=1.5pt,shorten >=1.5pt] (\s) -- (\t);
+\node[cp] at (0,-.5) {\vphantom{$^{\to}_2$}\textbf{Set}$^{\to}$\\3 truth values\\$\Omega \neq 1+1$};
+\end{scope}
+\begin{scope}[shift={(10.7,0)}]
+\draw[blob] (.12,.75) ellipse (.95 and 1.15);
+\node[hot,label=right:{\small $\{0,1\}$}] (a) at (-.35,1.35) {}; \node[un,label=right:{\small $\{0\}$}] (h) at (-.35,.75) {}; \node[fa,label=right:{\small $\emptyset$}] (z) at (-.35,.15) {};
+\draw[->,gr,line width=.6pt,shorten <=1.5pt,shorten >=1.5pt] (h) -- (a);
+\node[cp] at (.12,-.5) {\vphantom{$^{\to}_2$}$M_2$\\2 truth values\\$\Omega \neq 1+1$};
+\end{scope}
+\end{tikzpicture}}{\lab{Four objects of truth values.} Red is true, blue is false. In $\mathbf{Set}^2$ a truth value chooses one point on each side. The white points lie outside $1+1$. In $\mathbf{Set}^{\to}$ the white point belongs to a third truth value. In $M_2$ it belongs to none, because it does not stay in place: $0$ moves it to $\{0,1\}$.}}
+
+\newcommand{\figVIIeightEmpty}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\n in {0/A,5.4/B} {\draw[blob] (\s,1.3) ellipse (.8 and .5); \draw[blob] (\s,-.45) ellipse (.8 and .5); \node[hot] (o\n) at (\s,1.3) {};}
+\node[left] at (-1.1,1.3) {$1 = (\{0\}, \{0\})$}; \node[left] at (-1.1,-.45) {$(\emptyset, \{0\})$}; \node[hot] (t) at (5.4,-.45) {};
+\draw[act] (oB) -- node[right,text=black,pos=.6] {possible} (t); \draw[act,dashed] (oA) -- node[right,text=black,pos=.6] {impossible} (0,-.3);
+\node at (0,2.2) {\small first coordinate}; \node at (5.4,2.2) {\small second coordinate};
+\end{tikzpicture}}{\lab{Not zero, but without elements.} An element must choose a point in both coordinates, and the first coordinate has none.}}
+
+\newcommand{\figVIIeightFalse}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=4.4em,row sep=2.6em]
+0 \arrow[r] \arrow[d, tail, "0_a"'] \arrow[dr, phantom, "\VIIpb", pos=.16] \& 0 \arrow[r] \arrow[d, tail] \arrow[dr, phantom, "\VIIpb", pos=.16] \& 1 \arrow[d, "\mathrm{true}"] \\
+a \arrow[r, "!_a"'] \arrow[rr, bend right=36, "\mathrm{false}_a"'] \& 1 \arrow[r, "\mathrm{false}"'] \& \Omega
+\end{tikzcd}}{\lab{``False everywhere'' cuts out nothing.} The right square defines false. The left square pulls it back to $a$, and the whole rectangle says that $\mathrm{false}_a$ is the character of $0_a$.}}
+
+\newcommand{\figVIIeightDisjoint}{\drawing{\begin{minipage}{.36\linewidth}\centering\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3.2em,row sep=2.6em]
+0 \arrow[r] \arrow[d] \arrow[dr, phantom, "\VIIpb", pos=.16] \& c \arrow[d, tail, "g"] \\ a \arrow[r, tail, "f"'] \& b
+\end{tikzcd}\end{minipage}\begin{minipage}{.6\linewidth}\centering\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[draw=ac,fill=ac!12,line width=.6pt] (0,.72) ellipse (.72 and .48); \draw[draw=bl,fill=bl!10,line width=.6pt] (0,-.72) ellipse (.72 and .48); \node at (0,.72) {$a$}; \node at (0,-.72) {$c$}; \node at (0,0) {$+$};
+\draw[blob] (4,0) ellipse (1.35 and 1.45); \draw[draw=ac,fill=ac!12,line width=.6pt] (4,.72) ellipse (.72 and .48); \draw[draw=bl,fill=bl!10,line width=.6pt] (4,-.72) ellipse (.72 and .48); \node at (4,.72) {$f$}; \node at (4,-.72) {$g$}; \node[right] at (5.3,.75) {$b$};
+\draw[go] (.85,.72) -- (3.2,.72); \draw[act] (.85,-.72) -- (3.2,-.72); \node at (1.75,0) {$[f, g]$};
+\end{tikzpicture}\end{minipage}}{\lab{Disjoint parts do not collide.} The square says that $f$ and $g$ have nothing in common. Then the two parts, put side by side, still sit inside $b$ without overlapping.}}
+
+\newcommand{\figVIIeightMtwo}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,fa/.style={circle,fill=bl,inner sep=1.7pt},un/.style={circle,draw=black,fill=white,line width=.8pt,inner sep=1.7pt}]
+\foreach \s/\n/\h in {0/A/$f$,6.2/B/$1_\Omega$} {\begin{scope}[shift={(\s,0)}]
+\draw[blob] (-.35,.9) ellipse (.95 and 1.35); \draw[blob] (3.35,.9) ellipse (.95 and 1.35);
+\node[hot,label=left:{\small $\{0,1\}$}] (a\n) at (0,1.65) {}; \node[un,label=left:{\small $\{0\}$}] (h\n) at (0,.9) {}; \node[fa,label=left:{\small $\emptyset$}] (z\n) at (0,.15) {};
+\node[hot,label=right:{\small $\{0,1\}$}] (b\n) at (3,1.65) {}; \node[un,label=right:{\small $\{0\}$}] (k\n) at (3,.9) {}; \node[fa,label=right:{\small $\emptyset$}] (y\n) at (3,.15) {};
+\node at (1.5,2.35) {\h};
+\draw[->,gr,line width=.6pt,shorten <=2pt,shorten >=2pt] (a\n) -- (b\n); \draw[->,gr,line width=.6pt,shorten <=2pt,shorten >=2pt] (z\n) -- (y\n);
+\end{scope}}
+\draw[go,shorten <=2pt,shorten >=2pt] (hA) -- (bA); \draw[go,shorten <=2pt,shorten >=2pt] (hB) -- (kB);
+\end{tikzpicture}}{\lab{Two arrows that no element can tell apart.} Only the filled points are elements $1 \to \Omega$, and there $f$ and $1_\Omega$ agree. They differ at $\{0\}$, which is a point of the set $\Omega$ but not an element of the object $\Omega$.}}

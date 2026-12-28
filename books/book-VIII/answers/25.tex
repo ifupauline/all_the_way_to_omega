@@ -1,0 +1,138 @@
+\answerhead{sec-\bookid-25}{25}{Giraud's theorem}
+
+\answer{25.1}{}{The coproduct is the disjoint union. The injections
+\(S_{i} → ∐_{i}S_{i}\) are injective with disjoint images, so the
+pullbacks for \(i ≠ j\) are empty. For
+\(h\;{:}\;S^{\prime} → ∐_{i}S_{i}\), the set \(S^{\prime}\) is the
+disjoint union of the subsets \(h^{-1}(S_{i})\), and these are the
+pullbacks. ∎}
+\answer{25.2}{}{In \(ℤ/2 ⊗ ℤ/3\) we have \(1 = 3·1 − 2·1 = 0 − 0 = 0\), because
+\(3 = 0\) in \(ℤ/3\) and \(2 = 0\) in \(ℤ/2\). So the ring is 0. The two
+homomorphisms \(ℤ[t] → ℤ/2\) sending \(t\) to 0 and to 1 are different,
+but they become equal in 0. So the injection is not monic. Condition (i)
+fails: this coproduct is not disjoint. ∎}
+\answer{25.3}{}{Let \(R\) be the kernel pair of \(u\). A pair \(a\), \(b\;{:}\;X → E\)
+factors through \(R\) iff \(u ∘ a = u ∘ b\), by the universal property
+of the pullback. This is an equivalence relation on \(ℰ(X, E)\). And
+\(R → E × E\) is monic, since an arrow into \(R\) is determined by its
+two components. ∎}
+\answer{25.4}{}{Let \(D\) be \(ℝ\) with the discrete topology, and \(e\;{:}\;D → ℝ\) the
+identity function. It is a continuous surjection, hence epic. Its kernel
+pair is the diagonal, so the coequaliser of the kernel pair is the
+identity of \(D\). If \(e\) were a coequaliser, it would be the
+coequaliser of its kernel pair, hence an isomorphism. But its inverse is
+not continuous. ∎}
+\answer{25.5}{}{Small coproducts fail to exist: suppose countably many copies of 1 had a
+coproduct \(S\) in finite sets. Then the functions \(S → \{0, 1\}\)
+would correspond to the sequences of zeros and ones. There are
+infinitely many of these, but only finitely many functions. So (i)
+fails. The other conditions hold as in \(\mathbf{Set}\), since they
+concern only finite constructions, and 1 generates. ∎}
+\answer{25.6}{}{Let \(u ≠ v\;{:}\;F → G\) in \(\operatorname{Sh}(𝒞, J)\). Then
+\(u(x) ≠ v(x)\) for some \(C\) and \(x ∈ F(C)\). By the Yoneda lemma and
+the adjunction for \(a\), \(x\) corresponds to an arrow
+\(\hat{x}\;{:}\;ay(C) → F\), and \(u ∘ \hat{x} ≠ v ∘ \hat{x}\). So the
+arrows from the \(ay(C)\) to \(F\) are jointly epic. ∎}
+\answer{25.7}{}{The only arrow of the subcategory is the identity of 1. There are two
+sieves on 1: the empty one and the maximal one. The empty family is not
+jointly epic, since the empty coproduct \(∅ → 1\) is not surjective. So
+\(J\) is the trivial topology, and
+\(\operatorname{Sh}(𝒞, J) = \operatorname{PSh}(𝒞) ≃ \mathbf{Set}\). ∎}
+\answer{25.8}{}{Let \(X\) be a right \(G\)-set and \(x ∈ X\). Then \(g ↦ x·g\) is an
+equivariant map \(G → X\) with \(x\) in its image. So the maps \(G → X\)
+are jointly surjective, and \(G\) generates. The equivariant maps
+\(G → G\) are the left multiplications, so the site is the group \(G\),
+seen as a category with one object. A non-empty sieve contains an
+isomorphism, so it is maximal. The empty sieve does not cover, since
+\(G ≠ ∅\). So the topology is trivial and \(BG\simeq\mathrm{PSh}(G)\),
+as expected. ∎}
+\answer{25.9}{}{By \xref{it-VIII-25.4}{Theorem 25.4} there is a small generating set
+\(𝒢_{0}\). Let \(𝒞_{0}\) be the full subcategory on it. Given \(𝒞_{n}\),
+let \(𝒞_{n+1}\) be the full subcategory obtained by adding one limit in
+\(ℰ\) for each finite diagram in \(𝒞_{n}\). As \(𝒞_{n}\) is small, there
+is only a set of these. The union of the \(𝒞_{n}\) is small and full, it
+is closed under finite limits, and it generates since it contains
+\(𝒢_{0}\). Now use (a). ∎}
+\answer{25.10}{The smallest coproduct is the empty one. Test stability on it first.}{Let 0 be initial and terminal, and let \(C\) be any object. There is an
+arrow \(C → 0\). The object 0 is the coproduct of the empty family. By
+stability \(C\) is the coproduct of the empty family, so \(C\) is
+initial. In \(\mathbf{Ab}\) the zero group is initial and terminal, but
+\(ℤ\) is not initial. So coproducts in \(\mathbf{Ab}\) are not stable.
+As coproducts in a topos are stable, \(\mathbf{Ab}\) is not a topos. ∎}
+\answer{25.11}{The quotient by \(R\) should be \(ℤ/2\), which is not in the category.
+So no arrow can have \(R\) as its kernel pair.}{Let \(R =\) \{\((a, b) ∈ ℤ × ℤ\;{:}\;a − b\) is even\}. It is a subgroup
+of \(ℤ × ℤ\), so it is torsion-free, and it is an equivalence relation
+on \(ℤ\). Suppose it is the kernel pair of \(h\;{:}\;ℤ → A\) with \(A\)
+torsion-free. Then \(h(2) = h(0) = 0\), so \(2h(1) = 0\) and
+\(h(1) = 0\). So \(h = 0\), and its kernel pair is all of \(ℤ × ℤ\),
+which contains \((1, 0)\). But \((1, 0) ∉ R\). ∎}
+\answer{25.12}{Go through the list. Everything except the terminal object and products
+is computed in \(ℰ\).}{\(ℰ/E\) has small hom-sets, and finite limits: pullbacks are computed in
+\(ℰ\), and the terminal object is \(1_{E}\). Coproducts are computed in
+\(ℰ\), so they are disjoint and stable. An arrow of \(ℰ/E\) is epic iff
+it is epic in \(ℰ\): the functor to \(ℰ\) is faithful, and it is a left
+adjoint. Coequalisers and kernel pairs are computed in \(ℰ\). An
+equivalence relation on \(X → E\) in \(ℰ/E\) is a subobject of
+\(X ×_{E} X\), hence an equivalence relation on \(X\) in \(ℰ\); its
+quotient maps to \(E\), and it is the kernel pair of this quotient. So
+(i)--(iv) hold.
+
+For (v) let \(𝒢\) be a small generating set of \(ℰ\). The arrows
+\(G → E\) with \(G ∈ 𝒢\) form a small set. For \(X → E\), each arrow
+\(h\;{:}\;G → X\) is an arrow of \(ℰ/E\) from the composite
+\(G → X → E\) to \(X → E\). These are jointly epic. ∎}
+\answer{25.13}{The lemma gives the equivalence. The formula for \(F\) is the sheaf
+condition written for the largest cover by basic sets.}{The site \(𝒪(X)\) is subcanonical, and \(ℬ\) is a full subcategory of
+it. Every open \(U\) is the union of the basic \(B ⊆ U\), so it is
+covered by objects of \(ℬ\). A sieve on \(B\) in \(ℬ\) generates in
+\(𝒪(X)\) a covering sieve iff the union of its members is \(B\). So
+\xref{it-VIII-25.7}{Theorem 25.7} gives
+\(\operatorname{Sh}(X) ≃ \operatorname{Sh}(ℬ)\), by restriction.
+
+Let \(F\) correspond to \(G\). By the sheaf condition for the cover of
+\(U\) by all basic \(B ⊆ U\), an element of \(F(U)\) is a family of
+elements \(s_{B} ∈ G(B)\), for \(B ∈ ℬ\) with \(B ⊆ U\), that agree on
+overlaps. As \(B ∩ C\) is a union of basic sets, this means: \(s_{B}\)
+restricted to \(D\) is \(s_{D}\), whenever \(D ⊆ B\) in \(ℬ\). ∎}
+\answer{25.14}{Closed ideals are the truth values of the dense topology. The poset sits
+inside them as a basis, just as basic open sets sit inside all open
+sets.}{\emph{\({↓}p\) is closed.} Suppose \(\{s ∈ {↓}p\;{:}\;s ≤ q\}\) is dense
+below \(q\), and \(q ≰ p\). By separativity some \(r ≤ q\) has no \(s\)
+with \(s ≤ r\) and \(s ≤ p\). This contradicts density. So \(q ≤ p\).
+Hence \(p ↦ {↓}p\) embeds \(P\) in \(B(P)\) as a full subcategory, since
+\({↓}p ⊆ {↓}q\) iff \(p ≤ q\).
+
+\emph{Covers.} The site \(B(P)\), with joins as covers, is subcanonical
+(\xref{sec-VIII-21}{section 21}). A closed ideal \(U\) contains \({↓}p\)
+for each \(p ∈ U\), and it is the join of these. So \(U\) is covered by
+objects of \(P\).
+
+\emph{The topology \(J^{\prime}\).} Let \(S\) be a sieve on \(p\), that
+is, a down-set contained in \({↓}p\). It generates a cover of \({↓}p\)
+in \(B(P)\) iff the smallest closed ideal \(V\) containing \(S\) is
+\({↓}p\). The set \{\(q\;{:}\;S\) is dense below \(q\)\} is a down-set,
+contains \(S\) and is closed, and it is contained in every closed ideal
+that contains \(S\). So it is \(V\). Hence \(V = {↓}p\) iff \(p ∈ V\)
+iff \(S\) is dense below \(p\). This is the dense topology.
+\xref{it-VIII-25.7}{Theorem 25.7} gives
+\(\operatorname{Sh}(B(P)) ≃ \operatorname{Sh}(P)\). ∎}
+\answer{25.15}{The value \(H(Y)(C)\) must be \(ℰ(ay(C), H(Y)) = ℱ(F(ay(C)), Y)\). This
+forces the definition, and the rest is checking that it works.}{Let \(ℰ = \operatorname{Sh}(𝒞, J)\). For \(Y\) in \(ℱ\) define a
+presheaf \(H(Y)\) on \(𝒞\) by \(H(Y)(C) = ℱ(F(ay(C)), Y)\).
+
+\emph{A formula.} For every presheaf \(P\) there is a bijection
+\(\operatorname{Hom}(P, H(Y)) ≅ ℱ(F(a(P)), Y)\), natural in \(P\) and
+\(Y\). For \(P = y(C)\) this is the Yoneda lemma. In general \(P\) is a
+colimit of representables, \(a\) and \(F\) preserve colimits, and both
+sides turn colimits in \(P\) into limits.
+
+\emph{\(H(Y)\) is a sheaf.} Let \(S\) be a covering sieve on \(C\), seen
+as a subpresheaf of \(y(C)\). Then \(a(S) → ay(C)\) is an isomorphism
+(\xref{sec-VIII-6}{section 6}). By the formula, restriction
+\(\operatorname{Hom}(y(C), H(Y)) → \operatorname{Hom}(S, H(Y))\) is a
+bijection. This is the sheaf condition.
+
+\emph{Adjunction.} For a sheaf \(E\) we have \(a(E) ≅ E\), so the
+formula gives \(ℰ(E, H(Y)) ≅ ℱ(F(E), Y)\). So \(F ⊣ H\). As \(F\) is
+left exact, \((F, H)\) is a geometric morphism \(ℱ → ℰ\) with inverse
+image \(F\). ∎}

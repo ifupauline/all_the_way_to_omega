@@ -1,0 +1,36 @@
+% Section VI.3
+\tikzset{VIded/.style={inner sep=2pt}, VIrule/.style={black,line width=.55pt}, VIname/.style={right,font=\small,inner sep=2pt}, VInote/.style={font=\small,text=gr}}
+\newcommand{\figVIthreeRoom}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[ac!11,rounded corners=7pt] (-.2,1.3) rectangle (3.6,3.35); \fill[ac!11,rounded corners=7pt] (4.9,1.3) rectangle (9.75,3.35);
+\node[right] at (0,2.95) {Assume $\varphi \wedge \psi$.}; \node[right] at (0,2.3) {Then $\psi$, and also $\varphi$.}; \node[right] at (0,1.65) {So $\psi \wedge \varphi$.}; \node[right] at (0,.8) {Hence $\varphi \wedge \psi \to \psi \wedge \varphi$.};
+\node[VIded,text=ac] (l) at (5.95,2.95) {$[\varphi \wedge \psi]^1$}; \node[VIded,text=ac] (m) at (8.15,2.95) {$[\varphi \wedge \psi]^1$};
+\draw[VIrule] (5.3,2.62) -- (6.6,2.62) (7.5,2.62) -- (8.8,2.62); \node[VIname] at (6.6,2.62) {${\wedge}\mathrm E$}; \node[VIname] at (8.8,2.62) {${\wedge}\mathrm E$};
+\node[VIded] at (5.95,2.3) {$\psi$}; \node[VIded] at (8.15,2.3) {$\varphi$}; \draw[VIrule] (5.7,1.98) -- (8.4,1.98); \node[VIname] at (8.4,1.98) {${\wedge}\mathrm I$};
+\node[VIded] at (7.05,1.63) {$\psi \wedge \varphi$}; \draw[VIrule] (5.8,1.14) -- (8.3,1.14);
+\node[VIname,text=ac] (r) at (8.3,1.14) {${\to}\mathrm I_1$}; \node[VIded] at (7.05,.8) {$\varphi \wedge \psi \to \psi \wedge \varphi$};
+\draw[go,dashed] (r.east) to[out=0,in=0,looseness=2] (m.east);
+\end{tikzpicture}}{\lab{A hypothesis has a room.} On the left an ordinary proof, on the right the same proof as a tree. In the shaded part $\varphi \wedge \psi$ is assumed. The step “hence” leaves the room: it cancels the hypothesis, wherever it was used, and the number $1$ records which step did it.}}
+
+\newcommand{\figVIthreeAnatomy}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[VIded,text=ac] (a) at (0,3) {$[\varphi]^1$}; \node[VIded,text=bl] (o) at (1.7,3) {$\varphi \to \psi$}; \draw[VIrule] (-.4,2.68) -- (2.35,2.68); \node[VIname] (e) at (2.35,2.68) {${\to}\mathrm E$};
+\node[VIded] at (.97,2.35) {$\psi$}; \node[VIded,text=ac] (b) at (-1.2,2.35) {$[\varphi]^1$}; \draw[VIrule] (-1.6,2.03) -- (1.35,2.03); \node[VIname] at (1.35,2.03) {${\wedge}\mathrm I$};
+\node[VIded] at (-.12,1.7) {$\varphi \wedge \psi$}; \draw[VIrule] (-1.15,1.38) -- (.9,1.38); \node[VIname] (i) at (.9,1.38) {${\to}\mathrm I_1$}; \node[VIded] (c) at (-.12,1.02) {$\varphi \to \varphi \wedge \psi$};
+\node[VInote,left] (n1) at (-2.4,2.75) {cancelled hypotheses}; \node[VInote,right] (n2) at (3.6,3.05) {open hypothesis}; \node[VInote,right] (n3) at (3.6,1.38) {the rule; it cancels $1$}; \node[VInote,left] (n4) at (-2.4,1.02) {conclusion (the root)}; 
+\draw[->,gr,line width=.5pt] (n1.east) -- (b); \draw[->,gr,line width=.5pt] (n1.east) to[out=15,in=175] (a); \draw[->,gr,line width=.5pt] (n2.west) -- (o); \draw[->,gr,line width=.5pt] (n3.west) -- (i); \draw[->,gr,line width=.5pt] (n4.east) -- (c);
+\end{tikzpicture}}{\lab{How to read a tree.} Start at the leaves and go down. Each line is one step: above it the premises, below it what follows, at its right the name of the rule. This tree derives $\varphi \to \varphi \wedge \psi$ from the hypothesis $\varphi \to \psi$ alone.}}
+
+\newcommand{\figVIthreeTwoRules}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[text=ac] at (0,2.1) {$[\varphi]$}; \node at (0,1.55) {$\vdots$}; \node at (0,.9) {$\bot$}; \draw[VIrule] (-.55,.6) -- (.55,.6); \node[VIname] at (.55,.6) {${\neg}\mathrm I$}; \node at (0,.25) {$\neg\varphi$};
+\node[VInote] at (0,-.35) {$\varphi$ is refuted};
+\begin{scope}[shift={(5,0)}]
+\node[text=ac] at (0,2.1) {$[\neg\varphi]$}; \node at (0,1.55) {$\vdots$}; \node at (0,.9) {$\bot$}; \draw[VIrule] (-.55,.6) -- (.55,.6); \node[VIname] at (.55,.6) {$\mathrm{RAA}$}; \node at (0,.25) {$\varphi$};
+\node[VInote] at (0,-.35) {$\neg\varphi$ is refuted, so $\varphi$ is accepted};
+\end{scope}
+\end{tikzpicture}}{\lab{Two rules that look alike.} Both cancel a hypothesis that led to $\bot$. The rule $\neg\mathrm I$ puts a negation sign in front of it; RAA takes one away.}}
+
+\newcommand{\figVIthreeSearch}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[text=ac] (h) at (0,3.4) {$[\varphi \wedge \psi]$}; \node (p) at (-1,2.2) {$\psi$}; \node (q) at (1,2.2) {$\varphi$}; \draw[go] (h) -- (p); \draw[go] (h) -- (q);
+\node (c) at (0,1.05) {$\psi \wedge \varphi$}; \node (g) at (0,0) {$\varphi \wedge \psi \to \psi \wedge \varphi$}; \draw[act] (g) -- (c); \draw[act] (c) -- (p); \draw[act] (c) -- (q);
+\draw[gr!70,dashed,line width=.6pt] (-2.2,2.2) -- (-1.4,2.2) (-.6,2.2) -- (.6,2.2) (1.4,2.2) -- (2.2,2.2);
+\node[VInote,right] at (2.6,2.85) {down from what you have: elimination rules}; \node[VInote,right] at (2.6,2.2) {the two ends meet}; \node[VInote,right] at (2.6,1.05) {up from what you want: introduction rules};
+\end{tikzpicture}}{\lab{Work from both ends.} To prove the implication, assume $\varphi \wedge \psi$ and aim for $\psi \wedge \varphi$; for this one needs $\psi$ and $\varphi$. The hypothesis gives exactly these two.}}

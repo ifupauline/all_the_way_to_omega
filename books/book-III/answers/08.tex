@@ -1,0 +1,64 @@
+\answerhead{sec-\bookid-8}{8}{Null spaces and ranges}
+
+\answer{8.1}{}{\(x + y = 0\) and \(y + z = 0\) give \(x = z = {−}y\), so null
+\(T = \operatorname{span}((1, {−}1, 1))\). By the fundamental theorem
+dim range \(T = 3 − 1 = 2\), so range \(T = ℝ^{2}\).}
+\answer{8.2}{}{No. That subspace has basis \((3, 1, 0, 0, 0)\), \((0, 0, 1, 1, 1)\), so
+dimension 2, and then dim range
+\(T = 5 − 2 = 3 > \operatorname{dim}ℝ^{2}\), which is impossible.}
+\answer{8.3}{}{\(T(x_{1}, x_{2}, x_{3}, x_{4}) = (x_{3}, x_{4}, 0, 0)\): both null
+\(T\) and range \(T\) equal \(\{(a, b, 0, 0)\;{:}\;a, b ∈ ℝ\}\).}
+\answer{8.4}{}{If range \(T = \operatorname{null}T\), then \(5 = \operatorname{dim}\)
+null \(T + \operatorname{dim}\) range \(T = 2\) dim range \(T\), which
+is impossible since 5 is odd. ∎}
+\answer{8.5}{In finite dimensions, injective and surjective are both statements about
+a dimension, and the fundamental theorem links the two dimensions.}{Every polynomial has an antiderivative that is a polynomial, so \(D\) is
+surjective, and \(D(1) = 0\), so it is not injective. \(xp = 0\) forces
+\(p = 0\), so multiplication by \(x\) is injective, and the constant 1
+is not of the form \(xp\), so it is not surjective. For \(T ∈ ℒ(V)\)
+with \(V\) finite-dimensional, \xref{it-III-8.6}{Theorem 8.6} gives dim
+range \(T = \operatorname{dim}V − \operatorname{dim}\) null \(T\). So
+null \(T = \{0\} ⟺ \operatorname{dim}\) range
+\(T = \operatorname{dim}V ⟺ \operatorname{range}T = V\)
+(\xref{it-III-6.5}{Theorem 6.5}): \(T\) is injective exactly when it is
+surjective.}
+\answer{8.6}{}{The map is surjective (the constant polynomial \(c\) goes to \(c\)), so
+dim \({\operatorname{null}} = 5 − 1 = 4\).}
+\answer{8.7}{}{range \(φ\) is a non-zero subspace of the 1-dimensional space \(𝐅\), so
+it is \(𝐅\), and dim null \(φ = \operatorname{dim}V − 1\) by
+\xref{it-III-8.6}{Theorem 8.6}. For \(u ∉ \operatorname{null}φ\),
+\xref{ex-III-6.10}{exercise 6.10} (with \(U = \operatorname{null}φ\) and
+\(v = u\)) gives \(V = \operatorname{null}φ ⊕ \operatorname{span}(u)\).
+∎}
+\answer{8.8}{}{range \(T ⊇ \operatorname{span}(Tv_{1}, \ldots, Tv_{n})\) since each
+\(Tv_{k} ∈ \operatorname{range}T\). Conversely each \(v ∈ V\) is
+\(Σa_{k}v_{k}\), and \(Tv = Σa_{k}Tv_{k}\). ∎}
+\answer{8.9}{}{Yes: it is a homogeneous system with more unknowns (3) than equations
+(2), so \xref{it-III-8.9}{Corollary 8.9} applies. (For instance
+\((1, 1, {−}2)\).)}
+\answer{8.10}{}{dim null \(T = 5 − \operatorname{dim}\) range \(T ≥ 5 − 3 = 2\), since
+range \(T ⊆ W\). ∎}
+\answer{8.11}{}{\(T(x, y, z) = (x − y, y − z, 0)\): \(Tv = 0\) exactly when
+\(x = y = z\).}
+\answer{8.12}{}{If \(Σa_{k}Tv_{k} = 0\), then \(T(Σa_{k}v_{k}) = 0\), so
+\(Σa_{k}v_{k} = 0\) by injectivity (\xref{it-III-8.3}{Theorem 8.3}), and
+all \(a_{k} = 0\) by independence. ∎}
+\answer{8.13}{}{\(STu = S(Tu) ∈ \operatorname{range}S\). If \(Tu = 0\), then
+\(STu = S0 = 0\). ∎}
+\answer{8.14}{}{dim range \(ST ≤ \operatorname{dim}\) range \(S\) by
+\xref{ex-III-8.13}{exercise 8.13} (range \(S\) is finite-dimensional,
+being the range of a map on \(V\)). Also range \(ST = S\)(range \(T\));
+range \(T\) is a subspace of \(V\), so it has a finite basis, and range
+\(ST\) is spanned by the images under \(S\) of that basis. So dim range
+\(ST ≤ \operatorname{dim}\) range \(T\). ∎}
+\answer{8.15}{The left side is the dimension of a space, so look for a linear map out
+of null \(ST\) whose null space and range you can bound; \(T\) is the
+obvious map to try.}{Let \(R\) be \(T\) restricted to null \(ST\), a linear map null
+\(ST → V\). For \(u ∈ \operatorname{null}ST\), \(S(Tu) = 0\), so range
+\(R ⊆ \operatorname{null}S\). And null
+\(R = \operatorname{null}T ∩ \operatorname{null}ST = \operatorname{null}T\),
+since null \(T ⊆ \operatorname{null}ST\)
+(\xref{ex-III-8.13}{exercise 8.13}). null \(ST\) is finite-dimensional,
+as a subspace of \(U\), so the fundamental theorem for \(R\) gives dim
+null \(ST = \operatorname{dim}\) null \(R + \operatorname{dim}\) range
+\(R ≤ \operatorname{dim}\) null \(T + \operatorname{dim}\) null \(S\). ∎}

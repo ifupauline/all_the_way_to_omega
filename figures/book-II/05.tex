@@ -1,0 +1,39 @@
+% Section II.5
+\newcommand{\figIIfiveObstacles}{\drawing{\begin{tikzpicture}[x=1cm,y=.8cm]
+\begin{scope}\draw[blob] (0,0) ellipse (.65 and 1.35); \draw[blob] (3.2,0) ellipse (.65 and 1.35); \node at (0,1.8) {$A$}; \node at (3.2,1.8) {$B$};
+\node[pt,label=left:$x_1$] (a) at (.1,.6) {}; \node[pt,label=left:$x_2$] (b) at (.1,-.6) {}; \node[hot,label=right:$y$] (y) at (3.1,0) {};
+\draw[act] (a) -- (y); \draw[act] (b) -- (y); \node[font=\small] at (1.6,-2) {two points go to one};\end{scope}
+\begin{scope}[xshift=6.6cm]\draw[blob] (0,0) ellipse (.65 and 1.35); \draw[blob] (3.2,0) ellipse (.65 and 1.35); \node at (0,1.8) {$A$}; \node at (3.2,1.8) {$B$};
+\node[pt] (a) at (0,.65) {}; \node[pt] (b) at (0,0) {}; \node[pt] (c) at (3.1,.65) {}; \node[pt] (d) at (3.1,0) {}; \node[hot,label=right:$y$] (y) at (3.1,-.75) {}; \node[text=ac] (q) at (1.35,-.75) {?};
+\draw[act] (a) -- (c); \draw[act] (b) -- (d); \draw[go,dashed] (y) -- (q); \node[font=\small] at (1.6,-2) {a point is missed};\end{scope}
+\end{tikzpicture}}{\lab{Two reasons why you cannot go back.} Left: should $y$ go back to $x_1$ or to $x_2$? Right: nothing was sent to $y$, so there is no point to which it could go back.}}
+
+\newcommand{\figIIfiveImages}{\drawing{\begin{tikzpicture}[x=1cm,y=.85cm]
+\begin{scope}\draw[blob] (0,0) ellipse (.8 and 1.55); \draw[blob] (3.4,0) ellipse (.8 and 1.55); \node at (0,2) {$A$}; \node at (3.4,2) {$B$};
+\draw[draw=bl,fill=bl!10,rounded corners=6pt] (-.35,-1.1) rectangle (.35,.35); \draw[draw=ac,fill=ac!12,rounded corners=6pt] (3.05,-.35) rectangle (3.75,1.1);
+\foreach \n/\y in {a/.75,b/0,c/-.75} \node[pt] (\n) at (0,\y) {}; \foreach \n/\y in {p/.75,q/0,z/-.75} \node[pt] (\n) at (3.4,\y) {};
+\draw[act] (a) -- (p); \draw[act] (b) -- (p); \draw[act] (c) -- (q); \node[left,text=bl] at (-.85,-.4) {$S$}; \node[right,text=ac] at (4.25,.4) {$f(S)$};\end{scope}
+\begin{scope}[xshift=8.1cm]\draw[blob] (0,0) ellipse (.8 and 1.55); \draw[blob] (3.4,0) ellipse (.8 and 1.55); \node at (0,2) {$A$}; \node at (3.4,2) {$B$};
+\draw[draw=ac,fill=ac!12,rounded corners=6pt] (-.35,-.35) rectangle (.35,1.1);
+\foreach \y in {.75,-.75} \draw[draw=bl,fill=bl!10] (3.4,\y) circle (.29);
+\foreach \n/\y in {a/.75,b/0,c/-.75} \node[pt] (\n) at (0,\y) {}; \foreach \n/\y in {p/.75,q/0,z/-.75} \node[pt] (\n) at (3.4,\y) {};
+\draw[act] (a) -- (p); \draw[act] (b) -- (p); \draw[act] (c) -- (q); \node[left,text=ac] at (-.8,.4) {$f^{-1}(T)$}; \node[right,text=bl] at (4.25,0) {$T$};\end{scope}
+\end{tikzpicture}}{\lab{Image and inverse image.} The same function twice. Left: where the points of $S$ go. Right: which points go into $T$; here $T$ consists of the first and the last point of $B$.}}
+
+\newcommand{\figIIfiveOneSided}{\drawing{\begin{tikzpicture}[x=1cm,y=.8cm]
+\begin{scope}\draw[blob] (0,0) ellipse (.8 and 1.45); \draw[blob] (3.4,0) ellipse (.8 and 1.45); \node at (0,1.9) {$A$}; \node at (3.4,1.9) {$B$};
+\node[pt,label=left:$a_0$] (a) at (.05,.7) {}; \node[pt] (b) at (.05,-.2) {}; \foreach \n/\y in {p/.7,q/-.2,z/-.95} \node[pt] (\n) at (3.35,\y) {};
+\draw[act] (a) to[bend left=10] node[above,text=black] {$f$} (p); \draw[act] (b) to[bend left=10] (q); \draw[go,dashed] (p) to[bend left=10] (a); \draw[go,dashed] (q) to[bend left=10] (b); \draw[go,dashed] (z) to[bend left=22] node[below=1pt,pos=.45,text=black] {$g$} (a);
+\node[font=\small] at (1.7,-2.1) {$f$ injective, $g\circ f = \mathrm{id}_A$};\end{scope}
+\begin{scope}[xshift=7cm]\draw[blob] (0,0) ellipse (.8 and 1.45); \draw[blob] (3.4,0) ellipse (.8 and 1.45); \node at (0,1.9) {$A$}; \node at (3.4,1.9) {$B$};
+\foreach \n/\y in {a/.8,b/0,c/-.8} \node[pt] (\n) at (.05,\y) {}; \node[pt] (p) at (3.35,.5) {}; \node[pt] (q) at (3.35,-.8) {};
+\draw[act] (a) to[bend left=10] node[above,text=black] {$f$} (p); \draw[act] (b) to[bend right=8] (p); \draw[act] (c) to[bend left=10] (q); \draw[go,dashed] (p) to[bend left=10] (a); \draw[go,dashed] (q) to[bend left=10] node[below=1pt,text=black] {$h$} (c);
+\node[font=\small] at (1.7,-2.1) {$f$ surjective, $f\circ h = \mathrm{id}_B$};\end{scope}
+\end{tikzpicture}}{\lab{Half an inverse.} Left: $g$ goes back along the arrows, and the missed point goes to $a_0$. Right: two points go to the same place, so $h$ chooses one of them.}}
+
+\newcommand{\figIIfiveLeftMult}{\drawing{\begin{tikzpicture}[x=1.05cm,y=1.05cm]
+\foreach \k/\l/\p in {0/e/right,1/r/above,2/{r^2}/left,3/{r^3}/below} \node[pt,label=\p:$\l$] (p\k) at (90*\k:1) {};
+\foreach \a/\b in {0/1,1/2,2/3,3/0} \draw[act] (p\a) to[bend right=32] (p\b);
+\begin{scope}[xshift=5cm]\foreach \k/\l/\p in {0/s/right,1/{rs}/above,2/{r^2s}/left,3/{r^3s}/below} \node[pt,label=\p:$\l$] (p\k) at (90*\k:1) {};
+\foreach \a/\b in {0/1,1/2,2/3,3/0} \draw[act] (p\a) to[bend right=32] (p\b);\end{scope}
+\end{tikzpicture}}{\lab{The map $x \mapsto rx$ on $D_4$.} Exactly one arrow leaves each element and exactly one arrives. The elements are only moved around.}}

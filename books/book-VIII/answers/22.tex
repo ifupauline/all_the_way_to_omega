@@ -1,0 +1,149 @@
+\answerhead{sec-\bookid-22}{22}{The theorems of Barr and Deligne}
+
+\answer{22.1}{}{Extending on the left is reflexive (add nothing) and transitive. If
+\(s\) and \(t\) extend each other, they have the same length, so nothing
+was added and \(s = t\). If \(t ≤ s ≤ r\), the arrows added from \(r\)
+to \(t\) are those added from \(r\) to \(s\) followed on the left by
+those added from \(s\) to \(t\). So \(π(t ≤ r) = π(s ≤ r) ∘ π(t ≤ s)\),
+and \(π(s ≤ s)\) is the empty composite, the identity. ∎}
+\answer{22.2}{}{For \(U = 0\): in \(\{0, a, 1\}\) we have \(¬a = 0\), so \(¬¬a = 1\),
+and the fixed elements are 0 and 1. The component sends 0, \(a\), 1 to
+0, 1, 1. For \(U = a\): \({↑}a = \{a, 1\}\), with least element \(a\),
+and both elements are fixed. The component sends 0, \(a\), 1 to \(a\),
+\(a\), 1. For \(U = 1\): $\mathord{\uparrow}1$ has one element and
+contributes nothing. So \(B = \{0, 1\}^{2}\), and \(q(0) = (0, 0)\),
+\(q(a) = (1, 0)\), \(q(1) = (1, 1)\), writing 0 for the least element.
+This is injective. It is the map from the discrete space of the two
+points of \(X\), the open one and the closed one.}
+\answer{22.3}{}{Define order, joins, meets and complements in \(∏_{i}B_{i}\) in each
+component. A family then has a join, computed in each component, and
+similarly for meets. The distributive law and the laws \(b ∧ ¬b = 0\)
+and \(b ∨ ¬b = 1\) hold because they hold in every component. A map into
+the product preserves finite meets and joins iff every component does,
+for the same reason. ∎}
+\answer{22.4}{}{\(D(b) ∪ D(¬b)\) is everything by \xref{it-VIII-22.5}{Lemma 22.5} (a),
+and \(D(b) ∩ D(¬b) = D(0) = ∅\). So each \(D(b)\) is the complement of
+an open set. If \(m ≠ m^{\prime}\), neither contains the other (both are
+maximal), so there is \(b ∈ m\) with \(b ∉ m^{\prime}\). Then
+\(¬b ∈ m^{\prime}\), and \(D(b)\), \(D(¬b)\) are disjoint neighbourhoods
+of \(m\) and \(m^{\prime}\). ∎}
+\answer{22.5}{}{For \(s ∈ S\) let \(m_{s} = \{A\;{:}\;s ∈ A\}\). A non-empty basic open
+set \(D(A)\) has \(A ≠ ∅\). So it contains \(m_{s}\) for any \(s ∈ A\),
+and the principal ultrafilters are dense. \(D(\{s\})\) contains
+\(m_{s}\), and no \(m_{t}\) with \(t ≠ s\). So every point of the
+subspace is open in it, and the subspace is discrete. ∎}
+\answer{22.6}{}{Let \(a ≠ b\) be parallel arrows in \(ℰ\). Then \(f^{*}(a) ≠ f^{*}(b)\),
+as \(f^{*}\) is faithful. By
+\xref{ex-VII-28.12}{Book VII, exercise 28.12}, some \(p ∈ 𝒫\) has
+\(p^{*}(f^{*}(a)) ≠ p^{*}(f^{*}(b))\), that is,
+\((f ∘ p)^{*}(a) ≠ (f ∘ p)^{*}(b)\). By the same exercise the points
+\(f ∘ p\) are sufficient. ∎}
+\answer{22.7}{}{The arrow \(0 → 1\) is not an iso. By \xref{it-VIII-22.9}{Theorem 22.9}
+the points are sufficient, so some point \(p\) has
+\(p^{*}(0) → p^{*}(1)\) not an iso. In particular there is a point. ∎}
+\answer{22.8}{}{The Zariski site is the opposite of the category of finitely presented
+commutative rings, which has finite colimits. So the site has finite
+limits. Its basic covers are the finite families \(A → A[a_{i}^{-1}]\)
+with \(a_{1}\), \(\ldots\), \(a_{n}\) generating the unit ideal. So it
+is of finite type and the topos is coherent. By
+\xref{it-VIII-22.9}{Theorem 22.9} the class of all points is sufficient,
+and the points are given by the local rings in \(\mathbf{Set}\)
+(\xref{sec-VIII-19}{section 19}). If \(A ⊆ A^{\prime}\), then
+\(p^{*}(A) ⊆ p^{*}(A^{\prime})\). Conversely, if
+\(p^{*}(A) ⊆ p^{*}(A^{\prime})\) for all \(p\), then \(p^{*}\) sends the
+inclusion \(A ∩ A^{\prime} → A\) to an iso for all \(p\). So it is an
+iso and \(A ⊆ A^{\prime}\). ∎}
+\answer{22.9}{A point outside all \(D(b_{i})\) is a maximal filter containing all
+\(¬b_{i}\). Such a filter exists unless finitely many of them already
+meet in 0.}{Every open set is a union of basic ones, so let the sets \(D(b_{i})\),
+\(i ∈ I\), cover \(\mathrm{Stone}(B)\). Suppose no finite join of the
+\(b_{i}\) is 1. Then no finite meet of the elements \(¬b_{i}\) is 0.
+
+So the elements above some finite meet of elements \(¬b_{i}\) form a
+filter \(F\) (if \(I\) is empty, \(F = \{1\}\), and \(0 ≠ 1\) because
+the empty join 0 is not 1). As in \xref{it-VIII-22.5}{Lemma 22.5} (b),
+Zorn's lemma gives a maximal \(m\) containing \(F\). Then \(¬b_{i} ∈ m\)
+for all \(i\), so \(m\) lies in no \(D(b_{i})\), a contradiction. So
+some finite join of the \(b_{i}\) is 1, and by
+\xref{it-VIII-22.5}{Lemma 22.5} (c) finitely many \(D(b_{i})\) cover
+\(D(1)\). ∎}
+\answer{22.10}{}{Let \(U\) be the sieve of proper extensions of \(s\). Let \(t ≤ s\), and
+let \(t^{\prime}\) be \(t\) with the identity of \(π(t)\) added on the
+left. Then \(t^{\prime} ≤ t\) and \(t^{\prime} ≠ s\), since
+\(t^{\prime}\) is longer than \(s\). So \(t^{\prime} ∈ U\), and
+\(π(t^{\prime} ≤ t)\) is the identity of \(π(t)\). Hence the sieve
+\(U_{t}\) is maximal and covers \(π(t)\). So \(U\) covers \(s\). It is
+not the maximal sieve, because \(s ∉ U\). ∎}
+\answer{22.11}{\(D(⋁_{i}b_{i})\) is the smallest set of the form \(D(b)\) containing
+all \(D(b_{i})\); compare it with the closure.}{\(D(⋁_{i}b_{i})\) is closed and contains each \(D(b_{i})\), so it
+contains the closure. Conversely let \(m ∈ D(⋁_{i}b_{i})\), and let
+\(D(c)\) be a basic neighbourhood of \(m\). If \(D(c)\) misses every
+\(D(b_{i})\), then \(c ∧ b_{i} = 0\) for all \(i\), so
+\(c ∧ ⋁_{i}b_{i} = 0\) by distributivity. But both \(c\) and
+\(⋁_{i}b_{i}\) are in \(m\), a contradiction. So \(m\) is in the
+closure.
+
+\emph{The nucleus.} We have \(φ(W) ≤ b\) iff every \(c\) with
+\(D(c) ⊆ W\) satisfies \(D(c) ⊆ D(b)\), iff \(W ⊆ D(b)\). So the right
+adjoint of \(φ\) is \(b ↦ D(b)\), and the nucleus is \(W ↦ D(φ(W))\). As
+\(W\) is the union of the \(D(b)\) with \(D(b) ⊆ W\), the first part
+says that \(D(φ(W))\) is the closure of \(W\). This closure is open. In
+a space, \(¬¬W\) is the interior of the closure of \(W\), so
+\(¬¬W = D(φ(W))\). ∎}
+\answer{22.12}{}{By \xref{it-VII-28.10}{Book VII, Theorem 28.10}
+(\xref{sec-VII-28}{section 28}), \(\operatorname{Sh}(B)\) has no points.
+As \(0 ≠ 1\) in \(B\), the subobjects 0 and 1 of 1 in
+\(\operatorname{Sh}(B)\) are different, so \(0 ≇ 1\). By
+\xref{ex-VIII-22.7}{exercise 22.7} a coherent topos with \(0 ≇ 1\) has a
+point. So \(\operatorname{Sh}(B)\) is not coherent. ∎}
+\answer{22.13}{Check soundness one rule at a time in the empty structure. The rule that
+fails is the one which introduces \(∃\) from a free variable and then
+forgets the variable.}{(a) \(x = x\) is an identity axiom, and \(∃\) introduction with the term
+\(x\) gives \(∃x\,(x = x)\).
+
+(b) Let \(X\) be interpreted by \(∅\). All axioms of \(T\) hold, as
+there are none. But \(∃x\,(x = x)\) is interpreted by the image of
+\(∅ → 1\), which is \(∅\) and not 1.
+
+(c) \xref{it-VIII-22.3}{Theorem 22.3} gives: a sequent that holds in
+\emph{all} models in \emph{all} toposes \(\operatorname{Sh}(B)\) holds
+in all Grothendieck toposes. The sequent of (b) already fails in
+\(\operatorname{Sh}(\{0, 1\}) ≃ \mathbf{Set}\), at the empty model. The
+calculus of Book VI is sound only for structures with a non-empty
+domain, so derivability in it does not give the hypothesis of the
+transfer. ∎}
+\answer{22.14}{The Example shows that stalks at \(m\) of \(i_{*}(F)\) are
+ultraproducts, and \xref{it-VIII-22.9}{Theorem 22.9} (a) says that one
+may take them.}{Define \(f^{*}(E) = (p_{n}^{*}(E))_{n}\), a functor
+\(ℰ → \mathbf{Set}^{ℕ}\). It is left exact, and it has the right adjoint
+\((S_{n}) ↦ ∏_{n}(p_{n})_{*}(S_{n})\). So it is the inverse image of a
+geometric morphism \(f\) from
+\(\mathbf{Set}^{ℕ} ≃ \operatorname{Sh}(𝒫(ℕ))\) to \(ℰ\). By
+\xref{it-VIII-22.9}{Theorem 22.9} (a), \(f ≅ g ∘ i\), and by step 5 of
+the proof \(g^{*}(ay(C)) ≅ i_{*}(f^{*}(ay(C)))\). Let
+\(p = g ∘ \hat{m}\). Then \(p^{*}(ay(C))\) is the stalk of
+\(i_{*}(f^{*}(ay(C)))\) at \(m\), and the Example describes this stalk
+from the sets \(p_{n}^{*}(ay(C))\). ∎}
+\answer{22.15}{A surjection from \(\mathbf{Set}/I\) is a \emph{set} of points that is
+sufficient. The class of all points may be large, so look for a set of
+tests: the generators give one.}{\emph{If.} \(\mathbf{Set}/I ≃ \mathbf{Set}^{I}\), and the evaluations at
+\(i ∈ I\) are inverse images of points that form a sufficient class. By
+\xref{ex-VIII-22.6}{exercise 22.6}, \(ℰ\) has enough points.
+
+\emph{Only if.} Let \(ℰ = \operatorname{Sh}(𝒞, J)\). For each object
+\(C\) and each proper subobject \(A\) of \(ay(C)\), choose a point \(p\)
+such that \(p^{*}(A) → p^{*}(ay(C))\) is not an iso. This is possible
+because the points are sufficient. There is only a set of pairs
+\((C, A)\). Let \(I\) be the set of chosen points, and let
+\(f^{*}(E) = (p^{*}(E))\), \(p ∈ I\). As in
+\xref{ex-VIII-22.14}{exercise 22.14}, \(f^{*}\) is the inverse image of
+a geometric morphism \(f\;{:}\;\mathbf{Set}^{I} → ℰ\).
+
+\emph{\(f\) is a surjection.} Let \(A\) be a proper subobject of \(E\).
+The arrows \(ay(C) → E\) are jointly epic, so some \(h\;{:}\;ay(C) → E\)
+does not factor through \(A\). Then \(h^{-1}(A)\) is a proper subobject
+of \(ay(C)\), and some \(p ∈ I\) sends it to a proper subobject. As
+\(p^{*}\) preserves pullbacks, \(p^{*}(A)\) is a proper subobject of
+\(p^{*}(E)\). So \(f^{*}\) sends proper subobjects to proper subobjects.
+Applied to the equaliser of two different arrows, this shows that
+\(f^{*}\) is faithful. ∎}

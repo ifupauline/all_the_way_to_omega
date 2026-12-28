@@ -1,0 +1,20 @@
+% Section III.8
+\newcommand{\figIIIeightBlobs}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.7 and 1.5); \draw[blob] (6.4,0) ellipse (1.7 and 1.5); \node at (0,1.8) {$V$}; \node at (6.4,1.8) {$W$};
+\draw[draw=ac,fill=ac!12,line width=.7pt] (0,-.6) ellipse (.95 and .55); \draw[draw=bl,fill=bl!9,line width=.7pt] (6.25,-.1) ellipse (1.1 and 1.05);
+\node[pt] at (-.45,-.6) {}; \node[pt] at (.05,-.85) {}; \node[pt] (n) at (.5,-.55) {}; \node[hot] (o) at (6.1,-.6) {}; \node[right] at (6.1,-.65) {$0$};
+\draw[go] (.95,-.45) to[bend left=3] (5.95,-.52); \draw[go] (.72,-.99) to[bend right=5] (5.95,-.68);
+\draw[act] (1.5,.7) to[bend left=6] node[above,text=black] {$T$} (5.5,.6);
+\draw[thinline] (-.9,-.75) -- (-2.2,-1.3) node[left,text=black] {null $T$}; \draw[thinline] (7.25,.3) -- (8.4,.8) node[right,text=black] {range $T$};
+\end{tikzpicture}}{\lab{What is lost, what is reached.} Every vector of the null space goes to the single vector $0$. All values of $T$ together form the range, which may be smaller than $W$.}}
+
+\newcommand{\figIIIeightBases}{\inlinedrawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (u) at (0,0) {$u_1,\ldots,u_m$}; \node (v) at (3.6,0) {$v_1,\ \ldots,\ v_n$}; \node (z) at (0,-1.5) {$0$}; \node (w) at (3.6,-1.5) {$Tv_1,\ \ldots,\ Tv_n$};
+\draw[go] (u) -- node[left,text=black] {$T$} (z); \draw[act] (v) -- node[right,text=black] {$T$} (w);
+\node[font=\small,left] at (-1.3,0) {basis of $V$:}; \node[font=\small,right] at (5,-1.5) {basis of range $T$}; \node[font=\small,text=gr] at (0,.5) {basis of null $T$};
+\end{tikzpicture}}}
+
+\newcommand{\figIIIeightDerivative}{\drawing{\begin{tikzpicture}[x=1.7cm,y=1cm]
+\foreach \k/\l in {0/1,1/x,2/x^2,3/x^3} \node (a\k) at (\k,1.4) {$\l$}; \foreach \k/\l in {0/0,1/1,2/2x,3/3x^2} \node (b\k) at (\k,0) {$\l$};
+\draw[go] (a0) -- (b0); \foreach \k in {1,2,3} \draw[act] (a\k) -- (b\k); \node[left] at (-.45,1.4) {$\mathcal P_3(\mathbb R)$:}; \node[left] at (-.45,0) {$\mathcal P_2(\mathbb R)$:}; \node[left] at (0,.7) {$D$};
+\end{tikzpicture}}{\lab{Four in, one lost, three kept.} The basis vector $1$ goes to $0$. The other three go to a basis of $\mathcal P_2(\mathbb R)$.}}

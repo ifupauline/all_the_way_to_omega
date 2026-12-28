@@ -1,0 +1,146 @@
+\answerhead{sec-\bookid-2}{2}{Semantics: valuations, tautologies, consequence}
+
+\answer{2.1}{}{(a) No: \(v(p_{0}) = 0\), \(v(p_{1}) = 1\) gives 1 on the left and
+\(v(p_{1} → p_{0}) = 0\) on the right.
+
+(b) Yes: for \(v(p_{0}) = 0\) both sides are 1; for \(v(p_{0}) = 1\)
+both are 0.
+
+(c) Yes: the left side is 0 exactly when \(v(p_{0}) = v(p_{1}) = 1\) and
+\(v(p_{2}) = 0\), and so is the right side.
+
+(d) Yes, since \(v(⊥) = 0\).
+
+(e) No: \(v(p_{0}) = 0\) makes \(p_{0} → ¬p_{0}\) true, so its negation
+false.}
+\answer{2.2}{}{(a) Yes: if \(v(p_{0} → p_{2}) = 0\), then \(v(p_{0}) = 1\),
+\(v(p_{2}) = 0\), and \(v(p_{1})\) is 0 (else \(p_{1} → p_{2}\) fails)
+and 1 (else \(p_{0} → p_{1}\) fails).
+
+(b) Yes: \(v(p_{0}) = 0\) and \(v(p_{0} ∨ p_{1}) = 1\) force
+\(v(p_{1}) = 1\).
+
+(c) No: \(v(p_{0}) = 0\), \(v(p_{1}) = 1\).
+
+(d) No: the same valuation makes both hypotheses true and \(¬p_{1}\)
+false.}
+\answer{2.3}{}{If \(v\) makes \(Δ\) true, it makes \(Γ ⊆ Δ\) true, so \(v(φ) = 1\). If
+\(v\) makes \(Γ ∪ Δ\) true, then \(v(φ) = 1\) because \(Γ ⊨ φ\); so
+\(v\) makes \(Δ ∪ \{φ\}\) true, and \(v(ψ) = 1\). ∎}
+\answer{2.4}{}{Check the four rows of the table. For example, \(1 − x + xy\) is 0 only
+for \(x = 1\), \(y = 0\); \(x + y − xy\) is 0 only for \(x = y = 0\);
+$xy$ is 1 only for \(x = y = 1\).}
+\answer{2.5}{}{\(φ → (ψ → σ) ≈ ¬φ ∨ (¬ψ ∨ σ) ≈ (¬φ ∨ ¬ψ) ∨ σ ≈ (¬ψ ∨ ¬φ) ∨ σ ≈ ¬ψ ∨ (¬φ ∨ σ) ≈ ψ → (φ → σ)\),
+using \(φ → ψ ≈ ¬φ ∨ ψ\), associativity and commutativity, each inside a
+larger formula by \xref{it-VI-2.7}{Theorem 2.7} (b).
+
+Next,
+\((φ → ψ) ∧ (φ → σ) ≈ (¬φ ∨ ψ) ∧ (¬φ ∨ σ) ≈ ¬φ ∨ (ψ ∧ σ) ≈ φ → (ψ ∧ σ)\),
+by the second distributive law.}
+\answer{2.6}{}{(a)
+\((¬p_{0} ∨ p_{1}) ∧ p_{0} ≈ (¬p_{0} ∧ p_{0}) ∨ (p_{1} ∧ p_{0}) ≈ ⊥ ∨ (p_{0} ∧ p_{1}) ≈ p_{0} ∧ p_{1}\).
+
+(b)
+\(¬(¬p_{0} ∨ p_{1}) ∨ p_{1} ≈ (p_{0} ∧ ¬p_{1}) ∨ p_{1} ≈ (p_{0} ∨ p_{1}) ∧ (¬p_{1} ∨ p_{1}) ≈ p_{0} ∨ p_{1}\).
+
+(c) \(¬p_{0} ∨ p_{1} ∨ ¬p_{0} ≈ ¬p_{0} ∨ p_{1} ≈ p_{0} → p_{1}\).
+
+(d) \(¬(¬p_{0} ∨ p_{1}) ∨ p_{0} ≈ (p_{0} ∧ ¬p_{1}) ∨ p_{0} ≈ p_{0}\), by
+absorption.}
+\answer{2.7}{}{(a) DNF: \((p_{0} ∧ p_{1}) ∨ (p_{0} ∧ p_{2}) ∨ (p_{1} ∧ p_{2})\), true
+iff some two are true. CNF:
+\((p_{0} ∨ p_{1}) ∧ (p_{0} ∨ p_{2}) ∧ (p_{1} ∨ p_{2})\): a clause
+\(p_{i} ∨ p_{j}\) is false iff both \(p_{i}\) and \(p_{j}\) are false,
+so the CNF is true iff no two are false, iff at least two are true.
+
+(b)
+\((p_{0} → p_{1}) → p_{2} ≈ ¬(¬p_{0} ∨ p_{1}) ∨ p_{2} ≈ (p_{0} ∧ ¬p_{1}) ∨ p_{2}\),
+a DNF (the last disjunct is a conjunction of one literal). By
+distributivity it is \(≈ (p_{0} ∨ p_{2}) ∧ (¬p_{1} ∨ p_{2})\), a CNF.}
+\answer{2.8}{}{By \xref{it-VI-2.10}{Theorem 2.10} every formula is equivalent to a DNF,
+which uses only \(∧\), \(∨\) and \(¬\). Replace every subformula
+\(α ∨ β\) by \(¬(¬α ∧ ¬β)\), which is equivalent by De Morgan and double
+negation; by \xref{it-VI-2.7}{Theorem 2.7} (b) the result is still
+equivalent, and it uses only \(∧\) and \(¬\).
+
+For \(→\) and \(⊥\): \(¬α\) is \(α → ⊥\) already, and
+\(α ∨ β ≈ ¬α → β\), \(α ∧ β ≈ ¬(α → ¬β)\) (check the four rows; for the
+second, \(α → ¬β\) is false exactly when both \(α\) and \(β\) are true).
+Replacing step by step gives a formula with \(→\) and \(⊥\) only. ∎}
+\answer{2.9}{}{Send each formula \(φ\) with symbols among \(p_{1}\), \(\ldots\),
+\(p_{n}\) to its truth function \(f_{φ}\;{:}\;\{0, 1\}^{n} → \{0, 1\}\),
+which exists by \xref{it-VI-2.3}{Lemma 2.3}. Every row is realised by
+some valuation (\xref{it-VI-2.2}{Theorem 2.2}), so \(φ ≈ ψ\) iff
+\(f_{φ} = f_{ψ}\). Every function \(\{0, 1\}^{n} → \{0, 1\}\) is some
+\(f_{φ}\) by \xref{it-VI-2.10}{Theorem 2.10} (a).
+
+So the classes correspond to the functions \(\{0, 1\}^{n} → \{0, 1\}\),
+and there are 2 to the power \(2^{n}\) of these (2 choices for each of
+the \(2^{n}\) rows). For \(n = 1\) the four classes are those of
+\(p_{1} ∧ ¬p_{1}\), \(p_{1}\), \(¬p_{1}\) and \(p_{1} ∨ ¬p_{1}\).}
+\answer{2.10}{To show that something cannot be expressed, find a property that all
+expressible formulas share; here a single valuation does it.}{Let \(u\) be the valuation that is 1 on every proposition symbol. By
+induction: \(u(p) = 1\) for proposition symbols, and if
+\(u(φ) = u(ψ) = 1\), then \(u(φ ∧ ψ) = u(φ ∨ ψ) = u(φ → ψ) = 1\). Since
+\(u(¬p_{0}) = 0\), \(¬p_{0}\) is not equivalent to any such formula; so
+\(\{∧, ∨ , → \}\) without \(⊥\) is not functionally complete. On the
+other hand \(⊤ ≈ p_{0} → p_{0}\). ∎}
+\answer{2.11}{\(∧\) and \(∨\) are monotone functions on \(\{0, 1\}\), while \(¬\)
+reverses order; monotonicity is preserved by composition.}{Induction on \(φ\). For proposition symbols it is the hypothesis. If
+\(v(φ) ≤ w(φ)\) and \(v(ψ) ≤ w(ψ)\), then
+\(\operatorname{min}(v(φ), v(ψ)) ≤ \operatorname{min}(w(φ), w(ψ))\), and
+likewise for max. Now let \(v\) be constantly 0 and \(w\) constantly 1
+on proposition symbols. Then \(v(¬p_{0}) = 1 > 0 = w(¬p_{0})\), so
+\(¬p_{0}\) is not equivalent to a positive formula. ∎}
+\answer{2.12}{Dualising is negating and then pushing the negation down to the atoms
+with De Morgan; the leftover negations on the atoms are absorbed by
+flipping the valuation.}{Induction on \(φ\). For \(p\): \(\bar{v}(p) = 1 − v(p)\). For \(¬φ\):
+\(\bar{v}(¬φ^{d}) = 1 − \bar{v}(φ^{d}) = v(φ) = 1 − v(¬φ)\). For
+\(φ ∧ ψ\):
+\(\bar{v}(φ^{d} ∨ ψ^{d}) = \operatorname{max}(1 − v(φ), 1 − v(ψ)) = 1 − \operatorname{min}(v(φ), v(ψ)) = 1 − v(φ ∧ ψ)\);
+\(∨\) is the same with min and max exchanged.
+
+Now let \(φ ≈ ψ\) and let \(w\) be any valuation; put \(v = \bar{w}\),
+so that \(\bar{v} = w\) on proposition symbols, hence everywhere
+(\xref{it-VI-2.2}{Theorem 2.2}). Then
+\(w(φ^{d}) = 1 − v(φ) = 1 − v(ψ) = w(ψ^{d})\). So \(φ^{d} ≈ ψ^{d}\). ∎}
+\answer{2.13}{A single clause can only be refuted by making all its literals false at
+once, and that is possible exactly when no literal clashes with another.}{\(⊨ χ\) iff \(⊨ D_{i}\) for every \(i\), since a conjunction is true iff
+each conjunct is. If \(D_{i}\) contains \(p\) and \(¬p\), every
+valuation makes one of them true, so \(⊨ D_{i}\).
+
+If \(D_{i}\) contains no such pair, define \(v(q) = 0\) if the literal
+\(q\) occurs in \(D_{i}\), \(v(q) = 1\) if \(¬q\) occurs in \(D_{i}\),
+and \(v(q) = 0\) for all other \(q\); this is consistent because no
+\(q\) occurs both ways. Then every literal of \(D_{i}\) is false, so
+\(v(D_{i}) = 0\) and \(⊭ χ\). ∎}
+\answer{2.14}{This is proof by cases on the value of \(p\), written as a formula; it
+is also the inductive step in a second proof of
+\xref{it-VI-2.10}{Theorem 2.10}.}{Let \(v\) be a valuation. If \(v(p) = 1\), the right side has value
+\(v(φ[⊤/p])\), which by \xref{it-VI-2.6}{Lemma 2.6} equals \(w(φ)\) for
+the valuation \(w\) with \(w(p) = v(⊤) = 1\) and \(w = v\) elsewhere;
+that is, \(w = v\), so the value is \(v(φ)\). If \(v(p) = 0\), the right
+side has value \(v(φ[⊥/p]) = w(φ)\) with \(w(p) = 0\), again \(w = v\).
+∎}
+\answer{2.15}{A symbol that \(ψ\) does not mention can be ``forgotten'' from \(φ\) by
+taking the disjunction over its two possible values; this is the
+strongest formula without \(p\) that \(φ\) implies.}{Induction on the number \(k\) of proposition symbols of \(φ\) that do
+not occur in \(ψ\). If \(k = 0\), take \(θ = φ\). If \(k > 0\), choose
+such a symbol \(p\) and put \(φ^{\prime} = φ[⊤/p] ∨ φ[⊥/p]\). Then
+\(⊨ φ → φ^{\prime}\), because by \xref{ex-VI-2.14}{exercise 2.14} \(φ\)
+is equivalent to \((p ∧ φ[⊤/p]) ∨ (¬p ∧ φ[⊥/p])\), and each disjunct
+implies \(φ^{\prime}\).
+
+Also \(⊨ φ^{\prime} → ψ\): let \(v(φ^{\prime}) = 1\), say
+\(v(φ[⊤/p]) = 1\). For the valuation \(w\) that equals \(v\) except
+\(w(p) = 1\), \xref{it-VI-2.6}{Lemma 2.6} gives \(w(φ) = 1\), so
+\(w(ψ) = 1\), and \(v(ψ) = w(ψ)\) by \xref{it-VI-2.3}{Lemma 2.3},
+because \(p\) does not occur in \(ψ\). The case \(v(φ[⊥/p]) = 1\) is the
+same with \(w(p) = 0\).
+
+The symbols of \(φ^{\prime}\) are those of \(φ\) other than \(p\), so
+\(φ^{\prime}\) has \(k − 1\) symbols not in \(ψ\). By the induction
+hypothesis there is \(θ\), with symbols occurring in \(φ^{\prime}\)
+(hence in \(φ\)) and in \(ψ\), such that \(⊨ φ^{\prime} → θ\) and
+\(⊨ θ → ψ\). Then \(⊨ φ → θ\) by \xref{ex-VI-2.3}{exercise 2.3} and
+\xref{it-VI-2.5}{Proposition 2.5} (a). ∎}

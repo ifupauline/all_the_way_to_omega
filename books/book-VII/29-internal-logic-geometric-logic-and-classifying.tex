@@ -1,0 +1,527 @@
+\gdef\seclabel{Core}\sectionpage{29}{Internal logic, geometric logic and classifying toposes}{after Goldblatt, §16.3--16.5\par\lab{You need} \xref{sec-VII-17}{Sections 17} (models in a topos),
+\xref{sec-VII-24}{24} (sites), \xref{sec-VII-27}{27} (quantifiers as
+adjoints) and \xref{sec-VII-28}{28} (geometric morphisms and points)}
+
+\head{The question}
+
+A geometric morphism carries a model of a theory from one topos to
+another. Which statements stay true on the way? And is there one topos
+that knows all the models of a theory?
+
+\head{The idea}
+
+Geometric formulas are exactly the ones made from the operations that
+inverse images preserve: finite limits (for \(≈\), \(∧\), \(⊤\)) and
+colimits with images (for \(∨\), \(∃\), \(⊥\)). So their truth travels
+along every geometric morphism, and in particular from a sheaf to its
+stalks. Implication, negation and the universal quantifier are made with
+right adjoints, which inverse images need not preserve
+(\xref{ex-VII-29.11}{exercise 29.11}).
+
+\figVIItwentynineTravel
+
+Two consequences make this useful.
+
+\begin{itemize}
+\tightlist
+\item
+  In a topos with enough points, a geometric statement holds as soon as
+  it holds at every point (\xref{it-VII-29.5}{Corollary 29.5}): a sheaf
+  of rings is a local ring internally exactly when every stalk is a
+  local ring.
+\item
+  And by Barr's theorem, a geometric consequence of a geometric theory
+  that can be proved classically holds in every model in every
+  Grothendieck topos (\xref{it-VII-29.7}{Theorem 29.7}): classical
+  reasoning is safe for geometric conclusions, however non-classical the
+  topos.
+\end{itemize}
+
+\head{Sequents}
+
+Throughout, models of first-order languages in a topos are those of
+\xref{sec-VII-17}{section 17}, with possibly many sorts, operation
+symbols, \(⊤\) and \(⊥\) (as in \xref{sec-VII-25}{section 25}). Unlike
+\xref{sec-VII-17}{section 17}, we do not ask that the objects
+interpreting the sorts have an element; a sort may even be interpreted
+by 0.
+
+A model \(𝔄\) interprets each formula \(φ\) whose free variables are
+among \(v = (v_{1}, \ldots, v_{n})\) as a subobject \(𝔄(φ)\) of
+\(𝔄(v) = 𝔄(σ_{1}) × \cdots × 𝔄(σ_{n})\), where \(σ_{i}\) is the sort of
+\(v_{i}\). Conjunction is intersection, disjunction is union, \(⊤\) and
+\(⊥\) are the greatest and least subobjects, and \(∃\) is the image
+along a projection (\xref{it-VII-27.6}{Proposition 27.6}).
+
+A \emph{sequent} \(φ ⇒ ψ\), with the free variables of \(φ\) and of
+\(ψ\) among one list \(v\), \emph{holds} in \(𝔄\), written
+\(𝔄 ⊨ φ ⇒ ψ\), if \(𝔄(φ) ⊆ 𝔄(ψ)\) in \(\operatorname{Sub}(𝔄(v))\); this
+is the same as saying that the sentence \(∀v\,(φ ⊃ ψ)\) is true.
+
+\head{A site is a theory}
+
+We first turn a category into a language, and then a site into a list of
+axioms.
+
+\nexttarget{it-\bookid-29.1}\statement{Definition 29.1}{Canonical language; theory of a site}{Goldblatt, §16.3}{Let \(𝒞\) be a small category. Its \emph{canonical language} \(ℒ_{𝒞}\)
+has one sort for each object \(a\) of \(𝒞\) and one operation symbol
+\(f\), from sort \(a\) to sort \(b\), for each arrow \(f\;{:}\;a → b\).
+A model \(𝔄\) of \(ℒ_{𝒞}\) in a topos \(ℰ\) assigns an object \(𝔄(a)\)
+to each object \(a\) and an arrow \(𝔄(f)\;{:}\;𝔄(a) → 𝔄(b)\) to each
+arrow \(f\).
+
+Consider the following sequents, where \(u\), \(v\), \(w\),
+\(w^{\prime}\) are variables of the appropriate sorts:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  $\mathrm{id}(a)$: \(⊤ ⇒ 1_{a}(v) ≈ v\);
+\item
+  $\mathrm{com}(f, g)$, for \(f\;{:}\;a → b\) and \(g\;{:}\;b → c\):
+  $\top \Rightarrow g(f(v)) \approx (g \circ f)(v)$;
+\item
+  $\mathrm{term}(t)$, for a terminal object \(t\) of \(𝒞\):
+  \(⊤ ⇒ ∃v\,(v ≈ v)\), and \(⊤ ⇒ v ≈ v^{\prime}\) for \(v\),
+  \(v^{\prime}\) of sort \(t\);
+\item
+  $\mathrm{prod}(p₁, p₂)$, for a product diagram \(p_{1}\;{:}\;c → a\),
+  \(p_{2}\;{:}\;c → b\) in \(𝒞\):
+  \(⊤ ⇒ ∃w\,(p_{1}(w) ≈ u ∧ p_{2}(w) ≈ v)\), and
+  \(p_{1}(w) ≈ p_{1}(w^{\prime}) ∧ p_{2}(w) ≈ p_{2}(w^{\prime}) ⇒ w ≈ w^{\prime}\);
+\item
+  $\mathrm{equ}(e, f, g)$, for an equaliser \(e\;{:}\;d → a\) of \(f\),
+  \(g\;{:}\;a → b\) in \(𝒞\): \(f(v) ≈ g(v) ⇒ ∃w\,(e(w) ≈ v)\), and
+  \(e(w) ≈ e(w^{\prime}) ⇒ w ≈ w^{\prime}\);
+\item
+  $\mathrm{cov}(C)$, for a finite cover
+  \(C = \{f_{1}\;{:}\;a_{1} → a, \ldots, f_{n}\;{:}\;a_{n} → a\}\):
+  \(⊤ ⇒ ∃v_{1}\,(f_{1}(v_{1}) ≈ v) ∨ \cdots ∨ ∃v_{n}\,(f_{n}(v_{n}) ≈ v)\),
+  with \(⊥\) on the right if \(n = 0\).
+\end{itemize}
+
+For a finitary small site (\(𝒞\), Cov) in which \(𝒞\) has finite limits,
+the \emph{theory of the site}, \(T_{𝒞}\), is the set of all these
+sequents: id and com for all objects and arrows, term, prod and equ for
+all terminal objects, product diagrams and equaliser diagrams of \(𝒞\),
+and $\mathrm{cov}(C)$ for all covers \(C\).}
+
+This is the dictionary between geometry and logic. A site is a theory:
+its canonical language and the sequents \(T_{𝒞}\) say ``this is a
+functor, it is left exact, it sends covers to jointly surjective
+families''.
+
+\nexttarget{it-\bookid-29.2}\statement{Theorem 29.2}{Sites are theories}{Goldblatt, §16.3}{Let (\(𝒞\), Cov) be a finitary small site in which \(𝒞\) has finite
+limits, and \(ℰ\) a topos. A model \(𝔄\) of \(ℒ_{𝒞}\) in \(ℰ\) satisfies
+every sequent of \(T_{𝒞}\) if and only if \(𝔄\) is a continuous functor
+\(𝒞 → ℰ\) (\xref{it-VII-28.6}{Definition 28.6}).
+
+In more detail: \(𝔄\) satisfies id and com if and only if it is a
+functor; then it satisfies term, prod and equ if and only if it is left
+exact, and $\mathrm{cov}(C)$ if and only if it sends \(C\) to an
+epimorphic family.
+
+Consequently, by \xref{it-VII-28.7}{Theorem 28.7}, for every
+Grothendieck topos \(ℰ\), geometric morphisms
+\(ℰ → \operatorname{Sh}\)(\(𝒞\), Cov) correspond to models of \(T_{𝒞}\)
+in \(ℰ\); in particular, points of \(\operatorname{Sh}\)(\(𝒞\), Cov)
+correspond to models of \(T_{𝒞}\) in \(\mathbf{Set}\).}
+
+A model of the theory in a Grothendieck topos \(ℰ\) is a geometric
+morphism from \(ℰ\) to the sheaf topos, and a model in \(\mathbf{Set}\)
+is a point.
+
+\figVIItwentynineDictionary
+
+\head{Proof (sketch), step by step: what each sequent says (Theorem 29.2)}
+
+\begin{steps}
+\step{Equations: id and com.}{}{A sequent \(⊤ ⇒ τ_{1} ≈ τ_{2}\) holds if and only if the two arrows
+interpreting \(τ_{1}\) and \(τ_{2}\) are equal, since their equaliser is
+then all of the domain; this gives id and com.}
+\step{Existence and uniqueness.}{}{A sequent \(⊤ ⇒ ∃w\,φ\) holds if and only if the projection restricted
+to \(𝔄(φ)\) has image all of \(𝔄(v)\), that is, is epic; and a sequent
+of the form ``equal images imply \(w ≈ w^{\prime}\)'' says that an arrow
+is monic.}
+\step{Limits: term, prod and equ.}{}{So term says that \(𝔄(t) → 1\) is monic and epic, prod that
+\(⟨𝔄(p_{1}), 𝔄(p_{2})⟩\;{:}\;𝔄(c) → 𝔄(a) × 𝔄(b)\) is monic and epic, and
+equ that \(𝔄(e)\) is monic and that every element equalising \(𝔄(f)\)
+and \(𝔄(g)\) comes from it; in a topos monic and epic means iso
+(\xref{sec-VII-7}{section 7}).}
+\step{Covers.}{}{Finally, $\mathrm{cov}(C)$ says that the union of the images of the
+arrows \(𝔄(f_{k})\) is all of \(𝔄(a)\), that is, that the induced arrow
+from the coproduct of the \(𝔄(a_{k})\) to \(𝔄(a)\) is epic
+(\xref{ex-VII-29.6}{exercise 29.6} for \(\mathbf{Set}\)); and this is
+what it means for the family to be epimorphic. ∎}
+\end{steps}
+
+\head{Geometric formulas and theories}
+
+\nexttarget{it-\bookid-29.3}\statement{Definition 29.3}{Positive-existential and geometric formulas}{Goldblatt, §16.4}{A formula is \emph{positive-existential} if it is built from atomic
+formulas, \(⊤\) and \(⊥\) using only \(∧\), \(∨\) and \(∃\).
+
+A \emph{geometric sequent} is a sequent \(φ ⇒ ψ\) in which \(φ\) and
+\(ψ\) are positive-existential, and a \emph{geometric theory} is a set
+of geometric sequents.
+
+A positive-existential \(φ\) is identified with the sequent \(⊤ ⇒ φ\),
+and ${∼}φ$, which is \(φ ⊃ ⊥\), with the sequent \(φ ⇒ ⊥\). (Goldblatt
+also says \emph{coherent}. Elsewhere ``geometric'' allows infinite
+disjunctions; in this section all disjunctions are finite.)}
+
+All sequents of \(T_{𝒞}\) are geometric. So are the axioms of groups and
+rings (equations \(⊤ ⇒ τ_{1} ≈ τ_{2}\)), and the axioms of \emph{local
+rings}, commutative rings with
+
+\begin{itemize}
+\tightlist
+\item
+  \(0 ≈ 1 ⇒ ⊥\);
+\item
+  \(⊤ ⇒ ∃w\,(x · w ≈ 1) ∨ ∃w\,((1 − x) · w ≈ 1)\).
+\end{itemize}
+
+Formulas with \(⊃\), \(∼\) or \(∀\) inside a positive-existential part
+are not allowed: a sequent \(⊤ ⇒ x ≈ 0 ∨ {∼}(x ≈ 0)\) is not geometric.
+
+\head{Inverse images preserve geometric truth}
+
+\nexttarget{it-\bookid-29.4}\statement{Theorem 29.4}{Inverse images preserve geometric truth}{Goldblatt, Theorem 16.4.1}{Let \(f\;{:}\;ℱ → ℰ\) be a geometric morphism and \(𝔄\) a model in
+\(ℰ\). Let \(f^{*}𝔄\) be the model in \(ℱ\) obtained by applying
+\(f^{*}\) to the objects, arrows and relation subobjects of \(𝔄\).
+
+(A) For every positive-existential formula \(φ\),
+\(f^{*}(𝔄(φ)) = (f^{*}𝔄)(φ)\), as subobjects of
+$f^*(\mathfrak{A}(v)) \cong (f^*\mathfrak{A})(v)$.
+
+(B) If \(𝔄 ⊨ θ\) for a geometric sequent \(θ\), then \(f^{*}𝔄 ⊨ θ\).
+
+(C) If \(f\) is surjective, then \(𝔄 ⊨ θ\) if and only if
+\(f^{*}𝔄 ⊨ θ\), for every geometric sequent \(θ\).}
+
+\head{Proof, step by step: inverse images preserve geometric truth (Theorem 29.4)}
+
+Let \(f\;{:}\;ℱ → ℰ\) be a geometric morphism and \(𝔄\) a model in
+\(ℰ\).
+
+\begin{steps}
+\step{\(f^{*}𝔄\) is a model.}{\(f^{*}\) is left exact (\xref{it-VII-28.3}{Definition 28.3},
+\xref{it-VII-28.2}{Proposition 28.2} (a)).}{\(f^{*}\) preserves finite products, so
+\(f^{*}(𝔄(σ_{1}) × \cdots × 𝔄(σ_{n})) ≅ f^{*}𝔄(σ_{1}) × \cdots × f^{*}𝔄(σ_{n})\),
+and an arrow interpreting an operation symbol goes to an arrow of the
+right type; \(f^{*}\) preserves monics, so a relation subobject goes to
+a subobject.}
+\step{Atomic formulas and \(⊤\).}{\(f^{*}\) preserves equalisers, pullbacks and identities.}{Terms are interpreted by composites and pairings of arrows, which
+\(f^{*}\) preserves. \(𝔄(τ_{1} ≈ τ_{2})\) is the equaliser of the two
+arrows interpreting the terms, and \(𝔄(R(τ_{1}, \ldots, τ_{k}))\) is the
+pullback of \(𝔄(R)\) along the arrow interpreting
+\((τ_{1}, \ldots, τ_{k})\); \(⊤\) is the whole of \(𝔄(v)\).}
+\step{\(∧\) and \(⊥\).}{\(f^{*}\) preserves pullbacks, and, as a left adjoint, the initial
+object.}{\(𝔄(φ ∧ ψ) = 𝔄(φ) ∩ 𝔄(ψ)\) is a pullback, and \(𝔄(⊥)\) is the subobject
+with initial domain.}
+\step{\(∨\) and \(∃\).}{\xref{it-VII-28.2}{Proposition 28.2} (d), which applies because
+\(f^{*}\) is left exact and preserves epics and coproducts.}{\(𝔄(φ ∨ ψ) = 𝔄(φ) ∪ 𝔄(ψ)\), and \(𝔄(∃w\,φ)\) is the image of
+\(𝔄(φ) ↣ 𝔄(v) × 𝔄(w) → 𝔄(v)\) under the projection. \(f^{*}\) preserves
+unions and images and sends projections to projections.}
+\step{Proof of (A).}{Positive-existential formulas are built exactly by the operations of
+steps 2--4.}{By induction on the positive-existential formula \(φ\), steps 2--4 give
+\(f^{*}(𝔄(φ)) = (f^{*}𝔄)(φ)\).}
+\step{Proof of (B).}{Every functor preserves factorisations.}{If \(𝔄(φ) ⊆ 𝔄(ψ)\), then applying the functor \(f^{*}\) to the
+factorisation gives \(f^{*}(𝔄(φ)) ⊆ f^{*}(𝔄(ψ))\), that is
+\((f^{*}𝔄)(φ) ⊆ (f^{*}𝔄)(ψ)\) by (A).}
+\step{Proof of (C).}{``\(f\) is surjective'' means that \(f^{*}\) is faithful
+(\xref{it-VII-28.5}{Definition 28.5}).}{Let \(f^{*}𝔄 ⊨ φ ⇒ ψ\) and let \(m\;{:}\;𝔄(φ) ∩ 𝔄(ψ) ↣ 𝔄(φ)\) be the
+inclusion. By (A) and step 3, \(f^{*}(m)\) is the inclusion of
+\((f^{*}𝔄)(φ) ∩ (f^{*}𝔄)(ψ)\) in \((f^{*}𝔄)(φ)\), which is an iso. A
+faithful functor on a topos reflects isos
+(\xref{it-VII-28.2}{Proposition 28.2} (c)), so \(m\) is an iso and
+\(𝔄(φ) ⊆ 𝔄(ψ)\). ∎}
+\end{steps}
+
+\head{Truth can be checked at the points}
+
+\nexttarget{it-\bookid-29.5}\statement{Corollary 29.5}{Truth at points}{Goldblatt, §16.4}{Let \(𝒫\) be a sufficient class of points of a topos \(ℰ\)
+(\xref{it-VII-28.5}{Definition 28.5}), \(𝔄\) a model in \(ℰ\) and \(θ\)
+a geometric sequent. Then \(𝔄 ⊨ θ\) if and only if \(p^{*}𝔄 ⊨ θ\) in
+\(\mathbf{Set}\) for every \(p ∈ 𝒫\).
+
+If \(ℰ\) has enough points, we may take all its points; by Deligne's
+theorem (\xref{it-VII-28.8}{Theorem 28.8}), this applies to every
+coherent topos. For \(ℰ = \operatorname{Sh}(Y)\) we may take the points
+\(\hat{y}\), \(y ∈ Y\) (\xref{ex-VII-28.11}{exercise 28.11}): it is
+enough to look at the stalks.}
+
+\emph{Proof.} ``Only if'' is (B).
+
+Conversely, let \(θ\) be \(φ ⇒ ψ\), and let
+\(m\;{:}\;𝔄(φ) ∩ 𝔄(ψ) ↣ 𝔄(φ)\) be the inclusion. By (A) and
+\xref{it-VII-28.2}{Proposition 28.2} (d), \(p^{*}(m)\) is the inclusion
+of \((p^{*}𝔄)(φ) ∩ (p^{*}𝔄)(ψ)\) in \((p^{*}𝔄)(φ)\), which is an iso
+because \(p^{*}𝔄 ⊨ θ\). So \(p^{*}(m)\) is an iso for every \(p ∈ 𝒫\).
+Since \(𝒫\) is sufficient, \(m\) is an iso, that is, \(𝔄(φ) ⊆ 𝔄(ψ)\). ∎
+
+\head{Classifying toposes}
+
+\nexttarget{it-\bookid-29.6}\statement{Theorem 29.6}{Classifying toposes}{Goldblatt, §16.5}{Let \(T\) be a geometric theory. There is a finitary small site
+\((𝒞_{T}, \operatorname{Cov}_{T})\), the \emph{syntactic site} of \(T\),
+in which \(𝒞_{T}\) has finite limits, and a model \(𝔄_{T}\) of \(T\) in
+\(\operatorname{Sh}(𝒞_{T}, \operatorname{Cov}_{T})\), the \emph{generic
+model}, such that:
+
+\nopagebreak
+
+(a) for every geometric sequent \(θ\), \(𝔄_{T} ⊨ θ\) if and only if
+\(θ\) is provable from \(T\) in \emph{geometric logic}, a system of
+rules for deriving geometric sequents that is sound in every topos;
+
+(b) for every Grothendieck topos \(ℰ\), the geometric morphisms
+\(f\;{:}\;ℰ → \operatorname{Sh}(𝒞_{T}, \operatorname{Cov}_{T})\)
+correspond, up to isomorphism, to the models of \(T\) in \(ℰ\), by
+\(f ↦ f^{*}𝔄_{T}\).}
+
+The objects of \(𝒞_{T}\) are formulas in a list of free variables, the
+arrows are relations that \(T\) proves to be functional, and the covers
+are finite families that \(T\) proves to be jointly surjective.
+
+\(\operatorname{Sh}(𝒞_{T}, \operatorname{Cov}_{T})\) is called the
+\emph{classifying topos} of \(T\), often written \(\mathbf{Set}[T]\).
+Goldblatt sketches this construction; we only state it (Book VIII: Mac
+Lane and Moerdijk, chapter X).
+
+\figVIItwentynineGeneric
+
+So every geometric theory \(T\) has a topos \(\mathbf{Set}[T]\) whose
+points are the models of \(T\) in \(\mathbf{Set}\), and the geometric
+morphisms to it from a Grothendieck topos \(ℰ\) are the models of \(T\)
+in \(ℰ\): a ``space of models'' of \(T\).
+
+With the finite disjunctions of this section it always has enough
+points, by Deligne's theorem; theories with infinite disjunctions also
+have classifying toposes, and these can have no points at all without
+being degenerate.
+
+Since \(𝒞_{T}\) is finitary, \(\mathbf{Set}[T]\) is a coherent topos,
+and Deligne's theorem applies to it. This gives the \emph{completeness
+theorem for geometric logic}: if a geometric sequent holds in every
+model of \(T\) in \(\mathbf{Set}\), it is provable from \(T\) in
+geometric logic (\xref{ex-VII-29.15}{exercise 29.15}). Conversely,
+Goldblatt explains that the completeness theorem implies Deligne's
+theorem: the two are equivalent.
+
+\head{Classical proofs may be used}
+
+\nexttarget{it-\bookid-29.7}\statement{Theorem 29.7}{Classical proofs of geometric statements are valid in every Grothendieck topos}{Goldblatt, Theorem 16.4.3}{Let \(T\) be a geometric theory and \(θ\) a geometric sequent such that
+\(θ\) holds in every model of \(T\) in \(\operatorname{Sh}(B)\), for
+every complete Boolean algebra \(B\). Then \(θ\) holds in every model of
+\(T\) in every Grothendieck topos.
+
+In particular this is the case if \(θ\) is derivable from \(T\) in
+classical first-order logic, with rules that do not assume that the
+sorts are non-empty; such derivations are sound for models in Boolean
+toposes (compare \xref{sec-VII-18}{section 18}, where carriers have an
+element).}
+
+The restriction is needed: the usual classical rules prove
+\(⊤ ⇒ ∃x\,(x ≈ x)\), which fails when the sort of \(x\) is interpreted
+by 0. It costs nothing when \(T\) proves that every sort has an element,
+as for groups and rings.
+
+\emph{Proof.} Let \(𝔄\) be a model of \(T\) in a Grothendieck topos
+\(ℰ\). By Barr's theorem (\xref{it-VII-28.9}{Theorem 28.9}) there are a
+complete Boolean algebra \(B\) and a surjective geometric morphism
+\(f\;{:}\;\operatorname{Sh}(B) → ℰ\).
+
+Every axiom of \(T\) is geometric, so \(f^{*}𝔄\) is a model of \(T\) by
+\xref{it-VII-29.4}{Theorem 29.4} (B). By hypothesis \(f^{*}𝔄 ⊨ θ\).
+Since \(f\) is surjective and \(θ\) is geometric, \(𝔄 ⊨ θ\) by
+\xref{it-VII-29.4}{Theorem 29.4} (C). ∎
+
+\figVIItwentynineDetour
+
+\head{Example: stalks see geometric truth, and only geometric truth}
+
+Let \(C\) be the sheaf of continuous real functions on \(ℝ\), with the
+constants 0, 1 and the pointwise operations \(+\), \(−\), \(·\). It is a
+model of the theory of commutative rings in \(\operatorname{Sh}(ℝ)\), a
+ring object. For \(y ∈ ℝ\), the inverse image of the point \(\hat{y}\)
+(\xref{sec-VII-28}{section 28}) sends \(C\) to its stalk \(C_{y}\), the
+ring of germs of continuous functions at \(y\), with the induced
+operations (\xref{it-VII-29.4}{Theorem 29.4} (B) makes it a commutative
+ring).
+
+\emph{Every stalk is a local ring.} In \(C_{y}\) the germs of 0 and 1
+differ, so \(0 ≈ 1 ⇒ ⊥\) holds. Let \([g]\) be the germ of \(g\) at
+\(y\). If \(g(y) ≠ 0\), then \(g\) has no zero on a neighbourhood of
+\(y\), where \(1/g\) is continuous; so \([g]\) is invertible. Otherwise
+\(1 − g(y) = 1 ≠ 0\), and \([1 − g]\) is invertible. So \(C_{y}\) is a
+local ring.
+
+\emph{So \(C\) is internally a local ring.} The points \(\hat{y}\) of
+\(\operatorname{Sh}(ℝ)\) are sufficient (\xref{sec-VII-28}{section 28}),
+and the local-ring axioms are geometric, so by
+\xref{it-VII-29.5}{Corollary 29.5} \(C\) satisfies them in
+\(\operatorname{Sh}(ℝ)\).
+
+Kripke--Joyal semantics (\xref{sec-VII-25}{section 25}) confirms this
+directly: for \(s ∈ C(V)\), the open sets
+\(V_{1} = \{y ∈ V\;{:}\;s(y) ≠ 0\}\) and
+\(V_{2} = \{y ∈ V\;{:}\;s(y) ≠ 1\}\) cover \(V\), with witnesses \(1/s\)
+on \(V_{1}\) and 1\(/(1 − s)\) on \(V_{2}\).
+
+\figVIItwentynineLocal
+
+Note that the ring \(C(ℝ)\) of global functions is \emph{not} local:
+neither \(x\) nor \(1 − x\) has an inverse in \(C(ℝ)\). The internal
+statement only asks for local inverses on the pieces of a cover.
+
+\emph{A non-geometric sequent.} The sequent \(⊤ ⇒ x ≈ 0 ∨ {∼}(x ≈ 0)\)
+holds in every stalk, as in every set. But it does not hold for \(C\) in
+\(\operatorname{Sh}(ℝ)\): by \xref{ex-VII-25.14}{exercise 25.14}, the
+truth value of \(∀x\,(x ≈ 0 ∨ {∼}(x ≈ 0))\) is \(∅\). So
+\xref{it-VII-29.5}{Corollary 29.5} fails for this sequent, which is not
+geometric because \(∼\) occurs in its consequent: the stalk functors do
+not preserve negation (\xref{ex-VII-29.11}{exercise 29.11}).
+
+\begin{mistakes}
+\mistake{Allowing \(∀\), \(⊃\) or \(∼\) inside a geometric formula.}{Positive-existential formulas use only \(∧\), \(∨\), \(∃\), \(⊤\),
+\(⊥\); implication occurs only once, at the top, as the arrow of the
+sequent \(φ ⇒ ψ\).}
+\mistake{Believing that Barr's theorem makes classical logic sound in every
+Grothendieck topos.}{It covers only geometric conclusions from geometric premises
+(\xref{it-VII-29.7}{Theorem 29.7}); excluded middle itself fails in
+\(\operatorname{Sh}(ℝ)\).}
+\mistake{Confusing the theory of a site, \(T_{𝒞}\), with the syntactic site
+\(𝒞_{T}\) of a theory.}{The constructions go in opposite directions, site \(↦\) theory and
+theory \(↦\) site, and
+\(\mathbf{Set}[T] = \operatorname{Sh}(𝒞_{T}, \operatorname{Cov}_{T})\)
+classifies the models of \(T\).}
+\mistake{Concluding from ``every stalk satisfies \(φ\)'' that the sheaf satisfies
+\(φ\) for any \(φ\).}{This works only for geometric sequents
+(\xref{it-VII-29.5}{Corollary 29.5}); the Example gives a non-geometric
+sequent true in every stalk and false in the sheaf.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Classifying toposes are where much current research in topos theory
+takes place. Caramello's programme ``toposes as bridges'' uses the fact
+that one topos can classify several different geometric theories, which
+are then said to be Morita-equivalent, to transfer results between them.
+
+Book VIII (Mac Lane and Moerdijk) proves Deligne's and Barr's theorems
+(chapter IX), and treats geometric logic, syntactic sites and
+classifying toposes (chapters VIII and X), including the classifying
+topos of rings and the Zariski topos, whose generic model is the generic
+local ring. Johnstone's \emph{Sketches of an Elephant} develops all of
+this in full.
+
+\takeaway{For a Grothendieck topos \(ℰ\), geometric morphisms
+\(ℰ → \operatorname{Sh}(𝒞)\) are models of the theory of the site \(𝒞\)
+in \(ℰ\), and every geometric theory has a classifying topos. Inverse
+images preserve the truth of geometric sequents; so in a topos with
+enough points they can be checked point by point, and by Barr's theorem
+a classical proof of a geometric consequence of a geometric theory is
+valid in every Grothendieck topos.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-29.2}{29.2},
+\xref{ex-\bookid-29.7}{29.7}, \xref{ex-\bookid-29.9}{29.9},
+\xref{ex-\bookid-29.11}{29.11}, \xref{ex-\bookid-29.15}{29.15}.
+
+\exercise{29.1}{}{}{Which of the following formulas are positive-existential:
+\(x ≈ y ∧ ∃z\,R(x, z)\); \({∼}R(x)\); \(∀y\,R(x, y)\); \(R(x) ∨ ⊥\);
+\(∃z\,(R(x, z) ⊃ R(z, x))\)?}
+\exercise{29.2}{}{}{Write the theory of strict linear orders (irreflexive, transitive, any
+two elements comparable) as a set of geometric sequents.}
+\exercise{29.3}{}{cf. Goldblatt, §16.4}{Show that \(⊤ ⇒ x ≈ 0 ∨ ∃y\,(x · y ≈ 1)\) is a geometric sequent while
+\({∼}(x ≈ 0) ⇒ ∃y\,(x · y ≈ 1)\) is not, although they are classically
+equivalent.}
+\exercise{29.4}{}{}{Show that a model \(𝔄\) satisfies the sequent \(φ ⇒ ⊥\) if and only if
+the sentence \(∀v ∼ φ\) is true in \(𝔄\).}
+\exercise{29.5}{}{}{Let \(T\) be a geometric theory, \(𝔄\) a model of \(T\) in \(ℰ\) and
+\(f\;{:}\;ℱ → ℰ\) a geometric morphism. Show that \(f^{*}𝔄\) is a model
+of \(T\).}
+\exercise{29.6}{}{}{In \(\mathbf{Set}\), show that a family of functions
+\(g_{k}\;{:}\;B_{k} → B\) is epimorphic
+(\xref{it-VII-28.6}{Definition 28.6}) if and only if the union of their
+images is \(B\). What does $\mathrm{cov}(C)$ say about a
+\(\mathbf{Set}\)-model of \(T_{𝒞}\)?}
+\exercise{29.7}{}{}{Let \(G\) be a sheaf of groups on a space \(Y\), that is, a group object
+in \(\operatorname{Sh}(Y)\). Show that \(G\) satisfies \(x · y ≈ y · x\)
+in \(\operatorname{Sh}(Y)\) if and only if every stalk \(G_{y}\) is an
+abelian group.}
+\exercise{29.8}{}{}{Show that in any group object in a topos, the sequent
+\(x · y ≈ e ⇒ y · x ≈ e\) holds, first by equational reasoning and then,
+for Grothendieck toposes, by \xref{it-VII-29.7}{Theorem 29.7}.}
+\exercise{29.9}{◆}{}{Show that the inverse image \(f^{*}\) of a geometric morphism preserves
+unions of subobjects, using only that \(f^{*}\) is left exact and a left
+adjoint.}
+\exercise{29.10}{◆}{}{Show that \(f^{*}\) preserves images, and deduce that it preserves the
+interpretation of \(∃\) (step 4 of the walkthrough).}
+\exercise{29.11}{◆}{}{Let \(\hat{0}\;{:}\;\mathbf{Set} → \operatorname{Sh}(ℝ)\) be the point
+at 0, and \(U\) the subsheaf of 1 given by the open set \((0, ∞)\).
+Compute \((\hat{0})^{*}(U)\), \((\hat{0})^{*}(¬U)\) and
+\(¬(\hat{0})^{*}(U)\), and conclude that inverse images need not
+preserve \(¬\) (nor \(⊃\)).}
+\exercise{29.12}{◆}{}{Let \(F\;{:}\;𝒞 → 𝒟\) be a faithful functor between toposes that
+preserves monics and pullbacks. Show that \(F(m) ⊆ F(n)\) implies
+\(m ⊆ n\), for subobjects \(m\), \(n\) of the same object (Goldblatt
+calls such functors \emph{conservative}).}
+\exercise{29.13}{◆}{}{For a terminal object \(t\) of \(𝒞\) and a model \(𝔄\) of \(ℒ_{𝒞}\) in a
+topos, show that \(𝔄\) satisfies $\mathrm{term}(t)$ if and only if
+\(𝔄(t)\) is a terminal object.}
+\exercise{29.14}{◆}{}{Let \(𝒪\) be a sheaf of commutative rings on a space \(Y\). Show that
+\(𝒪\) is internally a local ring (satisfies the local-ring sequents in
+\(\operatorname{Sh}(Y)\)) if and only if every stalk \(𝒪_{y}\) is a
+local ring.}
+\exercise{29.15}{★}{}{Using \xref{it-VII-29.6}{Theorem 29.6} and Deligne's theorem, prove the
+completeness theorem for geometric logic: if \(T\) is a geometric theory
+and \(θ\) a geometric sequent that holds in every model of \(T\) in
+\(\mathbf{Set}\), then \(θ\) is provable from \(T\) in geometric logic.}
+
+\hinthead
+
+\hint{29.9}{The union of \(m\) and \(n\) is the image of the arrow from the
+coproduct of their domains.}
+\hint{29.10}{An image factorisation in a topos is an epic followed by a monic.}
+\hint{29.11}{\((\hat{0})^{*}\) takes stalks at 0; no neighbourhood of 0 lies inside
+\((0, ∞)\) or inside \(({−}∞, 0)\).}
+\hint{29.12}{Pull \(n\) back along \(m\), and use that a faithful functor reflects
+epics.}
+\hint{29.13}{The two sequents of $\mathrm{term}(t)$ say that the arrow \(𝔄(t) → 1\)
+is epic and monic.}
+\hint{29.14}{Use \xref{it-VII-29.5}{Corollary 29.5} with the points \(\hat{y}\) of
+\xref{sec-VII-28}{section 28}.}
+\hint{29.15}{Argue by contraposition: if \(θ\) is not provable, the generic model
+fails \(θ\); then use the points of \(\mathbf{Set}[T]\).}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  In a topos, \(∃_{f} ⊣ f^{-1} ⊣ ∀_{f}\) on subobjects, with
+  \(∃_{f}(g) = \operatorname{im}(f ∘ g)\)
+  (\xref{it-VII-27.4}{Theorem 27.4}), assuming the fundamental theorem.
+\item
+  Quantifiers in a presheaf topos \(\mathbf{Set}^{P}\): \(∃_{f}\) is
+  computed stage by stage and \(∀_{f}\) looks at all later stages
+  (\xref{it-VII-27.7}{Theorem 27.7}).
+\item
+  There is at most one geometric morphism \(ℰ → \mathbf{Set}\)
+  (\xref{it-VII-28.4}{Theorem 28.4}).
+\item
+  A functor that preserves equalisers and reflects isos is faithful
+  (\xref{it-VII-28.11}{Theorem 28.11}).
+\item
+  Inverse images of geometric morphisms preserve the truth of geometric
+  sequents, and surjections reflect it
+  (\xref{it-VII-29.4}{Theorem 29.4}).
+\item
+  Assuming Barr's theorem, a classical consequence of a geometric theory
+  that is itself geometric holds in every model in every Grothendieck
+  topos (\xref{it-VII-29.7}{Theorem 29.7}).
+\end{enumerate}}

@@ -1,0 +1,35 @@
+% Section I.13
+\newcommand{\figIthirteenDominoes}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\small}]
+\draw[thinline] (-.6,0) -- (10.6,0);
+\foreach \x/\a in {0/-64,1/-55,2/-43,3/-24} \draw[draw=ac,fill=ac!14,line width=.7pt,rotate around={\a:(\x+.2,0)}] (\x,0) rectangle (\x+.2,1.35);
+\foreach \x in {4,...,9} \draw[draw=gr!70,fill=bg,line width=.7pt] (\x,0) rectangle (\x+.2,1.35);
+\node at (10.45,.65) {$\cdots$};
+\draw[act,line width=1.2pt] (-1.15,1.2) -- (-.2,1.2); \node[anchor=south] at (-.75,1.32) {base case};
+\draw[act] (3.45,1.62) to[bend left=38] (4.4,1.55); \node[anchor=west] at (4.35,1.85) {each one knocks over the next};
+\foreach \x/\l in {0/P(0),1/P(1),2/P(2),3/P(3),4/P(4),5/P(5)} \node at (\x+.1,-.35) {$\l$}; \node at (6.1,-.35) {$\cdots$};
+\end{tikzpicture}}{\lab{A line of dominoes.} Push the first one, and make sure that each domino is close enough to hit the next. Then all of them fall, however long the line is.}}
+
+\newcommand{\figIthirteenSquare}{\drawing{\begin{tikzpicture}[x=.52cm,y=.52cm,every node/.append style={font=\small}]
+\foreach \n in {0,...,3} \foreach \i in {0,...,\n} {\pgfmathsetmacro\s{mod(\n,2)==0 ? 45 : 18}
+ \fill[gr!\s] (\n,\i) circle (.27); \fill[gr!\s] (\i,\n) circle (.27);}
+\foreach \i in {0,...,4} {\fill[ac] (4,\i) circle (.27); \fill[ac] (\i,4) circle (.27);}
+\foreach \n in {1,...,4} \draw[thinline] (-.5,\n-.5) -- (\n-.5,\n-.5) -- (\n-.5,-.5);
+\draw[decorate,decoration={brace,amplitude=4pt},gr] (-.7,-.35) -- (-.7,3.35) node[midway,left=5pt,text=black] {$k$};
+\draw[decorate,decoration={brace,amplitude=4pt,mirror},gr] (-.35,-.7) -- (3.35,-.7) node[midway,below=5pt,text=black] {$k$};
+\node[anchor=west,text=ac] at (5,3.6) {the new layer: $k + k + 1 = 2k+1$ points}; \node[anchor=west] at (5,1.4) {the old square: $1 + 3 + 5 + 7 = k^2$ points};
+\end{tikzpicture}}{\lab{From one square to the next.} Each odd number is an angle-shaped layer of points. Adding the layer of $2k+1$ points to a square of side $k$ gives a square of side $k+1$ (here $k = 4$).}}
+
+\newcommand{\figIthirteenFirst}{\inlinedrawing{\begin{tikzpicture}[x=1.15cm,y=1cm,every node/.append style={font=\small}]
+\draw[thinline] (0,0) -- (6.6,0); \node at (7,0) {$\cdots$};
+\foreach \x in {0,1,3,4} \node[pt] at (\x,0) {}; \node[hot] at (5,0) {}; \node[circle,draw=gr,fill=white,inner sep=1.3pt] at (6,0) {};
+\foreach \x/\l in {0/n_0,1/n_0+1,4/j-1,5/j} \node[anchor=base] at (\x,-.45) {$\l$}; \node[anchor=base] at (2.5,-.45) {$\cdots$};
+\node[anchor=base] at (2,.28) {$P$ is true here}; \node[anchor=base,text=ac] at (5,.28) {first failure}; \node[anchor=base] at (6.3,-.45) {unknown};
+\end{tikzpicture}}}
+
+\newcommand{\figIthirteenReach}{\drawing{\begin{tikzpicture}[x=1.15cm,y=1cm,every node/.append style={font=\small}]
+\foreach \y/\t in {0/induction,-1.75/strong induction} {\node[anchor=east] at (-.55,\y) {\t};
+ \foreach \x in {0,...,4} \node[pt] at (\x,\y) {}; \node[hot] at (5.35,\y) {};
+ \foreach \x/\l in {0/P(0),1/P(1),2/P(2),4/P(k),5.35/P(k+1)} \node[anchor=base] at (\x,\y-.45) {$\l$}; \node[anchor=base] at (3,\y-.45) {$\cdots$};}
+\draw[go,shorten >=3pt,shorten <=3pt] (4,0) to[bend left=45] (5.35,0);
+\foreach \x/\b in {0/24,1/27,2/31,3/36,4/45} \draw[go,shorten >=3pt,shorten <=3pt] (\x,-1.75) to[bend left=\b] (5.35,-1.75);
+\end{tikzpicture}}{\lab{What the step may use.} In ordinary induction, $P(k+1)$ is deduced from the case just before it. In strong induction, all the earlier cases may be used.}}

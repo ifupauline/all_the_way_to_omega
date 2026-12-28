@@ -1,0 +1,45 @@
+% Section V.5
+\newcommand{\figVfiveIdea}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,ve/.style={->,black,line width=.9pt}]
+% unit: a set inside the space with that basis
+\draw[blob] (0,0) ellipse (.6 and 1.15); \node[above] at (0,1.15) {$S$};
+\node[hot,label=left:$t$] (t) at (.12,.5) {}; \node[hot,label=left:$s$] (s) at (.12,-.5) {};
+\draw[blob] (3.3,0) ellipse (1.65 and 1.3); \node[above] at (3.3,1.3) {$U(F(S))$};
+\coordinate (o) at (2.75,-.55);
+\draw[ve] (o) -- ++(.95,0) coordinate (ds); \draw[ve] (o) -- ++(0,.95) coordinate (dt);
+\node[right,font=\small] at (ds) {$\delta_s$}; \node[right,font=\small] at (dt) {$\delta_t$};
+\node[pt] at ($(o)+(.95,.95)$) {}; \node[pt] at ($(o)+(1.42,.47)$) {}; \node[pt] at ($(o)+(-.5,.3)$) {}; \node[pt] at ($(o)+(.47,-.4)$) {};
+\draw[go,shorten <=2pt] (t) to[bend left=12] node[above,text=black,pos=.45] {$\eta_S$} (dt); \draw[go,shorten <=2pt] (s) to[bend right=30] (ds);
+% counit: a formal sum is computed
+\begin{scope}[shift={(7.3,0)}]
+\draw[blob] (0,0) ellipse (1.35 and 1.3); \node[above] at (0,1.3) {$F(U(V))$}; \node (fs) at (0,0) {$2\delta_v+\delta_w$};
+\draw[blob] (4.15,0) ellipse (1.6 and 1.3); \node[above] at (4.15,1.3) {$V$};
+\coordinate (q) at (3.1,-.6); \draw[ve] (q) -- ++(.65,-.1) coordinate (v); \draw[ve] (q) -- ++(.25,.8) coordinate (w);
+\draw[thinline,densely dashed] ($(q)+(1.3,-.2)$) -- ++(.25,.8) (w) -- ++(1.3,-.2) (v) -- ++(.65,-.1);
+\node[below=1pt,font=\small] at (v) {$v$}; \node[left=1pt,font=\small] at (w) {$w$};
+\node[hot] (sum) at ($(q)+(1.55,.6)$) {}; \node[above,font=\small] at ($(sum)+(-.05,.05)$) {$2v+w$};
+\draw[go] (1.42,.25) to[bend left=14] node[above,text=black] {$\varepsilon_V$} (2.5,.25);
+\end{scope}
+\end{tikzpicture}}{\lab{Insert, evaluate.} Left: the unit sends each element of $S$ to a basis vector. Right: the counit takes a sum written with symbols $\delta_v$, $\delta_w$, one for each vector of $V$, and computes it in $V$.}}
+
+\newcommand{\figVfiveNatural}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.9em]
+A \arrow[r, "a"] \arrow[d, "\eta_A"'] \& A' \arrow[d, "\eta_{A'}"] \\ GF(A) \arrow[r, "GF(a)"'] \& GF(A')
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.9em]
+FG(B) \arrow[r, "FG(b)"] \arrow[d, "\varepsilon_B"'] \& FG(B') \arrow[d, "\varepsilon_{B'}"] \\ B \arrow[r, "b"'] \& B'
+\end{tikzcd}}{\lab{Both families are natural.} Left, a square in $\mathcal A$; right, a square in $\mathcal B$.}}
+
+\newcommand{\figVfiveTranspose}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.4em,row sep=2.9em]
+A \arrow[r, "\eta_A"] \arrow[dr, dashed, "\bar g"'] \& GF(A) \arrow[d, "G(g)"] \\ \& G(B)
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,column sep=3.4em,row sep=2.9em]
+F(A) \arrow[d, "F(f)"'] \arrow[dr, dashed, "\bar f"] \& \\ FG(B) \arrow[r, "\varepsilon_B"'] \& B
+\end{tikzcd}}{\lab{Two steps make a transpose.} To transpose $g$, apply $G$ and start with the unit. To transpose $f$, apply $F$ and end with the counit.}}
+
+\newcommand{\figVfiveTriangles}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.4em,row sep=2.9em]
+F(A) \arrow[r, "F(\eta_A)"] \arrow[dr, "1"'] \& FGF(A) \arrow[d, "\varepsilon_{F(A)}"] \\ \& F(A)
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,column sep=3.4em,row sep=2.9em]
+G(B) \arrow[r, "\eta_{G(B)}"] \arrow[dr, "1"'] \& GFG(B) \arrow[d, "G(\varepsilon_B)"] \\ \& G(B)
+\end{tikzcd}}{\lab{The two triangles.} Left in $\mathcal B$, right in $\mathcal A$: going out along the top and coming back down is the identity.}}
+
+\newcommand{\figVfiveCurry}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4em,row sep=.9em]
+A \times B \arrow[r, "\eta_A \times 1_B"] \& (A \times B)^B \times B \arrow[r, "\varepsilon_{A \times B}"] \& A \times B \\
+(a, b) \arrow[r, mapsto] \& \bigl(b' \mapsto (a, b'),\; b\bigr) \arrow[r, mapsto] \& (a, b)
+\end{tikzcd}}{\lab{Pack the pair, then unpack it.} The unit turns $a$ into a function waiting for its second coordinate; evaluation supplies the coordinate $b$.}}

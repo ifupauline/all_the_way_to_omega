@@ -1,0 +1,151 @@
+\answerhead{sec-\bookid-16}{16}{Embeddings, surjections and points}
+
+\answer{16.1}{}{The function \(ℬ(B, B^{\prime}) → 𝒜(R(B), R(B^{\prime}))\),
+\(h ↦ R(h)\), followed by the adjunction bijection
+\(𝒜(R(B), R(B^{\prime})) ≅ ℬ(L(R(B)), B^{\prime})\), sends \(h\) to
+\(ε_{B^{\prime}} ∘ L(R(h)) = h ∘ ε_{B}\). So \(R\) is full and faithful
+iff composing with \(ε_{B}\) is a bijection
+\(ℬ(B, B^{\prime}) → ℬ(L(R(B)), B^{\prime})\) for all \(B\) and
+\(B^{\prime}\). By the Yoneda lemma this holds iff every \(ε_{B}\) is an
+isomorphism. ∎}
+\answer{16.2}{}{\((f ∘ g)^{*} ≅ g^{*} ∘ f^{*}\) and \((f ∘ g)_{*} ≅ f_{*} ∘ g_{*}\).
+Composites of faithful functors are faithful, and composites of full and
+faithful functors are full and faithful. If \(g^{*} ∘ f^{*}\) is
+faithful, so is \(f^{*}\). If \(f_{*}\) and \(f_{*} ∘ g_{*}\) are full
+and faithful, then so is \(g_{*}\): the function on arrows given by
+\(f_{*} ∘ g_{*}\) is the one given by \(g_{*}\) followed by a bijection.
+∎}
+\answer{16.3}{}{Let \(α\), \(β\;{:}\;E ⇉ E^{\prime}\) be arrows of
+\(\operatorname{Sh}(Y)\) with \(f^{*}(α) = f^{*}(β)\). The stalk of
+\(f^{*}(E)\) at \(x\) is the stalk of \(E\) at \(f(x)\), and
+\(f^{*}(α)\) acts on it as \(α\) does on that stalk
+(\xref{sec-VIII-4}{section 4}). Since \(f\) is onto, \(α\) and \(β\)
+agree on every stalk, so \(α = β\). ∎}
+\answer{16.4}{}{The inverse image is the forgetful functor \(ℱ_{W} → ℱ\), whose right
+adjoint is the cofree coalgebra functor; it is left exact because \(W\)
+is (\xref{sec-VIII-11}{section 11}). An arrow of coalgebras is an arrow
+of \(ℱ\) with a property, so the forgetful functor is faithful. ∎}
+\answer{16.5}{}{\emph{\(k\) epic.} Let \(α\), \(β\;{:}\;X ⇉ Y\) be arrows over \(A\)
+with \(k^{*}(α) = k^{*}(β)\). The projections \(π\;{:}\;B ×_{A} X → X\)
+and \(π^{\prime}\;{:}\;B ×_{A} Y → Y\) satisfy
+\(α ∘ π = π^{\prime} ∘ k^{*}(α) = π^{\prime} ∘ k^{*}(β) = β ∘ π\). The
+arrow \(π\) is a pullback of \(k\), so it is epic, and \(α = β\).
+
+\emph{\(k\) monic.} \(k^{*}\) has the left adjoint \(Σ_{k}\). For
+\((X, x)\) over \(B\), \(k^{*}(Σ_{k}(X, x))\) is the pullback of
+\(k ∘ x\) along \(k\). As \(k\) is monic, this is \(X\) itself, and the
+unit is an isomorphism, so \(Σ_{k}\) is full and faithful. By
+\xref{it-VIII-16.2}{Lemma 16.2}, so is \(Π_{k}\). ∎}
+\answer{16.6}{}{For the non-empty spaces. \(γ^{*}(S)\) is the constant sheaf, with stalk
+\(S\) at every point. If \(X\) has a point \(x\), then taking the stalk
+at \(x\) after \(γ^{*}\) gives the identity of \(\mathbf{Set}\), so
+\(γ^{*}\) is faithful. If \(X = ∅\), every sheaf on \(X\) is terminal,
+so all arrows between \(γ^{*}(S)\) and \(γ^{*}(S^{\prime})\) are equal
+and \(γ^{*}\) is not faithful. ∎}
+\answer{16.7}{}{\(U\) is dense in \(\overline{U}\), so \(a(U) = a(\overline{U})\), and
+\(V ≤ \overline{U}\) gives \(a(V) ≤ a(U)\).
+
+Conversely, if \(a(V) ≤ a(U)\), then \(a(U ∩ V) = a(U) ∩ a(V) = a(V)\),
+so a inverts \(U ∩ V ↣ V\). So \(U ∩ V\) is dense in \(V\). Indeed, for
+every sheaf \(F\), composing with \(U ∩ V ↣ V\) is a bijection from
+arrows \(V → F\) to arrows \(U ∩ V → F\).
+
+Take for \(F\) the sheaf \(Ω_{j}\), whose arrows from \(V\) classify the
+closed subobjects of \(V\) (\xref{sec-VIII-10}{section 10}). The closure
+of \(U ∩ V\) in \(V\) and \(V\) itself are closed subobjects of \(V\)
+with the same restriction to \(U ∩ V\), so they are equal. Hence \(V\)
+is contained in the closure of \(U ∩ V\) in \(E\), and
+\(V ≤ \overline{U}\).
+
+Now let \(f ≅ i ∘ e\) be as in \xref{it-VIII-16.7}{Corollary 16.7}. Then
+\(f^{*} ≅ e^{*} ∘ a\), and \(e^{*}\) is an equivalence, so
+\(f^{*}(V) ≤ f^{*}(U)\) iff \(a(V) ≤ a(U)\) iff \(V ≤ \overline{U}\). ∎}
+\answer{16.8}{}{If \(f\) is an equivalence, \(f^{*}\) and \(f_{*}\) are full and
+faithful, so \(f\) is a surjection and an embedding. Conversely, let
+\(f\) be both. The counit \(ε\) is an isomorphism, since \(f\) is an
+embedding. The triangle identity \(ε ∘ f^{*}(η_{E}) = 1\), with \(ε\)
+taken at \(f^{*}(E)\), shows that \(f^{*}(η_{E})\) is an isomorphism.
+Since \(f^{*}\) reflects isomorphisms (\xref{it-VIII-16.4}{Lemma 16.4}),
+\(η_{E}\) is an isomorphism. So unit and counit are isomorphisms, and
+\(f\) is an equivalence. ∎}
+\answer{16.9}{}{Let \(k\;{:}\;U → X\) be the inclusion and \(F\) a sheaf on \(U\). The
+stalk of \(k^{*}(k_{*}(F))\) at \(u ∈ U\) is the stalk of \(k_{*}(F)\)
+at \(u\), the colimit of the sets \(F(V ∩ U)\) over the open sets
+\(V ∋ u\) of \(X\). The sets \(V ∩ U\) are exactly the open
+neighbourhoods of \(u\) in \(U\), so this colimit is \(F_{u}\), and the
+counit induces this bijection. So the counit is an isomorphism on all
+stalks, hence an isomorphism, and \(k\) is an embedding. ∎}
+\answer{16.10}{}{\(f\) is the composite of the onto map \(X → f(X)\) and the inclusion
+\(f(X) → Y\), where \(f(X)\) has the subspace topology. The first gives
+a surjection (\xref{ex-VIII-16.3}{exercise 16.3}), the second an
+embedding (\xref{ex-VIII-16.9}{exercise 16.9}). By
+\xref{it-VIII-16.11}{Theorem 16.11} the factorisation is unique up to
+equivalence, so it is
+\(\operatorname{Sh}(X) → \operatorname{Sh}(f(X)) → \operatorname{Sh}(Y)\).
+∎}
+\answer{16.11}{A sheaf topos only sees the frame of open sets, so look for a point that
+can be removed without changing the frame.}{(a) On subobjects of 1, \(f^{*}\) is \(V ↦ f^{-1}(V)\), from \(𝒪(Y)\) to
+\(𝒪(X)\). By \xref{it-VIII-16.4}{Lemma 16.4} (iv) it is injective. If
+\(y ∈ Y\) were not in \(f(X)\), the open set \(Y ∖ \{y\}\) would satisfy
+\(f^{-1}(Y ∖ \{y\}) = X = f^{-1}(Y)\), so \(Y ∖ \{y\} = Y\), which is
+false. ∎
+
+(b) The open sets of \(Y\) do form a topology, since the intersection of
+two non-empty open sets of \(X\) is non-empty.
+
+The map \(V ↦ V ∩ X\) from \(𝒪(Y)\) to \(𝒪(X)\) is an isomorphism of
+ordered sets: \(∅ ↦ ∅\) and \(U ∪ \{ω\} ↦ U\). It respects unions, so it
+identifies the two sites, and hence the sheaves: the direct image
+\(F ↦ F({−} ∩ X)\) is an equivalence
+\(\operatorname{Sh}(X) → \operatorname{Sh}(Y)\). But \(ω\) is not in the
+image of \(X → Y\). ∎}
+\answer{16.12}{}{\(φ^{*}\) has the left adjoint \(φ_{!}\) and the right adjoint
+\(φ_{*}\). By \xref{it-VIII-16.2}{Lemma 16.2} the morphism is an
+embedding iff \(φ_{!}\) is full and faithful. And \(φ_{!} ∘ y ≅ y ∘ φ\),
+because \(φ_{!}\) extends \(y ∘ φ\) along \(y\). If \(φ_{!}\) is full
+and faithful, so is \(y ∘ φ\), and hence \(φ\), since \(y\) is full and
+faithful.
+
+Conversely, let \(φ\) be full and faithful. The unit
+\(P → φ^{*}(φ_{!}(P))\) is an isomorphism for \(P = y(C)\): it is
+\(𝒞({−}, C) → 𝒟(φ({−}), φ(C))\). Both sides preserve colimits in \(P\),
+and every presheaf is a colimit of representables, so the unit is an
+isomorphism for all \(P\). So \(φ_{!}\) is full and faithful.
+
+\emph{Factorisation.} Let \(𝒟^{\prime}\) be the full subcategory of
+\(𝒟\) on the objects \(φ(C)\). Then \(φ\) is \(𝒞 → 𝒟^{\prime} → 𝒟\). The
+first functor is onto on objects, so precomposing with it is faithful on
+natural transformations:
+\(\operatorname{PSh}(𝒞) → \operatorname{PSh}(𝒟^{\prime})\) is a
+surjection. The second is full and faithful, so
+\(\operatorname{PSh}(𝒟^{\prime}) → \operatorname{PSh}(𝒟)\) is an
+embedding. ∎}
+\answer{16.13}{}{Let \(α ≠ β\) be parallel arrows of \(ℰ\). Then \(f^{*}(α) ≠ f^{*}(β)\),
+so there is a point \(p\) of \(ℱ\) with
+\(p^{*}(f^{*}(α)) ≠ p^{*}(f^{*}(β))\)
+(\xref{ex-VII-28.12}{Book VII, exercise 28.12}). So the point \(f ∘ p\)
+of \(ℰ\) distinguishes \(α\) and \(β\). By the same exercise, \(ℰ\) has
+enough points. ∎}
+\answer{16.14}{Translate ``\(f^{*}(V) ≤ f^{*}(A)\)'' and read off the largest \(V\).}{Let \(k\;{:}\;W → 1\). For \(A\), \(V ∈ \operatorname{Sub}(E)\),
+\(k^{*}(A)\) is \(W × A\) as a subobject of \(W × E\). Since
+\(W × E ↣ E\) is monic, \(k^{*}(V) ≤ k^{*}(A)\) iff
+\((W × E) ∩ V ≤ (W × E) ∩ A\) in \(\operatorname{Sub}(E)\), iff
+\((W × E) ∩ V ≤ A\).
+
+By the property of \(⇒\), this holds iff \(V ≤ (W × E ⇒ A)\). By step 2
+of the walkthrough, the closure is characterised by \(V ≤ \overline{A}\)
+iff \(k^{*}(V) ≤ k^{*}(A)\). So \(\overline{A} = (W × E ⇒ A)\). ∎}
+\answer{16.15}{A surjection is tested on subobjects; choose the subobject of \(y(D)\)
+that contains everything \(φ^{*}\) can see, and ask whether it contains
+\(1_{D}\).}{\emph{If.} Let \(α\), \(β\;{:}\;P ⇉ Q\) in \(\operatorname{PSh}(𝒟)\)
+with \(φ^{*}(α) = φ^{*}(β)\): \(α\) and \(β\) have the same component at
+every object \(φ(C)\). Let \(D\) be an object, with \(s\), \(r\) as
+stated, and \(x ∈ P(D)\). Then \(α(x)·r = α(x·r) = β(x·r) = β(x)·r\) in
+\(Q(φ(C))\). Restricting along \(s\) gives \(α(x) = β(x)\). So \(φ^{*}\)
+is faithful.
+
+\emph{Only if.} Let \(D\) be an object of \(𝒟\) and \(S ⊆ y(D)\) the
+sieve of all arrows that factor through some object \(φ(C)\). Every
+arrow \(φ(C) → D\) is in \(S\), so \(φ^{*}(S) = φ^{*}(y(D))\). By
+\xref{it-VIII-16.4}{Lemma 16.4} (iv), \(S = y(D)\), so \(1_{D} ∈ S\):
+\(1_{D} = r ∘ s\) with \(s\;{:}\;D → φ(C)\) and \(r\;{:}\;φ(C) → D\). ∎}

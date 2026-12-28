@@ -1,0 +1,34 @@
+% Section VI.8
+\newcommand{\figVIeightPlan}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,b/.style={draw=gr!60,fill=bg,line width=.6pt,minimum height=1.35cm,minimum width=2.45cm,align=center,font=\small},l/.style={font=\small,text=black,align=center}]
+\node[b] (a) at (0,0) {a consistent\\ set $\Gamma$}; \node[b] (b) at (3.75,0) {a witness for\\ every $\exists x\,\varphi$}; \node[b] (c) at (7.5,0) {$\Delta$: every\\ sentence decided}; \node[b,draw=ac,fill=ac!14] (d) at (11.25,0) {a structure\\ made of terms};
+\draw[go] (a) -- (b); \draw[go] (b) -- (c); \draw[go] (c) -- (d);
+\node[l] at (1.87,-1.05) {add constants}; \node[l] at (5.62,-1.05) {add sentences}; \node[l] at (9.37,-1.05) {read off a model};
+\draw[act,dashed] (d.north) to[bend right=14] node[above=1pt,text=black,font=\small] {the structure is a model of $\Gamma$} (a.north);
+\end{tikzpicture}}{\lab{From a consistent set to a model.} The first two steps only enlarge a list of sentences. The last one turns the finished list into a structure.}}
+
+\newcommand{\figVIeightStages}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob,rounded corners=6pt] (0,-1) rectangle (11.4,2.3); \draw[blob,fill=white,rounded corners=6pt] (.2,-.8) rectangle (7.7,2.1); \draw[blob,rounded corners=6pt] (.4,-.6) rectangle (3.75,1.9);
+\node[anchor=north west,gr] at (.5,1.85) {$L_0$}; \node[anchor=north west,gr] at (3.9,2.05) {$L_1$}; \node[anchor=north west,gr] at (7.85,2.25) {$L_2$}; \node at (12,.6) {$\cdots$}; \node[gr] at (12,1.9) {$L_\omega$};
+\node (a) at (2.05,.1) {$\exists x\,\exists y\,R(x,y)$}; \node[text=ac] (c) at (5.8,1.35) {$c$}; \node (b) at (5.8,.1) {$\exists y\,R(c,y)$}; \node[text=ac] (d) at (9.6,1.35) {$d$}; \node (e) at (9.6,.1) {$R(c,d)$};
+\draw[go] (a) to[bend left=14] (c); \draw[go] (b) to[bend left=14] (d); \draw[act,dashed] (c) -- (b); \draw[act,dashed] (d) -- (e);
+\end{tikzpicture}}{\lab{Names on demand.} An existential sentence of one stage receives a new constant at the next (solid arrows). With this constant one can write new sentences (dashed), and some of them ask for new witnesses. After all the finite stages, in $L_\omega$, no request is left open.}}
+
+\newcommand{\figVIeightTerms}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob,rounded corners=8pt] (0,-.2) rectangle (6.6,3.1); \draw[thinline] (0,.9) -- (6.6,.9) (0,2) -- (6.6,2);
+\node[anchor=west] at (.3,2.55) {$0,\quad 0+0,\quad 0\cdot S(0),\ \ldots$}; \node[anchor=west] at (.3,1.45) {$S(0),\quad 0+S(0),\ \ldots$}; \node[anchor=west] at (.3,.35) {$S(S(0)),\quad S(0)+S(0),\ \ldots$};
+\node[font=\small] at (3.3,-1.1) {closed terms}; \node at (3.3,-.5) {$\vdots$};
+\node[hot,label=right:{$[\,0\,]$}] (a) at (9.4,2.55) {}; \node[hot,label=right:{$[S(0)]$}] (b) at (9.4,1.45) {}; \node[hot,label=right:{$[S(S(0))]$}] (c) at (9.4,.35) {};
+\foreach \p/\y in {a/2.55,b/1.45,c/.35} \draw[go,shorten >=3pt] (6.75,\y) -- (\p);
+\node[font=\small] at (9.7,-1.1) {elements of $\mathfrak T$}; \node at (9.4,-.5) {$\vdots$};
+\end{tikzpicture}}{\lab{Terms become elements.} Suppose that $\Delta$ contains the truths of arithmetic. Terms that $\Delta$ calls equal lie in the same strip, and each strip is one element of the term model.}}
+
+\newcommand{\figVIeightNonstandard}{\drawing{\begin{tikzpicture}[x=.62cm,y=1cm]
+\draw[thinline] (0,1.6) -- (9.6,1.6); \foreach \x/\l in {0/0,1/1,2/2,3/3} \node[pt,label={[font=\small]below:$\l$}] at (\x,1.6) {};
+\node[fill=white,inner sep=2pt] at (4.5,1.6) {$\cdots$}; \foreach \x in {6,8} \node[pt] at (\x,1.6) {}; \node[font=\small] at (7,1.22) {$N$}; \node[hot,label=above:$c$] at (7,1.6) {}; \node[fill=white,inner sep=2pt] at (9.5,1.6) {$\cdots$};
+\node[right,font=\small] at (10.4,1.6) {a finite part of $\Sigma$, met in $\mathfrak N$};
+\draw[thinline] (0,0) -- (3.6,0); \foreach \x/\l in {0/0,1/1,2/2,3/3} \node[pt,label={[font=\small]below:$\l$}] at (\x,0) {}; \node[fill=white,inner sep=2pt] at (3.9,0) {$\cdots$};
+\foreach \s/\l in {7.4/h,12/c,16.6/{c+c}} {\draw[thinline] (\s-1.4,0) -- (\s+1.4,0); \foreach \i in {-1,1} \node[pt] at (\s+\i,0) {}; \node[hot,label=above:{$\l$}] at (\s,0) {}; \node[fill=white,inner sep=1pt] at (\s-1.65,0) {$\cdots$}; \node[fill=white,inner sep=1pt] at (\s+1.65,0) {$\cdots$};}
+\draw[decorate,decoration={brace,mirror,amplitude=4pt},gr] (-.2,-.6) -- node[below=5pt,font=\small,text=black] {a copy of $\mathbb N$} (4.4,-.6);
+\draw[decorate,decoration={brace,mirror,amplitude=4pt},gr] (5.4,-.6) -- node[below=5pt,font=\small,text=black] {copies of $\mathbb Z$, infinitely many, with no first and no last} (18.6,-.6);
+\node[font=\small,left] at (-.4,0) {$\mathfrak M$}; \node[font=\small,left] at (-.4,1.6) {$\mathfrak N$};
+\end{tikzpicture}}{\lab{A model of arithmetic with infinite numbers.} In $\mathfrak M$ the element $c$ lies above every $n$. It has a successor and a predecessor, these have others, and so on: a copy of $\mathbb Z$. Its half $h$ (rounded down) lies in an earlier copy, and $c+c$ in a later one.}}

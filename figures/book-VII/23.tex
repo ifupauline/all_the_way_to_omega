@@ -1,0 +1,44 @@
+% Section VII.23
+\newcommand{\figVIItwentythreeGlue}{\drawing{\begin{tikzpicture}[x=1.05cm,y=1cm]
+\fill[bg] (3.5,-.75) rectangle (5.5,2.05); \draw[gr!60,dashed,line width=.5pt] (3.5,-.75) -- (3.5,2.05) (5.5,-.75) -- (5.5,2.05);
+\draw[line width=.8pt] (0,-1) -- (9,-1); \node[right] at (9.05,-1) {$I$};
+\draw[ac,line width=1.8pt] (.5,-.62) -- (5.5,-.62); \node[left] at (.45,-.62) {$V_1$}; \draw[bl,line width=1.8pt] (3.5,-.25) -- (8.5,-.25); \node[right] at (8.55,-.25) {$V_2$};
+\draw[ac,line width=1.1pt,domain=.5:5.5,samples=60] plot (\x,{1.2+.4*sin(\x*60)}); \draw[bl,line width=1.1pt,dashed,domain=3.5:8.5,samples=60] plot (\x,{1.13+.4*sin(\x*60)});
+\node at (1.5,1.95) {$s_1$}; \node at (7.6,1.95) {$s_2$}; \node[font=\small,gr] at (4.5,1.75) {equal here};
+\end{tikzpicture}}{\lab{Agreeing pieces make a whole.} The function $s_1$ lives on $V_1$ and $s_2$ on $V_2$. On the overlap (shaded) they are equal. So there is exactly one function on $V_1 \cup V_2$ that restricts to both. (The two graphs are drawn slightly apart.)}}
+
+\newcommand{\figVIItwentythreeGerms}{\drawing{\begin{tikzpicture}[x=1.05cm,y=1cm]
+\draw[line width=.8pt] (0,-1.1) -- (9,-1.1); \node[right] at (9.05,-1.1) {$I$};
+\fill[bg] (1.2,-.9) rectangle (2.8,2.05); \fill[bg] (5.9,-.9) rectangle (7.5,2.05);
+\draw[gr!60,dashed,line width=.5pt] (2,-1.1) -- (2,2.05) (6.7,-1.1) -- (6.7,2.05);
+\node[pt] at (2,-1.1) {}; \node[pt] at (6.7,-1.1) {}; \node[below] at (2,-1.2) {$i$}; \node[below] at (6.7,-1.15) {$i'$};
+\draw[ac,line width=1.2pt] (.3,.35) .. controls (1.4,.85) and (2.4,.85) .. (3.2,.6) .. controls (4.4,.2) and (5.2,-.2) .. (6.7,.65) .. controls (7.4,1.05) and (7.9,1.45) .. (8.6,1.6);
+\draw[bl,line width=1.2pt,dashed] (.3,.28) .. controls (1.4,.78) and (2.4,.78) .. (3.2,.55) .. controls (4,.9) and (5.2,2) .. (6.7,.65) .. controls (7.3,.1) and (8,-.1) .. (8.6,-.2);
+\node[pt] at (6.7,.65) {}; \node[right] at (8.6,1.6) {$s$}; \node[right] at (8.6,-.2) {$t$};
+\node[font=\small] at (2,2.3) {one germ}; \node[font=\small] at (6.7,2.3) {two germs};
+\end{tikzpicture}}{\lab{A germ is what happens near a point.} Near $i$ the elements $s$ and $t$ are equal, so they have the same germ at $i$. At $i'$ they have the same value but are not equal on any neighbourhood, so their germs at $i'$ are different.}}
+
+\newcommand{\figVIItwentythreeTwo}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,7} {\draw[blob] (\s-1.4,0) ellipse (.6 and .9); \draw[blob] (\s+1.4,0) ellipse (.6 and .9);
+\node[hot,label=left:$a$] (a\s) at (\s-1.4,.4) {}; \node[pt,label=left:$b$] (b\s) at (\s-1.4,-.4) {}; \node[pt,label=right:$a$] (c\s) at (\s+1.4,.4) {}; \node[hot,label=right:$b$] (d\s) at (\s+1.4,-.4) {};
+\node[below] at (\s-1.4,-.95) {over $\{0\}$}; \node[below] at (\s+1.4,-.95) {over $\{1\}$};}
+\draw[act,-] (a0) -- (c0); \draw[act,-] (b0) -- (d0);
+\draw[act,-] (a7) -- (c7); \draw[act,-] (b7) -- (d7); \draw[go,-,line width=1.3pt] (a7) -- (d7); \draw[act,-] (b7) -- (c7);
+\node at (0,1.5) {the presheaf $F$}; \node at (7,1.5) {the sheaf};
+\end{tikzpicture}}{\lab{Elements over $I$ as lines.} Each line is an element over $I$; its ends are the two restrictions. We choose $a$ over $\{0\}$ and $b$ over $\{1\}$ (red points). In $F$ no line joins them. The sheaf of the repair below has one line for every choice.}}
+
+\newcommand{\figVIItwentythreeCrible}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,7} {\draw[gr!60,line width=.6pt] (\s,0) ellipse (2.7 and 1.45); \node at (\s-2.05,1.35) {$V$};}
+\fill[bg] (-.75,0) ellipse (1.35 and .85); \fill[bg] (.85,0) ellipse (1.35 and .85); \draw[ac,line width=.8pt] (-.75,0) ellipse (1.35 and .85); \draw[ac,line width=.8pt] (.85,0) ellipse (1.35 and .85);
+\node at (-1.5,0) {$U_1$}; \node at (1.6,0) {$U_2$};
+\begin{scope}[shift={(7,0)}] \fill[bg] (-.75,0) ellipse (1.35 and .85); \fill[bg] (.85,0) ellipse (1.35 and .85);
+\begin{scope}\clip (-3,-2) rectangle (3,2) (.85,0) ellipse (1.35 and .85); \end{scope}
+\draw[ac,line width=.8pt] (-.75,0) ellipse (1.35 and .85); \draw[ac,line width=.8pt] (.85,0) ellipse (1.35 and .85); \fill[bg] (-.75,0) ellipse (1.335 and .835); \fill[bg] (.85,0) ellipse (1.335 and .835);
+\node at (-1.55,0) {$U_1$}; \node at (1.65,0) {$U_2$};\end{scope}
+\foreach \s in {0,7} {\draw[bl,dashed,line width=.9pt] (\s+.05,0) ellipse (1.05 and .4); \node at (\s+.05,0) {$W$};}
+\node at (0,-1.85) {$C$: inside $U_1$ or inside $U_2$}; \node at (7,-1.85) {$j_V(C)$: inside $U_1 \cup U_2$};
+\end{tikzpicture}}{\lab{True on a cover.} Left: $C$ consists of the open sets that lie in $U_1$ or in $U_2$. The set $W$ is not in $C$, but the sets of $C$ cover it. Right: $j$ adds $W$ and every other open set covered in this way. What remains is one open set, $U_1 \cup U_2$, and its open subsets.}}
+
+\newcommand{\figVIItwentythreeExtend}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4.5em,row sep=2.6em]
+F \arrow[r, hook, "\text{dense}"] \arrow[dr] \& G \arrow[d, dashed, "\text{exactly one}"] \\ \& H
+\end{tikzcd}}}

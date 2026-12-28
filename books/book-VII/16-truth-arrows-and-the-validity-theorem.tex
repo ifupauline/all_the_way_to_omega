@@ -1,0 +1,380 @@
+\gdef\seclabel{Core}\sectionpage{16}{Truth arrows and the validity theorem}{after Goldblatt, §10.4--10.6\par\lab{You need} \xref{sec-VII-9}{Sections 9} (truth arrows, validity in a topos),
+\xref{sec-VII-13}{13} (Kripke models, IL) and \xref{sec-VII-15}{15}
+(truth values over a poset)}
+
+\head{The question}
+
+A sentence can be tested in two places: on a Kripke frame \(P\)
+(\xref{sec-VII-13}{section 13}), stage by stage, or in the topos
+\(\mathbf{Set}^{P}\), with truth arrows. Do the two tests agree? And
+which sentences are valid in \emph{every} topos?
+
+\head{The idea}
+
+The truth arrows \(¬\), \(∧\), \(∨\), \(⇒\) were defined in
+\xref{sec-VII-9}{section 9} by copying the classical truth tables of
+\(\mathbf{Set}\) through the \(Ω\)-axiom. In \(\mathbf{Set}^{P}\) the
+same definitions produce, stage by stage, exactly the intuitionistic
+operations of a Kripke frame (\xref{it-VII-16.1}{Theorem 16.1}). Nobody
+put intuitionism in by hand: it comes out of the \(Ω\)-axiom applied to
+sets that develop in time.
+
+\xref{it-VII-16.2}{Lemma 16.2} says that a Kripke model \emph{is} a
+valuation in \(\mathbf{Set}^{P}\) (the truth value of \(α\) at stage
+\(p\) is the set of later stages at which \(α\) holds in the model). So
+``\(α\) is true in the model at every stage'' and ``\(α\) has the truth
+value true in the topos'' say the same.
+
+\figVIIsixteenBridge
+
+This is the bridge between topos theory and intuitionistic logic, and
+with \xref{it-VII-13.9}{Theorem 13.9} (b) it shows that the logic of all
+toposes is exactly IL (\xref{it-VII-16.4}{Theorem 16.4}).
+
+\head{The truth arrows, stage by stage}
+
+Throughout, \(P\) is a poset, and in \(\mathbf{Set}^{P}\) we have
+\(Ω_{p} = [p)^{+}\) (\xref{it-VII-15.6}{Theorem 15.6}). For a truth
+value or an arrow into \(Ω\) we write its component at \(p\) as an
+element or a map of \([p)^{+}\). Products are pointwise, so
+\((Ω × Ω)_{p} = Ω_{p} × Ω_{p}\).
+
+\note{\textbf{Recall.} \([p)\) is the set of stages \(q ≥ p\). A set of stages
+is hereditary if it contains, with each stage, all later ones; \(P^{+}\)
+and \([p)^{+}\) are the sets of hereditary subsets of \(P\) and of
+\([p)\).}
+
+\nexttarget{it-\bookid-16.1}\statement{Theorem 16.1}{Truth arrows over a poset}{Goldblatt, §10.4}{In the topos \(\mathbf{Set}^{P}\) we have
+\(\operatorname{false}_{p}(0) = ∅\), and for \(S\), \(T ∈ Ω_{p}\) the
+components at \(p\) of the truth arrows are the operations of the
+Heyting algebra \([p)^{+}\):
+
+\nopagebreak
+
+\display{\neg_p(S) = \neg_p S \qquad \wedge_p(S, T) = S \cap T \qquad \vee_p(S, T) = S \cup T \qquad \Rightarrow_p(S, T) = S \Rightarrow_p T}
+
+where \(¬_{p}S\) and \(S ⇒_{p} T\) are the pseudo-complement and
+relative pseudo-complement in \([p)^{+}\).}
+
+\head{Proof of Theorem 16.1, one arrow at a time}
+
+We use the character formula of \xref{it-VII-15.6}{Theorem 15.6} each
+time.
+
+\begin{steps}
+\step{The arrow false.}{}{It is the character of \(0 ↣ 1\), so
+\(\operatorname{false}_{p}(0) = \{q ≥ p\;{:}\;0 ∈ 0_{q}\} = ∅\), as
+\(0_{q} = ∅\).}
+\step{The arrow \(¬\).}{}{It is the character of false : \(1 ↣ Ω\), whose image at stage \(q\) is
+\(\{∅\}\). So
+\(¬_{p}(S) = \{q ≥ p\;{:}\;Ω_{pq}(S) = ∅\} = \{q ≥ p\;{:}\;S ∩ [q) = ∅\}\),
+which is \{\(q ≥ p\) : no \(r ≥ q\) lies in \(S\)\}, the
+pseudo-complement of \(S\) in \([p)^{+}\).}
+\step{The arrow \(∧\).}{}{It is the character of ⟨true, true⟩ : \(1 ↣ Ω × Ω\), whose image at
+stage \(q\) is \(\{([q), [q))\}\). So \({}∧_{p} (S, T) =\)
+\{\(q ≥ p\;{:}\;S ∩ [q) = [q)\) and \(T ∩ [q) = [q)\)\}. For hereditary
+\(S\), \([q) ⊆ S\) if and only if \(q ∈ S\)
+(\xref{it-VII-15.3}{Proposition 15.3} (c)), so this is
+\{\(q ≥ p\;{:}\;q ∈ S\) and \(q ∈ T\)\} \(= S ∩ T\).}
+\step{The arrows \(⇒\) and \(∨\).}{}{The cases \(⇒\) and \(∨\) are \xref{ex-VII-16.9}{exercises 16.9} and
+\xref{ex-VII-16.10}{16.10}. ∎}
+\end{steps}
+
+\head{A Kripke model is a valuation}
+
+A \(\mathbf{Set}^{P}\)-valuation \(V\) (\xref{sec-VII-9}{section 9})
+gives each letter a truth value \(V(π)\;{:}\;1 → Ω\). Composition and
+pairing of natural transformations are computed stage by stage, so by
+\xref{it-VII-16.1}{Theorem 16.1} the components of \(V(α)\) are computed
+in the Heyting algebras \([p)^{+}\): for example
+
+\display{V({\sim}\alpha)_p = \neg_p\bigl(V(\alpha)_p\bigr) \qquad\text{and}\qquad V(\alpha \supset \beta)_p = V(\alpha)_p \Rightarrow_p V(\beta)_p .}
+
+By \xref{it-VII-15.7}{Theorem 15.7} (b), \(V(π)\) corresponds to the
+hereditary set that is the union of the \(V(π)_{p}\).
+
+\nexttarget{it-\bookid-16.2}\statement{Lemma 16.2}{}{Goldblatt, §10.5, Lemma 1}{Let \(M = (P, V)\) be a model on \(P\)
+(\xref{it-VII-13.8}{Definition 13.8}). Let \(V^{\prime}\) be the
+\(\mathbf{Set}^{P}\)-valuation with \(V^{\prime}(π)_{p} = V(π) ∩ [p)\),
+the truth value that corresponds to \(V(π)\) by
+\xref{it-VII-15.7}{Theorem 15.7} (b). Then for every sentence \(α\) and
+every stage \(p\),
+
+\display{V'(\alpha)_p = M(\alpha) \cap [p)}}
+
+\head{Proof, step by step: stage by stage agreement (Lemma 16.2)}
+
+We use induction on \(α\). Write \(X_{p} = X ∩ [p)\) for a subset \(X\)
+of \(P\), as in \xref{sec-VII-15}{section 15}.
+
+\begin{steps}
+\step{\(V^{\prime}\) is a valuation.}{Naturality needs \((V(π) ∩ [p)) ∩ [q) = V(π) ∩ [q)\) for \(p ≤ q\),
+which holds because \([q) ⊆ [p)\).}{Each \(V^{\prime}(π)\) is a truth value of \(\mathbf{Set}^{P}\) by
+\xref{it-VII-15.7}{Theorem 15.7} (b), applied to the hereditary set
+\(V(π)\).}
+\step{Letters.}{The definitions of \(V^{\prime}\) and of truth at a stage.}{\(V^{\prime}(π)_{p} = V(π)_{p} = M(π)_{p}\), since \(M(π) = V(π)\).}
+\step{Negation.}{\xref{it-VII-16.1}{Theorem 16.1} for the first equality; the induction
+hypothesis; \xref{it-VII-15.5}{Theorem 15.5} (C); and
+\(M({∼}β) = ¬M(β)\) in \(P^{+}\), by \xref{it-VII-13.9}{Theorem 13.9}
+(a).}{Assume \(V^{\prime}(β)_{p} = M(β)_{p}\) for every \(p\). Then
+\(V^{\prime}({∼}β)_{p} = ¬_{p}(V^{\prime}(β)_{p}) = ¬_{p}(M(β)_{p}) = (¬M(β))_{p} = M({∼}β)_{p}\).}
+\step{Implication.}{\xref{it-VII-16.1}{Theorem 16.1}, the induction hypothesis,
+\xref{it-VII-15.5}{Theorem 15.5} (D) and
+\xref{it-VII-13.9}{Theorem 13.9} (a).}{In the same way,
+\(V^{\prime}(β ⊃ γ)_{p} = V^{\prime}(β)_{p} ⇒_{p} V^{\prime}(γ)_{p} = M(β)_{p} ⇒_{p} M(γ)_{p} = (M(β) ⇒ M(γ))_{p} = M(β ⊃ γ)_{p}\).}
+\step{Conjunction and disjunction.}{Relativisation preserves \(∩\) and \(∪\) as well, so nothing new is
+needed.}{The same argument with \xref{it-VII-15.5}{Theorem 15.5} (A) and (B)
+(\xref{ex-VII-16.2}{exercise 16.2}). ∎}
+\step{What it gives (Goldblatt, Corollary 2).}{\(\operatorname{true}_{p}(0) = [p)\), and \(p ∈ [p)\).}{If \(\mathbf{Set}^{P} ⊨ α\), then
+\(V^{\prime}(α) = \operatorname{true}\), so \(M(α)_{p} = [p)\) for every
+\(p\), and in particular \(p ∈ M(α)\). So \(α\) is true in every model
+on \(P\): \(P ⊨ α\).}
+\end{steps}
+
+\head{The validity theorem}
+
+\nexttarget{it-\bookid-16.3}\statement{Theorem 16.3}{Validity Theorem}{Goldblatt, §10.5}{For every poset \(P\) and every sentence \(α\), \(\mathbf{Set}^{P} ⊨ α\)
+if and only if \(P ⊨ α\).}
+
+\emph{Proof.} By \xref{it-VII-13.5}{Theorem 13.5},
+\(\mathbf{Set}^{P} ⊨ α\) if and only if \(\operatorname{Sub}(1) ⊨ α\).
+By \xref{it-VII-15.7}{Theorem 15.7} (a),
+\(\operatorname{Sub}(1) ≅ P^{+}\), so this holds if and only if
+\(P^{+} ⊨ α\), which is \(P ⊨ α\) by \xref{it-VII-13.9}{Theorem 13.9}
+(a). ∎
+
+Goldblatt proves the theorem stage by stage instead, with
+\xref{it-VII-16.2}{Lemma 16.2} and \xref{it-VII-16.6}{Lemma 16.6} below.
+That proof shows more: a model on \(P\) and a
+\(\mathbf{Set}^{P}\)-valuation are the same thing, and they agree at
+every stage, not only in their valid sentences.
+
+\head{The logic of all toposes}
+
+\nexttarget{it-\bookid-16.4}\statement{Theorem 16.4}{Completeness for topos validity}{Goldblatt, §10.6}{A sentence is valid in every topos if and only if it is an IL-theorem.}
+
+\emph{Proof.} Every IL-theorem is valid in every topos
+(\xref{it-VII-13.6}{Corollary 13.6} (a)). Conversely, if \(α\) is not an
+IL-theorem, there is a frame \(P\) with \(P ⊭ α\)
+(\xref{it-VII-13.9}{Theorem 13.9} (b)), and then
+\(\mathbf{Set}^{P} ⊭ α\) by \xref{it-VII-16.3}{Theorem 16.3}. ∎
+
+\figVIIsixteenCircle
+
+So no sentence beyond IL holds in all toposes, and for each non-theorem
+a topos of the form \(\mathbf{Set}^{P}\) refutes it.
+
+\head{Particular toposes: between IL and CL}
+
+Particular toposes can have stronger logics.
+
+\nexttarget{it-\bookid-16.5}\statement{Corollary 16.5}{}{Goldblatt, §10.6}{Let \(P\) be a poset.
+
+(a) \(\mathbf{Set}^{P}\) validates \(α ∨ {∼}α\) for all \(α\) if and
+only if \(P\) is discrete; \({∼}α ∨ {∼}{∼}α\) for all \(α\) if and only
+if \(P\) is directed; and \((α ⊃ β) ∨ (β ⊃ α)\) for all \(α\), \(β\) if
+and only if \(P\) is weakly linear.
+
+(b) In particular \(\mathbf{Set}^{→}\) does not validate \(π ∨ {∼}π\),
+and \(\mathbf{Set}^{ω}\) validates \((α ⊃ β) ∨ (β ⊃ α)\).
+
+(c) (Dummett; Segerberg.) The sentences valid in \(\mathbf{Set}^{ω}\)
+are exactly the theorems of Dummett's logic LC, and the same holds for
+\(\mathbf{Set}^{ℚ}\) and \(\mathbf{Set}^{ℝ}\) (with the usual orders).
+We do not prove this.}
+
+\emph{Proof.} (a) \xref{it-VII-16.3}{Theorem 16.3} with
+\xref{it-VII-13.12}{Theorem 13.12} and
+\xref{it-VII-13.11}{Proposition 13.11}.
+
+(b) The poset \(\{0 < 1\}\) is not discrete, and \(ω\) is a chain. ∎
+
+Since \(ω\) never branches, \(\mathbf{Set}^{ω}\) validates Dummett's law
+\((α ⊃ β) ∨ (β ⊃ α)\): of two statements, one will always be known no
+later than the other. So the logic of a topos can lie strictly between
+IL and CL.
+
+\figVIIsixteenLogics
+
+With \xref{ex-VII-15.15}{exercise 15.15}, part (a) shows that
+\(\mathbf{Set}^{P}\) validates excluded middle exactly when it is
+Boolean. For general toposes this fails: \(M_{2}\) validates
+\(α ∨ {∼}α\) but is not Boolean (\xref{ex-VII-13.10}{exercise 13.10}).
+
+\head{Every topos valuation is a Kripke model}
+
+\nexttarget{it-\bookid-16.6}\statement{Lemma 16.6}{Every topos valuation is a Kripke model}{}{(Goldblatt, §10.5, Lemma 3 and Corollary 4.) Every
+\(\mathbf{Set}^{P}\)-valuation \(W\) equals \(V^{\prime}\), in the sense
+of \xref{it-VII-16.2}{Lemma 16.2}, for exactly one model \(M = (P, V)\)
+on \(P\), namely the one with \(V(π)\) equal to the union of the sets
+\(W(π)_{p}\). For every sentence \(α\), \(W(α) = \operatorname{true}\)
+if and only if \(α\) is true in \(M\).}
+
+\emph{Proof.} By \xref{it-VII-15.7}{Theorem 15.7} (b), the truth value
+\(W(π)\) is the one that corresponds to the hereditary set
+\(V(π) = ⋃_{p}W(π)_{p}\), so
+\(W(π)_{p} = V(π) ∩ [p) = V^{\prime}(π)_{p}\) for every \(p\) and every
+letter \(π\). Two valuations that agree on the letters agree on all
+sentences, so \(W = V^{\prime}\). The model is unique, because
+\(V(π) = ⋃_{p}(V(π) ∩ [p))\) is determined by \(V^{\prime}\).
+
+By \xref{it-VII-16.2}{Lemma 16.2}, \(W(α)_{p} = M(α) ∩ [p)\) for every
+\(p\). If \(M(α) = P\), this is \([p) = \operatorname{true}_{p}(0)\) for
+every \(p\), so \(W(α) = \operatorname{true}\). Conversely, if
+\(W(α) = \operatorname{true}\), then \(M(α) ∩ [p) = [p)\) contains \(p\)
+for every \(p\), so \(M(α) = P\). ∎
+
+With step 6 of the walkthrough this gives Goldblatt's own proof of
+Theorem 16.3: if \(P ⊨ α\) and \(W\) is any
+\(\mathbf{Set}^{P}\)-valuation, then the model \(M\) of
+\xref{it-VII-16.6}{Lemma 16.6} makes \(α\) true, so
+\(W(α) = \operatorname{true}\).
+
+\head{Example: sets through time and Dummett's logic}
+
+Take \(P = ω\). By the Example of \xref{sec-VII-15}{section 15},
+\(Ω_{m}\) is \(\{m, m + 1, \ldots, ∞\}\), where \(n\) stands for \([n)\)
+and \(∞\) for \(∅\). In these labels a larger number is a smaller set,
+so \(S ∩ T\) is the maximum and \(S ∪ T\) the minimum of the labels. For
+negation, any two non-empty hereditary subsets of \([m)\) meet, so
+
+\display{\neg_m(n) = \infty \ \ (n \text{ finite}), \qquad \neg_m(\infty) = m}
+
+This is Dummett's ``LC-matrix''. So \(¬¬n = m\) for finite \(n\): a
+statement that will be known at some stage can never be refuted, so its
+double negation is known now.
+
+\figVIIsixteenMatrix
+
+Since \(ω\) is a chain, it is weakly linear, and \(\mathbf{Set}^{ω}\)
+validates \((α ⊃ β) ∨ (β ⊃ α)\) by \xref{it-VII-16.5}{Corollary 16.5}.
+Since \(ω\) is not discrete, it does not validate \(π ∨ {∼}π\).
+
+Concretely, take the model \(V(π) = [1)\). At stage 0, \(π\) is not
+known \((0 ∉ [1))\), and \({∼}π\) is not known either, because \(π\)
+will be known at stage 1. In the topos, the truth value of \(π ∨ {∼}π\)
+at stage 0 is \(\operatorname{min}(1, ∞) = 1\), which is not the top
+value 0 of \(Ω_{0}\).
+
+\begin{mistakes}
+\mistake{Checking validity in \(\mathbf{Set}^{P}\) at a single stage.}{\(V(α) = \operatorname{true}\) means \(V(α)_{p} = [p)\) at every stage
+\(p\); by \xref{it-VII-16.2}{Lemma 16.2} this is ``\(α\) holds at every
+stage of the model''.}
+\mistake{Believing that the logic of a topos is either IL or CL.}{\(\mathbf{Set}^{ω}\) validates exactly Dummett's LC, which lies strictly
+between them (\xref{it-VII-16.5}{Corollary 16.5} (c)).}
+\mistake{Generalising ``excluded middle holds if and only if the topos is
+Boolean'' from \(\mathbf{Set}^{P}\) to all toposes.}{It holds for \(\mathbf{Set}^{P}\) (\xref{it-VII-16.5}{Corollary 16.5}
+(a) and \xref{ex-VII-15.15}{exercise 15.15}), but \(M_{2}\) validates
+\(α ∨ {∼}α\) and is not Boolean.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VII-18}{Section 18} extends the Validity Theorem to
+first-order logic: Kripke models with growing domains and transition
+maps between them are exactly models in \(\mathbf{Set}^{P}\)
+(\xref{it-VII-18.4}{Theorem 18.4}), and completeness follows as in
+\xref{it-VII-16.4}{Theorem 16.4}. For toposes of sheaves the right
+semantics is Kripke--Joyal semantics (\xref{sec-VII-25}{section 25}), in
+which \(∨\) and \(∃\) only have to hold \emph{locally}, on the members
+of a cover. Book VIII (Mac Lane and Moerdijk, chapter VI) develops this
+semantics for all toposes.
+
+\takeaway{In \(\mathbf{Set}^{P}\) the truth arrows, computed through the
+\(Ω\)-axiom, are stage by stage the intuitionistic operations of the
+frame \(P\); so a Kripke model on \(P\) is a valuation in
+\(\mathbf{Set}^{P}\) and \(\mathbf{Set}^{P}\) validates exactly what
+\(P\) validates, and the sentences valid in every topos are exactly the
+IL-theorems.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-16.5}{16.5},
+\xref{ex-\bookid-16.7}{16.7}, \xref{ex-\bookid-16.11}{16.11},
+\xref{ex-\bookid-16.12}{16.12}, \xref{ex-\bookid-16.13}{16.13}.
+
+\exercise{16.1}{}{}{Show that \(\operatorname{false}_{p}(0) = ∅\) in \(\mathbf{Set}^{P}\)
+directly from the definition of false as the character of \(0 ↣ 1\).}
+\exercise{16.2}{}{}{Complete the proof of \xref{it-VII-16.2}{Lemma 16.2} for \(∧\) and
+\(∨\).}
+\exercise{16.3}{}{}{Use the Validity Theorem to show that \(\mathbf{Set}^{→}\) does not
+validate \({∼}{∼}π ⊃ π\).}
+\exercise{16.4}{◆}{}{For \(n ≥ 1\), let \(P\) be the chain \(0 < 1 < \cdots < n − 1\). Show
+that if \(\mathbf{Set}^{ω} ⊨ α\), then \(\mathbf{Set}^{P} ⊨ α\).}
+\exercise{16.5}{}{}{Let \(P\) be the fork \(0 < 1\), \(0 < 2\). Show that
+\(\mathbf{Set}^{P}\) does not validate
+\((π_{1} ⊃ π_{2}) ∨ (π_{2} ⊃ π_{1})\).}
+\exercise{16.6}{}{}{Show that \(\mathbf{Set}^{P} ⊨ {∼}π ∨ {∼}{∼}π\) if and only if \(P\) is
+directed.}
+\exercise{16.7}{}{}{Show that for a non-empty discrete poset \(P\), \(\mathbf{Set}^{P}\)
+validates exactly the tautologies.}
+\exercise{16.8}{}{}{In \(\mathbf{Set}^{ω}\) check the LC-matrix of the Example:
+\(¬_{m}(n) = ∞\) for finite \(n ≥ m\), and \(¬_{m}(∞) = m\).}
+\exercise{16.9}{◆}{}{Show that \(⇒_{p} (S, T) = S ⇒_{p} T\) in \(\mathbf{Set}^{P}\) by using
+that \(⇒\) is the character of the equaliser of \(∧\) and the first
+projection \(\operatorname{pr}_{1}\;{:}\;Ω × Ω → Ω\)
+(\xref{sec-VII-9}{section 9}).}
+\exercise{16.10}{◆}{}{Show that \({}∨_{p} (S, T) = S ∪ T\) in \(\mathbf{Set}^{P}\) by using
+that \(∨\) is the character of the image of
+\([⟨\operatorname{true}_{Ω}, 1_{Ω}⟩, ⟨1_{Ω}, \operatorname{true}_{Ω}⟩]\;{:}\;Ω + Ω → Ω × Ω\)
+(\xref{sec-VII-9}{section 9}).}
+\exercise{16.11}{◆}{}{Show that \(\mathbf{Set}^{P}\) is disjunctive
+(\xref{sec-VII-12}{section 12}) if \(P\) has a least element, but not if
+\(P\) is the discrete poset with two elements.}
+\exercise{16.12}{◆}{}{Show that \(π_{1} ∨ (π_{1} ⊃ (π_{2} ∨ {∼}π_{2}))\) is valid in
+\(\mathbf{Set}^{→}\) but not valid in \(\mathbf{Set}^{ω}\) (sets through
+time, \xref{sec-VII-15}{section 15}).}
+\exercise{16.13}{◆}{}{In \(\mathbf{Set}^{ω}\) show that in the labels of the Example,
+\(n ⇒_{m} k = m\) if \(n ≥ k\) and \(n ⇒_{m} k = k\) if \(n < k\) (with
+\(∞\) larger than every number). Deduce Dummett's law directly.}
+\exercise{16.14}{◆}{}{Find posets \(P\) and \(Q\) such that \(\mathbf{Set}^{P}\) and
+\(\mathbf{Set}^{Q}\) validate the same sentences, but have different
+numbers of truth values.}
+\exercise{16.15}{★}{}{Show that \(\mathbf{Set}^{P} ⊨ {∼}{∼}π ⊃ π\) if and only if \(P\) is
+discrete.}
+
+\hinthead
+
+\hint{16.4}{By the Validity Theorem, compare the two frames. Use the map
+\(h\;{:}\;ω → P\), \(h(k) = \operatorname{min}(k, n − 1)\), to turn a
+valuation on \(P\) into one on \(ω\).}
+\hint{16.9}{Equalisers are pointwise, and \(∧_{q}\) is \(∩\) by
+\xref{it-VII-16.1}{Theorem 16.1}. Then use the formula of
+\xref{it-VII-15.6}{Theorem 15.6}.}
+\hint{16.10}{Images in \(\mathbf{Set}^{P}\) are computed pointwise: the image of
+\(τ\) at \(q\) is \(τ_{q}(F_{q})\).}
+\hint{16.11}{Disjunctive means: \(y ∨ z = \operatorname{true}\) only if
+\(y = \operatorname{true}\) or \(z = \operatorname{true}\), for truth
+values \(y\), \(z\). Use \xref{it-VII-15.7}{Theorem 15.7} to work in
+\(P^{+}\).}
+\hint{16.12}{On the chain \(0 < 1\) the top stage behaves classically. On \(ω\) try
+\(V(π_{1}) = [1)\) and \(V(π_{2}) = [2)\).}
+\hint{16.13}{Compute \(S ⇒ T\) for \(S = [n)\) and \(T = [k)\) from the formula of
+\xref{it-VI-11.3}{Book VI, Proposition 11.3}, in the two cases.}
+\hint{16.14}{Discrete posets give classical logic, whatever their size.}
+\hint{16.15}{For ``only if'', take \(p\) below some other stage, and let \(π\) hold
+exactly at the stages \(r\) with \(r ≰ p\).}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  The \(Ω\)-axiom in \(\mathbf{Set}^{𝒞}\) with \(Ω(a)\) the set of
+  sieves on \(a\) (\xref{it-VII-14.4}{Theorem 14.4}).
+\item
+  The sieves on a correspond to the subfunctors of \(𝒞(a, {−})\)
+  (\xref{it-VII-14.7}{Theorem 14.7}).
+\item
+  Relativisation \(S ↦ S_{p}\) is a homomorphism of Heyting algebras
+  from \(P^{+}\) to \([p)^{+}\) (\xref{it-VII-15.5}{Theorem 15.5}), and
+  the truth values of \(\mathbf{Set}^{P}\) correspond to the hereditary
+  subsets of \(P\) (\xref{it-VII-15.7}{Theorem 15.7}).
+\item
+  The stage by stage agreement of \xref{it-VII-16.2}{Lemma 16.2}, and
+  the Validity Theorem in both directions
+  (\xref{it-VII-16.3}{Theorem 16.3} and \xref{it-VII-16.6}{Lemma 16.6}).
+\item
+  \(\mathbf{Set}^{P}\) is Boolean if and only if \(P\) is discrete
+  (\xref{ex-VII-15.15}{exercise 15.15}).
+\end{enumerate}}

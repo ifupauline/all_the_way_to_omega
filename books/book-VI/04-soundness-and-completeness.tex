@@ -1,0 +1,472 @@
+\gdef\seclabel{Core}\sectionpage{4}{Soundness and completeness}{after van Dalen, §2.5\par\lab{You need} \xref{sec-VI-2}{Sections 2} (valuations, consequence) and
+\xref{sec-VI-3}{3} (derivations, RAA)}
+
+\head{The question}
+
+We now compare the two notions: \(Γ ⊢ φ\) (there is a derivation) and
+\(Γ ⊨ φ\) (every valuation making \(Γ\) true makes \(φ\) true). Do they
+say the same?
+
+\head{The idea}
+
+\emph{Soundness} says that derivations prove only consequences;
+\emph{completeness} says that they prove all of them.
+
+\figVIfourBridge
+
+Soundness is the easy half. Each rule preserves truth under a valuation,
+so a whole derivation does; the proof is a check, rule by rule.
+
+Completeness is the deep half. It says that the rules are enough:
+nothing true in every world needs a rule we forgot. The proof builds a
+world out of syntax.
+
+\head{Soundness}
+
+\nexttarget{it-\bookid-4.1}\statement{Theorem 4.1}{Soundness}{van Dalen, Lemma 2.5.1}{If \(Γ ⊢ φ\), then \(Γ ⊨ φ\).}
+
+\emph{Proof.} We prove by induction on derivations: for every derivation
+\(D\) with conclusion \(φ\), \(\operatorname{Hyp}(D) ⊨ φ\). Then if
+\(D\) witnesses \(Γ ⊢ φ\), \(\operatorname{Hyp}(D) ⊆ Γ\) gives \(Γ ⊨ φ\)
+(\xref{ex-VI-2.3}{exercise 2.3}). In each case let \(v\) be a valuation
+making the open hypotheses of the new derivation true.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{One node \(φ\).} \({\operatorname{Hyp}} = \{φ\}\), and
+  \(\{φ\} ⊨ φ\).
+\item
+  \emph{\({∧}\mathrm{I}\), \({∧}\mathrm{E}\), \({→}\mathrm{E}\),
+  \({∨}\mathrm{I}\).} The open hypotheses of the new derivation include
+  those of the given ones, so by the induction hypothesis \(v\) makes
+  their conclusions true; the table then makes the new conclusion true.
+  For \({→}\mathrm{E}\): \(v(φ) = 1\) and \(v(φ → ψ) = 1\) give
+  \(v(ψ) = 1\).
+\item
+  \emph{\({→}\mathrm{I}\).} \(D\) derives \(ψ\) from hypotheses \(H\),
+  and the new derivation has open hypotheses \(H ∖ \{φ\}\). If
+  \(v(φ) = 0\), then \(v(φ → ψ) = 1\). If \(v(φ) = 1\), then \(v\) makes
+  all of \(H\) true, so \(v(ψ) = 1\) by the induction hypothesis, and
+  \(v(φ → ψ) = 1\).
+\item
+  \emph{\({∨}\mathrm{E}\).} The derivations have conclusions \(φ ∨ ψ\),
+  \(σ\), \(σ\) and hypotheses \(H\), \(H_{1}\), \(H_{2}\), and \(v\)
+  makes \(H\), \(H_{1} ∖ \{φ\}\) and \(H_{2} ∖ \{ψ\}\) true. Then
+  \(v(φ ∨ ψ) = 1\). If \(v(φ) = 1\), \(v\) makes \(H_{1}\) true, so
+  \(v(σ) = 1\); otherwise \(v(ψ) = 1\), \(v\) makes \(H_{2}\) true, and
+  again \(v(σ) = 1\).
+\item
+  \emph{\(Ex\) falso.} \(D\) derives \(⊥\) from \(H\), so by the
+  induction hypothesis no valuation makes \(H\) true
+  (\xref{it-VI-2.5}{Proposition 2.5} (c)). The new derivation has the
+  same hypotheses, so \(H ⊨ φ\) holds vacuously.
+\item
+  \emph{RAA.} \(D\) derives \(⊥\) from \(H\), and the new derivation has
+  hypotheses \(H ∖ \{¬φ\}\). If \(v(φ) = 0\), then \(v(¬φ) = 1\), so
+  \(v\) makes \(H\) true and \(v(⊥) = 1\) by the induction hypothesis,
+  which is impossible. So \(v(φ) = 1\). ∎
+\end{itemize}
+
+The main use of soundness is negative: to show that \(φ\) is \emph{not}
+derivable, which is hard to see by staring at derivations, find a
+valuation that makes \(Γ\) true and \(φ\) false. For example,
+\(⊬ p_{0}\), since the valuation that is 0 everywhere makes \(p_{0}\)
+false.
+
+\head{Consistent sets}
+
+\nexttarget{it-\bookid-4.2}\statement{Definition 4.2}{Consistent}{van Dalen, Definition 2.5.2}{A set \(Γ\) of formulas is \emph{consistent} if \(Γ ⊬ ⊥\), and
+\emph{inconsistent} if \(Γ ⊢ ⊥\).}
+
+\nexttarget{it-\bookid-4.3}\statement{Lemma 4.3}{Consistency and derivability}{van Dalen, Lemmas 2.5.3 and 2.5.5}{For every set \(Γ\) and formula \(φ\):
+
+\nopagebreak
+
+(a) \(Γ\) is inconsistent if and only if \(Γ ⊢ ψ\) for every formula
+\(ψ\), if and only if there is a formula \(ψ\) with \(Γ ⊢ ψ\) and
+\(Γ ⊢ ¬ψ\);
+
+(b) if \(Γ ∪ \{¬φ\}\) is inconsistent, then \(Γ ⊢ φ\);
+
+(c) if \(Γ ∪ \{φ\}\) is inconsistent, then \(Γ ⊢ ¬φ\);
+
+(d) if \(Γ ⊬ φ\), then \(Γ ∪ \{¬φ\}\) is consistent.}
+
+\emph{Proof.} (a) If \(Γ ⊢ ⊥\), the rule \(⊥\) gives \(Γ ⊢ ψ\) for every
+\(ψ\), in particular for \(ψ\) and \(¬ψ\). If \(Γ ⊢ ψ\) and \(Γ ⊢ ¬ψ\),
+then \({→}\mathrm{E}\) gives \(Γ ⊢ ⊥\).
+
+(b) Apply RAA to a derivation of \(⊥\) from \(Γ ∪ \{¬φ\}\).
+
+(c) Apply \({→}\mathrm{I}\) to a derivation of \(⊥\) from \(Γ ∪ \{φ\}\).
+
+(d) is the contrapositive of (b). ∎
+
+\nexttarget{it-\bookid-4.4}\statement{Corollary 4.4}{Satisfiable sets are consistent}{van Dalen, Lemma 2.5.4}{Every satisfiable set is consistent.}
+
+\emph{Proof.} If \(Γ ⊢ ⊥\), then \(Γ ⊨ ⊥\) by
+\xref{it-VI-4.1}{Theorem 4.1}, so \(Γ\) is not satisfiable by
+\xref{it-VI-2.5}{Proposition 2.5} (c). ∎
+
+The converse is the heart of completeness. To build a valuation from a
+consistent set, we first enlarge the set until it decides every formula.
+
+\head{Enlarging a set until it decides everything}
+
+\nexttarget{it-\bookid-4.5}\statement{Definition 4.5}{Maximally consistent}{van Dalen, Definition 2.5.6}{A set \(Γ\) is \emph{maximally consistent} if it is consistent and no
+consistent set properly contains it: \(Γ ⊆ Δ\) with \(Δ\) consistent
+implies \(Δ = Γ\).}
+
+\nexttarget{it-\bookid-4.6}\statement{Lemma 4.6}{Lindenbaum}{van Dalen, Lemma 2.5.7}{Every consistent set \(Γ\) is contained in a maximally consistent set
+\(Γ^{+}\).}
+
+The idea of the proof: put all formulas in a list, go through it once,
+and add each formula that does no harm.
+
+\figVIfourChain
+
+\emph{Proof.} PROP is countable. Code the symbols by positive integers,
+say
+
+\display{\text{(} \mapsto 1, \quad \text{)} \mapsto 2, \quad {\wedge} \mapsto 3, \quad {\vee} \mapsto 4, \quad {\to} \mapsto 5, \quad \bot \mapsto 6, \quad p_i \mapsto i + 7,}
+
+and code a string \(s_{1}\cdots s_{k}\) by the product of the first
+\(k\) primes, the \(j\)-th raised to the code of \(s_{j}\). By unique
+factorisation, distinct strings get distinct codes. Listing the formulas
+in the order of their codes gives a list \(φ_{0}\), \(φ_{1}\),
+\(φ_{2}\), \(\ldots\) of all formulas. Define
+
+\display{\Gamma_0 = \Gamma, \qquad \Gamma_{n+1} = \begin{cases} \Gamma_n \cup \{\varphi_n\} & \text{if this set is consistent} \\ \Gamma_n & \text{otherwise} \end{cases} \qquad \Gamma^+ = \bigcup_{n \in \mathbb{N}} \Gamma_n}
+
+Each \(Γ_{n}\) is consistent, by induction on \(n\).
+
+\(Γ^{+}\) is consistent: a derivation of \(⊥\) from \(Γ^{+}\) has
+finitely many open hypotheses, each in some \(Γ_{n}\), and the \(Γ_{n}\)
+increase, so all of them lie in one \(Γ_{n}\), which would be
+inconsistent.
+
+\(Γ^{+}\) is maximal: let \(Γ^{+} ⊆ Δ\) with \(Δ\) consistent, and let
+\(ψ ∈ Δ\), say \(ψ = φ_{m}\). Then \(Γ_{m} ∪ \{φ_{m}\} ⊆ Δ\), and a
+subset of a consistent set is consistent (\xref{it-VI-3.4}{Lemma 3.4}
+(b)), so \(Γ_{m+1} = Γ_{m} ∪ \{φ_{m}\}\) and \(ψ ∈ Γ^{+}\). Hence
+\(Δ ⊆ Γ^{+}\), so \(Δ = Γ^{+}\). ∎
+
+\head{A valuation in disguise}
+
+A maximally consistent set is a complete, coherent description of a
+world: for every \(φ\) it contains \(φ\) or \(¬φ\), and
+\xref{it-VI-4.7}{Lemma 4.7} shows that its membership follows the truth
+tables, so it \emph{is} a valuation in disguise.
+
+\nexttarget{it-\bookid-4.7}\statement{Lemma 4.7}{Maximally consistent sets follow the truth tables}{van Dalen, Lemmas 2.5.8 and 2.5.9}{Let \(Γ\) be maximally consistent. For all formulas \(φ\), \(ψ\):
+
+\nopagebreak
+
+(a) if \(Γ ⊢ φ\), then \(φ ∈ Γ\);
+
+(b) exactly one of \(φ\) and \(¬φ\) belongs to \(Γ\);
+
+(c) \(φ ∧ ψ ∈ Γ\) if and only if \(φ ∈ Γ\) and \(ψ ∈ Γ\);
+
+(d) \(φ ∨ ψ ∈ Γ\) if and only if \(φ ∈ Γ\) or \(ψ ∈ Γ\);
+
+(e) \(φ → ψ ∈ Γ\) if and only if \(φ ∉ Γ\) or \(ψ ∈ Γ\);
+
+(f) \(⊥ ∉ Γ\).}
+
+\emph{Proof.} (a) If \(Γ ∪ \{φ\}\) were inconsistent, then from
+\(Γ ⊢ φ\) and \(Γ\), \(φ ⊢ ⊥\) the cut rule (\xref{it-VI-3.4}{Lemma 3.4}
+(d)) would give \(Γ ⊢ ⊥\). So \(Γ ∪ \{φ\}\) is consistent, and by
+maximality it equals \(Γ\).
+
+(f) \(⊥ ∈ Γ\) would give \(Γ ⊢ ⊥\).
+
+(b) Not both: \(φ\) and \(¬φ\) give \(⊥\) by \({→}\mathrm{E}\). At least
+one: if \(φ ∉ Γ\), then \(Γ ∪ \{φ\}\) properly contains \(Γ\), so it is
+inconsistent; by \xref{it-VI-4.3}{Lemma 4.3} (c), \(Γ ⊢ ¬φ\), and
+\(¬φ ∈ Γ\) by (a).
+
+(c) By \({∧}\mathrm{I}\), \({∧}\mathrm{E}\) and (a).
+
+(d) If \(φ ∈ Γ\) or \(ψ ∈ Γ\), then \({∨}\mathrm{I}\) and (a) give
+\(φ ∨ ψ ∈ Γ\). Conversely, let \(φ ∨ ψ ∈ Γ\) and \(φ ∉ Γ\). By (b),
+\(¬φ ∈ Γ\). Now \(φ ∨ ψ\), \(¬φ ⊢ ψ\): apply \({∨}\mathrm{E}\); in the
+case \(φ\), \({→}\mathrm{E}\) with \(¬φ\) gives \(⊥\) and the rule \(⊥\)
+gives \(ψ\); the case \(ψ\) is immediate. So \(ψ ∈ Γ\) by (a).
+
+(e) If \(φ → ψ ∈ Γ\) and \(φ ∈ Γ\), then \({→}\mathrm{E}\) and (a) give
+\(ψ ∈ Γ\). Conversely, if \(ψ ∈ Γ\), then \(ψ ⊢ φ → ψ\) by
+\({→}\mathrm{I}\) (cancelling nothing). If \(φ ∉ Γ\), then \(¬φ ∈ Γ\),
+and \(¬φ ⊢ φ → ψ\): from the hypothesis \(φ\) and \(¬φ\),
+\({→}\mathrm{E}\) gives \(⊥\), the rule \(⊥\) gives \(ψ\), and
+\({→}\mathrm{I}\) cancels \(φ\). In both cases \(φ → ψ ∈ Γ\) by (a). ∎
+
+\head{Completeness}
+
+\nexttarget{it-\bookid-4.8}\statement{Lemma 4.8}{Model existence}{van Dalen, Lemma 2.5.11}{Every consistent set is satisfiable.}
+
+\nexttarget{it-\bookid-4.9}\statement{Theorem 4.9}{Completeness}{van Dalen, Theorem 2.5.13}{For every set \(Γ\) and formula \(φ\), \(Γ ⊢ φ\) if and only if
+\(Γ ⊨ φ\). In particular, \(⊢ φ\) if and only if \(⊨ φ\): the theorems
+are exactly the tautologies.}
+
+The walkthrough proves \xref{it-VI-4.8}{Lemma 4.8} and
+\xref{it-VI-4.9}{Theorem 4.9}.
+
+\figVIfourPlan
+
+\head{Proof, step by step: completeness (Theorem 4.9)}
+
+\begin{steps}
+\step{Reduce to model existence.}{This is the contrapositive, and the step from ``\(Γ ⊬ φ\)'' to
+``\(Γ ∪ \{¬φ\}\) consistent'' is where RAA is used.}{By \xref{it-VI-4.1}{Theorem 4.1}, \(Γ ⊢ φ\) implies \(Γ ⊨ φ\). For the
+converse, suppose \(Γ ⊬ φ\). By \xref{it-VI-4.3}{Lemma 4.3} (d),
+\(Γ ∪ \{¬φ\}\) is consistent. If \xref{it-VI-4.8}{Lemma 4.8} holds, some
+valuation \(v\) makes \(Γ ∪ \{¬φ\}\) true, so \(v\) makes \(Γ\) true and
+\(v(φ) = 0\), and \(Γ ⊭ φ\). It remains to prove
+\xref{it-VI-4.8}{Lemma 4.8}.}
+\step{Extend.}{\(Γ\) itself may leave a formula undecided, while \(Γ^{+}\) decides
+every formula (\xref{it-VI-4.7}{Lemma 4.7} (b)).}{Let \(Γ\) be consistent. By \xref{it-VI-4.6}{Lemma 4.6} there is a
+maximally consistent \(Γ^{+} ⊇ Γ\).}
+\step{Define the valuation.}{We have no choice: the atoms that \(Γ^{+}\) asserts must be true.}{Let \(v\) be the valuation with \(v(p) = 1\) if \(p ∈ Γ^{+}\) and
+\(v(p) = 0\) otherwise, for every proposition symbol \(p\)
+(\xref{it-VI-2.2}{Theorem 2.2}).}
+\step{Truth lemma: \(v(ψ) = 1\) if and only if \(ψ ∈ Γ^{+}\), for every
+formula \(ψ\).}{\xref{it-VI-4.7}{Lemma 4.7} says that membership in \(Γ^{+}\) obeys
+exactly the clauses of \xref{it-VI-2.1}{Definition 2.1}.}{Induction on \(ψ\). For a proposition symbol it is the definition. For
+\(⊥\): \(v(⊥) = 0\) and \(⊥ ∉ Γ^{+}\) by \xref{it-VI-4.7}{Lemma 4.7}
+(f).
+
+For \(ψ_{1} ∧ ψ_{2}\): \(v(ψ_{1} ∧ ψ_{2}) = 1\) iff
+\(v(ψ_{1}) = v(ψ_{2}) = 1\) iff (induction hypothesis) \(ψ_{1}\),
+\(ψ_{2} ∈ Γ^{+}\) iff \(ψ_{1} ∧ ψ_{2} ∈ Γ^{+}\), by
+\xref{it-VI-4.7}{Lemma 4.7} (c).
+
+For \(∨\) and \(→\) use \xref{it-VI-4.7}{Lemma 4.7} (d) and (e) in the
+same way; for \(→\): \(v(ψ_{1} → ψ_{2}) = 1\) iff \(v(ψ_{1}) = 0\) or
+\(v(ψ_{2}) = 1\) iff \(ψ_{1} ∉ Γ^{+}\) or \(ψ_{2} ∈ Γ^{+}\) iff
+\(ψ_{1} → ψ_{2} ∈ Γ^{+}\).}
+\step{Conclude.}{The valuation was built to agree with \(Γ^{+}\), and \(Γ^{+}\) contains
+\(Γ\).}{\(Γ ⊆ Γ^{+}\), so by step 4 \(v\) makes every formula of \(Γ\) true. So
+\(Γ\) is satisfiable, which proves \xref{it-VI-4.8}{Lemma 4.8}, and with
+step 1, \xref{it-VI-4.9}{Theorem 4.9}. ∎}
+\end{steps}
+
+\head{Where RAA enters}
+
+Watch where RAA enters. The construction of the valuation in
+\xref{it-VI-4.8}{Lemma 4.8} never uses it. It is used once, in the first
+step of the walkthrough: to show \(Γ ⊭ φ\) from \(Γ ⊬ φ\), we need
+\(Γ ∪ \{¬φ\}\) to be consistent, and that is \xref{it-VI-4.3}{Lemma 4.3}
+(b), which is RAA.
+
+Without RAA, \(¬(p_{0} ∨ ¬p_{0})\) is inconsistent (the walkthrough in
+\xref{sec-VI-3}{section 3} derived \(⊥\) from it without RAA), yet
+\(p_{0} ∨ ¬p_{0}\) is not derivable (\xref{sec-VI-10}{section 10}). So
+intuitionistic logic is not complete for valuations into \(\{0, 1\}\);
+it needs other models, which \xref{sec-VI-10}{sections 10} and
+\xref{sec-VI-11}{11} provide.
+
+\head{Two consequences: decidability and compactness}
+
+Two consequences come at once. \emph{Decidability:} to decide whether
+\(⊢ φ\), compute the truth table of \(φ\); there is an algorithm, though
+finding an actual derivation needs more work.
+
+\emph{Compactness} (\xref{it-VI-4.10}{Corollary 4.10}): if every finite
+part of \(Γ\) is satisfiable, so is \(Γ\). Its proof uses the fact that
+a derivation is finite, a fact with no evident counterpart on the side
+of truth.
+
+\nexttarget{it-\bookid-4.10}\statement{Corollary 4.10}{Compactness}{}{A set \(Γ\) of formulas is satisfiable if and only if every finite
+subset of \(Γ\) is satisfiable.}
+
+\emph{Proof.} If \(v\) makes \(Γ\) true, it makes every subset true.
+Conversely, suppose \(Γ\) is not satisfiable. Then \(Γ ⊨ ⊥\)
+(\xref{it-VI-2.5}{Proposition 2.5} (c)), so \(Γ ⊢ ⊥\) by
+\xref{it-VI-4.9}{Theorem 4.9}. By \xref{it-VI-3.4}{Lemma 3.4} (e) there
+is a finite \(Δ ⊆ Γ\) with \(Δ ⊢ ⊥\). By \xref{it-VI-4.1}{Theorem 4.1},
+\(Δ ⊨ ⊥\), so \(Δ\) is a finite subset of \(Γ\) that is not satisfiable.
+∎
+
+\head{Example: deriving by checking truth}
+
+Let \(Γ = \{p_{0} → p_{1}, p_{1} → p_{2}, p_{2} → ¬p_{0}\}\).
+
+\emph{Is \(¬p_{0}\) derivable from \(Γ\)?} Semantically: if \(v\) makes
+\(Γ\) true and \(v(p_{0}) = 1\), then \(v(p_{1}) = 1\), \(v(p_{2}) = 1\)
+and \(v(¬p_{0}) = 1\), which contradicts \(v(p_{0}) = 1\). So every
+valuation making \(Γ\) true has \(v(p_{0}) = 0\), that is,
+\(Γ ⊨ ¬p_{0}\), and \xref{it-VI-4.9}{Theorem 4.9} promises a derivation.
+Here it is, following the semantic argument:
+
+\nopagebreak
+
+\display{\dfrac{\dfrac{[p_0]^1 \qquad \dfrac{\dfrac{\dfrac{[p_0]^1 \quad p_0 \to p_1}{p_1}\,{\to}\mathrm{E} \quad p_1 \to p_2}{p_2}\,{\to}\mathrm{E} \quad p_2 \to \neg p_0}{\neg p_0}\,{\to}\mathrm{E}}{\bot}\,{\to}\mathrm{E}}{\neg p_0}\,{\to}\mathrm{I}_1}
+
+\emph{Is \(¬p_{1}\) derivable from \(Γ\)?} The valuation with
+\(v(p_{0}) = 0\) and \(v(p_{1}) = v(p_{2}) = 1\) makes all three
+formulas of \(Γ\) true (the first two have true conclusions, the third
+has \(v(¬p_{0}) = 1\)) and makes \(¬p_{1}\) false. So \(Γ ⊭ ¬p_{1}\),
+and by soundness \(Γ ⊬ ¬p_{1}\). The valuation that is 0 everywhere
+shows \(Γ ⊬ p_{1}\) in the same way. So \(Γ\) is consistent, and decides
+neither \(p_{1}\) nor \(¬p_{1}\).
+
+\emph{A maximal extension.} For the valuation \(v\) of the last
+paragraph that is 0 on all other symbols, the set
+\(\{ψ\;{:}\;v(ψ) = 1\}\) contains \(Γ\) and is maximally consistent
+(\xref{ex-VI-4.5}{exercise 4.5}). It contains \(p_{1}\). Another
+maximally consistent extension of \(Γ\), from the valuation that is 0
+everywhere, contains \(¬p_{1}\) instead. Lindenbaum's construction picks
+one of the many extensions, depending on the order of the list
+\(φ_{0}\), \(φ_{1}\), \(\ldots\).
+
+\figVIfourBranches
+
+\begin{mistakes}
+\mistake{Proving \(Γ ⊬ φ\) by failing to find a derivation.}{Exhibit a valuation that makes \(Γ\) true and \(φ\) false; soundness
+then rules out every derivation.}
+\mistake{Thinking a consistent set decides every formula.}{\(\{p_{0}\}\) is consistent and contains neither \(p_{1}\) nor
+\(¬p_{1}\); among the consistent sets, only the maximally consistent
+ones contain \(φ\) or \(¬φ\) for every \(φ\)
+(\xref{ex-VI-4.6}{exercise 4.6}).}
+\mistake{Applying \xref{it-VI-4.7}{Lemma 4.7} (d) or (e) to a set that is merely
+consistent.}{\(\{p_{0} ∨ p_{1}\}\) is consistent and contains neither \(p_{0}\) nor
+\(p_{1}\); the truth-table behaviour needs maximality.}
+\mistake{Reading compactness as ``a finite part of \(Γ\) already implies
+everything \(Γ\) implies''.}{For each single \(φ\) with \(Γ ⊨ φ\), some finite \(Δ ⊆ Γ\) has
+\(Δ ⊨ φ\) (\xref{ex-VI-4.11}{exercise 4.11}), but \(Δ\) depends on
+\(φ\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VI-8}{Section 8} proves the completeness theorem for predicate
+logic with the same plan: extend a consistent set to a maximal one (now
+with ``witnesses'' for \(∃\)), build a model from it, and prove a truth
+lemma. Compactness then has striking consequences, such as non-standard
+models of arithmetic.
+
+The choice in Lindenbaum's lemma becomes Zorn's lemma
+(\xref{sec-IV-10}{Book IV, section 10}) when there are uncountably many
+symbols (\xref{ex-VI-4.14}{exercise 4.14}), and maximally consistent
+sets are the logical form of ultrafilters, Lindenbaum's lemma that of
+the ultrafilter lemma (\xref{it-IV-10.7}{Book IV, Theorem 10.7}).
+
+\xref{sec-VI-10}{Section 10} shows that intuitionistic logic is complete
+for Kripke models instead of valuations, and
+\xref{sec-VI-11}{section 11} that it is complete for Heyting algebras,
+by building one out of formulas (the Lindenbaum--Tarski algebra).
+
+\takeaway{Soundness (\(Γ ⊢ φ\) implies \(Γ ⊨ φ\)) is proved rule by rule;
+completeness (the converse) by extending a consistent set to a maximally
+consistent one, which defines a valuation that makes it true. RAA is
+used exactly to pass from \(Γ ⊬ φ\) to the consistency of
+\(Γ ∪ \{¬φ\}\), and finiteness of derivations gives compactness.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-4.1}{4.1},
+\xref{ex-\bookid-4.5}{4.5}, \xref{ex-\bookid-4.7}{4.7},
+\xref{ex-\bookid-4.12}{4.12}, \xref{ex-\bookid-4.13}{4.13}.
+
+\exercise{4.1}{}{cf. van Dalen, §2.5, ex. 1}{Which of these sets are consistent?
+
+(a) \(\{p_{0} → p_{1}, p_{1} → p_{2}, p_{2} → p_{3}, p_{3} → ¬p_{0}\}\);
+
+(b)
+\(\{p_{0} ∨ p_{1}, ¬p_{0} ∨ p_{1}, p_{0} ∨ ¬p_{1}, ¬p_{0} ∨ ¬p_{1}\}\);
+
+(c) \(\{p_{0}\} ∪ \{p_{n} → p_{n+1}\;{:}\;n ∈ ℕ\}\);
+
+(d) \(\{p_{0}, p_{0} → p_{1}, ¬p_{1}\}\).}
+\exercise{4.2}{}{}{Use soundness to show: \(⊬ p_{0}\); \(⊬ ¬p_{0}\);
+\(⊬ (p_{0} → p_{1}) → (p_{1} → p_{0})\); \(⊬ ¬¬p_{0}\);
+\(p_{0} → p_{1} ⊬ p_{1}\).}
+\exercise{4.3}{}{}{Prove that \(Γ ⊢ φ\) if and only if \(Γ ∪ \{¬φ\}\) is inconsistent.}
+\exercise{4.4}{}{cf. van Dalen, §2.5, ex. 2}{Prove that \(\{φ_{1}, \ldots, φ_{n}\}\) is consistent if and only if
+\(⊬ ¬(φ_{1} ∧ \cdots ∧ φ_{n})\).}
+\exercise{4.5}{}{}{Let \(v\) be a valuation and \(Γ(v) = \{ψ\;{:}\;v(ψ) = 1\}\). Prove that
+\(Γ(v)\) is maximally consistent.}
+\exercise{4.6}{}{cf. van Dalen, §2.5, ex. 6}{Prove that a consistent set \(Γ\) is maximally consistent if and only if
+\(φ ∈ Γ\) or \(¬φ ∈ Γ\) for every formula \(φ\).}
+\exercise{4.7}{}{}{Suppose we add to natural deduction the rule ``from \(φ → ψ\) and
+\(¬φ\), conclude \(¬ψ\)''. Show that the new system is not sound, and
+find a satisfiable set from which it derives \(⊥\).}
+\exercise{4.8}{}{cf. van Dalen, §2.5, ex. 3}{Show that \(p_{1} → p_{2}\) is \emph{independent} of
+\(Γ = \{p_{1} ↔ p_{0} ∧ ¬p_{2}, p_{2} → p_{0}\}\): \(Γ ⊬ p_{1} → p_{2}\)
+and \(Γ ⊬ ¬(p_{1} → p_{2})\).}
+\exercise{4.9}{}{}{Use the completeness theorem to decide which are derivable:
+
+(a) \(¬¬(p_{0} ∨ ¬p_{0})\);
+
+(b) \((p_{0} → p_{1}) ∨ (p_{1} → p_{0})\);
+
+(c) \((p_{0} ∨ p_{1}) → p_{0}\).}
+\exercise{4.10}{◆}{cf. van Dalen, §2.5, ex. 11}{Prove that \(v ↦ Γ(v)\) (\xref{ex-VI-4.5}{exercise 4.5}) is a bijection
+from the set of valuations to the set of maximally consistent sets.}
+\exercise{4.11}{◆}{cf. van Dalen, §2.5, ex. 9}{(a) Prove that if \(Γ ⊨ φ\), then \(Δ ⊨ φ\) for some finite \(Δ ⊆ Γ\).
+
+(b) Let \(φ_{1}\), \(φ_{2}\), \(\ldots\) be formulas such that every
+valuation makes at least one \(φ_{n}\) true. Prove that
+\(⊨ φ_{1} ∨ \cdots ∨ φ_{m}\) for some \(m\).}
+\exercise{4.12}{◆}{}{Call \(Γ\) \emph{complete} if for every \(φ\), \(Γ ⊢ φ\) or \(Γ ⊢ ¬φ\).
+Prove that \(Γ\) is consistent and complete if and only if exactly one
+valuation makes \(Γ\) true.}
+\exercise{4.13}{◆}{}{Let \(G\) be a graph with vertex set \(ℕ\) (a set of edges, each a set
+\(\{m, n\}\) with \(m ≠ n\)). Suppose that for every finite set
+\(F ⊆ ℕ\), the vertices in \(F\) can be coloured with 3 colours so that
+any two vertices of \(F\) joined by an edge get different colours. Prove
+that all of \(ℕ\) can be coloured in this way. Use the proposition
+symbol \(q(n, c) = p\) with index \(3n + c\), for \(n ∈ ℕ\) and
+\(c ∈ \{0, 1, 2\}\).}
+\exercise{4.14}{◆}{}{Prove Lindenbaum's lemma (\xref{it-VI-4.6}{Lemma 4.6}) using Zorn's
+lemma (\xref{sec-IV-10}{Book IV, section 10}) instead of a list of all
+formulas.}
+\exercise{4.15}{★}{}{Let \(≤\) be a partial order on a countable set \(X\). Prove that there
+is a total order \(≤^{\prime}\) on \(X\) that extends it: \(x ≤ y\)
+implies \(x ≤^{\prime} y\). First prove the case of a finite \(X\), then
+use compactness.}
+
+\hinthead
+
+\hint{4.10}{For surjectivity, apply the truth lemma (step 4 of the walkthrough) to a
+maximally consistent \(Γ\), for which \(Γ^{+} = Γ\).}
+\hint{4.11}{For (a), use compactness on \(Γ ∪ \{¬φ\}\). For (b), the set
+\(\{¬φ_{1}, ¬φ_{2}, \ldots\}\) is not satisfiable.}
+\hint{4.12}{If \(Γ\) is complete, then for every proposition symbol \(p\), \(Γ ⊢ p\)
+or \(Γ ⊢ ¬p\); what does that say about the valuations making \(Γ\)
+true?}
+\hint{4.13}{Write down a set of formulas whose satisfying valuations are exactly the
+colourings, and show that each finite subset is satisfiable.}
+\hint{4.14}{Order the consistent sets containing \(Γ\) by inclusion. The union of a
+chain is consistent because derivations are finite.}
+\hint{4.15}{For the finite case, remove a minimal element and use induction. For the
+general case, number the elements \(x_{0}\), \(x_{1}\), \(\ldots\) and
+use proposition symbols \(r(i, j)\) meaning
+``\(x_{i} ≤^{\prime} x_{j}\)''.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  Unique readability: every formula is an atom or \((φ\,□\,ψ)\) for
+  unique \(φ\), \(□\), \(ψ\), but not both
+  (\xref{it-VI-1.6}{Theorem 1.6}).
+\item
+  Every formula is equivalent to one in disjunctive normal form and to
+  one in conjunctive normal form (\xref{it-VI-2.10}{Theorem 2.10}).
+\item
+  A derivation of \(φ ∨ ¬φ\), and of \(¬¬φ → φ\), using RAA
+  (\xref{it-VI-3.5}{Theorem 3.5}).
+\item
+  Soundness: if \(Γ ⊢ φ\), then \(Γ ⊨ φ\)
+  (\xref{it-VI-4.1}{Theorem 4.1}).
+\item
+  Lindenbaum's lemma and the completeness theorem: every consistent set
+  is satisfiable, and \(Γ ⊨ φ\) implies \(Γ ⊢ φ\)
+  (\xref{it-VI-4.6}{Lemma 4.6} and \xref{it-VI-4.9}{Theorem 4.9}).
+\item
+  Compactness, from completeness (\xref{it-VI-4.10}{Corollary 4.10}).
+\end{enumerate}}

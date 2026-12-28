@@ -1,0 +1,84 @@
+\answerhead{sec-\bookid-1}{1}{Sets}
+
+\answer{1.1}{}{\(A ∪ B = \{1, 2, 3, 4, 5\}\); \(A ∩ B = \{3, 4\}\);
+\(A ∖ B = \{1, 2\}\); \(B ∖ A = \{5\}\).}
+\answer{1.2}{}{\(\{{−}3, {−}2, {−}1, 0, 1, 2, 3\}\).}
+\answer{1.3}{}{(a) 2;
+
+(b) 3;
+
+(c) 0;
+
+(d) 1. A set whose only element is the empty set is not empty.}
+\answer{1.4}{}{(a) True.
+
+(b) True.
+
+(c) True, since 1 is an element.
+
+(d) True, since \(\{1\}\) is an element.
+
+(e) False: \(∅\) is a subset of every set, but it is not an element of
+this one.}
+\answer{1.5}{}{\(∅\), \(\{a\}\), \(\{b\}\), \(\{c\}\), \(\{a, b\}\), \(\{a, c\}\),
+\(\{b, c\}\), \(\{a, b, c\}\): 8 subsets.}
+\answer{1.6}{}{\((0, x)\), \((0, y)\), \((0, z)\), \((1, x)\), \((1, y)\), \((1, z)\):
+6 pairs, \(2 × 3\).}
+\answer{1.7}{}{\(| A ∪ B| = | A| + | B| − | A ∩ B|\). Counting \(A\) and then \(B\)
+counts the elements of \(A ∩ B\) twice and every other element of
+\(A ∪ B\) once, so \(A ∩ B\) is subtracted once. Example:
+\(A = \{a, b, c, d\}\), \(B = \{b, d, e, f, g\}\) gives
+\(7 = 4 + 5 − 2\).}
+\answer{1.8}{}{Let \(x ∈ A ∩ B\). Then \(x ∈ A\), so \(x ∈ A ∪ B\). ∎}
+\answer{1.9}{}{\(x ∈ A ∖ (B ∪ C) ⇔ x ∈ A\) and \(x ∉ B ∪ C ⇔ x ∈ A\) and \(x ∉ B\) and
+\(x ∉ C ⇔\) (\(x ∈ A\) and \(x ∉ B\)) and (\(x ∈ A\) and \(x ∉ C\))
+\(⇔ x ∈ (A ∖ B) ∩ (A ∖ C)\). Each step is reversible, so both inclusions
+hold at once. ∎}
+\answer{1.10}{``Cancelling'' \(A\) fails when \(A\) already contains the elements on
+which \(B\) and \(C\) differ, so make \(A\) big.}{False. Take \(A = \{1\}\), \(B = \{1\}\), \(C = ∅\). Then
+\(A ∪ B = A ∪ C = \{1\}\), but \(B ≠ C\).}
+\answer{1.11}{The right side gives two ``or'' statements at once; deciding first
+whether \(x ∈ A\) settles both of them together.}{\emph{\(⊆\):} let \(x ∈ A ∪ (B ∩ C)\). If \(x ∈ A\), then \(x ∈ A ∪ B\)
+and \(x ∈ A ∪ C\). If \(x ∈ B ∩ C\), then \(x ∈ B ⊆ A ∪ B\) and
+\(x ∈ C ⊆ A ∪ C\). Either way \(x ∈ (A ∪ B) ∩ (A ∪ C)\).
+
+\emph{\(⊇\):} let \(x ∈ (A ∪ B) ∩ (A ∪ C)\). If \(x ∈ A\), then
+\(x ∈ A ∪ (B ∩ C)\). If \(x ∉ A\), then \(x ∈ A ∪ B\) forces \(x ∈ B\),
+and \(x ∈ A ∪ C\) forces \(x ∈ C\), so \(x ∈ B ∩ C ⊆ A ∪ (B ∩ C)\). ∎}
+\answer{1.12}{}{\(\{1, 2, 3\}\,Δ\,\{3, 4\} = \{1, 2\} ∪ \{4\} = \{1, 2, 4\}\).
+
+\emph{\(⊆\):} if \(x ∈ A ∖ B\), then \(x ∈ A ⊆ A ∪ B\) and \(x ∉ B\), so
+\(x ∉ A ∩ B\); the case \(x ∈ B ∖ A\) is the same with \(A\) and \(B\)
+swapped.
+
+\emph{\(⊇\):} let \(x ∈ A ∪ B\) with \(x ∉ A ∩ B\). If \(x ∈ A\), then
+\(x ∉ B\) (otherwise \(x ∈ A ∩ B\)), so \(x ∈ A ∖ B\). If \(x ∈ B\),
+then in the same way \(x ∈ B ∖ A\). Either way \(x ∈ A\,Δ\,B\). ∎}
+\answer{1.13}{}{\emph{Only if:} suppose \(A ⊆ B\). Always \(A ∩ B ⊆ A\). Conversely, if
+\(x ∈ A\), then \(x ∈ B\), so \(x ∈ A ∩ B\). Hence \(A ∩ B = A\).
+
+\emph{If:} suppose \(A ∩ B = A\), and let \(x ∈ A\). Then \(x ∈ A ∩ B\),
+so \(x ∈ B\). Hence \(A ⊆ B\). ∎}
+\answer{1.14}{A subset of \(A ∪ B\) may take some elements from \(A\) and some from
+\(B\); such a mixed subset lies in neither \(𝒫(A)\) nor \(𝒫(B)\).
+Intersections allow no mixing.}{\(S ∈ 𝒫(A ∩ B) ⇔ S ⊆ A ∩ B ⇔\) (\(S ⊆ A\) and \(S ⊆ B\))
+\(⇔ S ∈ 𝒫(A) ∩ 𝒫(B)\). The middle step holds because ``every element of
+\(S\) is in \(A\) and in \(B\)'' says the same as ``every element of
+\(S\) is in \(A\), and every element of \(S\) is in \(B\)''. ∎
+
+The second statement is false: with \(A = \{1\}\) and \(B = \{2\}\), the
+set \(\{1, 2\}\) is in \(𝒫(A ∪ B)\), but it is a subset neither of \(A\)
+nor of \(B\). In general only \(𝒫(A) ∪ 𝒫(B) ⊆ 𝒫(A ∪ B)\) holds.}
+\answer{1.15}{The only way to learn about the elements of \(A × B\) is through pairs,
+and to build a pair you need an element of each set. That is exactly
+where ``non-empty'' is used, and why the empty cases escape.}{\emph{If:} when \(A = B\), both sides are \(A × A\). When \(A = ∅\),
+there is no pair with a first coordinate in \(A\), so \(A × B = ∅\), and
+likewise \(B × A = ∅\); the case \(B = ∅\) is the same.
+
+\emph{Only if:} suppose \(A × B = B × A\) and that \(A\) and \(B\) are
+both non-empty; we show \(A = B\). Let \(a ∈ A\), and choose some
+\(b ∈ B\). Then \((a, b) ∈ A × B = B × A\), so \(a ∈ B\). Hence
+\(A ⊆ B\).
+
+In the same way, for \(b ∈ B\) and some \(a ∈ A\), the pair \((a, b)\)
+lies in \(B × A\), so \(b ∈ A\). Hence \(B ⊆ A\), and \(A = B\). ∎}

@@ -1,0 +1,164 @@
+\answerhead{sec-\bookid-12}{12}{Points from open sets: sober spaces and local homeomorphisms}
+
+\answer{12.1}{}{The closed sets are \(S\), \(\{0\}\) and \(∅\), so \(\bar{0} = \{0\}\)
+and \(\bar{1} = S\). Both are irreducible
+(\xref{it-IV-12.2}{Lemma 12.2}), and they are the only non-empty closed
+sets, so they are all the irreducible closed sets, each the closure of
+exactly one point: \(S\) is sober. \(\{1\}\) is not closed, since its
+complement \(\{0\}\) is not open. A point \(p\) of \(𝒪(S)\) has
+\(p(∅) = ∅\) and \(p(S) = 1\), and \(p(\{1\})\) can be 1 or \(∅\); both
+choices are frame maps, since \(𝒪(S)\) is a chain. The first is
+\(ε_{1}\) and the second \(ε_{0}\).}
+\answer{12.2}{}{No open set contains \(u\) and not \(v\), or \(v\) and not \(u\), so
+\(Z\) is not \(T_{0}\). The only non-empty closed set is \(Z\), and it
+is irreducible. \(\bar{u} = \bar{v} = Z\), so \(Z\) is the closure of
+two points: \(Z\) is not sober (as \xref{it-IV-12.4}{Proposition 12.4}
+also shows). A point of \(𝒪(Z)\) must send \(∅\) to \(∅\) and \(Z\) to
+1, so there is exactly one, and \(ε_{u} = ε_{v}\).}
+\answer{12.3}{}{Let \(p\) be a point and \(P = \{U\;{:}\;p(U) = 1\}\).
+
+(a) \(p(X) = 1\).
+
+(b) \(p(U ∩ V) = p(U) ∩ p(V)\).
+
+(c) Frame maps preserve order.
+
+(d) \(p(⋃U_{i}) = ⋃p(U_{i})\), which is 1 only if some \(p(U_{i})\) is
+1. \(p\) is determined by \(P\), since its only values are \(∅\) and 1.
+Conversely, given \(P\) with (a)--(d), put \(p(U) = 1\) iff \(U ∈ P\).
+Then \(p(X) = 1\) by (a); \(U ∩ V ∈ P\) iff \(U ∈ P\) and \(V ∈ P\), by
+(c) and (b); and \(⋃U_{i} ∈ P\) iff some \(U_{i} ∈ P\), by (d) and (c).
+So \(p\) is a frame map, and it gives back \(P\). ∎}
+\answer{12.4}{}{For closed \(F_{1}\), \(F_{2}\), put \(U_{k} = X ∖ F_{k}\). Then
+\(F ⊆ F_{1} ∪ F_{2}\) iff \(U_{1} ∩ U_{2}\) misses \(F\), and
+\(F ⊆ F_{k}\) iff \(U_{k}\) misses \(F\). So ``\(F ⊆ F_{1} ∪ F_{2}\)
+implies \(F ⊆ F_{1}\) or \(F ⊆ F_{2}\)'' says ``if \(U_{1} ∩ U_{2}\)
+misses \(F\), then \(U_{1}\) or \(U_{2}\) misses \(F\)'', whose
+contrapositive is ``if \(U_{1}\) and \(U_{2}\) meet \(F\), so does
+\(U_{1} ∩ U_{2}\)''. As \(F_{k}\) runs over the closed sets, \(U_{k}\)
+runs over the open sets. ∎}
+\answer{12.5}{}{The closed sets are \(X\), \(\{b, c\}\), \(\{c\}\) and \(∅\), so
+\(\bar{a} = X\), \(\bar{b} = \{b, c\}\) and \(\bar{c} = \{c\}\). The
+non-empty closed sets form a chain, so \(F ⊆ F_{1} ∪ F_{2}\) means \(F\)
+is inside the larger of \(F_{1}\), \(F_{2}\): every non-empty closed set
+is irreducible. They are \(X\), \(\{b, c\}\), \(\{c\}\), the closures of
+\(a\), \(b\), \(c\), each of one point. So \(X\) is sober.}
+\answer{12.6}{}{\(i\) is continuous, and for \(e ∈ U\) take \(V = U\): \(i(U) = U\) is
+open and \(i\) is a homeomorphism from \(U\) onto \(U\). A section over
+\(W\) is a continuous \(s\;{:}\;W → U\) with \(s(x) = x\) for all
+\(x ∈ W\); this exists only if \(W ⊆ U\), and then \(s\) is the
+inclusion of \(W\) in \(U\), which is continuous. So \(Γ(W)\) has one
+element if \(W ⊆ U\) and none otherwise. ∎}
+\answer{12.7}{}{For \((x, d) ∈ X × D\), take \(V = X × \{d\}\), open since \(\{d\}\) is
+open. The projection maps \(V\) bijectively onto \(X\); it is
+continuous, and its inverse \(x ↦ (x, d)\) is continuous because both
+components are. A section over \(U\) has the form \(s(x) = (x, g(x))\),
+and it is continuous iff \(g\;{:}\;U → D\) is
+(\xref{it-IV-5.10}{Theorem 5.10}). If \(g\) is continuous,
+\(g^{-1}(\{g(x)\})\) is an open set around \(x\) on which \(g\) is
+constant. Conversely, if \(g\) is constant near each point, then
+\(g^{-1}(A)\) is a union of such open sets for every \(A ⊆ D\), so \(g\)
+is continuous. ∎}
+\answer{12.8}{}{On \(({−}m, m) ∩ ({−}n, n)\) both \(f_{m}\) and \(f_{n}\) are the
+identity, so they agree. The identity of \(ℝ\) restricts to each
+\(f_{n}\) and is continuous, so by the uniqueness in
+\xref{it-IV-12.15}{Corollary 12.15} it is the only continuous function
+that does. It is not bounded. So the \(f_{n}\) are bounded continuous
+functions that agree on overlaps but do not glue to a bounded one. ∎
+
+Boundedness is a property of the whole function, not a local one.}
+\answer{12.9}{}{For \(t ∈ (n − 1/2, n)\), \(θ = 2π(n − t)\) lies in \((0, π)\), so
+\(p(t) =\) (cos \(θ\), \({−}\operatorname{sin}θ\)) has \(y < 0\), and
+$\arccos(\cos 2\pi t)=\arccos(\cos\theta)=\theta$, which gives
+\(n − θ/(2π) = t\). Conversely, if \(y < 0\) and
+$\theta=\arccos x\in(0,\pi)$, then \(p(n − θ/(2π)) =\) (cos \(θ\),
+\({−}\operatorname{sin}θ\)) \(= (x, {−}\sqrt{1 − x^{2}}) = (x, y)\).
+Both maps are continuous, so \(p\) is a homeomorphism from
+\((n − 1/2, n)\) onto the lower half-circle.
+
+In the same way, the inverse on the right half-circle is
+$(x,y)\mapsto n+\arcsin(y)/(2\pi)$, with values in
+\((n − 1/4, n + 1/4)\), and on the left half-circle it is
+$(x,y)\mapsto n+1/2-\arcsin(y)/(2\pi)$, with values in
+\((n + 1/4, n + 3/4)\).}
+\answer{12.10}{The two neighbourhoods do not fit together, so cut the first down to the
+part that lands in the second.}{Let \(p\;{:}\;E → X\) and \(q\;{:}\;X → Y\) be local homeomorphisms and
+\(e ∈ E\). Choose \(V ∋ e\) with \(p(V)\) open and \(p\) restricted to
+\(V\) a homeomorphism onto \(p(V)\), and \(W ∋ p(e)\) with \(q(W)\) open
+and \(q\) restricted to \(W\) a homeomorphism onto \(q(W)\). Put
+\(V^{\prime} = V ∩ p^{-1}(W)\), an open set containing \(e\). Then
+\(p(V^{\prime}) = p(V) ∩ W\) is open, and \(p\) maps \(V^{\prime}\)
+homeomorphically onto it.
+
+Next, \(p(V) ∩ W\) is open in \(W\), so \(q\) maps it homeomorphically
+onto \(q(p(V) ∩ W)\), which is open in \(q(W)\), hence in \(Y\)
+(\xref{it-IV-3.3}{Lemma 3.3}). So \(q ∘ p\) maps \(V^{\prime}\)
+homeomorphically onto the open set \(q(p(V^{\prime}))\). ∎}
+\answer{12.11}{In this space every non-empty open set is ``almost everything'', so
+declare all of them true.}{Each \(X ∖ \{x\}\) is open, so \(\{x\}\) is closed and \(X\) is
+\(T_{1}\); in particular \(\bar{x} = \{x\}\). The closed sets are \(X\)
+and the finite sets. If \(X ⊆ F_{1} ∪ F_{2}\) with \(F_{1}\), \(F_{2}\)
+closed and both different from \(X\), then \(X\) is a union of two
+finite sets, which is impossible. So \(X\) is irreducible.
+
+It is not the closure of a point, as \(\bar{x} = \{x\} ≠ X\). So \(X\)
+is not sober. For \(p\): \(p(X) = 1\); if \(U\), \(V\) are non-empty
+open sets, their complements are finite, so the complement of \(U ∩ V\)
+is finite and \(U ∩ V ≠ ∅\), which gives \(p(U ∩ V) = p(U) ∩ p(V)\); and
+a union is non-empty iff some member is, so \(p\) preserves all joins.
+
+\(p\) is not \(ε_{x}\), because \(X ∖ \{x\}\) is a non-empty open set
+not containing \(x\): \(p(X ∖ \{x\}) = 1\) but \(ε_{x}(X ∖ \{x\}) = ∅\).
+∎
+
+Its closed set \(F_{p}\) is \(X\), the ``missing generic point''.}
+\answer{12.12}{A candidate generic point must lie in \(F\) with closure all of \(F\),
+and with finitely many points the closures of the points of \(F\) cover
+\(F\).}{Let \(F\) be an irreducible closed set in a finite \(T_{0}\) space.
+\(F\) is the union of the finitely many closed sets \(\bar{x}\),
+\(x ∈ F\). Irreducibility extends to finite unions by induction
+(\(F ⊆ F_{1} ∪ (F_{2} ∪ \cdots ∪ F_{n})\) gives \(F ⊆ F_{1}\) or
+\(F ⊆ F_{2} ∪ \cdots ∪ F_{n}\)), so \(F ⊆ \bar{x}\) for some \(x ∈ F\).
+As \(\bar{x} ⊆ F\), \(F = \bar{x}\). If also \(F = \bar{y}\), then
+\(x ≤ y\) and \(y ≤ x\), so \(x = y\) because the space is \(T_{0}\)
+(\xref{it-IV-11.11}{Proposition 11.11}). ∎}
+\answer{12.13}{A section would be a continuous choice of angle; going once around the
+circle, the angle must come back to its start, while continuity forces
+it to grow by 1.}{Suppose \(s\;{:}\;S^{1} → ℝ\) is continuous with \(p(s(z)) = z\). For
+\(t ∈ ℝ\) put \(h(t) = s(p(t)) − t\). Then \(p(s(p(t))) = p(t)\), and
+\(p(a) = p(b)\) iff \(a − b ∈ ℤ\), so \(h(t) ∈ ℤ\). \(h\) is continuous
+and \(ℝ\) is connected (\xref{it-IV-8.9}{Theorem 8.9}), so \(h(ℝ)\) is a
+connected subset of \(ℝ\) (\xref{it-IV-8.6}{Theorem 8.6}), hence an
+interval (\xref{it-IV-8.9}{Theorem 8.9}). An interval contained in \(ℤ\)
+has only one point, so \(h\) is constant, say \(h = k\). But
+\(p(0) = p(1)\), so \(s(p(0)) = s(p(1))\), that is \(0 + k = 1 + k\), a
+contradiction. ∎}
+\answer{12.14}{Pointwise there are two choices; the agreement sets of
+\xref{it-IV-12.11}{Proposition 12.11} are open, so connectedness forbids
+switching between them.}{For \(x > 0\), take \(V = (0, ∞)\): \(q\) maps it bijectively onto
+\((0, ∞)\), with continuous inverse \(y ↦ \sqrt{y}\). For \(x < 0\),
+take \(V = ({−}∞, 0)\), with inverse \(y ↦ {−}\sqrt{y}\). So \(q\) is a
+local homeomorphism. It is not injective \((q(1) = q({−}1))\), so it is
+not a homeomorphism. Both \(√\) and \({−}√\) are sections over
+\((0, ∞)\).
+
+If \(s\) is any section, \(s(y)^{2} = y\), so \(s(y) = \sqrt{y}\) or
+\(s(y) = {−}\sqrt{y}\) for each \(y\). By
+\xref{it-IV-12.11}{Proposition 12.11},
+\(A = \{y\;{:}\;s(y) = \sqrt{y}\}\) and
+\(B = \{y\;{:}\;s(y) = {−}\sqrt{y}\}\) are open; they are disjoint and
+cover \((0, ∞)\). Since \((0, ∞)\) is connected
+(\xref{it-IV-8.9}{Theorem 8.9}), \(A\) and \(B\) cannot form a
+separation (\xref{it-IV-8.1}{Definition 8.1}), so one of them is empty,
+and \(s = √\) or \(s = {−}√\). ∎}
+\answer{12.15}{The value \(f(x)\) is a point of \(Y\), and a point of a sober space is
+the same as a point of its frame; \(φ\) followed by ``is \(x\) in it?''
+is such a point.}{Let \(φ\;{:}\;𝒪(Y) → 𝒪(X)\) be a frame map and \(x ∈ X\). The composite
+\(p_{x} = ε_{x} ∘ φ\), with \(p_{x}(V) = 1\) iff \(x ∈ φ(V)\), is a
+frame map \(𝒪(Y) → 𝒪(1)\), since composites of frame maps are frame
+maps. \(Y\) is sober, so by \xref{it-IV-12.7}{Corollary 12.7} there is
+exactly one \(y ∈ Y\) with \(ε_{y} = p_{x}\); put \(f(x) = y\).
+
+Then, for every open \(V ⊆ Y\), \(f(x) ∈ V\) iff \(ε_{y}(V) = 1\) iff
+\(p_{x}(V) = 1\) iff \(x ∈ φ(V)\). So \(f^{-1}(V) = φ(V)\), which is
+open: \(f\) is continuous and \(f^{-1} = φ\). ∎}

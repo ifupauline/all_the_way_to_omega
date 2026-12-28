@@ -1,0 +1,190 @@
+\answerhead{sec-\bookid-11}{11}{Heyting algebras and algebraic semantics}
+
+\answer{11.1}{}{Rows \(a = 0\), \(\tfrac12\), 1 and columns \(b = 0\), \(\tfrac12\), 1.
+Row 0: 1, 1, 1. Row \(\tfrac12\): 0, 1, 1. Row 1: 0, \(\tfrac12\), 1. So
+\(¬0 = 1\), \(¬\tfrac12 = 0\) and \(¬1 = 0\). Then
+\(¬¬\tfrac12 = ¬0 = 1 ≠ \tfrac12\), and
+\(\tfrac12 ∨ ¬\tfrac12 = \operatorname{max}(\tfrac12, 0) = \tfrac12 ≠ 1\).
+\(C\) is Up\((K)\) for the two-node chain
+(\xref{ex-VI-11.4}{exercise 11.4}), and also \(𝒪(S)\) for the Sierpiński
+space of Book IV.}
+\answer{11.2}{}{For every \(c\), \(c ∧ ⊥ ≤ ⊥\), so \(c ≤ ¬⊥\); hence \(¬⊥ = ⊤\).
+\(c ≤ ¬⊤\) iff \(c ∧ ⊤ ≤ ⊥\) iff \(c ≤ ⊥\), so \(¬⊤ = ⊥\). \(a ⇒ a = ⊤\)
+by \xref{it-VI-11.2}{Proposition 11.2} (c). \(c ≤ ⊤ ⇒ a\) iff
+\(c ∧ ⊤ ≤ a\) iff \(c ≤ a\), so \(⊤ ⇒ a = a\). Finally, by
+\xref{it-VI-11.2}{Proposition 11.2} (f) and (d) (applied to \(¬a\)),
+\(¬(a ∨ ¬a) = ¬a ∧ ¬¬a = ⊥\), so \(¬¬(a ∨ ¬a) = ¬⊥ = ⊤\). ∎
+
+The last identity is \xref{it-VI-9.4}{Proposition 9.4} (d) in algebraic
+form.}
+\answer{11.3}{}{For every \(d\): \(d ≤ (a ∨ b) ⇒ c\) iff \(d ∧ (a ∨ b) ≤ c\) iff
+\((d ∧ a) ∨ (d ∧ b) ≤ c\) (\xref{it-VI-11.2}{Proposition 11.2} (e)) iff
+\(d ∧ a ≤ c\) and \(d ∧ b ≤ c\) iff \(d ≤ a ⇒ c\) and \(d ≤ b ⇒ c\) iff
+\(d ≤ (a ⇒ c) ∧ (b ⇒ c)\).
+
+Similarly, \(d ≤ a ⇒ (b ∧ c)\) iff \(d ∧ a ≤ b ∧ c\) iff \(d ∧ a ≤ b\)
+and \(d ∧ a ≤ c\) iff \(d ≤ (a ⇒ b) ∧ (a ⇒ c)\).
+
+Elements with the same elements below them are equal. ∎
+
+With \(c = ⊥\) the first identity is \xref{it-VI-11.2}{Proposition 11.2}
+(f).}
+\answer{11.4}{}{(a) \(∅ ⊆ \{k_{1}\} ⊆ K\): a three-element chain, the chain \(C\) of
+\xref{ex-VI-11.1}{exercise 11.1}. Not Boolean: \(¬\{k_{1}\} = ∅\), so
+\(\{k_{1}\} ∨ ¬\{k_{1}\} ≠ K\).
+
+(b) Every subset is an up-set: \(∅\), \(\{x\}\), \(\{y\}\),
+\(\{x, y\}\), the power set, which is Boolean.
+
+(c) \(∅\), \(\{k_{1}\}\), \(\{k_{2}\}\), \(\{k_{1}, k_{2}\}\), \(K\):
+five elements, with \(\{k_{1}\}\) and \(\{k_{2}\}\) incomparable. Not
+Boolean: \(¬\{k_{1}\} = \{k_{2}\}\), and
+\(\{k_{1}\} ∨ ¬\{k_{1}\} = \{k_{1}, k_{2}\} ≠ K\).}
+\answer{11.5}{}{\(⟦p⟧ = \{k_{1}\}\). \(⟦¬p⟧ =\) \{\(k\) : no \(l ≥ k\) lies in
+\(\{k_{1}\}\)\} \(= ∅\). \(⟦¬¬p⟧ = ¬∅ = K\). \(⟦p ∨ ¬p⟧ = \{k_{1}\}\).
+\(⟦¬¬p → p⟧ = K ⇒ \{k_{1}\} =\) \{\(k\) : every \(l ≥ k\) lies in
+\(\{k_{1}\}\)\} \(= \{k_{1}\}\). These are exactly the nodes found in
+\xref{ex-VI-10.1}{exercise 10.1}: \(k_{0}\) forces \(¬¬p\), but none of
+\(p\), \(¬p\), \(p ∨ ¬p\) and \(¬¬p → p\).}
+\answer{11.6}{}{\(v(¬p) = (({−}∞, 0])^{∘} = ({−}∞, 0)\).
+\(v(¬¬p) = ([0, ∞))^{∘} = (0, ∞)\). \(v(¬p ∨ ¬¬p) = ℝ ∖ \{0\}\).
+\(v(p ∧ q) = ∅\), so \(v(¬(p ∧ q)) = ℝ\). \(v(¬q) = (0, ∞)\), so
+\(v(¬p ∨ ¬q) = ℝ ∖ \{0\}\), and
+\(v(¬(p ∧ q) → (¬p ∨ ¬q)) = ℝ ⇒ (ℝ ∖ \{0\}) = ℝ ∖ \{0\}\). Neither
+formula has value \(ℝ\), so by \xref{it-VI-11.8}{Theorem 11.8} neither
+is intuitionistically derivable. ∎}
+\answer{11.7}{}{\(¬a ≤ a ⇒ b\), because \(¬a ∧ a = ⊥ ≤ b\); and \(b ≤ a ⇒ b\) by
+\xref{it-VI-11.2}{Proposition 11.2} (b). So \(¬a ∨ b ≤ a ⇒ b\). In
+\(𝒪(ℝ)\) take \(a = b = (0, ∞)\): \(a ⇒ a = ℝ\), but
+\(¬a ∨ a = ({−}∞, 0) ∪ (0, ∞)\). ∎}
+\answer{11.8}{}{We have \(Γ ⊢_{i} φ^{\prime} → φ\) and \(Γ ⊢_{i} ψ → ψ^{\prime}\).
+Assume \(φ → ψ\) (1) and \(φ^{\prime}\) (2). From \(Γ\) and 2,
+\({→}\mathrm{E}\) gives \(φ\); with 1, \(ψ\); with \(Γ\),
+\(ψ^{\prime}\). By \({→}\mathrm{I}\), cancelling 2,
+\(φ^{\prime} → ψ^{\prime}\). So \(Γ\),
+\(φ → ψ ⊢_{i} φ^{\prime} → ψ^{\prime}\). The other direction is the same
+with the primes exchanged. ∎}
+\answer{11.9}{}{2 is the power set of a one-point set, hence Boolean
+(\xref{it-VI-11.5}{Proposition 11.5} (c)). Its meet and join are min and
+max; \(⊥ ⇒ x = ⊤\), \(⊤ ⇒ ⊥ = ⊥\) and \(⊤ ⇒ ⊤ = ⊤\); \(¬⊥ = ⊤\) and
+\(¬⊤ = ⊥\). These are the truth tables of \(∧\), \(∨\), \(→\), \(¬\). So
+a valuation in 2 is a valuation of \xref{sec-VI-2}{section 2}, \(v(φ)\)
+is the truth value of \(φ\), and \(φ\) is valid in 2 iff it is true
+under every valuation, that is iff it is a tautology.
+
+If \(φ\) is valid in every Heyting algebra, it is valid in 2, hence a
+tautology. But \(p ∨ ¬p\) is valid in 2 (2 is Boolean) and not
+intuitionistically derivable (\xref{it-VI-10.8}{Proposition 10.8}), so
+validity in 2 is not enough. ∎}
+\answer{11.10}{\(a ⇒ b\) must be the largest \(c\) with \(c ∧ a ≤ b\), so take the join
+of all candidates and check, with distributivity, that it is still a
+candidate (as in \xref{ex-IV-11.14}{Book IV, exercise 11.14} for
+frames).}{The meet of all elements of \(L\) is a least element \(⊥\), and their
+join is a greatest element \(⊤\) (\(L\) is finite and not empty). By
+induction on \(n\),
+\(a ∧ (c_{1} ∨ \cdots ∨ c_{n}) = (a ∧ c_{1}) ∨ \cdots ∨ (a ∧ c_{n})\):
+the case \(n = 2\) is the hypothesis, and
+\(a ∧ ((c_{1} ∨ \cdots ∨ c_{n}) ∨ c_{n+1}) = (a ∧ (c_{1} ∨ \cdots ∨ c_{n})) ∨ (a ∧ c_{n+1})\).
+
+Now fix \(a\), \(b\), and let \(h\) be the join of the finite set
+\(S = \{c\;{:}\;c ∧ a ≤ b\}\), which contains \(⊥\). If \(c ∧ a ≤ b\),
+then \(c ∈ S\), so \(c ≤ h\). Conversely, if \(c ≤ h\), then
+\(c ∧ a ≤ h ∧ a\), which by the extended law is the join of the elements
+\(c^{\prime} ∧ a\) with \(c^{\prime} ∈ S\); each is \(≤ b\), so the join
+is \(≤ b\). Hence \(c ∧ a ≤ b\) iff \(c ≤ h\), and \(L\) is a Heyting
+algebra with \(a ⇒ b = h\).
+
+Conversely, every Heyting algebra is distributive
+(\xref{it-VI-11.2}{Proposition 11.2} (e)). ∎
+
+For example, every finite chain is distributive (both sides of the law
+are computed with min and max), so it is a Heyting algebra; there
+\(a ⇒ b = ⊤\) if \(a ≤ b\) and \(a ⇒ b = b\) otherwise. The five-element
+lattice with \(⊥\), \(⊤\) and three incomparable elements between them
+is not distributive, so it is not a Heyting algebra.}
+\answer{11.11}{Only the first distributive law is available, so expand with it and
+absorb.}{By \xref{it-VI-11.2}{Proposition 11.2} (e),
+\((a ∨ b) ∧ (a ∨ c) = ((a ∨ b) ∧ a) ∨ ((a ∨ b) ∧ c) = a ∨ ((a ∧ c) ∨ (b ∧ c))\),
+using \((a ∨ b) ∧ a = a\) and distributing again. Since \(a ∧ c ≤ a\),
+this is \(a ∨ (b ∧ c)\). ∎
+
+The infinite version \(a ∨ ⋀_{i}b_{i} = ⋀_{i}(a ∨ b_{i})\) needs more
+and fails in \(𝒪(ℝ)\) (\xref{ex-IV-11.9}{Book IV, exercise 11.9}).}
+\answer{11.12}{The inequality that needs proof has a join on the left of \(≤\) after
+transposing, and a join is \(≤\) something iff each of its members is.}{For each \(i\), \(a ∧ b_{i} ≤ a ∧ ⋁_{j}b_{j}\), so
+\(⋁_{i}(a ∧ b_{i}) ≤ a ∧ ⋁_{i}b_{i}\). Conversely, let
+\(d = ⋁_{i}(a ∧ b_{i})\). For each \(i\), \(b_{i} ∧ a ≤ d\), so
+\(b_{i} ≤ a ⇒ d\). Hence \(⋁_{i}b_{i} ≤ a ⇒ d\), that is
+\((⋁_{i}b_{i}) ∧ a ≤ d\). So the two sides are equal, and \(H\), which
+has all joins, binary meets and \(⊤\), is a frame. ∎
+
+This is the general fact that left adjoints preserve joins (colimits;
+\xref{it-V-17.1}{Book V, Theorem 17.1}). Together with
+\xref{ex-IV-11.14}{Book IV, exercise 11.14}, it shows that complete
+Heyting algebras and frames are the same.}
+\answer{11.13}{A regular open set is one without ``cracks'': removing a single point
+from an open interval creates a crack, and \(¬¬\) fills it.}{\(¬(0, 1) = (({−}∞, 0] ∪ [1, ∞))^{∘} = ({−}∞, 0) ∪ (1, ∞)\), and
+\(¬¬(0, 1) =\) (\([0, 1]\))° \(= (0, 1)\); so \((0, 1)\) is regular, and
+likewise \((1, 2)\).
+
+For \(U\): \(ℝ ∖ U = ({−}∞, 0] ∪ \{1\} ∪ [2, ∞)\), whose interior is
+\(¬U = ({−}∞, 0) ∪ (2, ∞)\); then \(¬¬U =\) (\([0, 2]\))°
+\(= (0, 2) ≠ U\) (\xref{ex-IV-11.2}{Book IV, exercise 11.2}). So \(U\)
+is not regular, and \((0, 1) ⊔ (1, 2) = ¬¬U = (0, 2)\).
+
+The negation of \((0, 1)\) in \(\operatorname{Reg}(𝒪(ℝ))\) is its
+negation in \(𝒪(ℝ)\), \(({−}∞, 0) ∪ (1, ∞)\).
+
+Finally \((0, 1) ⊔ ¬(0, 1) = ¬¬(ℝ ∖ \{0, 1\}) = ℝ\), since
+\(¬(ℝ ∖ \{0, 1\}) = \{0, 1\}^{∘} = ∅\). So excluded middle holds in
+\(\operatorname{Reg}(𝒪(ℝ))\), as it must in a Boolean algebra: the join
+``fills in'' the missing points 0 and 1.}
+\answer{11.14}{The clause for \(⇒\) quantifies over nodes above \(k\), and \(f^{-1}\)
+can only compare them with nodes above \(f(k)\) if every such node is
+hit from above \(k\).}{(a) If \(k ∈ f^{-1}(U)\) and \(k ≤ l\), then \(f(k) ≤ f(l)\), so
+\(f(l) ∈ U\); hence \(f^{-1}(U)\) is an up-set. Preimages commute with
+all unions and intersections (Book I).
+
+(b) \emph{\(⊆\):} let \(k ∈ f^{-1}(U ⇒ V)\), \(l ≥ k\) and
+\(l ∈ f^{-1}(U)\). Then \(f(l) ≥ f(k)\) and \(f(l) ∈ U\), so
+\(f(l) ∈ V\), that is \(l ∈ f^{-1}(V)\). So
+\(k ∈ f^{-1}(U) ⇒ f^{-1}(V)\). \emph{\(⊇\):} let
+\(k ∈ f^{-1}(U) ⇒ f^{-1}(V)\) and let \(l^{\prime} ≥ f(k)\) with
+\(l^{\prime} ∈ U\). By the lifting property there is \(l ≥ k\) with
+\(f(l) = l^{\prime}\). Then \(l ∈ f^{-1}(U)\), so \(l ∈ f^{-1}(V)\),
+that is \(l^{\prime} ∈ V\). So \(f(k) ∈ U ⇒ V\).
+
+(c) Let \(K = \{k_{0}\}\) have one node, \(K^{\prime}\) be the chain
+\(k_{0}^{\prime} ≤ k_{1}^{\prime}\), and \(f(k_{0}) = k_{0}^{\prime}\).
+Take \(U = \{k_{1}^{\prime}\}\). Then \(¬U = ∅\) in Up\((K^{\prime})\),
+so \(f^{-1}(¬U) = ∅\); but \(f^{-1}(U) = ∅\) and \(¬∅ = K\) in
+Up\((K)\). The lifting property fails: \(f(k_{0}) ≤ k_{1}^{\prime}\),
+but nothing above \(k_{0}\) maps to \(k_{1}^{\prime}\). ∎
+
+The inclusion of an up-set \(U ⊆ K\) has the lifting property, so (b)
+contains \xref{it-VI-10.9}{Lemma 10.9} for propositional formulas, by
+\xref{it-VI-11.7}{Theorem 11.7}.}
+\answer{11.15}{A classical derivation is sound in Boolean algebras only, so we need a
+Boolean algebra built from \(L\) in which the value of \(φ\) is
+\(¬¬[φ]\); \xref{it-VI-11.13}{Proposition 11.13} supplies exactly that,
+and the fact that \(r\) preserves every connective (with \(⊔\) for
+\(∨\)) is what makes the induction work.}{Let \(L = L(∅)\) and \(B = \operatorname{Reg}(L)\), a Boolean algebra by
+\xref{it-VI-11.13}{Proposition 11.13} (b). Let \(w\) be the valuation in
+\(B\) with \(w(p) = ¬¬[p] = r([p])\), where \(r\) is the map of
+\xref{it-VI-11.13}{Proposition 11.13} (c).
+
+\emph{Claim:} \(w(ψ) = r([ψ])\) for every formula \(ψ\). By induction:
+for atoms this is the definition; \(w(⊥) = ⊥ = r([⊥])\); and for the
+connectives, \xref{it-VI-11.12}{Theorem 11.12} (a) gives
+\([ψ ∧ χ] = [ψ] ∧ [χ]\) and so on, and \(r\) preserves \(∧\) and \(⇒\)
+and turns \(∨\) into \(⊔\), the join of \(B\)
+(\xref{it-VI-11.13}{Proposition 11.13} (c)). For example,
+\(w(ψ ∨ χ) = w(ψ) ⊔ w(χ) = r([ψ]) ⊔ r([χ]) = r([ψ] ∨ [χ]) = r([ψ ∨ χ])\).
+
+Now suppose \(⊢ φ\). By \xref{it-VI-11.8}{Theorem 11.8} for the Boolean
+algebra \(B\), \(w(φ) = ⊤\). So \(¬¬[φ] = ⊤\) in \(L\). By
+\xref{it-VI-11.12}{Theorem 11.12} (a),
+\(¬¬[φ] = [φ → ⊥] ⇒ [⊥] = [¬¬φ]\), so \([¬¬φ] = ⊤\), and \(⊢_{i} ¬¬φ\)
+by \xref{it-VI-11.12}{Theorem 11.12} (c). ∎
+
+The converse was shown after \xref{it-VI-9.7}{Theorem 9.7}.}

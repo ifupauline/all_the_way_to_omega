@@ -1,0 +1,27 @@
+% Section II.12
+\newcommand{\figIItwelveSlices}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[draw=none,fill=ac!12] (0,0) rectangle (1.7,2.1); \draw[draw=none,fill=bg] (1.7,0) rectangle (6.8,2.1);
+\draw[gr,line width=.7pt,rounded corners=3pt] (0,0) rectangle (6.8,2.1); \foreach \x in {1.7,3.4,5.1} \draw[gr,line width=.7pt] (\x,0) -- (\x,2.1);
+\foreach \x in {.85,2.55,4.25,5.95} \foreach \y in {.4,1.05,1.7} \node[pt] at (\x,\y) {};
+\node[hot] at (.85,1.7) {}; \node[font=\small,right] at (.87,1.7) {$e$}; \node[font=\small,right] at (2.57,1.7) {$a$}; \node[font=\small,right] at (4.27,1.7) {$b$}; \node[font=\small,right] at (5.97,1.7) {$c$};
+\foreach \x/\l in {.85/H,2.55/Ha,4.25/Hb,5.95/Hc} \node[anchor=base] at (\x,-.5) {$\l$}; \node at (-.4,1.05) {$G$};
+\end{tikzpicture}}{\lab{Equal slices.} The cosets of $H$ cut $G$ into slices, and every slice has as many elements as $H$. Here $12 = 3 \cdot 4$.}}
+
+\newcommand{\figIItwelveShift}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.05 and 1.45); \draw[blob] (4.4,0) ellipse (1.05 and 1.45); \node at (0,1.8) {$H$}; \node at (4.4,1.8) {$Ha$};
+\foreach \y/\l/\m in {.8/e/a,0/{h_1}/{h_1a},-.8/{h_2}/{h_2a}} {\node[pt] (p) at (.1,\y) {}; \node[pt] (q) at (4.1,\y) {}; \node[left] at (.05,\y) {$\l$}; \node[right] at (4.15,\y) {$\m$}; \draw[act,shorten <=2pt,shorten >=2pt] (p) -- (q);}
+\node[font=\small] at (2.25,1.15) {times $a$};
+\end{tikzpicture}}{\lab{One slice is a copy of the other.} Multiplying by $a$ on the right moves $H$ onto $Ha$. No two elements land on the same place, because $a$ can be cancelled.}}
+
+\newcommand{\figIItwelveSquare}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \k in {0,...,3} \draw[blob,rounded corners=5pt] (2.55*\k-.55,-1) rectangle (2.55*\k+1.65,.62);
+\draw[blob,rounded corners=5pt] (2,-3.6) rectangle (4.2,-1.98);
+\IIsq{0}{0}{E}{e}\IIsq{1.1}{0}{S}{s}\IIsq{2.55}{0}{R}{r}\IIsq{3.65}{0}{RRRS}{r^3s}\IIsq{5.1}{0}{RR}{r^2}\IIsq{6.2}{0}{RRS}{r^2s}\IIsq{7.65}{0}{RRR}{r^3}\IIsq{8.75}{0}{RS}{rs}
+\IIsq{2.55}{-2.6}{R}{r}\IIsq{3.65}{-2.6}{RS}{rs}
+\foreach \k/\a in {0/H,1/Hr,2/Hr^2,3/Hr^3} \node[font=\small,anchor=base] at (2.55*\k+.55,-1.4) {$\a$}; \node[font=\small,anchor=base] at (3.1,-4) {$rH$};
+\node[font=\small,anchor=east,align=right] at (-.75,-.2) {right\\cosets}; \node[font=\small,anchor=east,align=right] at (1.8,-2.8) {a left\\coset};
+\end{tikzpicture}}{\lab{Four pieces of two.} Above, the right cosets of $H = \{e, s\}$. Below, one left coset: there $r$ is together with $rs$, and not with $r^3s$.}}
+
+\newcommand{\figIItwelveCode}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\a/\b/\t in {0/000/111/C,2.3/100/011/{C+100},4.6/010/101/{C+010},6.9/001/110/{C+001}} {\draw[blob,rounded corners=5pt] (\x-.8,-.95) rectangle (\x+.8,.75); \node[text=ac,font=\bfseries] at (\x,.35) {\a}; \node at (\x,-.5) {\b}; \node[font=\small,anchor=base] at (\x,-1.4) {$\t$};}
+\end{tikzpicture}}{\lab{A table of coset leaders.} The code $C = \{000, 111\}$ sends each digit three times. Each box is a coset, with its leader on top. The word $110$ lies in the last box, so it is decoded as $110 + 001 = 111$.}}

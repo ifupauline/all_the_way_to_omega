@@ -1,0 +1,478 @@
+\gdef\seclabel{Core}\sectionpage{23}{Theories, models in toposes and geometric logic}{after Mac Lane and Moerdijk, §X.1--3\par\lab{You need} \xref{sec-VIII-9}{Sections 9} (images and quantifiers),
+\xref{sec-VIII-14}{14} (forcing over sheaves), \xref{sec-VIII-21}{21}
+(open morphisms) and \xref{sec-VIII-22}{22} (Barr's theorem);
+\xref{sec-VII-29}{Book VII, section 29} (geometric logic);
+\xref{sec-VI-7}{Book VI, sections 7} and \xref{sec-VI-8}{8} (natural
+deduction, compactness)}
+
+\head{The question}
+
+\xref{sec-VII-29}{Book VII, section 29}, introduced models of
+many-sorted theories in a topos and proved that inverse images preserve
+geometric truth. This section adds what is needed to build classifying
+toposes: homomorphisms, a precise treatment of variables, a proof
+system, and the role of open morphisms.
+
+\head{The idea}
+
+A theory is a list of axioms. A model may live in any topos, and its
+sorts are objects, not sets. Geometric formulas are the ones built from
+finite limits \((=, ∧ , ⊤)\) and images and unions \((∃, ∨ , ⊥)\). Every
+inverse image preserves these. So a model of a geometric theory can be
+moved along every geometric morphism, and this makes ``the models of
+\(T\) in \(ℰ\)'' depend functorially on \(ℰ\).
+\xref{sec-VIII-24}{Section 24} represents this functor.
+
+\figVIIItwentythreeMove
+
+\head{Languages, contexts, interpretations}
+
+\nexttarget{it-\bookid-23.1}\statement{Definition 23.1}{Language, context, interpretation}{Mac Lane and Moerdijk, §X.1--2}{A \emph{language} \(L\) has sorts \(X\), \(Y\), \(\ldots\), relation
+symbols \(R ⊆ X_{1} × \cdots × X_{n}\) and function symbols
+\(g\;{:}\;X_{1} × \cdots × X_{n} → Y\). A constant is a function symbol
+with \(n = 0\). Terms and formulas are built as usual, with \(=\),
+\(⊤\), \(⊥\), \(∧\), \(∨\), \(⇒\), \(¬\), \(∀\) and \(∃\).
+
+A \emph{context} is a finite list \(x = (x_{1}, \ldots, x_{n})\) of
+distinct variables with their sorts. It may be empty. A formula is
+\emph{in context \(x\)} if all its free variables occur in \(x\).}
+
+An \emph{interpretation} \(M\) of \(L\) in a topos \(ℰ\) assigns
+
+\begin{itemize}
+\tightlist
+\item
+  to each sort \(X\) an object \(M(X)\), possibly 0, and to a context
+  \(x\) the product \(M(x) = M(X_{1}) × \cdots × M(X_{n})\), with
+  \(M(x) = 1\) for the empty context;
+\item
+  to each relation symbol a subobject \(M(R)\) of the product of its
+  sorts;
+\item
+  to each function symbol an arrow \(M(g)\) from the product of its
+  sorts to \(M(Y)\).
+\end{itemize}
+
+A term \(t\) in context \(x\) is interpreted by an arrow
+\(M(t)\;{:}\;M(x) → M(Y)\). A formula \(φ\) in context \(x\) is
+interpreted by a subobject \(M(φ)\) of \(M(x)\):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(M(t = s)\) is the equaliser of \(M(t)\) and \(M(s)\), and
+  \(M(R(t))\) is the pullback of \(M(R)\) along \(M(t)\);
+\item
+  \(⊤\), \(⊥\), \(∧\), \(∨\), \(⇒\) and \(¬\) are the operations of the
+  Heyting algebra \(\operatorname{Sub}(M(x))\);
+\item
+  \(M(∃y\,φ) = ∃_{π}(M(φ))\) and \(M(∀y\,φ) = ∀_{π}(M(φ))\), for the
+  projection \(π\;{:}\;M(x) × M(Y) → M(x)\).
+\end{itemize}
+
+(Mac Lane and Moerdijk write \(\{x \mid φ(x)\}\) with the exponent \(M\)
+for our \(M(φ)\).)
+
+\figVIIItwentythreeQuant
+
+\head{Why the context is written down}
+
+The interpretation depends on the context. Adding a variable \(y\)
+replaces \(M(φ)\) by \(π^{-1}(M(φ))\). If \(M(Y) = 0\) this loses all
+information (\xref{ex-VIII-23.7}{exercise 23.7}).
+
+Contexts look pedantic but they are necessary. In \(\mathbf{Set}\) we
+are used to non-empty domains, and then an unused variable is harmless.
+In a topos a sort may be empty, or empty over a part of the space.
+
+\figVIIItwentythreeEmpty
+
+We write \(φ ⊢_{x} ψ\) for ``\(φ\) implies \(ψ\), in context \(x\)''.
+The sequent \(⊤ ⊢ ∃y\,(y = y)\) is provable in a context that contains a
+variable of that sort, and without axioms or constants it is not
+provable in the empty context (\xref{ex-VIII-23.9}{exercise 23.9}).
+
+\head{Sequents and models}
+
+\nexttarget{it-\bookid-23.2}\statement{Definition 23.2}{Sequents, models, homomorphisms}{Mac Lane and Moerdijk, §X.1--2}{A \emph{sequent} \(φ ⊢_{x} ψ\) consists of a context \(x\) and two
+formulas in context \(x\). It \emph{holds} in \(M\) if \(M(φ) ≤ M(ψ)\)
+in \(\operatorname{Sub}(M(x))\). This means the same as the validity of
+the sentence \(∀x\,(φ ⇒ ψ)\). (Book VII wrote \(φ ⇒ ψ\) for a sequent.
+Here \(⇒\) is a connective.)
+
+A \emph{theory} \(T\) is a set of sequents, its \emph{axioms}. A
+\emph{model} of \(T\) is an interpretation in which all axioms hold.}
+
+A \emph{homomorphism} \(H\;{:}\;M → N\) consists of arrows
+\(H_{X}\;{:}\;M(X) → N(X)\), one for each sort, such that for all \(g\)
+and \(R\)
+
+\figVIIItwentythreeHom
+
+commute. (The dashed arrow must exist.) Models of \(T\) in \(ℰ\) and
+their homomorphisms form the category \(\operatorname{Mod}(T, ℰ)\).
+
+\head{Geometric formulas}
+
+\nexttarget{it-\bookid-23.3}\statement{Definition 23.3}{Geometric theory}{Mac Lane and Moerdijk, §X.3}{A formula is \emph{geometric} if it is built from atomic formulas with
+\(⊤\), \(⊥\), \(∧\), \(∨\) and \(∃\) only. A sequent \(φ ⊢_{x} ψ\) is
+geometric if \(φ\) and \(ψ\) are. A \emph{geometric theory} is a theory
+whose axioms are geometric sequents.}
+
+Geometric truths are often called ``observable''. Suppose that a finite
+amount of information is enough to confirm each atomic statement that is
+true. Then the same holds for every statement built from them with
+\(∧\), \(∨\) and \(∃\). A negation is of a different kind: to confirm
+\(¬φ\) you must know that \(φ\) will never be confirmed.
+
+\emph{A warning about words.} Here disjunctions are finite, as in Mac
+Lane and Moerdijk. Most recent work calls these formulas
+\emph{coherent}. There, \emph{geometric} formulas may also contain
+disjunctions \(⋁_{i}φ_{i}\) over any set of indices, as long as all
+\(φ_{i}\) are in one finite context. We say \emph{infinitary geometric}
+for that wider notion.
+
+\head{Moving a model along a geometric morphism}
+
+\nexttarget{it-\bookid-23.4}\statement{Theorem 23.4}{Inverse images preserve geometric logic}{Mac Lane and Moerdijk, Theorem X.3.5 and Corollary X.3.6}{Let \(f\;{:}\;ℱ → ℰ\) be a geometric morphism and \(M\) an
+interpretation in \(ℰ\). Let \(f^{*}M\) be the interpretation in \(ℱ\)
+obtained by applying \(f^{*}\). Then \((f^{*}M)(φ) = f^{*}(M(φ))\) for
+every geometric formula \(φ\). So for a geometric theory \(T\),
+\(f^{*}\) defines a functor
+
+\display{f^* : \mathrm{Mod}(T, \mathcal{E}) \to \mathrm{Mod}(T, \mathcal{F}).}}
+
+\emph{Proof.} The first part and the statement about models are
+\xref{it-VII-29.4}{Book VII, Theorem 29.4}
+(\xref{sec-VII-29}{section 29}). For homomorphisms, apply \(f^{*}\) to
+the diagrams of \xref{it-VIII-23.2}{Definition 23.2}; it preserves
+finite products and monics. ∎
+
+If \(ℰ\) and \(ℱ\) are cocomplete, the theorem holds for infinitary
+geometric formulas too: a union of subobjects is the image of a
+coproduct, and \(f^{*}\) preserves both.
+
+Implication, negation and \(∀\) are right adjoints. A general inverse
+image has no reason to respect them. \xref{it-VIII-23.5}{Theorem 23.5}
+says when it does: when the morphism is open, and, if the codomain is a
+cocomplete topos, only then.
+
+\figVIIItwentythreeSymbols
+
+\nexttarget{it-\bookid-23.5}\statement{Theorem 23.5}{Open morphisms preserve first-order logic}{Mac Lane and Moerdijk, Theorem X.3.1, Remark X.3.3 and Corollary X.3.4}{Let \(f\;{:}\;ℱ → ℰ\) be an open geometric morphism. Then
+\((f^{*}M)(φ) = f^{*}(M(φ))\) for every interpretation \(M\) in \(ℰ\)
+and \emph{every} first-order formula \(φ\). So \(f^{*}\) sends models to
+models, for every first-order theory. Conversely, if \(ℰ\) is cocomplete
+and this equation holds for all \(L\), \(M\) and \(φ\), then \(f\) is
+open.}
+
+\head{Proof, step by step: open morphisms preserve first-order logic (Theorem 23.5)}
+
+Let \(f\;{:}\;ℱ → ℰ\) be open.
+
+\begin{steps}
+\step{The geometric part.}{\xref{it-VIII-23.4}{Theorem 23.4}, whose proof is an induction on the
+formula and treats each of these steps separately.}{Terms, \(=\), \(R(t)\), \(⊤\), \(⊥\), \(∧\), \(∨\) and \(∃\) are
+preserved.}
+\step{The quantifier \(∀\).}{\(f\) is open, and \(f^{*}\) preserves products.}{\(M(∀y\,φ) = ∀_{π}(M(φ))\) for a projection \(π\), and \(ρ = f^{*}(π)\)
+is the corresponding projection in \(ℱ\). By
+\xref{it-VIII-21.9}{Theorem 21.9}, \(f^{*}(∀_{π}(A)) = ∀_{ρ}(f^{*}A)\)
+for every \(A\).}
+\step{\(⇒\) is a case of \(∀\).}{\(C ≤ ∀_{m}(m^{-1}(B))\) iff \(m^{-1}(C) ≤ m^{-1}(B)\) iff \(A ∧ C ≤ B\)
+iff \(C ≤ (A ⇒ B)\).}{For subobjects \(A\), \(B\) of \(E\), let \(m\;{:}\;A → E\) be the
+inclusion. Then \(A ⇒ B = ∀_{m}(m^{-1}(B))\).}
+\step{\(⇒\) and \(¬\) are preserved.}{\(f^{*}\) preserves monics, pullbacks and, by
+\xref{it-VIII-21.9}{Theorem 21.9}, \(∀_{m}\). Also \(¬A = (A ⇒ 0)\), and
+\(f^{*}\) preserves 0.}{}
+\step{Induction.}{}{So \((f^{*}M)(φ) = f^{*}(M(φ))\) for all \(φ\), by induction on \(φ\).
+If \(M(φ) ≤ M(ψ)\), then \(f^{*}\) gives \((f^{*}M)(φ) ≤ (f^{*}M)(ψ)\).
+So models go to models.}
+\step{The converse.}{Let \(m\;{:}\;E^{\prime} → E × E^{\prime}\) be the graph of \(α\), with
+components \(α\) and 1, and \(π\;{:}\;E × E^{\prime} → E\) the
+projection. By step 3, \(M(φ) = ∀_{π}(∀_{m}(A))\), and \(π ∘ m = α\).
+Right adjoints compose.}{Let \(α\;{:}\;E^{\prime} → E\) be an arrow of \(ℰ\) and \(A\) a
+subobject of \(E^{\prime}\). Take the language with two sorts \(X\),
+\(Y\), a function symbol \(g\;{:}\;X → Y\) and a relation symbol
+\(R ⊆ X\). Let \(M\) interpret them by \(α\) and \(A\). The formula
+\(φ(y) = ∀x\,(g(x) = y ⇒ R(x))\) has \(M(φ) = ∀_{α}(A)\).}
+\step{Conclusion.}{}{Put \(β = f^{*}(α)\). The hypothesis for \(φ\) gives
+\(f^{*}(∀_{α}(A)) = ∀_{β}(f^{*}A)\), for all \(α\) and \(A\). By the
+converse part of \xref{it-VIII-21.9}{Theorem 21.9}, \(f\) is open. ∎}
+\end{steps}
+
+\head{A proof system}
+
+\nexttarget{it-\bookid-23.6}\statement{Definition 23.6}{The calculus of geometric logic}{cf. Johnstone, \emph{Sketches of an Elephant}, section D1.3}{The following rules derive geometric sequents. In a rule, ``iff'' means
+that each of the two sequents may be inferred from the other. Bound
+variables are renamed when necessary.}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}l>{\hsize=1.000\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Name} & \leavevmode{\sffamily\bfseries\color{ac} Rule} \\\midrule
+Identity, cut & \(φ ⊢_{x} φ\). From \(φ ⊢_{x} ψ\) and \(ψ ⊢_{x} χ\) infer \(φ ⊢_{x} χ\) \\
+Substitution & From \(φ ⊢_{x} ψ\) infer \(φ[t/x] ⊢_{z} ψ[t/x]\), if \(z\) contains all
+variables of the terms \(t\) \\
+Equality & \(⊤ ⊢_{x} x_{1} = x_{1}\), and
+\((x_{1} = x_{2}) ∧ φ ⊢_{x} φ[x_{2}/x_{1}]\), for \(x_{1}\), \(x_{2}\)
+in \(x\) of the same sort \\
+Conjunction & \(φ ⊢_{x} ⊤\), \(φ ∧ ψ ⊢_{x} φ\), \(φ ∧ ψ ⊢_{x} ψ\). From \(χ ⊢_{x} φ\)
+and \(χ ⊢_{x} ψ\) infer \(χ ⊢_{x} φ ∧ ψ\) \\
+Disjunction & \(⊥ ⊢_{x} φ\), \(φ ⊢_{x} φ ∨ ψ\), \(ψ ⊢_{x} φ ∨ ψ\). From \(φ ⊢_{x} χ\)
+and \(ψ ⊢_{x} χ\) infer \(φ ∨ ψ ⊢_{x} χ\) \\
+Existence & \(φ ⊢ ψ\) in context \((x, y)\) iff \(∃y\,φ ⊢_{x} ψ\), for \(y\) not in
+\(x\) \\
+Distributivity & \(φ ∧ (ψ ∨ χ) ⊢_{x} (φ ∧ ψ) ∨ (φ ∧ χ)\) \\
+Frobenius & \(φ ∧ ∃y\,ψ ⊢_{x} ∃y\,(φ ∧ ψ)\), for \(y\) not in \(x\) \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+A sequent is \emph{provable from \(T\)}, written \(T\)-provable, if it
+can be derived from the axioms of \(T\) with these rules. The
+\emph{classical calculus with contexts} uses all first-order formulas
+and adds:
+
+\nopagebreak
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.703\hsize\raggedright\arraybackslash}X>{\hsize=1.297\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Name} & \leavevmode{\sffamily\bfseries\color{ac} Rule} \\\midrule
+Implication & \(φ ∧ ψ ⊢_{x} χ\) iff \(φ ⊢_{x} ψ ⇒ χ\). Here \(¬ψ\) is \(ψ ⇒ ⊥\) \\
+Universal & \(φ ⊢ ψ\) in context \((x, y)\) iff \(φ ⊢_{x} ∀y\,ψ\), for \(y\) not in
+\(x\) \\
+Excluded middle & \(⊤ ⊢_{x} φ ∨ ¬φ\) \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+A variable can leave the context only through a quantifier rule or by
+substituting a term. This is what makes the rules correct for empty
+sorts.
+
+\nexttarget{it-\bookid-23.7}\statement{Proposition 23.7}{Soundness}{}{The rules of geometric logic are sound in every topos: if the axioms of
+\(T\) hold in \(M\), so does every \(T\)-provable sequent. The classical
+calculus with contexts is sound in every Boolean topos.}
+
+\emph{Proof.} Identity, cut and the rules for \(∧\) and \(∨\) say that
+\(\operatorname{Sub}(M(x))\) is a distributive lattice. The rule for
+\(⇒\) says that it is a Heyting algebra, and excluded middle that it is
+Boolean. The rules for \(∃\) and \(∀\) are the adjunctions
+\(∃_{π} ⊣ π^{-1} ⊣ ∀_{π}\). Frobenius is
+\xref{ex-VIII-23.12}{exercise 23.12}.
+
+For substitution, \(M(φ[t/x]) = M(t)^{-1}(M(φ))\). This follows by
+induction on \(φ\), because pulling back preserves all the operations,
+including \(∃\) and \(∀\) along projections
+(\xref{sec-VIII-9}{section 9}). So the rule says that \(M(t)^{-1}\)
+preserves order.
+
+For equality, \(M(x_{1} = x_{1})\) is the whole object; and on
+\(M(x_{1} = x_{2})\) the projections to the first and second coordinates
+agree, so \(φ\) and \(φ[x_{2}/x_{1}]\) have the same pullback there. ∎
+
+\Needspace{17\baselineskip}
+
+\head{Homomorphisms preserve geometric formulas}
+
+\nexttarget{it-\bookid-23.8}\statement{Theorem 23.8}{Homomorphisms preserve geometric formulas}{Mac Lane and Moerdijk, §X.6}{Let \(H\;{:}\;M → N\) be a homomorphism of interpretations in a topos
+\(ℰ\). For a context \(x\) let \(H_{x}\;{:}\;M(x) → N(x)\) be the
+product of the components of \(H\). For every geometric formula \(φ\) in
+context \(x\), \(H_{x}\) sends \(M(φ)\) into \(N(φ)\):
+
+\nopagebreak
+
+\display{M(\varphi) \le H_x^{-1}(N(\varphi)).}}
+
+\head{Proof of Theorem 23.8, by induction on the formula}
+
+\begin{steps}
+\step{Terms.}{}{First, \(H_{Y} ∘ M(t) = N(t) ∘ H_{x}\) for every term \(t\) of sort
+\(Y\), by induction on \(t\): this is the left square of
+\xref{it-VIII-23.2}{Definition 23.2}. Now use induction on \(φ\).}
+\step{\(R(t)\).}{}{\(M(R) ≤ H^{-1}(N(R))\) by the definition of a homomorphism. Pull back
+along \(M(t)\). The right side becomes
+\(M(t)^{-1}(H^{-1}(N(R))) = H_{x}^{-1}(N(t)^{-1}(N(R)))\), which is
+\(H_{x}^{-1}(N(R(t)))\).}
+\step{\(t = s\).}{}{Let \(e\) be the inclusion of \(M(t = s)\). Then
+\(N(t) ∘ H_{x} ∘ e = H_{Y} ∘ M(t) ∘ e = H_{Y} ∘ M(s) ∘ e = N(s) ∘ H_{x} ∘ e\).
+So \(H_{x} ∘ e\) factors through \(N(t = s)\).}
+\step{\(⊤\), \(⊥\), \(∧\), \(∨\).}{}{The map \(H_{x}^{-1}\) preserves the lattice operations, and these
+preserve order.}
+\step{\(∃y\,φ\).}{}{Let \(π\) denote the projections that forget \(y\), and write
+\(H^{\prime}\) for \(H\) in the context \((x, y)\), so
+\(π ∘ H^{\prime} = H_{x} ∘ π\).
+
+\figVIIItwentythreeForget
+
+By adjunction \(N(φ) ≤ π^{-1}(N(∃y\,φ))\). With the induction
+hypothesis,
+
+\display{M(\varphi) \le H'^{-1}(N(\varphi)) \le H'^{-1}(\pi^{-1}(N(\exists y\, \varphi))) = \pi^{-1}(H_x^{-1}(N(\exists y\, \varphi))).}
+
+By adjunction again, \(M(∃y\,φ) = ∃_{π}(M(φ)) ≤ H_{x}^{-1}(N(∃y\,φ))\).
+∎}
+\end{steps}
+
+\head{Classical proofs of geometric sequents}
+
+\nexttarget{it-\bookid-23.9}\statement{Theorem 23.9}{Classical proofs of geometric sequents}{cf. Book VII, Theorem 29.7}{Let \(T\) be a geometric theory and \(θ\) a geometric sequent that is
+derivable from \(T\) in the classical calculus with contexts. Then \(θ\)
+holds in every model of \(T\) in every Grothendieck topos.}
+
+\figVIIItwentythreeTransfer
+
+\emph{Proof.} Let \(M\) be a model of \(T\) in \(ℰ\). By Barr's theorem
+(\xref{it-VIII-22.3}{Theorem 22.3}) there are a complete Boolean algebra
+\(B\) and a surjection \(f\;{:}\;\operatorname{Sh}(B) → ℰ\). By
+\xref{it-VIII-23.4}{Theorem 23.4}, \(f^{*}M\) is a model of \(T\). The
+topos \(\operatorname{Sh}(B)\) is Boolean
+(\xref{it-VII-28.9}{Book VII, Theorem 28.9}
+(\xref{sec-VII-28}{section 28})). So \(θ\) holds in \(f^{*}M\) by
+\xref{it-VIII-23.7}{Proposition 23.7}.
+
+Let \(θ\) be \(φ ⊢_{x} ψ\). Then \(f^{*}(M(φ)) ≤ f^{*}(M(ψ))\) by
+\xref{it-VIII-23.4}{Theorem 23.4}. As \(f\) is a surjection, \(f^{*}\)
+reflects the order of subobjects (\xref{sec-VIII-16}{section 16}). So
+\(M(φ) ≤ M(ψ)\). ∎
+
+The same proof works for infinitary geometric theories, with the evident
+rules for infinite disjunctions added to the calculus. For finite
+disjunctions, \xref{sec-VIII-24}{section 24} gives more: \(θ\) already
+has a derivation in geometric logic.
+
+\head{Example: two axioms for fields}
+
+In \(\mathbf{Set}\), a commutative ring with \(0 ≠ 1\) is a field if it
+satisfies either of the axioms
+
+(F1) \(⊤ ⊢_{x} x = 0 ∨ ∃y\,(xy = 1)\);
+
+(F2) \(¬∃y\,(xy = 1) ⊢_{x} x = 0\).
+
+F1 is geometric. F2 is not. In a topos they differ. Let \(C\) be the
+sheaf of continuous real functions on \(ℝ\), a commutative ring in
+\(\operatorname{Sh}(ℝ)\). We use the forcing rules of
+\xref{sec-VIII-14}{section 14}.
+
+\figVIIItwentythreeField
+
+\emph{\(C\) satisfies F2.} Let \(V\) be open and \(a ∈ C(V)\). Then
+\(V ⊩ ∃y\,(ay = 1)\) iff \(V\) has a cover on whose members $a$ has an
+inverse, iff $a$ has no zero in \(V\). So \(V ⊩ ¬∃y\,(ay = 1)\) iff $a$
+has a zero in every non-empty open \(W ⊆ V\). The set
+\(\{t ∈ V\;{:}\;a(t) ≠ 0\}\) is open and $a$ has no zero in it. So it is
+empty, and \(a = 0\) on \(V\). This is F2.
+
+\emph{\(C\) does not satisfy F1.} Let \(a(t) = t\). If
+\(ℝ ⊩ a = 0 ∨ ∃y\,(ay = 1)\), then some open \(W\) containing 0 forces
+one of the two. But $a$ is not 0 on \(W\), and $a$ has a zero in \(W\).
+
+\emph{F2 is lost at a stalk.} The stalk \(C_{0}\) is the ring of germs
+at 0. The germ of \(a(t) = t\) is not 0 and is not invertible. So
+\(C_{0}\) does not satisfy F2, although \(C\) does. Taking the stalk at
+0 is the inverse image of a point. So inverse images do not preserve F2,
+and by \xref{it-VIII-23.5}{Theorem 23.5} this point is not open. This
+agrees with the Example of \xref{sec-VIII-21}{section 21}.
+
+\begin{mistakes}
+\mistake{Expecting an inverse image to preserve \(⇒\), \(¬\) or \(∀\).}{Only open morphisms are guaranteed to do so
+(\xref{it-VIII-23.5}{Theorem 23.5}).}
+\mistake{Forgetting the context.}{\(φ ⊢ ψ\) may hold in context \((x, y)\) and fail in context \(x\), when
+the sort of \(y\) is empty (\xref{ex-VIII-23.7}{exercise 23.7}).}
+\mistake{Treating classically equivalent axioms as the same theory.}{F1 and F2 have the same models in \(\mathbf{Set}\) and different models
+in \(\operatorname{Sh}(ℝ)\).}
+\mistake{Thinking that \(¬φ\) is never allowed.}{The sequent \(φ ⊢_{x} ⊥\) is geometric when \(φ\) is, and it says that
+\(φ\) is false. What is excluded is a negation inside a formula.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VIII-24}{Section 24} builds, for each geometric theory \(T\),
+a topos in which \(T\) has a generic model. Infinitary geometric
+theories also have classifying toposes, and every Grothendieck topos
+arises from one. This, and the calculus of
+\xref{it-VIII-23.6}{Definition 23.6}, are in Johnstone's \emph{Sketches
+of an Elephant}, parts D3 and D1, and in Caramello's \emph{Theories,
+Sites, Toposes} (2018), chapters 1 and 2. \xref{sec-VIII-29}{Section 29}
+uses geometric sequents to argue inside a topos. Vickers' \emph{Topology
+via Logic} (1989) explains the reading of geometric logic as a logic of
+observations.
+
+\takeaway{Geometric sequents \(φ ⊢_{x} ψ\), with \(φ\) and \(ψ\) built from \(=\),
+relations, \(⊤\), \(⊥\), \(∧\), \(∨\) and \(∃\), are preserved by all
+inverse images. Full first-order logic is preserved by the open ones.
+Models and homomorphisms form a category \(\operatorname{Mod}(T, ℰ)\)
+that is functorial in \(ℰ\), and proofs keep track of the context
+because sorts may be empty.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-23.2}{23.2},
+\xref{ex-\bookid-23.4}{23.4}, \xref{ex-\bookid-23.7}{23.7},
+\xref{ex-\bookid-23.11}{23.11}, \xref{ex-\bookid-23.13}{23.13}.
+
+\exercise{23.1}{}{}{Give geometric axioms for a set with an equivalence relation \(E\) that
+has at most two classes.}
+\exercise{23.2}{}{}{Let \(T\) have one sort \(X\) and the axiom \(⊤ ⊢ x = y\) in context
+\((x, y)\). Show that its models in a topos are the subterminal objects.
+Which models remain when the axiom \(⊤ ⊢ ∃x\,(x = x)\), in the empty
+context, is added?}
+\exercise{23.3}{}{}{Let \(γ\;{:}\;\operatorname{Sh}(X) → \mathbf{Set}\) be the unique
+geometric morphism, for a space \(X\), and let \(G\) be a group. Show
+that \(γ^{*}(G)\) is a sheaf of groups on \(X\), and describe it.}
+\exercise{23.4}{}{}{Let \(f\) be any geometric morphism and \(A\) a subobject of \(E\). Show
+that \(f^{*}(¬A) ≤ ¬f^{*}(A)\), with equality if \(f\) is open.}
+\exercise{23.5}{}{}{Show that homomorphisms of models of the theory of partially ordered
+sets, in \(\mathbf{Set}\), are the order-preserving maps. Give a
+homomorphism that is bijective but is not an isomorphism.}
+\exercise{23.6}{}{}{Show that the ring of germs at 0 of continuous real functions on \(ℝ\)
+is a local ring but not a field.}
+\exercise{23.7}{}{}{(a) Show that a sequent in a context that contains a variable \(y\) of
+sort \(Y\) holds in every interpretation \(M\) with \(M(Y) = 0\).
+
+(b) Give an interpretation in \(\mathbf{Set}\) in which \(⊤ ⊢ ⊥\) holds
+in context \(y\) and fails in the empty context.}
+\exercise{23.8}{}{}{Let \(C\) be the ring of the Example. Show that for every \emph{open}
+geometric morphism \(f\;{:}\;ℱ → \operatorname{Sh}(ℝ)\), the ring
+\(f^{*}(C)\) satisfies F2.}
+\exercise{23.9}{◆}{}{Let \(Y\) be a sort and \(y\), \(z\) variables of sort \(Y\). Show that
+\(⊤ ⊢_{z} ∃y\,(y = y)\) is derivable in geometric logic. Show that
+\(⊤ ⊢ ∃y\,(y = y)\) in the empty context is not derivable, even
+classically with contexts.}
+\exercise{23.10}{◆}{}{Let \(R\) be a sheaf of commutative rings on a space \(X\). Show that
+\(R\) satisfies F1 and \(0 = 1 ⊢ ⊥\) if and only if every stalk of \(R\)
+is a field.}
+\exercise{23.11}{◆}{}{Let \(T\) have one sort \(X\), a relation symbol \(D ⊆ X × X\) and the
+axioms \((x = y) ∧ D(x, y) ⊢ ⊥\) and \(⊤ ⊢ (x = y) ∨ D(x, y)\), in
+context \((x, y)\). Show that a model in a topos is an object whose
+diagonal has a complement (a \emph{decidable} object), and that the
+homomorphisms are exactly the monics.}
+\exercise{23.12}{◆}{}{Let \(α\;{:}\;E^{\prime} → E\) be an arrow of a topos,
+\(A ∈ \operatorname{Sub}(E)\) and
+\(B ∈ \operatorname{Sub}(E^{\prime})\). Show that
+\(A ∧ ∃_{α}(B) = ∃_{α}(α^{-1}(A) ∧ B)\). Deduce that the Frobenius rule
+is sound.}
+\exercise{23.13}{◆}{}{Derive \(∃y\,(φ ∨ ψ) ⊢_{x} (∃y\,φ) ∨ (∃y\,ψ)\) and its converse from the
+rules of geometric logic.}
+\exercise{23.14}{◆}{}{An abelian group is a \emph{torsion} group if every element \(x\)
+satisfies \(nx = 0\) for some \(n ≥ 1\). Give an infinitary geometric
+axiom for torsion groups. Show that no first-order theory in the
+language of abelian groups has exactly the torsion groups as its models
+in \(\mathbf{Set}\).}
+\exercise{23.15}{★}{}{Let \(T\) be a set of classical sentences in a language \(L\), written
+with \(¬\), \(∧\) and \(∃\). Add to \(L\) a relation symbol \(P_{φ}\)
+for each formula \(φ\), with the free variables of \(φ\) as arguments.
+Find a geometric theory \(T^{\prime}\) in this language whose models in
+\(\mathbf{Set}\) are the models of \(T\), with \(P_{φ}\) interpreted as
+\(φ\). (Domains may be empty. This is called \emph{Morleyisation}.)}
+
+\hinthead
+
+\hint{23.9}{Apply the existence rule to the identity sequent for \(∃y\,(y = y)\),
+then substitute. For the second part use soundness.}
+\hint{23.10}{Stalks are inverse images. Use a sufficient class of points.}
+\hint{23.11}{Complements in a distributive lattice are unique. For homomorphisms,
+compare the kernel pair with the diagonal.}
+\hint{23.12}{Both sides are determined by the subobjects \(C\) that contain them. Use
+the Heyting implication.}
+\hint{23.13}{The existence rule and the disjunction rules can be read backwards.}
+\hint{23.14}{For the second part, use the compactness theorem of Book VI and a new
+constant.}
+\hint{23.15}{Write axioms that force \(P_{φ}\) to behave like \(φ\), one axiom for
+each way of building a formula. Use two sequents for \(¬\).}

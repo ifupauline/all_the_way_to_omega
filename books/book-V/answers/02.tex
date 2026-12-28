@@ -1,0 +1,90 @@
+\answerhead{sec-\bookid-2}{2}{Functors}
+
+\answer{2.1}{}{\(U\) is a functor, since \(U(g ∘ f) = g ∘ f\) and \(U(1) = 1\). Two
+homomorphisms with the same underlying function are equal, so \(U\) is
+faithful. The function \(ℤ_{2} → ℤ_{2}\) that swaps 0 and 1 is not a
+homomorphism, since it does not send 0 to 0
+(\xref{it-II-13.2}{Book II, Theorem 13.2}). So \(U\) is not full. ∎}
+\answer{2.2}{}{The single object must go to the single object, and the functor axioms
+say \(F(gh) = F(g)F(h)\) and \(F(e) = e\): \(F\) is a homomorphism.
+Conversely, a group homomorphism preserves products, and it sends \(e\)
+to \(e\) (\xref{it-II-13.2}{Book II, Theorem 13.2}), so it is a functor.
+∎}
+\answer{2.3}{}{A map \(p → q\) exists exactly when \(p ≤ q\), so a functor \(F\) must
+satisfy \(F(p) ≤ F(q)\) whenever \(p ≤ q\): its effect on objects is
+order-preserving. Conversely, an order-preserving map \(f\) gives a
+functor in only one way, sending the map \(p → q\) to the map
+\(f(p) → f(q)\). The functor axioms hold automatically, since there is
+at most one map between two objects. ∎}
+\answer{2.4}{}{The object goes to \(\{1, 2, 3, 4\}\), and \(k ∈ ℤ_{4}\) goes to
+$(1\;2\;3\;4)^k$.}
+\answer{2.5}{}{The functor \(\mathbf{2} → \mathbf{1}\) sends the map \(0 → 1\), which
+has no inverse, to the identity, which is an isomorphism. A less trivial
+example: \(U\;{:}\;\mathbf{Top} → \mathbf{Set}\) sends the continuous
+bijection of \xref{ex-V-1.6}{exercise 1.6}, which is not an isomorphism
+in \(\mathbf{Top}\), to a bijection, which is an isomorphism in
+\(\mathbf{Set}\).}
+\answer{2.6}{}{A functor between ordered sets is an order-preserving map
+(\xref{ex-V-2.3}{exercise 2.3}), so it is a choice of \(F(0) ≤ F(1)\) in
+\(\{0, 1, 2\}\). There are six: three constant ones, and the pairs
+\((0, 1)\), \((0, 2)\) and \((1, 2)\).
+
+All six are faithful, because there is at most one map between two
+objects. The three with \(F(0) < F(1)\) are full: a map \(F(x) → F(y)\)
+exists only when \(x ≤ y\). The constant ones are not full: the identity
+is a map \(F(1) → F(0)\), but there is no map \(1 → 0\).}
+\answer{2.7}{}{\((g ∘ f)^{-1}(S) = f^{-1}(g^{-1}(S))\), so composites go to composites
+in the reversed order, and \(1^{-1}(S) = S\). For direct images,
+\((g ∘ f)(S) = g(f(S))\) and \(1(S) = S\). ∎}
+\answer{2.8}{}{\(T^{*}\) is linear (\xref{it-III-11.7}{Book III, Definition 11.7}).
+\((ST)^{*} = T^{*}S^{*}\)
+(\xref{it-III-11.8}{Book III, Proposition 11.8}), which is composition
+in the reversed order, as in \((\mathbf{Vect}_{k})^{\mathrm{op}}\); and
+\(1^{*} = 1\), since \(φ ∘ 1 = φ\). ∎}
+\answer{2.9}{}{\((G ∘ F)(g ∘ f) = G(F(g) ∘ F(f)) = G(F(g)) ∘ G(F(f))\), and
+\((G ∘ F)(1_{A}) = G(1_{FA}) = 1_{GFA}\). ∎}
+\answer{2.10}{}{Equal linear maps are equal functions, so it is faithful. The function
+\(x ↦ x + 1\) from \(k\) to \(k\) is not linear (it does not send 0 to
+0), so it is not full.}
+\answer{2.11}{}{A functor \(F\;{:}\;G → \mathbf{Set}\) gives a set \(X = F(⋆)\) and
+functions \(F(g)\;{:}\;X → X\) with \(F(gh) = F(g) ∘ F(h)\) and
+\(F(e) = 1\). With \(g · x = F(g)(x)\), these are the action axioms.
+Conversely, an action defines such a functor, by \(F(g) = (x ↦ g · x)\).
+∎}
+\answer{2.12}{}{The entries of \emph{\(AB\)} are sums of products of entries of \(A\)
+and of \(B\), and \(φ\) respects sums and products, so
+\(φ(AB) = φ(A)φ(B)\). Also \(φ(I) = I\), because \(φ(0) = 0\) and
+\(φ(1) = 1\). Applying \(φ\) to \(AA^{-1} = I = A^{-1}A\) shows that
+\(φ(A)\) is invertible with inverse \(φ(A^{-1})\). So
+\(\operatorname{GL}_{n}(φ)\;{:}\;\operatorname{GL}_{n}(R) → \operatorname{GL}_{n}(S)\)
+is a homomorphism. Applying \(φ\) and then \(ψ\) to the entries is
+applying \(ψ ∘ φ\), and the identity of \(R\) gives the identity, so
+\(\operatorname{GL}_{n}(ψ ∘ φ) = \operatorname{GL}_{n}(ψ) ∘ \operatorname{GL}_{n}(φ)\)
+and \(\operatorname{GL}_{n}(1) = 1\). ∎}
+\answer{2.13}{The image fails to be closed under composition only if two image maps
+meet at an object that is reached from two different objects of \(𝒜\),
+so glue \(b\) and \(b^{\prime}\).}{Let \(𝒜\) have objects \(a\), \(b\), \(b^{\prime}\), \(c\) and, besides
+identities, only the maps \(f\;{:}\;a → b\) and
+\(g\;{:}\;b^{\prime} → c\). Let \(ℬ\) be the ordered set
+\(\{x < y < z\}\). Let \(F\) send \(a ↦ x\), \(b ↦ y\),
+\(b^{\prime} ↦ y\) and \(c ↦ z\) (and each map to the only possible
+map). Then \(F(g) ∘ F(f)\) is the map \(x → z\), which is not \(F\) of
+any map of \(𝒜\).}
+\answer{2.14}{Fullness and faithfulness only look at maps, so collapse objects that
+the maps cannot tell apart: isomorphic ones.}{Let \(𝒜\) have two objects with exactly one map between any two of them
+(so they are isomorphic). The functor \(𝒜 → \mathbf{1}\) is faithful and
+full, since every set of maps \(𝒜(a, a^{\prime})\) and
+\(\mathbf{1}(⋆, ⋆)\) has exactly one element, but it is not injective on
+objects.}
+\answer{2.15}{A functor keeps every equation between maps, such as \(σ ∘ ι = 1\). So
+look for a group with a large centre that passes through a group with a
+small centre and comes back unchanged; \(S_{2}\) inside \(S_{3}\) is the
+smallest example.}{Suppose such a \(Z\) existed. Let \(ι\;{:}\;S_{2} → S_{3}\) be the
+inclusion of \(S_{2} =\) \{\(ε\), (1~2)\}, and \(σ\;{:}\;S_{3} → S_{2}\)
+the map sending even permutations to \(ε\) and odd ones to (1~2), a
+homomorphism by \xref{it-II-7.6}{Book II, Proposition 7.6}. Then
+\(σ ∘ ι = 1\). Since \(S_{2}\) is abelian, \(Z(S_{2}) = S_{2}\), so
+\(Z(σ) ∘ Z(ι) = Z(1)\) is the identity of \(S_{2}\). But \(Z(ι)\) goes
+from \(S_{2}\) to the centre of \(S_{3}\), which is \(\{ε\}\). So the
+identity of \(S_{2}\) factors through a one-element group, and is
+constant: false, since \(S_{2}\) has two elements. ∎}

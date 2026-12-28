@@ -1,0 +1,304 @@
+\gdef\seclabel{Core}\sectionpage{9}{Representable functors}{after Leinster, section 4.1\par\lab{You need} \xref{sec-V-3}{Sections 3} (natural isomorphisms), \xref{sec-V-4}{4}
+(adjunctions), \xref{sec-V-7}{7} (elements as maps from 1, subsets as
+maps into 2) and \xref{sec-V-8}{8} (locally small categories)}
+
+\head{The question}
+
+Fix an object \(A\) of a category. For each object \(B\) there is a set
+of maps from \(A\) to \(B\). Which functors into \(\mathbf{Set}\) are of
+this kind, and what do we learn when one of them is?
+
+\head{The idea}
+
+For an object \(B\), write \(H^{A}(B)\) for the set of maps from \(A\)
+to \(B\). Leinster's picture: a category is a world of objects, all
+looking at one another, and \(H^{A}\) is the world as seen from \(A\).
+
+\figVnineView
+
+What one sees depends on where one stands.
+
+\begin{itemize}
+\tightlist
+\item
+  In \(\mathbf{Top}\), the one-point space sees points (a map \(1 → X\)
+  is a point of \(X\));
+\item
+  in \(\mathbf{Grp}\), \(ℤ\) sees elements (a homomorphism \(ℤ → G\) is
+  fixed by where 1 goes, and 1 can go anywhere);
+\item
+  in \(\mathbf{CRing}\), \(ℤ[x]\) sees elements too (a homomorphism
+  \(ℤ[x] → R\) is fixed by where \(x\) goes).
+\end{itemize}
+
+A functor is representable when it ``is'' one of these views in
+disguise: computing \(X(B)\) is the same as computing the maps from a
+fixed object \(A\) into \(B\).
+
+\head{The two hom functors}
+
+Throughout this Part, \(𝒜\) is a locally small category
+(\xref{it-V-8.6}{Definition 8.6}), so that each \(𝒜(A, B)\) is a set.
+
+\nexttarget{it-\bookid-9.1}\statement{Definition 9.1}{The hom functors}{Leinster 4.1.1, 4.1.16}{For an object \(A\) of \(𝒜\), the \emph{hom functors} of \(A\) are
+
+\display{H^A = \mathcal{A}(A, -) : \mathcal{A} \to \mathbf{Set} \qquad H_A = \mathcal{A}(-, A) : \mathcal{A}^{\mathrm{op}} \to \mathbf{Set}}}
+
+\(H^{A}\) sends an object \(B\) to \(𝒜(A, B)\), and a map
+\(f\;{:}\;B → B^{\prime}\) to ``compose with \(f\) on the left'',
+\(p ↦ f ∘ p\).
+
+\(H_{A}\) sends \(B\) to \(𝒜(B, A)\), and a map
+\(f\;{:}\;B^{\prime} → B\) to ``compose with \(f\) on the right'',
+\(p ↦ p ∘ f\), which goes from \(𝒜(B, A)\) to \(𝒜(B^{\prime}, A)\).
+
+\figVnineHoms
+
+The functor laws are associativity and the identity laws.
+
+\head{Representable functors}
+
+\nexttarget{it-\bookid-9.2}\statement{Definition 9.2}{Representable functor}{Leinster 4.1.3, 4.1.17}{A functor \(X\;{:}\;𝒜 → \mathbf{Set}\) is \emph{representable} if
+\(X ≅ H^{A}\) for some object \(A\). A \emph{representation} of \(X\) is
+a choice of such an \(A\) together with a natural isomorphism between
+\(H^{A}\) and \(X\). Likewise, a presheaf
+\(X\;{:}\;𝒜^{\mathrm{op}} → \mathbf{Set}\) is \emph{representable} if
+\(X ≅ H_{A}\) for some \(A\).}
+
+Examples (Leinster 4.1.4--4.1.20):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  The identity functor of \(\mathbf{Set}\) is \(≅ H^{1}\), since
+  \(\mathbf{Set}(1, B) ≅ B\) (\xref{it-V-7.1}{Proposition 7.1}).
+\item
+  The power-set functor
+  \(𝒫\;{:}\;\mathbf{Set}^{\mathrm{op}} → \mathbf{Set}\,(f ↦ f^{-1})\) is
+  \(≅ H_{2}\) (\xref{it-V-7.6}{Proposition 7.6}).
+\item
+  The functor \(𝒪\;{:}\;\mathbf{Top}^{\mathrm{op}} → \mathbf{Set}\),
+  sending a space to its set of open subsets, is \(≅ H_{S}\), where
+  \(S\) is the Sierpiński space
+  (\xref{it-IV-11.9}{Book IV, Theorem 11.9}).
+\item
+  A group \(G\), seen as a category with one object \(⋆\), has one
+  representable functor \(H^{⋆}\;{:}\;G → \mathbf{Set}\): the set \(G\),
+  with \(G\) acting by left multiplication
+  (\xref{ex-V-9.10}{exercise 9.10}).
+\end{itemize}
+
+The forgetful functors:
+
+\nopagebreak
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}lll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Functor} & \leavevmode{\sffamily\bfseries\color{ac} Isomorphic to} & \leavevmode{\sffamily\bfseries\color{ac} A map is fixed by} \\\midrule
+\(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) & \(\mathbf{Grp}(ℤ, {−})\) & the image of 1 \\
+\(U\;{:}\;\mathbf{Vect}_{k} → \mathbf{Set}\) & \(\mathbf{Vect}_{k}(k, {−})\) & the image of 1 \\
+\(U\;{:}\;\mathbf{Top} → \mathbf{Set}\) & \(\mathbf{Top}(1, {−})\) & the image of the one point \\
+\(U\;{:}\;\mathbf{CRing} → \mathbf{Set}\) & \(\mathbf{CRing}(ℤ[x], {−})\) & the image of \(x\) \\
+\bottomrule\end{tabular}}\par\vspace{8pt}
+
+\head{Example: the forgetful functor of groups}
+
+\(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) is represented by \(ℤ\). For
+each group \(G\), the map \(\mathbf{Grp}(ℤ, G) → U(G)\), \(φ ↦ φ(1)\),
+is a bijection: a homomorphism from \(ℤ\) is fixed by \(φ(1)\), and any
+\(g ∈ G\) gives the homomorphism \(n ↦ g^{n}\)
+(\xref{ex-V-6.2}{exercise 6.2}).
+
+It is natural: for a homomorphism \(h\;{:}\;G → G^{\prime}\), the map
+\(h ∘ φ\) is sent to \((h ∘ φ)(1) = h(φ(1))\), which is \(h\) applied to
+the image of \(φ\). So \(U ≅ H^{ℤ}\).
+
+\figVnineGroups
+
+\head{Left adjoints give representable functors}
+
+In the table, each representing object is the free object on one
+generator. This is no accident.
+
+\nexttarget{it-\bookid-9.3}\statement{Lemma 9.3}{}{Leinster 4.1.10}{Let \(F\;{:}\;𝒜 → ℬ\) be left adjoint to \(G\;{:}\;ℬ → 𝒜\), with \(𝒜\)
+and \(ℬ\) locally small, and let \(A\) be an object of \(𝒜\). Then the
+functor \(𝒜(A, G({−}))\;{:}\;ℬ → \mathbf{Set}\) is representable: the
+adjunction bijections \(ℬ(F(A), B) ≅ 𝒜(A, G(B))\) are natural in \(B\)
+(\xref{sec-V-4}{section 4}), so
+
+\display{\mathcal{A}(A, G(-)) \cong H^{F(A)}}}
+
+\nexttarget{it-\bookid-9.4}\statement{Proposition 9.4}{}{Leinster 4.1.11}{Any set-valued functor with a left adjoint is representable. More
+precisely, if \(F ⊣ G\) with \(G\;{:}\;𝒜 → \mathbf{Set}\), then
+\(G ≅ H^{F(1)}\), where 1 is a one-element set.}
+
+\xref{it-V-9.4}{Proposition 9.4} explains why forgetful functors are so
+often representable: the free object on one generator represents them.
+
+\head{Proof, step by step: a left adjoint gives a representation (Proposition 9.4)}
+
+Let \(F ⊣ G\) with \(G\;{:}\;𝒜 → \mathbf{Set}\), and let 1 be a
+one-element set. We join two bijections:
+
+\nopagebreak
+
+\nopagebreak
+
+\display{G(B) \;\cong\; \mathbf{Set}(1, G(B)) \;\cong\; \mathcal{A}(F(1), B)}
+
+\begin{steps}
+\step{Elements are maps from 1.}{Elements of a set are maps from 1 (\xref{it-V-7.1}{Proposition 7.1}),
+and for a map \(b\;{:}\;B → B^{\prime}\) the function \(G(b)\) acts on
+both sides in the same way (on \(\mathbf{Set}(1, G(B))\) by
+composition).}{For each object \(B\) of \(𝒜\), \(G(B) ≅ \mathbf{Set}(1, G(B))\),
+naturally in \(B\).}
+\step{Cross the adjunction.}{This is \xref{it-V-9.3}{Lemma 9.3} with \(A = 1\); the adjunction
+bijection is natural in \(B\) by definition of an adjunction.}{\(\mathbf{Set}(1, G(B)) ≅ 𝒜(F(1), B)\), naturally in \(B\).}
+\step{Join the two.}{A composite of natural isomorphisms is a natural isomorphism
+(\xref{sec-V-3}{section 3}).}{Composing the two natural isomorphisms gives
+\(G ≅ 𝒜(F(1), {−}) = H^{F(1)}\). ∎}
+\end{steps}
+
+So the free object on one generator always represents the forgetful
+functor: \(ℤ\) for groups, \(k\) for vector spaces, \(ℤ[x]\) for
+commutative rings.
+
+\head{The Yoneda embedding}
+
+So far \(A\) was fixed. Now we let it vary: a map between two objects
+gives a map between the two views.
+
+\nexttarget{it-\bookid-9.5}\statement{Definition 9.5}{Yoneda embedding}{Leinster 4.1.21}{A map \(f\;{:}\;A → A^{\prime}\) gives a natural transformation
+\(H_{f}\;{:}\;H_{A} ⇒ H_{A^{\prime}}\), whose component at \(B\) is
+\(p ↦ f ∘ p\), from \(𝒜(B, A)\) to \(𝒜(B, A^{\prime})\). The
+\emph{Yoneda embedding} is
+
+\display{H_\bullet : \mathcal{A} \to [\mathcal{A}^{\mathrm{op}}, \mathbf{Set}], \qquad A \mapsto H_A, \quad f \mapsto H_f}}
+
+It is a functor (\xref{it-V-9.7}{Proposition 9.7} below). Dually
+(Leinster 4.1.15), \(f\;{:}\;A → A^{\prime}\) gives
+\(H^{f}\;{:}\;H^{A^{\prime}} ⇒ H^{A}\), with components \(p ↦ p ∘ f\),
+and \(A ↦ H^{A}\) is a functor
+\(H^{•}\;{:}\;𝒜^{\mathrm{op}} → [𝒜, \mathbf{Set}]\). Note the reversal:
+each \(H^{A}\) is covariant, but together they form a contravariant
+functor.
+
+\head{Generalised elements}
+
+\nexttarget{it-\bookid-9.6}\statement{Definition 9.6}{Generalised element}{Leinster 4.1.25}{A \emph{generalised element} of an object \(A\) of \emph{shape} \(S\) is
+a map \(S → A\). So \(H^{S}\) sends each object to its set of
+generalised elements of shape \(S\), and a map \(A → B\) turns
+\(S\)-shaped elements of \(A\) into \(S\)-shaped elements of \(B\).}
+
+Generalised elements extend the idea of an element: in \(\mathbf{Set}\),
+elements are maps from 1, but in other categories maps from 1 can see
+too little (in \(\mathbf{Grp}\), there is only one map from the trivial
+group to each group), and one needs maps from other objects \(S\).
+Probing an object by all the maps into it is the idea behind the Yoneda
+lemma (\xref{sec-V-10}{section 10}).
+
+\head{The Yoneda embedding is a functor}
+
+\nexttarget{it-\bookid-9.7}\statement{Proposition 9.7}{The Yoneda embedding is a functor}{}{For \(f\;{:}\;A → A^{\prime}\), the maps
+\((H_{f})_{B}\;{:}\;𝒜(B, A) → 𝒜(B, A^{\prime})\), \(p ↦ f ∘ p\), form a
+natural transformation \(H_{f}\;{:}\;H_{A} ⇒ H_{A^{\prime}}\). Moreover,
+for \(g\;{:}\;A^{\prime} → A^{\prime\prime}\) the transformation for
+\(g ∘ f\) is \(H_{g} ∘ H_{f}\), and the transformation for \(1_{A}\) is
+the identity of \(H_{A}\).}
+
+\emph{Proof.} Naturality in \(B\): for \(b\;{:}\;B^{\prime} → B\) and
+\(p\;{:}\;B → A\), going one way round the square gives \(f ∘ (p ∘ b)\),
+the other way \((f ∘ p) ∘ b\), and these are equal by associativity.
+
+\figVnineEmbedding
+
+For the functor laws, \((g ∘ f) ∘ p = g ∘ (f ∘ p)\) and
+\(1_{A} ∘ p = p\), again associativity and the identity law. ∎
+
+\begin{mistakes}
+\mistake{Mixing up the two hom functors.}{\(H^{A} = 𝒜(A, {−})\) is covariant, \(H_{A} = 𝒜({−}, A)\) is
+contravariant.}
+\mistake{Thinking a representation is just an object.}{It is an object \emph{together with} a natural isomorphism; \(ℤ\)
+represents \(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) in two ways, via
+\(φ ↦ φ(1)\) and \(φ ↦ φ({−}1)\) (\xref{sec-V-11}{section 11}).}
+\mistake{Assuming every set-valued functor is representable.}{Most are not (\xref{ex-V-9.8}{exercises 9.8} and
+\xref{ex-V-9.15}{9.15}); having a left adjoint is a sufficient condition
+(\xref{it-V-9.4}{Proposition 9.4}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+The Yoneda embedding places any small category \(𝒜\) inside its category
+of presheaves \([𝒜^{\mathrm{op}}, \mathbf{Set}]\), without losing or
+adding maps (\xref{sec-V-11}{section 11}).
+
+The presheaf category is much richer than \(𝒜\): it has all limits and
+colimits (\xref{sec-V-16}{section 16}), and it is a topos (Book VII).
+Many toposes in geometry and logic are built this way, from a small
+category of ``basic shapes'' and the presheaves on it; the sheaves of
+Book VIII are special presheaves on the open sets of a space.
+
+\xref{it-IV-11.9}{Book IV, Theorem 11.9} is a first example of a
+representing object for subsets of a special kind: the Sierpiński space
+represents open sets, as 2 represents all subsets, and Book VII makes
+this idea into the \emph{subobject classifier} of a topos.
+
+Generalised elements matter there too: in many toposes, maps from 1 do
+not determine maps, and one must probe with maps from other objects too
+(\xref{ex-V-11.7}{exercise 11.7}).
+
+\takeaway{A representable functor is isomorphic to a hom functor \(𝒜(A, {−})\);
+forgetful functors with left adjoints are represented by the free object
+on one generator.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-9.5}{9.5},
+\xref{ex-\bookid-9.6}{9.6}, \xref{ex-\bookid-9.7}{9.7},
+\xref{ex-\bookid-9.8}{9.8}, \xref{ex-\bookid-9.11}{9.11}.
+
+\exercise{9.1}{}{}{Show that \(U\;{:}\;\mathbf{Ab} → \mathbf{Set}\) is representable.}
+\exercise{9.2}{◆}{cf. Leinster, 4.1}{Show that \(U\;{:}\;\mathbf{CRing} → \mathbf{Set}\) is represented by
+\(ℤ[x]\).}
+\exercise{9.3}{}{}{Show that \(U\;{:}\;\mathbf{Top} → \mathbf{Set}\) is represented by the
+one-point space.}
+\exercise{9.4}{}{}{Show that \(𝒫\;{:}\;\mathbf{Set}^{\mathrm{op}} → \mathbf{Set}\) (with
+\(f ↦ f^{-1}\)) is represented by 2.}
+\exercise{9.5}{◆}{cf. Leinster, 4.1}{Show that \(G ↦ \{g ∈ G\;{:}\;g^{2} = e\}\) is a functor
+\(\mathbf{Grp} → \mathbf{Set}\), represented by \(ℤ_{2}\).}
+\exercise{9.6}{◆}{}{Show that \(G ↦ U(G) × U(G)\) is represented by the free group on two
+generators.}
+\exercise{9.7}{}{}{Show that \(A ↦ A × A\) on \(\mathbf{Set}\) is represented by 2.}
+\exercise{9.8}{◆}{}{Show that the constant functor \(\mathbf{Set} → \mathbf{Set}\) with
+value \(∅\) is not representable, but the constant functor with value 1
+is.}
+\exercise{9.9}{}{}{Describe \(H^{p}\) for an element \(p\) of an ordered set \(P\).}
+\exercise{9.10}{◆}{}{For a group \(G\) as a one-object category, describe
+\(H^{⋆}\;{:}\;G → \mathbf{Set}\) as a \(G\)-set.}
+\exercise{9.11}{}{}{Describe the Yoneda embedding of an ordered set \(P\).}
+\exercise{9.12}{}{}{Show that \(V ↦\) (underlying set of \(V^{*}\)) is a functor
+\((\mathbf{Vect}_{k})^{\mathrm{op}} → \mathbf{Set}\), represented by
+\(k\). (Here \(V^{*}\) is the dual space, written \(V^{\prime}\) in
+\xref{sec-III-11}{Book III, section 11}.)}
+\exercise{9.13}{}{}{Deduce from \xref{it-V-9.4}{Proposition 9.4}, without computation, that
+\(U\;{:}\;\mathbf{Vect}_{k} → \mathbf{Set}\) is representable, and find
+a representing object.}
+\exercise{9.14}{}{}{Show that a functor isomorphic to a representable functor is
+representable.}
+\exercise{9.15}{★}{}{Show that the forgetful functor from the category of fields (and ring
+homomorphisms between them) to \(\mathbf{Set}\) is not representable.}
+
+\hinthead
+
+\hint{9.2}{A ring homomorphism out of \(ℤ[x]\) is determined by the image of \(x\),
+which can be anything.}
+\hint{9.5}{In \(ℤ_{2} = \{0, 1\}\), \(1 + 1 = 0\).}
+\hint{9.6}{Use the adjunction \(F ⊣ U\) and a two-element set.}
+\hint{9.8}{\(H^{A}(A)\) always contains \(1_{A}\). Which set has exactly one map to
+every set?}
+\hint{9.10}{\(H^{⋆}(⋆) = G(⋆, ⋆)\) is the underlying set of \(G\); what does
+composing with \(g\) do?}
+\hint{9.15}{A field homomorphism preserves 1 and is injective, so it preserves the
+characteristic. Look at \(\mathbf{Field}(K, ℚ)\) and
+\(\mathbf{Field}(K, 𝔽_{2})\).}

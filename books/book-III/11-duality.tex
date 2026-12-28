@@ -1,0 +1,355 @@
+\gdef\seclabel{Core}\sectionpage{11}{Duality}{after Axler, section 3F\par\lab{You need} \xref{sec-III-7}{Sections 7} (linear maps on a basis),
+\xref{sec-III-8}{8} (the fundamental theorem) and \xref{sec-III-9}{9}
+(dimension of \(ℒ(V, W)\))}
+
+\head{The question}
+
+How can we measure vectors by numbers, and what happens to a linear map
+when we look at measurements instead of vectors?
+
+\head{The idea}
+
+A linear functional is a ``linear measurement'': a way of turning each
+vector into a number, linearly. The dual space collects all of them.
+
+\figIIIelevenLevels
+
+\head{Linear functionals and the dual space}
+
+\nexttarget{it-\bookid-11.1}\statement{Definition 11.1}{Linear functional}{Axler 3.108}{A \emph{linear functional} on \(V\) is a linear map from \(V\) to \(𝐅\),
+that is, an element of \(ℒ(V, 𝐅)\).}
+
+\nexttarget{it-\bookid-11.2}\statement{Definition 11.2}{Dual space}{Axler 3.110}{The \emph{dual space} of \(V\) is \(V^{\prime} = ℒ(V, 𝐅)\), the vector
+space of all linear functionals on \(V\).}
+
+\nexttarget{it-\bookid-11.3}\statement{Theorem 11.3}{}{Axler 3.111}{If \(V\) is finite-dimensional, then so is \(V^{\prime}\), and
+\(\operatorname{dim}V^{\prime} = \operatorname{dim}V\). Indeed
+\(\operatorname{dim}ℒ(V, 𝐅) = (\operatorname{dim}V)(\operatorname{dim}𝐅) = \operatorname{dim}V\)
+(\xref{it-III-9.8}{Theorem 9.8}).}
+
+\head{The dual basis}
+
+\nexttarget{it-\bookid-11.4}\statement{Definition 11.4}{Dual basis}{Axler 3.112}{Let \(v_{1}\), \(\ldots\), \(v_{n}\) be a basis of \(V\). Its \emph{dual
+basis} is the list \(φ_{1}\), \(\ldots\), \(φ_{n}\) in \(V^{\prime}\)
+given by
+
+\display{\varphi_j(v_k) = \begin{cases} 1 & \text{if } k = j \\ 0 & \text{if } k \neq j \end{cases}}}
+
+Each \(φ_{j}\) exists and is unique by the linear map lemma
+(\xref{it-III-7.2}{Lemma 7.2}). For the standard basis of \(𝐅^{n}\),
+\(φ_{j}(x_{1}, \ldots, x_{n}) = x_{j}\) (Axler 3.113).
+
+The dual basis consists of the coordinate functions: \(φ_{j}\) reads off
+the \(j\)-th coordinate (\xref{it-III-11.5}{Proposition 11.5}).
+
+\nexttarget{it-\bookid-11.5}\statement{Proposition 11.5}{The dual basis gives coordinates}{Axler 3.114}{If \(v_{1}\), \(\ldots\), \(v_{n}\) is a basis of \(V\) with dual basis
+\(φ_{1}\), \(\ldots\), \(φ_{n}\), then for every \(v ∈ V\)
+
+\display{v = \varphi_1(v)\, v_1 + \cdots + \varphi_n(v)\, v_n}}
+
+\nexttarget{it-\bookid-11.6}\statement{Theorem 11.6}{The dual basis is a basis}{Axler 3.116}{If \(V\) is finite-dimensional, the dual basis of a basis of \(V\) is a
+basis of \(V^{\prime}\).}
+
+\emph{Proof.} Let \(v_{1}\), \(\ldots\), \(v_{n}\) be a basis of \(V\)
+with dual basis \(φ_{1}\), \(\ldots\), \(φ_{n}\). If
+\(v = c_{1}v_{1} + \cdots + c_{n}v_{n}\), applying the linear \(φ_{j}\)
+kills every term but one and gives \(φ_{j}(v) = c_{j}\): this proves
+\xref{it-III-11.5}{Proposition 11.5}.
+
+If \(a_{1}φ_{1} + \cdots + a_{n}φ_{n} = 0\) in \(V^{\prime}\), applying
+both sides to \(v_{k}\) gives \(a_{k} = 0\); so \(φ_{1}\), \(\ldots\),
+\(φ_{n}\) is independent. It has length
+\(n = \operatorname{dim}V^{\prime}\) (\xref{it-III-11.3}{Theorem 11.3}),
+so it is a basis (\xref{it-III-6.4}{Theorem 6.4}). ∎
+
+So, for finite-dimensional \(V\), \(V^{\prime}\) has the same dimension
+as \(V\), but the two spaces are not naturally the same: to match them
+you must make a choice, such as a basis, and the matching in general
+changes with that choice.
+
+\head{The dual map runs backwards}
+
+The dual map runs \emph{backwards}: \(T\) goes from \(V\) to \(W\), but
+\(T^{\prime}\) goes from \(W^{\prime}\) to \(V^{\prime}\), because a
+measurement on \(W\) can be pulled back to \(V\) by first applying
+\(T\).
+
+\nexttarget{it-\bookid-11.7}\statement{Definition 11.7}{Dual map}{Axler 3.118}{The \emph{dual map} of \(T ∈ ℒ(V, W)\) is
+\(T^{\prime} ∈ ℒ(W^{\prime}, V^{\prime})\) given by
+\(T^{\prime}(φ) = φ ∘ T\). It is linear: \((φ + ψ) ∘ T = φ ∘ T + ψ ∘ T\)
+and \((λφ) ∘ T = λ(φ ∘ T)\).}
+
+\figIIIelevenPull
+
+\nexttarget{it-\bookid-11.8}\statement{Proposition 11.8}{Algebraic properties of dual maps}{Axler 3.120}{For \(S\), \(T ∈ ℒ(V, W)\) and \(λ ∈ 𝐅\),
+\((S + T)^{\prime} = S^{\prime} + T^{\prime}\) and
+\((λT)^{\prime} = λT^{\prime}\). For \(T ∈ ℒ(V, W)\) and
+\(S ∈ ℒ(W, U)\), \((ST)^{\prime} = T^{\prime}S^{\prime}\)
+(\xref{ex-III-11.6}{exercise 11.6}).}
+
+\head{Example: differentiation, dualised}
+
+Let \(D\) be differentiation on \(𝒫(ℝ)\) (as in Axler 3.119). Here the
+prime has two meanings: \(D^{\prime}\) is the dual map and
+\(p^{\prime}\) is the derivative. For the functional \(φ(p) = p(3)\),
+\(D^{\prime}(φ)(p) = φ(Dp) = p^{\prime}(3)\): ``evaluate at 3'', pulled
+back by \(D\), is ``differentiate, then evaluate at 3''.
+
+For \(ψ(p) = ∫_{0}^{1}p\),
+\(D^{\prime}(ψ)(p) = ∫_{0}^{1}p^{\prime} = p(1) − p(0)\). So
+\(D^{\prime}\) sends the functional ``integrate over \([0, 1]\)'' to the
+functional ``value at 1 minus value at 0''.
+
+\head{Annihilators}
+
+\nexttarget{it-\bookid-11.9}\statement{Definition 11.9}{Annihilator}{Axler 3.121}{For a subset \(U ⊆ V\), the \emph{annihilator} of \(U\) is \(U^{0} =\)
+\{\(φ ∈ V^{\prime}\;{:}\;φ(u) = 0\) for all \(u ∈ U\)\}.}
+
+\nexttarget{it-\bookid-11.10}\statement{Proposition 11.10}{}{Axler 3.124}{\(U^{0}\) is a subspace of \(V^{\prime}\): it contains the zero
+functional, and if \(φ\) and \(ψ\) vanish on \(U\), so do \(φ + ψ\) and
+\(λφ\).}
+
+\nexttarget{it-\bookid-11.11}\statement{Theorem 11.11}{Dimension of the annihilator}{Axler 3.125}{If \(V\) is finite-dimensional and \(U\) is a subspace of \(V\), then
+
+\display{\dim U^0 = \dim V - \dim U}}
+
+One proof: extend a basis \(u_{1}\), \(\ldots\), \(u_{m}\) of \(U\) to a
+basis \(u_{1}\), \(\ldots\), \(u_{m}\), \(\ldots\), \(u_{n}\) of \(V\);
+then the last \(n − m\) vectors \(φ_{m+1}\), \(\ldots\), \(φ_{n}\) of
+the dual basis form a basis of \(U^{0}\). They are independent
+(\xref{it-III-11.6}{Theorem 11.6}) and vanish on \(U\). They span
+\(U^{0}\): a functional \(φ\) equals
+\(φ(u_{1})φ_{1} + \cdots + φ(u_{n})φ_{n}\), since both sides agree on
+each \(u_{k}\), and for \(φ ∈ U^{0}\) the first \(m\) coefficients are
+0.
+
+\nexttarget{it-\bookid-11.12}\statement{Corollary 11.12}{}{Axler 3.127}{Let \(V\) be finite-dimensional and \(U\) a subspace. Then
+\(U^{0} = \{0\}\) if and only if \(U = V\), and \(U^{0} = V^{\prime}\)
+if and only if \(U = \{0\}\). The proof is
+\xref{ex-III-11.13}{exercise 11.13}.}
+
+\head{\(T^{\prime}\) mirrors \(T\)}
+
+Everything about \(T\) is mirrored in \(T^{\prime}\): null spaces and
+ranges become annihilators (\xref{it-III-11.13}{Theorems 11.13} and
+\xref{it-III-11.14}{11.14}), and injective and surjective are exchanged
+(\xref{it-III-11.15}{Corollary 11.15}).
+
+\nexttarget{it-\bookid-11.13}\statement{Theorem 11.13}{Null space of \(T^{\prime}\)}{Axler 3.128}{Let \(V\) and \(W\) be finite-dimensional and \(T ∈ ℒ(V, W)\). Then
+
+\display{\operatorname{null} T' = (\operatorname{range} T)^0 \qquad \dim \operatorname{null} T' = \dim \operatorname{null} T + \dim W - \dim V}}
+
+\nexttarget{it-\bookid-11.14}\statement{Theorem 11.14}{Range of \(T^{\prime}\)}{Axler 3.130}{Let \(V\) and \(W\) be finite-dimensional and \(T ∈ ℒ(V, W)\). Then dim
+range \(T^{\prime} = \operatorname{dim}\) range \(T\)
+(\xref{ex-III-11.12}{exercise 11.12}), and
+
+\display{\operatorname{range} T' = (\operatorname{null} T)^0}}
+
+\nexttarget{it-\bookid-11.15}\statement{Corollary 11.15}{}{Axler 3.129, 3.131}{Let \(V\) and \(W\) be finite-dimensional and \(T ∈ ℒ(V, W)\). Then
+
+\display{T \text{ surjective} \iff T' \text{ injective} \qquad T \text{ injective} \iff T' \text{ surjective}}}
+
+\head{Proof, step by step: null space and range of $T^{\prime}$ (Theorems 11.13 and 11.14)}
+
+Let \(V\) and \(W\) be finite-dimensional and \(T ∈ ℒ(V, W)\).
+
+\begin{steps}
+\step{The null space.}{A functional is 0 when it is 0 at every vector, and the vectors $Tv$ are
+exactly the elements of range \(T\).}{For \(φ ∈ W^{\prime}\):
+\(φ ∈ \operatorname{null}T^{\prime} ⟺ φ ∘ T = 0 ⟺ φ(Tv) = 0\) for every
+\(v ∈ V ⟺ φ ∈\) $(\operatorname{range} T)^0$. So null \(T^{\prime} =\)
+$(\operatorname{range} T)^0$.}
+\step{Its dimension.}{\xref{it-III-11.11}{Theorem 11.11} for the subspace range \(T\) of
+\(W\), then the fundamental theorem of linear maps for \(T\).}{$\dim\operatorname{null}T' = \dim W - \dim\operatorname{range}T = \dim W - (\dim V - \dim\operatorname{null}T)$.}
+\step{One inclusion for the range.}{A linear functional sends 0 to 0.}{If \(φ = T^{\prime}(ψ) = ψ ∘ T\) and \(v ∈ \operatorname{null}T\), then
+\(φ(v) = ψ(Tv) = ψ(0) = 0\). So range \(T^{\prime} ⊆\)
+$(\operatorname{null} T)^0$.}
+\step{Equality by counting.}{\xref{ex-III-11.12}{Exercise 11.12}, the fundamental theorem and
+\xref{it-III-11.11}{Theorem 11.11} give the three equalities, and a
+subspace of full finite dimension is the whole space
+(\xref{it-III-6.5}{Theorem 6.5}).}{$\dim\operatorname{range}T' = \dim\operatorname{range}T = \dim V - \dim\operatorname{null}T = \dim(\operatorname{null}T)^0$,
+so range \(T^{\prime} =\) $(\operatorname{null} T)^0$. ∎}
+\end{steps}
+
+\xref{it-III-11.15}{Corollary 11.15} follows at once: \(T^{\prime}\) is
+injective \(⟺\) $(\operatorname{range} T)^0$
+\(= \{0\} ⟺ \operatorname{range}T = W\)
+(\xref{it-III-11.12}{Corollary 11.12}) \(⟺ T\) is surjective; and
+\(T^{\prime}\) is surjective \(⟺\) $(\operatorname{null} T)^0$
+\(= V^{\prime} ⟺ \operatorname{null}T = \{0\}\)
+(\xref{it-III-11.12}{Corollary 11.12}) \(⟺ T\) is injective.
+
+\head{The double dual}
+
+\nexttarget{it-\bookid-11.16}\statement{Theorem 11.16}{The double dual}{}{Let \(V^{\prime\prime} = (V^{\prime})^{\prime}\) and, for
+\(T ∈ ℒ(V, W)\),
+\(T^{\prime\prime} = (T^{\prime})^{\prime} ∈ ℒ(V^{\prime\prime}, W^{\prime\prime})\).
+Define \(Λ_{V}\;{:}\;V → V^{\prime\prime}\) by \((Λ_{V}\,v)(φ) = φ(v)\):
+``evaluate at \(v\)''. Then \(Λ_{V}\) is linear, and if \(V\) is
+finite-dimensional it is an isomorphism. Moreover, for every
+\(T ∈ ℒ(V, W)\), \(T^{\prime\prime} ∘ Λ_{V} = Λ_{W} ∘ T\). (cf. Axler,
+3F, exercise 32)}
+
+\emph{Proof.} \emph{\(Λ_{V}\) is linear.}
+\((Λ_{V}(v + w))(φ) = φ(v + w) = φ(v) + φ(w)\), and similarly for
+scalars, so \(Λ_{V}\) is linear.
+
+\emph{It is an isomorphism in finite dimensions.} Let \(V\) be
+finite-dimensional. If \(Λ_{V}\,v = 0\), then \(φ(v) = 0\) for every
+\(φ ∈ V^{\prime}\). If \(v\) were not 0, we could extend the list \(v\)
+to a basis of \(V\) and take the first vector of the dual basis, which
+gives \(φ(v) = 1\). So \(v = 0\), and \(Λ_{V}\) is injective. By
+\xref{it-III-11.3}{Theorem 11.3} twice,
+\(\operatorname{dim}V^{\prime\prime} = \operatorname{dim}V^{\prime} = \operatorname{dim}V\),
+so the injective \(Λ_{V}\) is an isomorphism
+(\xref{it-III-9.4}{Theorem 9.4}).
+
+\emph{The two ways round agree.} Finally, for \(v ∈ V\) and
+\(φ ∈ W^{\prime}\):
+
+\nopagebreak
+
+\display{\big(T''(\Lambda_V v)\big)(\varphi) = (\Lambda_V v)(T'\varphi) = (T'\varphi)(v) = \varphi(Tv) = \big(\Lambda_W(Tv)\big)(\varphi) \qquad\blacksquare}
+
+\figIIIelevenDouble
+
+No basis was chosen to define \(Λ_{V}\) (a basis only helped to prove
+injectivity). This is what people mean when they say that
+\(V ≅ V^{\prime\prime}\) is \emph{natural}, while \(V ≅ V^{\prime}\) is
+not.
+
+\begin{mistakes}
+\mistake{Believing \(V\) and \(V^{\prime}\) are naturally the same.}{For finite-dimensional \(V\) they have the same dimension, but an
+isomorphism \(V → V^{\prime}\) in general needs a choice, such as a
+basis. Only \(V ≅ V^{\prime\prime}\) is natural
+(\xref{it-III-11.16}{Theorem 11.16}).}
+\mistake{Thinking that \(φ_{1}\) depends only on \(v_{1}\).}{The dual basis depends on the whole basis. In \(𝐅^{2}\), the dual basis
+of \(e_{1}\), \(e_{2}\) starts with \((x, y) ↦ x\), but the dual basis
+of \(e_{1}\), \(e_{1} + e_{2}\) starts with \((x, y) ↦ x − y\)
+(\xref{ex-III-11.1}{exercise 11.1}), although \(v_{1} = e_{1}\) in both.}
+\mistake{Writing \((ST)^{\prime} = S^{\prime}T^{\prime}\).}{\((ST)^{\prime} = T^{\prime}S^{\prime}\). For \(T ∈ ℒ(V, W)\) and
+\(S ∈ ℒ(W, U)\), \(S^{\prime}T^{\prime}\) is not even defined in
+general, since \(T^{\prime}\) ends in \(V^{\prime}\) and \(S^{\prime}\)
+starts at \(U^{\prime}\).}
+\mistake{Using \(\operatorname{dim}V^{\prime} = \operatorname{dim}V\), or
+\(V ≅ V^{\prime\prime}\), for infinite-dimensional \(V\).}{\xref{it-III-11.3}{Theorems 11.3} and \xref{it-III-11.6}{11.6} and the
+isomorphism in \xref{it-III-11.16}{Theorem 11.16} assume that \(V\) is
+finite-dimensional, and their proofs count dimensions. The definitions
+of \(V^{\prime}\), \(T^{\prime}\), \(U^{0}\) and \(Λ\) need no such
+assumption.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+The rule \(V ↦ V^{\prime}\), \(T ↦ T^{\prime}\) is a \emph{contravariant
+functor} (\xref{sec-V-2}{Book V, section 2}): it sends each space to a
+space and each linear map to a linear map in the opposite direction, it
+sends the identity to the identity, and it reverses composition,
+\((ST)^{\prime} = T^{\prime}S^{\prime}\).
+
+The family of maps \(Λ_{V}\;{:}\;V → V^{\prime\prime}\), one for each
+space \(V\), satisfies \(T^{\prime\prime} ∘ Λ_{V} = Λ_{W} ∘ T\) for
+every linear map \(T\): it is a \emph{natural transformation} from the
+identity functor to the double-dual functor
+(\xref{sec-V-3}{Book V, section 3}), and on finite-dimensional spaces a
+natural isomorphism.
+
+When Eilenberg and Mac Lane founded category theory in 1945, this was
+their motivating example: they wanted to say precisely why
+\(V ≅ V^{\prime\prime}\) is ``natural'' while \(V ≅ V^{\prime}\) is not.
+For \(V^{\prime}\) the question cannot even be asked in the same form,
+because \(V ↦ V^{\prime}\) reverses arrows while the identity does not,
+so there is no square to commute.
+
+Annihilators give one more pattern: \(U ↦ U^{0}\) reverses inclusions
+(\xref{ex-III-11.8}{exercise 11.8}) and turns sums into intersections
+(\xref{ex-III-11.9}{exercise 11.9}), and in finite dimensions it is a
+bijection between the subspaces of \(V\) and the subspaces of
+\(V^{\prime}\) (cf. Axler, 3F, exercises 20 and 26). An
+inclusion-reversing correspondence of this kind is called a \emph{Galois
+connection}; in the language of Book V it is an adjunction between
+ordered sets, viewed as categories, with one of the two orders reversed.
+
+\takeaway{\(V^{\prime}\) consists of linear measurements; \(T^{\prime}\) runs
+backwards and mirrors \(T\); for finite-dimensional \(V\),
+\(V ≅ V^{\prime\prime}\) naturally, without any choice of basis.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-11.5}{11.5},
+\xref{ex-\bookid-11.6}{11.6}, \xref{ex-\bookid-11.7}{11.7},
+\xref{ex-\bookid-11.14}{11.14}, \xref{ex-\bookid-11.15}{11.15}.
+
+\exercise{11.1}{}{}{Find the dual basis of the basis \((1, 0)\), \((1, 1)\) of \(𝐅^{2}\).}
+\exercise{11.2}{◆}{}{Show that every \(φ ∈ (𝐅^{n})^{\prime}\) has the form
+\(x ↦ c_{1}x_{1} + \cdots + c_{n}x_{n}\), and that
+\((𝐅^{n})^{\prime} ≅ 𝐅^{n}\).}
+\exercise{11.3}{}{cf. Axler, 3F}{Find the dual basis of the basis 1, \(x\), \(x^{2}\) of \(𝒫_{2}(ℝ)\).}
+\exercise{11.4}{}{cf. Axler, 3F}{Prove that every linear functional is either 0 or surjective.}
+\exercise{11.5}{}{}{Let \(T(x, y) = (x + y, y)\) on \(𝐅^{2}\), and let \(φ_{1}\), \(φ_{2}\)
+be the dual basis of the standard basis. Write \(T^{\prime}(φ_{1})\) and
+\(T^{\prime}(φ_{2})\) as combinations of \(φ_{1}\) and \(φ_{2}\).}
+\exercise{11.6}{}{cf. Axler 3.120}{Prove that \((ST)^{\prime} = T^{\prime}S^{\prime}\) for \(T ∈ ℒ(V, W)\)
+and \(S ∈ ℒ(W, U)\).}
+\exercise{11.7}{}{}{Find a basis of \(U^{0}\), where \(U = \operatorname{span}((1, 1, 0))\)
+in \(ℝ^{3}\).}
+\exercise{11.8}{}{cf. Axler, 3F}{If \(U ⊆ W\) are subsets of \(V\), prove that \(W^{0} ⊆ U^{0}\).}
+\exercise{11.9}{◆}{cf. Axler, 3F}{For subspaces \(U\) and \(W\) of \(V\), prove that
+\((U + W)^{0} = U^{0} ∩ W^{0}\).}
+\exercise{11.10}{◆}{cf. Axler, 3F}{Let \(V\) be finite-dimensional, and let \(φ_{1}\), \(\ldots\),
+\(φ_{n}\) be a basis of \(V^{\prime}\). Show that \(V\) has a basis
+\(v_{1}\), \(\ldots\), \(v_{n}\) whose dual basis is \(φ_{1}\),
+\(\ldots\), \(φ_{n}\).}
+\exercise{11.11}{}{}{For \(φ(p) = p(1)\) on \(𝒫_{2}(ℝ)\) and \(D\) differentiation on
+\(𝒫_{2}(ℝ)\), compute \(D^{\prime}(φ)(x^{2})\).}
+\exercise{11.12}{◆}{cf. Axler 3.130}{If \(V\) and \(W\) are finite-dimensional and \(T ∈ ℒ(V, W)\), prove
+that dim range \(T^{\prime} = \operatorname{dim}\) range \(T\).}
+\exercise{11.13}{◆}{cf. Axler 3.127}{Let \(V\) be finite-dimensional and \(U\) a subspace. Prove that
+\(U^{0} = V^{\prime}\) if and only if \(U = \{0\}\), and
+\(U^{0} = \{0\}\) if and only if \(U = V\).}
+\exercise{11.14}{◆}{}{Let \(v_{1}\), \(v_{2}\) be a basis of \(V\) with dual basis \(φ_{1}\),
+\(φ_{2}\). Find the dual basis of \(2v_{1}\), \(v_{2}\), and show that
+it is not obtained by doubling \(φ_{1}\).}
+\exercise{11.15}{★}{cf. Axler, 3F}{If \(φ\), \(ψ ∈ V^{\prime}\) and null \(φ ⊆ \operatorname{null}ψ\),
+prove that \(ψ = cφ\) for some \(c ∈ 𝐅\).}
+
+\hinthead
+
+\hint{11.2}{See \xref{ex-III-7.11}{exercise 7.11}.}
+\hint{11.9}{\(U\) and \(W\) are contained in \(U + W\), and every element of
+\(U + W\) is \(u + w\).}
+\hint{11.10}{Take the dual basis of \(φ_{1}\), \(\ldots\), \(φ_{n}\) in
+\(V^{\prime\prime}\), and use \xref{it-III-11.16}{Theorem 11.16} to come
+back to \(V\).}
+\hint{11.12}{Use \xref{it-III-11.13}{Theorem 11.13},
+\xref{it-III-11.11}{Theorem 11.11} and the fundamental theorem of linear
+maps.}
+\hint{11.13}{Use the dimension formula of \xref{it-III-11.11}{Theorem 11.11}.}
+\hint{11.14}{Check the defining property \(φ_{j}(v_{k})\) on the new basis directly.}
+\hint{11.15}{If \(φ ≠ 0\), choose \(u\) with \(φ(u) = 1\) and write
+\(v = (v − φ(v)u) + φ(v)u\).}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  The operations on \(V/U\) are well defined
+  (\xref{it-III-10.10}{Theorem 10.10}).
+\item
+  \(V/\)(null \(T\)) \(≅ \operatorname{range}T\)
+  (\xref{it-III-10.14}{Theorem 10.14}).
+\item
+  The universal property of the quotient
+  (\xref{it-III-10.15}{Theorem 10.15}).
+\item
+  The dual basis is a basis of \(V^{\prime}\)
+  (\xref{it-III-11.6}{Theorem 11.6}).
+\item
+  \(T\) is surjective if and only if \(T^{\prime}\) is injective
+  (\xref{it-III-11.15}{Corollary 11.15}).
+\item
+  The double dual map \(Λ_{V}\) is an isomorphism when \(V\) is
+  finite-dimensional, and \(T^{\prime\prime} ∘ Λ_{V} = Λ_{W} ∘ T\)
+  (\xref{it-III-11.16}{Theorem 11.16}).
+\end{enumerate}}

@@ -1,0 +1,81 @@
+\sectionpage{11}{False guesses}{}
+
+Each of these sentences is plausible, and false. Cover the right-hand
+column and find a counterexample yourself first.
+
+\head{Structures}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.876\hsize\raggedright\arraybackslash}X>{\hsize=1.124\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} The guess} & \leavevmode{\sffamily\bfseries\color{ac} What refutes it} \\\midrule
+Every subgroup can be divided out. & \(\{e, s\}\) in \(D_{4}\): the product of cosets is not well defined
+(\xref{sec-II-14}{Book II, section 14}) \\
+Isomorphic means ``the same'', so \(V\) and \(V^{\prime}\) are as good
+as \(V\) and \(V^{\prime\prime}\). & \(V ≅ V^{\prime}\) in general needs a choice, such as a basis;
+\(V ≅ V^{\prime\prime}\) does not (\(V\) finite-dimensional;
+\xref{sec-III-11}{Book III, section 11}) \\
+A continuous bijection is a homeomorphism. & \([0, 1)\) wrapped around the circle; other examples in
+\xref{sec-IV-5}{Book IV, section 5} \\
+A quotient of a good space is a good space. & \(ℝ\) with \((0, 1)\) collapsed to a point is not Hausdorff
+(\xref{sec-IV-7}{Book IV, section 7}) \\
+Limits of sequences are unique. & An infinite set with the finite-complement topology
+(\xref{sec-IV-4}{Book IV, section 4}) \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\head{Categories}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.864\hsize\raggedright\arraybackslash}X>{\hsize=1.136\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} The guess} & \leavevmode{\sffamily\bfseries\color{ac} What refutes it} \\\midrule
+An arrow that is monic and epic is an isomorphism. & \(0 → 1\) in a poset; \(ℤ → ℚ\) in rings. In a topos the guess is true
+(\xref{it-VII-7.3}{Book VII, Corollary 7.3}) \\
+Isomorphic values give isomorphic functors. & \(F(A) ≅ G(A)\) for every \(A\) may fail to be natural
+(\xref{sec-V-3}{Book V, section 3}) \\
+An arrow is determined by its effect on elements \(1 → A\). & The object \((∅ → \{0\})\) of \(\mathbf{Set}^{→}\) has no elements, and
+two different arrows leave it (\xref{sec-VII-1}{Book VII, section 1}) \\
+Disjoint coproducts make a good ``union''. & In \(\mathbf{Ab}\) they are disjoint and not stable
+(\xref{sec-VIII-25}{Book VIII, section 25}) \\
+A functor with a left adjoint is monadic. & \(\mathbf{Top} → \mathbf{Set}\) (\xref{sec-V-21}{Book V, section 21}) \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\head{Logic in a topos}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.894\hsize\raggedright\arraybackslash}X>{\hsize=1.106\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} The guess} & \leavevmode{\sffamily\bfseries\color{ac} What refutes it} \\\midrule
+\(¬¬U = U\). & \(ℝ ∖ \{0\}\) in \(ℝ\) (\xref{sec-IV-11}{Book IV, section 11}) \\
+Two truth values make the logic classical. & \(M_{2}\)-sets (\xref{sec-VII-8}{Book VII, section 8}) \\
+Classical logic means two truth values. & \(\mathbf{Set}^{2}\) (\xref{sec-VII-11}{Book VII, section 11}) \\
+If all tautologies are valid, the topos is Boolean. & \(M_{2}\)-sets again: validity only sees the subobjects of 1
+(\xref{it-VII-11.6}{Book VII, Corollary 11.6}) \\
+Classical logic brings choice with it. & \(G → 1\) has no section for a group \(G ≠ \{e\}\)
+(\xref{ex-VIII-13.13}{Book VIII, exercise 13.13}) \\
+Equivalent definitions stay equivalent. & Two definitions of ``field'' that differ in \(\operatorname{Sh}(ℝ)\)
+(\xref{sec-VIII-23}{Book VIII, section 23}) \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\head{Sheaves and geometric morphisms}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.748\hsize\raggedright\arraybackslash}X>{\hsize=1.252\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} The guess} & \leavevmode{\sffamily\bfseries\color{ac} What refutes it} \\\midrule
+Every presheaf glues. & Constant functions on a two-point discrete space
+(\xref{sec-VII-23}{Book VII, section 23}) \\
+``There is an \(x\)'' gives an \(x\). & The square root on \(ℂ ∖ \{0\}\)
+(\xref{it-VII-25.10}{Book VII, Proposition 25.10}) \\
+An epic arrow of sheaves is surjective on every open set. & \(t ↦\) (cos \(2πt\), sin \(2πt\)) over the circle
+(\xref{ex-VIII-3.10}{Book VIII, exercise 3.10}) \\
+Repairing a presheaf once is enough. & One plus step makes it separated; the second glues
+(\xref{sec-VIII-6}{Book VIII, section 6}) \\
+Inverse images preserve every true statement. & They preserve geometric ones. ``If \(a\) is not invertible, then
+\(a = 0\)'' holds for the continuous functions on \(ℝ\) and is lost at
+the stalk at 0 (\xref{sec-VIII-23}{Book VIII, section 23}) \\
+A subspace is a set of points. & The sublocale of \(ℝ\) for double negation
+(\xref{it-VIII-20.11}{Book VIII, Theorem 20.11}) \\
+Points have no symmetries. & \(BG\) (\xref{sec-VIII-16}{Book VIII, section 16}) \\
+Every topos has enough points. & \(\operatorname{Sh}(B)\), \(B\) without atoms
+(\xref{ex-VII-28.15}{Book VII, exercise 28.15}) \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\head{Use it as a test}
+
+When you can explain ten of these lines to somebody without looking, you
+know the examples. When you invent a statement of your own, run it down
+the list: most wrong statements about toposes die on
+\(\mathbf{Set}^{→}\), \(M_{2}\)-sets, \(G\)-sets or the circle.

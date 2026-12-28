@@ -1,0 +1,95 @@
+\sectionpage{8}{Choice, excluded middle and forcing}{}
+
+\head{The journey}
+
+\figCeightChoice
+
+\head{1. Choosing infinitely often}
+
+\emph{\xref{sec-I-17}{Book I, section 17};
+\xref{sec-IV-10}{Book IV, section 10}.} A surjection has a right inverse
+if we may choose one preimage for every point. For infinitely many
+points this needs an axiom. Zorn's lemma is the same axiom in a form
+that is easier to use.
+
+\head{2. The axiom is independent}
+
+\emph{\xref{sec-VI-12}{Book VI, section 12}.} If the other axioms of set
+theory (ZF) are consistent, it can neither be proved nor refuted from
+them (\xref{it-VI-12.6}{Book VI, Theorem 12.6}). Cohen's method for such
+results, forcing, builds a new model in which finite pieces of
+information are the stages.
+
+\head{3. Choice implies excluded middle}
+
+\emph{\xref{ex-VI-12.15}{Book VI, exercise 12.15};
+\xref{it-VII-20.10}{Book VII, Theorem 20.10}.} Given a proposition
+\(P\), glue the points 0 and 1 together ``if \(P\) holds''. A choice of
+representatives decides whether they were glued, so \(P ∨ ¬P\) holds.
+The argument is five lines long, and in a topos it says: if every epic
+has a section, then the topos is Boolean.
+
+\head{4. Excluded middle does not imply choice}
+
+\(G\)-sets are Boolean, and \(G → 1\) has no section when \(G\) has more
+than one element (\xref{ex-VIII-13.13}{Book VIII, exercise 13.13}). This
+failure is mild: seen from inside, sections exist, but they are not
+invariant. The \emph{internal} axiom of choice still holds. In Freyd's
+topos even the internal axiom fails, and the topos is Boolean
+(\xref{it-VIII-13.3}{Book VIII, Theorem 13.3}).
+
+\head{5. Forcing is a topos of sheaves}
+
+\emph{\xref{sec-VIII-12}{Book VIII, section 12}.} Take the poset of
+Cohen's conditions. Presheaves on it are sets that grow with the
+information, as in Kripke's models. The logic is intuitionistic. Then
+keep only the sheaves for the double negation topology: a statement now
+counts as true at a stage if no later stage excludes it for good. The
+result is Boolean, and in it the continuum hypothesis fails
+(\xref{it-VIII-12.9}{Book VIII, Theorem 12.9}).
+
+\head{6. Working without both}
+
+\emph{\xref{sec-VIII-29}{Book VIII, section 29}.} In a general topos
+neither principle is available. The compensation is that a proof without
+them is valid in all toposes at once.
+
+\head{What to see}
+
+Excluded middle and choice look like harmless truths about sets. In
+other toposes they are strong special properties, and the table shows
+that they are really different.
+
+\nopagebreak
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}llll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Topos} & \leavevmode{\sffamily\bfseries\color{ac} Boolean} & \leavevmode{\sffamily\bfseries\color{ac} internal choice} & \leavevmode{\sffamily\bfseries\color{ac} choice} \\\midrule
+\(\mathbf{Set}\) & yes & yes & yes \\
+\(\operatorname{Sh}(B)\), \(B\) a complete Boolean algebra & yes & yes & yes \\
+\(G\)-sets, \(G\) not trivial & yes & yes & no \\
+Freyd's topos & yes & no & no \\
+Schanuel topos & yes & no & no \\
+\(\mathbf{Set}^{→}\), \(\operatorname{Sh}(ℝ)\), \(M_{2}\)-sets & no & no & no \\
+\bottomrule\end{tabular}}\par\vspace{8pt}
+
+Here ``choice'' means that every epic has a section, the principle ES of
+Book VII. The line for \(\operatorname{Sh}(B)\) follows from
+\xref{it-VIII-12.10}{Book VIII, Theorem 12.10}, and the lines that are
+not Boolean from \xref{ex-VIII-13.15}{Book VIII, exercise 13.15}. For
+the Schanuel topos see the exercise.
+
+\head{Try it}
+
+In the Schanuel topos let \(X\) be the set of ordered pairs \((m, n)\)
+of different natural numbers and \(Y\) the set of two-element subsets of
+\(ℕ\). Show that \(X → Y\), \((m, n) ↦ \{m, n\}\), is epic, and that no
+function \(s\;{:}\;Y → X\), even one that is only fixed by the
+permutations that fix some finite set \(K\), is a section.
+
+\emph{Answer.} The map is surjective. Let \(σ\) exchange two numbers
+\(m\), \(n\) outside \(K\) and fix all others. Then \(σ\) fixes
+\(\{m, n\}\), so it must fix \(s(\{m, n\})\), which is \((m, n)\) or
+\((n, m)\); but it exchanges these two. The functions with a finite
+support \(K\) are the elements of \(X^{Y}\). So the sentence of
+\xref{it-VIII-14.6}{Book VIII, Theorem 14.6} fails, and with it the
+internal axiom of choice.

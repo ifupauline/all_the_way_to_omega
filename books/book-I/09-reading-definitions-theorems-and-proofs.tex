@@ -1,0 +1,359 @@
+\gdef\seclabel{Core}\sectionpage{9}{Reading definitions, theorems and proofs}{after Houston, chapters 14--19\par\lab{You need} \xref{sec-I-3}{Sections 3} (rules for reading), \xref{sec-I-6}{6}
+(converse and contrapositive) and \xref{sec-I-8}{8} (examples and
+non-examples)}
+
+\head{The question}
+
+How do you unpack a definition, a theorem or a proof that somebody else
+has written?
+
+\head{The idea}
+
+Mathematical text is compressed: every word in a definition matters, and
+every hypothesis in a theorem is there for a reason. Reading means
+decompressing: producing the examples, pictures and checks the author
+left out.
+
+The most revealing question about a proof is where each hypothesis is
+used. A hypothesis that is never used signals either a mistake or a
+stronger theorem.
+
+\head{The parts of mathematical text}
+
+\nexttarget{it-\bookid-9.1}\statement{Definition 9.1}{The parts of mathematical text}{}{\begin{itemize}
+\tightlist
+\item
+  A \emph{definition} gives the exact meaning of a word.
+\item
+  A \emph{theorem} is an important statement that has been proved,
+  usually of the form ``hypotheses \(⇒\) conclusion''. A
+  \emph{proposition} is a proved statement of lesser importance, a
+  \emph{lemma} is a proved statement used as a step towards another, and
+  a \emph{corollary} is a statement that follows quickly from a theorem.
+\item
+  A \emph{proof} is the argument that shows a statement is true.
+\item
+  A \emph{conjecture} is a statement believed to be true but not yet
+  proved.
+\item
+  An \emph{axiom} is a basic assumption taken without proof, such as
+  Euclid's axioms of geometry or the rules that define a group.
+\end{itemize}}
+
+The names theorem, proposition and lemma are a matter of taste, and
+authors disagree. What matters is that all of them have been proved. A
+conjecture has not, however strong the evidence: Fermat's Last Theorem
+was a conjecture for over 350 years, until Andrew Wiles proved it in the
+1990s.
+
+In a definition, ``if'' means ``if and only if''. ``An integer \(n\) is
+even if \(n = 2k\) for some integer \(k\)'' also says that only such
+\(n\) are even. A definition is the only place where ``if'' is read this
+way.
+
+\head{Stronger and weaker}
+
+\nexttarget{it-\bookid-9.2}\statement{Definition 9.2}{Stronger and weaker}{}{Let \(A\) and \(B\) be conditions on the same objects. If every object
+that satisfies \(A\) also satisfies \(B\), then \(A\) is \emph{stronger}
+than \(B\), and \(B\) is \emph{weaker} than \(A\). For example, ``\(n\)
+is divisible by 4'' is stronger than ``\(n\) is even''.
+
+A theorem becomes stronger when its hypothesis is replaced by a weaker
+one (it then applies to more objects) or its conclusion by a stronger
+one (it then says more). A theorem obtained by weakening the hypothesis
+of another is a \emph{generalisation} of it.}
+
+\figInineStronger
+
+\head{Reading a definition}
+
+\begin{enumerate}
+\tightlist
+\item
+  Observe every condition: an object qualifies only if all of them hold.
+\item
+  Ask what you are dealing with: often a known object with one extra
+  property.
+\item
+  Ask whether examples exist, and how many: none, one, finitely many,
+  infinitely many?
+\item
+  Find standard examples small enough to calculate with.
+\item
+  Find trivial examples (0, 1, \(∅\), a constant function) and extreme
+  ones on the boundary of the definition (\(∅\) and \(X\) as subsets of
+  \(X\); 2 among the primes).
+\item
+  Find non-examples.
+\item
+  Build new objects from old: is a subset of a finite set finite? Is a
+  subset of a group a group?
+\end{enumerate}
+
+\head{Reading a theorem}
+
+\begin{enumerate}
+\tightlist
+\item
+  Rewrite it as ``if \(\ldots\), then \(\ldots\)'' and name the
+  hypotheses and the conclusion.
+\item
+  Rate their strength (\xref{it-I-9.2}{Definition 9.2}). The best
+  theorems have weak hypotheses (they apply to many objects) and strong
+  conclusions (they say something precise).
+\item
+  Observe every word: does it say natural numbers or integers?
+\item
+  Say what it does: let you calculate, classify objects, or describe
+  structure?
+\item
+  Draw a picture, and apply it to simple, trivial and extreme examples.
+\item
+  Ask whether the converse is true.
+\item
+  Rewrite it in symbols if it is in words, and in words if it is in
+  symbols.
+\item
+  Try non-examples, drop each hypothesis in turn, and try to generalise.
+\end{enumerate}
+
+\head{Reading a proof}
+
+\begin{enumerate}
+\tightlist
+\item
+  Break it into pieces: an ``if and only if'' splits into two proofs.
+\item
+  Identify the methods. Authors rarely announce them: a contrapositive
+  often appears without a word.
+\item
+  Find where each hypothesis is used.
+\item
+  Run the proof on a concrete example, line by line. This is the single
+  most useful technique.
+\item
+  Check every step and every calculation ``left to the reader''.
+\item
+  Hunt for mistakes with extreme cases: zero, two inputs that coincide,
+  the empty set.
+\item
+  Apply the proof to a non-example and see exactly where it breaks.
+\item
+  Memorise by understanding: write the key idea of each paragraph in a
+  sentence.
+\end{enumerate}
+
+\head{Proof, step by step: reading a proof with the checklist}
+
+We apply the checklist for proofs to one short theorem (cf. Houston,
+Theorem 18.1).
+
+\emph{Theorem.} Let \(m\) and \(n\) be integers. Then \(mn\) is odd if
+and only if \(m\) and \(n\) are both odd.
+
+\emph{Proof.} Suppose \(m\) and \(n\) are odd. Then \(m = 2k + 1\) and
+\(n = 2j + 1\) for some integers \(k\) and \(j\), so
+\(mn = 2(2kj + k + j) + 1\), which is odd. Conversely, suppose \(m\) and
+\(n\) are not both odd. Without loss of generality \(m\) is even, say
+\(m = 2k\). Then \(mn = 2(kn)\) is even, so \(mn\) is not odd. ∎
+
+\begin{steps}
+\step{Break it into pieces.}{An equivalence is two implications (\xref{it-I-6.3}{Definition 6.3}),
+and each needs its own proof.}{The proof has two parts: ``if'' (\(m\) and \(n\) odd \(⇒ mn\) odd) and
+``only if'' (\(mn\) odd \(⇒ m\) and \(n\) odd). The word ``Conversely''
+marks the split.}
+\step{Identify the methods.}{By \xref{it-I-6.4}{Theorem 6.4} the contrapositive is equivalent to the
+implication, and by De Morgan ``not both odd'' means ``\(m\) is even or
+\(n\) is even''.}{The first part is direct. The second does not start from ``\(mn\) is
+odd'': it proves the contrapositive, ``\(m\) and \(n\) not both odd
+\(⇒ mn\) not odd'', without saying so.}
+\step{Find where each hypothesis is used.}{Without it the argument proves nothing, since \(4 = 2 · (3/2) + 1\) has
+the form \(2r + 1\) with \(r\) not an integer.}{``\(m\) and \(n\) are odd'' gives the forms \(2k + 1\) and \(2j + 1\).
+``Integers'' is used to say that \(2kj + k + j\) is an integer, which is
+what ``odd'' needs.}
+\step{Check the text.}{Every skipped calculation and every ``without loss of generality'' is an
+invitation to check.}{Expand: \((2k + 1)(2j + 1) = 4kj + 2k + 2j + 1 = 2(2kj + k + j) + 1\).
+And ``without loss of generality \(m\) is even'': if instead \(n\) is
+the even one, swap the names \(m\) and \(n\); nothing changes, since
+\(mn = nm\).}
+\step{Run it on an example.}{Concrete numbers show what each letter is doing.}{\(m = 3\) and \(n = 7\) give \(k = 1\), \(j = 3\), and
+\(2kj + k + j = 10\), so \(mn = 21 = 2 · 10 + 1\). For the converse,
+\(m = 6\) gives \(k = 3\) and \(mn = 6n = 2 · 3n\), even for \(n = 7\)
+and for \(n = 4\) alike.}
+\step{Try extreme cases.}{0, 1 and negative numbers are where hidden assumptions show up.}{\(m = 1\) gives \(k = 0\), and \(m = {−}1\) gives \(k = {−}1\); both are
+integers, so the proof survives. Houston states the theorem for natural
+numbers starting at 1 and takes \(k\) to be such a number: there
+\(m = 1\) forces \(k = 0\), outside his \(ℕ\), and this check catches
+the slip.}
+\step{Memorise the key idea in a sentence.}{A proof remembered by its idea can be rebuilt; a proof memorised word by
+word cannot.}{``Write odd numbers as \(2k + 1\) and multiply; for the converse, one
+even factor makes the product even''.}
+\end{steps}
+
+\figInineDominoes
+
+\head{Example: Pythagoras' theorem}
+
+\emph{Pythagoras' theorem:} in a triangle with a right angle between the
+sides \(a\) and \(b\), the third side \(c\) satisfies
+\(a^{2} + b^{2} = c^{2}\).
+
+\figIninePythagoras
+
+\emph{Proof by rearrangement.} Place four copies of the triangle inside
+a square of side \(a + b\), with the right angle of each triangle at one
+corner of the square. Their long sides enclose a tilted quadrilateral
+with all sides equal to \(c\). At each of its corners, the angle is 180°
+minus the two acute angles of the triangle, and these sum to 90°, so it
+is a square of area \(c^{2}\).
+
+Comparing areas:
+
+\nopagebreak
+
+\display{\begin{aligned} (a + b)^2 = 4 \cdot \tfrac{1}{2}ab + c^2 &\;\Longrightarrow\; a^2 + 2ab + b^2 = 2ab + c^2 \\ &\;\Longrightarrow\; a^2 + b^2 = c^2 \qquad \blacksquare \end{aligned}}
+
+\emph{Reading it:} the method is a comparison of areas, and the right
+angle is used several times (\xref{ex-I-9.7}{exercise 9.7}). The
+converse is also true (\xref{ex-I-9.5}{exercise 9.5}).
+
+\emph{Rating the theorem:} its hypothesis looks strong, since it covers
+only right triangles. But any triangle splits into two right triangles,
+so in fact it says something about every triangle. Its conclusion is an
+equation, which lets you calculate. The cosine rule,
+\(c^2 = a^2 + b^2 - 2ab\cos C\), generalises it to all triangles.
+
+\begin{mistakes}
+\mistake{Reading the ``if'' of a theorem as ``if and only if''.}{Only definitions work this way. For a theorem, the converse is a
+separate question (\xref{sec-I-6}{section 6}).}
+\mistake{Stating a theorem without its hypotheses.}{``\(a^{2} + b^{2} = c^{2}\)'' is false for most triangles; the theorem
+needs a right angle, with \(c\) the side opposite it.}
+\mistake{Using the converse where the contrapositive is needed, or the other way
+round (\xref{ex-I-9.6}{exercise 9.6}).}{}
+\mistake{Reading a proof passively.}{``It is easy to see'' and ``a calculation shows'' are instructions to
+check.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+A subgroup (\xref{sec-II-4}{Book II, section 4}) is a non-empty subset
+of a group closed under the operation and under inverses. Example on the
+square: the four rotations. Non-example: the reflections alone, since
+doing one reflection twice gives the identity, which is not a
+reflection. Read every new definition in Book II with the checklist
+above.
+
+\takeaway{Read a definition with examples and non-examples, a theorem by testing
+each hypothesis, and a proof by finding where each hypothesis is used.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-9.8}{9.8},
+\xref{ex-\bookid-9.9}{9.9}, \xref{ex-\bookid-9.11}{9.11},
+\xref{ex-\bookid-9.13}{9.13}, \xref{ex-\bookid-9.14}{9.14}.
+
+\exercise{9.1}{}{}{An integer \(n\) is a perfect square if \(n = m^{2}\) for some
+\(m ∈ ℤ\). Give two examples, two non-examples and two edge cases.}
+\exercise{9.2}{}{}{\(f\;{:}\;ℝ → ℝ\) is periodic if there is \(T > 0\) with
+\(f(x + T) = f(x)\) for all \(x\). Give an example and a non-example.
+Why require \(T > 0\)?}
+\exercise{9.3}{}{}{Identify the hypotheses and the conclusion: ``if \(n\) is an integer
+greater than 1, then \(n\) has a prime divisor''.}
+\exercise{9.4}{}{}{Show that the hypothesis ``greater than 1'' in
+\xref{ex-I-9.3}{exercise 9.3} is needed.}
+\exercise{9.5}{◆}{}{State the converse of Pythagoras' theorem. Is it true?}
+\exercise{9.6}{◆}{}{Is a triangle with sides 7, 24, 25 right-angled? One with sides 6, 7, 9?
+In each case, did you use Pythagoras' theorem, its converse or its
+contrapositive?}
+\exercise{9.7}{◆}{}{In the proof above, the right angle is used more than once. Find each
+use.}
+\exercise{9.8}{}{}{A binary operation on a set \(X\) is a function \(X × X → X\). Which of
+\(+\), \(−\), \(×\) and \(÷\) are binary operations on \(ℕ\)? On \(ℚ\)?
+On \(ℚ ∖ \{0\}\)?}
+\exercise{9.9}{}{}{A relation \(≤\) on a set is a \emph{partial order} if it is reflexive
+\((a ≤ a)\), antisymmetric (\(a ≤ b\) and \(b ≤ a\) imply \(a = b\)) and
+transitive (\(a ≤ b\) and \(b ≤ c\) imply \(a ≤ c\)). Is ``divides'' a
+partial order on \(ℕ\)? On \(ℤ\)? (Here \(a\) divides \(b\), written
+\(a \mid b\), when \(b = ak\) for some integer \(k\).)}
+\exercise{9.10}{}{}{Say in plain words, without symbols, what
+\(f^{-1}(S ∩ T) = f^{-1}(S) ∩ f^{-1}(T)\) means.}
+\exercise{9.11}{◆}{cf. Houston, ch. 18}{Claim: for natural numbers \(a\), \(b\), \(c\), \(d\), if \(ab = cd\)
+and \(a = c\), then \(b = d\). ``Proof: since \(a = c\), we have
+\(ab = ad\), and cancelling \(a\) gives \(b = d\).'' Test the claim on
+an extreme case, find the faulty step, and correct the statement.}
+\exercise{9.12}{}{}{Is each of these a definition, a theorem, a conjecture or an axiom?
+
+(a) There are infinitely many primes \(p\) for which \(p + 2\) is also
+prime.
+
+(b) A prime is an integer \(p ≥ 2\) whose only positive divisors are 1
+and \(p\).
+
+(c) \(\sqrt{2}\) is irrational.
+
+(d) Through two distinct points of the plane there is exactly one line.}
+\exercise{9.13}{◆}{cf. Houston, ch. 16}{In each pair, which theorem is stronger, and why?
+
+(a) ``If \(m\) and \(n\) are odd natural numbers, then \(mn\) is odd''
+and ``if \(m\) and \(n\) are odd integers, then \(mn\) is odd''.
+
+(b) ``If \(x^{2} + 2x + 1 = 0\), then \(x ≥ {−}1000\)'' and ``if
+\(x^{2} + 2x + 1 = 0\), then \(x = {−}1\)''.}
+\exercise{9.14}{◆}{cf. Houston, ch. 16}{\xref{sec-I-12}{Section 12} proves that \(\sqrt{2}\) is irrational.
+
+(a) Show that the generalisation ``for every \(n ∈ ℕ\), \(\sqrt{n}\) is
+irrational'' is false.
+
+(b) Is ``for every prime \(p\), \(\sqrt{p}\) is irrational'' a
+generalisation of the theorem?
+
+(c) Guess the weakest condition on \(n ∈ ℕ\) that makes ``\(\sqrt{n}\)
+is irrational'' true.}
+\exercise{9.15}{★}{cf. Houston, ch. 18}{Claim: for sets \(A\) and \(B\), \(A ≠ B\) if and only if
+\((A ∖ B) ∪ (B ∖ A) ≠ ∅\). ``Proof: if \(A = B\), then
+\((A ∖ B) ∪ (B ∖ A) = (A ∖ A) ∪ (A ∖ A) = ∅\). If \(A ≠ B\), there is an
+\(x\) in one of the sets but not in the other; say \(x ∈ A\) and
+\(x ∉ B\). Then \(x ∈ A ∖ B\), so \((A ∖ B) ∪ (B ∖ A) ≠ ∅\).''
+
+(a) Which direction does each half prove, and by which method?
+
+(b) Justify ``there is an \(x\) in one of the sets but not in the
+other'' and ``say \(x ∈ A\)''.
+
+(c) Run the proof on \(A = ∅\), \(B = \{1\}\).}
+
+\hinthead
+
+\hint{9.5}{Build a right triangle with legs \(a\) and \(b\), and compare it with
+the given triangle.}
+\hint{9.6}{For 6, 7, 9: if the triangle had a right angle, which side would be
+opposite it?}
+\hint{9.7}{Look at the corners of the big square, the corners of the inner figure,
+and the area of one triangle.}
+\hint{9.11}{Try \(a = c = 0\).}
+\hint{9.13}{Use \xref{it-I-9.2}{Definition 9.2}: compare the hypotheses, then the
+conclusions.}
+\hint{9.14}{For (c), list \(\sqrt{0}\), \(\sqrt{1}\), \(\ldots\), \(\sqrt{10}\) and
+mark the ones that are rational.}
+\hint{9.15}{Write ``\(A = B\)'' as ``\(A ⊆ B\) and \(B ⊆ A\)'', and negate it with
+De Morgan and \xref{it-I-7.3}{Theorem 7.3}.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  Pythagoras' theorem, by rearranging four copies of the triangle
+  (\xref{sec-I-9}{section 9}).
+\item
+  The converse of Pythagoras' theorem (\xref{ex-I-9.5}{exercise 9.5}).
+\item
+  For integers \(m\) and \(n\), \(mn\) is odd if and only if \(m\) and
+  \(n\) are both odd (\xref{sec-I-9}{section 9}).
+\item
+  If \(ab = ad\) and \(a ≠ 0\), then \(b = d\), and why ``\(a ≠ 0\)'' is
+  needed (\xref{ex-I-9.11}{exercise 9.11}).
+\item
+  For sets \(A\) and \(B\), \(A ≠ B\) if and only if
+  \((A ∖ B) ∪ (B ∖ A) ≠ ∅\) (\xref{ex-I-9.15}{exercise 9.15}).
+\end{enumerate}}

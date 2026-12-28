@@ -1,0 +1,79 @@
+\sectionpage{7}{Quantifiers are adjoints}{}
+
+\head{The journey}
+
+\figCsevenQuantifiers
+
+\head{1. Two kinds of image}
+
+\emph{\xref{sec-I-2}{Book I, section 2}.} A function \(f\;{:}\;A → B\)
+carries subsets forward, \(S ↦ f(S)\), and backward, \(T ↦ f^{-1}(T)\).
+They are linked: \(f(S) ⊆ T\) if and only if \(S ⊆ f^{-1}(T)\).
+
+\head{2. Projections}
+
+\emph{\xref{sec-VII-27}{Book VII, section 27}.} Let \(f\) be the
+projection \(A × B → B\), and let \(S ⊆ A × B\) be the set of pairs with
+\(φ(a, b)\). Then \(f(S)\) is the set of \(b\) for which there
+\emph{exists} \(a\) with \(φ(a, b)\). So \(∃\) is a direct image. And
+\{\(b\) : \emph{for all} \(a\), \(φ(a, b)\)\} is the largest \(T\) with
+\(f^{-1}(T) ⊆ S\).
+
+\head{3. The name for it}
+
+\emph{\xref{sec-V-4}{Book V, section 4}.} So \(∃_{f}\) is left adjoint
+to \(f^{-1}\), and \(∀_{f}\) is right adjoint to it:
+
+\nopagebreak
+
+\display{\exists_f \;\dashv\; f^{-1} \;\dashv\; \forall_f .}
+
+Many laws of logic are now facts about adjoints. A left adjoint
+preserves joins, so \(∃\) commutes with ``or''; a right adjoint
+preserves meets, so \(∀\) commutes with ``and''
+(\xref{it-V-17.1}{Book V, Theorem 17.1}). The other two combinations are
+only implications, as \xref{sec-VI-6}{Book VI, section 6} found by hand.
+
+\head{4. In every topos}
+
+\emph{\xref{it-VII-27.4}{Book VII, Theorem 27.4};
+\xref{sec-VIII-9}{Book VIII, section 9}.} The two adjoints exist for
+subobjects in every topos. That they fit together with substitution is
+the Beck--Chevalley condition
+(\xref{it-VIII-9.6}{Book VIII, Proposition 9.6}): it does not matter
+whether you first substitute and then quantify, or the other way round.
+
+\head{5. For objects, not only subobjects}
+
+\emph{\xref{sec-V-18}{Book V, section 18};
+\xref{it-VIII-9.2}{Book VIII, Theorem 9.2}.} Between slices there are
+the functors \(Σ_{f} ⊣ f^{*} ⊣ Π_{f}\). \(Σ\) is a sum over the fibres,
+and \(Π\) is a product. ``There is'' is a sum of truth values, and ``for
+all'' is a product.
+
+\head{6. In the literature}
+
+\emph{\xref{sec-VIII-27}{Book VIII, sections 27} and
+\xref{sec-VIII-29}{29}.} A fibration with indexed sums and products is
+the general form of all this. And the clauses of the Kripke--Joyal
+semantics are what you get when you compute \(∃\) and \(∀\) in a topos
+of sheaves: \(∃\) means \emph{locally there is}, and \(∀\) means
+\emph{for all, at every later stage}
+(\xref{it-VIII-14.4}{Book VIII, Theorem 14.4}).
+
+\head{What to see}
+
+The rules for quantifiers in Book VI look like conventions about free
+variables. They are the statement that two adjoints exist. The condition
+``\(x\) is not free in \(φ\)'' says that \(φ\) is of the form
+\(f^{-1}(T)\).
+
+\head{Try it}
+
+In \(\mathbf{Set}\), let \(f\;{:}\;\{1, 2, 3\} → \{a, b, c\}\) with
+\(f(1) = f(2) = a\) and \(f(3) = b\). Compute \(∃_{f}(S)\) and
+\(∀_{f}(S)\) for \(S = \{1, 3\}\).
+
+\emph{Answer.} \(∃_{f}(S) = \{a, b\}\). \(∀_{f}(S) = \{b, c\}\): over
+\(a\), the point 2 is missing in \(S\); over \(c\) there is nothing to
+check.

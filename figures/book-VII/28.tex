@@ -1,0 +1,41 @@
+% Section VII.28
+\newcommand{\figVIItwentyeightPull}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\n/\c in {0/3/ac,1/3/ac,2/1/bl,3/2/gr} {\draw[thinline] (\x,.75) -- (\x,{.55+.42*\n+.2}); \foreach \k in {1,...,\n} \node[circle,fill=\c,inner sep=1.7pt] at (\x,{.55+.42*\k}) {}; \node[pt] (x\x) at (\x,0) {};}
+\foreach \x/\n/\c in {6.5/3/ac,7.7/1/bl,8.9/2/gr,10.1/2/gr} {\draw[thinline] (\x,.75) -- (\x,{.55+.42*\n+.2}); \foreach \k in {1,...,\n} \node[circle,fill=\c,inner sep=1.7pt] at (\x,{.55+.42*\k}) {};}
+\node[pt] (y1) at (6.5,0) {}; \node[pt] (y2) at (7.7,0) {}; \node[pt] (y3) at (8.9,0) {}; \node[pt] (y4) at (10.1,0) {};
+\draw[gr!70,line width=.6pt] (-.6,-.3) -- (3.6,-.3); \draw[gr!70,line width=.6pt] (5.9,-.3) -- (10.7,-.3); \node[left] at (-.7,-.25) {$X$}; \node[right] at (10.8,-.25) {$Y$};
+\foreach \a/\b/\o in {x0/y1/-32,x1/y1/-28,x2/y2/-26,x3/y3/-24} \draw[act,line width=.6pt,shorten <=4pt,shorten >=4pt] (\a) to[out=-48,in=-132,looseness=.75] (\b);
+\node at (4.75,-.35) {$\varphi$}; \node[left] at (-.7,1.3) {$\varphi^*E$}; \node[right] at (10.8,1.3) {$E$};
+\draw[go] (5.75,1.4) -- node[above,text=black] {$\varphi^*$} (3.85,1.4);
+\end{tikzpicture}}{\lab{Sheaves are pulled back stalk by stalk.} The columns are stalks. The stalk of $\varphi^*E$ at $x$ is a copy of the stalk of $E$ at $\varphi(x)$. Whatever is true in every stalk of $E$ is still true in every stalk of $\varphi^*E$.}}
+
+\newcommand{\figVIItwentyeightPair}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=9em]
+\mathcal{F} \arrow[r, bend right=22, "f_*"', "\text{direct image: preserves limits}"{below,yshift=-14pt,font=\footnotesize,text=gr}] \arrow[r, phantom, "\bot"] \& \mathcal{E} \arrow[l, bend right=22, bl, "f^*"', "\text{inverse image: preserves colimits and finite limits}"{above,yshift=14pt,font=\footnotesize,text=gr}]
+\end{tikzcd}}{\lab{A geometric morphism $f : \mathcal{F} \to \mathcal{E}$.} It is named after the direction of $f_*$, like the continuous map. The left adjoint $f^*$ goes backwards.}}
+
+\newcommand{\figVIItwentyeightStalk}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,1.6) ellipse (.5 and 1); \foreach \y/\i in {1/1,1.6/2,2.2/3} \node[hot] (s\i) at (0,\y) {}; \node[above] at (0,2.65) {$F_y$};
+\foreach \y/\i in {1/1,1.6/2,2.2/3} {\draw[bl,line width=1pt] (1.7,\y) .. controls (2.5,\y+.22) and (3.2,\y-.22) .. (4.2,\y+.05); \node[hot] (t\i) at (2.85,\y) {};}
+\foreach \y/\i in {1/1,1.6/2,2.2/3} \draw[gr,->,line width=.5pt,shorten >=3pt] (1.55,\y) -- (s\i);
+\draw[gr!80,line width=.8pt] (1.5,.2) -- (4.4,.2); \node[pt] at (2.85,.2) {}; \node[below] at (2.85,.15) {$y$}; \node[right] at (4.4,.2) {$Y$}; \node[above] at (3.7,2.5) {$F$};
+\draw[gr!60,dashed,line width=.5pt] (2.85,.3) -- (2.85,2.6);
+\node[font=\small] at (2,-.85) {inverse image: the stalk at $y$};
+\begin{scope}[shift={(6.8,0)}]
+\draw[blob] (0,1.6) ellipse (.5 and 1); \foreach \y/\i in {1/1,1.6/2,2.2/3} \node[hot] (s\i) at (0,\y) {}; \node[above] at (0,2.65) {$S$};
+\draw[gr!80,line width=.8pt] (1.5,.2) -- (4.4,.2); \node[pt] at (2.95,.2) {}; \node[below] at (2.95,.15) {$y$}; \node[right] at (4.4,.2) {$Y$};
+\foreach \y/\i in {1/1,1.6/2,2.2/3} {\node[hot] (u\i) at (2.95,\y) {}; \draw[gr,->,line width=.5pt,shorten >=3pt,shorten <=3pt] (s\i) -- (u\i);}
+\draw[gr!60,dashed,line width=.5pt] (2.95,.3) -- (2.95,2.6); \draw[bl,line width=1pt] (1.5,.6) -- (2.8,.6); \draw[bl,line width=1pt] (3.1,.6) -- (4.4,.6); 
+\node[font=\small] at (2,-.85) {direct image: a skyscraper};
+\end{scope}
+\end{tikzpicture}}{\lab{The two functors of the point $\hat y$, for a point $y$ that is closed.} On the left the sections of $F$ are cut down to their germs at $y$. On the right the set $S$ stands over $y$; over an open set without $y$ there is only one section.}}
+
+\newcommand{\figVIItwentyeightReduction}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=5em,row sep=2.8em]
+\mathcal{C} \arrow[r, "E"] \arrow[dr, "F"'] \& \mathrm{Sh}(\mathcal{C},\mathrm{Cov}) \arrow[d, dashed, "f^*"] \\ \& \mathcal{E}
+\end{tikzcd}}{\lab{A continuous functor is a geometric morphism.} $F$ says where the objects of the site go. Then $f^*$ is forced, because every sheaf is built from the sheaves $E(a)$ by colimits, and $f^*$ preserves colimits.}}
+
+\newcommand{\figVIItwentyeightSplit}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ac,line width=3pt] (0,0) -- (8,0); \draw[ac,line width=3pt] (.04,-.6) -- (3.96,-.6); \draw[gr!45,line width=3pt] (4.04,-.6) -- (8,-.6);
+\draw[gr!45,line width=3pt] (.04,-1.2) -- (1.96,-1.2); \draw[ac,line width=3pt] (2.04,-1.2) -- (3.96,-1.2); 
+\draw[ac,line width=3pt] (2.04,-1.8) -- (2.97,-1.8); \draw[gr!45,line width=3pt] (3.03,-1.8) -- (3.96,-1.8);
+\node at (2.5,-2.3) {$\vdots$}; \node[left] at (-.2,0) {$1$}; \node[left] at (-.2,-.6) {$y$ or $\neg y$?}; \node[left] at (-.2,-1.2) {and again}; \node[left] at (-.2,-1.8) {and again};
+\end{tikzpicture}}{\lab{A point must decide everything.} For each $y$ in $B$, a point of $\mathrm{Sh}(B)$ makes $y$ or $\neg y$ true (red). All its choices together would have to end in an atom, a piece that cannot be split. In an atomless $B$ every piece can be split again.}}

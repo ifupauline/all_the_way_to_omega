@@ -1,0 +1,96 @@
+\specialpage{summary}{Summary sheet}
+
+\subhead{Categories, adjoints, sets and representables (Parts I--IV)}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.641\hsize\raggedright\arraybackslash}X>{\hsize=1.437\hsize\raggedright\arraybackslash}X>{\hsize=0.922\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Section} & \leavevmode{\sffamily\bfseries\color{ac} Key statement} & \leavevmode{\sffamily\bfseries\color{ac} Typical move} \\\midrule
+1 -- Categories & Objects, maps, associative composition, identities
+(\xref{it-V-1.1}{Definition 1.1}); an isomorphism has exactly one
+inverse (\xref{it-V-1.3}{Proposition 1.3}); \(𝒜^{\mathrm{op}}\)
+(\xref{it-V-1.4}{Definition 1.4}) & Ask what the maps are before what the objects are \\
+2 -- Functors & Preserve composition and identities (\xref{it-V-2.1}{Definition 2.1});
+functors preserve isomorphisms (\xref{it-V-2.7}{Proposition 2.7}) & Check the two functor laws \\
+3 -- Natural transformations & Naturality squares commute (\xref{it-V-3.1}{Definition 3.1});
+equivalence \(⟺\) full, faithful and essentially surjective
+(\xref{it-V-3.7}{Proposition 3.7}) & Draw the square for a general map \\
+4 -- Adjunctions & \(ℬ(F(A), B) ≅ 𝒜(A, G(B))\), naturally in \(A\) and \(B\)
+(\xref{it-V-4.1}{Definition 4.1}); currying, \(({−}) × B ⊣ ({−})^{B}\)
+(\xref{it-V-4.4}{Proposition 4.4}) & Free \(⊣\) forgetful; find the transpose \\
+5 -- Units and counits & Transposes from \(η\) and \(ε\) (\xref{it-V-5.2}{Lemma 5.2}); an
+adjunction is the same as \(η\), \(ε\) with the triangle identities
+(\xref{it-V-5.3}{Lemma 5.3}, \xref{it-V-5.4}{Theorem 5.4}) & Transpose \(g\) as \(G(g) ∘ η_{A}\) \\
+6 -- Via initial objects & \(G\) has a left adjoint \(⟺\) each \((A ⇒ G)\) has an initial object
+(\xref{it-V-6.2}{Theorem 6.2}) & Build \(F\) from universal arrows \\
+7 -- Constructions with sets & Maps into a product, out of a sum (\xref{it-V-7.3}{Proposition 7.3});
+subsets are maps to 2 (\xref{it-V-7.6}{Proposition 7.6}); quotients
+(\xref{it-V-7.11}{Theorem 7.11}) & Describe a construction by maps in or out \\
+8 -- Small and large & Cantor: no function \(A → 𝒫(A)\) is surjective
+(\xref{it-V-8.3}{Theorem 8.3}); \(\mathbf{Set}\) is not essentially
+small (\xref{it-V-8.9}{Proposition 8.9}) & Check size hypotheses \\
+9 -- Representables & Set-valued functors with a left adjoint are representable
+(\xref{it-V-9.4}{Proposition 9.4}) & The free object on one generator represents \(U\) \\
+10 -- Yoneda lemma & \([𝒜^{\mathrm{op}}, \mathbf{Set}](H_{A}, X) ≅ X(A)\),
+\(α ↦ α_{A}(1_{A})\) (\xref{it-V-10.1}{Theorem 10.1}) & Evaluate at the identity \\
+11 -- Consequences & Representations are universal elements
+(\xref{it-V-11.2}{Corollary 11.2}); the Yoneda embedding is full and
+faithful (\xref{it-V-11.3}{Corollary 11.3}) & ``Represent the same functor \(⇒\) isomorphic''
+(\xref{it-V-11.5}{Corollary 11.5}) \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\subhead{Limits, presheaves and the road to toposes (Parts V--VII)}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.647\hsize\raggedright\arraybackslash}X>{\hsize=1.469\hsize\raggedright\arraybackslash}X>{\hsize=0.884\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Section} & \leavevmode{\sffamily\bfseries\color{ac} Key statement} & \leavevmode{\sffamily\bfseries\color{ac} Typical move} \\\midrule
+12 -- Limits & Limits in \(\mathbf{Set}\) (\xref{it-V-12.5}{Proposition 12.5}); all
+limits from products and equalisers (\xref{it-V-12.7}{Theorem 12.7}) & Compatible families in \(\mathbf{Set}\) \\
+13 -- Colimits & Coequaliser in \(\mathbf{Set} =\) quotient by the generated relation
+(\xref{it-V-13.6}{Proposition 13.6}); colimits in \(\mathbf{Set}\)
+(\xref{it-V-13.7}{Proposition 13.7}) & Glue, then identify \\
+14 -- Functors and limits & Preserve, reflect, create (\xref{it-V-14.1}{Definitions 14.1} and
+\xref{it-V-14.2}{14.2}); forgetful functors of algebra create limits
+(\xref{it-V-14.3}{Proposition 14.3}) & Compute limits of algebras on underlying sets \\
+15 -- Via representables & A limit is a representation of \(\operatorname{Cone}({−}, D)\)
+(\xref{it-V-15.3}{Proposition 15.3});
+\({\operatorname{colim}} ⊣ Δ ⊣ \operatorname{lim}\), when they exist
+(\xref{it-V-15.6}{Proposition 15.6}) & Read universal properties as adjunctions \\
+16 -- Presheaves & Limits in functor categories are pointwise
+(\xref{it-V-16.3}{Theorem 16.3}); every presheaf is a colimit of
+representables (\xref{it-V-16.9}{Theorem 16.9}) & Test on representables \\
+17 -- Adjoints and limits & Right adjoints preserve limits (\xref{it-V-17.1}{Theorem 17.1}); adjoint
+functor theorem (\xref{it-V-17.3}{Theorem 17.3}); presheaf categories
+are cartesian closed (\xref{it-V-17.5}{Theorem 17.5}) & Non-preservation \(⇒\) no adjoint \\
+18 -- Slices and LCC categories & If \(𝒞\) has pullbacks: \(Σ_{f} ⊣ f^{*}\)
+(\xref{it-V-18.5}{Theorem 18.5}); locally cartesian closed \(⟺\) every
+\(f^{*}\) has a right adjoint \(Π_{f}\) (\xref{it-V-18.7}{Theorem 18.7}) & Read \(𝒞/B\) as families over \(B\) and compute fibre by fibre \\
+19 -- Filtered colimits & Equal in the colimit \(⟺\) equal at a later stage
+(\xref{it-V-19.3}{Proposition 19.3}); filtered colimits commute with
+finite limits in \(\mathbf{Set}\) (\xref{it-V-19.4}{Theorem 19.4}) & Move finitely many elements to one stage \\
+20 -- Monads & An adjunction gives the monad \(G ∘ F\)
+(\xref{it-V-20.2}{Proposition 20.2}); \(F^{T} ⊣ U^{T}\)
+(\xref{it-V-20.8}{Proposition 20.8}); algebras of lists are monoids, of
+\(𝒫\) complete lattices (\xref{it-V-20.6}{Propositions 20.6} and
+\xref{it-V-20.7}{20.7}) & Write out the two algebra laws and read them as axioms \\
+21 -- Monadic functors & Beck: monadic \(⟺\) creates coequalisers of \(G\)-split pairs
+(\xref{it-V-21.6}{Theorem 21.6}); \(U^{T}\) creates limits
+(\xref{it-V-21.11}{Proposition 21.11});
+\(𝒫\;{:}\;\mathbf{Set}^{\mathrm{op}} → \mathbf{Set}\) is monadic
+(\xref{it-V-21.8}{Theorem 21.8}) & Present an algebra as a split coequaliser of free algebras \\
+22 -- Kan extensions & \({\operatorname{Lan}_{K}} ⊣ K^{*} ⊣ \operatorname{Ran}_{K}\), when they
+exist (\xref{it-V-22.2}{Proposition 22.2}); colimit over \(K ↓ D\)
+(\xref{it-V-22.3}{Theorem 22.3}); along Yoneda, \(L_{F} ⊣ N_{F}\)
+(\xref{it-V-22.6}{Theorem 22.6}) & Compute pointwise over the comma category \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\textbf{The common thread.} One idea runs through the whole Book: an
+object is known by its maps. Part I sets up the language (categories,
+functors, natural transformations). Parts II, IV and V give three
+versions of ``universal property'': adjoints, representables and limits.
+Part VI shows that they are the same idea: a limit is a representation
+of the functor of cones, an adjoint is a family of representations, and
+adjoints and limits interact through representables (right adjoints
+preserve limits). The Yoneda lemma is what makes all these translations
+work. Part VII applies the same idea to the tools that toposes need:
+pulling back has adjoints \((Σ_{f} ⊣ f^{*} ⊣ Π_{f})\), a monad records
+an adjunction on one side, and a Kan extension is the best extension of
+a functor, again an adjoint
+\(({\operatorname{Lan}_{K}} ⊣ K^{*} ⊣ \operatorname{Ran}_{K})\).

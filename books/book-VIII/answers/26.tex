@@ -1,0 +1,189 @@
+\answerhead{sec-\bookid-26}{26}{2-categories and the 2-category of toposes}
+
+\answer{26.1}{}{\((hα)_{x} = h(α_{x})\), \((γf)_{x} = γ\) at \(f(x)\), and
+\((γ \ast α)_{x}\) is the composite \(h(f(x)) → k(f(x)) → k(g(x))\) of
+\(γ\) at \(f(x)\) and \(k(α_{x})\). The interchange law says that this
+equals \(h(f(x)) → h(g(x)) → k(g(x))\), the composite of \(h(α_{x})\)
+and \(γ\) at \(g(x)\). This is the naturality square of \(γ\) at the
+arrow \(α_{x}\). ∎}
+\answer{26.2}{}{By \xref{it-VIII-26.3}{Proposition 26.3},
+\((αk)_{E} = k^{*}(α_{E})\;{:}\;k^{*}(f^{*}(E)) → k^{*}(g^{*}(E))\). For
+\(\operatorname{Sh}(X)\) and \(x ∈ X\) it is the map induced by
+\(α_{E}\) on stalks, \(f^{*}(E)_{x} → g^{*}(E)_{x}\). So \(α\) is a
+family of 2-cells between points of \(ℰ\), one for each \(x ∈ X\),
+varying continuously with \(x\).}
+\answer{26.3}{}{An adjunction \(l ⊣ r\) means \(x ≤ r(l(x))\) and \(l(r(y)) ≤ y\) for
+all \(x\) and \(y\), that is a Galois connection: \(l(x) ≤ y\) if and
+only if \(x ≤ r(y)\). The triangle identities hold automatically, since
+there is at most one 2-cell between two maps. If \(g ∘ f ≅ 1\), then
+\(g(f(x)) ≤ x\) and \(x ≤ g(f(x))\), so \(g(f(x)) = x\) by antisymmetry.
+So an equivalence is an isomorphism. ∎}
+\answer{26.4}{}{An invertible 2-cell between functors into a discrete category has
+identity components. So \(F(g) ∘ F(f) = F(f ∘ g)\) for composable arrows
+(\(F\) is contravariant) and \(F(1) = 1\). This is a functor
+\(𝒞^{\mathrm{op}} → \mathbf{Set}\), if a discrete category is identified
+with its set of objects. The coherence equations hold trivially. ∎}
+\answer{26.5}{}{Let \(f\), \(f^{\prime}\) be composable equivalences with quasi-inverses
+\(g\), \(g^{\prime}\). Then
+\((g ∘ g^{\prime}) ∘ (f^{\prime} ∘ f) = g ∘ (g^{\prime} ∘ f^{\prime}) ∘ f ≅ g ∘ f ≅ 1\),
+by whiskering, and the same on the other side. If \(f ≅ f_{1}\), then
+\(g ∘ f_{1} ≅ g ∘ f ≅ 1\) and \(f_{1} ∘ g ≅ f ∘ g ≅ 1\). ∎}
+\answer{26.6}{}{Let \(η\), \(ε\) belong to \(l ⊣ r\) and \(η^{\prime}\), \(ε^{\prime}\)
+to \(m ⊣ s\). Put
+
+\display{\eta'' = (r\eta' l)\cdot\eta : 1 \Rightarrow r s m l, \qquad \varepsilon'' = \varepsilon'\cdot(m\varepsilon s) : m l r s \Rightarrow 1 .}
+
+The first triangle identity:
+
+\display{(\varepsilon'' m l)\cdot(m l\eta'') = (\varepsilon' m l)\cdot(m\varepsilon s m l)\cdot(m l r\eta' l)\cdot(m l\eta).}
+
+By interchange
+\((\varepsilon s m l)\cdot(l r\eta' l) = (\eta' l)\cdot(\varepsilon l)\),
+so this is
+\((\varepsilon' m l)\cdot(m\eta' l)\cdot(m\varepsilon l)\cdot(m l\eta) = 1\cdot 1 = 1\).
+The second is similar. ∎}
+\answer{26.7}{}{\(Σ\) is sober, so the points are 0 and 1 up to isomorphism
+(\xref{it-VIII-15.3}{Theorem 15.3}). By
+\xref{ex-VIII-15.9}{exercise 15.9} there is at most one 2-cell between
+two points, and \(x ⇒ y\) exists if and only if every open set
+containing \(x\) contains \(y\). The only open set containing 0 is
+\(Σ\), which contains 1. The open set \(\{1\}\) contains 1 and not 0. So
+there is one non-identity 2-cell \(0 ⇒ 1\), and the category is the
+ordered set \(\{0 < 1\}\).}
+\answer{26.8}{}{The composite of \(A ← S → B\) and \(B ← T → C\) is
+\(A ← S ×_{B} T → C\). The elements over \(a\) and \(c\) are the pairs
+\((s, t)\) with \(s\) over \((a, b)\) and \(t\) over \((b, c)\) for some
+\(b\). So their number is the sum over \(b\) of \(T_{cb} · S_{ba}\), the
+entry of the matrix product. A span is a family of sets indexed by
+\(A × B\), and two families are isomorphic if and only if corresponding
+sets have the same number of elements. Every matrix of natural numbers
+occurs. ∎}
+\answer{26.9}{\(θ\) is the mate of the identity of \(r\), so it is the only 2-cell
+that can be written down.}{Let \(η\), \(ε\) belong to \(l ⊣ r\) and \(η^{\prime}\), \(ε^{\prime}\)
+to \(l^{\prime} ⊣ r\). Put
+\(θ = (εl^{\prime}) · (lη^{\prime})\;{:}\;l ⇒ lrl^{\prime} ⇒ l^{\prime}\)
+and \(θ^{\prime} = (ε^{\prime}l) · (l^{\prime}η)\;{:}\;l^{\prime} ⇒ l\).
+We show \(θ^{\prime} · θ = 1\).
+
+\display{\begin{aligned}
+\theta'\cdot\theta &= (\varepsilon' l)\cdot(l'\eta)\cdot(\varepsilon l')\cdot(l\eta') = (\varepsilon' l)\cdot(\varepsilon l' r l)\cdot(l r l'\eta)\cdot(l\eta') \\
+&= (\varepsilon l)\cdot(l r\varepsilon' l)\cdot(l\eta' r l)\cdot(l\eta) = (\varepsilon l)\cdot(l\eta) = 1 .
+\end{aligned}}
+
+The second and third steps are interchange. The fourth is the triangle
+identity \((rε^{\prime}) · (η^{\prime}r) = 1\). By symmetry
+\(θ · θ^{\prime} = 1\). ∎}
+\answer{26.10}{Measure how far the pair is from an adjunction; the error is invertible,
+so it can be absorbed in \(ζ\). An invertible idempotent is an identity.}{Let \(w = (ζf) · (fη)\;{:}\;f ⇒ f\). It is invertible. The functor
+\({−} ∘ f\) is an equivalence \(𝒦(B, B) → 𝒦(A, B)\), since \(g\) gives a
+quasi-inverse. So it is full and faithful, and there is a unique
+invertible \(v\;{:}\;1_{B} ⇒ 1_{B}\) with \(vf = w^{-1}\). Put
+\(ε = v · ζ\). Then \((εf) · (fη) = (vf) · w = 1\).
+
+\emph{Second identity.} Let \(e = (gε) · (ηg)\;{:}\;g ⇒ g\). Then \(e\)
+is invertible, and we show \(e · e = e\). By interchange
+\((ηg) · (gε) = (gfgε) · (ηgfg)\), so
+
+\display{e\cdot e = (g\varepsilon)\cdot(gfg\varepsilon)\cdot(\eta g f g)\cdot(\eta g) = (g\varepsilon)\cdot(g\varepsilon f g)\cdot(g f\eta g)\cdot(\eta g) = (g\varepsilon)\cdot(\eta g) = e .}
+
+In the second step we use \((gε) · (gfgε) = (gε) · (gεfg)\) and
+\((ηgfg) · (ηg) = (gfηg) · (ηg)\), both by interchange. In the third
+step the first triangle identity cancels the two middle factors. So
+\(e = 1\). ∎}
+\answer{26.11}{You need a geometric morphism in the other direction, and there are only
+two functors to build it from.}{\emph{Only if.} \(f ↦ f^{*}\) is a 2-functor
+\(\mathbf{Topos}^{\mathrm{op}} → \mathbf{CAT}\), and it preserves
+equivalences (\xref{it-VIII-26.9}{Theorem 26.9}).
+
+\emph{If.} Let \(f^{*}\) be an equivalence. Its right adjoint \(f_{*}\)
+is a quasi-inverse (\xref{ex-VIII-26.9}{exercise 26.9}, for right
+adjoints), so \(f_{*}\) is an equivalence too, hence left exact, and it
+is left adjoint to \(f^{*}\) (\xref{ex-VIII-26.10}{exercise 26.10}). So
+\(g^{*} = f_{*}\), \(g_{*} = f^{*}\) is a geometric morphism
+\(g\;{:}\;ℰ → ℱ\). The inverse images of \(g ∘ f\) and \(f ∘ g\) are
+\(f^{*} ∘ f_{*} ≅ 1\) and \(f_{*} ∘ f^{*} ≅ 1\). ∎}
+\answer{26.12}{0 is the least point of \(Σ\) (\xref{ex-VIII-26.7}{exercise 26.7}), and
+in ordered sets a least element is a left adjoint of the map to the
+one-point set.}{An adjunction \(f ⊣ g\) has 2-cells \(1 ⇒ g ∘ f\) and \(f ∘ g ⇒ 1\). As
+transformations of inverse images they are \(1 ⇒ f^{*} ∘ g^{*}\) on
+\(ℱ\) and \(g^{*} ∘ f^{*} ⇒ 1\) on \(ℰ\). These have the form of a unit
+and a counit for \(g^{*} ⊣ f^{*}\). By the formulas of
+\xref{it-VIII-26.3}{Proposition 26.3}, whiskering on one side in
+\(\mathbf{Topos}\) is whiskering on the other side in \(\mathbf{CAT}\).
+So the two triangle identities for \(f ⊣ g\) are those for
+\(g^{*} ⊣ f^{*}\). Since \(g^{*} ⊣ g_{*}\) as well, \(f^{*} ≅ g_{*}\).
+
+\emph{Example.} Let \(c\;{:}\;\mathbf{Set} → \operatorname{Sh}(Σ)\) be
+the point 0. Its inverse image is the stalk at 0, and the only open set
+containing 0 is \(Σ\), so \(c^{*}(F) = F(Σ) = Γ(F)\). Let
+\(γ\;{:}\;\operatorname{Sh}(Σ) → \mathbf{Set}\) be the unique geometric
+morphism. Then \(γ^{*} ⊣ γ_{*} = Γ = c^{*}\), so \(c ⊣ γ\). ∎}
+\answer{26.13}{Both sides have homomorphisms as objects and conjugating elements as
+arrows; only the bookkeeping of left and right has to be done.}{A homomorphism \(φ\;{:}\;G → H\) gives the geometric morphism
+\(BG → BH\) of \xref{it-VIII-15.8}{Theorem 15.8}, with \(φ^{*} =\)
+restriction along \(φ\). An arrow \(t\;{:}\;φ ⇒ ψ\) of \([G, H]\) is an
+element \(t ∈ H\) with \(tφ(g) = ψ(g)t\) for all \(g\).
+
+This is the same as \(φ(g)t^{-1} = t^{-1}ψ(g)\). So, by
+\xref{ex-VIII-15.15}{exercise 15.15}, \(h = t^{-1}\) gives a 2-cell
+\(φ ⇒ ψ\) of geometric morphisms, \(y ↦ y·t^{-1}\), and \(t ↦ t^{-1}\)
+is a bijection. It respects composition: first \(t\), then \(s\), gives
+\(y ↦ y·t^{-1}·s^{-1} =\) \(y\cdot(st)^{-1}\). So we have a full and
+faithful functor \([G, H] →\) \(\mathrm{Hom}(BG, BH)\).
+
+By \xref{ex-VIII-18.15}{exercise 18.15} every geometric morphism
+\(BG → BH\) is given, up to isomorphism, by a homomorphism. So the
+functor is an equivalence. ∎}
+\answer{26.14}{As in the Yoneda lemma, evaluate the family of adjoints at the identity
+1-cell. The condition on \(k\) says that the family is natural, and
+without it the value at \(1_{B}\) would say nothing about other \(X\).}{\emph{The candidate.} Let \(r = R_{B}(1_{B})\) and let
+\(ε\;{:}\;l ∘ r ⇒ 1_{B}\) be the counit at \(1_{B}\). For
+\(v\;{:}\;X → B\) the hypothesis, with \(k = v\) and \(1_{B}\) in place
+of \(v\), gives an isomorphism \(r ∘ v = R_{B}(1_{B}) ∘ v ≅ R_{X}(v)\),
+under which the counit at \(v\) corresponds to \(εv\). So for
+\(u\;{:}\;X → A\) and \(v\;{:}\;X → B\), every 2-cell
+\(β\;{:}\;l ∘ u ⇒ v\) is \((εv) · (l\hat{β})\) for exactly one
+\(\hat{β}\;{:}\;u ⇒ r ∘ v\).
+
+\emph{The unit.} Take \(u = 1_{A}\), \(v = l\) and \(β = 1_{l}\). We get
+\(η\;{:}\;1_{A} ⇒ r ∘ l\) with \((εl) · (lη) = 1\). This is the first
+triangle identity.
+
+\emph{The second identity.} Let \(e = (rε) · (ηr)\;{:}\;r ⇒ r\). Then
+
+\display{\varepsilon\cdot(l e) = \varepsilon\cdot(l r\varepsilon)\cdot(l\eta r) = \varepsilon\cdot(\varepsilon l r)\cdot(l\eta r) = \varepsilon\cdot 1 = \varepsilon\cdot(l\,1_r),}
+
+by interchange and the first identity. By the uniqueness above, for
+\(u = r\) and \(v = 1_{B}\), \(e = 1\). ∎}
+\answer{26.15}{Functions \(c\) as in (a) are the 2-cocycles of group cohomology. A
+class that is not zero comes from an extension of groups that does not
+split, here \(ℤ/2 → ℤ/4 → ℤ/2\).}{(a) The object, the 1-cells and the action on 2-cells are forced, since
+\(G\) has only identity 2-cells. What is left is an element
+\(c(g, f) = φ_{gf} ∈ A\) for each pair, and one element \(φ_{1}\). The
+associativity equation is the stated equation. The unit equations are
+\(c(f, 1) + φ_{1} = 0 = c(1, f) + φ_{1}\). Put \(g = f = 1\) in the
+first equation: \(c(h, 1) + c(1, 1) = c(h, 1) + c(h, 1)\), so
+\(c(h, 1) = c(1, 1)\). In the same way \(c(1, f) = c(1, 1)\). So
+\(φ_{1} = {−}c(1, 1)\) is determined and satisfies both. Naturality is
+empty. ∎
+
+(b) A pseudo-natural transformation from \(c\) to \(c^{\prime}\) is a
+function \(t\;{:}\;G → A\). Its composition law is
+\(t(gf) + c^{\prime}(g, f) = c(g, f) + t(g) + t(f)\). So \(c\) and
+\(c^{\prime}\) are equivalent if and only if
+\(c(g, f) − c^{\prime}(g, f) = t(gf) − t(g) − t(f)\) for some \(t\). The
+law for units is then a consequence. ∎
+
+(c) Let \(c(g, f) = gf\), the product in \(ℤ/2\): \(c(1, 1) = 1\) and
+the other values are 0. As the product is additive in each variable,
+\(c(h, g + f) + c(g, f) = hg + hf + gf = c(h + g, f) + c(h, g)\). A
+strict 2-functor has \(c^{\prime} = 0\).
+
+Suppose \(gf = t(g + f) − t(g) − t(f)\) for all \(g\), \(f\). For
+\(g = f = 0\) we get \(t(0) = 0\), and for \(g = f = 1\) we get
+\(1 = t(0) − 2t(1) = 0\), a contradiction.
+
+There is no contradiction with \xref{it-VIII-26.8}{Theorem 26.8}: the
+theorem replaces the values of the pseudo-functor by equivalent
+categories, or the target by a larger 2-category, while here \(𝒜\) is
+fixed. ∎}

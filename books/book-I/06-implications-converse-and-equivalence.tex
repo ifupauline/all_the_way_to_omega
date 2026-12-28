@@ -1,0 +1,259 @@
+\gdef\seclabel{Core}\sectionpage{6}{Implications, converse and equivalence}{after Houston, chapters 7--9 and 13\par\lab{You need} \xref{sec-I-5}{Section 5} (truth tables, De Morgan's laws)}
+
+\head{The question}
+
+What exactly does ``if \(P\), then \(Q\)'' claim? And which other
+statements say the same thing?
+
+\head{The idea}
+
+An implication is a promise: ``if \(P\), then \(Q\)''. It is broken only
+when \(P\) holds and \(Q\) fails. Take the promise ``if \(n\) is
+divisible by 4, then \(n\) is even''. Every number that is divisible by
+4 lies among the even numbers, so the promise is kept.
+
+\figIsixInside
+
+When \(P\) is false, the promise cannot be broken, so the implication is
+true. This is called \emph{vacuous truth}: ``every element of \(∅\) is
+purple'' is true, and it is why \(∅ ⊆ A\) for every set \(A\).
+
+\head{What an implication is}
+
+\nexttarget{it-\bookid-6.1}\statement{Definition 6.1}{Implication}{}{Let \(P\) and \(Q\) be statements. The \emph{implication} \(P ⇒ Q\)
+(``if \(P\), then \(Q\)'') is false when \(P\) is true and \(Q\) is
+false, and true in the other three cases. \(P\) is the \emph{hypothesis}
+and \(Q\) the \emph{conclusion}.
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}lll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} \(P\)} & \leavevmode{\sffamily\bfseries\color{ac} \(Q\)} & \leavevmode{\sffamily\bfseries\color{ac} \(P ⇒ Q\)} \\\midrule
+\(T\) & \(T\) & \(T\) \\
+\(T\) & \(F\) & \(F\) \\
+\(F\) & \(T\) & \(T\) \\
+\(F\) & \(F\) & \(T\) \\
+\bottomrule\end{tabular}}\par\vspace{8pt}}
+
+An implication says nothing about whether \(P\) or \(Q\) is actually
+true. A false statement can imply a true one: from \({−}1 = 1\),
+squaring gives \(1 = 1\).
+
+Implications are often disguised. ``The sum of two even numbers is
+even'' means ``if \(x\) and \(y\) are even, then \(x + y\) is even''.
+
+\subhead{Ways of saying \(P ⇒ Q\):}
+
+\begin{itemize}
+\tightlist
+\item
+  if \(P\), then \(Q\); \(Q\) if \(P\); \(Q\) whenever \(P\);
+\item
+  \(P\) only if \(Q\);
+\item
+  \(P\) is sufficient for \(Q\); \(Q\) is necessary for \(P\);
+\item
+  either \(P\) is false or \(Q\) is true.
+\end{itemize}
+
+\head{Three relatives of an implication}
+
+\nexttarget{it-\bookid-6.2}\statement{Definition 6.2}{The converse, the inverse, the contrapositive}{}{The \emph{converse} of \(P ⇒ Q\) is \(Q ⇒ P\), its \emph{inverse} is
+\(¬P ⇒ ¬Q\), and its \emph{contrapositive} is \(¬Q ⇒ ¬P\).}
+
+The converse \(Q ⇒ P\) is a different statement, which may be false. The
+contrapositive \(¬Q ⇒ ¬P\) is the same statement in disguise. Make it a
+reflex to ask of every implication you meet: is the converse true?
+
+\figIsixSquare
+
+The inverse is the commonest everyday trap. A parent who says ``if you
+don't tidy your room, there's no dessert'' has, logically, promised
+nothing about what happens if you do tidy it. An implication and its
+inverse can both be true, or only one of them; the truth of one tells
+you nothing about the other.
+
+\head{If and only if}
+
+\nexttarget{it-\bookid-6.3}\statement{Definition 6.3}{Equivalence}{}{The \emph{equivalence} \(P ⇔ Q\) (``\(P\) if and only if \(Q\)'', or
+``\(P\) iff \(Q\)'') is the statement \((P ⇒ Q) ∧ (Q ⇒ P)\). It is true
+exactly when \(P\) and \(Q\) have the same truth value.}
+
+An equivalence \(P ⇔ Q\) needs two proofs, one for each direction.
+``\(P\) if \(Q\)'' is the direction \(Q ⇒ P\), and ``\(P\) only if
+\(Q\)'' is the direction \(P ⇒ Q\).
+
+\subhead{Ways of saying \(P ⇔ Q\):}
+
+\begin{itemize}
+\tightlist
+\item
+  \(P\) if and only if \(Q\); \(P\) iff \(Q\);
+\item
+  \(P\) is necessary and sufficient for \(Q\).
+\end{itemize}
+
+\head{The laws of implication}
+
+\nexttarget{it-\bookid-6.4}\statement{Theorem 6.4}{}{}{For all statements \(P\) and \(Q\):
+
+\nopagebreak
+
+(a) \(P ⇒ Q ≡ ¬P ∨ Q\);
+
+(b) \(¬(P ⇒ Q) ≡ P ∧ ¬Q\);
+
+(c) \(P ⇒ Q ≡ ¬Q ⇒ ¬P\): an implication is equivalent to its
+contrapositive;
+
+(d) \(Q ⇒ P ≡ ¬P ⇒ ¬Q\): the converse and the inverse are equivalent to
+each other, but not to \(P ⇒ Q\).}
+
+The negation of an implication is not another implication but the
+conjunction \(P ∧ ¬Q\).
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}ll>{\hsize=1.000\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Name} & \leavevmode{\sffamily\bfseries\color{ac} Form} & \leavevmode{\sffamily\bfseries\color{ac} Equivalent to \(P ⇒ Q\)?} \\\midrule
+Implication & \(P ⇒ Q\) & --- \\
+Converse & \(Q ⇒ P\) & No \\
+Inverse & \(¬P ⇒ ¬Q\) & No: it is the contrapositive of the converse \\
+Contrapositive & \(¬Q ⇒ ¬P\) & Yes \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\head{Proof, step by step: the contrapositive (Theorem 6.4)}
+
+Part (a) is a four-row truth table (\xref{ex-I-6.6}{exercise 6.6}). The
+other parts follow from it without new tables.
+
+\begin{steps}
+\step{Remove the arrow.}{(a) holds for all statements, so in particular for the statements \(¬Q\)
+and \(¬P\).}{Rewrite the contrapositive with (a): \(¬Q ⇒ ¬P ≡ ¬¬Q ∨ ¬P\).}
+\step{Simplify.}{Double negation (\xref{it-I-5.4}{Theorem 5.4}); and ``or'' does not
+depend on the order, since \(Q ∨ R\) and \(R ∨ Q\) have the same truth
+table.}{\(¬¬Q ∨ ¬P ≡ Q ∨ ¬P ≡ ¬P ∨ Q\).}
+\step{Put the arrow back.}{\(≡\) means ``same truth table'', so it works in both directions and can
+be chained.}{Read (a) backwards: \(¬P ∨ Q ≡ P ⇒ Q\). This proves (c).}
+\step{The negation.}{De Morgan's law, then double negation.}{Negate (a) to get (b): \(¬(P ⇒ Q) ≡ ¬(¬P ∨ Q) ≡ ¬¬P ∧ ¬Q ≡ P ∧ ¬Q\).}
+\step{Converse and inverse.}{Every implication is equivalent to its own contrapositive.}{For (d), apply (c) to the inverse \(¬P ⇒ ¬Q\). Its contrapositive is
+\(¬¬Q ⇒ ¬¬P\), that is, \(Q ⇒ P\), the converse.}
+\step{The converse is different.}{To show two expressions are not equivalent, one row where they differ is
+enough.}{Show that the converse is not equivalent to \(P ⇒ Q\). In the row where
+\(P\) is false and \(Q\) is true, \(P ⇒ Q\) is true but \(Q ⇒ P\) is
+false. ∎}
+\end{steps}
+
+\head{Example: divisible by 4 and even}
+
+``If \(n\) is divisible by 4, then \(n\) is even.''
+
+\begin{itemize}
+\tightlist
+\item
+  The statement is true: \(n = 4k = 2(2k)\).
+\item
+  The converse, ``if \(n\) is even, then \(n\) is divisible by 4'', is
+  false: \(n = 2\).
+\item
+  The contrapositive, ``if \(n\) is odd, then \(n\) is not divisible by
+  4'', is true, and says the same thing.
+\item
+  Divisibility by 4 is sufficient for evenness; evenness is necessary
+  for divisibility by 4.
+\end{itemize}
+
+\begin{mistakes}
+\mistake{Proving the converse by accident: starting from \(Q\) and arriving at
+\(P\).}{To prove \(P ⇒ Q\), assume \(P\) and deduce \(Q\).}
+\mistake{Treating the inverse as equivalent.}{``If \(n\) is divisible by 4, then \(n\) is even'' is true, but its
+inverse ``if \(n\) is not divisible by 4, then \(n\) is not even'' is
+false \((n = 2)\).}
+\mistake{Negating an implication as an implication.}{The negation of ``if it rains, the match is cancelled'' is not ``if it
+rains, the match is not cancelled'' but ``it rains and the match is not
+cancelled''.}
+\mistake{Mixing up ``if'' and ``only if''.}{``\(P\) only if \(Q\)'' is \(P ⇒ Q\); ``\(P\) if \(Q\)'' is \(Q ⇒ P\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Lagrange's theorem (\xref{sec-II-12}{Book II, section 12}) says: if
+\(H\) is a subgroup of a finite group \(G\), then the number of elements
+of \(H\) divides the number of elements of \(G\).
+
+Its converse, ``if \(d\) divides the number of elements of \(G\), then
+\(G\) has a subgroup with \(d\) elements'', is false: the alternating
+group \(A_{4}\) has 12 elements but no subgroup with 6 elements.
+
+\takeaway{An implication is equivalent to its contrapositive, but not to its
+converse or its inverse; the converse must be proved separately, and an
+``if and only if'' needs both directions.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-6.1}{6.1},
+\xref{ex-\bookid-6.7}{6.7}, \xref{ex-\bookid-6.10}{6.10},
+\xref{ex-\bookid-6.12}{6.12}, \xref{ex-\bookid-6.14}{6.14}.
+
+\exercise{6.1}{}{}{True or false?
+
+(a) If \(2 + 2 = 5\), then the moon is made of cheese.
+
+(b) If \(2 + 2 = 4\), then 3 is even.
+
+(c) If 3 is even, then \(2 + 2 = 4\).}
+\exercise{6.2}{}{}{Write the converse, the inverse and the contrapositive of ``if a
+triangle is equilateral, then it is isosceles''. Which are true?}
+\exercise{6.3}{}{}{Rewrite ``\(x^{2} = 4\) only if \(x = 2\) or \(x = {−}2\)'' in if--then
+form.}
+\exercise{6.4}{}{}{Rewrite ``being a square is sufficient for being a rectangle'' as an
+implication. Is being a square necessary for being a rectangle?}
+\exercise{6.5}{}{}{Negate ``if \(n\) is divisible by 4 or by 6, then \(n\) is divisible by
+12'', for a natural number \(n\). Then find a value of \(n\) for which
+the negation is true.}
+\exercise{6.6}{}{}{Prove \(P ⇒ Q ≡ ¬P ∨ Q\) with a truth table.}
+\exercise{6.7}{◆}{}{Four cards each have a letter on one side and a number on the other. You
+see E, K, 4 and 7. Which cards must you turn over to test the rule ``if
+a card has a vowel on one side, then it has an even number on the
+other''?}
+\exercise{6.8}{◆}{}{Is \((P ⇒ Q) ⇒ (Q ⇒ P)\) always true?}
+\exercise{6.9}{}{}{For real \(x\), is ``\(x > 2 ⇔ x^{2} > 4\)'' true? If not, which
+direction fails?}
+\exercise{6.10}{}{}{Which two implications must be proved to show ``\(n\) is odd \(⇔ n^{2}\)
+is odd'' for integers \(n\)? Prove the first one.}
+\exercise{6.11}{}{cf. Houston, ch. 8}{Rewrite in if--then form:
+
+(a) being even is necessary for being divisible by 6;
+
+(b) \(x = 3\) is sufficient for \(x^{2} = 9\);
+
+(c) \(n\) is prime only if \(n = 2\) or \(n\) is odd.}
+\exercise{6.12}{◆}{cf. Houston, ch. 8}{For real \(x\), let \(A\) be ``\(x^{2} − 2x − 3 > 0\)'' and \(B\) be
+``\(x > 3\)''. Which are true:
+
+(a) \(A ⇒ B\);
+
+(b) \(B ⇒ A\);
+
+(c) \(A\) is necessary for \(B\);
+
+(d) \(B\) is sufficient for \(A\)?}
+\exercise{6.13}{◆}{}{Is \((P ⇒ Q) ∨ (Q ⇒ P)\) a tautology? Compare with
+\xref{ex-I-6.8}{exercise 6.8}.}
+\exercise{6.14}{◆}{}{Show that \(P ⇒ (Q ⇒ R) ≡ (P ∧ Q) ⇒ R\).}
+\exercise{6.15}{★}{}{(a) Show that if \(P ⇒ Q\) and \(Q ⇒ R\) are both true, then \(P ⇒ R\)
+is true.
+
+(b) Deduce that, to show that three statements \(P\), \(Q\) and \(R\)
+are all equivalent to each other, it is enough to prove the three
+implications \(P ⇒ Q\), \(Q ⇒ R\) and \(R ⇒ P\).}
+
+\hinthead
+
+\hint{6.7}{A card breaks the rule only if it has a vowel and an odd number. Which
+visible faces could belong to such a card?}
+\hint{6.8}{Look for a row where \(P ⇒ Q\) is true but \(Q ⇒ P\) is false.}
+\hint{6.12}{Factor \(x^{2} − 2x − 3\) and find all \(x\) for which \(A\) holds. Then
+turn ``necessary'' and ``sufficient'' into implications.}
+\hint{6.13}{Split into the cases \(Q\) true and \(Q\) false.}
+\hint{6.14}{Use \xref{it-I-6.4}{Theorem 6.4}(a) to remove both arrows, then De
+Morgan's law.}
+\hint{6.15}{(a) Suppose \(P\) is true and follow the chain. (b) There are six
+implications between two of the three statements; for each, find a path
+along the cycle.}

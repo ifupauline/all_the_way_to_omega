@@ -1,0 +1,267 @@
+\booktitle{Book VIII}{Sheaves, Geometry and Logic}{Sites, geometric morphisms, classifying toposes, and the language of the literature}{Based on Saunders Mac Lane and Ieke Moerdijk, Sheaves in Geometry and Logic (Springer, 1992), chapters I–X and Appendix, with a Part on 2-categories, fibrations and internal categories}
+\subhead{About this Book}
+
+This is the eighth and last Book of \emph{All the Way to \(Ω\)}. Book
+VII defined toposes, found their logic, and left its largest theorems
+without proof: slices of toposes are toposes, sheaves for a topology
+form a topos, every Grothendieck topos is covered by a Boolean one,
+coherent toposes have enough points, every geometric theory has a
+classifying topos. This Book proves them. To do so it changes the point
+of view three times. Sheaves are defined on any small category with a
+notion of covering, a \emph{site}, and not only on a space. The maps
+between toposes, the \emph{geometric morphisms}, become the main objects
+of study, as continuous maps are in topology. And a theory is turned
+into a topos, its \emph{classifying topos}, whose points are the models
+of the theory. A last Part, on 2-categories, fibrations, stacks and the
+internal language, adds the vocabulary that the research literature
+takes for granted.
+
+The Book follows chapters I--X and the Appendix of Saunders Mac Lane and
+Ieke Moerdijk, \emph{Sheaves in Geometry and Logic} (Springer, 1992), in
+its own words. It leaves out four subjects that nothing else here
+depends on: real numbers in a topos and Brouwer's theorem on continuous
+functions, the comparison of toposes with axiomatic set theory,
+simplicial sets and linear orders, and filter-quotients. Part IX is not
+in Mac Lane and Moerdijk; each of its sections names its sources. A
+proof that is only sketched, or left to another book, is marked as such.
+
+``Mac Lane and Moerdijk, Theorem VII.9.1'' means chapter VII, section 9,
+statement 1, and a grey line under each section title says which of
+their sections it covers. They write the plural ``topoi'' and call the
+category of sets \(\mathbf{Sets}\); this book writes ``toposes'' and
+\(\mathbf{Set}\).
+
+\ifwhole\else
+\subhead{How each section is built}
+
+Each section goes the same way: \textbf{the question} it answers,
+\textbf{the idea} with a drawing, then the numbered \textbf{definitions
+and results}, each with its example, and the key \textbf{proof, step by
+step}, with the reason (\emph{Why?}) under each step. Then come a worked
+\textbf{example}, now and then a real use \textbf{in practice}, the
+\textbf{common mistakes}, \textbf{looking ahead} (where the idea
+returns), one sentence to \textbf{remember}, and 15 \textbf{exercises}
+(unmarked \(=\) routine, ◆ \(=\) needs an idea, ★ \(=\) challenge) with
+hints after them. Each Part ends with \textbf{Prove it from memory}.
+After Part IX come mixed problems, a summary sheet, and a chapter on
+reading the literature.
+
+The answers are at the end of the Book: click an exercise number to jump
+to its answer, and the number in the answer to jump back. References in
+blue are links too.
+
+\fi
+\subhead{How to use it}
+
+Test every statement on small sites. Four are enough for most purposes:
+the poset \(0 < 1\), whose presheaves are functions; a group \(G\) with
+one object, whose presheaves are the right \(G\)-sets; the open sets of
+\(ℝ\); and the opposite of the category of finitely presented rings,
+with the Zariski topology. The Examples compute with these again and
+again. When a proof uses a generalised element \(α\;{:}\;U → X\), first
+read it with \(U = 1\) and \(ℰ = \mathbf{Set}\), and then ask where a
+cover was needed.
+
+Not everything has to be read in order. The map at the beginning of the
+whole book gives one route through all the Books. Here are the choices
+inside this one.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{The shortest way to classifying toposes} is
+  \xref{sec-VIII-1}{sections 1}, \xref{sec-VIII-5}{5},
+  \xref{sec-VIII-6}{6}, \xref{sec-VIII-15}{15}, \xref{sec-VIII-16}{16},
+  \xref{sec-VIII-17}{17}, \xref{sec-VIII-18}{18},
+  \xref{sec-VIII-19}{19}, \xref{sec-VIII-23}{23} and
+  \xref{sec-VIII-24}{24}. For sheaves on a space,
+  \xref{sec-VII-23}{Book VII, section 23} is enough at first. From the
+  sections in between, this way uses the following statements; read them
+  without their proofs.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \xref{sec-VIII-3}{Sections 3} and \xref{sec-VIII-4}{4}: arrows of
+    sheaves on a space are tested on stalks
+    (\xref{it-VIII-3.9}{Theorem 3.9}), the stalk of \(f^{*}G\) at \(x\)
+    is the stalk of \(G\) at \(f(x)\)
+    (\xref{it-VIII-4.5}{Definition 4.5}), and \(f^{*} ⊣ f_{*}\)
+    (\xref{it-VIII-4.9}{Theorem 4.9}).
+  \item
+    \xref{sec-VIII-7}{Sections 7}--\xref{sec-VIII-10}{10}:
+    \xref{it-VIII-7.4}{Theorems 7.4}, \xref{it-VIII-9.2}{9.2},
+    \xref{it-VIII-10.7}{10.7} and \xref{it-VIII-10.9}{10.9}, that is,
+    sheaf toposes and slices are toposes, and a topology has a left
+    exact associated sheaf functor.
+  \item
+    \xref{sec-VIII-11}{Section 11}: the objects with an action of an
+    internal group form a topos (\xref{it-VIII-11.10}{Theorem 11.10}),
+    and so do the coalgebras of a left exact comonad
+    (\xref{it-VIII-11.9}{Theorem 11.9}). \xref{sec-VIII-16}{Section 16}
+    needs the second for the factorisation.
+  \item
+    \xref{sec-VIII-13}{Sections 13} and \xref{sec-VIII-14}{14}: how a
+    formula defines a subobject (\xref{it-VIII-13.4}{Definitions 13.4}
+    and \xref{it-VIII-13.5}{13.5}), and the clauses of
+    \xref{it-VIII-14.4}{Theorem 14.4}.
+  \item
+    \xref{sec-VIII-22}{Section 22}: the theorems of Barr and Deligne
+    (\xref{it-VIII-22.3}{Theorems 22.3} and \xref{it-VIII-22.9}{22.9}).
+    \xref{it-VIII-23.5}{Theorem 23.5}, on open morphisms, can be left
+    out.
+  \end{itemize}
+\item
+  \emph{For the logic}, add \xref{sec-VIII-12}{sections 12},
+  \xref{sec-VIII-13}{13} and \xref{sec-VIII-14}{14} in full, and then
+  \xref{sec-VIII-29}{section 29}.
+\item
+  \emph{What can wait.} Beyond \xref{it-VIII-11.9}{Theorems 11.9} and
+  \xref{it-VIII-11.10}{11.10}, \xref{sec-VIII-11}{section 11} is needed
+  again only in \xref{sec-VIII-28}{section 28} and in a few exercises.
+  \xref{sec-VIII-20}{Sections 20}--\xref{sec-VIII-22}{22} form a unit of
+  their own, on locales. \xref{sec-VIII-25}{Section 25} is about
+  recognising Grothendieck toposes and changing sites.
+  \xref{sec-VIII-26}{Sections 26}--\xref{sec-VIII-28}{28} can be read
+  when a paper sends you to them.
+\item
+  \emph{If a proof is long} (\xref{sec-VIII-8}{sections 8},
+  \xref{sec-VIII-9}{9} and \xref{sec-VIII-10}{10} have several), read
+  the statement and the Example first, do the routine exercises, and
+  come back to the proof.
+\end{itemize}
+
+\subhead{Before each Part, review}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.725\hsize\raggedright\arraybackslash}X>{\hsize=1.275\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Part of this Book} & \leavevmode{\sffamily\bfseries\color{ac} Sections to review in earlier Books} \\\midrule
+\(I\) -- Sheaves of sets (1--4) & Book V, 10 (Yoneda), 16 (presheaves), 17 (exponentials), 18 (slices);
+Book IV, 11 and 12; Book VII, 14, 23 and 28 (geometric morphisms) \\
+II -- Sheaves on a site (5--7) & Book V, 19 (filtered colimits); Book VII, 5 (monoid actions), 24 (sites) \\
+III -- Elementary toposes (8--11) & Book V, 20 and 21 (monads, Beck's theorem, comonads); Book VII, 2, 6, 7,
+10, 24 and 27 \\
+IV -- Toposes and logic (12--14) & Book VI, 10 (Kripke semantics), 12 (choice and forcing); Book VII, 11,
+17, 20, 21 and 25 \\
+\(V\) -- Geometric morphisms (15--17) & Book V, 19 and 22 (Kan extensions); Book IV, 12 (sober spaces); Book
+VII, 28 \\
+VI -- Classifying toposes (18--19) & Book II, 16 and 19 (rings, fractions); Book VII, 28 and 29 \\
+VII -- Localic toposes (20--22) & Book IV, 11 and 12; Book VI, 11 (Heyting algebras); Book VII, 26 and 28 \\
+VIII -- Geometric logic (23--25) & Book VI, 7 and 8 (natural deduction, completeness, compactness); Book
+VII, 17, 28 and 29 \\
+IX -- The language of the literature (26--30) & Book V, 3 and 5 (natural transformations, units and counits), 16
+(categories of elements), 18 (slices); in this Book,
+\xref{sec-VIII-9}{sections 9}, \xref{sec-VIII-11}{11} and
+\xref{sec-VIII-14}{14} \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\subhead{Notation}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Presheaves are contravariant.} \(\operatorname{PSh}(𝒞)\) is the
+  category of functors \(𝒞^{\mathrm{op}} → \mathbf{Set}\); Mac Lane and
+  Moerdijk write \(𝒞\) with a hat. For \(x ∈ P(C)\) and
+  \(f\;{:}\;D → C\), the restriction of \(x\) is \(x·f = P(f)(x)\).
+  \(y\) is the Yoneda embedding, \(y(C) = 𝒞({−}, C)\). Book VII used
+  covariant functors, so its sieves and its order of stages are reversed
+  here (\xref{sec-VIII-1}{section 1}).
+\item
+  \emph{Sieves and sites.} A sieve on \(C\) is a set of arrows
+  \emph{into} \(C\) closed under precomposition; \(h^{*}(S)\) is its
+  pullback along \(h\), and \(t_{C}\) the maximal sieve. A site is a
+  pair \((𝒞, J)\). \(\operatorname{Sh}(𝒞, J)\) is its topos of sheaves,
+  \(\operatorname{Sh}(X)\) the topos of sheaves on a space or a locale
+  \(X\), and \(\operatorname{Sh}_{j}(ℰ)\) the topos of sheaves for a
+  Lawvere--Tierney topology \(j\) on \(ℰ\). In each case \(a\) is the
+  associated sheaf functor and \(i\) the inclusion. A \emph{Grothendieck
+  topos} is a category equivalent to \(\operatorname{Sh}(𝒞, J)\) for a
+  small site.
+\item
+  \emph{Subobjects.} \(\operatorname{Sub}(E)\) is the ordered set of
+  subobjects of \(E\), with the operations \(∧\), \(∨\), \(⇒\), \(¬\) of
+  a Heyting algebra. \(P(E)\) is the power object,
+  \(\operatorname{cl}(A)\) the closure of \(A\) for a topology, and
+  \(f^{-1}\) is pulling back subobjects along \(f\), with
+  \(∃_{f} ⊣ f^{-1} ⊣ ∀_{f}\).
+\item
+  \emph{Slices.} For \(k\;{:}\;B → A\), the functors between \(ℰ/B\) and
+  \(ℰ/A\) are \(Σ_{k} ⊣ k^{*} ⊣ Π_{k}\).
+\item
+  \emph{Geometric morphisms.} \(f\;{:}\;ℱ → ℰ\) has the inverse image
+  \(f^{*}\;{:}\;ℰ → ℱ\), which is left exact and left adjoint to the
+  direct image \(f_{*}\;{:}\;ℱ → ℰ\). A further left adjoint of
+  \(f^{*}\) is written \(f_{!}\). \(\operatorname{Hom}(ℱ, ℰ)\) is the
+  category of geometric morphisms, whose arrows \(f ⇒ g\) are the
+  natural transformations \(f^{*} → g^{*}\).
+\item
+  \emph{Two words with more than one meaning.} As in Mac Lane and
+  Moerdijk, \emph{filtering} means what most books call cofiltered
+  (\xref{sec-VIII-17}{section 17}), and \emph{geometric} formulas have
+  finite disjunctions, so that most recent papers call them
+  \emph{coherent} (\xref{sec-VIII-23}{section 23}).
+\item
+  \emph{Logic.} Formulas are written with \(¬\), \(∧\), \(∨\), \(⇒\),
+  \(∀\) and \(∃\). \(U ⊩ φ\) means that \(U\) forces \(φ\), and
+  \(φ ⊢_{x} ψ\) is a sequent in the context \(x\). Goldblatt's signs
+  \(∼\) and \(⊃\) from Book VII are not used.
+\item
+  \emph{Particular toposes.} \(BG\) is the topos of right \(G\)-sets,
+  \(B(G)\) the topos of continuous right \(G\)-sets of a topological
+  group \(G\) (in \xref{sec-VIII-28}{section 28}, of equivariant sheaves
+  for a groupoid \(G\)), \(𝒮[U]\) the object classifier, \(𝒵\) the
+  Zariski topos, and \(ℬ(T)\) the classifying topos of a geometric
+  theory \(T\).
+\item
+  \emph{Numbers.} \(ℕ = \{0, 1, 2, \ldots\}\), and \(g ∘ f\) means
+  ``\(f\) first, then \(g\)''.
+\end{itemize}
+
+\contentspage
+\tocline{special-VIII-ready}{}{Am I ready?}
+\tochead{part-VIII-I}{Part I – Sheaves of sets}
+\tocline{sec-VIII-1}{1}{Presheaf toposes}
+\tocline{sec-VIII-2}{2}{Sheaves on a space and sieves\toclabel{when needed}}
+\tocline{sec-VIII-3}{3}{Bundles, germs and étale spaces\toclabel{when needed}}
+\tocline{sec-VIII-4}{4}{$\operatorname{Sh}(X)$ as a topos, and inverse images\toclabel{when needed}}
+\tochead{part-VIII-II}{Part II – Sheaves on a site}
+\tocline{sec-VIII-5}{5}{Grothendieck topologies and the Zariski site}
+\tocline{sec-VIII-6}{6}{Sheaves on a site and the associated sheaf functor}
+\tocline{sec-VIII-7}{7}{$Ω$ for sites, subsheaves and continuous group actions}
+\tochead{part-VIII-III}{Part III – Elementary toposes}
+\tocline{sec-VIII-8}{8}{Power objects, exponentials and finite colimits\toclabel{when needed}}
+\tocline{sec-VIII-9}{9}{Images, slices, internal Heyting algebras and injectives}
+\tocline{sec-VIII-10}{10}{Lawvere–Tierney topologies and their sheaves}
+\tocline{sec-VIII-11}{11}{Internal actions and coalgebras\toclabel{when needed}}
+\tochead{part-VIII-IV}{Part IV – Toposes and logic}
+\tocline{sec-VIII-12}{12}{The Cohen topos and the continuum hypothesis\toclabel{when needed}}
+\tocline{sec-VIII-13}{13}{The axiom of choice and the Mitchell–Bénabou language}
+\tocline{sec-VIII-14}{14}{Kripke–Joyal and sheaf semantics}
+\tochead{part-VIII-V}{Part V – Geometric morphisms}
+\tocline{sec-VIII-15}{15}{Geometric morphisms, tensor products and group actions}
+\tocline{sec-VIII-16}{16}{Embeddings, surjections and points}
+\tocline{sec-VIII-17}{17}{Flat functors and Diaconescu's theorem}
+\tochead{part-VIII-VI}{Part VI – Classifying toposes}
+\tocline{sec-VIII-18}{18}{Torsors, classifying toposes and the object classifier}
+\tocline{sec-VIII-19}{19}{Rings, local rings and the Zariski topos}
+\tochead{part-VIII-VII}{Part VII – Localic toposes}
+\tocline{sec-VIII-20}{20}{Locales, points and sober spaces\toclabel{when needed}}
+\tocline{sec-VIII-21}{21}{Localic toposes and open maps\toclabel{when needed}}
+\tocline{sec-VIII-22}{22}{The theorems of Barr and Deligne\toclabel{when needed}}
+\tochead{part-VIII-VIII}{Part VIII – Geometric logic}
+\tocline{sec-VIII-23}{23}{Theories, models in toposes and geometric logic}
+\tocline{sec-VIII-24}{24}{The classifying topos of a geometric theory}
+\tocline{sec-VIII-25}{25}{Giraud's theorem\toclabel{when needed}}
+\tochead{part-VIII-IX}{Part IX – The language of the literature}
+\tocline{sec-VIII-26}{26}{2-categories and the 2-category of toposes\toclabel{when needed}}
+\tocline{sec-VIII-27}{27}{Fibrations and indexed categories\toclabel{when needed}}
+\tocline{sec-VIII-28}{28}{Internal categories, descent and stacks\toclabel{when needed}}
+\tocline{sec-VIII-29}{29}{Arguing inside a topos: the internal language in practice}
+\tocline{sec-VIII-30}{30}{Types and toposes: a bridge for readers of type theory}
+\tochead{special-VIII-mixed}{Mixed problems}
+\tochead{special-VIII-summary}{Summary sheet}
+\tochead{special-VIII-next}{Reading the literature}
+\tochead{special-VIII-words}{Words you will meet}
+\tochead{answers-VIII}{Answers}
+\tochead{special-VIII-refs}{References}
+\clearpage\setlength{\parskip}{7pt plus 2pt}

@@ -1,0 +1,49 @@
+% Section VIII.18
+\providecommand{\figVIIcorner}{\arrow[dr, phantom, start anchor=center, end anchor=center, "{\color{gr}\vrule width 5.5pt height .55pt depth 0pt\vrule width .55pt height 6pt depth 0pt}"{pos=.27,inner sep=0pt}]}
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIIeighteenSpace}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=1pt] (0,0) -- (5,0); \node[left] at (-.1,0) {$X$}; \node[left] at (-.1,1.55) {$M$};
+\draw[ac,line width=1.2pt] (0,1.1) .. controls (1.5,1.4) and (3.2,.85) .. (5,1.15); \draw[ac,line width=1.2pt] (2.45,2.02) .. controls (3,2.25) and (3.8,1.9) .. (4.35,2.1); \draw[ac,fill=white,line width=.8pt] (2.45,2.02) circle (.07) (4.35,2.1) circle (.07);
+\draw[thinline,dashed] (1.1,0) -- (1.1,2.4) (3.4,0) -- (3.4,2.4); \node[pt,label=below left:$x$] (x) at (1.1,0) {}; \node[pt,label=below left:$x'$] (y) at (3.4,0) {}; \node[hot] at (1.1,1.21) {}; \node[hot] at (3.4,1.06) {}; \node[hot] at (3.4,2.055) {};
+\draw[blob] (9.4,0) ellipse (2.1 and .5); \node[right] at (11.6,0) {$\mathcal{B}$}; \node[right] at (11.6,1.55) {$U$};
+\foreach \a/\k in {8.1/1,9.4/2,10.7/3} {\node[pt] (b\k) at (\a,.02) {}; \draw[thinline,dashed] (\a,0) -- (\a,2.4); \foreach \j in {1,...,\k} \node[hot] at (\a,.55+.5*\j) {};}
+\draw[act] (5.3,1.5) -- node[above,text=black] {$f$} (6.9,1.5);
+\draw[act] (x) to[out=-28,in=-150] (b1); \draw[act] (y) to[out=-35,in=-140] (b2);
+\end{tikzpicture}}{\lab{A structure over $X$ is a map into the space of structures.} Here the structure is simply a set. The points of $\mathcal{B}$ are sets, and $U$ is the family that has over each point the set itself. The map $f$ sends $x$ to a set with one element and $x'$ to a set with two. So the pullback $M=f^*(U)$ has one point over $x$ and two over $x'$.}}
+
+\newcommand{\figVIIIeighteenMethod}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,b/.style={draw=gr!60,fill=bg,line width=.6pt,rounded corners=2pt,align=center,text width=2.75cm,minimum height=1.15cm,font=\small}]
+\node[b] (a) at (0,0) {geometric morphisms\\$\mathcal{E}\to\mathrm{Sh}(\mathcal{C},J)$}; \node[b] (c) at (5.1,0) {flat continuous\\functors $\mathcal{C}\to\mathcal{E}$}; \node[b,draw=ac!80,fill=ac!8] (d) at (10.2,0) {structures in $\mathcal{E}$};
+\draw[<->,line width=.8pt] (a) -- node[above,font=\small] {Diaconescu} (c); \draw[<->,line width=.8pt] (c) -- node[above,font=\small] {to find} (d);
+\end{tikzpicture}}{\lab{The method in one line.} The first step is always the same theorem. The work is in the second: choose the site so that its flat continuous functors are the structures we want.}}
+
+\newcommand{\figVIIIeighteenGrid}{\drawing{\begin{tikzpicture}[x=.95cm,y=.95cm]
+\foreach \i in {0,1,2} {\draw[gr!35,line width=.5pt] (\i,-.45) -- (\i,2.45); \draw[gr!35,line width=.5pt] (-.45,\i) -- (2.45,\i);}
+\foreach \i/\l in {0/{t_0},1/{t_1},2/{t_2}} {\node[below] at (\i,-.5) {$\l$}; \node[left] at (-.5,\i) {$\l$};}
+\foreach \i in {0,1,2} \node[pt,inner sep=2.1pt] at (\i,\i) {}; \foreach \x/\y in {0/1,1/2,2/0} \node[circle,fill=ac,inner sep=2.1pt] at (\x,\y) {}; \foreach \x/\y in {0/2,1/0,2/1} \node[draw=bl,line width=1pt,fill=white,inner sep=2.3pt] at (\x,\y) {};
+\node at (1,-1.35) {$x$}; \node at (-1.35,1) {$y$};
+\node[pt,inner sep=2.1pt] at (4,2) {}; \node[right] at (4.15,2) {$y=x$}; \node[circle,fill=ac,inner sep=2.1pt] at (4,1) {}; \node[right] at (4.15,1) {$y=g\cdot x$}; \node[draw=bl,line width=1pt,fill=white,inner sep=2.3pt] at (4,0) {}; \node[right] at (4.15,0) {$y=g^2\cdot x$};
+\end{tikzpicture}}{\lab{Condition (ii) as a picture.} Here $G=\{1,g,g^2\}$ and $g$ sends $t_0\mapsto t_1\mapsto t_2\mapsto t_0$. Each pair $(x,y)$ carries exactly one sign: there is exactly one element of $G$ that takes $x$ to $y$. So the pairs are the same as three copies of $T$, one for each element of $G$.}}
+
+\newcommand{\figVIIIeighteenGraphs}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.4em,row sep=2.4em]
+\mathrm{Eq}(g,h) \figVIIcorner \arrow[r] \arrow[d] \& T \arrow[d, tail, "{\langle g,1\rangle}"] \\ T \arrow[r, tail, "{\langle h,1\rangle}"'] \& T\times T
+\end{tikzcd}}}
+
+\newcommand{\figVIIIeighteenSquare}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em,row sep=2.8em]
+\mathrm{Hom}(\mathcal{E},\mathcal{B}) \arrow[r, "\simeq"] \arrow[d, "-\,\circ f"'] \& \mathbb{T}(\mathcal{E}) \arrow[d, "f^*"] \\ \mathrm{Hom}(\mathcal{F},\mathcal{B}) \arrow[r, "\simeq"'] \& \mathbb{T}(\mathcal{F})
+\end{tikzcd}}{\lab{Maps on the left, structures on the right.} Composing with $f$ corresponds to taking inverse images along $f$. Both horizontal arrows send a morphism $g$ to $g^*(U)$.}}
+
+\newcommand{\figVIIIeighteenPowers}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[left] at (-.45,1) {$3$}; \node[left] at (-.45,-.8) {$2$}; \foreach \i in {1,2,3} \node[pt,label=above:$\i$] (m\i) at (\i-1,1) {}; \foreach \i in {1,2} \node[pt,label=below:$\i$] (n\i) at (\i-.5,-.8) {};
+\draw[act] (m1) -- (n1); \draw[act] (m2) -- (n1); \draw[act] (m3) -- (n2); \node at (2.3,.1) {$u$};
+\begin{scope}[shift={(5.6,0)},bx/.style={draw=gr!60,fill=bg,line width=.6pt,minimum size=.72cm,inner sep=1pt}]
+\foreach \i/\e in {1/a,2/a,3/b} \node[bx] (M\i) at (\i-1,1) {$\e$}; \foreach \i/\e in {1/a,2/b} \node[bx] (N\i) at (\i-.5,-.8) {$\e$};
+\draw[go] (N1) -- (M1); \draw[go] (N1) -- (M2); \draw[go] (N2) -- (M3); \node[right] at (2.6,1) {$E^3$}; \node[right] at (2.6,-.8) {$E^2$}; \end{scope}
+\end{tikzpicture}}{\lab{Indices go one way, elements the other.} The function $u:3\to2$ has $u(1)=u(2)=1$ and $u(3)=2$. It gives the arrow $E^2\to E^3$, $(a,b)\mapsto(a,a,b)$: place $i$ is filled with the entry at place $u(i)$.}}
+
+\newcommand{\figVIIIeighteenDouble}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=1pt] (0,0) ellipse (2.2 and .6); \draw[line width=1.1pt,domain=0:720,samples=145,smooth] plot ({2.2*cos(\x)},{2.1+.6*sin(\x)+.5*cos(\x/2)});
+\draw[ac,line width=2pt,domain=238:302,samples=20] plot ({2.2*cos(\x)},{.6*sin(\x)}); \draw[ac,line width=2pt,domain=238:302,samples=20] plot ({2.2*cos(\x)},{2.1+.6*sin(\x)+.5*cos(\x/2)}); \draw[bl,line width=2pt,domain=598:662,samples=20] plot ({2.2*cos(\x)},{2.1+.6*sin(\x)+.5*cos(\x/2)});
+\draw[thinline,dashed] (0,-.6) -- (0,1.85); \node[pt] at (0,-.6) {}; \node[pt] at (0,{1.5-.5*cos(45)}) {}; \node[pt] at (0,{1.5+.5*cos(45)}) {};
+\node[below] at (0,-.68) {$w$}; \node[above,inner sep=4pt] at (0,1.86) {$z$}; \node[below right,inner sep=3pt] at (0,1.13) {$-z$}; \node[below] at (1.15,-.55) {$U$};
+\node[right] at (2.9,2.1) {the upper circle}; \node[right] at (2.9,0) {the circle $S^1$}; \draw[->,line width=.8pt] (4.2,1.7) -- node[right] {$p(z)=z^2$} (4.2,.4);
+\end{tikzpicture}}{\lab{Two sheets that are one curve.} The upper circle winds twice around the lower one (it does not meet itself; the crossings come from the drawing). Over a short arc $U$ there are two separate sheets, red and blue, and $-1$ exchanges them. Walk once around the circle: you arrive on the other sheet.}}

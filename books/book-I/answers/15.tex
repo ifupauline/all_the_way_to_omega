@@ -1,0 +1,92 @@
+\answerhead{sec-\bookid-15}{15}{The Euclidean algorithm and Bézout's identity}
+
+\answer{15.1}{}{The extra terms are \(7 × 5t − 5 × 7t = 0\). So Bézout coefficients are
+never unique: there are infinitely many pairs, such as \((8, {−}11)\)
+for \(t = 1\).}
+\answer{15.2}{}{\(1071 = 2 · 462 + 147\); \(462 = 3 · 147 + 21\); \(147 = 7 · 21 + 0\).
+\({\operatorname{gcd}} = 21\).}
+\answer{15.3}{}{\(21 = 462 − 3 · 147 = 462 − 3(1071 − 2 · 462) = 7 · 462 − 3 · 1071\).
+So \(x = {−}3\), \(y = 7\). Check: \(3234 − 3213 = 21\).}
+\answer{15.4}{}{\({\operatorname{gcd}} = 1\), after 9 divisions with quotients 1, 1, 1,
+1, 1, 1, 1, 1, 2. 89 and 55 are consecutive Fibonacci numbers. Every
+quotient but the last is 1, so the numbers shrink as slowly as possible;
+in fact, among all pairs \(a > b ≥ 1\), the pair 89, 55 is the smallest
+that needs 9 divisions (a theorem of Lamé).}
+\answer{15.5}{}{\(17 = 3 · 5 + 2\); \(5 = 2 · 2 + 1\). Back:
+\(1 = 5 − 2 · 2 = 5 − 2(17 − 3 · 5) = 7 · 5 − 2 · 17\). So \(x = {−}2\),
+\(y = 7\).}
+\answer{15.6}{}{If \(d \mid a\) and \(d \mid b\), then \(d \mid a − qb = r\). If
+\(d \mid b\) and \(d \mid r\), then \(d \mid qb + r = a\). The two sets
+of common divisors are equal, so are their largest elements. ∎}
+\answer{15.7}{}{\(\operatorname{gcd}(6, 9) = 3\) divides every \(6x + 9y\). 3 does not
+divide 4: no solution. 12 works: \(x = 2\), \(y = 0\).}
+\answer{15.8}{}{By Bézout, \(ax + by = 1\). Multiply by \(c\): \(acx + bcy = c\). Now
+\(a \mid acx\), and \(a \mid bc\) gives \(a \mid bcy\), so \(a \mid c\).
+∎}
+\answer{15.9}{}{Suppose \(p ∤ a\). The positive divisors of \(p\) are 1 and \(p\), and
+\(p\) does not divide \(a\), so \(\operatorname{gcd}(p, a) = 1\). Now
+apply \xref{ex-I-15.8}{exercise 15.8} to the divisor \(p\) and the
+product \(ab\): from \(p \mid ab\) and \(\operatorname{gcd}(p, a) = 1\)
+we get \(p \mid b\). ∎}
+\answer{15.10}{}{\(\operatorname{gcd}(15, 21) = 3\) divides 9, so solutions exist. From
+\(21 = 1 · 15 + 6\) and \(15 = 2 · 6 + 3\):
+\(3 = 15 − 2 · 6 = 3 · 15 − 2 · 21\). Multiplying by 3 gives
+\(15 · 9 + 21 · ({−}6) = 9\). All solutions: \(x = 9 + 7t\),
+\(y = {−}6 − 5t\), for \(t ∈ ℤ\).}
+\answer{15.11}{}{Write \(c = am\). Then \(b \mid am\) and
+\(\operatorname{gcd}(b, a) = 1\), so \(b \mid m\) by
+\xref{it-I-15.5}{Lemma 15.5}: \(m = bl\). Hence \(c = abl\), and
+\(ab \mid c\). ∎
+
+Without coprimality it fails: \(4 \mid 12\) and \(6 \mid 12\), but
+\(24 ∤ 12\).}
+\answer{15.12}{}{Note that \(a/d\) and \(b/d\) are integers, not both 0. By Bézout,
+\(ax + by = d\) for some \(x\), \(y\). Dividing by \(d\):
+\((a/d)x + (b/d)y = 1\). So every common divisor of \(a/d\) and \(b/d\)
+divides 1 (\xref{it-I-14.2}{Proposition 14.2}), and the gcd is 1. ∎}
+\answer{15.13}{Look at an example such as \(\sqrt{12} = 2\sqrt{3}\): \(12 = 2^{2} · 3\)
+has the prime 3 an odd number of times. A square is exactly a number in
+which every prime occurs an even number of times.}{Write \(\sqrt{n} = r/s\) with \(r\), \(s ≥ 1\). Then \(ns^{2} = r^{2}\).
+Fix a prime \(p\), and let \(u\), \(v\), \(w\) be the number of times
+\(p\) occurs in the factorisations of \(n\), \(s\), \(r\) (0 if it does
+not occur).
+
+The factorisation of \(ns^{2}\) is those of \(n\), \(s\) and \(s\) put
+together, and that of \(r^{2}\) is two copies of that of \(r\). By
+uniqueness (\xref{it-I-15.8}{Theorem 15.8}), \(p\) occurs equally often
+on both sides: \(u + 2v = 2w\). So \(u\) is even, for every prime \(p\),
+and \(n\) is the square of the product of the primes of \(n\), each
+taken half as often. ∎
+
+(For \(n = 1\) there are no primes and \(n = 1^{2}\).)}
+\answer{15.14}{With factorisations the idea is ``each prime occurs in \(m^{2}\) at most
+as often as in \(n^{2}\), so halve the counts''. The gcd route avoids
+counting: remove the common part \(d\), and show that nothing of \(m\)
+is left.}{If \(m = 0\), then \(n^{2} = 0 · k = 0\), so \(n = 0\), and
+\(0 \mid 0\). If \(n = 0\), then \(m \mid 0\). Otherwise let
+\(d = \operatorname{gcd}(m, n)\), \(m = dm^{\prime}\),
+\(n = dn^{\prime}\), with
+\(\operatorname{gcd}(m^{\prime}, n^{\prime}) = 1\) by
+\xref{ex-I-15.12}{exercise 15.12}. From \(n^{2} = m^{2}k\) we get
+\(d^{2}n^{\prime 2} = d^{2}m^{\prime 2}k\), so
+\(n^{\prime 2} = m^{\prime 2}k\) since \(d ≠ 0\). Thus
+\(m^{\prime} \mid n^{\prime} · n^{\prime}\) with
+\(\operatorname{gcd}(m^{\prime}, n^{\prime}) = 1\), and
+\xref{it-I-15.5}{Lemma 15.5} gives \(m^{\prime} \mid n^{\prime}\). So
+\(m^{\prime}\) divides both \(m^{\prime}\) and \(n^{\prime}\), hence
+divides \(\operatorname{gcd}(m^{\prime}, n^{\prime}) = 1\), and
+\(m^{\prime} = ± 1\). Then \(m = ± d\), which divides \(n\). ∎}
+\answer{15.15}{In \xref{ex-I-15.1}{exercise 15.1}, two solutions differ by a multiple
+of \((5, {−}7)\). Look at the difference of two solutions in general.}{Let \(m^{\prime} = m/d\) and \(n^{\prime} = n/d\); they are coprime by
+\xref{ex-I-15.12}{exercise 15.12}. Each pair \(x = X + n^{\prime}t\),
+\(y = Y − m^{\prime}t\) is a solution:
+\(m(X + n^{\prime}t) + n(Y − m^{\prime}t) = c + (mn/d − nm/d)t = c\).
+
+Conversely, let \(mx + ny = c\). Subtracting \(mX + nY = c\) gives
+\(m(x − X) = n(Y − y)\), and dividing by \(d\),
+\(m^{\prime}(x − X) = n^{\prime}(Y − y)\). So
+\(n^{\prime} \mid m^{\prime}(x − X)\), and \xref{it-I-15.5}{Lemma 15.5}
+gives \(n^{\prime} \mid x − X\): \(x − X = n^{\prime}t\) for some
+\(t ∈ ℤ\). Then \(m^{\prime}n^{\prime}t = n^{\prime}(Y − y)\), and since
+\(n^{\prime} ≠ 0\), \(Y − y = m^{\prime}t\). So \((x, y)\) has the
+stated form. ∎}

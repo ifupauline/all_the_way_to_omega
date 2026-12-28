@@ -1,0 +1,284 @@
+\gdef\seclabel{When needed}\sectionpage{15}{The Euclidean algorithm and Bézout's identity}{after Houston, chapters 27--28\par\lab{You need} \xref{sec-I-13}{Sections 13} (well-ordering, strong induction) and
+\xref{sec-I-14}{14} (division with remainder, primes)\par\lab{When needed:} for Bézout's identity, before \xref{sec-I-16}{section 16}.}
+
+\head{The question}
+
+What is the largest number that divides both \(a\) and \(b\)? How do we
+find it when \(a\) and \(b\) are very large, and what does it tell us
+about them?
+
+\head{The idea}
+
+This number is called the greatest common divisor, for short gcd. There
+are two ways to find a gcd. From factorisations:
+\(360 = 2^{3} · 3^{2} · 5\) and \(84 = 2^{2} · 3 · 7\) give
+\({\operatorname{gcd}} = 2^{2} · 3 = 12\). Or by the algorithm, which
+needs only divisions.
+
+\figIfifteenSquares
+
+For numbers with hundreds of digits, factoring is far too slow, while
+the algorithm needs at most about five division steps per digit: a few
+thousand at worst. This is why the algorithm, not factoring, is used in
+practice.
+
+\head{The greatest common divisor}
+
+\nexttarget{it-\bookid-15.1}\statement{Definition 15.1}{Greatest common divisor}{Houston, Definition 27.17}{Let \(a\), \(b ∈ ℤ\), not both 0. The \emph{greatest common divisor}
+\(\operatorname{gcd}(a, b)\) is the largest integer that divides both
+\(a\) and \(b\). We call \(a\) and \(b\) \emph{coprime} if
+\(\operatorname{gcd}(a, b) = 1\).}
+
+It exists: 1 is a common divisor, and a divisor of a non-zero number
+\(a\) is at most \(| a|\). So \(\operatorname{gcd}(a, b) ≥ 1\), and
+\(\operatorname{gcd}(a, 0) = | a|\) for \(a ≠ 0\).
+
+\head{The Euclidean algorithm}
+
+\nexttarget{it-\bookid-15.2}\statement{Lemma 15.2}{}{}{Let \(a = qb + r\) with \(b ≠ 0\). Then \(a\) and \(b\) have the same
+common divisors as \(b\) and \(r\). In particular,
+\(\operatorname{gcd}(a, b) = \operatorname{gcd}(b, r)\). The proof is
+\xref{ex-I-15.6}{exercise 15.6}.
+
+\display{a = qb + r \;\Longrightarrow\; \gcd(a, b) = \gcd(b, r)}}
+
+The pairs \((a, b)\) and \((b, r)\) have exactly the same common
+divisors (\xref{it-I-15.2}{Lemma 15.2}). So each division makes the
+second number smaller without changing the answer. Keeping an answer
+fixed while simplifying the problem is called using an \emph{invariant},
+and it is one of the most useful ideas in mathematics.
+
+\nexttarget{it-\bookid-15.3}\statement{Theorem 15.3}{Euclidean algorithm}{Houston, Theorem 28.3}{Let \(a ∈ ℤ\) and \(b ≥ 1\). Put \(r_{0} = a\) and \(r_{1} = b\), and as
+long as \(r_{k} ≠ 0\), divide \(r_{k-1}\) by \(r_{k}\):
+
+\nopagebreak
+
+\display{r_{k-1} = q_k r_k + r_{k+1}, \qquad 0 \leq r_{k+1} < r_k}
+
+After finitely many steps a remainder \(r_{m+1} = 0\) appears, and
+\(\operatorname{gcd}(a, b) = r_{m}\), the last non-zero remainder.}
+
+\emph{Proof.} The remainders \(b = r_{1} > r_{2} > r_{3} > \cdots ≥ 0\)
+decrease strictly, so after at most \(b\) divisions one of them is 0. By
+\xref{it-I-15.2}{Lemma 15.2},
+\(\operatorname{gcd}(r_{k-1}, r_{k}) = \operatorname{gcd}(r_{k}, r_{k+1})\)
+at every step, so
+\(\operatorname{gcd}(a, b) = \operatorname{gcd}(r_{m}, 0) = r_{m}\). ∎
+
+For \(b < 0\), use
+\(\operatorname{gcd}(a, b) = \operatorname{gcd}(a, {−}b)\): the two
+pairs have the same common divisors.
+
+\head{Bézout's identity}
+
+\nexttarget{it-\bookid-15.4}\statement{Theorem 15.4}{Bézout's identity}{Houston, Theorem 28.7}{Let \(a\), \(b ∈ ℤ\), not both 0. There are integers \(x\), \(y\) with
+\(ax + by = \gcd(a, b)\). Moreover, \(\operatorname{gcd}(a, b)\) is the
+smallest positive integer of the form \(ax + by\), and every common
+divisor of \(a\) and \(b\) divides \(\operatorname{gcd}(a, b)\).
+
+\display{ax + by = \gcd(a, b) \quad \text{for some } x, y \in \mathbb{Z}}}
+
+Bézout's identity says more than it seems: \(\operatorname{gcd}(a, b)\)
+is the smallest positive number of the form \(ax + by\).
+
+\figIfifteenJumps
+
+\head{Proof, step by step: Bézout's identity (Theorem 15.4)}
+
+\begin{steps}
+\step{Collect the combinations.}{We expect \(\operatorname{gcd}(a, b)\) to be the smallest element of
+\(S\), so we look at \(S\) directly.}{Let \(S\) be the set of positive integers of the form \(ax + by\) with
+\(x\), \(y ∈ ℤ\).}
+\step{There is at least one.}{\(a\) and \(b\) are not both 0. Well-ordering needs a non-empty subset
+of \(ℕ\).}{\(S\) is not empty: \(a · a + b · b = a^{2} + b^{2} ≥ 1\).}
+\step{Take the smallest.}{This \(d\) is our candidate for the gcd.}{By well-ordering, \(S\) has a least element \(d = ax_0 + by_0\).}
+\step{\(d\) divides \(a\) and \(b\).}{The remainder of a combination is again a combination, and \(d\) is the
+least positive one.}{First, \(d \mid a\). Divide: \(a = qd + r\) with \(0 ≤ r < d\)
+(\xref{it-I-14.3}{Theorem 14.3}). Then
+\(r = a - q(ax_0 + by_0) = a(1 - qx_0) + b(-qy_0)\) is also of the form
+\(ax + by\). If \(r ≥ 1\), then \(r ∈ S\) and \(r < d\), which is
+impossible. So \(r = 0\). In the same way \(d \mid b\).}
+\step{No common divisor is larger.}{A divisor of a positive number is at most that number.}{Every common divisor \(c\) of \(a\) and \(b\) divides
+\(d = ax_0 + by_0\), by \xref{it-I-14.2}{Proposition 14.2} (ii). Since
+\(d ≥ 1\), this gives \(c ≤ | c| ≤ d\).}
+\step{Put the pieces together.}{This collects everything the theorem claims.}{So \(d\) is a common divisor (step 4) and is at least as large as every
+common divisor (step 5): \(d = \operatorname{gcd}(a, b)\). By
+construction it is the smallest element of \(S\), and step 5 shows that
+every common divisor divides it. ∎}
+\end{steps}
+
+Running the Euclidean algorithm backwards computes \(x\) and \(y\) (see
+the next example).
+
+\head{Example: forwards and backwards with 252 and 198}
+
+Compute \(\operatorname{gcd}(252, 198)\).
+
+\display{252 = 1 \cdot 198 + 54 \qquad 198 = 3 \cdot 54 + 36 \qquad 54 = 1 \cdot 36 + 18 \qquad 36 = 2 \cdot 18 + 0}
+
+The last non-zero remainder is 18, so
+\(\operatorname{gcd}(252, 198) = 18\). Going backwards:
+
+\nopagebreak
+
+\display{18 = 54 - 36 = 54 - (198 - 3 \cdot 54) = 4 \cdot 54 - 198 = 4(252 - 198) - 198 = 4 \cdot 252 - 5 \cdot 198}
+
+Check: \(1008 − 990 = 18\).
+
+\head{Euclid's lemma}
+
+The main consequence of Bézout's identity is Euclid's lemma
+(\xref{it-I-15.6}{Corollary 15.6}), and from that comes the uniqueness
+of prime factorisation (\xref{it-I-15.8}{Theorem 15.8}).
+
+\nexttarget{it-\bookid-15.5}\statement{Lemma 15.5}{}{Houston, Corollary 28.9}{If \(a \mid bc\) and \(\operatorname{gcd}(a, b) = 1\), then
+\(a \mid c\). The proof is \xref{ex-I-15.8}{exercise 15.8}. (Houston
+calls this Euclid's lemma.)}
+
+\nexttarget{it-\bookid-15.6}\statement{Corollary 15.6}{Euclid's lemma}{Houston, Theorem 28.12}{Let \(p\) be prime. If \(p \mid ab\), then \(p \mid a\) or \(p \mid b\).
+More generally, if \(p\) divides a product \(a_{1}a_{2}\cdots a_{k}\),
+then \(p\) divides at least one of the factors \(a_{i}\).}
+
+\emph{Proof.} The first statement is \xref{ex-I-15.9}{exercise 15.9}.
+The general one follows by induction on \(k\). For \(k = 1\) there is
+nothing to prove.
+
+For \(k ≥ 2\), write the product as \((a_{1}\cdots a_{k-1}) · a_{k}\):
+by the first statement, \(p \mid a_{k}\) or
+\(p \mid a_{1}\cdots a_{k-1}\), and in the second case the inductive
+hypothesis gives \(p \mid a_{i}\) for some \(i ≤ k − 1\). ∎
+
+\head{Equations with integer unknowns}
+
+Bézout coefficients are never unique: adding a multiple of \((b, {−}a)\)
+to \((x, y)\) changes nothing (\xref{ex-I-15.1}{exercise 15.1}).
+Equations such as \(mx + ny = c\) with integer unknowns are called
+\emph{Diophantine equations}, and \xref{it-I-15.7}{Theorem 15.7} solves
+this one completely when \(m\) and \(n\) are not 0.
+
+\nexttarget{it-\bookid-15.7}\statement{Theorem 15.7}{Linear Diophantine equations}{Houston, Theorem 28.15}{Let \(m\), \(n\) be non-zero integers, \(c ∈ ℤ\) and
+\(d = \operatorname{gcd}(m, n)\). The equation \(mx + ny = c\) has a
+solution in integers if and only if \(d \mid c\). If \((X, Y)\) is one
+solution, then all solutions are
+
+\display{x = X + \tfrac{n}{d}\,t, \qquad y = Y - \tfrac{m}{d}\,t \qquad (t \in \mathbb{Z})}}
+
+\figIfifteenLattice
+
+\emph{Proof of the first statement.} If \(mx + ny = c\), then \(d\)
+divides the left side (\xref{it-I-14.2}{Proposition 14.2} (ii)), so
+\(d \mid c\). Conversely, if \(c = de\), Bézout gives
+\(mx_{0} + ny_{0} = d\), and then \(x = x_{0}e\), \(y = y_{0}e\) is a
+solution. ∎
+
+The description of all solutions is \xref{ex-I-15.15}{exercise 15.15}.
+
+\head{Unique factorisation}
+
+\nexttarget{it-\bookid-15.8}\statement{Theorem 15.8}{Unique factorisation}{}{If \(n = p_{1}p_{2}\cdots p_{k} = q_{1}q_{2}\cdots q_{l}\) with all
+\(p_{i}\) and \(q_{j}\) prime, then \(k = l\) and the \(q_{j}\) are the
+\(p_{i}\) in some order. This is the uniqueness half of
+\xref{it-I-14.6}{Theorem 14.6}.}
+
+\emph{Proof.} By strong induction on \(n ≥ 2\)
+(\xref{it-I-13.2}{Theorem 13.2}). Assume uniqueness for every integer
+\(m\) with \(2 ≤ m < n\), and let
+\(n = p_{1}\cdots p_{k} = q_{1}\cdots q_{l}\).
+
+\emph{The two lists share a prime.} Since \(p_{1}\) divides
+\(q_{1}\cdots q_{l}\), Euclid's lemma (\xref{it-I-15.6}{Corollary 15.6})
+gives \(p_{1} \mid q_{j}\) for some \(j\). The only positive divisors of
+the prime \(q_{j}\) are 1 and \(q_{j}\), and \(p_{1} ≥ 2\), so
+\(p_{1} = q_{j}\).
+
+\emph{Cancel it.} Renumber the \(q\)'s so that \(j = 1\), and cancel
+\(p_{1}\): \(m = p_{2}\cdots p_{k} = q_{2}\cdots q_{l}\). If \(m = 1\),
+then \(k = l = 1\), because a non-empty product of primes is at least 2.
+Otherwise \(2 ≤ m < n\), and by the inductive hypothesis the lists
+\(p_{2}\), \(\ldots\), \(p_{k}\) and \(q_{2}\), \(\ldots\), \(q_{l}\)
+agree up to order; hence so do the full lists. ∎
+
+No separate base case is needed: for \(n = 2\) the hypothesis is empty,
+and the case \(m = 1\) applies.
+
+\begin{mistakes}
+\mistake{\emph{Reporting the wrong remainder.} The gcd is the last non-zero
+remainder, not the final 0 and not the last quotient.}{In the example with 252 and 198, the answer is 18, the remainder just
+before 0.}
+\mistake{\emph{Reading Bézout backwards.} \(3 · 1 + 5 · 1 = 8\) does not make
+\(8 = \operatorname{gcd}(3, 5)\).}{\(ax + by = c\) only gives \(\operatorname{gcd}(a, b) \mid c\). The one
+exception is \(c = ± 1\): if \(ax + by = 1\) or \({−}1\), then
+\(\operatorname{gcd}(a, b) = 1\).}
+\mistake{\emph{Using Euclid's lemma for a non-prime.} \(4 \mid 2 · 6\), but 4
+divides neither 2 nor 6.}{\xref{it-I-15.6}{Corollary 15.6} needs \(p\) prime;
+\xref{it-I-15.5}{Lemma 15.5} needs \(\operatorname{gcd}(a, b) = 1\).}
+\mistake{\emph{Solving before checking.} \(6x + 9y = 4\) has no solution at all.}{First check that \(\operatorname{gcd}(m, n)\) divides \(c\)
+(\xref{it-I-15.7}{Theorem 15.7}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+In \xref{sec-II-17}{Book II, section 17} (ideals), the set of all
+\(ax + by\) is the ideal of \(ℤ\) generated by \(a\) and \(b\), and
+Bézout's identity says that, when \(a\) and \(b\) are not both 0, this
+ideal is \(\operatorname{gcd}(a, b)ℤ\). And
+\(\operatorname{gcd}(a, n) = 1\) exactly when \(a\) has a multiplicative
+inverse modulo \(n\) (\xref{sec-I-16}{section 16}); the invertible
+elements modulo \(n\) form a group under multiplication, one of the
+first examples of a group in Book II.
+
+\takeaway{Replace \((a, b)\) by \((b, r)\) until the remainder is 0; the gcd is a
+combination \(ax + by\), and that fact gives Euclid's lemma and unique
+factorisation.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-15.3}{15.3},
+\xref{ex-\bookid-15.8}{15.8}, \xref{ex-\bookid-15.9}{15.9},
+\xref{ex-\bookid-15.10}{15.10}, \xref{ex-\bookid-15.11}{15.11}.
+
+\exercise{15.1}{}{}{Given \(7 × 3 + 5 × ({−}4) = 1\), show that
+\(7 × (3 + 5t) + 5 × ({−}4 − 7t) = 1\) for every integer \(t\). What
+does this say about Bézout coefficients?}
+\exercise{15.2}{}{}{Compute \(\operatorname{gcd}(1071, 462)\), showing every step.}
+\exercise{15.3}{}{}{Find integers \(x\), \(y\) with
+\(1071x + 462y = \operatorname{gcd}(1071, 462)\).}
+\exercise{15.4}{}{}{Compute \(\operatorname{gcd}(89, 55)\). How many divisions does it take?
+What is special about these two numbers?}
+\exercise{15.5}{}{}{Find integers \(x\), \(y\) with \(17x + 5y = 1\).}
+\exercise{15.6}{}{}{Prove that if \(a = qb + r\), then \(a\) and \(b\) have the same common
+divisors as \(b\) and \(r\).}
+\exercise{15.7}{}{}{Does \(6x + 9y = 4\) have integer solutions? Does \(6x + 9y = 12\)?}
+\exercise{15.8}{◆}{}{Prove that if \(\operatorname{gcd}(a, b) = 1\) and \(a \mid bc\), then
+\(a \mid c\).}
+\exercise{15.9}{◆}{}{Deduce Euclid's lemma: if \(p\) is prime and \(p \mid ab\), then
+\(p \mid a\) or \(p \mid b\).}
+\exercise{15.10}{}{}{Find all integer solutions of \(15x + 21y = 9\).}
+\exercise{15.11}{◆}{}{Let \(a\) and \(b\) be coprime. Prove that if \(a \mid c\) and
+\(b \mid c\), then \(ab \mid c\). Show by an example that ``coprime'' is
+needed.}
+\exercise{15.12}{◆}{}{Let \(a\), \(b\) be integers, not both 0, and
+\(d = \operatorname{gcd}(a, b)\). Prove that
+\(\operatorname{gcd}(a/d, b/d) = 1\).}
+\exercise{15.13}{◆}{cf. Houston, ch. 28}{Let \(n ≥ 1\). Use unique factorisation to prove that if \(\sqrt{n}\) is
+rational, then \(n\) is a perfect square.}
+\exercise{15.14}{★}{cf. Houston, ch. 27}{Prove that for all integers \(m\), \(n\), if \(m^{2} \mid n^{2}\), then
+\(m \mid n\).}
+\exercise{15.15}{★}{}{Prove the second statement of \xref{it-I-15.7}{Theorem 15.7}: if
+\((X, Y)\) is one solution of \(mx + ny = c\), then the solutions are
+exactly \(x = X + (n/d)t\), \(y = Y − (m/d)t\) with \(t ∈ ℤ\).}
+
+\hinthead
+
+\hint{15.8}{Write \(1 = ax + by\) and multiply by \(c\).}
+\hint{15.9}{If \(p ∤ a\), what can \(\operatorname{gcd}(p, a)\) be?}
+\hint{15.11}{Write \(c = am\), and apply \xref{it-I-15.5}{Lemma 15.5} to
+\(b \mid am\).}
+\hint{15.12}{Divide a Bézout identity for \(a\) and \(b\) by \(d\).}
+\hint{15.13}{Write \(\sqrt{n} = r/s\), square, and count how often each prime occurs
+on the two sides of \(ns^{2} = r^{2}\).}
+\hint{15.14}{Deal with \(m = 0\) or \(n = 0\) first. Otherwise divide \(m\) and \(n\)
+by \(d = \operatorname{gcd}(m, n)\), and use
+\xref{ex-I-15.12}{exercise 15.12} and \xref{it-I-15.5}{Lemma 15.5}.}
+\hint{15.15}{Subtract two solutions, divide by \(d\), and use
+\xref{ex-I-15.12}{exercise 15.12} and \xref{it-I-15.5}{Lemma 15.5}.}

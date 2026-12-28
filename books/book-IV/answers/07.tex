@@ -1,0 +1,126 @@
+\answerhead{sec-\bookid-7}{7}{Quotient spaces}
+
+\answer{7.1}{}{\(p^{-1}(\{a\}) = (0, ∞)\) is open and \(p^{-1}(\{b\}) = ({−}∞, 0]\) is
+not. So the open sets are \(∅\), \(\{a\}\) and \(\{a, b\}\): the
+Sierpiński space, with \(a\) as 1 and \(b\) as 0.}
+\answer{7.2}{}{Every open interval contains both rational and irrational numbers, so
+neither \(ℚ = p^{-1}(\{0\})\) nor \(ℝ ∖ ℚ = p^{-1}(\{1\})\) contains an
+interval around any of its points; neither is open. The quotient
+topology is the indiscrete topology \(\{∅, \{0, 1\}\}\).}
+\answer{7.3}{}{\(q ∘ p\) is surjective as a composite of surjections. For \(U ⊆ Z\),
+\((q ∘ p)^{-1}(U) = p^{-1}(q^{-1}(U))\). Then \(U\) is open
+\(⇔ q^{-1}(U)\) is open (\(q\) is a quotient map)
+\(⇔ p^{-1}(q^{-1}(U))\) is open (\(p\) is a quotient map). ∎}
+\answer{7.4}{}{An open \(W ⊆ ℝ × ℝ\) is a union of basis elements \(U × V\), and
+\(π_{1}(W)\) is the union of the sets \(π_{1}(U × V)\), which equal
+\(U\) when \(V ≠ ∅\) and \(∅\) otherwise. So \(π_{1}(W)\) is open, and
+\(π_{1}\) is open. It is continuous and surjective, so it is a quotient
+map by \xref{it-IV-7.5}{Proposition 7.5}. It is not closed: the
+hyperbola \(H = \{xy = 1\}\) is closed (Example in
+\xref{sec-IV-6}{section 6}), but \(π_{1}(H) = ℝ ∖ \{0\}\) is not closed,
+since its complement \(\{0\}\) is not open. ∎}
+\answer{7.5}{}{Let \(p\;{:}\;X → Y\) be a bijective quotient map. For \(U\) open in
+\(X\), \(U = p^{-1}(p(U))\) because \(p\) is bijective, so \(p(U)\) is
+open. Hence \(p^{-1}\) is continuous, by
+\xref{it-IV-5.6}{Proposition 5.6}. ∎}
+\answer{7.6}{}{\(x ∈ p^{-1}(p(U))\) iff \(x ∼ u\) for some \(u ∈ U\) iff \(x = u + n\)
+for some \(u ∈ U\) and \(n ∈ ℤ\). So \(p^{-1}(p(U))\) is the union of
+the translates \(U + n\), \(n ∈ ℤ\). For \(U = (0, 1/2)\) this is the
+union of the intervals \((n, n + 1/2)\), \(n ∈ ℤ\). For any open \(U\),
+each translate \(U + n\) is open (\xref{ex-IV-5.4}{exercise 5.4}), so
+\(p^{-1}(p(U))\) is open, and \(p(U)\) is open by definition of the
+quotient topology. So \(p\) is open. ∎}
+\answer{7.7}{}{In that Example, \([2, 3)\) is open in \(X\) and saturated (\(f\) is
+injective, so every set is saturated), but its image \([1, 2)\) is not
+open in \(Y\). By \xref{it-IV-7.3}{Proposition 7.3}, \(f\) is not a
+quotient map. Alternatively: \(f\) is bijective but not a homeomorphism,
+so by \xref{ex-IV-7.5}{exercise 7.5} it cannot be a quotient map.}
+\answer{7.8}{}{The components cos \(2πt\) and sin \(2πt\) are continuous, so
+\(g\;{:}\;[0, 1] → ℝ^{2}\) is continuous
+(\xref{it-IV-5.10}{Theorem 5.10}), and so is \(g\) as a map into
+\(S^{1}\) (\xref{it-IV-5.8}{Theorem 5.8} (e)). The classes are
+\(\{0, 1\}\) and the one-point sets \(\{t\}\) for \(0 < t < 1\), and
+\(g(0) = (1, 0) = g(1)\). So \(g\) is constant on classes, and
+\xref{it-IV-7.9}{Theorem 7.9} gives a continuous
+\(f\;{:}\;[0, 1]/{{∼}} → S^{1}\) with \(f([t]) = g(t)\).
+
+Every point of \(S^{1}\) is (cos \(θ\), sin \(θ\)) for exactly one
+\(θ ∈ [0, 2π)\), so \(g\) is injective on \([0, 1)\) and maps it onto
+\(S^{1}\). Hence \(f\) is a bijection. ∎}
+\answer{7.9}{}{Let \(𝒯\) be a topology on \(A\) for which \(p\) is continuous, and
+\(U ∈ 𝒯\). Then \(p^{-1}(U)\) is open in \(X\), so \(U ∈ 𝒯_{p}\). Hence
+\(𝒯 ⊆ 𝒯_{p}\). ∎}
+\answer{7.10}{To show \(U\) is open, you must produce it as a preimage of an open set
+under a continuous map; \(s\) is the only map going in the right
+direction.}{\(p\) is surjective, because \(y = p(s(y))\) for every \(y\). Let
+\(U ⊆ Y\) with \(p^{-1}(U)\) open. Then
+\(U = (p ∘ s)^{-1}(U) = s^{-1}(p^{-1}(U))\) is open, because \(s\) is
+continuous. So \(p\) is a quotient map. ∎
+
+For a retraction \(r\), the inclusion \(j\;{:}\;A → X\) is continuous
+and \(r ∘ j\) is the identity of \(A\), so the first part applies with
+\(s = j\). ∎}
+\answer{7.11}{Only the glued point needs care; an open set around it must reach into
+both ends of the segment at once.}{Let \(p\;{:}\;[0, 1] → Y\) be the quotient map. A set \(p^{-1}(V)\) is a
+union of classes, so it contains 0 exactly when it contains 1. So the
+open sets of \(Y\) are the sets \(p(U)\), where \(U\) is open in
+\([0, 1]\) and contains both 0 and 1 or neither.
+
+\emph{Hausdorff.} For \(0 < s < t < 1\), let
+\(r = \operatorname{min}(s, t − s, 1 − t)/2\). Then \((s − r, s + r)\)
+and \((t − r, t + r)\) are disjoint open subsets of \((0, 1)\),
+saturated because they contain neither 0 nor 1. Their images are
+disjoint open sets containing \([s]\) and \([t]\).
+
+For the glued class {[}0{]} \(= \{0, 1\}\) and a point \(t ∈ (0, 1)\),
+let \(r = \operatorname{min}(t, 1 − t)/2\). The sets
+\([0, r) ∪ (1 − r, 1]\) and \((t − r, t + r)\) are open in \([0, 1]\),
+saturated, and disjoint, because \(r ≤ t − r\) and \(t + r ≤ 1 − r\).
+Their images are disjoint open sets containing {[}0{]} and \([t]\).
+(Images of disjoint saturated sets are disjoint.) ∎}
+\answer{7.12}{}{Let \(V\) be open in \(Y\) with {[}0{]} \(∈ V\). Then \(p^{-1}(V)\) is
+open in \(ℝ\) and contains 0, so it contains some interval
+\(({−}δ, δ)\). This interval contains points of \((0, 1)\), whose class
+is \(⋆\), so \(⋆ ∈ V\). Hence {[}0{]} and \(⋆\) have no disjoint open
+neighbourhoods, and \(Y\) is not Hausdorff. ∎
+
+\(\{⋆\}\) is not closed: \(p^{-1}(\{⋆\}) = (0, 1)\) is not closed in
+\(ℝ\). Compare \xref{ex-IV-7.11}{exercise 7.11}, where the collapsed set
+\(\{0, 1\}\) is closed.}
+\answer{7.13}{The relation says that \(g\) takes equal values;
+\xref{it-IV-7.10}{Corollary 7.10} reduces the problem to showing \(g\)
+is a quotient map, and a section is the quickest way.}{\(g(x, y) = x + y^{2}\) is continuous (\xref{it-IV-6.13}{Theorem 6.13})
+and surjective, and \(s(t) = (t, 0)\) is continuous with \(g ∘ s =\)
+identity. By \xref{ex-IV-7.10}{exercise 7.10}, \(g\) is a quotient map.
+Its fibres, the parabolas \(x = t − y^{2}\), are exactly the classes of
+\(∼\). By \xref{it-IV-7.10}{Corollary 7.10} (a), \(g\) induces a
+homeomorphism \(ℝ^{2}/{{∼}} → ℝ\). ∎}
+\answer{7.14}{Write down \xref{it-IV-7.1}{Definition 7.1} for \(q\); the only work is
+to replace \(q^{-1}(V)\) by \(p^{-1}(V)\), and saturation is exactly
+what allows it.}{\(q\) is continuous (\xref{it-IV-5.8}{Theorem 5.8} (d) and (e)) and
+surjective. Let \(V ⊆ p(A)\) with \(q^{-1}(V)\) open in \(A\).
+
+First, \(p^{-1}(V) ⊆ A\): if \(p(x) ∈ V\), then \(p(x) = p(a)\) for some
+\(a ∈ A\), and \(x ∈ A\) because \(A\) is saturated. Hence
+\(q^{-1}(V) = p^{-1}(V)\). Since \(q^{-1}(V)\) is open in \(A\) and
+\(A\) is open in \(X\), \(p^{-1}(V)\) is open in \(X\)
+(\xref{it-IV-3.3}{Lemma 3.3}). So \(V\) is open in \(Y\), because \(p\)
+is a quotient map, and therefore \(V = V ∩ p(A)\) is open in \(p(A)\). ∎}
+\answer{7.15}{To prove that a set \(U\) is open, you want a continuous map whose
+preimage of an open set is \(U\); continuous maps into \(S\) are exactly
+open sets (\xref{ex-IV-5.10}{exercise 5.10}), so \(S\) is the natural
+test space.}{(i) \(⇒\) (ii) is step 3 of the walkthrough of
+\xref{it-IV-7.9}{Theorem 7.9}: if \(f ∘ p\) is continuous and \(V\) is
+open in \(Z\), then \(p^{-1}(f^{-1}(V)) = (f ∘ p)^{-1}(V)\) is open, so
+\(f^{-1}(V)\) is open.
+
+(ii) \(⇒\) (iii): take \(Z = S\).
+
+(iii) \(⇒\) (i): let \(U ⊆ Y\) with \(p^{-1}(U)\) open, and let
+\(χ\;{:}\;Y → S\) be 1 on \(U\) and 0 elsewhere. Then
+\((χ ∘ p)^{-1}(\{1\}) = p^{-1}(U)\) is open, so \(χ ∘ p\) is continuous
+(\xref{ex-IV-5.10}{exercise 5.10}). By (iii), \(χ\) is continuous, so
+\(U = χ^{-1}(\{1\})\) is open. With the continuity of \(p\), this shows
+that \(p\) is a quotient map. ∎
+
+So the Sierpiński space alone detects quotient maps.}

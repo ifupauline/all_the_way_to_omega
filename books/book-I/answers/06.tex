@@ -1,0 +1,81 @@
+\answerhead{sec-\bookid-6}{6}{Implications, converse and equivalence}
+
+\answer{6.1}{}{(a) true, vacuously;
+
+(b) false;
+
+(c) true, vacuously.}
+\answer{6.2}{}{``Isosceles'' means at least two equal sides. Converse: ``if isosceles,
+then equilateral'', false (sides 2, 2, 3). Inverse: ``if not
+equilateral, then not isosceles'', false for the same triangle.
+Contrapositive: ``if not isosceles, then not equilateral'', true, like
+the original.}
+\answer{6.3}{}{``If \(x^{2} = 4\), then \(x = 2\) or \(x = {−}2\).''}
+\answer{6.4}{}{``If a shape is a square, then it is a rectangle.'' Not necessary: a
+\(2 × 1\) rectangle is not a square.}
+\answer{6.5}{}{``\(n\) is divisible by 4 or by 6, and \(n\) is not divisible by 12.''
+It is true for \(n = 4\) (and also for \(n = 6\), 8, 16 or 18). So the
+original implication is false for \(n = 4\).}
+\answer{6.6}{}{For \((T, T)\), \((T, F)\), \((F, T)\), \((F, F)\): \(P ⇒ Q\) reads
+\(T\), \(F\), \(T\), \(T\), and \(¬P ∨ Q\) reads \(T\), \(F\), \(T\),
+\(T\).}
+\answer{6.7}{List what a rule-breaking card looks like (vowel and odd number), then
+ask of each card whether it could be one.}{E and 7. E could hide an odd number. 7 could hide a vowel: that is the
+contrapositive at work.
+
+K is irrelevant, since its hypothesis is false, and 4 cannot break the
+rule whatever is behind it; turning it tests the converse. Most people
+wrongly choose E and 4.}
+\answer{6.8}{}{No. With \(P\) false and \(Q\) true, \(P ⇒ Q\) is true but \(Q ⇒ P\) is
+false, so the whole implication is false.}
+\answer{6.9}{}{False. ``\(x > 2 ⇒ x^{2} > 4\)'' is true, but the converse fails at
+\(x = {−}3\).}
+\answer{6.10}{}{``\(n\) odd \(⇒ n^{2}\) odd'' and ``\(n^{2}\) odd \(⇒ n\) odd''. First
+one: if \(n = 2k + 1\), then
+\(n^{2} = 4k^{2} + 4k + 1 = 2(2k^{2} + 2k) + 1\), which is odd. ∎
+
+(The second is \xref{ex-I-12.2}{exercise 12.2}.)}
+\answer{6.11}{}{(a) If \(n\) is divisible by 6, then \(n\) is even.
+
+(b) If \(x = 3\), then \(x^{2} = 9\).
+
+(c) If \(n\) is prime, then \(n = 2\) or \(n\) is odd.}
+\answer{6.12}{}{\(x^{2} − 2x − 3 = (x − 3)(x + 1)\), which is positive exactly when
+\(x > 3\) or \(x < {−}1\).
+
+(a) False: \(x = {−}2\) satisfies \(A\) but not \(B\).
+
+(b) True: if \(x > 3\), both factors are positive.
+
+(c) True: ``\(A\) is necessary for \(B\)'' means \(B ⇒ A\).
+
+(d) True: ``\(B\) is sufficient for \(A\)'' also means \(B ⇒ A\).}
+\answer{6.13}{\xref{ex-I-6.8}{Exercise 6.8} failed in one row; find the rows where
+each part is true and notice that together they cover all four.}{Yes. If \(Q\) is true, then \(P ⇒ Q\) is true, because its conclusion is
+true. If \(Q\) is false, then \(Q ⇒ P\) is true, because its hypothesis
+is false. So in every row one part of the ``or'' is true. ∎
+
+This is a fact about truth values only: it does not say that of two
+unrelated statements one can be deduced from the other.}
+\answer{6.14}{Turn every arrow into \(¬\) and \(∨\), rearrange, and turn the result
+back into an arrow.}{\(P ⇒ (Q ⇒ R) ≡ ¬P ∨ (¬Q ∨ R)\), using \xref{it-I-6.4}{Theorem 6.4}(a)
+twice. An ``or'' of three statements is true when at least one of them
+is true, whatever the brackets, so this is \(≡ (¬P ∨ ¬Q) ∨ R\). By De
+Morgan this is \(≡ ¬(P ∧ Q) ∨ R\), which is \(≡ (P ∧ Q) ⇒ R\) by
+\xref{it-I-6.4}{Theorem 6.4}(a). ∎
+
+So ``if \(P\), then if \(Q\), then \(R\)'' says the same as ``if \(P\)
+and \(Q\), then \(R\)''.}
+\answer{6.15}{Draw \(P\), \(Q\) and \(R\) as points and each implication as an arrow;
+an implication follows whenever you can travel along arrows from one
+point to the other.}{(a) Suppose \(P ⇒ Q\) and \(Q ⇒ R\) are true. If \(P\) is false,
+\(P ⇒ R\) is true already. If \(P\) is true, then \(Q\) is true, since
+\(P ⇒ Q\) is true; then \(R\) is true, since \(Q ⇒ R\) is true. So
+\(P ⇒ R\) is true. ∎
+
+(b) We are given \(P ⇒ Q\), \(Q ⇒ R\) and \(R ⇒ P\). By (a): \(P ⇒ Q\)
+and \(Q ⇒ R\) give \(P ⇒ R\); \(Q ⇒ R\) and \(R ⇒ P\) give \(Q ⇒ P\);
+\(R ⇒ P\) and \(P ⇒ Q\) give \(R ⇒ Q\). Now all six implications hold,
+so \(P ⇔ Q\), \(Q ⇔ R\) and \(P ⇔ R\). ∎
+
+Three proofs do the work of six.}

@@ -1,0 +1,243 @@
+\answerhead{sec-\bookid-12}{12}{ZFC, choice and forcing}
+
+\answer{12.1}{}{Pairing with \(x = y = a\) gives a set \(z\) with
+\(w ∈ z ↔ (w = a ∨ w = a)\), that is, \(w ∈ z ↔ w = a\): this is
+\(\{a\}\).
+
+Pairing with \(a\), \(b\) gives \(\{a, b\}\), and Union applied to
+\(\{a, b\}\) gives a set \(u\) with
+\(w ∈ u ↔ ∃y\,(y ∈ \{a, b\} ∧ w ∈ y) ↔ (w ∈ a ∨ w ∈ b)\): this is
+\(a ∪ b\). Then \(\{a, b, c\} = \{a, b\} ∪ \{c\}\), since \(w\) lies in
+it iff \(w = a\) or \(w = b\) or \(w = c\).
+
+In each case two sets with the stated elements have the same elements,
+so they are equal by Extensionality. ∎}
+\answer{12.2}{}{(a) Separation applied to \(a\) with \(φ(z) = z ∈ b\) gives a set \(x\)
+with \(z ∈ x ↔ (z ∈ a ∧ z ∈ b)\), which is \(a ∩ b\); with
+\(φ(z) = ¬(z ∈ b)\) it gives \(a ∖ b\).
+
+(b) Suppose \(V\) contains every set. Separation applied to \(V\) with
+\(φ(z) = ¬(z ∈ z)\) gives a set \(R\) with
+\(z ∈ R ↔ (z ∈ V ∧ ¬(z ∈ z))\), that is, \(z ∈ R ↔ ¬(z ∈ z)\), since
+every \(z\) is in \(V\). Taking \(z = R\) gives \(R ∈ R ↔ ¬(R ∈ R)\), a
+contradiction. ∎
+
+This is Russell's paradox, turned into a proof that the collection of
+all sets is not a set.}
+\answer{12.3}{}{Suppose \(x ∈ x\). The set \(\{x\}\) is non-empty, so by Foundation its
+only element \(x\) has no element in common with \(\{x\}\). But
+\(x ∈ x\) and \(x ∈ \{x\}\), so \(x\) is a common element:
+contradiction. Suppose \(x ∈ y\) and \(y ∈ x\). Apply Foundation to
+\(\{x, y\}\). If the element it gives is \(x\), then \(y\) is a common
+element of \(x\) and \(\{x, y\}\); if it is \(y\), then \(x\) is a
+common element of \(y\) and \(\{x, y\}\). Either way we have a
+contradiction. ∎}
+\answer{12.4}{}{\emph{Case \(a = b\).} Then \((a, b) = \{\{a\}, \{a\}\} = \{\{a\}\}\)
+has exactly one element. So \(\{\{c\}, \{c, d\}\}\) has one element,
+that is, \(\{c\} = \{c, d\}\), which gives \(d = c\), and then
+\(\{\{c\}\} = \{\{a\}\}\) gives \(c = a\). So \(c = d = a = b\).
+
+\emph{Case \(a ≠ b\).} Then \((a, b)\) has two different elements,
+\(\{a\}\) with one element and \(\{a, b\}\) with two. So \((c, d)\) has
+two elements, hence \(c ≠ d\) (otherwise it would have one), and its
+one-element member is \(\{c\}\). The one-element members must match, so
+\(\{a\} = \{c\}\) and \(a = c\). The two-element members must match, so
+\(\{a, b\} = \{c, d\} = \{a, d\}\); then \(b ∈ \{a, d\}\) and \(b ≠ a\),
+so \(b = d\). ∎}
+\answer{12.5}{}{(a) If \(T ∪ \{φ\} ⊢ ⊥\), apply \({→}\mathrm{I}\) to the derivation,
+cancelling the hypothesis \(φ\): \(T ⊢ φ → ⊥\), which is \(¬φ\).
+Conversely, from a derivation of \(¬φ\) from \(T\) and the hypothesis
+\(φ\), the rule \({→}\mathrm{E}\) gives \(⊥\), so \(T ∪ \{φ\} ⊢ ⊥\).
+
+(b) By (a), \(T ∪ \{φ\}\) is consistent iff \(T ⊬ ¬φ\), and
+\(T ∪ \{¬φ\}\) is consistent iff \(T ⊬ ¬¬φ\).
+
+Now \(T ⊢ ¬¬φ\) iff \(T ⊢ φ\). If \(T ⊢ φ\), then from the hypothesis
+\(¬φ\), \({→}\mathrm{E}\) gives \(⊥\), and \({→}\mathrm{I}\) gives
+\(¬¬φ\). If \(T ⊢ ¬¬φ\), then from the hypothesis \(¬φ\),
+\({→}\mathrm{E}\) gives \(⊥\), and RAA, cancelling \(¬φ\), gives \(φ\).
+So \(T ∪ \{¬φ\}\) is consistent iff \(T ⊬ φ\), and both are consistent
+iff \(φ\) is independent of \(T\). ∎
+
+RAA is used only in the step from \(¬¬φ\) to \(φ\). Intuitionistically,
+``\(T ∪ \{¬φ\}\) is consistent'' only says \(T ⊬ ¬¬φ\).}
+\answer{12.6}{}{For \(n = 1\): \(A_{1}\) is non-empty, so there is some \(a ∈ A_{1}\),
+and \(c = \{(1, a)\}\) works. Step: suppose the statement holds for
+\(n\), and let \(A_{1}\), \(\ldots\), \(A_{n+1}\) be non-empty. By the
+inductive hypothesis there is \(c\) for \(A_{1}\), \(\ldots\),
+\(A_{n}\). As \(A_{n+1}\) is non-empty, there is some \(a ∈ A_{n+1}\),
+and \(c^{\prime} = c ∪ \{(n + 1, a)\}\) (Pairing and Union) is a
+function on \(\{1, \ldots, n + 1\}\) with \(c^{\prime}(i) ∈ A_{i}\) for
+each \(i\). ∎
+
+Each step makes one choice, by the rule \({∃}\mathrm{E}\); no axiom of
+choice is used.}
+\answer{12.7}{}{(a) \(c(S) =\) the least element of \(S\), which exists because \(ℕ\) is
+well-ordered.
+
+(b) \(c(S) =\) the element of \(S\) with the smallest absolute value,
+and if both \(n\) and \({−}n\) are in \(S\) with this absolute value,
+take \(n\).
+
+(c) \(c((a, b)) = (a + b)/2\), the midpoint. This is well defined,
+because the interval determines \(a\) and \(b\) (as its infimum and
+supremum), and \(a < (a + b)/2 < b\).
+
+In each case the family carries a rule, so no axiom is needed.
+
+For the family of all non-empty subsets of \(ℝ\) no rule is known, and,
+if ZF is consistent, none can be proved to exist in ZF: a choice
+function for that family gives a well-ordering of \(ℝ\), and it is
+consistent with ZF that \(ℝ\) has none (this holds in Cohen's model of
+\(\mathrm{ZF} + ¬\mathrm{AC}\); we do not prove it).}
+\answer{12.8}{}{(a) Given \(p\), density of \(D\) gives \(q ∈ D ⊆ E\) with \(p ≤ q\).
+
+(b) Let \(D\), \(E\) be dense up-sets and \(p ∈ P\). There is \(q ∈ D\)
+with \(p ≤ q\), and then \(r ∈ E\) with \(q ≤ r\). Since \(D\) is an
+up-set, \(r ∈ D\). So \(r ∈ D ∩ E\) and \(p ≤ r\). ∎
+
+(c) Let \(D\) be the set of conditions whose domain has an even number
+of elements, and \(E\) those with an odd number. Both are dense: a
+condition is either already in the set, or one new point added to its
+domain changes the parity. They are disjoint.}
+\answer{12.9}{}{(a) \(\{(0, 0)\}\) and \(\{(0, 1)\}\): a common extension would be a
+function with two values at 0.
+
+(b) Given \(p\) and \(n\), the domain of \(p\) is finite, so there is
+\(m ≥ n\) with \(m ∉ \operatorname{dom}p\), and \(p ∪ \{(m, 1)\}\)
+extends \(p\) and lies in \(F_{n}\).
+
+(c) By \xref{it-VI-12.11}{Proposition 12.11}, \(g\) is a function
+\(ℕ → \{0, 1\}\). For each \(n\), \(G\) contains some \(q ∈ F_{n}\), so
+\(q(m) = 1\) for some \(m ≥ n\), and \(g(m) = q(m) = 1\) since
+\(q ⊆ g\). So for every \(n\) there is \(m ≥ n\) with \(g(m) = 1\): the
+value 1 is taken infinitely often. ∎}
+\answer{12.10}{A filter is a consistent body of information; it cannot contain both of
+two contradictory extensions, so the extensions it rejects are
+everywhere.}{(a) Let \(p ∈ P\), and take incompatible extensions \(q\) and \(r\) of
+\(p\). Any two elements of \(G\) are compatible, since they have a
+common extension in \(G\). So \(q\) and \(r\) are not both in \(G\); say
+\(q ∉ G\). Then \(q ∈ P ∖ G\) and \(p ≤ q\). ∎
+
+(b) By (a), \(P ∖ G\) is a dense set that \(G\) does not meet, so \(G\)
+does not meet every dense set. If \(P ∈ M\) and \(G ∈ M\), then
+\(P ∖ G ∈ M\) by Separation inside \(M\) (\(M\) is a model of ZFC), and
+it is a dense set in \(M\) that \(G\) misses; so \(G\) is not generic
+over \(M\). ∎
+
+The poset \(C\) of \xref{it-VI-12.11}{Proposition 12.11} satisfies the
+hypothesis: a condition \(p\) extends to \(p ∪ \{(m, 0)\}\) and
+\(p ∪ \{(m, 1)\}\) for any \(m ∉ \operatorname{dom}p\).}
+\answer{12.11}{A choice set is a choice function with the indices forgotten; to forget
+the indices safely the sets must not overlap, and tagging with the index
+makes them disjoint.}{\emph{(i) \(⇒\) (ii).} Let \(A_{i}\) \((i ∈ I)\) be a family of
+non-empty sets and \(X = \{\{i\} × A_{i}\;{:}\;i ∈ I\}\), a set by
+Replacement (or by Separation from the power set of \(I × ⋃_{i}A_{i}\)).
+Its members are non-empty, and pairwise disjoint because pairs in
+\(\{i\} × A_{i}\) have first component \(i\). By (i) there is a set
+\(c\) with exactly one element \((i, a_{i})\) in common with each
+\(\{i\} × A_{i}\).
+
+Put \(f = c ∩ ⋃X\), where \(⋃X\) is the set of pairs \((i, a)\) with
+\(i ∈ I\) and \(a ∈ A_{i}\). A pair in \(f\) with first component \(i\)
+lies in \(c ∩ (\{i\} × A_{i})\), which has exactly one element
+\((i, a_{i})\). So \(f\) is a function on \(I\) with
+\(f(i) = a_{i} ∈ A_{i}\).
+
+\emph{(ii) \(⇒\) (i).} Let \(X\) be a set of non-empty, pairwise
+disjoint sets. Apply (ii) to the family indexed by \(X\) itself, with
+the member \(y\) as the set at index \(y\): there is \(f\;{:}\;X → ⋃X\)
+with \(f(y) ∈ y\). Let \(c = \{f(y)\;{:}\;y ∈ X\}\), a subset of \(⋃X\)
+by Separation.
+
+For \(y ∈ X\), \(f(y) ∈ y ∩ c\). If \(z ∈ y ∩ c\), then
+\(z = f(y^{\prime})\) for some \(y^{\prime} ∈ X\), so
+\(z ∈ y^{\prime} ∩ y\), and disjointness gives \(y^{\prime} = y\), so
+\(z = f(y)\). So \(y ∩ c\) has exactly one element. ∎}
+\answer{12.12}{``\(⇒\)'' needs a generic filter through \(q\), which is what
+\xref{it-VI-12.10}{Lemma 12.10} supplies; ``\(⇐\)'' needs a condition
+that is both above \(p\) and forces \(φ\), and the filter property
+produces it.}{Since \(M\) is countable, the dense subsets of \(P\) that are elements
+of \(M\) can be listed as \(D_{0}\), \(D_{1}\), \(\ldots\), so by
+\xref{it-VI-12.10}{Lemma 12.10} every condition \(q\) lies in some
+filter generic over \(M\).
+
+\emph{\(⇒\).} Suppose \(p ⊩ ¬φ\), and suppose some \(q ≥ p\) has
+\(q ⊩ φ\). Take \(G\) generic over \(M\) with \(q ∈ G\). Then \(p ∈ G\),
+since \(p ≤ q\). So \(M[G] ⊨ ¬φ\), as \(p ⊩ ¬φ\), and \(M[G] ⊨ φ\), as
+\(q ⊩ φ\): a contradiction.
+
+\emph{\(⇐\).} Suppose no \(q ≥ p\) forces \(φ\), and let \(G\) be
+generic over \(M\) with \(p ∈ G\). If \(M[G] ⊨ φ\), the truth lemma
+gives \(r ∈ G\) with \(r ⊩ φ\). Since \(G\) is a filter, \(p\) and \(r\)
+have a common extension \(q ∈ G\). By persistence \(q ⊩ φ\), and
+\(q ≥ p\), against the assumption. So \(M[G] ⊨ ¬φ\). As \(G\) was any
+generic filter containing \(p\), \(p ⊩ ¬φ\). ∎}
+\answer{12.13}{Write the condition of (a) in Kripke terms, ``for all \(l ≥ k\) there is
+\(m ≥ l\) forcing \(φ\)'', and recognise the clause for \(¬¬φ\).}{(a) \emph{\(⇒\).} By persistence, take \(r = q\). \emph{\(⇐\).} Suppose
+\(p\) does not force \(φ\). Then there is \(G\) generic over \(M\) with
+\(p ∈ G\) and \(M[G] ⊨ ¬φ\). By the truth lemma some \(s ∈ G\) forces
+\(¬φ\), and \(p\), \(s\) have a common extension \(q ∈ G\). By
+persistence \(q ⊩ ¬φ\), and \(q ≥ p\). By the hypothesis there is
+\(r ≥ q\) with \(r ⊩ φ\), which contradicts
+\xref{it-VI-12.9}{Proposition 12.9} (c) applied to \(q\). ∎
+
+(b) Take two nodes \(k < l\), with \(p\) true at \(l\) only. Above \(k\)
+lies \(l\), which forces \(p\), and above \(l\) lies \(l\) itself. But
+\(k\) does not force \(p\). By \xref{it-VI-10.4}{Proposition 10.4},
+\(k\) forces \(¬¬p\): no node above \(k\) forces \(¬p\), since \(l\)
+forces \(p\). So in a Kripke model the statement ``the nodes forcing
+\(φ\) are dense above \(k\)'' says that \(k\) forces \(¬¬φ\), not \(φ\).
+Part (a) says that the forcing relation of set theory does not make this
+distinction, which fits the classical logic of \(M[G]\).}
+\answer{12.14}{Ask what object a filter meeting all these requirements would build: a
+total function (from the \(D_{n}\)) that hits every \(x\) (from the
+\(E_{x}\)).}{(a) Let \(p ∈ P\). Its domain is finite. If \(n ∈ \operatorname{dom}p\),
+then \(p ∈ D_{n}\); if not, \(p ∪ \{(n, x_{0})\}\) for any \(x_{0} ∈ X\)
+extends \(p\) and lies in \(D_{n}\). For \(x ∈ X\), take
+\(m ∉ \operatorname{dom}p\); then \(p ∪ \{(m, x)\}\) extends \(p\) and
+lies in \(E_{x}\).
+
+(b) Suppose a filter \(G\) meets them all. As in the proof of
+\xref{it-VI-12.11}{Proposition 12.11}, \(g = ⋃G\) is a function, defined
+on all of \(ℕ\) because \(G\) meets every \(D_{n}\). For \(x ∈ X\),
+\(G\) contains some \(q ∈ E_{x}\), so \(x\) is a value of \(q ⊆ g\). So
+\(g\) maps \(ℕ\) onto \(X\). Then \(x ↦\) (the least \(n\) with
+\(g(n) = x\)) is an injection \(X → ℕ\), and \(X\) is countable: a
+contradiction. ∎
+
+(c) \xref{it-VI-12.10}{Lemma 12.10} fails for uncountably many dense
+sets: here there are uncountably many \(E_{x}\), and no filter meets
+them all. Over a countable transitive model \(M\), however, only the
+countably many dense sets in \(M\) must be met, so a generic \(G\)
+exists, and \(M[G]\) contains \(g\), a function from \(ℕ\) onto \(X\).
+So in \(M[G]\) the set \(X\), uncountable in \(M\), has become
+countable: forcing with \(P\) \emph{collapses} X. Cohen's poset for
+\(¬\mathrm{CH}\) must avoid this, and the countable chain condition is
+what prevents it.}
+\answer{12.15}{A choice function must give equal answers on equal sets. So build two
+sets that are equal exactly when \(P\) holds; comparing the choices,
+which is a decidable question about 0 and 1, then decides \(P\).}{Both \(A\) and \(B\) are sets, by Separation, and they are non-empty:
+\(0 ∈ A\) and \(1 ∈ B\). Since \(f(A) ∈ A ⊆ \{0, 1\}\) and
+\(f(B) ∈ B ⊆ \{0, 1\}\), each of \(f(A)\), \(f(B)\) is 0 or 1, which
+gives four cases.
+
+If \(f(A) = 1\), then \(1 ∈ A\), so \(1 = 0 ∨ P\); the first disjunct
+contradicts \(0 ≠ 1\) and gives \(P\) by ex falso, so \(P\) holds in
+both cases of \({∨}\mathrm{E}\). If \(f(B) = 0\), then likewise
+\(0 = 1 ∨ P\) gives \(P\).
+
+In the remaining case \(f(A) = 0\) and \(f(B) = 1\). Assume \(P\). Then
+every \(x ∈ \{0, 1\}\) satisfies \(x = 0 ∨ P\) and \(x = 1 ∨ P\), so
+\(A = \{0, 1\} = B\) by Extensionality. Since \(f\) is a function,
+\(f(A) = f(B)\), that is, \(0 = 1\): this gives \(⊥\). By
+\({→}\mathrm{I}\), \(¬P\). In every case \(P ∨ ¬P\), by
+\({∨}\mathrm{I}\). ∎
+
+The proof uses no RAA, so in intuitionistic set theory the axiom of
+choice (even for the set \(\{A, B\}\)) implies the law of excluded
+middle for every statement \(P\). This does not clash with
+\xref{ex-VI-12.6}{exercise 12.6}: that exercise gives \(c(1) ∈ A\) and
+\(c(2) ∈ B\), but a function on the set \(\{A, B\}\) must also satisfy
+\(f(A) = f(B)\) when \(A = B\), and without excluded middle we cannot
+tell whether \(A = B\).}

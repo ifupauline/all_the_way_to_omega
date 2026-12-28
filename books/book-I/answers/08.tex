@@ -1,0 +1,59 @@
+\answerhead{sec-\bookid-8}{8}{Examples and counterexamples}
+
+\answer{8.1}{}{2.}
+\answer{8.2}{}{\(x = 1/2\): \(x^{2} = 1/4 < 1/2\). (Also \(x = 0\) or \(x = 1\), where
+equality holds.)}
+\answer{8.3}{}{\(a = 2\), \(b = 3\): \(ab = 6\) is even, but \(b\) is odd. Correct
+statement: if \(ab\) is even, then at least one of \(a\), \(b\) is even.}
+\answer{8.4}{}{\(\sqrt{2} + ({−}\sqrt{2}) = 0\).}
+\answer{8.5}{}{Example: the even integers. Non-example: the odd integers, since
+\(1 + 1 = 2\) is not odd.}
+\answer{8.6}{The routine method finds where \(f^{\prime}\) is zero; reversing it,
+decide where \(f^{\prime}\) is zero and integrate.}{Choose the derivative first:
+\(f^{\prime}(x) = (x + 1)(x − 2) = x^{2} − x − 2\), so
+\(f(x) = x^{3}/3 − x^{2}/2 − 2x\). Then \(f^{\prime\prime}(x) = 2x − 1\)
+equals \({−}3\) at \(x = {−}1\) (a maximum) and 3 at \(x = 2\) (a
+minimum).}
+\answer{8.7}{}{\(n = 11\): \(2^{11} − 1 = 2047 = 23 × 89\). (For \(n = 2\), 3, 5, 7 the
+numbers 3, 7, 31, 127 are prime, which is why the claim looks
+plausible.)}
+\answer{8.8}{}{7. The squares up to 7 are 0, 1 and 4, and no three of them sum to 7.
+(It needs four: \(4 + 1 + 1 + 1\).)}
+\answer{8.9}{}{\(f(x) = | x|\) is continuous at 0 but not differentiable there: the
+slope jumps from \({−}1\) to 1.}
+\answer{8.10}{}{\(p = 6\), \(a = 2\), \(b = 3\): 6 divides \(6 = ab\), but 6 divides
+neither 2 nor 3.}
+\answer{8.11}{Multiplying by a negative number reverses an inequality, so negative
+numbers are where the claim breaks; forbid them.}{\(a = {−}3\), \(b = 1\), \(c = {−}3\), \(d = 1\): \(a < b\) and
+\(c < d\), but \(ac = 9\) is not less than \(bd = 1\).
+
+Corrected: if \(0 ≤ a < b\) and \(0 ≤ c < d\), then \(ac < bd\). Proof:
+since \(c ≥ 0\) and \(b − a > 0\), we have \(bc − ac = (b − a)c ≥ 0\),
+so \(ac ≤ bc\). Since \(b > a ≥ 0\) and \(d − c > 0\), we have
+\(bd − bc = b(d − c) > 0\), so \(bc < bd\). Hence \(ac < bd\). ∎}
+\answer{8.12}{}{\(a = b = 1\): \((1 + 1)^{2} = 4\), but \(1^{2} + 1^{2} = 2\). Since
+\((a + b)^{2} = a^{2} + 2ab + b^{2}\), the identity holds exactly when
+\(2ab = 0\), that is, when \(a = 0\) or \(b = 0\).}
+\answer{8.13}{In a fraction, a common factor of top and bottom cancels; make that
+factor irrational.}{\(p = q = \sqrt{2}\): \(p/q = 1\) is rational, but \(\sqrt{2}\) is
+irrational (\xref{sec-I-12}{section 12}).}
+\answer{8.14}{The hypothesis allows \(x\) to be ``as close to \(y\) as you like'', and
+the extreme case is \(x = y\); once you suspect \(x ≤ y\), the
+contrapositive gives you a positive gap \(d\) to work with.}{\(x = y = 0\): \(0 < 1/n\) for every \(n ≥ 1\), but \(0 < 0\) is false.
+
+Correct conclusion: \(x ≤ y\). Proof, by the contrapositive
+(\xref{it-I-6.4}{Theorem 6.4}): suppose \(x > y\), and let
+\(d = x − y > 0\). Choose an integer \(n ≥ 1\) with \(n > 1/d\). Then
+\(1/n < d\), so \(y + 1/n < y + d = x\). So \(x < y + 1/n\) fails for
+this \(n\). ∎}
+\answer{8.15}{Work backwards from the goal \(a + b\), writing it with subtraction
+only. Then reread the proof and ask where each hypothesis was used;
+``non-empty'' never was. This is the idea of the subgroup test
+(\xref{sec-II-4}{Book II, section 4}).}{(a) False: \(ℕ\) is closed under addition, but \(0 − 1 = {−}1 ∉ ℕ\).
+
+(b) True. Let \(a\), \(b ∈ S\). Then \(0 = b − b ∈ S\), so
+\({−}b = 0 − b ∈ S\), so \(a + b = a − ({−}b) ∈ S\). ∎
+
+(c) No. The proof never used it: whenever there are elements \(a\),
+\(b\) to test, \(S\) is already non-empty. And \(S = ∅\) is closed under
+both operations, vacuously, since there are no \(a\), \(b\) to check.}

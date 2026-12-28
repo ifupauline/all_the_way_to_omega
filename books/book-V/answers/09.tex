@@ -1,0 +1,70 @@
+\answerhead{sec-\bookid-9}{9}{Representable functors}
+
+\answer{9.1}{}{For an abelian group \(A\), \(φ ↦ φ(1)\) is a bijection
+\(\mathbf{Ab}(ℤ, A) → U(A)\): a homomorphism from \(ℤ\) is determined by
+\(φ(1)\), since \(φ(n) = nφ(1)\), and any \(a ∈ A\) gives the
+homomorphism \(n ↦ na\). It is natural: for \(h\;{:}\;A → A^{\prime}\),
+\((h ∘ φ)(1) = h(φ(1))\). So \(U ≅ H^{ℤ}\). ∎}
+\answer{9.2}{}{For a commutative ring \(R\), \(φ ↦ φ(x)\) is a bijection
+\(\mathbf{CRing}(ℤ[x], R) → U(R)\). A homomorphism is determined by
+\(φ(x)\), since \(φ(Σ\,a_{i}x^{i}) = Σ\,a_{i}φ(x)^{i}\); and any
+\(r ∈ R\) gives the evaluation homomorphism \(p ↦ p(r)\). Naturality:
+for \(h\;{:}\;R → R^{\prime}\), \((h ∘ φ)(x) = h(φ(x))\). So
+\(U ≅ H^{ℤ[x]}\). ∎}
+\answer{9.3}{}{Every function from the one-point space 1 to a space \(X\) is
+continuous, so \(\mathbf{Top}(1, X) = \mathbf{Set}(1, U(X)) ≅ U(X)\),
+naturally in \(X\) by \xref{ex-V-7.1}{exercise 7.1}. ∎}
+\answer{9.4}{}{By \xref{it-V-7.6}{Proposition 7.6}, \(U ↦ χ_{U}\) is a bijection
+\(𝒫(A) → \mathbf{Set}(A, 2)\), natural in \(A\) for the actions
+\(f ↦ f^{-1}\) and \(f ↦ ({−} ∘ f)\). So \(𝒫 ≅ H_{2}\). ∎}
+\answer{9.5}{}{If \(g^{2} = e\) and \(h\) is a homomorphism, then
+\(h(g)^{2} = h(g^{2}) = e\), so \(h\) restricts to a function between
+these sets; identities and composites are preserved, so this is a
+functor \(X\). A homomorphism \(φ\;{:}\;ℤ_{2} → G\) satisfies
+\(φ(1)^{2} = φ(1 + 1) = φ(0) = e\); conversely, for \(g\) with
+\(g^{2} = e\), the map \(0 ↦ e\), \(1 ↦ g\) is a homomorphism. So
+\(φ ↦ φ(1)\) is a bijection \(\mathbf{Grp}(ℤ_{2}, G) → X(G)\), natural
+as in \xref{ex-V-9.1}{exercise 9.1}. ∎}
+\answer{9.6}{}{Let \(F(2)\) be the free group on \(\{a, b\}\). By \(F ⊣ U\),
+\(\mathbf{Grp}(F(2), G) ≅ \mathbf{Set}(\{a, b\}, U(G)) ≅ U(G) × U(G)\),
+naturally in \(G\); explicitly, \(φ ↦ (φ(a), φ(b))\). ∎}
+\answer{9.7}{}{\(φ ↦\) (\(φ\)(false), \(φ\)(true)) is a bijection
+\(\mathbf{Set}(2, A) → A × A\), and for \(f\;{:}\;A → A^{\prime}\) both
+ways give (\(f\)(\(φ\)(false)), \(f\)(\(φ\)(true))): it is natural in
+\(A\). ∎}
+\answer{9.8}{}{If the constant functor at \(∅\) were isomorphic to \(H^{A}\), then
+\(H^{A}(A)\) would be empty; but it contains \(1_{A}\). The constant
+functor at 1 is \(≅ H^{∅}\), since there is exactly one map from \(∅\)
+to each set; naturality is automatic, because all the sets involved have
+one element. ∎}
+\answer{9.9}{}{\(H^{p}(q) = P(p, q)\) has one element if \(p ≤ q\) and is empty
+otherwise. So \(H^{p}\) is the functor \(P → \mathbf{Set}\) with value a
+one-element set on the up-set \(\{q\;{:}\;q ≥ p\}\) and \(∅\) elsewhere.}
+\answer{9.10}{}{\(H^{⋆}(⋆)\) is the set \(G\), and a map \(g\) of the category acts by
+composition on the left: \(x ↦ gx\). So \(H^{⋆}\) is \(G\) acting on
+itself by left multiplication, the \emph{left regular} \(G\)-set.}
+\answer{9.11}{}{\(H_{p}(q)\) has one element if \(q ≤ p\) and is empty otherwise:
+\(H_{p}\) is the presheaf with value a one-element set on the down-set
+\(\{q\;{:}\;q ≤ p\}\) and \(∅\) elsewhere. The Yoneda embedding sends
+\(p\) to (the presheaf of) its down-set, and there is a map
+\(H_{p} ⇒ H_{q}\) exactly when the down-set of \(p\) is contained in
+that of \(q\), that is, when \(p ≤ q\).}
+\answer{9.12}{}{The underlying set of \(V^{*}\) is \(\mathbf{Vect}_{k}(V, k)\), and a
+linear map \(f\;{:}\;V → W\) gives the dual map \(W^{*} → V^{*}\),
+\(ψ ↦ ψ ∘ f\). So the functor is exactly the hom functor
+\(\mathbf{Vect}_{k}({−}, k) = H_{k}\), represented by \(k\). ∎}
+\answer{9.13}{}{\(U\) has a left adjoint, the free vector space on a set
+(\xref{sec-V-4}{section 4}), so \(U\) is representable by
+\xref{it-V-9.4}{Proposition 9.4}, by the free vector space on one
+element, which is \(k\). ∎}
+\answer{9.14}{}{If \(Y ≅ X\) and \(X ≅ H^{A}\), composing the two natural isomorphisms
+gives \(Y ≅ H^{A}\). ∎}
+\answer{9.15}{A representing object \(K\) must map into every field, since every field
+has elements. So look for a property that maps between fields must
+preserve and that two fields can disagree on: the characteristic.}{Suppose \(U ≅ \mathbf{Field}(K, {−})\) for some field \(K\). A field
+homomorphism sends 1 to 1, so it sends \(n · 1\) to \(n · 1\); it is
+injective, so \(n · 1 = 0\) in the domain exactly when \(n · 1 = 0\) in
+the codomain: the two fields have the same characteristic. Since
+\(U(ℚ)\) and \(U(𝔽_{2})\) are non-empty, there are homomorphisms
+\(K → ℚ\) and \(K → 𝔽_{2}\). So \(K\) has characteristic 0 and
+characteristic 2, a contradiction. ∎}

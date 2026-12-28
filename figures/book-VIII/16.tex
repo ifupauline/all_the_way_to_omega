@@ -1,0 +1,69 @@
+% Section VIII.16
+\providecommand{\figVIIcorner}{\arrow[dr, phantom, start anchor=center, end anchor=center, "{\color{gr}\vrule width 5.5pt height .55pt depth 0pt\vrule width .55pt height 6pt depth 0pt}"{pos=.27,inner sep=0pt}]}
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIIsixteenFactor}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.05 and 1.45); \draw[blob] (4.6,0) ellipse (.8 and 1.1); \draw[blob] (9.4,0) ellipse (1.3 and 1.6);
+\draw[ac!70,fill=ac!12,line width=.7pt] (9.2,0) ellipse (.8 and 1.1);
+\node[above] at (0,1.5) {$X$}; \node[above] at (4.6,1.5) {$f(X)$}; \node[above] at (9.4,1.62) {$Y$};
+\foreach \n/\x/\y in {a/-.3/.95,b/.25/.6,c/-.35/.1,d/.3/-.25,e/-.05/-.9} \node[pt] (\n) at (\x,\y) {};
+\foreach \n/\y in {p/.6,q/0,r/-.6} {\node[hot] (\n) at (4.6,\y) {}; \node[hot] (\n\n) at (9.2,\y) {}; \draw[act] (\n) -- (\n\n);}
+\draw[go] (a) -- (p); \draw[go] (b) -- (p); \draw[go] (c) -- (q); \draw[go] (d) -- (r); \draw[go] (e) -- (r);
+\node[pt] at (10.25,.65) {}; \node[pt] at (10.3,-.5) {};
+\node at (2.35,-1.75) {surjection}; \node at (6.8,-1.75) {embedding};
+\end{tikzpicture}}{\lab{First onto the image, then into the space.} The surjection can make points equal, but it reaches all of $f(X)$. The embedding keeps points apart, but it can miss some of $Y$. For toposes, which may have no points, both halves are described by $f^*$ and $f_*$.}}
+
+\newcommand{\figVIIIsixteenTransposes}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4.6em,row sep=2.8em]
+D \arrow[r, "h_1"] \arrow[d, "\theta_D"'] \& \varphi^*\varphi_*E \arrow[d, "\varepsilon_E"] \\ \varphi^*\varphi_!D \arrow[r, "h_2"'] \arrow[ur, "\varphi^*(h)" description] \& E
+\end{tikzcd}}}
+
+\newcommand{\figVIIIsixteenLands}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em,row sep=2.6em]
+A \arrow[r, tail, "m"] \arrow[dr] \& E \arrow[d, dashed, "\exists!"] \\ \& f_*F
+\end{tikzcd}\hspace{5em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em,row sep=2.6em]
+f^*A \arrow[r, tail, "f^*(m)"] \arrow[dr] \& f^*E \arrow[d, dashed, "\exists!"] \\ \& F
+\end{tikzcd}}{\lab{The same condition on both sides of $f^*\dashv f_*$.} Left, in $\mathcal{E}$: every arrow from a dense part $A$ extends to $E$, so $f_*F$ is a sheaf. Right, in $\mathcal{F}$: the transposed triangle. When it can be completed for every $F$, the arrow $f^*(m)$ is an isomorphism.}}
+
+\newcommand{\figVIIIsixteenExists}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3em,row sep=2.6em]
+\mathcal{F} \arrow[rr, "f"] \arrow[dr, two heads, "p"'] \& \& \mathcal{E} \\ \& \mathrm{Sh}_j(\mathcal{E}) \arrow[ur, hook, "i"'] \&
+\end{tikzcd}}{\lab{The image of $f$.} A geometric morphism is a surjection followed by an embedding. The topology $j$ is made from $f$ in the proof below.}}
+
+\newcommand{\figVIIIsixteenClosure}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\def\Yell{(0,0) ellipse (3.1 and 1.5)}\def\Uell{(.95,.1) ellipse (1.2 and .75)}
+\foreach \s in {0,7.4} {\begin{scope}[shift={(\s,0)}]
+\begin{scope}\clip \Yell; \ifdim\s pt>1pt \fill[bl!16] (-3.2,-1.6) rectangle (3.2,1.6); \fi \fill[bg] (-.8,-1.6) rectangle (.8,1.6);
+\ifdim\s pt>1pt \fill[bl!16] \Uell; \fi \draw[ac,line width=.9pt] (-.8,-1.6) -- (-.8,1.6) (.8,-1.6) -- (.8,1.6); \end{scope}
+\draw[gr!60,line width=.6pt] \Yell; \node[above left] at (-2.2,1) {$Y$}; \node at (-.32,-.95) {$f(X)$}; \draw[bl,dashed,line width=.9pt] \Uell; \node at (1.45,.1) {$U$};\end{scope}}
+\node[anchor=base] at (0,-2.05) {$U$ and the image}; \node[anchor=base] at (7.4,-2.05) {the closure $\overline{U}$ (shaded)};
+\end{tikzpicture}}{\lab{The closure adds what $f$ cannot see.} Here $f$ is a map of spaces, its image is the closed strip, and $U$ is open in $Y$. The set $\overline{U}$ is the largest open set that meets the strip only inside $U$. So $U$ and $\overline{U}$ have the same inverse image in $X$.}}
+
+\newcommand{\figVIIIsixteenBar}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em,row sep=2.8em]
+\overline{U} \figVIIcorner \arrow[r] \arrow[d, tail] \& f_*f^*U \arrow[d, tail, "f_*f^*u"] \\ E \arrow[r, "\eta_E"'] \& f_*f^*E
+\end{tikzcd}}}
+
+\newcommand{\figVIIIsixteenMachine}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=5em,row sep=3em]
+\mathcal{C} \arrow[r, hook, "y"] \arrow[dr, "A"'] \& \mathrm{PSh}(\mathcal{C}) \arrow[d, "p^*\,=\;-\,\otimes_{\mathcal{C}} A"] \\ \& \mathbf{Set}
+\end{tikzcd}}{\lab{The machine is fixed on the representables.} The functor $A$ says what happens to the objects of $\mathcal{C}$. Every presheaf is glued from representables, and $p^*$ respects gluing, so $A$ decides everything.}}
+
+\newcommand{\figVIIIsixteenCover}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (5.4,0) ellipse (2.1 and 1.25); \node[above] at (5.4,1.27) {$A(C)$};
+\draw[ac!70,fill=ac!14,line width=.7pt] (4.75,.35) ellipse (1.12 and .62); \draw[bl!70,fill=bl!12,line width=.7pt,fill opacity=.6] (5.75,-.35) ellipse (1.2 and .66); \draw[ac!70,line width=.7pt] (4.75,.35) ellipse (1.12 and .62);
+\draw[blob] (0,1) ellipse (.95 and .52); \draw[blob] (0,-1) ellipse (.95 and .52); \node[left] at (-1,1) {$A(D_1)$}; \node[left] at (-1,-1) {$A(D_2)$};
+\draw[go] (1,1) -- node[above,text=black] {$A(u_1)$} (3.6,.55); \draw[act] (1,-1) -- node[below,text=black] {$A(u_2)$} (4.45,-.5);
+\node[hot] (x) at (7.12,.32) {}; \draw[thinline] (8.05,.75) -- (7.2,.37); \node[right] at (8.05,.8) {not reached: $A$ is};\node[right] at (8.05,.36) {not continuous};
+\end{tikzpicture}}{\lab{Believing in a cover.} The arrows $u_1$ and $u_2$ generate a sieve that covers $C$. If $A$ is continuous, their images fill $A(C)$. An element outside all the images, like the red one, is not allowed.}}
+
+\newcommand{\figVIIIsixteenUnique}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em,row sep=2.8em]
+\mathcal{F} \arrow[r, "q"] \arrow[d, two heads, "p"'] \& \mathcal{B} \arrow[d, hook, "v"] \\ \mathcal{A} \arrow[r, "u"'] \arrow[ur, dashed, "g"] \& \mathcal{E}
+\end{tikzcd}}{\lab{Surjections are orthogonal to embeddings.} When a square has a surjection on the left and an embedding on the right, there is one diagonal. The square and the two triangles commute up to isomorphism.}}
+
+\newcommand{\figVIIIsixteenDense}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.6em,row sep=2.6em]
+S_x \figVIIcorner \arrow[r] \arrow[d, tail] \& B \arrow[d, tail] \\ y(C) \arrow[r, "x"'] \& P
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.6em,row sep=2.6em]
+f^*S_x \arrow[r] \arrow[d, "\cong"'] \& f^*B \arrow[d, tail] \\ f^*y(C) \arrow[r, "f^*(x)"'] \arrow[ur, dashed] \& f^*P
+\end{tikzcd}}}
+
+\newcommand{\figVIIIsixteenTorsor}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,6.6} {\foreach \t in {90,210,330} \draw[act] ({\s+1.15*cos(\t-10)},{1.15*sin(\t-10)}) arc[start angle=\t-10,end angle=\t-110,radius=1.15];}
+\node[hot,label=above:$1$] at (0,1.15) {}; \node[pt,label={[inner sep=2pt]330:$g$}] at ({1.15*cos(-30)},{1.15*sin(-30)}) {}; \node[pt,label={[inner sep=2pt]210:$g^2$}] at ({1.15*cos(210)},{1.15*sin(210)}) {};
+\node[hot,label=above:$a_0$] at (6.6,1.15) {}; \node[pt] at ({6.6+1.15*cos(-30)},{1.15*sin(-30)}) {}; \node[pt] at ({6.6+1.15*cos(210)},{1.15*sin(210)}) {};
+\node at (0,0) {$G$}; \node at (6.6,0) {$A$}; \draw[go,densely dashed] (1.7,.35) -- node[above,text=black] {$h\mapsto h\cdot a_0$} (4.9,.35);
+\end{tikzpicture}}{\lab{A torsor is a group that has forgotten its unit.} Here $G=\{1,g,g^2\}$ and the blue arrows are multiplication by $g$. In $A$ no point is special. After the choice of one point $a_0$, the two pictures are the same; there are three possible choices.}}

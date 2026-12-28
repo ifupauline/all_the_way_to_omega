@@ -1,0 +1,60 @@
+% Section VIII.7
+\providecommand{\figVIIcorner}{\arrow[dr, phantom, start anchor=center, end anchor=center, "{\color{gr}\vrule width 5.5pt height .55pt depth 0pt\vrule width .55pt height 6pt depth 0pt}"{pos=.27,inner sep=0pt}]}
+\newcommand{\figVIIIsevenClose}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\n in {0/A,6.6/B} {\node (C\n) at (\s,0) {$C$}; \node (D\n) at (\s-1.1,1.5) {$D$}; \node[pt] (x\n) at (\s+1.1,1.5) {}; \node[pt] (y\n) at (\s+2.1,1.5) {};
+\foreach \k/\x in {a/-2.2,b/-1.1,c/0} {\node[pt] (\k\n) at (\s+\x,2.9) {}; \draw[->,gr,line width=.8pt] (\k\n) -- (D\n);}
+\draw[act] (x\n) -- (C\n); \draw[act] (y\n) -- (C\n);
+\draw[act] (a\n) to[out=-105,in=172] (C\n); \draw[act] (c\n) to[out=-55,in=74] (C\n);}
+\draw[act] (bA) to[out=-25,in=98,looseness=.9] (CA); \draw[act] (bB) to[out=-25,in=98,looseness=.9] (CB);
+\draw[->,gr,line width=.8pt] (DA) -- node[below left,inner sep=1pt,text=black] {$f$} (CA); \draw[go,line width=1.3pt] (DB) -- node[below left,inner sep=1pt,text=black] {$f$} (CB);
+\node[above,font=\small] at (-1.1,3) {a cover of $D$}; \node[above,font=\small] at (5.5,3) {a cover of $D$};
+\node[font=\small] at (0,-.7) {$M$ (blue) without $f$: not closed}; \node[font=\small] at (6.6,-.7) {the closure of $M$ contains $f$};
+\end{tikzpicture}}{\lab{True on a cover of $D$, so true at $D$.} The composites of $f$ with the grey arrows lie in the sieve $M$, and the grey arrows cover $D$. So $M$ covers $f$. A closed sieve must contain every such $f$ (red).}}
+
+\newcommand{\figVIIIsevenFixed}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (V) at (0,1.7) {$G/V$}; \node (U) at (2.2,1.7) {$G/U$}; \node (G) at (4.4,1.7) {$G/G$}; \draw[->,gr,line width=.8pt] (V) -- (U); \draw[->,gr,line width=.8pt] (U) -- (G);
+\node (v) at (0,.2) {$V$}; \node (u) at (2.2,.2) {$U$}; \node (g) at (4.4,.2) {$G$}; \node at (1.1,.2) {$\subseteq$}; \node at (3.3,.2) {$\subseteq$};
+\node[font=\small,gr] at (2.2,-.8) {larger groups, smaller orbits};
+\draw[blob] (9.1,.9) ellipse (2.9 and 1.65); \draw[blob,fill=white] (9.5,.75) ellipse (2.1 and 1.15); \draw[blob] (9.95,.6) ellipse (1.2 and .65);
+\node at (6.75,.95) {$X^V$}; \node at (8.05,.8) {$X^U$}; \node at (10.2,.6) {$X^G$}; \node[hot] at (8.65,.3) {}; \node[right,inner sep=3pt] at (8.05,.25) {$x$};
+\end{tikzpicture}}{\lab{A $G$-set, seen subgroup by subgroup.} $X^U$ is the set of elements that $U$ fixes. A larger group fixes fewer elements, so $G/U \mapsto X^U$ reverses the arrows: it is a presheaf on the orbits. Continuity says that every $x$ lies in some $X^U$ with $U$ open.}}
+
+\newcommand{\figVIIIsevenClassifier}{\drawing{\begin{tikzcd}[ampersand replacement=\&,labels={inner sep=.8ex},column sep=3.4em,row sep=2.8em]
+A \figVIIcorner \arrow[r] \arrow[d, tail] \& 1 \arrow[d, tail, "\mathrm{true}"] \\ F \arrow[r, dashed, "\chi"'] \& \Omega_J
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,labels={inner sep=.8ex},column sep=3.4em,row sep=2.8em]
+x\in A(C) \arrow[r, mapsto] \arrow[d, mapsto] \& * \arrow[d, mapsto] \\ x \arrow[r, mapsto] \& \chi_C(x)=t_C
+\end{tikzcd}}{\lab{One character for each subsheaf.} A subsheaf is the pullback of true along exactly one character, and the values of the character are closed sieves. On the right, the same square for an element $x$ of $A$: all arrows into $C$ keep $x$ in $A$.}}
+
+\newcommand{\figVIIIsevenJoin}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=.8pt] (0,0) -- (8,0); \node[right] at (8.1,0) {$C$};
+\draw[ac,line width=1.8pt] (0,.3) -- (4.7,.3); \draw[bl,line width=1.8pt] (3.5,.55) -- (8,.55);
+\node[left] at (-.05,.35) {$x\in A_1$ here}; \node[right] at (8.1,.6) {$x\in A_2$ here};
+\draw[line width=1pt,domain=0:8,samples=60] plot (\x,{1.6+.35*sin(\x*55)}); \node[right] at (8.1,2.0) {$x$};
+\end{tikzpicture}}{\lab{In the join, but perhaps in neither.} On one part of $C$ the element $x$ lies in $A_1$, on another part in $A_2$, and the two parts cover $C$. So $x\in A_1\vee A_2$, although $x$ may lie in neither $A_1(C)$ nor $A_2(C)$.}}
+
+\newcommand{\figVIIIsevenSquare}{\drawing{\begin{tikzcd}[ampersand replacement=\&,labels={inner sep=.8ex},column sep=3.2em,row sep=2.6em]
+G/W \arrow[r, dashed] \arrow[d, dashed] \& G/U' \arrow[d, "g"] \\ G/U \arrow[r, "f"'] \& G/U''
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,labels={inner sep=.8ex},column sep=3.2em,row sep=2.6em]
+W \arrow[r, mapsto, dashed] \arrow[d, mapsto, dashed] \& q \arrow[d, mapsto] \\ p \arrow[r, mapsto] \& f(p)=g(q)
+\end{tikzcd}}{\lab{Two arrows complete to a square.} First choose $p$ and $q$ with the same image. Then $W=I_p\cap I_q$ gives the two dashed arrows.}}
+
+\newcommand{\figVIIIsevenRoot}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=.8pt] (0,0) -- (8,0); \node[below] at (0,-.1) {$0$}; \node[below] at (8,-.1) {$2\pi$}; \node[below] at (4,-.1) {angle of $z$};
+\draw[gr!60,dashed,line width=.5pt] (0,0) -- (0,3) (8,0) -- (8,3);
+\draw[gr!50,line width=.7pt] (0,.4) -- (8,1.6) (0,1.6) -- (8,2.8);
+\draw[ac,line width=2pt] (0,.4) -- (4.8,1.12); \draw[bl,line width=2pt] (3.4,.91) -- (8,1.6); \draw[bl,line width=2pt] (3.4,2.11) -- (8,2.8);
+\node[left] at (-.05,.4) {$0$}; \node[left] at (-.05,1.6) {$\pi$}; \node[right] at (8.05,1.6) {$\pi$}; \node[right] at (8.05,2.8) {$2\pi$};
+\node[pt] at (0,.4) {}; \node[pt] at (8,1.6) {}; \node[pt] at (0,1.6) {}; \node[pt] at (8,2.8) {}; \node[font=\small,above left] at (3.1,2.1) {angle of $\sqrt z$};
+\end{tikzpicture}}{\lab{A square root exists locally, not globally.} We walk once round $0$; the left and right edges are the same place. On an arc there are two choices of $\sqrt z$ (blue), and one of them continues the red choice. After one turn the angle of $\sqrt z$ has grown by $\pi$, not by $2\pi$, so the pieces never close up.}}
+
+\newcommand{\figVIIIsevenOnlyIf}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,labels={inner sep=.8ex},column sep=3.6em,row sep=2.6em]
+P \arrow[r, "\varphi"] \arrow[d, "\eta_P"'] \& Q \arrow[d, "\eta_Q"'] \arrow[dr, "\chi"] \& \\ a(P) \arrow[r, two heads, "a(\varphi)"'] \& a(Q) \arrow[r, dashed, "\tilde\chi"'] \& \Omega_J
+\end{tikzcd}}}
+
+\newcommand{\figVIIIsevenSupport}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (1,0) ellipse (1.75 and 1.75); \node at (1,2.05) {$K$: fixed pointwise};
+\foreach \n/\y in {1/1,2/0,3/-1} {\node (l\n) at (0,\y) {$\n$}; \node (r\n) at (2,\y) {$\n$}; \draw[->,gr,line width=.8pt] (l\n) -- (r\n);}
+\foreach \n/\y in {4/1,5/0,6/-1} {\node (l\n) at (4.6,\y) {$\n$}; \node (r\n) at (7,\y) {$\n$};}
+\draw[go] (l4) -- (r5); \draw[go] (l5) -- (r6); \draw[go] (l6) -- (r4); \node at (5.8,2.05) {the rest: moved in any way};
+\node[right] at (7.6,0) {$\cdots$};
+\end{tikzpicture}}{\lab{A finite support.} An element $x$ with support $K$ only uses the names in $K$. A bijection that fixes $1$, $2$ and $3$ may do anything with the other numbers: $x$ does not notice.}}

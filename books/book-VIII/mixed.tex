@@ -1,0 +1,375 @@
+\specialpage{mixed}{Mixed problems}
+
+These problems come in no particular order, and none of them says which
+part of the Book it uses. First decide what kind of question it is:
+about one concrete topos (compute sieves, stalks or elements), about
+every topos (argue with generalised elements or in the internal
+language), about functors between toposes (use adjoints, left exactness
+and flat functors), or about a theory (ask which statements are
+geometric). The hint names the method and the first step. The axiom of
+choice is assumed for \(\mathbf{Set}\).
+
+\exerciseheadplain{Problems}
+
+\exercise{M1}{}{}{Let \(φ\;{:}\;G → H\) be a homomorphism of groups and \(f\) :
+\(BG\to BH\) the geometric morphism whose inverse image \(f^{*}\) lets
+\(G\) act through \(φ\). Show:
+
+(a) \(f\) is always a surjection;
+
+(b) \(f^{*}\) is full if and only if \(φ\) is onto;
+
+(c) \(f\) is an embedding if and only if \(φ\) is an isomorphism;
+
+(d) \(f_{!}\) is left exact if and only if \(φ\) is an isomorphism;
+
+(e) \(f^{*}\) is always a logical functor.}
+\exercise{M2}{}{}{Let \(𝒪\) be the generic local ring in the Zariski topos \(𝒵\), so
+\(𝒪(A) = A\). For \(n ≥ 1\) let \(Δ(n)\) be the coproduct of \(n\)
+copies of 1 in \(𝒵\).
+
+(a) Show that \(Δ(2)\) is isomorphic to the subobject
+\(\{e \mid e^{2} = e\}\) of \(𝒪\).
+
+(b) Show that the elements of \(Δ(n)(A)\) correspond to the \(n\)-tuples
+\((e_{1}, \ldots, e_{n})\) of elements of \(A\) with
+\(e_{1} + \cdots + e_{n} = 1\) and \(e_{i}e_{j} = 0\) for \(i ≠ j\).
+
+(c) How many elements have \(Δ(2)(A)\) and \(Δ(3)(A)\) for \(A = ℤ/60\)?
+
+(d) Does (a) hold for the generic ring in
+\([\mathbf{fp}, \mathbf{Set}]\)?}
+\exercise{M3}{}{}{Let \(P\) be a finite poset, seen as a category with an arrow \(q → p\)
+when \(q ≤ p\). For \(A ⊆ P\) let \(J_{A}(p)\) be the set of sieves
+\(S\) on \(p\) that contain every \(q ∈ A\) with \(q ≤ p\).
+
+(a) Show that \(J_{A}\) is a Grothendieck topology, and that
+\(\operatorname{Sh}(P, J_{A}) ≃ \operatorname{PSh}(A)\), where \(A\) has
+the order of \(P\).
+
+(b) Show that every Grothendieck topology on \(P\) is \(J_{A}\) for
+exactly one \(A\). So \(\operatorname{PSh}(P)\) has exactly \(2^{n}\)
+subtoposes if \(P\) has \(n\) elements.
+
+(c) For which \(A\) is \(\operatorname{Sh}(P, J_{A})\) Boolean? Which
+\(A\) gives the topology \(¬¬\)?}
+\exercise{M4}{}{}{(a) Let \(m\;{:}\;Ω → Ω\) be a monic arrow in a topos. Show that
+\(m ∘ m = 1\). So every monic arrow \(Ω → Ω\) is an isomorphism. (This
+is known as Higgs's involution theorem.)
+
+(b) Find all monic arrows \(Ω → Ω\) in \(\operatorname{PSh}(𝟐)\), where
+\(𝟐\) is the poset \(0 < 1\).}
+\exercise{M5}{}{}{Let a group \(G\) act on a space \(X\) by homeomorphisms, such that
+every \(x ∈ X\) has an open neighbourhood \(U\) with \(g·U ∩ U = ∅\) for
+all \(g ≠ 1\). Let \(q\;{:}\;X → X/G\) be the quotient map onto the
+space of orbits.
+
+(a) Show that \(q\) is a local homeomorphism, and that the sheaf of its
+sections is a \(G\)-torsor in \(\operatorname{Sh}(X/G)\).
+
+(b) Let \(\operatorname{Sh}_{G}(X)\) be the category of étale spaces
+\(p\;{:}\;E → X\) with an action of \(G\) on \(E\) by homeomorphisms
+such that \(p(g·e) = g·p(e)\), with the continuous maps over \(X\) that
+respect the action. Show that
+\(\operatorname{Sh}(X/G) ≃ \operatorname{Sh}_{G}(X)\).
+
+(c) A sheaf is \emph{locally constant} if the space has an open cover on
+whose members it is isomorphic to a constant sheaf. Show that the
+locally constant sheaves on the circle \(ℝ/ℤ\) form a category
+equivalent to that of sets \(S\) with a bijection \(σ\;{:}\;S → S\).}
+\exercise{M6}{}{}{(a) Let \(T\) be an infinitary geometric theory. Show that a filtered
+colimit of models of \(T\) in \(\mathbf{Set}\), formed with
+homomorphisms, is again a model of \(T\).
+
+(b) For each of these classes of structures decide whether it is the
+class of \(\mathbf{Set}\)-models of a geometric theory with finite
+disjunctions, only of an infinitary geometric theory, or of neither:
+fields, in the language of rings; torsion-free abelian groups; infinite
+sets, in the language with equality only; cyclic groups, in the language
+of groups; commutative rings in which every element is nilpotent or
+invertible, in the language of rings.}
+\exercise{M7}{}{}{An object of \(\operatorname{PSh}(𝟐)\), with \(𝟐\) the poset \(0 < 1\),
+is a function \(r\;{:}\;A → B\), with \(A = r(1)\) the set at stage 1
+and \(B\) the set at stage 0.
+
+(a) Show that \(r\) is injective, as an object of the topos, if and only
+if \(A ≠ ∅\) and the function \(r\) is surjective.
+
+(b) Show that \(r\) is projective if and only if the function \(r\) is
+injective.
+
+(c) Check (a) for \(r = Ω\). Which objects are both injective and
+projective?}
+\exercise{M8}{}{}{Let \(X\) be a non-empty space in which any two non-empty open sets
+meet, and let \(γ\;{:}\;\operatorname{Sh}(X) → \mathbf{Set}\) be the
+unique geometric morphism.
+
+(a) Show that \(γ^{*}(S)\) is the sheaf with the value \(S\) at every
+non-empty open set and one element at \(∅\).
+
+(b) Show that the functor \(F ↦ \operatorname{colim}F(U)\), over the
+non-empty open sets \(U\), is the inverse image of a point \(η\) of
+\(\operatorname{Sh}(X)\), and that \(η_{*} = γ^{*}\).
+
+(c) Show that \(η\) is an embedding, and that its image is the subtopos
+of \(¬¬\)-sheaves. So
+\(\operatorname{Sh}_{¬¬}(\operatorname{Sh}(X)) ≃ \mathbf{Set}\).
+
+(d) Let \(X\) be an infinite set with the cofinite topology. Show that
+\(η\) is not the point given by any \(x ∈ X\).}
+\exercise{M9}{}{}{Call an object \(E\) of a topos \emph{inhabited} if \(E → 1\) is epic.
+Let \(\mathbf{Fin}_{+}\) be the full subcategory of \(\mathbf{Fin}\) on
+the sets \(n ≥ 1\).
+
+(a) Show that \([\mathbf{Fin}_{+}, \mathbf{Set}]\) classifies inhabited
+objects: for every topos \(ℰ\) with small colimits,
+\(\operatorname{Hom}(ℰ, [\mathbf{Fin}_{+}, \mathbf{Set}])\) is
+equivalent to the full subcategory of \(ℰ\) on the inhabited objects.
+
+(b) Show that the generic inhabited object \(U_{+}\) has no global
+element \(1 → U_{+}\).
+
+(c) Every non-empty set has an element. Why is this no contradiction to
+(b)?}
+\exercise{M10}{}{}{Let \(C\) be the sheaf of continuous real functions on \(ℝ\), and
+\(t ∈ C(ℝ)\) the identity function. Decide which of these sentences are
+valid in \(\operatorname{Sh}(ℝ)\).
+
+(a) \(∀a\,∃b\,(b^{3} = a)\).
+
+(b) \(∀a\,(∃b\,(b^{2} = a) ∨ ∃b\,(b^{2} = {−}a))\).
+
+(c) \(∀a\,¬¬(∃b\,(b^{2} = a) ∨ ∃b\,(b^{2} = {−}a))\).
+
+(d) \(∀a\,∀b\,(ab = 0 ⇒ a = 0 ∨ b = 0)\).
+
+(e) \(∀a\,∀b\,(ab = 0 ⇒ ¬¬(a = 0 ∨ b = 0))\).
+
+For the sentences that are not valid, give elements \(a\), \(b\) over
+\(ℝ\) for which the statement fails, and find the largest open set that
+forces the disjunction.}
+\exercise{M11}{}{}{Let \(U\) be an open subset of a space \(X\) and \(F = X ∖ U\), with
+inclusions \(j\;{:}\;U → X\) and \(i\;{:}\;F → X\). Let
+\(φ = i^{*} ∘ j_{*}\;{:}\;\operatorname{Sh}(U) → \operatorname{Sh}(F)\).
+
+(a) Show that \(\operatorname{Sh}(X)\) is equivalent to the category
+\(\operatorname{Gl}(φ)\) of \xref{ex-VIII-11.14}{exercise 11.14}, whose
+objects are the triples \((A, B, a)\) with \(A\) in
+\(\operatorname{Sh}(U)\), \(B\) in \(\operatorname{Sh}(F)\) and
+\(a\;{:}\;B → φ(A)\).
+
+(b) Let \(X = ℝ\) and \(F = \{0\}\). Describe \(φ\), and deduce that a
+sheaf on \(ℝ\) is the same as a sheaf \(A_{-}\) on \(({−}∞, 0)\), a
+sheaf \(A_{+}\) on \((0, ∞)\), a set \(B\), and a function from \(B\) to
+the product of two sets of germs.
+
+(c) Which triple is the constant sheaf \(Δ(S)\)?}
+\exercise{M12}{}{}{(a) Find objects \(A\) and \(B\) of \(\mathbf{Set}^{→}\) with monics
+\(A → B\) and \(B → A\) that are not isomorphic.
+
+(b) Let \(G\) be a group. Show that if there are monics \(X → Y\) and
+\(Y → X\) in \(BG\), then \(X ≅ Y\).
+
+(c) Give a surjection from a Boolean topos to \(\mathbf{Set}^{→}\) whose
+inverse image makes your \(A\) and \(B\) isomorphic. Why does
+\xref{it-VIII-23.9}{Theorem 23.9} not carry the Schröder--Bernstein
+theorem from \(\mathbf{Set}\) to \(\mathbf{Set}^{→}\)?}
+\exercise{M13}{}{}{Let \(𝒞\) be a small category.
+
+(a) Show that \(\operatorname{PSh}(𝒞)\) is localic if and only if \(𝒞\)
+is a preorder: for all objects \(D\) and \(C\) there is at most one
+arrow \(D → C\).
+
+(b) Describe the locale in this case.
+
+(c) Which of \(\mathbf{Set}^{→}\), \(BG\) and the object classifier
+\(𝒮[U]\) are localic?}
+\exercise{M14}{}{}{Let \(P\) be the poset of finite partial functions from \(ℕ\) to
+\(\{0, 1\}\), with \(q ≤ p\) when \(q\) extends \(p\). In
+\(\operatorname{Sh}(P, ¬¬)\) let \(G ↣ N\) be the subobject of
+\xref{ex-VIII-12.13}{exercise 12.13}: \(p ⊩ n ∈ G\) if and only if
+\(p(n) = 1\). For \(S ⊆ ℕ\) write \(c(S) ↣ N\) for the constant
+subobject.
+
+(a) Show that for every infinite \(S ⊆ ℕ\) the sentences
+\(∃n\,(n ∈ c(S) ∧ n ∈ G)\) and \(∃n\,(n ∈ c(S) ∧ ¬(n ∈ G))\) are valid.
+
+(b) Let \(h\;{:}\;ℕ → ℕ\) be any function. Show that for every \(k ∈ ℕ\)
+it is valid that there is an \(n ≥ k\) such that none of \(n\),
+\(n + 1\), \(\ldots\), \(n + h(n)\) lies in \(G\).
+
+(c) Say in words what (b) means for the function that sends \(n\) to the
+least element of \(G\) that is \(≥ n\).}
+\exercise{M15}{}{}{Let \(ℰ\), \(ℱ\) and \(𝒢\) be Grothendieck toposes.
+
+(a) Show that \(ℰ × ℱ\) is a Grothendieck topos, and that
+\(\operatorname{Hom}(ℰ × ℱ, 𝒢) ≃ \operatorname{Hom}(ℰ, 𝒢) × \operatorname{Hom}(ℱ, 𝒢)\).
+
+(b) Let \(ℰ^{→}\) be the category of arrows of \(ℰ\) and commutative
+squares. Show that it is a Grothendieck topos, and that
+\(\operatorname{Hom}(ℰ^{→}, 𝒢)\) is equivalent to the category of arrows
+of \(\operatorname{Hom}(ℰ, 𝒢)\).
+
+(c) What does (b) say for \(ℰ = \mathbf{Set}\) and \(𝒢 = ℬ(T)\), and for
+\(ℰ = \mathbf{Set}\) and \(𝒢 =\) \(BG\) with \(G\) a group?}
+\exercise{M16}{}{}{Say that a topos satisfies AC if every epic has a right inverse.
+
+(a) Show that \(\operatorname{PSh}(𝒞)\), for \(𝒞\) a small category,
+satisfies AC if and only if \(𝒞\) is equivalent to a category with only
+identity arrows.
+
+(b) Let \(X\) be a \(T_{1}\) space. Show that \(\operatorname{Sh}(X)\)
+satisfies AC if and only if \(X\) is discrete.
+
+(c) Find a Grothendieck topos that satisfies AC, is not degenerate and
+has no points.}
+\exercise{M17}{}{}{Let \(G\) be the group \(S_{3}\) of permutations of three objects.
+Determine, up to isomorphism, all geometric morphisms into \(BG\) from
+(a) \(\mathbf{Set}\);
+
+(b) \(B(ℤ/3)\);
+
+(c) \(\operatorname{Sh}(ℝ)\);
+
+(d) \(\operatorname{Sh}(S^{1})\), where \(S^{1}\) is the circle. In each
+case find the automorphism group of each morphism, or its number of
+elements.}
+\exercise{M18}{}{}{An object \(X\) of a topos is \emph{decidable} if its diagonal
+\(Δ_{X} ↣ X × X\) has a complement in \(\operatorname{Sub}(X × X)\).
+
+(a) Show that 1, subobjects, binary products and binary coproducts of
+decidable objects are decidable, and that inverse image functors
+preserve decidable objects.
+
+(b) Show that \(Ω\) is decidable if and only if the topos is Boolean.
+
+(c) Show that a presheaf \(P\) is decidable in \(\operatorname{PSh}(𝒞)\)
+if and only if all its restriction maps are injective. Is the generic
+object of \(𝒮[U]\) decidable?}
+
+\hinthead
+
+\hint{M1}{For (b), look at the \(H\)-set of the cosets \(φ(G)h\), and at the coset
+that \(φ(G)\) fixes. For (c), combine (a) with an exercise of
+\xref{sec-VIII-16}{section 16}. For (d), compute \(f_{!}(1)\), then
+compare \(f_{!}(G × G)\) with \(f_{!}(G) × f_{!}(G)\).}
+\hint{M2}{Argue in the internal language: if \(e_{1} + \cdots + e_{n} = 1\) in a
+local ring, some \(e_{i}\) is invertible. For (c), \(ℤ/60\) is a product
+of three local rings.}
+\hint{M3}{For (a), the inclusion \(A → P\) is a full and faithful functor: which
+topology does the embedding
+\(\operatorname{PSh}(A) → \operatorname{PSh}(P)\) define? For (b), let
+\(A\) be the set of the \(p\) that are covered only by the maximal
+sieve, and use induction on \(p\).}
+\hint{M4}{Let \(a = m(⊤)\), \(b = m(a)\) and \(c = m(b)\), where \(⊤\) is true.
+Use again and again: if \(p\) holds, then \(p = ⊤\), so \(m(p) = a\).
+First show that \(c = a\). For (b), count the elements that restrict to
+each element of \(Ω(0)\).}
+\hint{M5}{For (b), \xref{ex-VIII-28.12}{exercise 28.12} says that a topos is a
+slice of its \(G\)-objects over a torsor. For (c), show that every
+locally constant sheaf on \(ℝ\) is constant, by extending sections along
+intervals.}
+\hint{M6}{For (a), a diagram of models is one model in the topos
+\([I, \mathbf{Set}]\). For (b), test with sequences such as
+\(ℕ → ℕ → \cdots\), and use compactness.}
+\hint{M7}{Test with the monics \(0 → 1\) and \(y(0) → 1\). For (b), map a
+coproduct of representables onto \(r\) and look for a right inverse.}
+\hint{M8}{For (b), compare arrows from \(F\) to \(γ^{*}(S)\) with functions out of
+the colimit. For (c), find the monics that \(η^{*}\) inverts and compare
+them with the \(¬¬\)-dense ones.}
+\hint{M9}{The topos \([\mathbf{Fin}_{+}, \mathbf{Set}]\) is a subtopos of the
+object classifier. Which sieves of \(\mathbf{Fin}^{\mathrm{op}}\) does
+it make covering?}
+\hint{M10}{Use the clauses of sheaf semantics. For (b) and (d), look near 0. For
+(c) and (e), find a dense open set.}
+\hint{M11}{Compare \(E\) with the pullback of \(j_{*}(j^{*}E)\) and
+\(i_{*}(i^{*}E)\), stalk by stalk.}
+\hint{M12}{An object of \(\mathbf{Set}^{→}\) is a family of sets. Choose the sizes
+of its members so that they can be shifted. For (b), sort the orbits by
+isomorphism type.}
+\hint{M13}{In a localic topos, \(y(C)\) is covered by subterminal objects. Which of
+them reaches the element \(1_{C}\)?}
+\hint{M14}{Forcing a disjunction or an existential statement is a density question:
+given a condition \(q\), extend it.}
+\hint{M15}{By \xref{ex-VIII-25.15}{exercise 25.15}, inverse images between
+Grothendieck toposes are the functors that preserve finite limits and
+small colimits. For (b), \xref{it-VIII-25.8}{Theorem 25.8} gives the
+first claim.}
+\hint{M16}{For (a) and (b), AC implies Boolean; then look at an epic onto a
+subobject of 1. For (c), take a topos of sheaves on a complete Boolean
+algebra.}
+\hint{M17}{Translate into \(G\)-torsors. For (c), extend a section along intervals.
+For (d), use cocycles for two arcs.}
+\hint{M18}{Complements are preserved by inverse images of subobjects and by meets.
+For (b), pull the diagonal of \(Ω\) back along \(p ↦ (p, ⊤)\). For (c),
+find the only possible complement.}
+
+\head{Bridge to the literature}
+
+There is no next Book. These three problems are written as a paper would
+write them: short, with standard words, and with the work left to the
+reader. Everything you need is in this Book. First translate each phrase
+into a definition of this Book, then prove the statement.
+
+\exerciseheadplain{Problems}
+
+\exercise{B1}{}{}{(A lemma left to the reader.) Prove the lemma in this extract.
+
+``Recall that a geometric morphism \(f\) is called \emph{connected} if
+\(f^{*}\) is full and faithful, and that a Grothendieck topos \(ℰ\) is
+connected if \(ℰ → \mathbf{Set}\) is.
+
+\emph{Lemma.}~(i) Connected morphisms are surjections and are closed
+under composition; if \(f ∘ g\) and \(g\) are connected, so is \(f\); a
+connected embedding is an equivalence.~(ii) \(ℰ\) is connected if and
+only if 1 is not initial and is not a coproduct of two non-initial
+objects.~(iii) In particular, \([𝒞^{\mathrm{op}}, \mathbf{Set}]\) is
+connected if and only if \(𝒞\) is, and \(\operatorname{Sh}(X)\), for
+\(X\) non-empty, if and only if \(X\) is.
+
+The easy proof is left to the reader.'' (A category is \emph{connected}
+if it has an object and any two objects are joined by a finite chain of
+arrows, in either direction.)}
+\exercise{B2}{}{}{(An argument inside \(\operatorname{Sh}(X)\).) A paper says: ``Let \(X\)
+be a space and \(𝒪\) a sheaf of rings on \(X\) with local stalks. An
+\(𝒪\)-module \(ℳ\) is locally a direct summand of a module \(𝒪^{n}\) if
+and only if it is locally free of finite rank. Indeed, we may argue
+internally; and over a local ring, a direct summand of \(R^{n}\) is free
+with a finite basis.''
+
+(a) Prove the last statement in a form that is valid in every topos: if
+\(R\) is a local ring, \(M\) and \(N\) are \(R\)-modules and
+\(M ⊕ N ≅ R^{n}\), then for some \(k\) and \(l\) with \(k + l = n\),
+\(M\) has a basis of \(k\) elements and \(N\) one of \(l\) elements.
+
+(b) Translate it, and complete the proof.
+
+(c) Let \(e(x)\) be a real \(n × n\) matrix that depends continuously on
+\(x ∈ X\), with \(e(x)^{2} = e(x)\) for all \(x\). Deduce that the rank
+of \(e(x)\) is locally constant, and that near every point there are
+continuous functions \(s_{1}\), \(\ldots\), \(s_{k}\) to \(ℝ^{n}\) whose
+values at \(x\) form a basis of the image of \(e(x)\).}
+\exercise{B3}{}{}{(Points of a classifying topos.) Prove all the claims in this extract,
+and describe the 2-cells between the two points. Here \(s^{m}\) is the
+\(m\)-fold application of \(s\), and ``geometric'' allows infinite
+disjunctions. ``Let \(𝕋\) be the geometric theory with one sort, one
+unary function symbol \(s\), and three kinds of axioms:
+\(⊤ ⊢ ∃x\,(x = x)\), in the empty context;
+\(⊤ ⊢ ⋁∃z\,(s^{m}(z) = x ∧ s^{n}(z) = y)\), in context \((x, y)\), with
+the disjunction over all \(m\), \(n ∈ ℕ\); and
+\(s^{m}(x) = s^{n}(x) ⊢ ⊥\), in context \(x\), for all \(m ≠ n\). Its
+classifying topos is the topos \(𝒟\) of sets with an endomap (discrete
+dynamical systems). It has exactly two points up to isomorphism, and one
+of them is already sufficient. It is two-valued, but not Boolean.''}
+
+\hinthead
+
+\hint{B1}{For (ii), full and faithful means that a unit is an isomorphism. Global
+elements of a coproduct of copies of 1 are decompositions of 1
+(\xref{it-VIII-15.7}{Theorem 15.7}).}
+\hint{B2}{For (a), use induction on \(n\). Write the first basis vector as
+\(u + v\) with \(u ∈ M\) and \(v ∈ N\), and look at its first
+coordinate. Do not decide more than locality allows.}
+\hint{B3}{\(𝒟\) is a presheaf topos on a category with one object. Write down what
+``filtering'' means there. For the points, first show that \(s\) is
+injective.}

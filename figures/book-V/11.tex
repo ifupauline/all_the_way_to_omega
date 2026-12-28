@@ -1,0 +1,40 @@
+% Section V.11
+\newcommand{\figVelevenIdea}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.35 and 1.15); \node[above] at (0,1.2) {$U(\mathbb{Z})$};
+\node[hot,label=above:$1$] (u) at (.2,.1) {}; \node[pt] at (-.55,.55) {}; \node[pt] at (-.75,-.2) {}; \node[pt] at (-.15,-.75) {}; \node[pt] at (.7,-.6) {};
+\foreach \y/\l/\n in {1.12/G/a,-1.12/G'/b} {\draw[blob] (5.4,\y) ellipse (1.2 and .72); \node[right] at (6.7,\y) {$U(\l)$};}
+\node[pt,label=right:$x$] (a1) at (5.1,1.4) {}; \node[pt,label=right:$y$] (a2) at (5.3,.8) {}; \node[pt,label=right:$z$] (b1) at (5.2,-1.12) {};
+\draw[go] (u) to[bend left=14] node[above,sloped,text=black,pos=.55] {$n\mapsto x^n$} (a1);
+\draw[go] (u) to[bend right=6] node[below,sloped,text=black,pos=.6] {$n\mapsto y^n$} (a2);
+\draw[go] (u) to[bend right=12] node[below,sloped,text=black,pos=.55] {$n\mapsto z^n$} (b1);
+\end{tikzpicture}}{\lab{One element reaches all others.} Each element of each group is the image of $1 \in \mathbb{Z}$ under exactly one homomorphism. This makes $(\mathbb{Z}, 1)$ universal.}}
+\newcommand{\figVelevenSubset}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}\clip (0,0) ellipse (1.5 and 1.1); \fill[bg] (-1.6,-1.2) rectangle (1.6,1.2); \fill[ac!14] (-1.6,.05) rectangle (1.6,1.3); \draw[ac!60,line width=.6pt] (-1.6,.05) -- (1.6,.05);\end{scope}
+\draw[gr!60,line width=.6pt] (0,0) ellipse (1.5 and 1.1);
+\draw[blob] (4.8,0) ellipse (1.15 and 1); \draw[ac!60,line width=.6pt,fill=ac!14] (4.35,.4) circle (.26);
+\node[above] at (0,1.15) {$B$}; \node[above] at (4.8,1.15) {$2$}; \node at (-.85,.42) {$x$}; \node[right] at (4.62,.4) {\small true}; \node[right] at (4.62,-.4) {\small false};
+\node[hot] (t) at (4.35,.4) {}; \node[pt] (f) at (4.35,-.4) {};
+\node[hot] (a) at (0,.75) {}; \node[hot] (b) at (.55,.4) {}; \node[pt] (c) at (.5,-.35) {}; \node[pt] (d) at (-.2,-.7) {};
+\draw[go] (a) to[bend left=8] (t); \draw[go] (b) -- (t); \draw[act,dashed] (c) -- (f); \draw[act,dashed] (d) to[bend right=8] (f);
+\node at (2.6,1.15) {$\bar x$};
+\end{tikzpicture}}{\lab{Every subset comes from one.} The shaded subset $u = \{\mathrm{true}\}$ of $2$ is pulled back along $\bar x$ to the shaded subset $x$ of $B$. Another subset needs another map.}}
+\newcommand{\figVelevenEmbedding}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob,rounded corners=12pt] (-1.2,-1.05) rectangle (2.7,1.25); \draw[blob,rounded corners=12pt] (5.3,-1.45) rectangle (12.1,1.65);
+\draw[thinline,fill=white,rounded corners=12pt] (5.6,-1.05) rectangle (9.5,1.25);
+\node[above] at (.75,1.25) {$\mathcal{A}$}; \node[above] at (8.7,1.65) {$[\mathcal{A}^{\mathrm{op}},\mathbf{Set}]$};
+\node (A) at (-.4,0) {$A$}; \node (B) at (1.9,0) {$A'$}; \draw[go] (A) to[bend left=24] node[above,text=black] {$f$} (B); \draw[go] (A) to[bend right=24] node[below,text=black] {$g$} (B);
+\node (HA) at (6.4,0) {$H_A$}; \node (HB) at (8.7,0) {$H_{A'}$}; \draw[go] (HA) to[bend left=24] node[above,text=black] {$H_f$} (HB); \draw[go] (HA) to[bend right=24] node[below,text=black] {$H_g$} (HB);
+\draw[act] (2.85,.1) -- node[above,text=black] {$H_\bullet$} (5.45,.1);
+\node (X) at (10.3,.7) {$X$}; \node (Y) at (11.3,-.6) {$Y$};
+\draw[thinline,->] (9,.18) -- (X); \draw[thinline,->] (X) -- (Y); 
+\end{tikzpicture}}{\lab{A faithful copy.} Between $H_A$ and $H_{A'}$ there are as many maps as between $A$ and $A'$: none is lost and none is new. The other presheaves, such as $X$ and $Y$, lie outside the copy.}}
+\newcommand{\figVelevenTwoMaps}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.4em,row sep=.4em]
+\mathcal{A}(A, A) \arrow[r, "\alpha_A"] \& \mathcal{A}(A, A') \\ 1_A \arrow[r, mapsto] \& f
+\end{tikzcd}\hspace{3em}\begin{tikzcd}[ampersand replacement=\&,column sep=3.4em,row sep=.4em]
+\mathcal{A}(A', A') \arrow[r, "\beta_{A'}"] \& \mathcal{A}(A', A) \\ 1_{A'} \arrow[r, mapsto] \& g
+\end{tikzcd}}}
+\newcommand{\figVelevenAdjoint}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.6em]
+A \arrow[r, "\eta_A"] \arrow[dr, "x"'] \& G(F(A)) \arrow[d, dashed, "G(\bar x)"] \\ \& G(B)
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.6em]
+F(A) \arrow[d, dashed, "\exists!\;\bar x"] \\ B
+\end{tikzcd}}}

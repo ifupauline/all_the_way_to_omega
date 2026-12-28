@@ -1,0 +1,254 @@
+\gdef\seclabel{Core}\sectionpage{14}{Interactions between functors and limits}{after Leinster, section 5.3\par\lab{You need} \xref{sec-V-12}{Sections 12} (limits) and \xref{sec-V-13}{13}
+(colimits); \xref{sec-V-4}{section 4} (free and discrete constructions)
+for the examples}
+
+\head{The question}
+
+Suppose that we know a limit in \(𝒜\), and that \(F\;{:}\;𝒜 → ℬ\) is a
+functor. Is the image of the limit still a limit? And can a limit that
+we found in \(ℬ\) be brought back to \(𝒜\)?
+
+\head{The idea}
+
+``\(F\) preserves limits'' means that you can compute a limit before or
+after applying \(F\) and get the same answer.
+
+\figVfourteenTwoRoads
+
+``\(F\) creates limits'' says more: to find a limit in \(𝒜\), compute it
+in \(ℬ\), and there is exactly one way to lift it. This is why products
+and equalisers of groups are built on those of the underlying sets:
+\(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) creates them.
+
+Colimits are a different story. Forgetful functors on algebras do not
+preserve them in general, because sums and quotients of algebras must
+add new elements (words) or identify old ones.
+
+\head{Preserving and reflecting}
+
+Let \(F\;{:}\;𝒜 → ℬ\) be a functor and \(\mathbf{I}\) a small category.
+
+\nexttarget{it-\bookid-14.1}\statement{Definition 14.1}{Preserving and reflecting limits}{Leinster 5.3.1}{\(F\) \emph{preserves limits of shape} \(\mathbf{I}\) if, for every
+diagram \(D\;{:}\;\mathbf{I} → 𝒜\) and every limit cone \((L, p)\) on
+\(D\), the cone \((F(L), (F(p_{I})))\) is a limit cone on \(F ∘ D\).
+\(F\) \emph{preserves limits} if it preserves limits of every small
+shape.
+
+\(F\) \emph{reflects limits} if, whenever a cone on \(D\) is sent by
+\(F\) to a limit cone on \(F ∘ D\), it is already a limit cone on \(D\).
+The same words are used for colimits.}
+
+\head{Creating}
+
+\nexttarget{it-\bookid-14.2}\statement{Definition 14.2}{Creating limits}{Leinster 5.3.5}{\(F\) \emph{creates limits of shape} \(\mathbf{I}\) if, for every
+diagram \(D\;{:}\;\mathbf{I} → 𝒜\) and every limit cone \((M, q)\) on
+\(F ∘ D\), there is exactly one cone \((L, p)\) on \(D\) with
+\(F(L) = M\) and \(F(p_{I}) = q_{I}\) for all \(I\), and this cone is a
+limit cone on \(D\).}
+
+\figVfourteenThreeWords
+
+This is the strict notion that Leinster uses; most of the literature
+asks for ``isomorphic to'' instead of ``equal to'' (Leinster 5.3.7).
+\xref{it-V-14.4}{Lemma 14.4} below says that creation implies
+preservation, when \(ℬ\) has the limits in question.
+
+\head{Forgetful functors}
+
+\nexttarget{it-\bookid-14.3}\statement{Proposition 14.3}{Forgetful functors and limits}{Leinster 5.3.2--5.3.4}{(a) The forgetful functor \(U\;{:}\;\mathbf{Top} → \mathbf{Set}\)
+preserves all limits and all colimits.
+
+(b) The forgetful functors from \(\mathbf{Grp}\), \(\mathbf{Ring}\) and
+\(\mathbf{Vect}_{k}\) to \(\mathbf{Set}\) create all limits. They do not
+preserve sums.}
+
+For (a): \(U\) has a left adjoint (discrete spaces) and a right adjoint
+(indiscrete spaces) (\xref{sec-V-4}{section 4},
+\xref{ex-V-4.8}{exercise 4.8}), and \xref{sec-V-17}{section 17} shows
+that this is enough.
+
+For (b), the walkthrough proves that
+\(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) creates products, and
+\xref{ex-V-14.11}{exercise 14.11} that it creates equalisers. For other
+limits, and for \(\mathbf{Ring}\) and \(\mathbf{Vect}_{k}\), we only
+sketch the argument (the remark after the walkthrough);
+\xref{sec-V-21}{section 21} gives the general reason
+(\xref{it-V-21.11}{Proposition 21.11}).
+
+\head{Proof, step by step: $U\;{:}\;\mathbf{Grp} → \mathbf{Set}$ creates products (Proposition 14.3)}
+
+Let \((G_{i})\) be a family of groups, and suppose that a set \(P\) with
+maps \(p_{i}\;{:}\;P → U(G_{i})\) is a product of the underlying sets.
+
+\begin{steps}
+\step{An element of \(P\) is known by its components.}{The maps \(1 → P\) with values \(x\) and \(y\) have the same composite
+with every \(p_{i}\), so they are equal by the uniqueness in the product
+property.}{The \(p_{i}\) are \emph{jointly injective}: if \(p_{i}(x) = p_{i}(y)\)
+for every \(i\), then \(x = y\).}
+\step{There is at most one group structure.}{An element of \(P\) is determined by its images under all the \(p_{i}\).}{A group structure on \(P\) making every \(p_{i}\) a homomorphism must
+satisfy \(p_{i}(xy) = p_{i}(x)p_{i}(y)\) for all \(i\). By step 1 this
+determines \(xy\), so there is at most one such structure.}
+\step{There is one.}{Such an element exists by the product property of \(P\), and each group
+law (associativity, identity, inverses) holds because it holds in every
+component, and the components determine the element.}{Defining \(xy\) as the unique element with
+\(p_{i}(xy) = p_{i}(x)p_{i}(y)\) for all \(i\) does give a group. So
+there is exactly one cone in \(\mathbf{Grp}\) over the product cone of
+sets.}
+\step{This cone is a product in}{}{\(\mathbf{Grp}\). For homomorphisms \(f_{i}\;{:}\;A → G_{i}\), let
+\(\bar{f}\) be the unique function that the product of sets gives:
+
+\figVfourteenLift
+
+The unique function \(\bar{f}\;{:}\;U(A) → P\) with
+\(p_{i} ∘ \bar{f} = f_{i}\) is a homomorphism, because
+
+\display{p_i(\bar f(ab)) = f_i(ab) = f_i(a)f_i(b) = p_i(\bar f(a)\,\bar f(b))}
+
+for every \(i\), and the \(p_{i}\) are jointly injective. ∎}
+\end{steps}
+
+The same argument works for equalisers, and indeed for any limit, since
+the projections of a limit in \(\mathbf{Set}\) are jointly injective and
+compatible families are closed under componentwise multiplication
+(\xref{it-V-12.5}{Proposition 12.5}).
+
+\head{Creation implies preservation}
+
+\nexttarget{it-\bookid-14.4}\statement{Lemma 14.4}{Creation implies preservation}{}{If \(ℬ\) has limits of shape \(\mathbf{I}\) and \(F\) creates them, then
+\(𝒜\) has limits of shape \(\mathbf{I}\) and \(F\) preserves them
+(Leinster 5.3.6).}
+
+\emph{Proof.} Let \(D\;{:}\;\mathbf{I} → 𝒜\). Since \(ℬ\) has limits of
+shape \(\mathbf{I}\), \(F ∘ D\) has a limit cone \((M, q)\). By
+creation, there is a cone \((L, p)\) on \(D\) with \(F(L) = M\) and
+\(F(p_{I}) = q_{I}\), and it is a limit cone: so \(𝒜\) has limits of
+shape \(\mathbf{I}\).
+
+If \((L^{\prime}, p^{\prime})\) is any limit cone on \(D\), there is an
+isomorphism \(h\;{:}\;L^{\prime} → L\) with
+\(p_{I} ∘ h = p_{I}^{\prime}\) (\xref{ex-V-12.9}{exercise 12.9}). Then
+\(F(h)\) is an isomorphism with \(q_{I} ∘ F(h) = F(p_{I}^{\prime})\),
+and a cone isomorphic to a limit cone is a limit cone. So \(F\)
+preserves limits of shape \(\mathbf{I}\). ∎
+
+\head{Example: spaces and groups}
+
+\(U\;{:}\;\mathbf{Top} → \mathbf{Set}\) preserves products but does not
+create them. The product topology on \(X × Y\) makes the projections
+continuous, but so does the discrete topology, and for \(X = Y = ℝ\) the
+discrete one does not give a product in \(\mathbf{Top}\) (the identity
+\(ℝ × ℝ → ℝ × ℝ\), from the product topology to the discrete one, is not
+continuous).
+
+\figVfourteenTop
+
+Creation fails because there are many lifts of the product of sets, and
+only one of them is the limit (\xref{ex-V-14.4}{exercise 14.4}).
+
+In the other direction, \(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) does not
+preserve sums: the sum \(ℤ + ℤ\) in \(\mathbf{Grp}\) is the free group
+on two generators, which is not a disjoint union of two copies of \(ℤ\)
+(\xref{ex-V-14.2}{exercise 14.2}).
+
+\begin{mistakes}
+\mistake{Checking only that \(F(L)\) is isomorphic to some limit of \(F ∘ D\).}{The \emph{image of the limit cone}, with the maps \(F(p_{I})\), must be
+a limit cone.}
+\mistake{Confusing ``creates'' and ``preserves''.}{When the target has the limits, creation is stronger
+(\xref{it-V-14.4}{Lemma 14.4}); \(U\;{:}\;\mathbf{Top} → \mathbf{Set}\)
+preserves limits but does not create them
+(\xref{ex-V-14.4}{exercise 14.4}).}
+\mistake{Assuming forgetful functors preserve colimits because they preserve
+limits.}{\(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) preserves all limits but not
+sums (\xref{ex-V-14.2}{exercise 14.2}); \xref{sec-V-17}{section 17}
+explains that \(U\) is a right adjoint, and right adjoints preserve
+limits but need not preserve colimits.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+A functor that preserves finite limits is called \emph{left exact}.
+\xref{sec-V-19}{Section 19} shows that in \(\mathbf{Set}\), colimits
+over filtered categories commute with finite limits, so taking such a
+colimit is left exact; \xref{sec-V-21}{section 21} meets left exact
+comonads.
+
+In Book VIII, the maps between toposes, the \emph{geometric morphisms},
+are adjunctions whose left adjoint, the \emph{inverse image} functor, is
+left exact; for a continuous map of spaces, it pulls sheaves back.
+
+Creation returns in \xref{sec-V-21}{section 21} too: the forgetful
+functor from the algebras of a monad creates limits, which is the common
+reason behind \xref{it-V-14.3}{Proposition 14.3} (b).
+
+\takeaway{Forgetful functors from algebras create limits, so limits of algebras
+are built on underlying sets; in general they do not preserve colimits.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-14.5}{14.5},
+\xref{ex-\bookid-14.7}{14.7}, \xref{ex-\bookid-14.9}{14.9},
+\xref{ex-\bookid-14.11}{14.11}, \xref{ex-\bookid-14.13}{14.13}.
+
+\exercise{14.1}{}{}{Show that \(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) preserves binary
+products.}
+\exercise{14.2}{◆}{}{Show that \(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) does not preserve
+binary sums.}
+\exercise{14.3}{}{}{Show that \(U\;{:}\;\mathbf{Top} → \mathbf{Set}\) preserves binary
+products.}
+\exercise{14.4}{◆}{}{Show that \(U\;{:}\;\mathbf{Top} → \mathbf{Set}\) does not create binary
+products.}
+\exercise{14.5}{◆}{}{Show that a functor that preserves pullbacks preserves monics.}
+\exercise{14.6}{}{}{Show that the inclusion \(\mathbf{Ab} → \mathbf{Grp}\) preserves binary
+products.}
+\exercise{14.7}{}{}{Show that the inclusion \(\mathbf{Ab} → \mathbf{Grp}\) does not preserve
+binary sums.}
+\exercise{14.8}{}{cf. Leinster, 5.3}{Show that \(H^{A} = 𝒜(A, {−})\) sends binary products in \(𝒜\) to
+products of sets: \(𝒜(A, X × Y) ≅ 𝒜(A, X) × 𝒜(A, Y)\).}
+\exercise{14.9}{}{}{Show that the constant functor \(\mathbf{Set} → \mathbf{Set}\) with
+value 1 preserves binary products but not initial objects.}
+\exercise{14.10}{}{}{Show that \(U\;{:}\;\mathbf{Vect}_{k} → \mathbf{Set}\) preserves binary
+products but not binary sums.}
+\exercise{14.11}{◆}{cf. Leinster, 5.3}{Show that \(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) creates equalisers,
+and deduce from \xref{it-V-14.4}{Lemma 14.4} that \(\mathbf{Grp}\) has
+all limits.}
+\exercise{14.12}{}{}{Show that a functor that preserves limits preserves terminal objects.}
+\exercise{14.13}{◆}{}{Show that the functor
+\(𝒫\;{:}\;\mathbf{Set}^{\mathrm{op}} → \mathbf{Set}\) (inverse images)
+sends sums in \(\mathbf{Set}\) to products: \(𝒫(A + B) ≅ 𝒫(A) × 𝒫(B)\).}
+\exercise{14.14}{◆}{}{Show that an equivalence of categories preserves binary products.}
+\exercise{14.15}{★}{}{Show that a full and faithful functor reflects limits.}
+
+\hinthead
+
+\hint{14.2}{Is every element of the free group on \(\{a, b\}\) in the image of one
+of the two inclusions?}
+\hint{14.4}{Find two topologies on \(ℝ × ℝ\) that make both projections continuous.}
+\hint{14.5}{Use \xref{it-V-12.9}{Lemma 12.9}.}
+\hint{14.11}{The equaliser of two homomorphisms is a subgroup. Then combine with the
+walkthrough, \xref{it-V-12.7}{Theorem 12.7} and the fact that
+\(\mathbf{Set}\) has all limits.}
+\hint{14.13}{\(𝒫 ≅ \mathbf{Set}({−}, 2)\) (\xref{it-V-7.6}{Proposition 7.6}).}
+\hint{14.14}{Every object of the target is isomorphic to some \(F(A)\)
+(\xref{it-V-3.7}{Proposition 3.7}); use fullness to lift a cone, and
+faithfulness for uniqueness.}
+\hint{14.15}{Apply \(F\) to a cone on \(D\), factor in \(ℬ\), and lift the
+factorisation with fullness.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  A category with products and equalisers has all limits
+  (\xref{it-V-12.7}{Theorem 12.7}).
+\item
+  A map is monic if and only if the square with sides 1, 1, \(m\), \(m\)
+  is a pullback (\xref{it-V-12.9}{Lemma 12.9}).
+\item
+  The coequaliser of two functions is the quotient by the equivalence
+  relation they generate (\xref{it-V-13.6}{Proposition 13.6}).
+\item
+  \(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) creates products
+  (\xref{it-V-14.3}{Proposition 14.3}), and creation implies
+  preservation (\xref{it-V-14.4}{Lemma 14.4}).
+\end{enumerate}}

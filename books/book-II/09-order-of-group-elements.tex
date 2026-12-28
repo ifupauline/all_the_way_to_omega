@@ -1,0 +1,208 @@
+\gdef\seclabel{Core}\sectionpage{9}{Order of group elements}{after Pinter, chapter 10\par\lab{You need} \xref{sec-II-3}{Section 3} (cancellation, notation \(a^{n}\)) and
+\xref{sec-I-14}{Book I, sections 14} (division with remainder) and
+\xref{sec-I-15}{15} (greatest common divisors)}
+
+\head{The question}
+
+Multiply an element by itself again and again. Do you come back to
+\(e\), and after how many steps?
+
+\head{The idea}
+
+The order of an element measures how long it takes to come back to
+\(e\).
+
+\figIInineClock
+
+In additive notation, powers become multiples: in \(ℤ_{6}\) the element
+2 has order 3, since \(2 + 2 + 2 = 0\). In \(ℤ\) every non-zero element
+has infinite order.
+
+\head{Powers}
+
+Throughout, \(G\) is a group and \(a ∈ G\).
+
+\nexttarget{it-\bookid-9.1}\statement{Definition 9.1}{Powers}{}{\(a^{0} = e\); for \(n ≥ 1\), \(a^{n} = aa\cdots a\) (\(n\) factors) and
+\(a^{-n} = (a^{-1})^{n}\). In additive notation, the powers are the
+multiples $na$.}
+
+\nexttarget{it-\bookid-9.2}\statement{Theorem 9.2}{Laws of exponents}{Pinter, ch. 10, Theorem 1}{For all integers \(m\) and \(n\):
+
+\nopagebreak
+
+\display{a^m a^n = a^{m+n} \qquad (a^m)^n = a^{mn} \qquad a^{-n} = (a^{-1})^n = (a^n)^{-1}}}
+
+For \(m\), \(n ≥ 1\) the first two laws come from counting factors, and
+\((a^{n})^{-1} = a^{-1}\cdots a^{-1}\) by \xref{it-II-3.3}{Theorem 3.3}.
+The other cases are routine checks with the definition, which we omit
+(they are Pinter's exercise set A of chapter 10).
+
+\head{The order of an element}
+
+\nexttarget{it-\bookid-9.3}\statement{Definition 9.3}{Order of an element}{}{The \emph{order} \(\operatorname{ord}(a)\) is the least \(n ≥ 1\) with
+\(a^{n} = e\), or \(∞\) if there is no such \(n\).}
+
+\nexttarget{it-\bookid-9.4}\statement{Theorem 9.4}{}{Pinter, ch. 10, Theorem 3}{If \(\operatorname{ord}(a) = n\), then the powers \(e\), \(a\),
+\(a^{2}\), \(\ldots\), \(a^{n-1}\) are all different, and every power of
+\(a\) is one of them.
+
+\display{\text{ord}(a) = n \Rightarrow e, a, a^2, \ldots, a^{n-1} \text{ are distinct and every power of } a \text{ is one of them}}}
+
+\nexttarget{it-\bookid-9.5}\statement{Theorem 9.5}{}{Pinter, ch. 10, Theorem 4}{If \(\operatorname{ord}(a) = ∞\), then \(a^{r} ≠ a^{s}\) for all
+integers \(r ≠ s\).
+
+\display{\text{ord}(a) = \infty \Rightarrow a^r \neq a^s \text{ for all } r \neq s}}
+
+\nexttarget{it-\bookid-9.6}\statement{Theorem 9.6}{}{Pinter, ch. 10, Theorem 5}{If \(\operatorname{ord}(a) = n\), then for every integer \(t\),
+\(a^{t} = e\) if and only if \(n \mid t\).
+
+\display{a^t = e \iff n \mid t}}
+
+\head{Why these three theorems hold}
+
+The main tool is the division theorem
+(\xref{it-I-14.3}{Book I, Theorem 14.3}; it is Pinter's Theorem 2 of
+chapter 10): write \(t = nq + r\) with \(0 ≤ r < n\), so
+\(a^{t} = (a^{n})^{q}\,a^{r} = a^{r}\).
+
+\begin{itemize}
+\tightlist
+\item
+  For \xref{it-II-9.4}{Theorem 9.4} this shows that every power is one
+  of \(e\), \(\ldots\), \(a^{n-1}\); and these are all different, since
+  \(a^{i} = a^{j}\) with \(0 ≤ i < j < n\) would give \(a^{j−i} = e\)
+  with \(0 < j − i < n\), against the minimality of \(n\).
+\item
+  For \xref{it-II-9.6}{Theorem 9.6}, minimality of \(n\) forces
+  \(r = 0\) whenever \(a^{t} = e\) (\xref{ex-II-9.7}{exercise 9.7}).
+\item
+  For \xref{it-II-9.5}{Theorem 9.5}: if \(a^{r} = a^{s}\) with
+  \(r > s\), then \(a^{r−s} = e\) with \(r − s ≥ 1\), which is
+  impossible.
+\end{itemize}
+
+Useful facts: \(\operatorname{ord}(a^{-1}) = \operatorname{ord}(a)\);
+conjugates have the same order,
+\(\operatorname{ord}(xax^{-1}) = \operatorname{ord}(a)\); and so
+\(\operatorname{ord}(ab) = \operatorname{ord}(ba)\), since
+\(ba = a^{-1}(ab)a\) (\xref{ex-II-9.3}{exercises 9.3} to 9.5).
+
+\head{The order of a power}
+
+\nexttarget{it-\bookid-9.7}\statement{Theorem 9.7}{Order of a power}{}{If \(\operatorname{ord}(a) = n\) and \(k ∈ ℤ\), then
+
+\display{\operatorname{ord}(a^k) = \frac{n}{\gcd(n, k)}}}
+
+\figIInineJump
+
+\head{Proof, step by step: the order of a power (Theorem 9.7)}
+
+\begin{steps}
+\step{From powers to divisibility.}{\xref{it-II-9.6}{Theorem 9.6}, applied to the exponent \(kt\).}{Let \(d = \operatorname{gcd}(n, k)\). For \(t ≥ 1\),
+\((a^{k})^{t} = a^{kt}\), and \(a^{kt} = e ⟺ n \mid kt\).}
+\step{Divide by the common part.}{\(kt = nq\) exactly when \((k/d)t = (n/d)q\).}{Divide by \(d\): \(n \mid kt ⟺ (n/d) \mid (k/d)t\).}
+\step{What is left has no common factor.}{\xref{it-I-15.5}{Book I, Lemma 15.5}: if \(x \mid yz\) and
+\(\operatorname{gcd}(x, y) = 1\), then \(x \mid z\).}{\(n/d\) and \(k/d\) are coprime: a common divisor \(c > 1\) would make
+\(cd\) a common divisor of \(n\) and \(k\) larger than \(d\). So
+\((n/d) \mid (k/d)t ⟺ (n/d) \mid t\).}
+\step{Read off the least exponent.}{This is the definition of the order.}{So the exponents \(t ≥ 1\) with \((a^{k})^{t} = e\) are exactly the
+positive multiples of \(n/d\), and the least one is \(n/d\). ∎}
+\end{steps}
+
+\head{Orders in direct products}
+
+\nexttarget{it-\bookid-9.8}\statement{Theorem 9.8}{Orders in direct products}{}{If \(a ∈ G\) and \(b ∈ H\) have finite orders, then in \(G × H\),
+\(\operatorname{ord}(a, b) = \operatorname{lcm}(\operatorname{ord}(a), \operatorname{ord}(b))\).}
+
+\figIInineLcm
+
+\emph{Proof.} \((a, b)^{t} = (a^{t}, b^{t})\), and this is \((e, e)\)
+exactly when \(\operatorname{ord}(a) \mid t\) and
+\(\operatorname{ord}(b) \mid t\) (\xref{it-II-9.6}{Theorem 9.6}), that
+is, when \(t\) is a common multiple of the two orders. The least
+positive one is the lcm. ∎
+
+\head{Example: orders in the square}
+
+In \(D_{4}\), \(e\) has order 1; \(r\) and \(r^{3}\) have order 4;
+\(r^{2}\) has order 2; each of the four reflections has order 2.
+
+Notice that \(s\), \(rs\) and \(r^{2}s\) all have order 2, while the
+product \(s(rs) = r^{3}\) has order 4 and the product
+\(s(r^{2}s) = r^{2}\) has order 2. The order of a product is not
+determined by the orders of the factors.
+
+\begin{mistakes}
+\mistake{Believing
+\(\operatorname{ord}(ab) = \operatorname{ord}(a)\,\operatorname{ord}(b)\).}{In \(D_{4}\), \(s\) and \(r^{2}s\) have order 2, and
+\(s(r^{2}s) = r^{2}\) has order 2, not 4. For commuting elements with
+coprime orders \(m\) and \(n\), \(\operatorname{ord}(ab) = mn\)
+(\xref{ex-II-9.12}{exercise 9.12}); in general there is no formula.}
+\mistake{Confusing the order of an element with the order of the group.}{\(\operatorname{ord}(a) = | ⟨a⟩|\) (\xref{it-II-10.2}{Theorem 10.2}),
+and when \(G\) is finite it divides \(| G|\) by Lagrange's theorem
+(\xref{sec-II-12}{section 12}); in general the two numbers differ.}
+\mistake{Forgetting the word ``least''.}{\(a^{8} = e\) does not mean \(\operatorname{ord}(a) = 8\). It means that
+\(\operatorname{ord}(a)\) divides 8 (\xref{it-II-9.6}{Theorem 9.6}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Choosing an element \(a\) of \(G\) is the same as choosing a
+homomorphism \(ℤ → G\), namely \(n ↦ a^{n}\)
+(\xref{sec-II-13}{section 13}). The order of a describes the elements
+this map sends to \(e\): all multiples of \(\operatorname{ord}(a)\), or
+only 0 if the order is infinite.
+
+In category theory, this says that \(ℤ\) \emph{represents} the functor
+taking a group to its set of elements
+(\xref{sec-V-9}{Book V, section 9}): elements are maps out of a free
+object.
+
+\takeaway{If \(\operatorname{ord}(a)\) is finite, \(a^{t} = e\) exactly when
+\(\operatorname{ord}(a)\) divides \(t\); the division theorem proves it.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-9.6}{9.6},
+\xref{ex-\bookid-9.8}{9.8}, \xref{ex-\bookid-9.12}{9.12},
+\xref{ex-\bookid-9.13}{9.13}, \xref{ex-\bookid-9.14}{9.14}.
+
+\exercise{9.1}{}{cf. Pinter, ch. 10}{Find the order of every element of \(ℤ_{12}\).}
+\exercise{9.2}{}{}{In the group of the maps \(x ↦ ax + b\) with \(a ≠ 0\), under
+composition (\xref{ex-II-6.7}{exercise 6.7}), let \(f(x) = {−}x\) and
+\(g(x) = 1 − x\). Find the orders of \(f\), of \(g\) and of \(f ∘ g\).
+Which orders are possible for an element of this group?}
+\exercise{9.3}{}{cf. Pinter, ch. 10}{Prove that \(\operatorname{ord}(a^{-1}) = \operatorname{ord}(a)\).}
+\exercise{9.4}{◆}{cf. Pinter, ch. 10}{Prove that \(\operatorname{ord}(xax^{-1}) = \operatorname{ord}(a)\).}
+\exercise{9.5}{}{cf. Pinter, ch. 10}{Deduce that \(\operatorname{ord}(ab) = \operatorname{ord}(ba)\).}
+\exercise{9.6}{}{cf. Pinter, ch. 10}{If \(\operatorname{ord}(a) = 12\), find the orders of \(a^{2}\),
+\(a^{3}\), \(a^{5}\) and \(a^{8}\).}
+\exercise{9.7}{◆}{}{Prove \xref{it-II-9.6}{Theorem 9.6}: if \(\operatorname{ord}(a) = n\)
+and \(a^{k} = e\), then \(n\) divides \(k\) (and conversely).}
+\exercise{9.8}{◆}{}{Prove that every element of a finite group has finite order.}
+\exercise{9.9}{}{}{Find an element of infinite order in \(ℝ^{*}\) and an element of order 4
+in the non-zero complex numbers.}
+\exercise{9.10}{}{}{Find two elements of order 2 in \(D_{4}\) whose product has order 4.}
+\exercise{9.11}{}{}{Find the order of every element of \(ℤ_{2} × ℤ_{4}\).}
+\exercise{9.12}{◆}{cf. Pinter, ch. 10}{If \(ab = ba\), \(\operatorname{ord}(a) = m\),
+\(\operatorname{ord}(b) = n\) and \(\operatorname{gcd}(m, n) = 1\),
+prove that \(\operatorname{ord}(ab) = mn\).}
+\exercise{9.13}{}{cf. Pinter, ch. 10}{Prove that if \(\operatorname{ord}(a) = n\), then \(a^{k}\) generates
+\(⟨a⟩\) exactly when \(\operatorname{gcd}(n, k) = 1\).}
+\exercise{9.14}{◆}{}{In an abelian group, prove that the elements of finite order form a
+subgroup.}
+\exercise{9.15}{★}{cf. Pinter, ch. 4}{Prove that, up to isomorphism, there are exactly two groups with 4
+elements.}
+
+\hinthead
+
+\hint{9.4}{\((xax^{-1})^{n} = xa^{n}x^{-1}\).}
+\hint{9.7}{Divide \(k\) by \(n\).}
+\hint{9.8}{The powers of a cannot all be different.}
+\hint{9.12}{\((ab)^{t} = a^{t}b^{t}\). If this is \(e\), then \(a^{t} = b^{-t}\)
+lies in \(⟨a⟩ ∩ ⟨b⟩\); what are the possible orders of such an element?}
+\hint{9.14}{\((ab)^{mn} = (a^{m})^{n}(b^{n})^{m}\) in an abelian group.}
+\hint{9.15}{If some element has order 4, the group is cyclic. Show that no element
+can have order 3 (place the product $ab$ in the table). If all
+non-identity elements have order 2, the group is abelian and its table
+is forced.}

@@ -1,0 +1,51 @@
+% Section VII.9
+\providecommand{\VIIpb}{\tikz[baseline=0pt]{\draw[-,gr,line width=.6pt] (0,0) -- (.17,0) -- (.17,.17);}}
+\tikzcdset{VIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIInineMiddle}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,cp/.style={font=\small,align=center,text=black,anchor=north}]
+\draw[thinline] (0,0) -- (0,2); \node[hot] at (0,2) {}; \node[pt] at (0,0) {};
+\node[right,align=left] at (.1,2) {true}; \node[right] at (.1,0) {false}; \node[left] at (-.1,2) {$\pi$}; \node[left] at (-.1,0) {${\sim}\pi$};
+\node[cp] at (0,-.45) {\vphantom{$^{\to}_2$}\textbf{Set}\\$\pi \vee {\sim}\pi$ is true};
+\begin{scope}[shift={(4.7,0)}]
+\draw[thinline] (0,0) -- (-1,1) -- (0,2) -- (1,1) -- cycle;
+\node[hot] at (0,2) {}; \node[pt] at (0,0) {}; \node[pt,fill=bl] at (-1,1) {}; \node[pt,fill=bl] at (1,1) {};
+\node[above] at (0,2.05) {(true, true)}; \node[right] at (.12,-.05) {(false, false)}; \node[left,align=right] at (-1.1,1) {$\pi$}; \node[right] at (1.1,1) {${\sim}\pi$};
+\node[cp] at (0,-.45) {\vphantom{$^{\to}_2$}\textbf{Set}$^2$\\$\pi \vee {\sim}\pi$ is true};
+\end{scope}
+\begin{scope}[shift={(9.4,0)}]
+\draw[thinline] (0,0) -- (0,2); \node[hot] at (0,2) {}; \node[pt,fill=bl] at (0,1) {}; \node[pt] at (0,0) {};
+\node[right] at (.1,2) {true}; \node[right] at (.1,1) {the middle value}; \node[right] at (.1,0) {false}; \node[left] at (-.1,1) {$\pi$}; \node[left] at (-.1,0) {${\sim}\pi$};
+\node[cp] at (0,-.45) {\vphantom{$^{\to}_2$}\textbf{Set}$^{\to}$\\$\pi \vee {\sim}\pi$ is only $\pi$};
+\end{scope}
+\end{tikzpicture}}{\lab{Excluded middle in three toposes.} The points are the truth values, larger ones higher up. The value of $\pi \vee {\sim}\pi$ is the lowest point above both. In $\mathbf{Set}^{\to}$ it stays in the middle: true later, but not true now.}}
+
+\newcommand{\figVIInineTables}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,of/.style={circle,draw=gr!70,fill=white,line width=.6pt,inner sep=1.7pt}]
+\draw[blob,rounded corners=8pt] (-.45,-.45) rectangle (.45,1.45); \node[hot] at (0,0) {}; \node[of] at (0,1) {}; \node[left] at (-.5,0) {$0$}; \node[left] at (-.5,1) {$1$}; \node at (0,2) {$\neg x$};
+\foreach \s/\t in {3/$x\wedge y$,6.2/$x\Rightarrow y$,9.4/$x\vee y$} {\begin{scope}[shift={(\s,0)}]
+\draw[blob,rounded corners=8pt] (-.45,-.45) rectangle (1.45,1.45); \foreach \x in {0,1} {\foreach \y in {0,1} \node[of] at (\x,\y) {}; \node[below] at (\x,-.5) {$\x$}; \node[left] at (-.5,\x) {$\x$};}
+\node at (.5,2) {\t}; \end{scope}}
+\foreach \x/\y in {4/1, 6.2/0,6.2/1,7.2/1, 9.4/1,10.4/0,10.4/1} \node[hot] at (\x,\y) {};
+\end{tikzpicture}}{\lab{A truth table is a subset.} The filled points are where the answer is $1$; for $\neg$ the two values of $x$ stand one above the other, and in the squares $x$ runs to the right and $y$ upwards. Each truth function is the character of its set of filled points.}}
+
+\newcommand{\figVIInineArrows}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3em,row sep=2.3em]
+1 \arrow[r] \arrow[d, tail, "\mathrm{false}"'] \arrow[dr, phantom, "\VIIpb", pos=.16] \& 1 \arrow[d, "\mathrm{true}"] \\ \Omega \arrow[r, "\neg"'] \& \Omega
+\end{tikzcd}\hspace{3.2em}\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3em,row sep=2.3em]
+1 \arrow[r] \arrow[d, tail, "{\langle \mathrm{true},\, \mathrm{true}\rangle}"'] \arrow[dr, phantom, "\VIIpb", pos=.16] \& 1 \arrow[d, "\mathrm{true}"] \\ \Omega \times \Omega \arrow[r, "\wedge"'] \& \Omega
+\end{tikzcd}\par\vspace{8pt}\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3em,row sep=2.3em]
+{\le} \arrow[r] \arrow[d, tail, "e"'] \arrow[dr, phantom, "\VIIpb", pos=.16] \& 1 \arrow[d, "\mathrm{true}"] \\ \Omega \times \Omega \arrow[r, "\Rightarrow"'] \& \Omega
+\end{tikzcd}\hspace{3.2em}\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3em,row sep=2.3em]
+\Omega + \Omega \arrow[r, two heads] \& I \arrow[r] \arrow[d, tail] \arrow[dr, phantom, "\VIIpb", pos=.16] \& 1 \arrow[d, "\mathrm{true}"] \\ \& \Omega \times \Omega \arrow[r, "\vee"'] \& \Omega
+\end{tikzcd}}{\lab{Four subobjects, four characters.} Each truth arrow is the only arrow that makes its square a pullback. The domain of $e$ is written $\le$, because in $\mathbf{Set}$ it is the set of pairs with $x \le y$; $I$ is the image of $\Omega + \Omega$ in $\Omega \times \Omega$.}}
+
+\newcommand{\figVIIninePaste}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=4.4em,row sep=2.6em]
+0 \arrow[r] \arrow[d, tail] \arrow[dr, phantom, "\VIIpb", pos=.16] \& 1 \arrow[r] \arrow[d, tail, "\mathrm{false}"] \arrow[dr, phantom, "\VIIpb", pos=.2, xshift=3pt] \& 1 \arrow[d, "\mathrm{true}"] \\
+1 \arrow[r, "\mathrm{true}"'] \& \Omega \arrow[r, "\neg"'] \& \Omega
+\end{tikzcd}}}
+
+\newcommand{\figVIInineMtwo}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,fa/.style={circle,fill=bl,inner sep=1.7pt},un/.style={circle,draw=black,fill=white,line width=.8pt,inner sep=1.7pt}]
+\foreach \s/\n in {0/A,3.8/B,7.6/C} {\draw[blob] (\s,.9) ellipse (.95 and 1.4); \node[hot] (a\n) at (\s,1.7) {}; \node[un] (h\n) at (\s,.9) {}; \node[fa] (z\n) at (\s,.1) {}; \node[above] at (\s,2.3) {$\Omega$};}
+\node[left] at (-1.05,1.7) {$\{0,1\}$}; \node[left] at (-1.05,.9) {$\{0\}$}; \node[left] at (-1.05,.1) {$\emptyset$};
+\node[right] at (8.65,1.7) {$\{0,1\}$}; \node[right] at (8.65,.9) {$\{0\}$}; \node[right] at (8.65,.1) {$\emptyset$};
+\foreach \s/\t in {A/B,B/C} {\draw[->,gr,line width=.6pt,shorten <=2pt,shorten >=2pt] (a\s) -- (z\t); \draw[->,gr,line width=.6pt,shorten <=2pt,shorten >=2pt] (z\s) -- (a\t);}
+\draw[go,shorten <=2pt,shorten >=2pt] (hA) -- (zB); \draw[->,gr,line width=.6pt,shorten <=2pt,shorten >=2pt] (hB) -- (zC); \draw[go,shorten <=2pt,shorten >=2pt] (zB) -- (aC);
+\node at (1.9,2.3) {$\neg$}; \node at (5.7,2.3) {$\neg$};
+\end{tikzpicture}}{\lab{Negating twice in $M_2$.} Follow the red arrows from $\{0\}$: the first negation gives $\emptyset$, the second $\{0,1\}$. True and false come back to themselves; $\{0\}$ does not.}}

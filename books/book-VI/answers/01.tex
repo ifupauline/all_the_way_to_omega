@@ -1,0 +1,118 @@
+\answerhead{sec-\bookid-1}{1}{Propositions and induction on formulas}
+
+\answer{1.1}{}{(a) \((((p_{0} → ⊥) ∨ p_{1}) → p_{2})\).
+
+(b) \(((p_{0} → ⊥) → ⊥)\).
+
+(c) \((((p_{0} ∧ p_{1}) → p_{1}) ∧ (p_{1} → (p_{0} ∧ p_{1})))\).}
+\answer{1.2}{}{In full, \(φ = (p_{0} → (p_{1} ∨ (p_{0} → ⊥)))\).
+\(\operatorname{Sub}(φ) = \{p_{0}, p_{1}, ⊥, (p_{0} → ⊥), (p_{1} ∨ (p_{0} → ⊥)), φ\}\).
+The parse tree has root \(→\) with left leaf \(p_{0}\) and right subtree
+\(∨\); the \(∨\) node has left leaf \(p_{1}\) and right subtree \(→\),
+whose leaves are \(p_{0}\) and \(⊥\). The ranks are 1 for \(p_{0} → ⊥\),
+2 for the disjunction, so \(r(φ) = 3\).}
+\answer{1.3}{}{\((p_{0} → )\) begins with ``('', so it would have the form
+\((φ\,□\,ψ)\), with \(φ\) a formula at the start of ``\(p_{0} →\))''.
+Formulas of length more than one begin with ``('', so \(φ = p_{0}\) and
+\(□ = →\); then \(ψ\) would be the empty string, which is not a formula.
+The string \(p_{0} ∧ p_{1}\) has more than one symbol, so it is not an
+atom, and it does not begin with ``('', so it is not a compound formula
+either.}
+\answer{1.4}{}{For an atom all three numbers are 0. If they are equal to \(n\) for
+\(φ\) and to \(m\) for \(ψ\), then \((φ\,□\,ψ)\) has \(n + m + 1\)
+opening brackets, \(n + m + 1\) closing brackets and \(n + m + 1\)
+connectives. By \xref{it-VI-1.4}{Theorem 1.4} they are equal for every
+formula. ∎}
+\answer{1.5}{}{For an atom, \(a = 1\) and \(c = 0\). For \((φ\,□\,ψ)\),
+\(a((φ\,□\,ψ)) = a(φ) + a(ψ) = c(φ) + 1 + c(ψ) + 1 = c((φ\,□\,ψ)) + 1\),
+because \(c((φ\,□\,ψ)) = c(φ) + c(ψ) + 1\). ∎}
+\answer{1.6}{}{At\((p_{i}) = \{p_{i}\}\), At\((⊥) = ∅\), At\(((φ\,□\,ψ)) =\)
+At\((φ) ∪{}\) At\((ψ)\); this defines At by
+\xref{it-VI-1.7}{Theorem 1.7} with \(A\) the set of sets of proposition
+symbols. \(¬p_{0} ∨ (p_{3} → ⊥)\) is \(((p_{0} → ⊥) ∨ (p_{3} → ⊥))\), so
+At \(= \{p_{0}\} ∪ ∅ ∪ \{p_{3}\} ∪ ∅ = \{p_{0}, p_{3}\}\).}
+\answer{1.7}{}{\(φ[p_{1} ∨ ⊥/p_{0}] = ((p_{1} ∨ ⊥) ∧ p_{1}) → (p_{1} ∨ ⊥)\) and
+\(φ[p_{0}/p_{1}] = (p_{0} ∧ p_{0}) → p_{0}\).}
+\answer{1.8}{}{Induction on \(φ\). If \(φ\) is an atom other than \(p\), \(φ[ψ/p] = φ\)
+by definition (\(φ = p\) is excluded, since \(p\) does not occur in
+\(φ\)). If \(p\) does not occur in \((φ_{1}\,□\,φ_{2})\), it does not
+occur in \(φ_{1}\) or \(φ_{2}\), so
+\((φ_{1}\,□\,φ_{2})[ψ/p] = (φ_{1}[ψ/p]\,□\,φ_{2}[ψ/p]) = (φ_{1}\,□\,φ_{2})\)
+by the induction hypothesis. ∎}
+\answer{1.9}{}{Induction on \(ψ\). An atom has no subformula other than itself. Let
+\(ψ = (ψ_{1}\,□\,ψ_{2})\) and let \(φ ∈ \operatorname{Sub}(ψ)\) with
+\(φ ≠ ψ\). Then \(φ ∈ \operatorname{Sub}(ψ_{1})\) or
+\(φ ∈ \operatorname{Sub}(ψ_{2})\), say \(\operatorname{Sub}(ψ_{1})\). If
+\(φ = ψ_{1}\), then \(r(φ) = r(ψ_{1}) < r(ψ)\). Otherwise
+\(r(φ) < r(ψ_{1})\) by the induction hypothesis, and
+\(r(ψ_{1}) < r(ψ)\). ∎}
+\answer{1.10}{A direct induction on \(χ\) for the statement as given gets stuck,
+because the hypothesis is about \(φ\) and \(ψ\), which change; loading
+the statement ``for every \(ψ\)'' into the property makes the induction
+go through.}{We prove by induction on \(χ\): for every \(ψ ∈ \operatorname{Sub}(χ)\),
+\(\operatorname{Sub}(ψ) ⊆ \operatorname{Sub}(χ)\). If \(χ\) is an atom,
+\(ψ = χ\). Let \(χ = (χ_{1}\,□\,χ_{2})\) and
+\(ψ ∈ \operatorname{Sub}(χ)\). If \(ψ = χ\) there is nothing to prove.
+Otherwise \(ψ ∈ \operatorname{Sub}(χ_{i})\) for \(i = 1\) or 2, so
+\(\operatorname{Sub}(ψ) ⊆ \operatorname{Sub}(χ_{i}) ⊆ \operatorname{Sub}(χ)\)
+by the induction hypothesis and the definition of
+\(\operatorname{Sub}(χ)\). Now if \(φ ∈ \operatorname{Sub}(ψ)\) and
+\(ψ ∈ \operatorname{Sub}(χ)\), then
+\(φ ∈ \operatorname{Sub}(ψ) ⊆ \operatorname{Sub}(χ)\). ∎}
+\answer{1.11}{The parse tree is a binary tree of height \(n\), and such a tree has at
+most \(2^{n}\) leaves.}{Induction on \(φ\). An atom has rank 0 and \(1 = 2^{0}\) atom
+occurrence. If \((φ\,□\,ψ)\) has rank \(n ≥ 1\), then \(φ\) and \(ψ\)
+have rank at most \(n − 1\), so \(a((φ\,□\,ψ)) = a(φ) + a(ψ)\) is at
+most 2 times 2 to the power \(n − 1\), which is \(2^{n}\). By
+\xref{ex-VI-1.5}{exercise 1.5} the number of connectives is
+\(a(φ) − 1 ≤ 2^{n} − 1\). ∎}
+\answer{1.12}{Each subformula is an atom or has a main connective, so there are at
+most \(a + c\) of them, and \(a = c + 1\) by
+\xref{ex-VI-1.5}{exercise 1.5}; the induction just makes this count
+precise.}{Induction on \(φ\). An atom has \(c = 0\) and one subformula. For
+\((φ\,□\,ψ)\),
+\(| \operatorname{Sub}((φ\,□\,ψ))| ≤ | \operatorname{Sub}(φ)| + | \operatorname{Sub}(ψ)| + 1 ≤ (2c(φ) + 1) + (2c(ψ) + 1) + 1 = 2(c(φ) + c(ψ) + 1) + 1 = 2c((φ\,□\,ψ)) + 1\).
+∎}
+\answer{1.13}{``Smallest set'' gives one inclusion for free; for the other, follow the
+sequence from left to right.}{Let \(F\) be the set of strings that are the last term of some formation
+sequence. Every atom is in \(F\) (the sequence with one term). If \(φ\),
+\(ψ ∈ F\), with formation sequences \(s_{0}\), \(\ldots\), \(s_{k} = φ\)
+and \(t_{0}\), \(\ldots\), \(t_{m} = ψ\), then \(s_{0}\), \(\ldots\),
+\(s_{k}\), \(t_{0}\), \(\ldots\), \(t_{m}\), \((φ\,□\,ψ)\) is a
+formation sequence, so \((φ\,□\,ψ) ∈ F\). As PROP is the smallest set
+with these properties, PROP \(⊆ F\).
+
+Conversely, let \(s_{0}\), \(\ldots\), \(s_{k}\) be a formation
+sequence. By strong induction on \(i\), every \(s_{i}\) is a formula: it
+is an atom, or \((s_{j}\,□\,s_{l})\) with \(j\), \(l < i\), and
+\(s_{j}\), \(s_{l}\) are formulas by the induction hypothesis. So
+\(F ⊆\) PROP. ∎}
+\answer{1.14}{The bracket count that rules out initial segments also rules out final
+ones, because \(e\) is additive.}{Let \(s\) be a formula and \(s = tu\) with \(t\) and \(u\) non-empty
+(the empty string is not a formula). Then \(t\) is a non-empty proper
+initial segment of \(s\), so \(e(t) ≥ 1\) by \xref{it-VI-1.5}{Lemma 1.5}
+(c). Since \(e(s) = e(t) + e(u) = 0\) by \xref{it-VI-1.5}{Lemma 1.5}
+(b), \(e(u) ≤ {−}1\). Every formula has \(e = 0\), so \(u\) is not a
+formula. ∎}
+\answer{1.15}{In Polish notation each connective ``needs'' two more arguments and each
+atom ``supplies'' one; \(k\) counts supply minus demand, and a complete
+formula is exactly where the balance first reaches 1.}{First, by the argument of step 1 of the walkthrough, every element of
+\(\mathrm{PN}\) is an atom or \(□φψ\) with \(φ\), \(ψ ∈ \mathrm{PN}\).
+
+Next, by induction: every \(φ ∈ \mathrm{PN}\) has \(k(φ) = 1\), and
+every non-empty proper initial segment \(t\) of \(φ\) has \(k(t) ≤ 0\).
+For atoms this is clear. For \(□φψ\), \(k = {−}1 + 1 + 1 = 1\), and a
+non-empty proper initial segment is \(□\,(k = {−}1)\), \(□u\) with \(u\)
+a non-empty proper initial segment of \(φ\) \((k ≤ {−}1)\),
+\(□φ\,(k = 0)\), or \(□φu\) with \(u\) a non-empty proper initial
+segment of \(ψ\) \((k ≤ 0)\).
+
+Hence no element of \(\mathrm{PN}\) is a proper initial segment of
+another. An atom has length 1, while \(□φψ\) has length at least 3 and
+begins with a connective, so no string is both. If
+\(□φψ = □^{\prime}φ^{\prime}ψ^{\prime}\), then \(□ = □^{\prime}\), and
+\(φ\), \(φ^{\prime}\) are both initial segments of the rest, so
+\(φ = φ^{\prime}\), and then \(ψ = ψ^{\prime}\).
+
+Finally, \({}∧ p_{0}∨p_{1}p_{2} = p_{0} ∧ (p_{1} ∨ p_{2})\) and
+\(∨ ∧p_{0}p_{1}p_{2} = (p_{0} ∧ p_{1}) ∨ p_{2}\). ∎}

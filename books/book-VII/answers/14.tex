@@ -1,0 +1,130 @@
+\answerhead{sec-\bookid-14}{14}{Functor categories as toposes}
+
+\answer{14.1}{}{The terminal object is the constant functor with value \(\{0\}\), and
+the initial object the constant functor with value \(∅\).
+\((F × G)(a) = F(a) × G(a)\) and \((F × G)(f) = F(f) × G(f)\), with the
+projections as components of the projections;
+\((F + G)(a) = F(a) + G(a)\) (disjoint union) and
+\((F + G)(f) = F(f) + G(f)\), with the injections. These are the
+pointwise limits and colimits of \xref{it-VII-14.1}{Theorem 14.1}.}
+\answer{14.2}{}{In a discrete category the only arrows are identities, and a functor
+must send identities to identities, so a functor \(C → D\) is just a
+function on objects. A natural transformation \(τ\;{:}\;F ⇒ G\) has
+components \(τ_{c}\;{:}\;F(c) → G(c)\), arrows of \(D\), so
+\(F(c) = G(c)\) and \(τ_{c}\) is the identity. So \(F = G\) and
+\(τ = 1_{F}\).}
+\answer{14.3}{}{The arrows out of 0 are \(1_{0}\) and \(f\), and every composite
+\(g ∘ h\) with \(h\) out of 0 is one of them. A set containing \(1_{0}\)
+must contain \(f = f ∘ 1_{0}\), so \(\{1_{0}\}\) is not a sieve. \(∅\),
+\(\{f\}\) (\(f\) can only be composed with \(1_{1}\) on the left) and
+\(\{1_{0}, f\}\) are sieves. ∎}
+\answer{14.4}{}{Let \(g ∈ Ω(f)(S)\), so \(g ∘ f ∈ S\), and let \(h\) be composable with
+\(g\). Then \((h ∘ g) ∘ f = h ∘ (g ∘ f) ∈ S\), so \(h ∘ g ∈ Ω(f)(S)\):
+it is a sieve on \(b\). \(Ω(1_{a})(S) = \{g\;{:}\;g ∘ 1_{a} ∈ S\} = S\).
+For \(f\;{:}\;a → b\) and \(f^{\prime}\;{:}\;b → c\),
+\(Ω(f^{\prime} ∘ f)(S) = \{g\;{:}\;g ∘ f^{\prime} ∘ f ∈ S\} = \{g\;{:}\;g ∘ f^{\prime} ∈ Ω(f)(S)\} = Ω(f^{\prime})(Ω(f)(S))\).
+∎}
+\answer{14.5}{}{A functor \(G\;{:}\;M → \mathbf{Set}\) gives a set \(X\) and maps
+\(G(m)\); writing \(m·x = G(m)(x)\), the functor laws say \(e·x = x\)
+and \((m \ast n)·x = m·(n·x)\): an \(M\)-set. Natural transformations
+are the maps commuting with every \(G(m)\): equivariant maps. As in the
+Example, a sieve is a left ideal and
+\(Ω(m)(S) = \{g\;{:}\;g \ast m ∈ S\} = ω(m, S)\). For \(X ⊆ Y\),
+\(χ(y) = \{m\;{:}\;G(m)(y) ∈ X\} = \{m\;{:}\;m·y ∈ X\}\), the formula of
+\xref{sec-VII-5}{section 5}. ∎}
+\answer{14.6}{}{The only arrow out of \(a\) is \(1_{a}\), so the sieves on \(a\) are
+\(∅\) and \(\{1_{a}\}\). So \(Ω\) is pointwise a two-element set, and
+{[}true, false{]} : \(1 + 1 ⇒ Ω\), whose components are the bijections
+\(\{0, 1\} → \{∅, \{1_{a}\}\}\), is an isomorphism
+(\xref{it-V-3.4}{Book V, Lemma 3.4}; coproducts are pointwise). So
+\(\mathbf{Set}^{I}\) is classical, hence Boolean
+(\xref{it-VII-11.4}{Theorem 11.4}). ∎}
+\answer{14.7}{}{Identify each arrow \(0 → q\) with \(q\). A sieve is a subset closed
+under moving up, so the sieves are \(∅\), \(\{2\}\), \(\{1, 2\}\) and
+\(\{0, 1, 2\}\).}
+\answer{14.8}{}{\(χ_{0}(x) = \{1_{0}, f\}\), since \(x ∈ F(0)\) (and then
+\(G(f)(x) = z ∈ F(1)\)). \(χ_{0}(y) = \{f\}\), since \(y ∉ F(0)\) but
+\(G(f)(y) = z ∈ F(1)\). \(χ_{1}(z) = \{1_{1}\}\). In the names of the
+Example: \(χ_{0}(x) = 1\), \(χ_{0}(y) = \tfrac12\), \(χ_{1}(z) = 1\).}
+\answer{14.9}{Every formula only involves arrows of the form \(h ∘ g ∘ f\); write both
+sides in that form.}{Let \(g\) range over arrows with domain \(b\) and \(h\) over arrows
+composable with \(g\). \(Ω(f)(S ∩ T) =\) \{\(g\;{:}\;g ∘ f ∈ S\) and
+\(g ∘ f ∈ T\)\} \(= Ω(f)(S) ∩ Ω(f)(T)\), and likewise for \(∪\).
+
+Next, \(Ω(f)(¬S) =\) \{\(g\;{:}\;h ∘ (g ∘ f) ∉ S\) for all \(h\)\},
+while \(¬(Ω(f)(S)) =\) \{\(g\;{:}\;h ∘ g ∉ Ω(f)(S)\) for all \(h\)\}
+\(=\) \{\(g\;{:}\;(h ∘ g) ∘ f ∉ S\) for all \(h\)\}; these agree by
+associativity. In the same way both \(Ω(f)(S ⇒ T)\) and
+\(Ω(f)(S) ⇒ Ω(f)(T)\) are \{\(g\) : for all \(h\), \(h ∘ g ∘ f ∈ S\)
+implies \(h ∘ g ∘ f ∈ T\)\}. ∎}
+\answer{14.10}{Make \(F\) empty at stage 0, so that \(G(0)^{F(0)}\) is trivially
+non-empty, but non-empty at the later stage, where \(G\) has nothing.}{The functor \(𝒞(0, {−})\) has values \(\{1_{0}\}\) at 0 and \(\{f\}\) at
+1, so it is terminal, and \(𝒞(0, {−}) × F ≅ F\). So the value of
+\(G^{F}\) at 0 is the set of natural transformations \(F ⇒ G\). Since
+\(F(1) = \{∗\}\) is not empty and \(G(1) = ∅\), there is no map
+\(F(1) → G(1)\), so this set is empty. But \(G(0)^{F(0)} = ∅^{∅}\) has
+one element, the empty function. So exponentials are not pointwise: an
+element of \(G^{F}\) at stage 0 must also take care of stage 1.}
+\answer{14.11}{}{A map \(e\;{:}\;A → B\) is epic if and only if the square with sides
+\(e\), \(e\), \(1_{B}\), \(1_{B}\) is a pushout
+(\xref{ex-V-M15}{Book V, mixed problem M15} (a)). Pushouts in
+\(\mathbf{Set}^{𝒞}\) are pointwise
+(\xref{it-V-16.3}{Book V, Theorem 16.3}), so \(τ\) is epic if and only
+if, for every \(a\), the square with sides \(τ_{a}\), \(τ_{a}\), 1, 1 is
+a pushout in \(\mathbf{Set}\), that is, \(τ_{a}\) is epic in
+\(\mathbf{Set}\), that is, surjective
+(\xref{ex-V-13.9}{Book V, exercise 13.9}). ∎}
+\answer{14.12}{}{An element \(1 ⇒ F\) is a family \((x_{b})\), \(x_{b} ∈ F(b)\), with
+\(F(g)(x_{b}) = x_{c}\) for every \(g\;{:}\;b → c\). Send it to
+\(x_{a_{0}}\). Conversely, \(x ∈ F(a_{0})\) gives the family
+\(x_{b} = F({!}_{b})(x)\), where \({!}_{b}\;{:}\;a_{0} → b\); it is
+natural because
+\(F(g)(F({!}_{b})(x)) = F(g ∘ {!}_{b})(x) = F({!}_{c})(x)\), as
+\(a_{0}\) is initial.
+
+Naturality of a family along \({!}_{b}\) shows
+\(x_{b} = F({!}_{b})(x_{a_{0}})\), and
+\(F({!}_{a_{0}})(x) = F(1_{a_{0}})(x) = x\), so the two maps are
+inverse.
+
+Truth values are the elements of \(Ω\), so they correspond to
+\(Ω(a_{0})\), the sieves on \(a_{0}\). For
+\(\mathbf{Set}^{→}\,(a_{0} = 0)\) there are 3
+(\xref{ex-VII-14.3}{exercise 14.3}), and for \(P = \{0 < 1 < 2\}\) there
+are 4 (\xref{ex-VII-14.7}{exercise 14.7}). ∎}
+\answer{14.13}{To know an object of a functor category at \(a\), map the representable
+\(𝒞(a, {−})\) into it.}{By the covariant Yoneda lemma
+(\xref{it-V-10.2}{Book V, Corollary 10.2}), the natural transformations
+\(𝒞(a, {−}) ⇒ G^{F}\) correspond to the elements of the value of
+\(G^{F}\) at \(a\). By the defining adjunction of exponentials
+(\xref{it-V-17.4}{Book V, Definition 17.4}), they also correspond to the
+natural transformations \(𝒞(a, {−}) × F ⇒ G\). ∎}
+\answer{14.14}{A subfunctor of 1 only records \emph{where} it is non-empty; the
+subfunctor condition becomes a closure condition on that set.}{A subobject of 1 is a subfunctor \(F\)
+(\xref{it-VII-14.2}{Proposition 14.2}), with \(F(a) = ∅\) or
+\(F(a) = \{0\}\). Let \(U = \{a\;{:}\;F(a) = \{0\}\}\). If \(a ∈ U\) and
+\(f\;{:}\;a → b\), then \(1(f)\) maps \(F(a)\) into \(F(b)\), so
+\(F(b) ≠ ∅\) and \(b ∈ U\): \(U\) is closed upward. Conversely, a
+closed-upward \(U\) gives the subfunctor with \(F(a) = \{0\}\) for
+\(a ∈ U\) and \(∅\) otherwise. These are inverse, and \(F ⊆ F^{\prime}\)
+iff \(U ⊆ U^{\prime}\). Intersections and unions of closed-upward sets
+are closed upward, so they are the meets and joins. ∎}
+\answer{14.15}{List the arrows out of each object first; then a truth value is a
+compatible choice of one sieve per object, and the compatibility
+conditions come from the non-identity arrows.}{Arrows out of \(a\): \(1_{a}\), \(f\), \(g\); out of \(b\): \(1_{b}\). A
+sieve on $a$ containing \(1_{a}\) is maximal; otherwise it is any subset
+of \(\{f, g\}\), since \(f\) and \(g\) can only be composed on the left
+with \(1_{b}\). So
+\(Ω(a) = \{∅, \{f\}, \{g\}, \{f, g\}, \{1_{a}, f, g\}\}\), five
+elements, and \(Ω(b) = \{∅, \{1_{b}\}\}\).
+
+\(Ω(f)(S) = \{h\;{:}\;h ∘ f ∈ S\}\), with \(h = 1_{b}\) the only
+candidate, so \(Ω(f)(S) = \{1_{b}\}\) if \(f ∈ S\) and \(∅\) otherwise;
+likewise for \(Ω(g)\).
+
+A truth value is a pair \((t_{a}, t_{b})\) with
+\(Ω(f)(t_{a}) = t_{b} = Ω(g)(t_{a})\), by naturality along \(f\) and
+\(g\). So \(t_{a}\) contains both \(f\) and \(g\) or neither:
+\(t_{a} ∈ \{∅, \{f, g\}, \{1_{a}, f, g\}\}\), and \(t_{b}\) is
+determined. There are 3 truth values, so \(\mathbf{Set}^{𝒞}\) is not
+bivalent. ∎}

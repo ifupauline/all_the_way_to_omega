@@ -1,0 +1,92 @@
+\answerhead{sec-\bookid-13}{13}{Induction}
+
+\answer{13.1}{}{Base \(n = 1\): \(1 = 1 · 2/2\). Step: assume
+\(1 + \cdots + k = k(k + 1)/2\) for some \(k ≥ 1\). Then
+\(1 + \cdots + k + (k + 1) = k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2\),
+the formula for \(k + 1\). ∎}
+\answer{13.2}{}{Base \(n = 1\): \(1 = 1 · 2 · 3/6\). Step:
+\(k(k + 1)(2k + 1)/6 + (k + 1)^{2} = (k + 1)(2k^{2} + 7k + 6)/6 = (k + 1)(k + 2)(2k + 3)/6\),
+the formula for \(k + 1\). ∎}
+\answer{13.3}{}{If \(k > k + 1\), adding 1 to both sides gives \(k + 1 > k + 2\), so the
+step holds. Yet \(P(n)\) is false for every \(n\), starting with
+\(P(0)\): \(0 > 1\) is false. The inductive step alone proves nothing;
+like any implication, it can link false statements. The base case is
+what starts the chain.}
+\answer{13.4}{}{Base: \(4! = 24 > 16 = 2^{4}\). Step: assume \(k! > 2^{k}\) for some
+\(k ≥ 4\). Then
+\((k + 1)! = (k + 1) · k! > (k + 1) · 2^{k} ≥ 2 · 2^{k} = 2^{k+1}\). ∎}
+\answer{13.5}{}{Base \(n = 0\): \(4^{0} − 1 = 0 = 3 · 0\). Step: if \(4^{k} − 1 = 3m\),
+then \(4^{k+1} − 1 = 4(4^{k} − 1) + 3 = 3(4m + 1)\). ∎}
+\answer{13.6}{}{Base \(n = 0\): the empty set has exactly one subset, \(∅\), and
+\(2^{0} = 1\). Step: assume every set with \(k\) elements has \(2^{k}\)
+subsets. A set with \(k + 1\) elements contains some \(x\); write it as
+\(S ∪ \{x\}\), with \(S\) of size \(k\). Its subsets either avoid \(x\)
+(these are the \(2^{k}\) subsets of \(S\)) or contain \(x\) (a subset of
+\(S\) plus \(x\): \(2^{k}\) more). That is \(2^{k+1}\) in total. ∎}
+\answer{13.7}{Test the step on the smallest case it must cover, with names instead of
+``the remaining \(k\)''.}{The step fails from \(k = 1\) to \(k + 1 = 2\). Removing one horse
+leaves \(\{A\}\), removing the other leaves \(\{B\}\); the two groups
+share no horse, so nothing links their colours. For \(k ≥ 2\) the two
+groups overlap and the step is fine, but one broken link breaks the
+whole chain.}
+\answer{13.8}{}{Base: 2 is prime. Step: let \(n ≥ 3\) and assume every integer from 2 to
+\(n − 1\) is a product of primes. If \(n\) is prime, done. Otherwise
+\(n\) has a divisor \(a\) with \(1 < a < n\), so \(n = ab\) with
+\(2 ≤ a\), \(b ≤ n − 1\). Both \(a\) and \(b\) are products of primes,
+so \(n\) is too. ∎}
+\answer{13.9}{}{Bases: \(F_{1} = 1 < 2\) and \(F_{2} = 1 < 4\). Step: let \(n ≥ 2\) and
+assume \(F_{n-1} < 2^{n-1}\) and \(F_{n} < 2^{n}\). Then
+\(F_{n+1} = F_{n} + F_{n-1} < 2^{n} + 2^{n-1} < 2^{n} + 2^{n} = 2^{n+1}\).
+∎}
+\answer{13.10}{The step from \(n − 4\) to \(n\) is natural, and it reaches back four
+places, so four base cases are needed.}{Bases: \(12 = 4 + 4 + 4\), \(13 = 4 + 4 + 5\), \(14 = 4 + 5 + 5\),
+\(15 = 5 + 5 + 5\). Step: let \(n ≥ 16\) and assume every amount from 12
+to \(n − 1\) can be made. Then \(n − 4 ≥ 12\) can be made; add one
+4-cent stamp. ∎}
+\answer{13.11}{The step needs \(k^{2} ≥ 2k + 1\), which holds from \(k = 3\); but
+\(P(3)\) is false, so the chain must start at 4, and the small cases are
+checked by hand.}{For every \(n ∈ ℕ\) except \(n = 3\). Table: \(n = 0\), 1, 2, 3, 4, 5
+gives \(2^{n} = 1\), 2, 4, 8, 16, 32 and \(n^{2} = 0\), 1, 4, 9, 16, 25.
+So \(n = 0\), 1, 2 work and \(n = 3\) fails. For \(n ≥ 4\), by
+induction: base \(2^{4} = 16 ≥ 16\). Step: assume \(2^{k} ≥ k^{2}\) for
+some \(k ≥ 4\). Then
+\(2^{k+1} = 2 · 2^{k} ≥ 2k^{2} = k^{2} + k · k ≥ k^{2} + 3k > k^{2} + 2k + 1 = (k + 1)^{2}\),
+using \(k ≥ 3\) and then \(k > 1\). ∎}
+\answer{13.12}{}{\(x_{2} = 9 − 4 = 5\) and \(x_{3} = 15 − 6 = 9\). Proof by strong
+induction from \(n = 0\). Bases: \(2^{0} + 1 = 2 = x_{0}\) and
+\(2^{1} + 1 = 3 = x_{1}\). Step: let \(k ≥ 1\) and assume
+\(x_{k-1} = 2^{k-1} + 1\) and \(x_{k} = 2^{k} + 1\). Then
+\(x_{k+1} = 3(2^{k} + 1) − 2(2^{k-1} + 1) = 3 · 2^{k} − 2^{k} + 1 = 2^{k+1} + 1\).
+∎}
+\answer{13.13}{Replacing the sum on the right by its formula turns the claim into a
+formula for the sum of cubes, the shape induction handles well.}{By \xref{ex-I-13.1}{exercise 13.1} the right side is
+\(n^{2}(n + 1)^{2}/4\). Base \(n = 1\): \(1 = 1\). Step: assume
+\(1^{3} + \cdots + k^{3} = k^{2}(k + 1)^{2}/4\). Then
+\(1^{3} + \cdots + k^{3} + (k + 1)^{3} = (k + 1)^{2}(k^{2}/4 + k + 1) = (k + 1)^{2}(k + 2)^{2}/4\),
+the formula for \(k + 1\). ∎}
+\answer{13.14}{A set with no least element cannot contain 0, then cannot contain 1,
+then cannot contain 2, and so on; ``and so on'' is an induction.}{Let \(S ⊆ ℕ\) have no least element. We prove by strong induction, from
+\(n_{0} = 0\), that \(n ∉ S\) for every \(n ∈ ℕ\). Base: if \(0 ∈ S\),
+then 0 would be the least element of \(S\), since no natural number is
+smaller. So \(0 ∉ S\).
+
+Step: assume 0, 1, \(\ldots\), \(k ∉ S\). If \(k + 1 ∈ S\), every
+element of \(S\) is at least \(k + 1\), so \(k + 1\) would be the least
+element. So \(k + 1 ∉ S\). Hence \(S\) is empty. By contrapositive,
+every non-empty subset of \(ℕ\) has a least element. ∎
+
+So induction and well-ordering are equivalent: either one can serve as
+the axiom.}
+\answer{13.15}{The last binary digit of \(n\) says whether \(2^{0}\) is used, and the
+rest of \(n\) is twice a smaller number; halving \(n\) is the natural
+step back.}{Strong induction from \(n = 1\). Base: \(1 = 2^{0}\). Step: let
+\(k ≥ 1\), assume the claim for 1, \(\ldots\), \(k\), and let
+\(n = k + 1 ≥ 2\). If \(n\) is even, \(n = 2m\) with \(1 ≤ m ≤ k\), so
+\(m\) is a sum of distinct powers of 2; doubling each power gives
+distinct powers again, with sum \(n\).
+
+If \(n\) is odd, then \(n ≥ 3\) and \(n = 2m + 1\) with \(1 ≤ m ≤ k\).
+As before, \(2m\) is a sum of distinct powers of 2, each at least
+\(2^{1}\); adding \(2^{0} = 1\) keeps them distinct and gives \(n\). ∎
+
+This is the binary representation of \(n\).}

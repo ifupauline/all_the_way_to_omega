@@ -1,0 +1,137 @@
+\answerhead{sec-\bookid-11}{11}{Open sets as truth values}
+
+\answer{11.1}{}{\(𝒪(S) = \{∅, \{1\}, S\}\), a chain. \(¬∅ = S\), \(¬\{1\} = \{0\}\)°
+\(= ∅\), \(¬S = ∅\). In a chain, \(U ⇒ V\) is \(S\) if \(U ⊆ V\) and
+\(V\) otherwise; for instance \(\{1\} ⇒ ∅ = (\{0\} ∪ ∅)\)° \(= ∅\) and
+\(S ⇒ \{1\} = \{1\}\)° \(= \{1\}\). Rows \(U = ∅\), \(\{1\}\), \(S\) and
+columns \(V = ∅\), \(\{1\}\), \(S\): row \(∅\): \(S\), \(S\), \(S\); row
+\(\{1\}\): \(∅\), \(S\), \(S\); row \(S\): \(∅\), \(\{1\}\), \(S\).}
+\answer{11.2}{}{For \(U = (0, 1)\): \(¬U = (({−}∞, 0] ∪ [1, ∞))\)°
+\(= ({−}∞, 0) ∪ (1, ∞)\), and \(¬¬U = [0, 1]\)° \(= (0, 1) = U\). For
+\(U = (0, 1) ∪ (1, 2)\): \(X ∖ U = ({−}∞, 0] ∪ \{1\} ∪ [2, ∞)\), whose
+interior is \(¬U = ({−}∞, 0) ∪ (2, ∞)\); then \(¬¬U = [0, 2]\)°
+\(= (0, 2) ≠ U\). The missing point 1 comes back.}
+\answer{11.3}{}{The meet is the interior of the intersection.
+
+(a) A point \(x ≠ 0\) is not in \(({−}1/n, 1/n)\) once \(1/n < | x|\),
+so the intersection is \(\{0\}\), and its interior is \(∅\).
+
+(b) The intersection is \((0, 1]\), and its interior is \((0, 1)\).
+
+(c) The intersection is the set of irrational numbers. Every non-empty
+open interval contains a rational number, so the interior is \(∅\).
+
+(d) No real number is greater than every \(n\), so the intersection is
+\(({−}1, 1)\). It is open, so it is also the meet. Only in case (d) are
+the two equal.}
+\answer{11.4}{}{\(X ∖ \{a\} = \{b, c\}\) contains no non-empty open set, so
+\(¬\{a\} = ∅\); \(X ∖ \{a, b\} = \{c\}\), so \(¬\{a, b\} = ∅\);
+\(¬∅ = X\) and \(¬X = ∅\). \(U ∪ ¬U = X\) only for \(U = ∅\) and
+\(U = X\). The open sets containing \(a\) are \(\{a\}\), \(\{a, b\}\),
+\(X\); those containing \(b\) are \(\{a, b\}\), \(X\); the only one
+containing \(c\) is \(X\). So the preorder is \(c ≤ b ≤ a\): a chain.}
+\answer{11.5}{}{\(¬a ≤ a ⇒ ⊥\) gives \(¬a ∧ a ≤ ⊥\), that is, \(a ∧ ¬a = ⊥\). Next,
+\(a ≤ ¬a ⇒ ⊥ = ¬¬a\) iff \(a ∧ ¬a ≤ ⊥\), which we just proved. Finally
+\(⊤ ≤ (a ⇒ b)\) iff \(⊤ ∧ a ≤ b\) iff \(a ≤ b\). ∎}
+\answer{11.6}{}{Four, one for each of the four open sets of \(X\)
+(\xref{it-IV-11.9}{Theorem 11.9}): the constant map 0, the
+characteristic maps of \(\{a\}\) and of \(\{a, b\}\), and the constant
+map 1. For the discrete space \(\{0, 1\}\), both \(\{0\}\) and \(\{1\}\)
+are open, so \(g\) is continuous iff \(g^{-1}(\{1\})\) and
+\(g^{-1}(\{0\}) = X ∖ g^{-1}(\{1\})\) are both open, that is, iff
+\(g^{-1}(\{1\})\) is open and closed. As in
+\xref{it-IV-11.9}{Theorem 11.9}, \(g ↦ g^{-1}(\{1\})\) is then a
+bijection onto these sets. ∎}
+\answer{11.7}{}{In a Hausdorff space one-point sets are closed
+(\xref{it-IV-4.14}{Theorem 4.14}), so \(\bar{y} = \{y\}\), and
+\(x ∈ \bar{y}\) iff \(x = y\). ∎}
+\answer{11.8}{}{Let \(V\) be open with \(f(x) ∈ V\). Then \(f^{-1}(V)\) is open and
+contains \(x\), so it contains \(y\), by
+\xref{it-IV-1.9}{Definition 1.9}. So \(f(y) ∈ V\). As \(V\) was any open
+set containing \(f(x)\), \(f(x) ≤ f(y)\). ∎}
+\answer{11.9}{The dual law needs an infinite meet, and infinite meets are where
+interiors cut points away; so look for a family whose intersection is a
+single point that \(U\) misses.}{Take \(U = ℝ ∖ \{0\}\) and \(V_{i} = ({−}1/i, 1/i)\). Then
+\(⋀_{i}V_{i} = ∅\) (\xref{ex-IV-11.3}{exercise 11.3}), so the left side
+is \(U\). But \(U ∪ V_{i} = ℝ\) for every \(i\), so the right side is
+\(ℝ\). And \(U ≠ ℝ\).}
+\answer{11.10}{\(⊆\) is just monotonicity. For \(⊇\), a point of \(W\) must be shown to
+lie in the closure of \(U ∩ V\); since \(U\) is open, ``\(N\) meets
+\(U\)'' gives a smaller open set \(N ∩ U\), which can then be tested
+against \(V\).}{By \xref{it-IV-4.5}{Proposition 4.5}, \(¬U = (X ∖ U)\)°
+\(= X ∖ \overline{U}\). Applying this to the open set \(¬U\),
+\(¬¬U = X ∖ \operatorname{cl}(X ∖ \overline{U})\), and by
+\xref{it-IV-4.5}{Proposition 4.5} again
+\(X ∖ \operatorname{cl}(X ∖ \overline{U}) = (\overline{U})\)°.
+
+Now let \(U\), \(V\) be open. \(U ∩ V ⊆ U\) gives
+\(\operatorname{cl}(U ∩ V) ⊆ \overline{U}\), so \(¬¬(U ∩ V) ⊆ ¬¬U\), and
+likewise \(¬¬(U ∩ V) ⊆ ¬¬V\).
+
+Conversely, let \(W = ¬¬U ∩ ¬¬V\), an open set contained in
+\(\overline{U}\) and in \(\bar{V}\). Let \(y ∈ W\) and let \(N\) be an
+open set containing \(y\). Then \(N ∩ W\) is an open set containing the
+point \(y\) of \(\overline{U}\), so it meets \(U\)
+(\xref{it-IV-4.6}{Theorem 4.6}). Then \(N ∩ W ∩ U\) is open and
+non-empty, and it lies in \(\bar{V}\), so it meets \(V\), by
+\xref{it-IV-4.6}{Theorem 4.6} again. Hence \(N\) meets \(U ∩ V\), and
+\(y ∈ \operatorname{cl}(U ∩ V)\). So \(W\) is an open subset of
+\(\operatorname{cl}(U ∩ V)\), and \(W ⊆ (\operatorname{cl}(U ∩ V))\)°
+\(= ¬¬(U ∩ V)\). ∎}
+\answer{11.11}{``\(U\) or not \(U\)'' holds exactly when the interior of the complement
+is the whole complement.}{If every open set is closed, \(X ∖ U\) is open, so \(¬U = X ∖ U\) and
+\(U ∪ ¬U = X\). Conversely, suppose \(U ∪ ¬U = X\). Then \(X ∖ U ⊆ ¬U\),
+and \(¬U ⊆ X ∖ U\) always, so \(X ∖ U = ¬U\), which is open; so \(U\) is
+closed. ∎}
+\answer{11.12}{The formula \(((X ∖ U) ∪ V)\)° means juggling interiors.
+\xref{it-IV-11.5}{Theorem 11.5} says that \(U ⇒ V\) is determined by
+which open sets lie below it, so compare the two sides through that test
+instead.}{For every open \(T\), by \xref{it-IV-11.5}{Theorem 11.5}:
+\(T ⊆ U ⇒ (V ∩ W)\) iff \(T ∩ U ⊆ V ∩ W\) iff \(T ∩ U ⊆ V\) and
+\(T ∩ U ⊆ W\) iff \(T ⊆ U ⇒ V\) and \(T ⊆ U ⇒ W\) iff
+\(T ⊆ (U ⇒ V) ∩ (U ⇒ W)\). Taking \(T\) to be each side in turn gives
+both inclusions.
+
+Likewise, \(T ⊆ (U ∪ V) ⇒ W\) iff \(T ∩ (U ∪ V) ⊆ W\) iff
+\((T ∩ U) ∪ (T ∩ V) ⊆ W\) iff \(T ∩ U ⊆ W\) and \(T ∩ V ⊆ W\) iff
+\(T ⊆ (U ⇒ W) ∩ (V ⇒ W)\). ∎}
+\answer{11.13}{To make ``\(f^{-1}(V) ⊆ U\)'' equivalent to ``\(V ⊆\) something'', the
+something must be the largest \(V\) that works, and joins exist and are
+preserved by \(f^{-1}\).}{By \xref{it-IV-11.8}{Theorem 11.8}, \(f^{-1}(f_{*}(U))\) is the union of
+the sets \(f^{-1}(V)\) with \(f^{-1}(V) ⊆ U\), so
+\(f^{-1}(f_{*}(U)) ⊆ U\). If \(V ⊆ f_{*}(U)\), then
+\(f^{-1}(V) ⊆ f^{-1}(f_{*}(U)) ⊆ U\). Conversely, if \(f^{-1}(V) ⊆ U\),
+then \(V\) is one of the sets in the union defining \(f_{*}(U)\), so
+\(V ⊆ f_{*}(U)\). ∎}
+\answer{11.14}{\(a ⇒ b\) must be the largest \(c\) with \(c ∧ a ≤ b\); in a frame, take
+the join of all such \(c\), and check with the distributive law that it
+is still one of them.}{Let \(h = ⋁\{c\;{:}\;c ∧ a ≤ b\}\). If \(c ∧ a ≤ b\), then \(c\) is one
+of the elements in the join, so \(c ≤ h\). Conversely, if \(c ≤ h\),
+then \(c ∧ a ≤ h ∧ a\), and by the distributive law
+\(h ∧ a = ⋁\{c^{\prime} ∧ a\;{:}\;c^{\prime} ∧ a ≤ b\}\), a join of
+elements \(≤ b\), so it is \(≤ b\). Hence \(c ≤ h\) iff \(c ∧ a ≤ b\).
+
+A frame has \(⊥\) (the empty join), \(⊤\), and binary meets and joins,
+so it is a Heyting algebra with \(a ⇒ b = h\). ∎}
+\answer{11.15}{Whether \(x\) lies in \(¬U\) is not decided by whether \(x\) lies in
+\(U\); so look for two situations in which a point has the same truth
+value but its negation differs, here the point 0 of \(S\) and the single
+point of 1.}{(a) \(\operatorname{min}^{-1}(\{1\}) = \{(1, 1)\} = \{1\} × \{1\}\), and
+\(\operatorname{max}^{-1}(\{1\}) = (\{1\} × S) ∪ (S × \{1\})\); both are
+open in \(S × S\), so min and max are continuous by
+\xref{it-IV-11.9}{Theorem 11.9}. The map \(x ↦ (χ_{U}(x), χ_{V}(x))\) is
+continuous since its components are (\xref{it-IV-5.10}{Theorem 5.10}).
+Its composite with min is 1 exactly when both values are 1, that is, on
+\(U ∩ V\); with max it is 1 on \(U ∪ V\).
+
+(b) Suppose \(n\) exists. For \(X = S\) and \(U = \{1\}\), \(χ_{U}\) is
+the identity of \(S\) and \(¬\{1\} = ∅\), so
+\(n = n ∘ \operatorname{id}\) is the constant map 0.
+
+For \(X = 1\) and \(U = ∅\), \(χ_{U}\) is the constant map 0, and
+\(¬∅ = \{∗\}\), whose characteristic map is the constant map 1; so
+\(n(0) = 1\). These contradict each other. ∎
+
+So intersection and union are computed ``pointwise'' by maps on truth
+values, but negation is not: \(¬U\) depends on the neighbourhoods of a
+point, not only on whether the point is in \(U\).}

@@ -1,0 +1,50 @@
+% Section VIII.17
+\providecommand{\figVIIcorner}{\arrow[dr, phantom, start anchor=center, end anchor=center, "{\color{gr}\vrule width 5.5pt height .55pt depth 0pt\vrule width .55pt height 6pt depth 0pt}"{pos=.27,inner sep=0pt}]}
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIIseventeenSource}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.1 and .75); \draw[blob] (5,1.1) ellipse (1.1 and .75); \draw[blob] (5,-1.1) ellipse (1.1 and .75);
+\node[left] at (-1.15,0) {$A(B)$}; \node[right] at (6.15,1.1) {$A(C)$}; \node[right] at (6.15,-1.1) {$A(D)$};
+\node[hot,label={[inner sep=2pt]left:$c$}] (c) at (.1,0) {}; \node[pt,label={[inner sep=2pt]right:$a$}] (a) at (4.9,1.1) {}; \node[pt,label={[inner sep=2pt]right:$b$}] (b) at (4.9,-1.1) {};
+\foreach \x/\y in {-.4/.4,.55/-.4,4.4/.75,5.4/1.5,4.5/-.75,5.5/-1.45} \node[pt,fill=gr!60] at (\x,\y) {};
+\draw[go] (c) -- node[above,text=black] {$A(u)$} (a); \draw[go] (c) -- node[below,text=black] {$A(v)$} (b);
+\end{tikzpicture}}{\lab{A common source.} The elements $a$ and $b$ are given. A filtering functor has some object $B$, two arrows $u$ and $v$, and one element $c$ from which both can be reached.}}
+
+\newcommand{\figVIIIseventeenFiltering}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[draw=ac,densely dashed,circle,inner sep=2pt] (z) at (0,0) {$k$}; \node[anchor=base] at (0,-1.6) {(i) not empty};
+\node[draw=ac,densely dashed,circle,inner sep=2pt] (k) at (3.2,0) {$k$}; \node (i) at (5,.8) {$i$}; \node (j) at (5,-.8) {$j$}; \draw[go,dashed] (k) -- (i); \draw[go,dashed] (k) -- (j); \node[anchor=base] at (4.1,-1.6) {(ii) a common source};
+\node[draw=ac,densely dashed,circle,inner sep=2pt] (kk) at (7.8,0) {$k$}; \node (ii) at (9.5,0) {$i$}; \node (jj) at (11.3,0) {$j$}; \draw[go,dashed] (kk) -- node[above,text=black] {$w$} (ii);
+\draw[act] ([yshift=2.5pt]ii.east) -- node[above,text=black] {$u$} ([yshift=2.5pt]jj.west); \draw[act] ([yshift=-2.5pt]ii.east) -- node[below,text=black] {$v$} ([yshift=-2.5pt]jj.west); \node[anchor=base] at (9.55,-1.6) {(iii) $u$ and $v$ agree after $w$};
+\end{tikzpicture}}{\lab{The three conditions.} What is solid is given, what is dashed must exist. It need not be unique. All the new arrows point \emph{into} what is given.}}
+
+\newcommand{\figVIIIseventeenLocal}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=6.5em,row sep=3em]
+U_i \arrow[r, dashed, "b_i"] \arrow[d, "e_i"'] \& A(B_i) \arrow[d, "{\langle A(u_i),\,A(v_i)\rangle}"] \\ U \arrow[r, "{\langle c,\,d\rangle}"'] \& A(C)\times A(D)
+\end{tikzcd}}{\lab{A common source, but only locally.} The elements $c$ and $d$ are given over $U$. The family of condition (ii) is pulled back along $\langle c,d\rangle$. So $U$ is covered by pieces $U_i$, and over each piece there is a common source $b_i$. The object $B_i$ may change from piece to piece.}}
+
+\newcommand{\figVIIIseventeenTriangle}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4.4em,row sep=3em]
+\mathcal{C} \arrow[r, "y"] \arrow[drr, bend right=16, "A"'] \& \mathrm{PSh}(\mathcal{C}) \arrow[r, "a"] \& \mathrm{Sh}(\mathcal{C},J) \arrow[d, dashed, "f^*\,=\;-\,\otimes_{\mathcal{C}} A"] \\ \& \& \mathcal{E}
+\end{tikzcd}}{\lab{A small functor decides a large one.} The functor $A$ is given on the site; it is flat and sends covers to epimorphic families. Then there is one $f$, up to isomorphism, whose inverse image makes the triangle commute.}}
+
+\newcommand{\figVIIIseventeenSites}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,7.4} {\draw[gr!40,line width=.5pt] (\s-1.6,-.2) -- (\s+3.4,-.2);}
+\node at (-1.25,1) {$\mathcal{D}$}; \node at (-1.25,-1.3) {$\mathcal{C}$}; \node at (6.15,1) {$\mathcal{D}$}; \node at (6.15,-1.3) {$\mathcal{C}$};
+\node (C) at (2.6,-1.3) {$C$}; \node (P) at (2.6,1) {$\varphi(C)$}; \foreach \n/\y in {a/-.8,b/-1.3,c/-1.8} {\node[pt] (\n) at (.2,\y) {}; \draw[act] (\n) -- (C);}
+\foreach \n/\y in {A/1.5,B/1,E/.5} {\node[pt] (\n) at (.2,\y) {}; \draw[go,dashed] (\n) -- (P);} \draw[->,line width=.8pt] (C) -- node[right] {$\varphi$} (P); \node at (-.35,-1.3) {$S$}; \node[anchor=base] at (1.2,-2.5) {covers are preserved};
+\begin{scope}[shift={(7.4,0)}] \node (D) at (2.6,1) {$D$}; \node (Q) at (2.6,-1.3) {$\pi(D)$}; \foreach \n/\y in {a/-.8,b/-1.3,c/-1.8} {\node[pt] (\n) at (.2,\y) {}; \draw[act] (\n) -- (Q);}
+\foreach \n/\y in {A/1.5,B/1,E/.5} {\node[pt] (\n) at (.2,\y) {}; \draw[go,dashed] (\n) -- (D);} \draw[->,line width=.8pt] (D) -- node[right] {$\pi$} (Q); \node at (-.35,-1.3) {$S$}; \node at (-.35,1) {$R$}; \node[anchor=base] at (1.2,-2.5) {covers can be lifted}; \end{scope}
+\end{tikzpicture}}{\lab{Two good kinds of functor, in opposite directions.} In both pictures the cover $S$ below is given (blue). On the left, its image must generate a cover of $\varphi(C)$. On the right, there must be a cover $R$ of $D$ whose image under $\pi$ lies in $S$. Both give a geometric morphism $\mathrm{Sh}(\mathcal{D},K)\to\mathrm{Sh}(\mathcal{C},J)$.}}
+
+\newcommand{\figVIIIseventeenSpans}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=2em,row sep=2.2em]
+\& \& \bullet \arrow[dl, dashed, "w"'] \arrow[dr, dashed, "w'"] \& \& \\ \& (D, b) \arrow[dl, "u"'] \arrow[dr, "v"] \& \& (D', b') \arrow[dl, "u'"'] \arrow[dr, "v'"] \& \\ (C, a) \& \& (C', a') \& \& (C'', a'')
+\end{tikzcd}}{\lab{Two spans become one.} A cone over them joins $(p, a)$ to $(p'', a'')$.}}
+
+\newcommand{\figVIIIseventeenSigma}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.4em,row sep=2.4em]
+(R\times_P S)\otimes_{\mathcal{C}} A \arrow[drr, bend left=16] \arrow[ddr, bend right=24] \arrow[dr, dashed, "\sigma"] \& \& \\ \& V \figVIIcorner \arrow[r] \arrow[d] \& S\otimes_{\mathcal{C}} A \arrow[d, "\chi\,\otimes A"] \\ \& R\otimes_{\mathcal{C}} A \arrow[r, "\psi\,\otimes A"'] \& P\otimes_{\mathcal{C}} A
+\end{tikzcd}}}
+
+\newcommand{\figVIIIseventeenTime}{\drawing{\begin{tikzpicture}[x=1.15cm,y=.85cm]
+\foreach \n in {0,1,2,3,4} \node at (\n,.8) {$A(\n)$}; \node at (5,.8) {$\cdots$};
+\foreach \r/\k/\l in {0/0/{A_0},1/1/{A_1},2/2/{A_2}} {\node[left] at (-.5,-\r) {$\l$}; \foreach \n in {0,...,4} {\ifnum\n>\k \draw[gr!50,line width=.5pt] (\n,-\r) circle (.09cm); \else \node[pt] (n\r\n) at (\n,-\r) {}; \fi} \node[gr] at (5,-\r) {$\cdots$};}
+\node[left] at (-.5,-2.75) {$\vdots$}; \node[left] at (-.5,-3.6) {$A_\infty$}; \foreach \n in {0,...,4} \node[hot] (m\n) at (\n,-3.6) {}; \node (me) at (5,-3.6) {$\cdots$};
+\foreach \n/\m in {1/0} \draw[act] (n1\n) -- (n1\m); \draw[act] (n22) -- (n21); \draw[act] (n21) -- (n20); \draw[go] (me) -- (m4); \foreach \n/\m in {4/3,3/2,2/1,1/0} \draw[go] (m\n) -- (m\m);
+\node[right] at (5.6,0) {$P\mapsto P(0)$}; \node[right] at (5.6,-1) {$P\mapsto P(1)$}; \node[right] at (5.6,-2) {$P\mapsto P(2)$}; \node[right] at (5.6,-3.6) {$P\mapsto \mathrm{colim}\,P$};
+\end{tikzpicture}}{\lab{All the filtering functors.} A black or red dot is a set with one element, an empty circle is the empty set. The filled part is always an initial piece of $\mathbb{N}$. On the right is the inverse image of the corresponding point. The last row has no beginning on the right: it is the point at infinity.}}

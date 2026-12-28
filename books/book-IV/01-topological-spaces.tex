@@ -1,0 +1,345 @@
+\gdef\seclabel{Core}\sectionpage{1}{Topological spaces}{after Munkres, §12\par\lab{You need} \xref{sec-I-1}{Book I, sections 1} (sets) and \xref{sec-I-2}{2}
+(functions); \xref{sec-I-18}{Book I, section 18} (relations)}
+
+\head{The question}
+
+In \(ℝ\), ``\(x\) is near \(y\)'' is a statement about the distance
+between \(x\) and \(y\). What can take the place of distance on a set
+where no distance is given?
+
+\head{The idea}
+
+Topology is the study of ``nearness'' without distances. All the
+information sits in the list of open sets. A helpful way to read an open
+set is as a property of points that can be \emph{confirmed by a finite
+observation}.
+
+\begin{itemize}
+\tightlist
+\item
+  If any one of many such properties holds, you confirm it by confirming
+  that one: so arbitrary unions of open sets are open.
+\item
+  To confirm two properties you confirm each, and to confirm finitely
+  many you do this finitely often: so finite intersections are open.
+\item
+  Infinitely many confirmations cannot be finished, which is why
+  infinite intersections are not required to be open.
+\end{itemize}
+
+\figIVoneConfirm
+
+This reading is only a guide; the axioms do not depend on it.
+
+\Needspace{17\baselineskip}
+
+\head{What a topology is}
+
+\nexttarget{it-\bookid-1.1}\statement{Definition 1.1}{Topology}{Munkres, §12}{A \emph{topology} on a set \(X\) is a collection \(𝒯\) of subsets of
+\(X\) such that
+
+(1) \(∅\) and \(X\) belong to \(𝒯\);
+
+(2) the union of any subcollection of \(𝒯\) belongs to \(𝒯\);
+
+(3) the intersection of any finite subcollection of \(𝒯\) belongs to
+\(𝒯\).
+
+A \emph{topological space} (or just \emph{space}) is a set \(X\)
+together with a topology \(𝒯\) on it; strictly speaking it is the pair
+\((X, 𝒯)\). The members of \(𝒯\) are the \emph{open sets} of \(X\), and
+we also write \(𝒪(X)\) for \(𝒯\). The elements of \(X\) are called
+\emph{points}.}
+
+\head{First examples}
+
+\nexttarget{it-\bookid-1.2}\statement{Definition 1.2}{Three topologies on any set}{Munkres, §12}{Let \(X\) be a set.
+
+\begin{itemize}
+\tightlist
+\item
+  In the \emph{discrete topology} every subset of \(X\) is open.
+\item
+  In the \emph{indiscrete topology} only \(∅\) and \(X\) are open.
+\item
+  In the \emph{finite complement topology} a subset \(U\) is open when
+  \(U = ∅\) or \(X ∖ U\) is finite. (\xref{ex-IV-1.3}{Exercise 1.3}
+  checks that the last one is a topology.)
+\end{itemize}}
+
+\nexttarget{it-\bookid-1.3}\statement{Definition 1.3}{Sierpiński space}{}{The \emph{Sierpiński space} is the set \(S = \{0, 1\}\) with the three
+open sets \(∅\), \(\{1\}\) and \(\{0, 1\}\).}
+
+The Sierpiński space is the smallest case of the reading above. Think of
+the point 1 as ``observed'' (true) and 0 as ``not observed''. The set
+\(\{1\}\) is open: truth can be confirmed. The set \(\{0\}\) is not: you
+can never confirm that something will \emph{never} be observed.
+
+\xref{sec-IV-11}{Section 11} shows that the open sets of any space \(X\)
+correspond exactly to the continuous maps from \(X\) to \(S\)
+(\xref{sec-IV-5}{section 5}), which is why \(S\) returns in Books VII
+and VIII as the space of truth values.
+
+Being open is not a property of a set alone; it depends on the topology.
+The set \(\{0\}\) is open in the discrete topology on \(\{0, 1\}\), but
+not in the Sierpiński space.
+
+\Needspace{15\baselineskip}
+
+\head{Finer and coarser}
+
+\nexttarget{it-\bookid-1.4}\statement{Definition 1.4}{Finer and coarser}{Munkres, §12}{Let \(𝒯\) and \(𝒯^{\prime}\) be topologies on the same set \(X\). If
+\(𝒯 ⊆ 𝒯^{\prime}\), then \(𝒯^{\prime}\) is \emph{finer} than \(𝒯\) and
+\(𝒯\) is \emph{coarser} than \(𝒯^{\prime}\); \emph{strictly} finer or
+coarser if the inclusion is proper. The two are \emph{comparable} if one
+of them contains the other.
+
+The discrete topology is the finest topology on \(X\), and the
+indiscrete topology is the coarsest.}
+
+\figIVoneFiner
+
+\head{Two sets at a time are enough}
+
+\nexttarget{it-\bookid-1.5}\statement{Proposition 1.5}{}{}{A collection \(𝒯\) of subsets of \(X\) that contains \(∅\) and \(X\) and
+is closed under arbitrary unions is a topology as soon as the
+intersection of any \emph{two} members of \(𝒯\) is in \(𝒯\).}
+
+\emph{Proof.} By induction on \(n ≥ 1\):
+\(U_{1} ∩ \cdots ∩ U_{n} = (U_{1} ∩ \cdots ∩ U_{n-1}) ∩ U_{n}\) is the
+intersection of two members of \(𝒯\). ∎
+
+\head{Openness is local}
+
+\nexttarget{it-\bookid-1.6}\statement{Definition 1.6}{Neighbourhood}{Munkres, §17}{A \emph{neighbourhood} of a point \(x\) of a space \(X\) is an open set
+that contains \(x\). (Some books call any set that contains an open set
+around \(x\) a neighbourhood; like Munkres, we do not.)}
+
+To know that a set is open, it is enough to look around each of its
+points, one at a time.
+
+\figIVoneLocal
+
+\nexttarget{it-\bookid-1.7}\statement{Proposition 1.7}{Openness is local}{cf. Munkres, §13, ex. 1}{A subset \(A\) of a space \(X\) is open if and only if every point of
+\(A\) has a neighbourhood contained in \(A\).}
+
+\emph{Proof.} If \(A\) is open, \(A\) itself is such a neighbourhood.
+
+Conversely, choose for each \(x ∈ A\) a neighbourhood \(U_{x} ⊆ A\).
+Then \(A = ⋃U_{x}\), the union over all \(x ∈ A\), because each
+\(U_{x}\) lies in \(A\) and each \(x\) lies in its \(U_{x}\). So \(A\)
+is open by (2). ∎
+
+\head{A space has an order on its points}
+
+\nexttarget{it-\bookid-1.8}\statement{Definition 1.8}{Preorders and up-sets}{}{A \emph{preorder} on a set \(X\) is a relation \(≤\) on \(X\)
+(\xref{sec-I-18}{Book I, section 18}) that is \emph{reflexive}
+\((x ≤ x)\) and \emph{transitive} (\(x ≤ y\) and \(y ≤ z\) imply
+\(x ≤ z\)). A \emph{partial order} is a preorder that is also
+\emph{antisymmetric} (\(x ≤ y\) and \(y ≤ x\) imply \(x = y\)).
+
+A subset \(U\) of \(X\) is an \emph{up-set} if \(x ∈ U\) and \(x ≤ y\)
+imply \(y ∈ U\). For \(x ∈ X\) we write
+\({↑}x = \{y ∈ X\;{:}\;x ≤ y\}\); it is an up-set by transitivity.}
+
+\nexttarget{it-\bookid-1.9}\statement{Definition 1.9}{Specialisation preorder}{}{Let \(X\) be a space. For points \(x\), \(y\) of \(X\), write \(x ≤ y\)
+when every open set that contains \(x\) also contains \(y\). This
+relation is the \emph{specialisation preorder} of \(X\).}
+
+The relation \(x ≤ y\) says ``every observation that \(x\) passes, \(y\)
+passes too''. In \(S\), the only open set containing 0 is \(S\) itself,
+so \(0 ≤ 1\); but \(\{1\}\) contains 1 and not 0, so \(1 ≤ 0\) fails. In
+the discrete topology, \(≤\) is equality; in the indiscrete topology,
+\(x ≤ y\) for all \(x\) and \(y\).
+
+\head{Finite spaces are preorders}
+
+On a finite set a topology is the same thing as a preorder
+(\xref{it-IV-1.10}{Theorem 1.10}). A finite space can therefore be drawn
+as a picture of points with arrows, and its open sets read off as the
+up-sets.
+
+\figIVoneUpset
+
+\nexttarget{it-\bookid-1.10}\statement{Theorem 1.10}{Finite spaces are preorders}{}{(a) For every preorder \(≤\) on a set \(X\), the up-sets form a topology
+on \(X\).
+
+(b) If \(X\) is a finite space, its specialisation preorder is a
+preorder, each set \({↑}x\) is the smallest open set containing \(x\),
+and the up-sets are exactly the open sets of \(X\).
+
+(c) On a finite set \(X\), the two passages, from a preorder to its
+topology of up-sets and from a topology to its specialisation preorder,
+are inverse to each other. So they give a one-to-one correspondence
+
+\display{\text{topologies on a finite set } X \ \leftrightarrow\ \text{preorders on } X}}
+
+\head{Proof, step by step: finite spaces are preorders (Theorem 1.10)}
+
+\begin{steps}
+\step{Up-sets form a topology.}{Being an up-set is a condition on single points, so it survives any
+unions and any intersections.}{\(∅\) and \(X\) are up-sets. If every \(U_{i}\) is an up-set, \(x\) lies
+in \(⋃U_{i}\) (or in \(⋂U_{i}\)) and \(x ≤ y\), then \(y\) lies in the
+same \(U_{i}\) as \(x\) (or in all of them).}
+\step{The specialisation preorder is a preorder.}{Apply the definition twice.}{\(x ≤ x\) is clear. If \(x ≤ y ≤ z\) and \(U\) is open with \(x ∈ U\),
+then \(y ∈ U\), so \(z ∈ U\).}
+\step{Open sets are up-sets.}{This is the definition of \(x ≤ y\), applied to \(U\).}{If \(U\) is open, \(x ∈ U\) and \(x ≤ y\), then \(y ∈ U\).}
+\step{Smallest open sets.}{This is the only step that uses finiteness;
+\xref{ex-IV-1.12}{exercise 1.12} shows that it is needed.}{Let \(U_{x}\) be the intersection of all open sets containing \(x\).
+There are only finitely many subsets of \(X\), so this is a finite
+intersection, and \(U_{x}\) is open. Moreover \(y ∈ U_{x}\) exactly when
+\(y\) lies in every open set containing \(x\), that is, when \(x ≤ y\).
+So \(U_{x} = {↑}x\).}
+\step{Up-sets are open.}{Step 4 and axiom (2).}{If \(A\) is an up-set, then \(A = ⋃{↑}x\) over \(x ∈ A\), since
+\(x ∈ {↑}x ⊆ A\). This is a union of open sets.}
+\step{The passages are inverse: topology, preorder, topology.}{The open sets are exactly the up-sets, and the preorder decides which
+sets are up-sets.}{Steps 3 and 5 show that a topology on a finite set is recovered from its
+preorder.}
+\step{The passages are inverse: preorder, topology, preorder.}{\({↑}x\) is the smallest up-set containing \(x\), just as it is the
+smallest open set in step 4.}{Conversely, start from a preorder \(≤\), take its up-sets as open sets
+and let \(≤^{\prime}\) be their specialisation preorder. If \(x ≤ y\),
+every up-set containing \(x\) contains \(y\), so \(x ≤^{\prime} y\). If
+\(x ≤^{\prime} y\), then \(y\) lies in the up-set \({↑}x\), which
+contains \(x\), so \(x ≤ y\). Hence \(≤^{\prime}\) is \(≤\). ∎}
+\end{steps}
+
+\head{Example: a three-point space}
+
+Let \(X = \{a, b, c\}\) with the open sets \(∅\), \(\{b\}\),
+\(\{a, b\}\), \(\{b, c\}\), \(X\) (Munkres, §12, Example 1). This is a
+topology: the union of \(\{a, b\}\) and \(\{b, c\}\) is \(X\), their
+intersection is \(\{b\}\), and every other union or intersection of two
+of these sets is one of them.
+
+\figIVoneThree
+
+The smallest open sets are \({↑}a = \{a, b\}\), \({↑}b = \{b\}\) and
+\({↑}c = \{b, c\}\). So the specialisation preorder is \(a ≤ b\) and
+\(c ≤ b\) (besides \(x ≤ x\)): \(b\) sits above both \(a\) and \(c\).
+Its up-sets are \(∅\), \(\{b\}\), \(\{a, b\}\), \(\{b, c\}\) and \(X\),
+which are the open sets, as \xref{it-IV-1.10}{Theorem 1.10} promises.
+
+By contrast, \(∅\), \(\{a\}\), \(\{b\}\), \(X\) is not a topology on
+\(X\): the union \(\{a, b\}\) is missing.
+
+\head{In practice: digital images}
+
+A digital image is a grid of pixels, and image software must decide when
+a set of pixels is connected and when a closed curve of pixels separates
+an inside from an outside. With careless rules for which pixels touch, a
+closed curve may fail to separate anything.
+
+One cure, due to Efim Khalimsky, is to put a topology on the grid. On
+\(ℤ\), each odd integer is an open point, and the smallest open set
+around an even integer \(n\) is \(\{n − 1, n, n + 1\}\); the grid
+\(ℤ^{2}\) gets the product topology of \xref{sec-IV-3}{section 3}.
+
+\figIVoneDigital
+
+Every point has a smallest open set, so the proof of
+\xref{it-IV-1.10}{Theorem 1.10} still works and the topology is a
+preorder that can be handled by hand. With it, a digital Jordan curve
+theorem holds (Khalimsky, Kopperman and Meyer, 1990).
+
+Most software works with rules saying which neighbouring pixels count as
+adjacent, rather than with open sets; the topology is one way to see
+which rules are consistent.
+
+\begin{mistakes}
+\mistake{Allowing infinite intersections.}{Only finite intersections of open sets need be open. In the finite
+complement topology on \(ℤ\), each set \(ℤ ∖ \{n\}\) is open, but the
+intersection of all of them with \(n ≠ 0\) is \(\{0\}\), whose
+complement is infinite: it is not open.}
+\mistake{Accepting a collection because it contains \(∅\) and \(X\) and ``looks
+closed''.}{Check every union and every intersection of two members; \(∅\),
+\(\{a\}\), \(\{b\}\), \(\{a, b, c\}\) fails because \(\{a\} ∪ \{b\}\) is
+missing.}
+\mistake{Applying \xref{it-IV-1.10}{Theorem 1.10} to infinite spaces.}{On an infinite space the open sets are up-sets, but not every up-set
+need be open (\xref{ex-IV-1.12}{exercise 1.12}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-IV-2}{Section 2} builds topologies from small collections of
+sets, which is how the topology of \(ℝ\) is defined.
+\xref{sec-IV-4}{Section 4} shows that \(x ≤ y\) in the specialisation
+preorder means that \(x\) lies in the closure of \(\{y\}\).
+\xref{sec-IV-11}{Section 11} studies \(𝒪(X)\) as an algebra of truth
+values and proves that continuous maps \(X → S\) correspond to open sets
+of \(X\). A preorder is a category with at most one arrow between any
+two objects (\xref{sec-V-1}{Book V, section 1}), and spaces with
+continuous maps form the category \(\mathbf{Top}\) of the same section.
+
+\takeaway{A topology lists the open sets: it contains \(∅\) and \(X\) and is
+closed under all unions and finite intersections. On a finite set, a
+topology is the same thing as a preorder, and the Sierpiński space is
+the smallest interesting example.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-1.2}{1.2},
+\xref{ex-\bookid-1.6}{1.6}, \xref{ex-\bookid-1.10}{1.10},
+\xref{ex-\bookid-1.12}{1.12}, \xref{ex-\bookid-1.13}{1.13}.
+
+\exercise{1.1}{}{}{List all topologies on the set \(\{a, b\}\). Which pairs of them are
+comparable?}
+\exercise{1.2}{}{}{Which of these collections are topologies on \(X = \{a, b, c\}\)?
+
+(a) \(∅\), \(\{a\}\), \(\{b\}\), \(\{a, b\}\), \(X\).
+
+(b) \(∅\), \(\{a\}\), \(\{b\}\), \(X\).
+
+(c) \(∅\), \(\{a, b\}\), \(\{b, c\}\), \(X\).
+
+(d) \(∅\), \(\{a\}\), \(\{a, b\}\), \(X\).}
+\exercise{1.3}{}{cf. Munkres, §12}{Prove that the finite complement topology of
+\xref{it-IV-1.2}{Definition 1.2} is a topology.}
+\exercise{1.4}{}{}{Let \(X\) be an infinite set with the finite complement topology. Prove
+that any two non-empty open sets intersect.}
+\exercise{1.5}{}{cf. Munkres, §12}{Let \(X\) be a set and let \(𝒯\) be the collection of subsets \(U ⊆ X\)
+such that \(U = ∅\) or \(X ∖ U\) is countable
+(\xref{it-I-17.6}{Book I, Definition 17.6}). Prove that \(𝒯\) is a
+topology, the \emph{countable complement topology}.}
+\exercise{1.6}{}{}{Let \(X\) be a set and \(x_{0} ∈ X\). Prove that the sets \(U\) with
+\(U = ∅\) or \(x_{0} ∈ U\) form a topology on \(X\). When \(X\) is
+finite, find its specialisation preorder. Which space is it when
+\(X = \{0, 1\}\) and \(x_{0} = 1\)?}
+\exercise{1.7}{}{}{Find the topology on \(\{1, 2, 3\}\) whose specialisation preorder is
+\(1 ≤ 2 ≤ 3\) (with \(1 ≤ 3\)).}
+\exercise{1.8}{}{}{Find the specialisation preorder of the discrete and of the indiscrete
+topology on a finite set, and of the Sierpiński space. Check that the
+up-sets of the last one are its open sets.}
+\exercise{1.9}{◆}{cf. Munkres, §13, ex. 3}{On \(ℤ\), let \(𝒯_{∞}\) be the collection of sets \(U\) such that
+\(ℤ ∖ U\) is infinite, or empty, or all of \(ℤ\). Is \(𝒯_{∞}\) a
+topology?}
+\exercise{1.10}{◆}{cf. Munkres, §13, ex. 4}{Prove that the intersection of any non-empty family of topologies on
+\(X\) is a topology on \(X\). Show by an example on \(\{a, b, c\}\) that
+the union of two topologies need not be one.}
+\exercise{1.11}{◆}{cf. Munkres, §13, ex. 4}{On \(X = \{a, b, c\}\), let \(𝒯_{1} = \{∅, \{a\}, \{a, b\}, X\}\) and
+\(𝒯_{2} = \{∅, \{a\}, \{b, c\}, X\}\). Find the smallest topology
+containing \(𝒯_{1}\) and \(𝒯_{2}\), and the largest topology contained
+in both.}
+\exercise{1.12}{◆}{}{Find the specialisation preorder of \(ℤ\) with the finite complement
+topology. Show that part (b) of \xref{it-IV-1.10}{Theorem 1.10} fails
+for this space, and say which step of its proof breaks down.}
+\exercise{1.13}{◆}{}{Let \(X\) be a finite space. Prove that the complement of every open set
+is open if and only if the specialisation preorder is symmetric, that
+is, an equivalence relation.}
+\exercise{1.14}{★}{}{How many topologies are there on the set \(\{a, b, c\}\)?}
+\exercise{1.15}{★}{}{For which \(n ≥ 1\) is there a topology on an \(n\)-element set with
+exactly \(2^{n} − 1\) open sets?}
+
+\hinthead
+
+\hint{1.9}{Find two members whose union misses exactly one point.}
+\hint{1.10}{For the union, take two topologies like the Sierpiński one, each with a
+single one-point open set, at different points.}
+\hint{1.11}{List what any topology containing both must contain: the given sets and
+their intersections and unions.}
+\hint{1.12}{For \(x ≠ y\), find an open set that contains \(x\) but not \(y\).}
+\hint{1.13}{For one direction, look at the complement of the open set \({↑}y\).}
+\hint{1.14}{By \xref{it-IV-1.10}{Theorem 1.10}, count preorders. A preorder sorts
+the points into classes of points with \(x ≤ y\) and \(y ≤ x\), and
+partially orders the classes.}
+\hint{1.15}{The one subset that is not open can be neither a union nor an
+intersection of open sets. Try one-point sets.}

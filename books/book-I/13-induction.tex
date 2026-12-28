@@ -1,0 +1,286 @@
+\gdef\seclabel{Core}\sectionpage{13}{Induction}{after Houston, chapters 24--25\par\lab{You need} \xref{sec-I-6}{Sections 6} (implications), \xref{sec-I-7}{7} (for all)
+and \xref{sec-I-12}{12} (contradiction)}
+
+\head{The question}
+
+A claim such as ``\(1 + 3 + \cdots + (2n − 1) = n^{2}\) for every
+\(n ≥ 1\)'' is really infinitely many claims, one for each \(n\). How
+can a finite proof settle all of them?
+
+\head{The idea}
+
+Think of an infinite line of dominoes. The base case knocks over the
+first one; the inductive step guarantees that each falling domino knocks
+over the next. Two finite arguments settle infinitely many statements.
+
+\figIthirteenDominoes
+
+The inductive step is an implication. You assume \(P(k)\) for one fixed
+\(k\) and deduce \(P(k + 1)\). You do not assume \(P(k)\) for all \(k\),
+which would be assuming what you want to prove.
+
+\head{The principle of induction}
+
+\nexttarget{it-\bookid-13.1}\statement{Theorem 13.1}{Principle of induction}{generalises Houston, Theorem 24.3}{Let \(n_{0}\) be an integer, and for each integer \(n ≥ n_{0}\) let
+\(P(n)\) be a statement. Suppose that
+
+(1) \(P(n_{0})\) is true, and
+
+(2) for every \(k ≥ n_{0}\), \(P(k) ⇒ P(k + 1)\).
+
+Then \(P(n)\) is true for every \(n ≥ n_{0}\).
+
+\display{P(n_0) \text{ and } \big(\forall k \geq n_0,\ P(k) \Rightarrow P(k+1)\big) \quad \text{give} \quad \forall n \geq n_0,\ P(n)}}
+
+Checking \(P(n_{0})\) is the \emph{base case}; proving
+\(P(k) ⇒ P(k + 1)\) is the \emph{inductive step}; the assumption
+\(P(k)\) in that step is the \emph{inductive hypothesis}. In this book
+\(ℕ = \{0, 1, 2, \ldots\}\), so ``for all \(n ∈ ℕ\)'' means
+\(n_{0} = 0\).
+
+\subhead{Writing an induction proof}
+
+\begin{enumerate}
+\tightlist
+\item
+  Announce induction, and say on which variable and from which base.
+\item
+  Check the base case.
+\item
+  State the inductive hypothesis for one fixed \(k\), written out in
+  full.
+\item
+  Prove the case \(k + 1\), marking where the hypothesis is used.
+\item
+  Conclude: ``by induction, \(P(n)\) holds for all \(n ≥ n_{0}\)''.
+\end{enumerate}
+
+\head{Example: the sum of the first odd numbers}
+
+\emph{Claim:} \(1 + 3 + 5 + \cdots + (2n − 1) = n^{2}\) for all
+\(n ≥ 1\) (the conjecture of \xref{sec-I-4}{section 4}).
+
+\figIthirteenSquare
+
+\emph{Proof.} By induction on \(n\), from \(n = 1\). Base case: for
+\(n = 1\), both sides equal 1.
+
+Inductive step: assume \(1 + 3 + \cdots + (2k − 1) = k^{2}\) for some
+fixed \(k ≥ 1\). Adding the next odd number, \(2k + 1\), and using the
+hypothesis:
+
+\nopagebreak
+
+\display{1 + 3 + \cdots + (2k - 1) + (2k + 1) = k^2 + 2k + 1 = (k + 1)^2}
+
+This is the statement for \(k + 1\), so by induction it holds for all
+\(n ≥ 1\). ∎
+
+\head{Where to start}
+
+\emph{Choosing the base case.} Start where the statement starts.
+
+\begin{itemize}
+\tightlist
+\item
+  ``\(4^{n} − 1\) is divisible by 3 for all \(n ∈ ℕ\)'' starts at
+  \(n = 0\), where \(4^{0} − 1 = 0 = 3 · 0\).
+\item
+  ``\(1 + 3 + \cdots + (2n − 1) = n^{2}\)'' is written with first term
+  1, so we state it ``for all \(n ≥ 1\)'' (at \(n = 0\) the left side
+  would be an empty sum).
+\item
+  ``\(n! > 2^{n}\)'' is false for \(n = 0\), 1, 2, 3 and true from
+  \(n = 4\) on, so we prove it ``for all \(n ≥ 4\)''.
+\end{itemize}
+
+In each case, check that the inductive step works for every \(k\) from
+the base case on.
+
+Indexing can be disguised: ``for every odd \(n ≥ 1\)'' becomes ``for
+\(n = 2m + 1\) with \(m ∈ ℕ\)'', a statement about \(m\).
+
+\head{Why induction works}
+
+The proof of \xref{it-I-13.1}{Theorem 13.1} rests on one property of the
+natural numbers.
+
+\emph{Well-ordering principle.} Every non-empty subset of \(ℕ\) has a
+least element. We take this as a basic property of the natural numbers
+(an axiom). It fails for \(ℤ\), which has no least element, and for the
+positive rationals, which have no least element either.
+
+\head{Proof, step by step: why induction works (Theorem 13.1)}
+
+\begin{steps}
+\step{Collect the failures.}{\(S\) is non-empty, and it is a subset of \(ℕ\), which is where
+well-ordering applies. Shifting by \(n_{0}\) lets the theorem start
+anywhere, even at a negative \(n_{0}\).}{Suppose, for contradiction, that \(P(n)\) is false for some
+\(n ≥ n_{0}\). Let \(S\) be the set of integers \(m ≥ 0\) such that
+\(P(n_{0} + m)\) is false.}
+\step{Take the first failure.}{The least element is the first domino that stays standing.}{By well-ordering, \(S\) has a least element \(m\). Let
+\(j = n_{0} + m\), the first index where \(P\) fails.
+
+\figIthirteenFirst}
+\step{It is not the base case.}{The base case is used exactly here.}{\(j ≠ n_{0}\), because \(P(n_{0})\) is true. So \(m ≥ 1\), and
+\(j − 1 ≥ n_{0}\).}
+\step{The case just before it is true.}{\(m\) was the least element of \(S\).}{\(m − 1 ∈ ℕ\) is smaller than \(m\), so it is not in \(S\): \(P(j − 1)\)
+is true.}
+\step{One step gives the contradiction.}{The inductive step is used exactly here, once.}{Apply the inductive step with \(k = j − 1 ≥ n_{0}\): \(P(j)\) is true.
+This contradicts the choice of \(j\). ∎}
+\end{steps}
+
+\head{Strong induction}
+
+\emph{Strong induction} is useful when \(P(k + 1)\) depends on cases
+further back than \(P(k)\). In prime factorisation, a factor of
+\(k + 1\) can be much smaller than \(k\).
+
+\figIthirteenReach
+
+\nexttarget{it-\bookid-13.2}\statement{Theorem 13.2}{Strong induction}{}{Let \(n_{0}\) be an integer, and for each integer \(n ≥ n_{0}\) let
+\(P(n)\) be a statement. Suppose that \(P(n_{0})\) is true, and that for
+every \(k ≥ n_{0}\), if \(P(n_{0})\), \(P(n_{0} + 1)\), \(\ldots\),
+\(P(k)\) are all true, then \(P(k + 1)\) is true. Then \(P(n)\) is true
+for every \(n ≥ n_{0}\).}
+
+\emph{Proof.} Let \(Q(n)\) be the statement ``\(P(n_{0})\), \(\ldots\),
+\(P(n)\) are all true''. Then \(Q(n_{0})\) is \(P(n_{0})\), which is
+true. If \(Q(k)\) holds for some \(k ≥ n_{0}\), the hypothesis gives
+\(P(k + 1)\), so \(Q(k + 1)\) holds. By \xref{it-I-13.1}{Theorem 13.1},
+\(Q(n)\) holds for every \(n ≥ n_{0}\), and in particular so does
+\(P(n)\). ∎
+
+A recurrence that uses the two previous terms, such as the Fibonacci
+numbers, needs two base cases: the step reaches back to \(k − 1\), so
+the first case it can produce is \(n_{0} + 2\), and \(P(n_{0} + 1)\)
+must be checked directly.
+
+\head{In practice: loop invariants}
+
+A program adds up a list \(a_{1}\), \(\ldots\), \(a_{n}\): it sets
+\(s = 0\), then for \(i = 1\) to \(n\) replaces \(s\) by \(s + a_{i}\).
+Why is the result the total?
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Claim:} after \(i\) passes of the loop,
+  \(s = a_{1} + \cdots + a_{i}\).
+\item
+  \emph{Base case \(i = 0\):} no pass yet, \(s = 0\), the empty sum.
+\item
+  \emph{Step:} if \(s = a_{1} + \cdots + a_{i}\) after \(i\) passes, the
+  next pass adds \(a_{i+1}\).
+\end{itemize}
+
+So after \(n\) passes \(s\) is the total. Such a claim is called a
+\emph{loop invariant}. Programmers use invariants to argue that loops
+are correct, and tools that verify software check them automatically; a
+recursive function is checked the same way, by strong induction on the
+size of its input.
+
+\begin{mistakes}
+\mistake{\emph{Assuming too much in the step.} Assuming ``\(P(k)\) for all
+\(k\)'', or assuming \(P(k + 1)\), assumes the conclusion.}{Fix one \(k\), assume \(P(k)\), deduce \(P(k + 1)\).}
+\mistake{\emph{The wrong base case, or none.} The step alone proves nothing
+(\xref{ex-I-13.3}{exercise 13.3}). With \(ℕ\) starting at 0, ``for all
+\(n ∈ ℕ\)'' requires \(P(0)\).}{Check the first case the statement claims, not a later one.}
+\mistake{\emph{A step that fails for the first \(k\).} The horse argument
+(\xref{ex-I-13.7}{exercise 13.7}) works for \(k ≥ 2\) but not for
+\(k = 1\), and the whole chain breaks there.}{Test the step on the smallest \(k\) explicitly.}
+\mistake{\emph{Too few base cases.} A step that uses \(P(k − 1)\) and \(P(k)\)
+needs two base cases.}{If the step always goes back a fixed number of places, check that many
+base cases.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+In a group, powers are defined inductively: \(g^{0} = e\) and
+\(g^{n+1} = g^{n}g\) for \(n ∈ ℕ\). The law \(g^{m}g^{n} = g^{m+n}\) is
+then proved by induction on \(n\): for \(n = 0\) it says
+\(g^{m}e = g^{m}\), and the step uses associativity,
+\(g^{m}g^{n+1} = (g^{m}g^{n})g = g^{m+n}g = g^{m+n+1}\). See
+\xref{sec-II-9}{Book II, section 9}.
+
+\takeaway{Prove the first case, then prove that each case implies the next. Decide
+the base case from the statement, not by habit.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-13.1}{13.1},
+\xref{ex-\bookid-13.6}{13.6}, \xref{ex-\bookid-13.8}{13.8},
+\xref{ex-\bookid-13.11}{13.11}, \xref{ex-\bookid-13.14}{13.14}.
+
+\exercise{13.1}{}{}{Prove that \(1 + 2 + \cdots + n = n(n + 1)/2\) for all \(n ≥ 1\).}
+\exercise{13.2}{}{cf. Houston, ch. 24}{Prove that \(1^{2} + 2^{2} + \cdots + n^{2} = n(n + 1)(2n + 1)/6\) for
+all \(n ≥ 1\).}
+\exercise{13.3}{◆}{cf. Houston, ch. 24}{Let \(P(n)\) be the statement ``\(n > n + 1\)''. Show that
+\(P(k) ⇒ P(k + 1)\) for every \(k ∈ ℕ\). Is \(P(n)\) true for any \(n\)?
+What does this teach you about induction?}
+\exercise{13.4}{}{cf. Houston, ch. 25}{Prove that \(n! > 2^{n}\) for all \(n ≥ 4\).}
+\exercise{13.5}{}{}{Prove that \(4^{n} − 1\) is divisible by 3 for all \(n ∈ ℕ\).}
+\exercise{13.6}{}{cf. Houston, ch. 24}{Prove that for every \(n ∈ ℕ\), a set with \(n\) elements has \(2^{n}\)
+subsets.}
+\exercise{13.7}{◆}{}{Find the flaw: ``All horses are the same colour. Base case: one horse.
+Step: among \(k + 1\) horses, remove one; the remaining \(k\) have the
+same colour. Remove a different one; again the remaining \(k\) have the
+same colour. So all \(k + 1\) have the same colour.''}
+\exercise{13.8}{}{}{Prove by strong induction that every integer \(n ≥ 2\) is a product of
+primes (a prime counts as a product of one prime).}
+\exercise{13.9}{}{}{The Fibonacci numbers are \(F_{1} = F_{2} = 1\) and
+\(F_{n+1} = F_{n} + F_{n-1}\) for \(n ≥ 2\). Prove that
+\(F_{n} < 2^{n}\) for all \(n ≥ 1\).}
+\exercise{13.10}{◆}{}{Prove that every amount of postage of 12 cents or more can be made with
+4-cent and 5-cent stamps.}
+\exercise{13.11}{◆}{}{For which \(n ∈ ℕ\) is \(2^{n} ≥ n^{2}\)? Find the answer and prove it.}
+\exercise{13.12}{◆}{cf. Houston, ch. 25}{Let \(x_{0} = 2\), \(x_{1} = 3\) and \(x_{n+1} = 3x_{n} − 2x_{n-1}\) for
+\(n ≥ 1\). Compute \(x_{2}\) and \(x_{3}\), then prove that
+\(x_{n} = 2^{n} + 1\) for all \(n ∈ ℕ\).}
+\exercise{13.13}{◆}{cf. Houston, ch. 24}{Prove that \(1^{3} + 2^{3} + \cdots + n^{3} = (1 + 2 + \cdots + n)^{2}\)
+for all \(n ≥ 1\).}
+\exercise{13.14}{★}{}{Suppose we had taken the principle of induction as our basic fact
+instead of well-ordering. Show that well-ordering would follow: using
+strong induction (\xref{it-I-13.2}{Theorem 13.2}), prove that every
+non-empty subset of \(ℕ\) has a least element.}
+\exercise{13.15}{★}{}{Prove that every integer \(n ≥ 1\) is a sum of distinct powers of 2 (for
+example \(13 = 8 + 4 + 1\)).}
+
+\hinthead
+
+\hint{13.3}{The step is fine. Look at the first case, \(P(0)\).}
+\hint{13.7}{Run the step from \(k = 1\) to \(k + 1 = 2\) with two named horses.}
+\hint{13.10}{Use strong induction with four base cases, 12 to 15.}
+\hint{13.11}{Make a table for \(n = 0\) to 6 first. Then find for which \(k\) the
+step \(2k^{2} ≥ (k + 1)^{2}\) works.}
+\hint{13.12}{The recurrence uses two earlier terms, so check two base cases,
+\(n = 0\) and \(n = 1\).}
+\hint{13.13}{Use \xref{ex-I-13.1}{exercise 13.1} to write the right side as
+\(n^{2}(n + 1)^{2}/4\).}
+\hint{13.14}{Let \(S\) be a subset of \(ℕ\) with no least element. Prove by strong
+induction that \(n ∉ S\) for every \(n ∈ ℕ\).}
+\hint{13.15}{If \(n\) is even, \(n = 2m\); if \(n\) is odd, \(n = 2m + 1\). Use the
+claim for \(m\).}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  Inverses in a group are unique (\xref{ex-I-10.10}{exercise 10.10}).
+\item
+  \(n^{3} − n\) is divisible by 3 for every integer \(n\)
+  (\xref{ex-I-11.4}{exercise 11.4}).
+\item
+  The triangle inequality, \(| x + y| ≤ | x| + | y|\)
+  (\xref{it-I-11.3}{Theorem 11.3}).
+\item
+  \(\sqrt{2}\) is irrational (\xref{it-I-12.3}{Theorem 12.3}), including
+  \xref{it-I-12.2}{Theorem 12.2}, which it uses.
+\item
+  The principle of induction, from the well-ordering principle
+  (\xref{it-I-13.1}{Theorem 13.1}).
+\item
+  Every integer \(n ≥ 2\) is a product of primes
+  (\xref{ex-I-13.8}{exercise 13.8}).
+\end{enumerate}}

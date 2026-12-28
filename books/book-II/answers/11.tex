@@ -1,0 +1,79 @@
+\answerhead{sec-\bookid-11}{11}{Partitions and equivalence relations}
+
+\answer{11.1}{}{Five classes {[}0{]}, {[}1{]}, {[}2{]}, {[}3{]}, {[}4{]}, where
+\([k] = \{\ldots, k − 5, k, k + 5, \ldots\}\) is the set of integers
+that leave remainder \(k\) on division by 5.}
+\answer{11.2}{}{Yes: equality of \(| ·|\) is reflexive, symmetric and transitive. The
+classes are \(\{0\}\) and the pairs \(\{a, {−}a\}\) for \(a > 0\).}
+\answer{11.3}{}{\(aa = a^{2} > 0\); \(ab > 0\) implies \(ba > 0\); if \(ab > 0\) and
+\(bc > 0\), then \(ac · b^{2} = (ab)(bc) > 0\) and \(b^{2} > 0\), so
+\(ac > 0\). Two classes: the positive reals and the negative reals. ∎}
+\answer{11.4}{}{\(aa^{-1} = e ∈ H\). If \(ab^{-1} ∈ H\), then its inverse
+\(ba^{-1} ∈ H\). If \(ab^{-1}\), \(bc^{-1} ∈ H\), then their product
+\(ac^{-1} ∈ H\). Finally, \(b ∼ a ⟺ ba^{-1} = h\) for some
+\(h ∈ H ⟺ b = ha\), so the class of \(a\) is $Ha$. ∎}
+\answer{11.5}{}{\(a = eae^{-1}\). If \(b = xax^{-1}\), then
+\(a = x^{-1}bx = x^{-1}b(x^{-1})^{-1}\). If \(b = xax^{-1}\) and
+\(c = yby^{-1}\), then $c = yxax^{-1}y^{-1}$ \(= (yx)a(yx)^{-1}\). ∎}
+\answer{11.6}{}{Using \(s\,r^{k} = r^{-k}\,s\) and \((r^{k}s)^{-1} = r^{k}s\):
+conjugating \(r\) by a rotation gives \(r\), and by a reflection
+\(r^{k}s\) gives
+\(r^{k}\,s\,r\,s\,r^{-k} = r^{k}\,r^{-1}\,r^{-k} = r^{3}\).
+
+Conjugating \(s\) by \(r^{k}\) gives \(r^{k}\,s\,r^{-k} = r^{2k}\,s\),
+which is \(s\) or \(r^{2}s\); by \(r^{k}s\) it gives
+\((r^{k}s)s(s\,r^{-k}) = r^{k}\,s\,r^{-k} = r^{2k}s\) again. So the
+class of \(r\) is \(\{r, r^{3}\}\) and the class of \(s\) is
+\(\{s, r^{2}s\}\). In the same way \(r^{k}(rs)r^{-k} = r^{2k+1}s\), so
+the class of \(rs\) is \(\{rs, r^{3}s\}\). Finally \(r^{2}\) and \(e\)
+commute with everything, so they are alone.}
+\answer{11.7}{}{\(xax^{-1} = axx^{-1} = a\), so the class of \(a\) is \(\{a\}\). ∎}
+\answer{11.8}{}{\(\{ε\}\), the three transpositions, and the two 3-cycles. Conjugation
+keeps the cycle type (\xref{sec-II-7}{section 7}), so no class mixes
+types. Within each type everything is conjugate: $(1\;3)(1\;2)(1\;3)$
+\(=\) $(2\;3)$ and $(2\;3)(1\;2)(2\;3)$ \(=\) $(1\;3)$; and
+$(1\;2)(1\;2\;3)(1\;2)^{-1}$ \(=\) $(2\;1\;3)$ \(=\) $(1\;3\;2)$.}
+\answer{11.9}{Relations are hard to list directly; partitions are easy to draw, and
+this section says they are the same thing.}{15. Equivalence relations correspond to partitions
+(\xref{it-II-11.4}{Theorem 11.4} and
+\xref{it-II-11.7}{Proposition 11.7}), so we count partitions of a
+4-element set by block sizes: 4 gives 1; \(3 + 1\) gives 4; \(2 + 2\)
+gives 3; \(2 + 1 + 1\) gives 6; \(1 + 1 + 1 + 1\) gives 1. Total
+\(1 + 4 + 3 + 6 + 1 = 15\).}
+\answer{11.10}{Ask how far you can move a point without leaving its class, and use
+those moves to push it into a small region.}{The class of \((a, b)\) is \((a, b) + ℤ^{2}\), all points reached from
+\((a, b)\) by integer steps in each coordinate. Each class has exactly
+one representative in \([0, 1) × [0, 1)\), namely
+\((a − \lfloor a\rfloor , b − \lfloor b\rfloor )\). Points on opposite
+edges of the closed square are equivalent, so the set of classes is the
+square with opposite edges glued: a torus, \(ℝ^{2}/ℤ^{2}\).}
+\answer{11.11}{}{If \(ad = bc\) and $cf = de$ \((b, d, f ≠ 0)\), then $adf = bcf = bde$,
+so $d(af - be) = 0$, and $af = be$ because \(d ≠ 0\). So
+\((a, b) ∼ (e, f)\). ∎
+
+The classes are the fractions: \((a, b)\) represents \(a/b\), and for
+instance \((1, 2) ∼ (2, 4) ∼ ({−}3, {−}6)\).}
+\answer{11.12}{}{\(\{e\}\), \(\{r^{2}\}\), \(\{r, r^{3}\}\), \(\{s, r^{2}s\}\),
+\(\{rs, r^{3}s\}\): sizes \(1 + 1 + 2 + 2 + 2 = 8\).}
+\answer{11.13}{}{Reflexive, symmetric and transitive because equality in \(B\) is. The
+class of \(x\) is \(\{y\;{:}\;f(y) = f(x)\} = f^{-1}(\{f(x)\})\), and
+every non-empty \(f^{-1}(\{b\})\) is of this form, with \(x\) any of its
+elements. ∎}
+\answer{11.14}{The function must send equivalent elements, and only those, to the same
+value; the class \([x]\) is the one value at hand that has this
+property.}{Let \(B\) be the set of classes and \(f(x) = [x]\). Then
+\(f(x) = f(y) ⟺ [x] = [y] ⟺ x ∼ y\), by \xref{it-II-11.3}{Lemma 11.3}
+and \xref{it-II-11.4}{Theorem 11.4}. ∎}
+\answer{11.15}{Listing by block sizes, as in \xref{ex-II-11.9}{exercise 11.9}, already
+has 7 cases for 5 elements. A recurrence is safer: build partitions of
+\(n + 1\) elements from smaller ones by deciding what joins the new
+element.}{52. Let \(B_{n}\) be the number of partitions of an \(n\)-element set;
+by this section it is also the number of equivalence relations. In a
+partition of \(\{1, \ldots, n + 1\}\), suppose exactly \(k\) of the
+elements 1, \(\ldots\), \(n\) lie outside the block of \(n + 1\). They
+can be chosen in \(C(n, k)\) ways and partitioned in \(B_{k}\) ways, and
+the block of \(n + 1\) is everything else.
+
+So \(B_{n+1} = Σ_{k}\,C(n, k)\,B_{k}\) (with \(B_{0} = 1\)). This gives
+\(B_{1} = 1\), \(B_{2} = 2\), \(B_{3} = 5\), \(B_{4} = 15\), and
+\(B_{5} = 1·1 + 4·1 + 6·2 + 4·5 + 1·15 = 52\).}

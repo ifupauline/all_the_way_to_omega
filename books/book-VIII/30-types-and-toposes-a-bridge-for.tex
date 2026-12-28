@@ -1,0 +1,388 @@
+\gdef\seclabel{Core}\sectionpage{30}{Types and toposes: a bridge for readers of type theory}{after Jacobs, Categorical Logic and Type Theory, chapters 1 and 10; Lambek and
+Scott, Introduction to Higher Order Categorical Logic, Part II\par\lab{You need} \xref{sec-VIII-9}{Sections 9} (slices, images, \(Σ\) and \(Π\)),
+\xref{sec-VIII-13}{13} (the internal language) and
+\xref{sec-VIII-29}{29} (internal arguments);
+\xref{sec-V-18}{Book V, section 18} (families, \(Σ\) and \(Π\))}
+
+\head{The question}
+
+Many papers near computer science begin with a line such as ``\(Γ ⊢ A\)
+type''. What do these words mean in a topos, and what is different from
+the type theory of a proof assistant?
+
+\head{The idea}
+
+A type that depends on \(x\) is a \emph{family} of types, one for each
+\(x\). You know families: a family over \(Γ\) is an object of the slice
+\(ℰ/Γ\) (\xref{sec-V-18}{Book V, section 18}). So a context is a base, a
+type in this context is an arrow into the base, and a term is a section,
+which chooses one point in every fibre.
+
+\figVIIIthirtyContext
+
+With this one translation most of type theory becomes what you have
+already learnt. Substitution is pullback. \(Σ\) and \(Π\) are the two
+adjoints of pullback. Propositions are the types with at most one
+element in each fibre, that is, the subobjects.
+
+\head{The dictionary}
+
+\nexttarget{it-\bookid-30.1}\statement{Definition 30.1}{Contexts, types and terms}{}{Let \(ℰ\) be a topos. A \emph{context} is an object \(Γ\) of \(ℰ\). A
+\emph{type in context} \(Γ\) is an arrow \(p\;{:}\;A → Γ\), that is, an
+object of \(ℰ/Γ\). A \emph{term} of this type is a section of \(p\), an
+arrow \(a\;{:}\;Γ → A\) with \(p ∘ a = 1\).
+
+The object \(A\) is itself a context, the \emph{extended context} \(Γ\),
+\(x\;{:}\;A\). If \(σ\;{:}\;Δ → Γ\) is an arrow, the \emph{substitution}
+of \(σ\) in the type \(p\) is the pullback \(σ^{*}(A) → Δ\), and the
+substitution of \(σ\) in a term is the pulled back section.}
+
+The empty context is the terminal object 1. A type in the empty context
+is an object \(A\), and its terms are the global elements \(1 → A\). If
+\(A\) is an object, the \emph{constant} type \(A\) in context \(Γ\) is
+the projection \(Γ × A → Γ\). Its sections are the arrows \(Γ → A\). So
+a term of a constant type is a generalised element, with \(Γ\) as its
+stage.
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.832\hsize\raggedright\arraybackslash}X>{\hsize=0.992\hsize\raggedright\arraybackslash}X>{\hsize=1.176\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Type theory} & \leavevmode{\sffamily\bfseries\color{ac} Written} & \leavevmode{\sffamily\bfseries\color{ac} In a topos} \\\midrule
+context & \(Γ\) & an object \(Γ\) \\
+type in context & \(Γ ⊢ A\) type & an arrow \(p\;{:}\;A → Γ\) \\
+term & \(Γ ⊢ a\;{:}\;A\) & a section \(a\) of \(p\) \\
+variable & \(Γ\), \(x\;{:}\;A ⊢ x\;{:}\;A\) & the diagonal \(A → A ×_{Γ} A\) (\xref{ex-VIII-30.2}{exercise 30.2}) \\
+substitution & \(A[σ]\) & the pullback \(σ^{*}(A)\) \\
+pairs & \(Σ(x\;{:}\;A)\,B\) & the composite \(B → A → Γ\) \\
+dependent functions & \(Π(x\;{:}\;A)\,B\) & \(Π_{p}(B)\) \\
+equality & \(Id(a, b)\) & the equaliser of \(a\) and \(b\) (\xref{ex-VIII-30.3}{exercise 30.3}) \\
+proposition & \(A\) is a ``mere proposition'' & \(p\) is monic: a subobject of \(Γ\) \\
+natural numbers & \(N\) & the natural numbers object \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\head{\(Σ\) and \(Π\)}
+
+Let \(p\;{:}\;A → Γ\) be a type, and \(q\;{:}\;B → A\) a type in the
+extended context: \(B\) may depend on \(x\;{:}\;A\).
+
+\nexttarget{it-\bookid-30.2}\statement{Theorem 30.2}{\(Σ\) and \(Π\) have the right terms}{}{Let \(Σ_{p} ⊣ p^{*} ⊣ Π_{p}\) be the adjoints of
+\xref{it-VIII-9.2}{Theorem 9.2}.
+
+(a) The terms of \(Π_{p}(B)\) in context \(Γ\) correspond to the terms
+of \(B\) in context \(Γ\), \(x\;{:}\;A\).
+
+(b) The terms of \(Σ_{p}(B)\) in context \(Γ\) correspond to the pairs
+\((a, b)\), where \(a\) is a term of \(A\) and \(b\) is a term of
+\(a^{*}(B)\), both in context \(Γ\).
+
+(c) \(Σ\) and \(Π\) commute with substitution: for \(σ\;{:}\;Δ → Γ\),
+let \(A^{\prime} = σ^{*}(A)\) with projections
+\(p^{\prime}\;{:}\;A^{\prime} → Δ\) and \(τ\;{:}\;A^{\prime} → A\). Then
+
+\display{\sigma^{*}(\Sigma_p(B)) \cong \Sigma_{p'}(\tau^{*}(B)), \qquad \sigma^{*}(\Pi_p(B)) \cong \Pi_{p'}(\tau^{*}(B)).}}
+
+Part (a) is the rule for \(λ\): a function is a term with a free
+variable. Part (b) is the rule for pairs. Part (c) says that it does not
+matter whether one substitutes before or after forming the type.
+
+\head{Proof, step by step: $Σ$ and $Π$ have the right terms (Theorem 30.2)}
+
+\begin{steps}
+\step{Terms are arrows from the terminal object.}{This is the definition of an arrow of \(ℰ/Γ\). So the terms of \(A\) are
+\(\operatorname{Hom}(1_{Γ}, A)\) in \(ℰ/Γ\).}{The terminal object of \(ℰ/Γ\) is \(1_{Γ}\;{:}\;Γ → Γ\). An arrow from
+it to \(p\;{:}\;A → Γ\) is an arrow \(a\) with \(p ∘ a = 1_{Γ}\).}
+\step{Part (a).}{\(p^{*} ⊣ Π_{p}\), and a pullback functor preserves the terminal object.
+The right-hand side is the set of terms of \(B\) in context \(A\).}{\(\operatorname{Hom}(1_{Γ}, Π_{p}(B)) ≅ \operatorname{Hom}(p^{*}(1_{Γ}), B) = \operatorname{Hom}(1_{A}, B)\).}
+\step{Part (b), from left to right.}{\(p ∘ q ∘ c = 1_{Γ}\).}{\(Σ_{p}(B)\) is the composite \(p ∘ q\;{:}\;B → Γ\). Let
+\(c\;{:}\;Γ → B\) be a section of it. Put \(a = q ∘ c\). Then
+\(p ∘ a = 1_{Γ}\), so \(a\) is a term of \(A\).}
+\step{Part (b), the second component.}{This is the universal property of the pullback of \(q\) along $a$.}{Since \(q ∘ c = a ∘ 1_{Γ}\), the pair \((1_{Γ}, c)\) gives exactly one
+arrow \(b\;{:}\;Γ → a^{*}(B)\) into the pullback, and \(b\) is a
+section. Conversely, from \(a\) and \(b\) one gets \(c\) by composing
+\(b\) with the projection \(a^{*}(B) → B\).}
+\step{Part (c) for \(Σ\).}{Pullbacks can be pasted.}{Both sides are the outer pullback of \(B → A → Γ\) along \(σ\).}
+\step{Part (c) for \(Π\).}{Isomorphic functors have isomorphic right adjoints.}{The square of \(p\), \(σ\), \(p^{\prime}\), \(τ\) can be read the other
+way. Step 5 with \(p\) and \(σ\) exchanged says that
+\(p^{*} ∘ Σ_{σ} ≅ Σ_{τ} ∘ p^{\prime *}\). Take right adjoints on both
+sides: the right adjoint of a composite is the composite of the right
+adjoints in the opposite order. This gives
+\(σ^{*} ∘ Π_{p} ≅ Π_{p^{\prime}} ∘ τ^{*}\). ∎}
+\end{steps}
+
+\head{Example: lists that know their length}
+
+Take \(ℰ = \mathbf{Set}\) and the context \(n\;{:}\;ℕ\). Let
+$\mathrm{Vec}(n)$ be the set of lists of \(n\) bits. As a family, it is
+the arrow that sends a list to its length.
+
+\figVIIIthirtyVec
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Substitution.} Put 2 for \(n\): the pullback along 2 : \(1 → ℕ\)
+  is the fibre over 2, the set of the 4 lists of length 2. Put \(n + 1\)
+  for \(n\): the pullback along the successor has the fibre
+  $\mathrm{Vec}(n+1)$ over \(n\).
+\item
+  \emph{\(Σ\).} The type \(Σ(n\;{:}\;ℕ)\) $\mathrm{Vec}(n)$ is the set
+  of all lists of bits. Its elements are pairs: a number \(n\) and a
+  list of length \(n\).
+\item
+  \emph{\(Π\).} A term of \(Π(n\;{:}\;ℕ)\) $\mathrm{Vec}(n)$ chooses one
+  list of each length, for example the list of \(n\) zeros.
+\item
+  \emph{A typed program.} The function that returns the first element of
+  a non-empty list is a term of the constant type \(\{0, 1\}\) in the
+  context \(n\;{:}\;ℕ\), \(v\) : $\mathrm{Vec}(n+1)$. It cannot be
+  applied to the empty list, because the empty list has length 0, and no
+  \(n\) has \(n + 1 = 0\).
+\end{itemize}
+
+What a type checker checks here, namely that the lengths agree, is the
+condition that an arrow of a slice commutes with the projections to the
+base.
+
+\head{Propositions, and two ways to say ``there is''}
+
+\nexttarget{it-\bookid-30.3}\statement{Definition 30.3}{Propositions and supports}{}{A type \(p\;{:}\;A → Γ\) is a \emph{proposition} if \(p\) is monic. The
+\emph{support} of any type \(p\;{:}\;A → Γ\), written \(| A|\), is the
+image of \(p\). It is a proposition.}
+
+So the propositions in context \(Γ\) are the subobjects of \(Γ\), and by
+\xref{sec-VIII-13}{section 13} they are the formulas with a free
+variable of type \(Γ\). Type theorists call the support the
+\emph{propositional truncation}: it remembers that \(A\) has an element,
+and forgets which.
+
+\nexttarget{it-\bookid-30.4}\statement{Proposition 30.4}{Quantifiers from \(Σ\) and \(Π\)}{}{Let \(B\) be a proposition in context \(Γ\), \(x\;{:}\;A\), that is, a
+subobject of \(A\).
+
+(a) \(Π_{p}(B)\) is a proposition, and it is \(∀_{p}(B)\).
+
+(b) \(Σ_{p}(B)\) is in general not a proposition. Its support is
+\(∃_{p}(B)\).}
+
+\emph{Proof.} (a) A right adjoint preserves monics and the terminal
+object. \(B → A\) is a monic into the terminal object of \(ℰ/A\), so
+\(Π_{p}(B) → Γ\) is monic. The adjunction \(p^{*} ⊣ Π_{p}\), restricted
+to subobjects, is the definition of \(∀_{p}\). (b) \(∃_{p}(B)\) is the
+image of \(B → A → Γ\) (\xref{sec-VIII-9}{section 9}). For a first
+example take \(Γ = 1\) and \(B = A = \{0, 1\}\) in \(\mathbf{Set}\):
+\(Σ\) has two elements. ∎
+
+Here the two traditions part. In a topos, ``there is an \(x\) with
+\(B(x)\)'' means \(∃\), the support. In Martin-Löf type theory it often
+means \(Σ\), and a proof of it contains the \(x\). This is why one can
+\emph{prove} a statement there that looks like the axiom of choice.
+
+\nexttarget{it-\bookid-30.5}\statement{Theorem 30.5}{The choice that is always true}{}{Let \(A\) and \(B\) be objects of a topos, and \(C\) a type in context
+\(x\;{:}\;A\), \(y\;{:}\;B\). Then
+
+\display{\Pi_{x:A}\,\Sigma_{y:B}\,C(x,y)\;\cong\;\Sigma_{f:B^{A}}\,\Pi_{x:A}\,C(x,f(x)).}}
+
+\emph{Proof.} Let \(Γ\) be any context. By
+\xref{it-VIII-30.2}{Theorem 30.2} (c), both sides may be formed in
+context \(Γ\), and we compare their terms there.
+
+\emph{Left.} By (a), a term is a term of \(\Sigma_{y:B}\,C(x,y)\) in
+context \(Γ\), \(x\;{:}\;A\). By (b), this is a pair: a term \(b\) of
+\(B\) in context \(Γ\), \(x\;{:}\;A\), and a term \(c\) of \(C(x, b)\)
+in the same context.
+
+\emph{Right.} By (b), a term is a pair: a term \(f\) of \(B^{A}\) in
+context \(Γ\), and a term of \(\Pi_{x:A}\,C(x,f(x))\). By (a), \(f\) is
+the same as a term \(b\) of \(B\) in context \(Γ\), \(x\;{:}\;A\), and
+the second component is the same as a term \(c\) of \(C(x, b)\) in this
+context.
+
+So both sides have the same terms, in every context \(Γ\), and the
+correspondence is compatible with substitution. An object is determined
+by its generalised elements (the Yoneda lemma), so the two sides are
+isomorphic. ∎
+
+Nothing is chosen in this proof: whoever proves the left side has
+already given a \(y\) for each \(x\). The axiom of choice of
+\xref{sec-VIII-13}{section 13} speaks about \(∃\). It starts from less,
+because the support has forgotten the \(y\). It says that \(Π\) commutes
+with \emph{supports}, and this can fail
+(\xref{ex-VIII-30.6}{exercise 30.6}).
+
+\head{What is different from a proof assistant}
+
+The type theory of a topos is \emph{extensional} and has a type of all
+propositions. Martin-Löf type theory, on which several proof assistants
+are based, differs in several points.
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.763\hsize\raggedright\arraybackslash}X>{\hsize=1.102\hsize\raggedright\arraybackslash}X>{\hsize=1.135\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} } & \leavevmode{\sffamily\bfseries\color{ac} Martin-Löf type theory} & \leavevmode{\sffamily\bfseries\color{ac} A topos} \\\midrule
+A proposition & is a type; different proofs may be different terms & is a subobject; there is at most one proof \\
+``There is'' & \(Σ\), with the witness & \(∃\), only locally with a witness \\
+Equality \(Id(a, b)\) & a type that may have several terms & has a term if and only if \(a = b\), and then exactly one \\
+Type of all propositions & not in the basic theory & \(Ω\) \\
+Type of all types & a sequence of universes & not part of the definition \\
+Substitution & strictly associative & associative up to isomorphism \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\emph{Equality.} In a topos, if \(Id(a, b)\) has a term, then \(a\) and
+\(b\) are the same arrow. Type theories with this rule are called
+\emph{extensional}. Without it, equality types may carry information.
+\emph{Homotopy type theory} reads a term of \(Id(a, b)\) as a path from
+\(a\) to \(b\), and its models are higher toposes, where objects are
+spaces and not sets.
+
+\emph{Propositions.} The proof assistant Lean has a type $\mathrm{Prop}$
+that behaves much like \(Ω\): any two proofs of a proposition are equal,
+and equivalent propositions are equal. Lean also has the axiom of
+choice, and its mathematical library uses it. So mathematics in Lean is
+classical, as in \(\mathbf{Set}\).
+
+\emph{Substitution.} In syntax, substituting twice is the same as
+substituting once with the composite. Pullbacks satisfy this only up to
+isomorphism, because \(σ^{*}\) is defined by a choice
+(\xref{sec-VIII-27}{section 27}). To interpret type theory exactly one
+needs a \emph{split} choice. Papers solve this with structures called
+\emph{categories with families} or \emph{display maps} (M. Hofmann, ``On
+the interpretation of type theory in locally cartesian closed
+categories''). You may read them as ``slices, with substitution made
+strict''.
+
+\head{In practice: phrases found in papers}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.718\hsize\raggedright\arraybackslash}X>{\hsize=1.282\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Phrase} & \leavevmode{\sffamily\bfseries\color{ac} Meaning} \\\midrule
+``display map'', ``context projection'' & an arrow \(A → Γ\) that is allowed as a type \\
+``locally cartesian closed'' & every slice has exponentials; equivalently, \(Π\) exists
+(\xref{it-V-18.7}{Book V, Theorem 18.7}) \\
+``presheaf model'' & types are interpreted in a presheaf topos: a type in context \(Γ\) is a
+presheaf on the category of elements of \(Γ\)
+(\xref{it-V-18.8}{Book V, Proposition 18.8}) \\
+``mere proposition'', ``\(h\)-proposition'' & a monic into the context \\
+``\(‖A‖\)'', ``propositional truncation'' & the support of \(A\) \\
+``contractible type'' & \(p\) is an isomorphism: exactly one term, in every context \\
+``impredicative universe of propositions'' & \(Ω\), or a type that behaves like it \\
+``modality'', ``modal operator'' & an operation on types; on propositions, often a Lawvere--Tierney
+topology \\
+``guarded recursion'', ``later'' & the internal language of a topos of trees (Companion,
+\xref{sec-C-14}{section 14}) \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\begin{mistakes}
+\mistake{Reading a dependent type as a function from \(Γ\) to objects.}{It is one arrow \(A → Γ\). The fibre over a generalised element is a
+pullback. A function into a type of types exists only if there is a
+universe.}
+\mistake{Taking a proof of \(∃x\,B(x)\) in a topos and using ``the \(x\)''.}{The \(x\) exists only after passing to a cover, unless it is unique
+(\xref{ex-VIII-30.7}{exercise 30.7}).}
+\mistake{Saying ``choice is provable in type theory, so it holds in every
+topos''.}{What is provable is \xref{it-VIII-30.5}{Theorem 30.5}, about \(Σ\). The
+axiom of choice is about \(∃\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+The Companion, \xref{sec-C-14}{section 14}, reads a paper in which a
+topos is used as a model for a programming language with recursion. The
+paper moves between the two columns of the dictionary without comment.
+For the theory in the other direction, Lambek and Scott show that every
+topos with a natural numbers object is equivalent to the topos built
+from its own type theory. So the two languages have the same power.
+
+\takeaway{A context is an object, a type in context \(Γ\) is an arrow into \(Γ\),
+and a term is a section. Substitution is pullback, and \(Σ\) and \(Π\)
+are its adjoints. Propositions are monics. ``There is'' in a topos is
+the support of \(Σ\), and this small difference decides whether choice
+is a theorem or an axiom.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-30.1}{30.1},
+\xref{ex-\bookid-30.3}{30.3}, \xref{ex-\bookid-30.6}{30.6},
+\xref{ex-\bookid-30.7}{30.7}, \xref{ex-\bookid-30.8}{30.8}.
+
+\exercise{30.1}{}{}{In \(\mathbf{Set}\), let \(Γ = \{1, 2, 3\}\) and let the type \(A\) have
+fibres with 2, 0 and 1 elements.
+
+(a) How many terms does \(A\) have in context \(Γ\)?
+
+(b) How many after substitution along the inclusion \(\{1, 3\} → Γ\)?
+
+(c) Let \(u\;{:}\;Γ → 1\). How many elements do \(Σ_{u}(A)\) and
+\(Π_{u}(A)\) have?}
+\exercise{30.2}{}{}{Let \(p\;{:}\;A → Γ\) be a type. Show that the diagonal
+\(A → A ×_{Γ} A\) is a term of the type \(p^{*}(A)\) in context \(A\).
+Show that substituting a term \(a\;{:}\;Γ → A\) in it gives $a$. Why is
+this term called ``the variable \(x\)''?}
+\exercise{30.3}{}{}{Let \(a\) and \(b\) be terms of \(p\;{:}\;A → Γ\). The type \(Id(a, b)\)
+in context \(Γ\) is the pullback of the diagonal \(A → A ×_{Γ} A\) along
+\(⟨a, b⟩\). Show that it is the equaliser of \(a\) and \(b\), that it is
+a proposition, and that it has a term if and only if \(a = b\).}
+\exercise{30.4}{}{}{Write concatenation of lists of bits as an arrow of a slice of
+\(\mathbf{Set}\). Over which object?}
+\exercise{30.5}{}{}{Let \(A\) and \(B\) be objects of a topos, and regard \(B\) as a
+constant type in context \(x\;{:}\;A\). Show that \(Σ(x\;{:}\;A)\,B\) is
+\(A × B\) and \(Π(x\;{:}\;A)\,B\) is \(B^{A}\).}
+\exercise{30.6}{◆}{}{Let \(e\;{:}\;Y → X\) be epic in a topos. Show that
+\(∀x ∈ X\,∃y ∈ Y\,(e(y) = x)\) is valid. Show that
+\(Π(x\;{:}\;X)\,Σ(y\;{:}\;Y)\,Id(e(y), x)\) has a global element if and
+only if \(e\) has a section. Give a topos and an epic where the first
+holds and the second does not.}
+\exercise{30.7}{◆}{}{Let \(R\) be a subobject of \(X × Y\) such that \(∀x\,∃y\,R(x, y)\) is
+valid and, for each \(x\), any two such \(y\) are equal. Regard
+\(Σ(y\;{:}\;Y)\,R(x, y)\) as a type in context \(X\). Show that it is an
+isomorphism onto \(X\), and deduce unique choice
+(\xref{it-VIII-13.8}{Theorem 13.8}).}
+\exercise{30.8}{◆}{}{(Induction with types.) Let \(ℰ\) have a natural numbers object \(N\),
+let \(p\;{:}\;P → N\) be a type, \(z\;{:}\;1 → P\) a term of \(P(0)\),
+and \(t\;{:}\;P → P\) an arrow with \(p ∘ t = s ∘ p\), where
+\(s\;{:}\;N → N\) is the successor. Show that there is exactly one term
+\(f\) of \(P\) in context \(N\) with \(f ∘ 0 = z\) and
+\(f ∘ s = t ∘ f\). What does this say when \(P\) is a subobject of
+\(N\)?}
+\exercise{30.9}{◆}{}{Let \(U\) be an open subset of a space \(X\), seen as a subobject of 1
+in \(\operatorname{Sh}(X)\), and \(F\) a sheaf on \(X\). Show that the
+terms of the constant type \(F\) in context \(U\) are the elements of
+\(F(U)\). When does the support \(| F|\) have a term in context \(U\)?}
+\exercise{30.10}{★}{}{Suppose that in a topos \(ℰ\), for every type \(p\;{:}\;A → Γ\) and
+every type \(B\) in context \(A\), if \(B → A\) is epic, then
+\(Π_{p}(B) → Γ\) is epic. Show that \(ℰ\) satisfies the internal axiom
+of choice (\xref{it-VIII-13.1}{Definition 13.1}).}
+
+\hinthead
+
+\hint{30.6}{What is the type \(Σ(y\;{:}\;Y)\,Id(e(y), x)\) in context \(X\)?}
+\hint{30.7}{In a topos an arrow that is monic and epic is an isomorphism.}
+\hint{30.8}{Forget first that \(f\) has to be a section, and use recursion in \(P\).
+Then compare \(p ∘ f\) with \(1_{N}\).}
+\hint{30.9}{A section of \(U × F → U\) is an arrow \(U → F\).}
+\hint{30.10}{For an epic \(f\;{:}\;X → Y\) and an object \(E\), take \(Γ = Y^{E}\).
+Over a point \(g\) of \(Γ\), consider all lifts of \(g\;{:}\;E → Y\) to
+\(X\).}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  The formulas of \xref{it-VIII-26.5}{Theorem 26.5} give a bijection
+  between 2-cells \(λ\) and their mates \(ρ\).
+\item
+  Pseudo-functors preserve adjunctions
+  (\xref{it-VIII-26.9}{Theorem 26.9}).
+\item
+  The Grothendieck construction of a pseudo-functor is a fibration, and
+  its cartesian arrows are the \((u, f)\) with \(f\) invertible
+  (\xref{it-VIII-27.5}{Theorem 27.5}).
+\item
+  Discrete fibrations over \(𝒞\) are the same as presheaves on \(𝒞\)
+  (\xref{it-VIII-27.10}{Theorem 27.10}).
+\item
+  For an epic \(e\;{:}\;V → U\) in a topos, \(ℰ/U\) is equivalent to the
+  category of objects over \(V\) with descent data
+  (\xref{it-VIII-28.7}{Theorem 28.7}).
+\item
+  A finitely generated module over a ring with
+  \(¬\operatorname{inv}(a) ⇒ a = 0\) is not not free
+  (\xref{it-VIII-29.5}{Theorem 29.5}), with the translation for sheaves
+  on a space (\xref{it-VIII-29.6}{Corollary 29.6}).
+\item
+  The terms of \(Σ\) and \(Π\) (\xref{it-VIII-30.2}{Theorem 30.2}), and
+  the choice that is always true (\xref{it-VIII-30.5}{Theorem 30.5}).
+\end{enumerate}}

@@ -1,0 +1,510 @@
+\gdef\seclabel{When needed}\sectionpage{20}{Locales, points and sober spaces}{after Mac Lane and Moerdijk, §IX.1--4\par\lab{You need} \xref{sec-VIII-16}{Section 16} (embeddings and surjections of toposes,
+for comparison); \xref{sec-IV-11}{Book IV, sections 11} and
+\xref{sec-IV-12}{12} (frames, sober spaces);
+\xref{sec-V-4}{Book V, sections 4} to 6 (adjunctions);
+\xref{sec-VI-11}{Book VI, section 11} (Heyting algebras)\par\lab{When needed:} for locales, before \xref{sec-VIII-21}{section 21}.}
+
+\head{The question}
+
+The sheaves on a space depend only on its open sets, not on its points.
+So we can start from a frame that need not come from a space, and treat
+it as a space. Such a ``space without points'' is called a locale.
+\xref{sec-IV-11}{Book IV, sections 11} and \xref{sec-IV-12}{12}, did the
+first steps: frames, frame maps, and the recovery of a sober space from
+its open sets.
+
+\head{The idea}
+
+A locale is a frame with a change of attitude. We call the elements of
+\(𝒪(X)\) ``open sets'', reverse the arrows, and use the words of
+topology. For sober spaces, and so for all Hausdorff spaces, nothing is
+lost: space and locale determine each other.
+
+\figVIIItwentyWorlds
+
+The adjunction \({\operatorname{Loc}} ⊣ \operatorname{pt}\) says how
+good the translation is in general. Going from \(S\) to
+\(\operatorname{pt}(\operatorname{Loc}(S))\) repairs a space: points
+with the same neighbourhoods are identified, and missing generic points
+are added. Going from \(X\) to \(\operatorname{pt}(X)\) can lose a lot:
+some locales have no points at all.
+
+\head{Frames, seen as spaces}
+
+Recall that a \emph{frame} is an ordered set with all joins and finite
+meets in which \(U ∧ ⋁_{i}V_{i} = ⋁_{i}(U ∧ V_{i})\), and a \emph{frame
+map} preserves finite meets and all joins
+(\xref{it-IV-11.3}{Book IV, Definition 11.3}). We write \(⊤\) and \(⊥\)
+for the greatest and least elements.
+
+A frame is the same thing as a complete Heyting algebra. Indeed every
+frame is a Heyting algebra
+(\xref{ex-IV-11.14}{Book IV, exercise 11.14}). Conversely, in a complete
+Heyting algebra \(U ∧ −\) has the right adjoint \(U ⇒ −\), so it
+preserves joins. But a frame map need not preserve \(⇒\) and \(¬\).
+
+\nexttarget{it-\bookid-20.1}\statement{Definition 20.1}{Locale}{Mac Lane and Moerdijk, §IX.1}{The category \(\mathbf{Loc}\) of \emph{locales} is the opposite of the
+category of frames and frame maps. A locale is written \(X\), and its
+frame \(𝒪(X)\). A \emph{map of locales} \(f\;{:}\;Y → X\) is a frame map
+in the other direction, written \(f^{-1}\;{:}\;𝒪(X) → 𝒪(Y)\). A space
+\(S\) gives the locale \(\operatorname{Loc}(S)\) with
+\(𝒪(\operatorname{Loc}(S)) = 𝒪(S)\), and a continuous map
+\(g\;{:}\;S → T\) gives \(\operatorname{Loc}(g)\) with frame map
+\(V ↦ g^{-1}(V)\). So Loc is a functor from \(\mathbf{Top}\) to
+\(\mathbf{Loc}\).}
+
+\nexttarget{it-\bookid-20.2}\statement{Proposition 20.2}{Direct image}{Mac Lane and Moerdijk, Lemma IX.1.1}{For a map of locales \(f\;{:}\;Y → X\), the frame map \(f^{-1}\) has a
+right adjoint \(f_{*}\;{:}\;𝒪(Y) → 𝒪(X)\), where
+\(f_{*}(U) = ⋁\{V\;{:}\;f^{-1}(V) ≤ U\}\). So \(V ≤ f_{*}(U)\) if and
+only if \(f^{-1}(V) ≤ U\). The map \(f_{*}\) preserves all meets, and
+
+\display{f^{-1} f_{*} f^{-1} = f^{-1}, \qquad f_{*} f^{-1} f_{*} = f_{*}.}}
+
+\figVIIItwentyImage
+
+\emph{Proof.} Since \(f^{-1}\) preserves joins,
+\(f^{-1}(f_{*}(U)) = ⋁\{f^{-1}(V)\;{:}\;f^{-1}(V) ≤ U\} ≤ U\). So
+\(V ≤ f_{*}(U)\) implies \(f^{-1}(V) ≤ U\), and the converse is clear. A
+right adjoint preserves meets. The two equations are the triangle
+identities (\xref{it-V-5.3}{Book V, Lemma 5.3}); in an ordered set they
+are equalities. ∎
+
+\head{Points}
+
+Let 1 be the locale of the one-point space, with \(𝒪(1) = \{0, 1\}\). It
+is the terminal locale (\xref{ex-VIII-20.5}{exercise 20.5}).
+
+\nexttarget{it-\bookid-20.3}\statement{Definition 20.3}{Point}{Mac Lane and Moerdijk, §IX.2--3}{A \emph{point} of a locale \(X\) is a map \(p\;{:}\;1 → X\), that is, a
+frame map \(p^{-1}\;{:}\;𝒪(X) → \{0, 1\}\). The set
+\(\operatorname{pt}(X)\) of all points is a space, with the open sets
+
+\display{\mathrm{pt}(U) = \{\, p : p^{-1}(U) = 1 \,\}, \qquad U \in \mathcal{O}(X).}}
+
+These do form a topology, because \(U ↦ \operatorname{pt}(U)\) preserves
+finite meets and all joins (\xref{ex-VIII-20.4}{exercise 20.4}). A map
+\(f\;{:}\;Y → X\) gives the continuous map
+\(\operatorname{pt}(f)\;{:}\;\operatorname{pt}(Y) → \operatorname{pt}(X)\),
+\(q ↦ f ∘ q\).
+
+So a point is a way to answer, for every open set \(U\), the question
+``are you in \(U\)?''. The next lemma says that one element of the frame
+holds all the answers: the largest open set with the answer ``no''.
+
+\figVIIItwentyPoint
+
+\nexttarget{it-\bookid-20.4}\statement{Lemma 20.4}{}{Mac Lane and Moerdijk, Lemma IX.2.1}{The points of \(X\) correspond to the \emph{prime elements} of \(𝒪(X)\):
+the elements \(P ≠ ⊤\) such that \(U ∧ V ≤ P\) implies \(U ≤ P\) or
+\(V ≤ P\). The point \(p\) corresponds to
+\(P = ⋁\{U\;{:}\;p^{-1}(U) = 0\}\), and \(p^{-1}(U) = 0\) if and only if
+\(U ≤ P\).}
+
+\emph{Proof.} Let \(p\) be a point. Since \(p^{-1}\) preserves joins,
+\(p^{-1}(P) = 0\), so \(p^{-1}(U) = 0\) if and only if \(U ≤ P\). As
+\(p^{-1}(⊤) = 1\), \(P ≠ ⊤\). If \(U ∧ V ≤ P\), then
+\(p^{-1}(U) ∧ p^{-1}(V) = 0\), so one of the two is 0: \(P\) is prime.
+
+Conversely, let \(P\) be prime and put \(p^{-1}(U) = 0\) if \(U ≤ P\),
+and 1 otherwise. Then \(p^{-1}(⊤) = 1\). The map preserves binary meets
+since \(P\) is prime, and joins since \(⋁U_{i} ≤ P\) if and only if all
+\(U_{i} ≤ P\). ∎
+
+For \(X = \operatorname{Loc}(S)\) the prime elements are the complements
+of the irreducible closed sets, and this is
+\xref{it-IV-12.6}{Book IV, Theorem 12.6}.
+
+\head{From spaces to locales and back}
+
+\nexttarget{it-\bookid-20.5}\statement{Theorem 20.5}{Loc is left adjoint to pt}{Mac Lane and Moerdijk, Theorem IX.3.1}{For a space \(S\) and a locale \(X\) there is a bijection, natural in
+\(S\) and \(X\), between continuous maps \(S → \operatorname{pt}(X)\)
+and maps of locales \(\operatorname{Loc}(S) → X\). The unit
+\(η\;{:}\;S → \operatorname{pt}(\operatorname{Loc}(S))\) sends \(s\) to
+the point with ``\(U ↦ 1\) if \(s ∈ U\), and 0 otherwise''. The counit
+\(ε\;{:}\;\operatorname{Loc}(\operatorname{pt}(X)) → X\) has the frame
+map \(ε^{-1}(U) = \operatorname{pt}(U)\).}
+
+\figVIIItwentyTranspose
+
+\head{Proof, step by step: Loc is left adjoint to pt (Theorem 20.5)}
+
+Let \(S\) be a space and \(X\) a locale.
+
+\begin{steps}
+\step{From \(g\) to \(f\).}{It is open since \(g\) is continuous. \(V ↦ \operatorname{pt}(V)\)
+preserves finite meets and joins, and so does taking preimages.}{Let \(g\;{:}\;S → \operatorname{pt}(X)\) be continuous. For \(V ∈ 𝒪(X)\)
+put
+\(f^{-1}(V) = g^{-1}(\operatorname{pt}(V)) = \{s\;{:}\;g(s)^{-1}(V) = 1\}\).
+This is a frame map \(𝒪(X) → 𝒪(S)\), so a map of locales
+\(f\;{:}\;\operatorname{Loc}(S) → X\).}
+\step{From \(f\) to \(g\).}{\(η(s)^{-1}(U) = 1\) means \(s ∈ U\), and \(U ↦\) ``\(s ∈ U\)'' is a
+frame map, since \(s\) lies in a union exactly when it lies in a member,
+and in an intersection exactly when it lies in both sets.}{Let \(f\;{:}\;\operatorname{Loc}(S) → X\). For \(s ∈ S\) let \(g(s)\) be
+the composite \(f ∘ η(s)\;{:}\;1 → \operatorname{Loc}(S) → X\). So
+\(g(s)^{-1}(V) = 1\) if and only if \(s ∈ f^{-1}(V)\).}
+\step{\(g\) is continuous.}{Every open set of \(\operatorname{pt}(X)\) is some
+\(\operatorname{pt}(V)\).}{\(g^{-1}(\operatorname{pt}(V)) = \{s\;{:}\;g(s)^{-1}(V) = 1\} = f^{-1}(V)\),
+which is open.}
+\step{The two are inverse.}{A point is determined by the \(V\) that it sends to 1, and an open set
+by its elements. So \(g\) determines \(f\), \(f\) determines \(g\), and
+going around gives back what we started with.}{Both constructions are expressed by one equivalence:
+\(g(s)^{-1}(V) = 1\) if and only if \(s ∈ f^{-1}(V)\).}
+\step{Naturality.}{Insert these maps in the equivalence of step 4.}{Composing \(g\) with a continuous map \(S^{\prime} → S\), or with
+\(\operatorname{pt}(h)\) for \(h\;{:}\;X → X^{\prime}\), corresponds to
+composing \(f\) with Loc of the first, or with \(h\).}
+\step{Unit and counit.}{Unit and counit are the transposes of identities.}{For \(X = \operatorname{Loc}(S)\) and \(f = 1\), step 2 gives \(g = η\).
+For \(S = \operatorname{pt}(X)\) and \(g = 1\), step 1 gives
+\(f^{-1}(V) = \operatorname{pt}(V)\). ∎}
+\end{steps}
+
+\nexttarget{it-\bookid-20.6}\statement{Definition 20.6}{Enough points}{Mac Lane and Moerdijk, §IX.3}{A locale \(X\) \emph{has enough points}, or is \emph{spatial}, if
+\(\operatorname{pt}(U) = \operatorname{pt}(V)\) implies \(U = V\), for
+all \(U\), \(V ∈ 𝒪(X)\).}
+
+\nexttarget{it-\bookid-20.7}\statement{Proposition 20.7}{Sober spaces are spatial locales}{Mac Lane and Moerdijk, Propositions IX.3.2 and IX.3.3 and Corollary IX.3.4}{\begin{itemize}
+\tightlist
+\item
+  (a) A space \(S\) is sober if and only if
+  \(η\;{:}\;S → \operatorname{pt}(\operatorname{Loc}(S))\) is a
+  homeomorphism. Every space \(\operatorname{pt}(X)\) is sober.
+\item
+  (b) A locale \(X\) has enough points if and only if \(ε\) is an
+  isomorphism, if and only if \(X ≅ \operatorname{Loc}(S)\) for some
+  space \(S\).
+\item
+  (c) Loc and pt restrict to an equivalence between sober spaces and
+  locales with enough points.
+\end{itemize}}
+
+\emph{Proof.} (a) By \xref{it-IV-12.7}{Book IV, Corollary 12.7}, \(S\)
+is sober if and only if \(η\) is a bijection. A bijective \(η\) is a
+homeomorphism, because \(s ∈ U\) if and only if
+\(η(s) ∈ \operatorname{pt}(U)\), and the sets \(\operatorname{pt}(U)\)
+are all the open sets.
+
+For the second claim, let \(S = \operatorname{pt}(X)\). A triangle
+identity says \(\operatorname{pt}(ε) ∘ η = 1\). The frame map \(ε^{-1}\)
+is onto \(𝒪(\operatorname{pt}(X))\), so \(\operatorname{pt}(ε)\), which
+sends \(q\) to the composite \(q^{-1} ∘ ε^{-1}\), is injective. It is
+also onto, by the identity. So \(\operatorname{pt}(ε)\) is a bijection,
+and so is \(η\).
+
+(b) \(ε^{-1}\) is onto. It is injective exactly when \(X\) has enough
+points. So \(X\) has enough points if and only if \(ε\) is an
+isomorphism, and then \(X ≅ \operatorname{Loc}(S)\) for
+\(S = \operatorname{pt}(X)\). Finally, \(\operatorname{Loc}(S)\) has
+enough points: if \(s ∈ U ∖ V\), then \(η(s)\) is in
+\(\operatorname{pt}(U)\) and not in \(\operatorname{pt}(V)\).
+
+(c) By (a) and (b), the unit and the counit are isomorphisms on these
+subcategories, and Loc and pt take values in them. ∎
+
+\head{Sublocales: subspaces without points}
+
+If \(R\) is a subspace of \(S\), then \(V ↦ V ∩ R\) is a frame map
+\emph{onto} \(𝒪(R)\). If \(g\;{:}\;R → S\) is onto, \(V ↦ g^{-1}(V)\) is
+injective. This motivates the definition below.
+
+A sublocale is described by what it does to open sets. If \(R\) is a
+subspace of \(S\), two open sets of \(S\) may have the same trace on
+\(R\). The nucleus sends \(U\) to the largest open set with the same
+trace: \(j(U)\) is the largest \(V\) with \(V ∩ R = U ∩ R\). The fixed
+open sets are the ``largest representatives'', one for each open set of
+\(R\). The definition of a nucleus keeps this and forgets \(R\).
+
+\figVIIItwentyTrace
+
+\nexttarget{it-\bookid-20.8}\statement{Definition 20.8}{Embedding; surjection; nucleus}{Mac Lane and Moerdijk, §IX.4}{A map of locales \(f\;{:}\;Y → X\) is an \emph{embedding} if \(f^{-1}\)
+is onto, and a \emph{surjection} if \(f^{-1}\) is injective. A
+\emph{nucleus} on \(X\) is a map \(j\;{:}\;𝒪(X) → 𝒪(X)\) with
+
+\display{U \le j(U), \qquad j(j(U)) = j(U), \qquad j(U \wedge V) = j(U) \wedge j(V).}}
+
+\nexttarget{it-\bookid-20.9}\statement{Proposition 20.9}{}{Mac Lane and Moerdijk, Proposition IX.4.3}{Let \(j\) be a nucleus on \(X\). The set \(\{U\;{:}\;j(U) = U\}\) is a
+frame, with the finite meets of \(𝒪(X)\) and with \(j(⋁U_{i})\) as the
+join of the \(U_{i}\). Write \(X_{j}\) for its locale. Then \(U ↦ j(U)\)
+is a frame map onto \(𝒪(X_{j})\), so it defines an embedding
+\(i\;{:}\;X_{j} → X\). Its direct image \(i_{*}\) is the inclusion.}
+
+\emph{Proof.} \emph{Meets and joins of fixed elements.} A nucleus
+preserves the order, since \(U ≤ V\) means \(U ∧ V = U\). If \(U\) and
+\(V\) are fixed, so is \(U ∧ V\), and \(⊤\) is fixed. If all \(U_{i}\)
+are fixed, then \(j(⋁U_{i})\) is a fixed upper bound, and a fixed upper
+bound \(W\) satisfies \(⋁U_{i} ≤ W\), so \(j(⋁U_{i}) ≤ j(W) = W\). So
+\(j(⋁U_{i})\) is the join.
+
+\emph{The distributive law.} For fixed \(V\),
+
+\display{V \wedge j\Big(\bigvee_i U_i\Big) = j(V) \wedge j\Big(\bigvee_i U_i\Big) = j\Big(V \wedge \bigvee_i U_i\Big) = j\Big(\bigvee_i (V \wedge U_i)\Big),}
+
+which is the distributive law.
+
+\emph{\(j\) is a frame map onto the fixed elements.} The map \(j\)
+preserves \(⊤\) and binary meets. It preserves joins:
+\(j(⋁U_{i}) ≤ j(⋁j(U_{i})) ≤ j(j(⋁U_{i})) = j(⋁U_{i})\). It is onto,
+because fixed elements are their own images. For \(V ∈ 𝒪(X)\) and \(U\)
+fixed, \(j(V) ≤ U\) if and only if \(V ≤ U\), so the right adjoint is
+the inclusion. ∎
+
+\head{Open, closed and double negation}
+
+The \(X_{j}\) are the \emph{sublocales} of \(X\). Three kinds are used
+all the time (\xref{ex-VIII-20.6}{exercises 20.6},
+\xref{ex-VIII-20.7}{20.7} and \xref{ex-VIII-20.8}{20.8}). Let
+\(U ∈ 𝒪(X)\).
+
+\begin{itemize}
+\tightlist
+\item
+  The \emph{open} sublocale \(U\): \(j(W) = (U ⇒ W)\). Its frame is
+  isomorphic to \({↓}U = \{W\;{:}\;W ≤ U\}\).
+\item
+  The \emph{closed} sublocale \(X − U\): \(j(W) = U ∨ W\). Its frame is
+  \({↑}U = \{W\;{:}\;U ≤ W\}\).
+\item
+  The \emph{double negation} sublocale \(X_{¬¬}\): \(j(W) = ¬¬W\). Its
+  frame is a complete Boolean algebra.
+\end{itemize}
+
+\figVIIItwentyOpenClosed
+
+Compare this with \xref{sec-VIII-16}{section 16}. There, a topology
+\(j\) on a topos has a closure operator on subobjects with the same
+three laws, and gives a subtopos. Here a nucleus gives a sublocale.
+\xref{sec-VIII-21}{Section 21} shows that this is the same theorem,
+applied to \(\operatorname{Sh}(X)\).
+
+\head{Every map factors through its image}
+
+\nexttarget{it-\bookid-20.10}\statement{Theorem 20.10}{Factorisation of maps of locales}{Mac Lane and Moerdijk, Theorems IX.4.4 and IX.4.6 and Lemma IX.4.5}{Let \(f\;{:}\;Y → X\) be a map of locales.
+
+\begin{itemize}
+\tightlist
+\item
+  (a) \(j = f_{*} ∘ f^{-1}\) is a nucleus on \(X\), and \(f = i ∘ p\)
+  for a surjection \(p\;{:}\;Y → X_{j}\). \(X_{j}\) is called the
+  \emph{image} of \(f\).
+\item
+  (b) For a nucleus \(k\) on \(X\), \(f\) factors through \(X_{k}\) if
+  and only if \(f^{-1} ∘ k = f^{-1}\), if and only if \(k(U) ≤ j(U)\)
+  for all \(U\).
+\item
+  (c) Let \(u ∘ p = v ∘ q\), where \(p\;{:}\;Y → A\) is a surjection and
+  \(v\;{:}\;B → X\) an embedding. Then there is exactly one map
+  \(g\;{:}\;A → B\) with \(g ∘ p = q\) and \(v ∘ g = u\). If \(u\) is an
+  embedding and \(q\) a surjection, \(g\) is an isomorphism.
+\end{itemize}}
+
+\figVIIItwentyFactor
+
+\emph{Proof.} We begin with (b), which is used for (a).
+
+(b) If \(f = i ∘ p\) with \(i\;{:}\;X_{k} → X\), then
+\(f^{-1} = p^{-1} ∘ k\), so \(f^{-1} ∘ k = p^{-1} ∘ k ∘ k = f^{-1}\).
+Conversely, let \(f^{-1} ∘ k = f^{-1}\) and let \(p^{-1}\) be the
+restriction of \(f^{-1}\) to \(𝒪(X_{k})\). It preserves finite meets. It
+preserves joins, since
+\(f^{-1}(k(⋁U_{i})) = f^{-1}(⋁U_{i}) = ⋁f^{-1}(U_{i})\). And
+\(p^{-1}(k(U)) = f^{-1}(U)\), so \(i ∘ p = f\).
+
+For the last equivalence: \(f^{-1}(U) ≤ f^{-1}(k(U))\) always holds, and
+\(f^{-1}(k(U)) ≤ f^{-1}(U)\) if and only if \(k(U) ≤ f_{*}(f^{-1}(U))\).
+
+(a) \(U ≤ f_{*}(f^{-1}(U))\) by adjointness. By
+\xref{it-VIII-20.2}{Proposition 20.2},
+\(j ∘ j = f_{*} ∘ f^{-1} ∘ f_{*} ∘ f^{-1} = j\). Both \(f^{-1}\) and
+\(f_{*}\) preserve binary meets. So \(j\) is a nucleus.
+
+By (b) with \(k = j\), \(f = i ∘ p\), where \(p^{-1}\) is the
+restriction of \(f^{-1}\) to the fixed elements. If \(U\) and \(V\) are
+fixed and \(f^{-1}(U) = f^{-1}(V)\), then
+\(U = f_{*}(f^{-1}(U)) = f_{*}(f^{-1}(V)) = V\). So \(p^{-1}\) is
+injective.
+
+(c) The frame map \(v^{-1}\) is onto. So \(g^{-1}\) is determined by the
+condition \(g^{-1}(v^{-1}(V)) = u^{-1}(V)\), and we must check that this
+is a good definition. If \(v^{-1}(V) = v^{-1}(V^{\prime})\), then
+\(p^{-1}(u^{-1}(V)) = q^{-1}(v^{-1}(V)) = q^{-1}(v^{-1}(V^{\prime})) = p^{-1}(u^{-1}(V^{\prime}))\),
+and \(p^{-1}\) is injective, so \(u^{-1}(V) = u^{-1}(V^{\prime})\).
+
+As \(v^{-1}\) is onto and preserves finite meets and joins, \(g^{-1}\)
+preserves them. By definition \(v ∘ g = u\), and
+\(p^{-1}(g^{-1}(v^{-1}(V))) = p^{-1}(u^{-1}(V)) = q^{-1}(v^{-1}(V))\)
+gives \(g ∘ p = q\).
+
+If \(u^{-1} = g^{-1} ∘ v^{-1}\) is onto, so is \(g^{-1}\); if
+\(q^{-1} = p^{-1} ∘ g^{-1}\) is injective, so is \(g^{-1}\). Then
+\(g^{-1}\) is a bijective frame map, hence an isomorphism. ∎
+
+Three consequences:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  Every embedding is, up to isomorphism, some \(X_{j} → X\): in (a), if
+  \(f\) is an embedding, so is \(p\), hence \(p\) is an isomorphism.
+\item
+  The sublocale \(X_{j}\) is contained in \(X_{k}\) exactly when
+  \(k ≤ j\).
+\item
+  And if \(f\;{:}\;Y → X\) is any map and \(k\) a nucleus on \(Y\), the
+  image of the sublocale \(Y_{k}\) under \(f\) has the nucleus
+  \(f_{*} ∘ k ∘ f^{-1}\), by (a) applied to the composite
+  \(Y_{k} → Y → X\).
+\end{itemize}
+
+\head{A sublocale without points}
+
+\nexttarget{it-\bookid-20.11}\statement{Theorem 20.11}{Sublocales without points}{Mac Lane and Moerdijk, §IX.4}{Let \(T\) be a non-empty Hausdorff space without isolated points: no set
+\(\{t\}\) is open. Then the sublocale \(X_{¬¬}\) of
+\(X = \operatorname{Loc}(T)\) has no points, although it is not trivial:
+\(⊥ ≠ ⊤\) in its frame.}
+
+\figVIIItwentyHole
+
+\emph{Proof.} The elements of \(𝒪(X_{¬¬})\) are the open sets \(W\) with
+\(¬¬W = W\). Both \(∅\) and \(T\) are among them, and \(∅ ≠ T\).
+
+Suppose that \(p\;{:}\;1 → X_{¬¬}\) is a point, and let
+\(i\;{:}\;X_{¬¬} → X\) be the embedding, so \(i^{-1}(W) = ¬¬W\). Then
+\(i ∘ p\) is a point of \(\operatorname{Loc}(T)\). \(T\) is Hausdorff,
+hence sober (\xref{it-IV-12.13}{Book IV, Theorem 12.13}). So there is
+\(t ∈ T\) with \(p^{-1}(¬¬W) = 1\) if and only if \(t ∈ W\), for every
+open \(W\).
+
+Take \(W = T ∖ \{t\}\), which is open. Since \(t ∉ W\),
+\(p^{-1}(¬¬W) = 0\). But \(¬W\) is the largest open set disjoint from
+\(W\), so \(¬W ⊆ \{t\}\), and \(¬W = ∅\) since \(t\) is not isolated.
+Hence \(¬¬W = T\), and \(p^{-1}(¬¬W) = p^{-1}(T) = 1\). This is a
+contradiction. ∎
+
+\head{Example: all sublocales of the Sierpiński space}
+
+Let \(Σ = \{0, 1\}\) with the open sets \(∅ < \{1\} < Σ\), and write
+\(𝒪(Σ) = \{⊥, a, ⊤\}\) with \(a = \{1\}\). A nucleus \(j\) is determined
+by its set of fixed elements, since \(j(U)\) is the least fixed element
+above \(U\). The set contains \(⊤\). So there are at most four nuclei.
+
+\figVIIItwentySierpinski
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}llll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Fixed elements} & \leavevmode{\sffamily\bfseries\color{ac} \(j(⊥)\)} & \leavevmode{\sffamily\bfseries\color{ac} \(j(a)\)} & \leavevmode{\sffamily\bfseries\color{ac} Sublocale} \\\midrule
+\(⊥\), \(a\), \(⊤\) & \(⊥\) & \(a\) & \(Σ\) itself \\
+\(a\), \(⊤\) & \(a\) & \(a\) & closed: \(j(W) = a ∨ W\); the point 0 \\
+\(⊥\), \(⊤\) & \(⊥\) & \(⊤\) & open: \(j(W) = (a ⇒ W)\); the point 1 \\
+\(⊤\) & \(⊤\) & \(⊤\) & the empty sublocale \\
+\bottomrule\end{tabular}}\par\vspace{8pt}
+
+\emph{Check.} In the third row, \(a ⇒ ⊥\) is the largest \(W\) with
+\(W ∧ a = ⊥\), which is \(⊥\), and \(a ⇒ a = ⊤\). So \(j(W) = (a ⇒ W)\).
+It is also \(¬¬\), since \(¬⊥ = ⊤\) and \(¬a = ⊥\). All four maps are
+nuclei, by \xref{ex-VIII-20.6}{exercises 20.6} and
+\xref{ex-VIII-20.7}{20.7} and because the identity and the constant map
+\(⊤\) are nuclei.
+
+\emph{Reading the table.} The four sublocales correspond to the four
+subsets of \(Σ\): \(Σ\), \(\{0\}\), \(\{1\}\), \(∅\). The subspace
+\(\{0\}\) is closed. The trace of $a$ on it is \(∅\), so $a$ and \(⊥\)
+are not distinguished: \(j(⊥) = a\). For the subspace \(\{1\}\), $a$ and
+\(⊤\) have the same trace, so \(j(a) = ⊤\).
+
+\emph{For \(ℝ\) the picture is quite different.} Besides the subspaces,
+there is for instance the sublocale \(ℝ_{¬¬}\). By
+\xref{it-VIII-20.11}{Theorem 20.11} it has no points. The only subset
+without points is \(∅\), and \(ℝ_{¬¬}\) is not the empty sublocale. So
+it does not come from any subset.
+
+\begin{mistakes}
+\mistake{Getting the direction wrong.}{A map of locales \(Y → X\) is a frame map \(𝒪(X) → 𝒪(Y)\), as for the
+preimage under a continuous map. An embedding of locales has a frame map
+that is \emph{onto}.}
+\mistake{Thinking that a sublocale is determined by its points.}{\(ℝ_{¬¬}\) has no points and is not empty
+(\xref{it-VIII-20.11}{Theorem 20.11}).}
+\mistake{Computing joins in \(X_{j}\) as in \(X\).}{The join is \(j(⋁U_{i})\). Finite meets are those of \(X\).}
+\mistake{Confusing sober with \(T_{1}\).}{The Sierpiński space is sober and not \(T_{1}\); an infinite set with
+the cofinite topology is \(T_{1}\) and not sober
+(\xref{ex-VIII-20.10}{exercise 20.10}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VIII-21}{Section 21} moves from the locale \(X\) to the topos
+\(\operatorname{Sh}(X)\): maps of locales become geometric morphisms,
+and nuclei become topologies. \xref{sec-VIII-22}{Section 22} covers
+every Grothendieck topos by a localic one, and this proves the theorems
+of Barr and Deligne. Every Grothendieck topos can be built from locales,
+by a theorem of Joyal and Tierney stated in
+\xref{sec-VIII-28}{section 28}. For the theory of locales itself, see P.
+Johnstone, \emph{Stone Spaces} (1982), and J. Picado and A. Pultr,
+\emph{Frames and Locales} (2012).
+
+\takeaway{A locale is a frame with the arrows reversed. The functor Loc from
+spaces to locales has the right adjoint pt, and the two restrict to an
+equivalence between sober spaces and locales with enough points.
+Sublocales are given by nuclei, and every map of locales factors
+uniquely as a surjection followed by an embedding.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-20.1}{20.1},
+\xref{ex-\bookid-20.6}{20.6}, \xref{ex-\bookid-20.10}{20.10},
+\xref{ex-\bookid-20.11}{20.11}, \xref{ex-\bookid-20.14}{20.14}.
+
+\exercise{20.1}{}{}{Compute \(f_{*}\) for (a) the map \(\operatorname{Loc}(S) → 1\), where
+\(S\) is a non-empty space;
+
+(b) the map \(\hat{x}\;{:}\;1 → \operatorname{Loc}(S)\) given by a point
+\(x ∈ S\). In (b), check that \(f_{*}(0)\) is a prime element.}
+\exercise{20.2}{}{cf. Mac Lane and Moerdijk, ch. IX, ex. 1}{Show that the dual law \(U ∨ ⋀_{i}V_{i} = ⋀_{i}(U ∨ V_{i})\) fails in
+\(𝒪(ℝ)\), where \(⋀\) is the interior of the intersection.}
+\exercise{20.3}{}{cf. Mac Lane and Moerdijk, ch. IX, ex. 1}{Let \(g\;{:}\;S → T\) be continuous and \(f = \operatorname{Loc}(g)\).
+Show that \(f_{*}(U)\) is the complement in \(T\) of the closure of
+\(g(S ∖ U)\).}
+\exercise{20.4}{}{}{Show that \(U ↦ \operatorname{pt}(U)\) preserves finite meets and all
+joins, and that
+\(\operatorname{pt}(f)^{-1}(\operatorname{pt}(U)) = \operatorname{pt}(f^{-1}(U))\)
+for a map of locales \(f\).}
+\exercise{20.5}{}{}{Show that 1 is terminal in \(\mathbf{Loc}\). Find the initial locale.}
+\exercise{20.6}{}{}{Let \(U ∈ 𝒪(X)\). Show that \(j(W) = U ∨ W\) is a nucleus with
+\(𝒪(X_{j}) = {↑}U\).}
+\exercise{20.7}{}{}{Let \(U ∈ 𝒪(X)\). Show that \(j(W) = (U ⇒ W)\) is a nucleus, and that
+\(W ↦ U ∧ W\) is an isomorphism from \(𝒪(X_{j})\) to \({↓}U\).}
+\exercise{20.8}{}{}{Show that \(¬¬\) is a nucleus on every locale, and that \(𝒪(X_{¬¬})\) is
+a complete Boolean algebra.}
+\exercise{20.9}{◆}{cf. Mac Lane and Moerdijk, Lemma IX.4.2}{Let \(f\;{:}\;Y → X\) be a map of locales. Show that \(f\) is a
+surjection if and only if \(f_{*} ∘ f^{-1} = 1\), if and only if
+\(f_{*}\) is onto; and that \(f\) is an embedding if and only if
+\(f^{-1} ∘ f_{*} = 1\), if and only if \(f_{*}\) is injective.}
+\exercise{20.10}{◆}{}{Let \(S\) be an infinite set with the cofinite topology. Describe the
+space \(\operatorname{pt}(\operatorname{Loc}(S))\) and the map
+\(η\;{:}\;S → \operatorname{pt}(\operatorname{Loc}(S))\).}
+\exercise{20.11}{◆}{cf. Mac Lane and Moerdijk, ch. IX, ex. 3}{Let \(B\) be a complete Boolean algebra, regarded as the frame of a
+locale \(X\). Show that the points of \(X\) correspond to the atoms of
+\(B\) (\xref{ex-VII-28.14}{Book VII, exercise 28.14}).}
+\exercise{20.12}{◆}{}{Let \(F\) be a subset of the frame \(𝒪(X)\). Show that \(F\) is the set
+of fixed elements of a nucleus if and only if \(F\) is closed under all
+meets and \(U ⇒ W ∈ F\) for all \(U ∈ 𝒪(X)\) and \(W ∈ F\).}
+\exercise{20.13}{◆}{}{Let \(T\) be a \(T_{1}\) space. Show that different subspaces of \(T\)
+give different sublocales of \(\operatorname{Loc}(T)\). Show that this
+can fail if \(T\) is not \(T_{0}\).}
+\exercise{20.14}{★}{}{A sublocale \(X_{j}\) is \emph{dense} if \(j(⊥) = ⊥\). Show that
+\(X_{¬¬}\) is dense and that it is contained in every dense sublocale.
+Deduce that \(\operatorname{Loc}(ℚ)\) and \(\operatorname{Loc}(ℝ ∖ ℚ)\),
+as sublocales of \(\operatorname{Loc}(ℝ)\), have a common sublocale that
+is not trivial.}
+\exercise{20.15}{★}{}{Show that \(ε\;{:}\;\operatorname{Loc}(\operatorname{pt}(X)) → X\) is an
+embedding, that its nucleus is \(j(U) = ⋀\)\{\(P\;{:}\;P\) prime,
+\(U ≤ P\)\}, and that \(X_{j}\) is the largest sublocale of \(X\) with
+enough points.}
+
+\hinthead
+
+\hint{20.9}{Use the two equations of \xref{it-VIII-20.2}{Proposition 20.2}.}
+\hint{20.10}{Find the prime elements of \(𝒪(S)\).}
+\hint{20.11}{Given a point with prime element \(P\), look at \(¬P\).}
+\hint{20.12}{Given \(F\), let \(j(V)\) be the meet of the elements of \(F\) above
+\(V\). For the third law of a nucleus, use the implication.}
+\hint{20.13}{Let \(t ∈ R ∖ R^{\prime}\), and apply both nuclei to \(T ∖ \{t\}\).}
+\hint{20.14}{Compare \(j(U) ∧ ¬U\) with \(j(⊥)\).}
+\hint{20.15}{\(ε^{-1}\) is onto. A locale with enough points is some
+\(\operatorname{Loc}(S)\), so use the adjunction.}

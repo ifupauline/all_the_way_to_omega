@@ -1,0 +1,612 @@
+\gdef\seclabel{Core}\sectionpage{13}{Intuitionistic logic and Kripke frames in a topos}{after Goldblatt, §8.1--8.4\par\lab{You need} \xref{sec-VII-9}{Sections 9} (the calculus CL, validity),
+\xref{sec-VII-11}{11} (Boolean toposes) and \xref{sec-VII-12}{12}
+(implication of subobjects); \xref{sec-VI-10}{Book VI, sections 10}
+(Kripke models) and \xref{sec-VI-11}{11} (Heyting algebras)}
+
+\head{The question}
+
+Which laws of logic hold in \emph{every} topos? And when a classical law
+fails in a topos, what does the failure look like?
+
+\head{The idea}
+
+Implication in a Heyting algebra is the best approximation from below to
+``if \(a\) then \(b\)'', and negation is the largest element
+incompatible with \(a\). In \(\operatorname{Sub}(d)\), ``incompatible''
+means ``meets \(f\) only in \(0_{d}\)'', and
+\xref{it-VII-13.4}{Theorem 13.4} (b) shows that the complement \({−}f\)
+of \xref{sec-VII-10}{section 10}, defined through the truth arrow \(¬\),
+is exactly this largest element. So \({−}f\) need not satisfy
+\(f ∪ {−}f ≃ 1_{d}\): there may be a gap between \(f\) and \({−}f\).
+
+The Kripke picture explains where the gaps come from. A stage \(p\) is a
+state of knowledge, and the hereditary sets
+(\xref{it-VII-13.8}{Definition 13.8} below) are the propositions that,
+once known, stay known. A sentence that is not known at \(p\) but
+becomes known at some later \(q\) is neither true nor false at \(p\).
+
+\figVIIthirteenGap
+
+\head{What Book VI has already done}
+
+Book VI has done most of the logic of this section: intuitionistic logic
+and the BHK reading (\xref{sec-VI-9}{Book VI, section 9}), Kripke
+semantics (\xref{sec-VI-10}{Book VI, section 10}), Heyting algebras and
+algebraic semantics (\xref{sec-VI-11}{Book VI, section 11}).
+
+Here we translate that work into Goldblatt's notation and spend the
+space on the topos side: \(\operatorname{Sub}(d)\) is a Heyting algebra
+in every topos (\xref{sec-VII-12}{section 12}), topos validity is
+validity in the Heyting algebra of truth values, and the Kripke frames
+of Book VI lead to the toposes of \xref{sec-VII-14}{section 14}. As in
+\xref{sec-VII-9}{section 9}, sentences use \(∼\) and \(⊃\), and truth
+arrows use \(¬\) and \(⇒\).
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}ll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Book VI} & \leavevmode{\sffamily\bfseries\color{ac} This Book (Goldblatt)} \\\midrule
+formula \(φ\), atom \(p\) & sentence \(α\), sentence letter \(π\) \\
+\(¬φ\) (that is, \(φ → ⊥\)), \(φ → ψ\) & \({∼}α\), \(α ⊃ β\) \\
+Kripke model on \((K, ≤ )\), node \(k\) & model \(M\) on a frame \(P\), stage \(p\) \\
+\(k ⊩ φ\) & \(M ⊨_{p} α\) \\
+up-set, \({↑}k\), Up\((K)\) & hereditary set, \([p)\), \(P^{+}\) \\
+\bottomrule\end{tabular}}\par\vspace{8pt}
+
+\head{The calculus IL}
+
+\nexttarget{it-\bookid-13.1}\statement{Definition 13.1}{The calculus IL}{Goldblatt, §8.2}{\emph{Heyting's calculus} IL has the axioms I--XI of the calculus CL of
+\xref{sec-VII-9}{section 9} (all of them except XII, \(α ∨ {∼}α\)), and
+the single rule of detachment. We write \(⊢_{\mathrm{IL}} α\) when \(α\)
+is an \emph{IL-theorem}.}
+
+IL-theorems include \(α ⊃ {∼}{∼}α\), \({∼}{∼}{∼}α ⊃ {∼}α\) and
+\({∼}{∼}(α ∨ {∼}α)\). Classical tautologies that are not IL-theorems
+include \(α ∨ {∼}α\), \({∼}{∼}α ⊃ α\), \({∼}α ∨ {∼}{∼}α\) and
+\((α ⊃ β) ∨ (β ⊃ α)\) (for sentence letters,
+\xref{it-VI-10.8}{Book VI, Proposition 10.8} and
+\xref{ex-VI-10.3}{exercise 10.3}).
+
+\nexttarget{it-\bookid-13.2}\statement{Theorem 13.2}{}{Goldblatt, §8.3}{A sentence is an IL-theorem if and only if it is valid in every Heyting
+algebra.}
+
+Goldblatt checks that the axioms I--XI are valid and that detachment
+preserves validity, and proves the converse with the Lindenbaum algebra
+of IL, exactly as in \xref{it-VI-11.12}{Book VI, Theorem 11.12}; we do
+not repeat this.
+
+By \xref{it-VI-11.8}{Book VI, Theorems 11.8} and
+\xref{it-VI-11.12}{11.12}, the propositional formulas valid in every
+Heyting algebra are exactly the intuitionistically derivable ones. So
+\(α\) is an IL-theorem if and only if the formula obtained from \(α\) by
+writing \(¬\) for \(∼\) and \(→\) for \(⊃\) is intuitionistically
+derivable in the sense of \xref{it-VI-9.2}{Book VI, Definition 9.2}: IL
+and the natural deduction of Book VI prove the same things.
+
+\Needspace{16\baselineskip}
+
+\head{Heyting algebras}
+
+\nexttarget{it-\bookid-13.3}\statement{Definition 13.3}{Heyting algebra}{Goldblatt, §8.3}{Let \(L\) be a lattice and \(a\), \(b ∈ L\). The \emph{pseudo-complement
+of a relative to \(b\)} is the greatest \(x ∈ L\) with \(a ∧ x ≤ b\), if
+it exists; it is written \(a ⇒ b\), and it is characterised by
+
+\display{x \le (a \Rightarrow b) \iff a \wedge x \le b \qquad \text{for all } x \in L}
+
+\(L\) is \emph{relatively pseudo-complemented} if \(a ⇒ b\) exists for
+all \(a\), \(b\). A \emph{Heyting algebra} is a relatively
+pseudo-complemented lattice with a least element 0. Its
+\emph{pseudo-complement} is \(¬a = a ⇒ 0\), the greatest \(x\) with
+\(a ∧ x = 0\).
+
+For a Heyting algebra \(H\) and a sentence \(α\), \(H ⊨ α\) means that
+\(α\) is valid in \(H\) (\xref{it-VI-11.6}{Book VI, Definition 11.6},
+with \(¬\) for \(∼\) and \(⇒\) for \(⊃\)).}
+
+A relatively pseudo-complemented lattice always has a greatest element,
+\(a ⇒ a\) (\xref{ex-VII-13.1}{exercise 13.1}), so a Heyting algebra in
+this sense is the same as in
+\xref{it-VI-11.1}{Book VI, Definition 11.1}. Examples:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  every power set \(𝒫(D)\) and every Boolean algebra;
+\item
+  the open sets \(𝒪(I)\) of a space
+  (\xref{it-IV-11.5}{Book IV, Theorem 11.5});
+\item
+  the hereditary sets \(P^{+}\) of a poset
+  (\xref{it-VI-11.3}{Book VI, Proposition 11.3});
+\item
+  every chain with a least and a greatest element
+  (\xref{ex-VII-13.2}{exercise 13.2});
+\item
+  the left ideals of a monoid (\xref{ex-VII-13.9}{exercise 13.9});
+\item
+  and, most importantly here, \(\operatorname{Sub}(d)\) in any topos.
+\end{itemize}
+
+\nexttarget{it-\bookid-13.4}\statement{Theorem 13.4}{\(\operatorname{Sub}(d)\) is a Heyting algebra}{Goldblatt, §8.3, Example 5}{Let \(ℰ\) be a topos and \(d\) an object of \(ℰ\).
+
+(a) \((\operatorname{Sub}(d), ⊆ )\) is a Heyting algebra, with meet
+\(f ∩ g\), join \(f ∪ g\), least element \(0_{d}\;{:}\;0 ↣ d\), greatest
+element \(1_{d}\), and \(f ⇛ g\) as the pseudo-complement of \(f\)
+relative to \(g\).
+
+(b) The pseudo-complement of \(f\) in \(\operatorname{Sub}(d)\) is
+\({−}f\).
+
+(c) Order \(ℰ(d, Ω)\) by \(χ ≤ ψ\) if and only if \({∧} ∘ ⟨χ, ψ⟩ = χ\),
+and give it the operations
+
+\display{\chi \wedge \psi = \wedge \circ \langle \chi, \psi \rangle, \quad \chi \vee \psi = \vee \circ \langle \chi, \psi \rangle, \quad (\chi \Rightarrow \psi) = {\Rightarrow} \circ \langle \chi, \psi \rangle, \quad \neg\chi = \neg \circ \chi.}
+
+Then \(f ↦ χ_{f}\) is an isomorphism of Heyting algebras from
+\(\operatorname{Sub}(d)\) onto \(ℰ(d, Ω)\), with least element
+\({\operatorname{false}_{d}} = {\operatorname{false}} ∘ {!}_{d}\) and
+greatest element \(\operatorname{true}_{d}\).}
+
+In particular \((d = 1)\) the truth values \(ℰ(1, Ω)\) form a Heyting
+algebra, isomorphic to \(\operatorname{Sub}(1)\), with least element
+false, greatest element true, and the truth arrows as its operations.
+
+\emph{Proof.} Parts (a) and (b) are \xref{it-VII-12.4}{Corollary 12.4},
+in the words of \xref{it-VII-13.3}{Definition 13.3}.
+
+(c) The map \(f ↦ χ_{f}\) is a bijection by the \(Ω\)-axiom
+(\xref{sec-VII-2}{section 2}). The subobjects \(f ∩ g\), \(f ∪ g\),
+\(f ⇛ g\) and \({−}f\) are defined by their characters
+\({∧} ∘ ⟨χ_{f}, χ_{g}⟩\), \({∨} ∘ ⟨χ_{f}, χ_{g}⟩\),
+\({⇒} ∘ ⟨χ_{f}, χ_{g}⟩\) and \(¬ ∘ χ_{f}\)
+(\xref{sec-VII-10}{sections 10} and \xref{sec-VII-12}{12}), and
+\(f ⊆ g\) if and only if \({∧} ∘ ⟨χ_{f}, χ_{g}⟩ = χ_{f}\)
+(\xref{ex-VII-10.9}{exercise 10.9}; Goldblatt, Corollary to Theorem
+7.2.1).
+
+So the bijection preserves the order and carries the operations of (a)
+and (b) to those of (c). The character of \(1_{d}\) is
+\(\operatorname{true}_{d}\) (\xref{sec-VII-2}{section 2}), and that of
+\(0_{d}\) is \(\operatorname{false}_{d}\)
+(\xref{it-VII-8.6}{Proposition 8.6}). ∎
+
+\head{Validity only looks at the subobjects of 1}
+
+\nexttarget{it-\bookid-13.5}\statement{Theorem 13.5}{Topos validity is Heyting validity}{Goldblatt, §8.3}{For every topos \(ℰ\) and every sentence \(α\),
+
+\display{\mathcal{E} \models \alpha \iff \mathcal{E}(1, \Omega) \models \alpha \iff \mathrm{Sub}(1) \models \alpha}}
+
+\emph{Proof.} An \(ℰ\)-valuation \(V\) (\xref{sec-VII-9}{section 9})
+gives each sentence letter a truth value \(V(π) ∈ ℰ(1, Ω)\), and is
+extended by \(V({∼}α) = ¬ ∘ V(α)\), \(V(α ∧ β) = {∧} ∘ ⟨V(α), V(β)⟩\),
+and likewise for \(∨\) and \(⊃\). By \xref{it-VII-13.4}{Theorem 13.4}
+(c) with \(d = 1\), these are the Heyting operations of \(ℰ(1, Ω)\), and
+true is its greatest element.
+
+So \(ℰ\)-valuations are exactly the valuations in the Heyting algebra
+\(ℰ(1, Ω)\), with the same values on every sentence, and \(ℰ ⊨ α\) if
+and only if \(ℰ(1, Ω) ⊨ α\). Isomorphic Heyting algebras validate the
+same sentences, which gives the second equivalence. ∎
+
+\nexttarget{it-\bookid-13.6}\statement{Corollary 13.6}{}{Goldblatt, §8.3}{(a) Every IL-theorem is valid in every topos.
+
+(b) For a non-empty set \(I\), \(\mathbf{Bn}(I) ⊨ α\) if and only if
+\(α\) is a tautology.
+
+(c) For a topological space \(I\), \(\mathbf{Top}(I) ⊨ α\) if and only
+if \(𝒪(I) ⊨ α\). In particular \(\mathbf{Top}(ℝ)\) validates neither
+\(π ∨ {∼}π\) nor \({∼}{∼}π ⊃ π\).}
+
+\emph{Proof.} (a) By \xref{it-VII-13.2}{Theorem 13.2}, an IL-theorem is
+valid in every Heyting algebra, in particular in \(ℰ(1, Ω)\); apply
+\xref{it-VII-13.5}{Theorem 13.5}.
+
+(b) The subobjects of the terminal bundle are the subsets of \(I\),
+ordered by inclusion (\xref{sec-VII-4}{section 4}), so
+\(\operatorname{Sub}(1)\) is order-isomorphic to \(𝒫(I)\). An order
+isomorphism between Heyting algebras preserves all the operations, since
+they are defined from the order
+(\xref{it-VI-11.2}{Book VI, Proposition 11.2} (a)). \(𝒫(I)\) is a
+Boolean algebra with \(0 ≠ 1\), and validity in such an algebra is being
+a tautology (\xref{sec-VII-9}{section 9}).
+
+(c) In the same way, the subobjects of the terminal sheaf are the open
+subsets of \(I\), ordered by inclusion (\xref{sec-VII-4}{section 4}), so
+\(\operatorname{Sub}(1) ≅ 𝒪(I)\). The two sentences are not valid in
+\(𝒪(ℝ)\) (\xref{it-VI-11.10}{Book VI, Proposition 11.10}). ∎
+
+\Needspace{16\baselineskip}
+
+\head{Booleanness is one equation}
+
+\nexttarget{it-\bookid-13.7}\statement{Theorem 13.7}{}{Goldblatt, Theorem 8.3.1}{In a topos \(ℰ\), let \(⊤\) and \(⊥\) be the subobjects true : \(1 ↣ Ω\)
+and false : \(1 ↣ Ω\) of \(Ω\). The following are equivalent:
+
+\nopagebreak
+
+(A) \(ℰ\) is Boolean;
+
+(B) \(⊤ ≃ {−}⊥\) in \(\operatorname{Sub}(Ω)\);
+
+(C) \(¬ ∘ ¬ = 1_{Ω}\).}
+
+The walkthrough below proves it. (The equivalence of (A) and (C) was
+also \xref{ex-VII-12.15}{exercise 12.15}.)
+
+Compare (B) with \xref{it-VII-10.8}{Theorem 10.8}: \({−}⊤ ≃ ⊥\) holds in
+every topos, but \({−}⊥ ≃ ⊤\) only in a Boolean one. Note that (C) is
+about the arrow \(¬ ∘ ¬\), not about its values on true and false:
+\(¬ ∘ ¬ ∘ {\operatorname{true}} = \operatorname{true}\) and
+\(¬ ∘ ¬ ∘ {\operatorname{false}} = \operatorname{false}\) hold in every
+topos (\xref{sec-VII-9}{section 9}).
+
+\figVIIthirteenDouble
+
+\xref{it-VII-13.5}{Theorem 13.5} says that topos validity of
+propositional sentences only ever looks at \(\operatorname{Sub}(1)\).
+Booleanness is a property of every \(\operatorname{Sub}(d)\), and
+\xref{it-VII-13.7}{Theorem 13.7} shows that it can be read off the
+single arrow \(¬ ∘ ¬\;{:}\;Ω → Ω\). This is the difference between
+external and internal logic of \xref{sec-VII-11}{section 11}: \(M_{2}\)
+validates every tautology, but there \(¬ ∘ ¬\) sends the left ideal
+\(\{0\}\) to \(M\) (\xref{sec-VII-9}{section 9}), so \(M_{2}\) is not
+Boolean.
+
+\head{Proof, step by step: Booleanness from double negation (Theorem 13.7)}
+
+\begin{steps}
+\step{The two characters.}{The pullback of true along \(1_{Ω}\) is true itself; and \(¬\) is
+defined as the character of false (\xref{sec-VII-9}{section 9}).}{The character of \(⊤\) is \(1_{Ω}\), and the character of \(⊥\) is
+\(¬\).}
+\step{The character of \({−}⊥\) is \(¬ ∘ ¬\).}{\({−}f\) has character \(¬ ∘ χ_{f}\) (\xref{sec-VII-10}{section 10}),
+here with \(\chi_{\bot}\) \(= ¬\).}{}
+\step{(B) if and only if (C).}{The uniqueness part of the \(Ω\)-axiom (\xref{sec-VII-2}{section 2}). By
+steps 1 and 2, \(⊤ ≃ {−}⊥\) says exactly \(1_{Ω} = ¬ ∘ ¬\).}{Two subobjects of \(Ω\) are equal if and only if their characters are
+equal.}
+\step{(A) implies (C).}{In a Boolean algebra the pseudo-complement is the complement, and the
+complement of the complement is the element itself.}{Let \(ℰ\) be Boolean. Then \({−}{−}⊤ ≃ ⊤\) in the Boolean algebra
+\(\operatorname{Sub}(Ω)\). The characters of these two subobjects are
+\(¬ ∘ ¬\) and \(1_{Ω}\), so \(¬ ∘ ¬ = 1_{Ω}\).}
+\step{(C) implies (A).}{Booleanness of a topos is a property of every \(\operatorname{Sub}(d)\),
+and one equation between arrows gives it for all \(d\) at once.}{Let \(f\) be a subobject of any object \(d\). The character of
+\({−}{−}f\) is \(¬ ∘ ¬ ∘ χ_{f} = χ_{f}\), so \({−}{−}f ≃ f\). By
+\xref{it-VII-13.4}{Theorem 13.4}, \(\operatorname{Sub}(d)\) is a Heyting
+algebra, and now \(¬¬x = x\) for all its elements \(x\). Such a Heyting
+algebra is a Boolean algebra
+(\xref{it-VI-11.5}{Book VI, Proposition 11.5} (a)). So \(ℰ\) is Boolean.
+∎}
+\end{steps}
+
+\head{Frames and models}
+
+\nexttarget{it-\bookid-13.8}\statement{Definition 13.8}{Frames and models}{Goldblatt, §8.4}{A \emph{frame} is a poset \(P\), whose elements are called
+\emph{stages}. A subset \(S ⊆ P\) is \emph{hereditary} if \(p ∈ S\) and
+\(p ≤ q\) imply \(q ∈ S\); \(P^{+}\) is the set of hereditary subsets,
+and \([p) = \{q ∈ P\;{:}\;p ≤ q\}\). A \emph{model} on \(P\) is a pair
+\(M = (P, V)\), where \(V\) gives each sentence letter \(π\) a
+hereditary set \(V(π)\).
+
+Truth at a stage \(p\) is defined by induction:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(M ⊨_{p} π\) if and only if \(p ∈ V(π)\);
+\item
+  \(M ⊨_{p} α ∧ β\) if and only if \(M ⊨_{p} α\) and \(M ⊨_{p} β\);
+  likewise for \(∨\), with ``or'';
+\item
+  \(M ⊨_{p} {∼}α\) if and only if \(M ⊨_{q} α\) for no \(q ≥ p\);
+\item
+  \(M ⊨_{p} α ⊃ β\) if and only if, for every \(q ≥ p\), \(M ⊨_{q} α\)
+  implies \(M ⊨_{q} β\).
+\end{itemize}
+
+Write \(M(α) = \{p ∈ P\;{:}\;M ⊨_{p} α\}\). Then \(α\) is \emph{true in
+\(M\)} if \(M(α) = P\), and \emph{valid on \(P\)}, written \(P ⊨ α\), if
+it is true in every model on \(P\).}
+
+This is \xref{it-VI-10.1}{Book VI, Definitions 10.1} and
+\xref{it-VI-10.2}{10.2} in Goldblatt's notation, with one difference:
+Goldblatt allows the empty frame, on which every sentence is valid. By
+persistence (\xref{it-VI-10.3}{Book VI, Lemma 10.3}), every \(M(α)\) is
+hereditary.
+
+\figVIIthirteenFrames
+
+\nexttarget{it-\bookid-13.9}\statement{Theorem 13.9}{}{Goldblatt, §8.4}{Let \(P\) be a frame.
+
+(a) For every model \(M = (P, V)\) and every sentence \(α\),
+\(M(α) = V(α)\), where \(V(α)\) is computed in the Heyting algebra
+\(P^{+}\). Hence \(P ⊨ α\) if and only if \(P^{+} ⊨ α\).
+
+(b) A sentence is an IL-theorem if and only if it is valid on every
+frame.}
+
+\emph{Proof.} (a) is \xref{it-VI-11.7}{Book VI, Theorem 11.7}, in the
+present notation; for the empty frame, both sides hold for every \(α\),
+since \(P^{+}\) has one element.
+
+(b) An IL-theorem is valid in every Heyting algebra
+(\xref{it-VII-13.2}{Theorem 13.2}), so in every \(P^{+}\), so on every
+\(P\) by (a). Conversely, if \(α\) is valid on every frame, its
+translation is forced at every node of every Kripke model, so it is
+intuitionistically derivable
+(\xref{it-VI-10.11}{Book VI, Theorem 10.11}), and \(α\) is an IL-theorem
+(\xref{it-VII-13.2}{Theorem 13.2} and the remark after it). ∎
+
+Goldblatt proves (b) directly, with a canonical frame whose stages are
+the ``full'' sets of sentences: closed under IL-derivability, not
+containing every sentence, and prime. These are the prime theories of
+\xref{it-VI-10.10}{Book VI, Definition 10.10}.
+
+The bridge to the next sections is \(P^{+}\). It is the Heyting algebra
+of a Kripke frame, and \xref{sec-VII-15}{section 15} shows that it is
+also \(\operatorname{Sub}(1)\) of the topos of functors
+\(P → \mathbf{Set}\). So the Kripke semantics of Book VI is the topos
+semantics of a particular topos (\xref{sec-VII-16}{section 16}).
+
+\head{The shape of the future}
+
+Each frame condition says how the future may branch, and each matches
+one classical law: no future at all (discrete) gives excluded middle;
+futures that can always be reunited (directed) give \({∼}α ∨ {∼}{∼}α\);
+futures that never branch (weakly linear) give Dummett's law.
+
+\figVIIthirteenShapes
+
+\nexttarget{it-\bookid-13.10}\statement{Definition 13.10}{Frame conditions}{Goldblatt, §8.4}{A frame \(P\) is
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{discrete} if \(p ≤ q\) only when \(p = q\);
+\item
+  \emph{directed} if, whenever \(p ≤ q\) and \(p ≤ r\), there is \(s\)
+  with \(q ≤ s\) and \(r ≤ s\);
+\item
+  \emph{weakly linear} if, whenever \(p ≤ q\) and \(p ≤ r\), then
+  \(q ≤ r\) or \(r ≤ q\).
+\end{itemize}}
+
+Every chain is weakly linear, every weakly linear frame is directed, and
+every discrete frame is weakly linear. IL with the extra axiom
+\((α ⊃ β) ∨ (β ⊃ α)\) is \emph{Dummett's logic} LC.
+
+\nexttarget{it-\bookid-13.11}\statement{Proposition 13.11}{}{Goldblatt, §8.4, Exercise 2}{A frame \(P\) validates \({∼}α ∨ {∼}{∼}α\) for every sentence \(α\) if
+and only if \(P\) is directed. This already holds when \(α\) is a single
+letter \(π\).}
+
+The proof is \xref{ex-VII-13.12}{exercises 13.12} and
+\xref{ex-VII-13.15}{13.15}.
+
+\nexttarget{it-\bookid-13.12}\statement{Theorem 13.12}{Excluded middle, Dummett's law and frames}{Goldblatt, §8.4, Exercises 1 and 3}{Let \(P\) be a frame and \(π\), \(π_{1}\), \(π_{2}\) sentence letters.
+
+(a) The following are equivalent: \(P ⊨ α ∨ {∼}α\) for every \(α\);
+\(P ⊨ π ∨ {∼}π\); \(P\) is discrete.
+
+(b) The following are equivalent: \(P ⊨ (α ⊃ β) ∨ (β ⊃ α)\) for all
+\(α\) and \(β\); \(P ⊨ (π_{1} ⊃ π_{2}) ∨ (π_{2} ⊃ π_{1})\); \(P\) is
+weakly linear.}
+
+\emph{Proof.} In both parts the first condition implies the second
+trivially. We show that the third implies the first and that the second
+implies the third.
+
+(a) Let \(P\) be discrete and \(M\) a model on \(P\). The only \(q ≥ p\)
+is \(p\) itself, so \(M ⊨_{p} {∼}α\) holds exactly when \(M ⊨_{p} α\)
+fails. Hence \(M ⊨_{p} α ∨ {∼}α\) at every \(p\).
+
+Now let \(P\) be not discrete: \(p ≤ q\) with \(p ≠ q\). Put
+\(V(π) = [q)\), a hereditary set. Then \(p ∉ V(π)\), since \(q ≤ p\)
+would give \(p = q\) by antisymmetry. So \(π\) fails at \(p\); and
+\({∼}π\) fails at \(p\), because \(q ≥ p\) and \(π\) holds at \(q\).
+Hence \(π ∨ {∼}π\) fails at \(p\), and \(P ⊭ π ∨ {∼}π\).
+
+(b) Let \(P\) be weakly linear, \(M\) a model on \(P\), and suppose
+\((α ⊃ β) ∨ (β ⊃ α)\) fails at \(p\). Then \(α ⊃ β\) fails at \(p\):
+there is \(q ≥ p\) with \(M ⊨_{q} α\) but not \(M ⊨_{q} β\). Likewise
+there is \(r ≥ p\) with \(M ⊨_{r} β\) but not \(M ⊨_{r} α\). By weak
+linearity \(q ≤ r\) or \(r ≤ q\). If \(q ≤ r\), persistence gives
+\(M ⊨_{r} α\); if \(r ≤ q\), it gives \(M ⊨_{q} β\). Both are
+contradictions.
+
+Now let \(P\) be not weakly linear: \(p ≤ q\) and \(p ≤ r\) with \(q\),
+\(r\) incomparable. Put \(V(π_{1}) = [q)\) and \(V(π_{2}) = [r)\). Then
+\(q ∈ V(π_{1})\) and \(q ∉ V(π_{2})\), because \(r ≰ q\); so
+\(π_{1} ⊃ π_{2}\) fails at \(p\). Symmetrically \(π_{2} ⊃ π_{1}\) fails
+at \(p\), so the disjunction fails at \(p\). ∎
+
+The counter-models are the smallest possible: the letter is made true
+exactly from the ``bad'' stage on.
+
+\head{Example: the arrow topos and the frame \(0 < 1\)}
+
+\xref{ex-VI-B2}{Book VI, bridge problem B2}, met three faces of the
+three-element chain \(0 < m < 1\). Here they are joined by a topos.
+
+\emph{The topos.} An object of \(\mathbf{Set}^{→}\) is a function
+\(f\;{:}\;A → B\) (\xref{sec-VII-1}{section 1}), and the terminal object
+is the identity of a one-point set \(\{∗\}\). A subobject of it is a
+pair of subsets \(A^{\prime} ⊆ \{∗\}\), \(B^{\prime} ⊆ \{∗\}\) with
+\(f(A^{\prime}) ⊆ B^{\prime}\). Of the four pairs, only
+\((A^{\prime}, B^{\prime}) = (\{∗\}, ∅)\) fails this condition. So
+\(\operatorname{Sub}(1)\) has three elements, ordered
+\((∅, ∅) ⊆ (∅, \{∗\}) ⊆ (\{∗\}, \{∗\})\): it is the chain \(0 < m < 1\).
+The middle element is ``false at stage 0, true at stage 1''.
+
+\emph{Its logic.} By \xref{it-VII-13.5}{Theorem 13.5},
+\(\mathbf{Set}^{→} ⊨ α\) if and only if \(α\) is valid in the
+three-element chain. In a chain, \(a ⇒ b = 1\) if \(a ≤ b\) and
+\(a ⇒ b = b\) otherwise (\xref{ex-VII-13.2}{exercise 13.2}). Give \(π\)
+the value \(m\). Then \({∼}π\) has the value \(¬m = m ⇒ 0 = 0\), so
+\(π ∨ {∼}π\) has the value \(m ≠ 1\). Next \({∼}{∼}π\) has the value
+\(¬0 = 1\), and \({∼}{∼}π ⊃ π\) the value \(1 ⇒ m = m ≠ 1\).
+
+So \(\mathbf{Set}^{→}\) validates neither excluded middle nor double
+negation elimination. But it validates \((α ⊃ β) ∨ (β ⊃ α)\), since in a
+chain one of \(a ⇒ b\) and \(b ⇒ a\) is always 1
+(\xref{ex-VII-13.11}{exercise 13.11}).
+
+\figVIIthirteenThree
+
+\emph{The frame.} For the frame \(P = \{0 < 1\}\),
+\(P^{+} = \{∅, \{1\}, \{0, 1\}\}\), again a three-element chain. By
+\xref{it-VII-13.9}{Theorem 13.9} (a), \(\mathbf{Set}^{→} ⊨ α\) if and
+only if \(P ⊨ α\). The valuation above is the model \(V(π) = \{1\}\),
+Goldblatt's own example: \(π\) is not yet known at stage 0 but will be
+known at stage 1.
+
+The frame is weakly linear and not discrete, which is what
+\xref{it-VII-13.12}{Theorem 13.12} predicts for this pattern of valid
+sentences. \xref{sec-VII-15}{Sections 15} and \xref{sec-VII-16}{16} show
+that \(\mathbf{Set}^{→}\) is the topos \(\mathbf{Set}^{P}\) for this
+\(P\), and that the agreement is no accident.
+
+\begin{mistakes}
+\mistake{Thinking that a topos which validates every tautology is Boolean.}{Topos validity only sees \(\operatorname{Sub}(1)\)
+(\xref{it-VII-13.5}{Theorem 13.5}). \(M_{2}\) validates every tautology,
+but \(¬ ∘ ¬ ≠ 1_{Ω}\) there, so it is not Boolean
+(\xref{it-VII-13.7}{Theorem 13.7}).}
+\mistake{Proving \(¬ ∘ ¬ = 1_{Ω}\) by checking it on true and false.}{Two arrows \(Ω → Ω\) may agree on all truth values and still differ,
+unless the topos is well-pointed (\xref{sec-VII-8}{section 8}); in
+\(M_{2}\), \(¬ ∘ ¬\) fixes true and false but moves \(\{0\}\).}
+\mistake{Reading ``directed'' as ``any two stages have a common upper bound''.}{Only stages above a common stage \(p\) need one. A discrete frame with
+two stages is directed in this sense, and it validates
+\({∼}α ∨ {∼}{∼}α\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VII-14}{Section 14} shows that the functors from a small
+category to \(\mathbf{Set}\) form a topos; for a poset \(P\),
+\xref{sec-VII-15}{section 15} computes its \(Ω\) from the hereditary
+sets \([p)^{+}\), and \xref{sec-VII-16}{section 16} proves the Validity
+Theorem: \(\mathbf{Set}^{P} ⊨ α\) if and only if \(P ⊨ α\). With
+\xref{it-VII-13.9}{Theorem 13.9} (b) this gives completeness for topos
+semantics: the sentences valid in every topos are exactly the
+IL-theorems. \xref{sec-VII-18}{Section 18} extends all this to
+first-order logic. Lawvere--Tierney topologies \(j\;{:}\;Ω → Ω\)
+(\xref{sec-VII-24}{section 24}) act on these Heyting algebras as modal
+operators (\xref{sec-VII-25}{section 25}), and Book VIII (Mac Lane and
+Moerdijk, chapter VI) develops the internal logic of a topos in full.
+
+\takeaway{In every topos each \(\operatorname{Sub}(d)\) is a Heyting algebra with
+\({−}f\) as pseudo-complement, and propositional validity is validity in
+the Heyting algebra \(\operatorname{Sub}(1) ≅ ℰ(1, Ω)\); so every topos
+is sound for IL, and Booleanness is the single equation
+\(¬ ∘ ¬ = 1_{Ω}\). Kripke frames give such Heyting algebras \(P^{+}\),
+and frame conditions decide which classical laws hold.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-13.2}{13.2},
+\xref{ex-\bookid-13.4}{13.4}, \xref{ex-\bookid-13.12}{13.12},
+\xref{ex-\bookid-13.13}{13.13}, \xref{ex-\bookid-13.15}{13.15}.
+
+\exercise{13.1}{}{}{Let \(L\) be a relatively pseudo-complemented lattice. Show that
+\(a ⇒ a\) is a greatest element of \(L\), for any \(a ∈ L\), and deduce
+that \xref{it-VII-13.3}{Definition 13.3} agrees with
+\xref{it-VI-11.1}{Book VI, Definition 11.1}.}
+\exercise{13.2}{}{}{Let \(L\) be a chain with a least element 0 and a greatest element 1.
+Show that \(L\) is a Heyting algebra, with \(a ⇒ b = 1\) if \(a ≤ b\)
+and \(a ⇒ b = b\) if \(b < a\) (cf. Goldblatt, §8.3).}
+\exercise{13.3}{}{}{In the chain \(0 < m < 1\), compute the value of
+\(((π_{1} ⊃ π_{2}) ⊃ π_{1}) ⊃ π_{1}\) when \(π_{1}\) has the value \(m\)
+and \(π_{2}\) the value 0. Then show that \(¬x ∨ ¬¬x = 1\) for every
+\(x\) in the chain.}
+\exercise{13.4}{}{}{Show that \(\operatorname{Sub}(1)\) in \(\mathbf{Set}^{2}\) is a
+four-element Boolean algebra, and deduce that \(\mathbf{Set}^{2} ⊨ α\)
+if and only if \(α\) is a tautology, although \(\mathbf{Set}^{2}\) is
+not bivalent.}
+\exercise{13.5}{}{}{What does \xref{it-VII-13.6}{Corollary 13.6} (b) say when \(I\) has
+exactly one point? What happens when \(I = ∅\)?}
+\exercise{13.6}{}{}{On the frame \(P = \{0 < 1\}\), let \(V(π) = \{1\}\). Compute \(M(α)\)
+for \(α = {∼}π\), \({∼}{∼}π\), \(π ∨ {∼}π\), \({∼}π ∨ {∼}{∼}π\) and
+\({∼}{∼}π ⊃ π\).}
+\exercise{13.7}{}{}{Show that \(P^{+}\) is a topology on \(P\) in which, for \(S\),
+\(T ∈ P^{+}\), \(¬S\) is the interior of \(P ∖ S\) and \(S ⇒ T\) is the
+interior of \((P ∖ S) ∪ T\) (cf. Goldblatt, §8.4, Exercise 5).}
+\exercise{13.8}{}{}{Let \(h\;{:}\;e → d\) be an arrow of a topos. Show that \(χ ↦ χ ∘ h\) is
+a homomorphism of Heyting algebras from \(ℰ(d, Ω)\) to \(ℰ(e, Ω)\), and
+deduce that pulling back along \(h\) preserves \(∩\), \(∪\), \(⇛\),
+\(−\), 0 and 1.}
+\exercise{13.9}{◆}{}{Let \(M\) be a monoid with identity \(e\) and \(L\) the lattice of its
+left ideals, under \(∩\) and \(∪\). For left ideals \(B\) and \(C\) let
+\(B ⇒ C = \{m ∈ M\;{:}\;ω(m, B) ⊆ ω(m, C)\}\), where
+\(ω(m, B) = \{n ∈ M\;{:}\;n \ast m ∈ B\}\) as in
+\xref{sec-VII-5}{section 5}. Show that \(B ⇒ C\) is a left ideal and
+that it is the pseudo-complement of \(B\) relative to \(C\), so that
+\(L\) is a Heyting algebra (cf. Goldblatt, §8.3, Example 3).}
+\exercise{13.10}{◆}{}{Show that \(M_{2} ⊨ α\) if and only if \(α\) is a tautology. Then use
+\xref{it-VII-13.7}{Theorem 13.7} and the computation of \(¬\) in
+\(M_{2}\) (\xref{sec-VII-9}{section 9}) to show that \(M_{2}\) is not
+Boolean, and find a subobject \(f\) of \(Ω\) in \(M_{2}\) with
+\({−}{−}f ≠ f\).}
+\exercise{13.11}{◆}{}{Let \(ℰ\) be a topos whose \(\operatorname{Sub}(1)\) is a chain. Show
+that \(ℰ ⊨ (α ⊃ β) ∨ (β ⊃ α)\). Give a topos that does not validate this
+sentence.}
+\exercise{13.12}{◆}{}{Show that if a frame \(P\) is directed, then \(P ⊨ {∼}α ∨ {∼}{∼}α\) for
+every sentence \(α\).}
+\exercise{13.13}{◆}{}{Let \(P\) be the frame \(\{0, 1, 2, 3\}\) with \(0 < 1 < 3\) and
+\(0 < 2 < 3\), and 1, 2 incomparable. Decide which of \(π ∨ {∼}π\),
+\({∼}π ∨ {∼}{∼}π\) and \((π_{1} ⊃ π_{2}) ∨ (π_{2} ⊃ π_{1})\) are valid
+on \(P\).}
+\exercise{13.14}{★}{}{Show that a topos \(ℰ\) is Boolean if and only if
+\({⇒} ∘ ⟨¬ ∘ ¬, 1_{Ω}⟩ = \operatorname{true}_{Ω}\). Compare with the
+fact that \(M_{2} ⊨ {∼}{∼}π ⊃ π\).}
+\exercise{13.15}{★}{}{Show that if \(P ⊨ {∼}π ∨ {∼}{∼}π\) for a sentence letter \(π\), then
+\(P\) is directed (cf. Goldblatt, §8.4, Exercise 2).}
+
+\hinthead
+
+\hint{13.9}{For ``left ideal'', use associativity of \(∗\). For the adjunction
+property, use that every left ideal \(D\) satisfies \(n \ast m ∈ D\)
+whenever \(m ∈ D\).}
+\hint{13.10}{Count the subobjects of the one-point \(M_{2}\)-set. For the last part,
+take \(f = ⊤\) and compute the subobject classified by \(¬ ∘ ¬\).}
+\hint{13.11}{Use \xref{it-VII-13.5}{Theorem 13.5} and the formula for \(⇒\) in a
+chain.}
+\hint{13.12}{If \({∼}α\) fails at \(p\), some \(q ≥ p\) has \(α\). Use a common upper
+bound and persistence to show that \({∼}α\) fails at every \(r ≥ p\).}
+\hint{13.13}{Check each frame condition of \xref{it-VII-13.10}{Definition 13.10},
+then use \xref{it-VII-13.12}{Theorem 13.12} and
+\xref{it-VII-13.11}{Proposition 13.11}.}
+\hint{13.14}{By \xref{it-VII-12.3}{Theorem 12.3} (3), the arrow is
+\(\operatorname{true}_{Ω}\) exactly when one subobject of \(Ω\) is
+contained in another. Which ones?}
+\hint{13.15}{If \(p ≤ q\) and \(p ≤ r\) have no common upper bound, let \(π\) be true
+exactly from \(q\) on.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  \(¬ ∘ {\operatorname{true}} = \operatorname{false}\) and
+  \(¬ ∘ {\operatorname{false}} = \operatorname{true}\) in any topos, and
+  every sentence valid in a non-degenerate topos is a tautology
+  (\xref{sec-VII-9}{section 9}).
+\item
+  \(f ∪ g\) is the least upper bound of \(f\) and \(g\) in
+  \(\operatorname{Sub}(d)\), and \(f ∩ {−}f ≃ 0_{d}\)
+  (\xref{sec-VII-10}{section 10}).
+\item
+  \(\operatorname{Sub}(1)\) is a Boolean algebra if and only if a
+  non-degenerate topos validates \(α ∨ {∼}α\) for every \(α\)
+  (\xref{sec-VII-11}{section 11}).
+\item
+  \(h ⊆ (f ⇛ g)\) if and only if \(f ∩ h ⊆ g\)
+  (\xref{sec-VII-12}{section 12}).
+\item
+  \({−}f\) is the pseudo-complement of \(f\) in
+  \(\operatorname{Sub}(d)\), and a topos is Boolean if and only if
+  \(¬ ∘ ¬ = 1_{Ω}\) (\xref{it-VII-13.4}{Theorems 13.4} and
+  \xref{it-VII-13.7}{13.7}).
+\item
+  A frame validates \(α ∨ {∼}α\) for every \(α\) if and only if it is
+  discrete, and \((α ⊃ β) ∨ (β ⊃ α)\) for all \(α\), \(β\) if and only
+  if it is weakly linear (\xref{it-VII-13.12}{Theorem 13.12}).
+\end{enumerate}}

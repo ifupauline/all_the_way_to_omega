@@ -1,0 +1,553 @@
+\gdef\seclabel{Core}\sectionpage{29}{Arguing inside a topos: the internal language in practice}{after Blechschmidt, Using the internal language of toposes in algebraic
+geometry, §2--5; Shulman, ``Stack semantics and the comparison of
+material and structural set theories'', §7\par\lab{You need} \xref{sec-VIII-13}{Sections 13} (the internal language),
+\xref{sec-VIII-14}{14} (Kripke--Joyal semantics), \xref{sec-VIII-19}{19}
+(local rings) and \xref{sec-VIII-23}{23} (geometric formulas)}
+
+\head{The question}
+
+Many papers prove a statement about sheaves by a proof about sets. They
+say ``we argue internally'' and then talk about elements. This section
+explains why this works, which steps are allowed, and how the result is
+translated back.
+
+\head{The idea}
+
+There are two worlds. \emph{Outside}, we see sheaves, covers and
+restriction maps. \emph{Inside}, we see sets, elements and functions.
+The Kripke--Joyal clauses translate each sentence from inside to
+outside, and soundness says that a proof inside is a proof outside. The
+covers disappear into the words ``there is'' and ``or''.
+
+\figVIIItwentynineWorlds
+
+The price is the logic. Excluded middle can fail inside, because there
+may be points of the space with no neighbourhood on which a statement
+about sections is true or its negation is true. Choice can fail, because
+local solutions need not fit together.
+
+In practice the price is moderate. Most of elementary algebra, all
+explicit constructions and all arguments with unique solutions are
+intuitionistic already. Definitions need more care. Classically
+equivalent definitions, such as the many definitions of a field or of a
+finite set, become different.
+
+\head{What a proof inside may use}
+
+Let \(ℰ\) be a topos. By \xref{it-VIII-13.7}{Theorem 13.7},
+intuitionistic proofs are sound in the language of \(ℰ\). Here is the
+form in which this is used.
+
+\nexttarget{it-\bookid-29.1}\statement{Theorem 29.1}{Internal arguments}{}{Let \(φ\) and \(ψ\) be formulas of the language of \(ℰ\) in the variable
+\(x\) of type \(X\). Suppose that \(ψ\) can be derived from \(φ\) in
+intuitionistic logic, with the usual rules for functions, subsets and
+power sets, with unique choice, and with induction over \(N\) if \(ℰ\)
+has a natural numbers object. Then \(U ⊩ φ(α)\) implies \(U ⊩ ψ(α)\),
+for every generalised element \(α\;{:}\;U → X\).}
+
+\emph{Proof.} By soundness, \(\{x \mid φ\} ⊆ \{x \mid ψ\}\). For unique
+choice see \xref{it-VIII-13.8}{Theorem 13.8}. Induction holds because a
+subobject of \(N\) that contains 0 and is closed under successor is all
+of \(N\) (\xref{it-VII-21.5}{Book VII, Theorem 21.5}). If \(x\) occurs
+as a parameter, use this in \(ℰ/X\), where the pullback of \(N\) is
+again a natural numbers object (\xref{it-VIII-12.1}{Proposition 12.1}).
+∎
+
+One rule from \xref{it-VIII-13.7}{Theorem 13.7} is easy to forget. A
+type may be empty, so a proof may use ``some element of \(X\)'' only
+after \(∃x ∈ X\) has been proved.
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=1.071\hsize\raggedright\arraybackslash}X>{\hsize=0.929\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Step in a proof} & \leavevmode{\sffamily\bfseries\color{ac} Allowed in every topos?} \\\midrule
+to prove \(¬φ\), assume \(φ\) and derive a contradiction & yes: this is the definition of \(¬φ\) \\
+to prove \(φ\), assume \(¬φ\) and derive a contradiction & no: this proves only \(¬¬φ\) \\
+case distinction ``\(x = 0\) or \(x ≠ 0\)'' & only if the type of \(x\) is decidable, as \(N\) is \\
+to prove a negation \(¬χ\) when \(¬¬φ\) is known, assume \(φ\) & yes (\xref{ex-VIII-29.3}{exercise 29.3}) \\
+define \(f(x)\) as \emph{the} \(y\) with \(χ(x, y)\) & yes: unique choice \\
+choose \(y_{1}\), \(\ldots\), \(y_{n}\) with \(χ(x_{i}, y_{i})\), \(n\)
+fixed & yes: finitely many applications of the rule for \(∃\) \\
+choose \(y_{x}\) for every \(x\) in an object \(X\) & no: this is the axiom of choice \\
+Zorn's lemma; ``every vector space has a basis'' & no \\
+the least element of an inhabited subset of \(N\) & no (\xref{ex-VIII-29.11}{exercise 29.11}) \\
+quotients, images, unions; explicit formulas such as determinants & yes \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+A useful addition: every pullback functor \(U^{*}\;{:}\;ℰ → ℰ/U\) is
+logical (\xref{it-VIII-9.2}{Theorem 9.2}). So \(U ⊩ φ\) means that \(φ\)
+is valid in \(ℰ/U\). A statement about an element \(x\) of \(X\) is the
+same as a statement about the \emph{generic} element
+\(Δ\;{:}\;X → X × X\) in \(ℰ/X\) (\xref{ex-VIII-29.8}{exercise 29.8}).
+
+\head{From inside to outside: a small dictionary}
+
+Let \(X\) be a space. The next proposition translates the most common
+phrases. It is \xref{it-VIII-14.4}{Theorem 14.4}, applied once and for
+all.
+
+\nexttarget{it-\bookid-29.2}\statement{Proposition 29.2}{A small dictionary for \(\operatorname{Sh}(X)\)}{}{Let \(R\) be a sheaf of rings on \(X\) (commutative, as in
+\xref{sec-VIII-19}{section 19}), \(M\) a sheaf of \(R\)-modules, and
+\(U ⊆ X\) open.
+
+(a) ``\(f\;{:}\;F → G\) is surjective'' is valid if and only if for all
+\(s ∈ G(V)\) there are a cover \((V_{i})\) of \(V\) and
+\(t_{i} ∈ F(V_{i})\) with \(f(t_{i}) = s|V_{i}\).
+
+(b) ``\(M\) is generated by \(n\) elements'' is valid if and only if
+\(X\) has a cover \((U_{i})\) such that on each \(U_{i}\) there is an
+epic \(R^{n} → M\).
+
+(c) ``\(M\) has a basis of \(n\) elements'' is valid if and only if
+\(M\) is \emph{locally free of rank \(n\)}: there is a cover \((U_{i})\)
+with \(M ≅ R^{n}\) on each \(U_{i}\).
+
+(d) \(U ⊩ ¬¬φ\) if and only if there is an open \(W ⊆ U\), dense in
+\(U\), with \(W ⊩ φ\).}
+
+\drawing{\begin{tikzcd}[ampersand replacement=\&]
+V_i \arrow[r, dashed, "t_i"] \arrow[d, hook] \& F \arrow[d, "f"] \\
+V \arrow[r, "s"'] \& G
+\end{tikzcd}}{\lab{Part (a).} Internally, ``$s$ has a preimage''; outside, a lift $t_i$ over each member $V_i$ of a cover. The lifts need not agree on overlaps.}
+
+\emph{Proof.} (a) Write the statement as \(∀s\,∃t\,f(t) = s\), and use
+clauses (f) and (e) of \xref{it-VIII-14.4}{Theorem 14.4}.
+
+(b) The formula is
+\(∃x_{1}\ldots∃x_{n}\,∀m\,∃a_{1}\ldots∃a_{n}\,(m = a_{1}x_{1} + \cdots + a_{n}x_{n})\).
+The first quantifiers give a cover and sections \(x_{1}\), \(\ldots\),
+\(x_{n}\) over each \(U_{i}\). By (a), the rest says that the arrow
+\(R^{n} → M\),
+\((a_{1}, \ldots, a_{n}) ↦ a_{1}x_{1} + \cdots + a_{n}x_{n}\), is epic
+on \(U_{i}\).
+
+(c) In the same way, with ``monic'' added.
+
+(d) Let \(W\) be the union of all open \(V ⊆ U\) with \(V ⊩ φ\). By
+local character \(W ⊩ φ\). By clause (d) of
+\xref{it-VIII-14.4}{Theorem 14.4}, \(V ⊩ ¬φ\) if and only if no
+non-empty \(V^{\prime} ⊆ V\) forces \(φ\), that is \(V ∩ W = ∅\). So
+\(U ⊩ ¬¬φ\) if and only if every non-empty open \(V ⊆ U\) meets \(W\). ∎
+
+The double negation deserves attention. Inside, \(¬¬φ\) is a weak form
+of \(φ\). Outside, it is a respectable statement: \(φ\) holds on a dense
+open set. So a proof that classically shows \(φ\), by an argument with
+excluded middle, often gives internally \(¬¬φ\), and this is the theorem
+``\(φ\) holds generically''.
+
+\figVIIItwentynineDense
+
+\head{Two ways to read a formula: globally and in the stalks}
+
+A formula can be evaluated in \(\operatorname{Sh}(X)\) or, for each
+\(x ∈ X\), in the stalks at \(x\), in \(\mathbf{Set}\). For geometric
+formulas (\xref{it-VIII-23.3}{Definition 23.3}) it makes no difference.
+
+\nexttarget{it-\bookid-29.3}\statement{Proposition 29.3}{Geometric formulas are checked on stalks}{}{Let \(φ(y)\) be a geometric formula, finite or infinitary, about sheaves
+on \(X\), \(s ∈ F(U)\) and \(x ∈ U\). Then \(φ(s_{x})\) holds in the
+stalks at \(x\) if and only if \(V ⊩ φ(s)\) for some open \(V\) with
+\(x ∈ V ⊆ U\). So \(U ⊩ φ(s)\) if and only if \(φ(s_{x})\) holds at
+every \(x ∈ U\). A geometric sequent is valid in
+\(\operatorname{Sh}(X)\) if and only if it holds in all stalks.}
+
+\emph{Proof.} Let \(S = \{y \mid φ(y)\} ⊆ F\). The stalk functor at
+\(x\) is an inverse image, so \(S_{x}\) is the interpretation of \(φ\)
+in the stalks (\xref{it-VIII-23.4}{Theorem 23.4}). And \(s_{x} ∈ S_{x}\)
+means that \(s|V ∈ S(V)\) for some \(V ∋ x\). This is the first claim.
+The second follows by local character. The third says \(S ⊆ T\) if and
+only if \(S_{x} ⊆ T_{x}\) for all \(x\), for subsheaves of the same
+sheaf. ∎
+
+\figVIIItwentynineStalk
+
+A geometric statement may be checked point by point, where ordinary
+classical mathematics is available. For other statements this fails in
+both directions (\xref{ex-VIII-29.12}{exercise 29.12}). So the first
+question about a new notion is always: is it geometric?
+
+\head{Statements about all objects}
+
+The language of \xref{sec-VIII-13}{section 13} quantifies over the
+elements of a fixed object. Mathematicians also say ``for every module
+\(M\)'' or ``there is a set \(A\)''. For this one uses that \(ℰ/U\) is
+``the category of families of objects over \(U\)''.
+
+\nexttarget{it-\bookid-29.4}\statement{Definition 29.4}{Stack semantics}{Shulman, 7.2}{Consider formulas about objects and arrows, in which one may quantify
+over objects and over arrows between given objects, and may say that two
+parallel arrows are equal, but not that two objects are equal. For such
+a formula with parameters in \(ℰ/U\) define \(U ⊩ φ\) by the clauses of
+\xref{it-VIII-14.3}{Theorem 14.3} for equality and the connectives, and
+by
+
+\begin{itemize}
+\tightlist
+\item
+  \(U ⊩ ∃A\,φ(A)\) if and only if there are an epic \(p\;{:}\;V → U\)
+  and an object \(A\) of \(ℰ/V\) with \(V ⊩ φ(A)\);
+\item
+  \(U ⊩ ∀A\,φ(A)\) if and only if \(V ⊩ φ(A)\) for every
+  \(p\;{:}\;V → U\) and every object \(A\) of \(ℰ/V\);
+\item
+  the same for \(∃f\;{:}\;A → B\) and \(∀f\;{:}\;A → B\), with arrows
+  \(p^{*}(A) → p^{*}(B)\) of \(ℰ/V\).
+\end{itemize}}
+
+\figVIIItwentynineStack
+
+Here parameters are pulled back along \(p\). Again \(U ⊩ φ\) is monotone
+and local, and intuitionistic logic is sound. If all quantifiers range
+over elements of fixed objects, it agrees with
+\xref{sec-VIII-14}{section 14} (Shulman, 7.6--7.7). The name fits,
+because the self-indexing \(U ↦ ℰ/U\) is a stack
+(\xref{it-VIII-28.7}{Theorem 28.7}).
+
+\head{Finitely generated modules are generically free}
+
+\nexttarget{it-\bookid-29.5}\statement{Theorem 29.5}{Finitely generated modules are generically free}{cf. Blechschmidt, 5.8}{Let \(R\) be a commutative ring in a topos such that
+
+\display{\forall a \in R\ \big(\neg\, \mathrm{inv}(a) \Rightarrow a = 0\big)}
+
+is valid, where \(\operatorname{inv}(a)\) means \(∃b\,(ab = 1)\). Let
+\(M\) be an \(R\)-module generated by \(x_{1}\), \(\ldots\), \(x_{n}\).
+Then it is valid that \emph{not not} some of the \(x_{i}\) form a basis
+of \(M\).}
+
+\head{Proof, step by step: generically free modules (Theorem 29.5)}
+
+We argue as if \(ℰ\) were \(\mathbf{Set}\), but intuitionistically. Let
+\(Q\) be the statement ``some of the generators form a basis of \(M\)''.
+We show \(¬¬Q\) by induction on the number \(n\).
+
+\begin{steps}
+\step{\(n = 0\).}{\(M\) is generated by no elements.}{Then \(M = 0\), and the empty family is a basis. So \(Q\) holds.}
+\step{Independent or not.}{\(¬¬(P ∨ ¬P)\) is provable in intuitionistic logic, and the goal \(¬¬Q\)
+is a negation.}{Let \(n ≥ 1\), and let \(P\) be ``\(x_{1}\), \(\ldots\), \(x_{n}\) are
+linearly independent'': for all \(a_{1}\), \(\ldots\), \(a_{n} ∈ R\), if
+\(a_{1}x_{1} + \cdots + a_{n}x_{n} = 0\), then
+\(a_{1} = \cdots = a_{n} = 0\). We may assume \(P\) or \(¬P\).}
+\step{Case \(P\).}{}{All the generators together form a basis, so \(Q\) holds.}
+\step{Case \(¬P\).}{}{We claim: not not there are \(a_{1}\), \(\ldots\), \(a_{n}\) with
+\(a_{1}x_{1} + \cdots + a_{n}x_{n} = 0\) and an index \(i\) such that
+\(a_{i}\) is invertible.}
+\step{Proof of the claim.}{This is the only use of the hypothesis on \(R\):
+\(¬\operatorname{inv}(a) ⇒ a = 0\).}{Suppose there are none. Let \(a_{1}x_{1} + \cdots + a_{n}x_{n} = 0\).
+Then no \(a_{i}\) is invertible, so \(a_{i} = 0\) for all \(i\). So
+\(P\) holds, against \(¬P\).}
+\step{Use the claim.}{Multiply the relation by the inverse of \(a_{i}\) and solve for
+\(x_{i}\).}{Since the goal is a negation, we may assume that such \(a_{i}\) exist.
+Then \(x_{i}\) is a linear combination of the other generators, and
+\(M\) is generated by \(n − 1\) of the \(x_{j}\).}
+\step{Induction.}{A basis chosen from fewer generators is also a basis chosen from all of
+them.}{By the induction hypothesis, not not some of the remaining generators
+form a basis. So \(¬¬Q\). ∎}
+\end{steps}
+
+\figVIIItwentynineTree
+
+The proof has the form of the classical one, ``throw away superfluous
+generators''. The classical proof decides in each round whether there is
+a relation with an invertible coefficient. Inside, this decision is
+available only under \(¬¬\).
+
+\nexttarget{it-\bookid-29.6}\statement{Corollary 29.6}{The same, outside}{}{Let \(R\) be a sheaf of commutative rings on a space \(X\) such that a
+section \(a ∈ R(U)\) is 0 as soon as it is invertible on no non-empty
+open \(V ⊆ U\). Let \(M\) be a sheaf of \(R\)-modules that is locally
+generated by finitely many sections. Then there is a dense open
+\(W ⊆ X\) such that every point of \(W\) has a neighbourhood on which
+\(M ≅ R^{k}\) for some \(k\).}
+
+\emph{Proof.} By clauses (f), (c) and (d) of
+\xref{it-VIII-14.4}{Theorem 14.4} the hypothesis on \(R\) is the formula
+of \xref{it-VIII-29.5}{Theorem 29.5}.
+
+\(X\) has a cover \((U_{i})\) such that \(M\) is generated by finitely
+many sections over \(U_{i}\). By \xref{it-VIII-29.5}{Theorem 29.5},
+applied in \(\operatorname{Sh}(U_{i})\), and
+\xref{it-VIII-29.2}{Proposition 29.2} (d), there is a dense open
+\(W_{i} ⊆ U_{i}\) that forces ``some of the generators form a basis''.
+This is a finite disjunction, so every point of \(W_{i}\) has a
+neighbourhood on which one of the alternatives holds. The union \(W\) of
+the \(W_{i}\) is open and dense in \(X\). ∎
+
+Continuous real functions satisfy the hypothesis
+(\xref{sec-VIII-14}{section 14}, Example). So does the structure sheaf
+of a reduced scheme (Blechschmidt, 3.9). For reduced schemes,
+\xref{it-VIII-29.6}{Corollary 29.6} is a well-known fact of algebraic
+geometry.
+
+\head{Example: a module that is free only generically}
+
+Let \(R\) be the sheaf of continuous real functions on \(ℝ\),
+\(t ∈ R(ℝ)\) the identity function, and \(M = R/(t)\), the quotient
+sheaf of \(R\) by the image of multiplication by \(t\). \(M\) is
+generated by one element \(x_{1}\), the class of 1.
+
+\emph{Stalks.} At \(x ≠ 0\) the germ of \(t\) is invertible, so
+\(M_{x} = 0\). At 0, every germ in \((t)\) vanishes at 0, and 1 does
+not. So \(M_{0} ≠ 0\).
+
+\figVIIItwentynineModule
+
+\emph{Follow the walkthrough.} The statement \(P\) is ``for all \(a\),
+\(ax_{1} = 0\) implies \(a = 0\)''. It is false, since \(tx_{1} = 0\)
+and \(t ≠ 0\). In fact \(U ⊩ ¬P\) for every open \(U\): on every
+non-empty open \(V\), \(t\) is not 0. By step 4, not not there is an
+invertible \(a\) with \(ax_{1} = 0\). Outside: on the dense open set
+\(W = ℝ ∖ \{0\}\), \(a = t\) does it. On no neighbourhood of 0 does such
+an a exist, since \(x_{1}\) is not 0 at 0. By step 6, on \(W\) the
+module is generated by the empty family.
+
+\emph{The result.} \(W ⊩\) ``\(M\) has a basis of 0 elements''. This is
+\xref{it-VIII-29.6}{Corollary 29.6} with the largest possible \(W\). For
+suppose that \(M ≅ R^{k}\) on an open interval \(V\) containing 0. On
+\(V ∖ \{0\}\) we have \(M = 0\), so \(k = 0\). Then \(M_{0} = 0\), a
+contradiction.
+
+So ``one of the families \(∅\) and \((x_{1})\) is a basis of \(M\)'' is
+not valid in \(\operatorname{Sh}(ℝ)\), and its double negation is.
+
+\head{Kernels over local rings}
+
+\nexttarget{it-\bookid-29.7}\statement{Theorem 29.7}{Kernels over local rings}{}{Let \(R\) be a local ring in a topos
+(\xref{it-VIII-19.6}{Definition 19.6}), and \(f\;{:}\;R^{n} → R^{m}\) a
+surjective \(R\)-linear map, for fixed numbers \(n\) and \(m\). If the
+topos is not degenerate, then \(n ≥ m\), and the kernel of \(f\) has a
+basis of \(n − m\) elements.
+
+In particular, let \(R\) be a sheaf of rings on a non-empty space \(X\)
+whose stalks are local rings, and \(g\;{:}\;M → N\) an epic between
+locally free sheaves of modules of ranks \(n\) and \(m\). Then the
+kernel of \(g\) is locally free of rank \(n − m\).}
+
+\figVIIItwentynineKernel
+
+\head{Proof of Theorem 29.7, step by step}
+
+We argue internally.
+
+\begin{steps}
+\step{Claim: an invertible sum has an invertible term.}{}{If \(u_{1} + \cdots + u_{n}\) is invertible, then some \(u_{i}\) is
+invertible. For \(n = 0\) the sum 0 is invertible, so \(0 = 1\). This is
+a contradiction, from which everything follows.
+
+Let \(n ≥ 1\), let \(s = u_{1} + \cdots + u_{n-1}\) and
+\(v(s + u_{n}) = 1\). Since \(R\) is local, \(vs\) or \(1-vs=vu_n\) is
+invertible. In the first case \(s\) is invertible, and we use induction.
+In the second case \(u_{n}\) is invertible.}
+\step{Induction on \(m\).}{}{For \(m = 0\) the kernel is \(R^{n}\). Let \(m ≥ 1\) and write
+\(f = (f_{1}, f^{\prime})\) with \(f_{1}\;{:}\;R^{n} → R\) and
+\(f^{\prime}\;{:}\;R^{n} → R^{m-1}\). Let \(e_{1}\), \(\ldots\),
+\(e_{n}\) be the standard basis. As \(f\) is surjective, there is
+\(x = x_{1}e_{1} + \cdots + x_{n}e_{n}\) with \(f_{1}(x) = 1\). So
+\(x_{1}f_{1}(e_{1}) + \cdots + x_{n}f_{1}(e_{n}) = 1\). By the claim
+some \(c = f_{1}(e_{i})\) is invertible. (For \(n = 0\) this is a
+contradiction.)}
+\step{A basis of the kernel of \(f_{1}\).}{}{For \(j ≠ i\) put \(b_{j} = e_{j} − c^{-1}f_{1}(e_{j})e_{i}\). Then
+\(f_{1}(b_{j}) = 0\). The \(b_{j}\) are independent, since the
+coefficient of \(e_{j}\) in a combination of them is the coefficient of
+\(b_{j}\).
+
+They generate: let \(f_{1}(x) = 0\). The combination of the \(b_{j}\)
+with coefficients \(x_{j}\) is
+
+\display{\sum_{j\ne i} x_j e_j - c^{-1}\Big(\sum_{j\neq i} x_j f_1(e_j)\Big)e_i = \sum_{j\neq i} x_j e_j - c^{-1}(-x_i c)\,e_i = x .}}
+\step{Conclusion.}{}{The kernel \(K_{1}\) of \(f_{1}\) is free on \(n − 1\) elements. The map
+\(f^{\prime}\;{:}\;K_{1} → R^{m-1}\) is surjective, since for
+\(y ∈ R^{m-1}\) there is \(x\) with \(f(x) = (0, y)\). By induction its
+kernel has a basis of \((n − 1) − (m − 1) = n − m\) elements. This
+kernel is the kernel of \(f\).}
+\step{Outside.}{}{\(R\) is a local ring in \(\operatorname{Sh}(X)\) by
+\xref{it-VIII-19.7}{Proposition 19.7}. On the members of a cover,
+\(M ≅ R^{n}\) and \(N ≅ R^{m}\). There \(g\) is a surjective linear map
+in the internal sense, by \xref{it-VIII-29.2}{Proposition 29.2} (a). So
+its kernel has internally a basis of \(n − m\) elements, and by
+\xref{it-VIII-29.2}{Proposition 29.2} (c) it is locally free of rank
+\(n − m\). ∎}
+\end{steps}
+
+Without the internal language one would work in each stalk, choose a
+basis there, and extend it to a neighbourhood. All of this is contained
+in the words ``some \(u_{i}\) is invertible''.
+
+\head{In practice: phrases found in papers}
+
+The first table is about how an argument is conducted.
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.892\hsize\raggedright\arraybackslash}X>{\hsize=1.108\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Phrase} & \leavevmode{\sffamily\bfseries\color{ac} Meaning} \\\midrule
+``internally'', ``in the internal language'' & the sentence is a formula of the language of \(ℰ\), and it is valid \\
+``let \(x ∈ X\)'' & \(x\) is a generalised element, at an arbitrary stage \\
+``locally'', ``after passing to a cover'' & after pulling back along an epic \(V → U\), or on the members of a cover \\
+``generically'', ``\(¬¬\)-locally'' & after restriction to a dense subobject of 1, or a dense open set \\
+``this is geometric'' & preserved by every inverse image functor
+(\xref{it-VIII-23.4}{Theorem 23.4}) \\
+``it suffices to check this on points'' & it is a geometric sequent, and the topos has enough points \\
+``working in the slice \(ℰ/I\)'' & the statement has a parameter \(i ∈ I\), and \(I\) is kept fixed \\
+``over \(𝒮\)'', ``an \(𝒮\)-topos'' & a topos with a geometric morphism to \(𝒮\), where \(𝒮\) replaces
+\(\mathbf{Set}\) \\
+``internally, every object \(A\ldots\)'' & a quantifier over objects, read as in
+\xref{it-VIII-29.4}{Definition 29.4} \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+The second is about properties of an object \(X\), a module or a ring.
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.848\hsize\raggedright\arraybackslash}X>{\hsize=1.152\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Phrase} & \leavevmode{\sffamily\bfseries\color{ac} Meaning} \\\midrule
+``\(X\) is inhabited'', ``well-supported'' & \(∃x ∈ X\) is valid: \(X → 1\) is epic \\
+``\(X\) is non-empty'' & often the same; strictly, \(¬(X = ∅)\), which is weaker
+(\xref{ex-VIII-29.4}{exercise 29.4}) \\
+``\(X\) is decidable'' & \(∀x\,∀x^{\prime}\,(x = x^{\prime} ∨ ¬(x = x^{\prime}))\): the diagonal
+has a complement \\
+``\(M\) is of finite type'' & locally generated by finitely many sections \\
+``\(R\) is a discrete field'' & \(¬(0 = 1)\) and \(∀a\,(a = 0 ∨ \operatorname{inv}(a))\); this implies
+the condition of \xref{it-VIII-29.5}{Theorem 29.5} \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\begin{mistakes}
+\mistake{Proving \(φ\) internally ``by contradiction''.}{This proves \(¬¬φ\). In \(\operatorname{Sh}(X)\) you get \(φ\) on a
+dense open set, which is often still worth stating.}
+\mistake{Checking a statement with \(⇒\), \(¬\) or \(∀\) inside it on stalks.}{\xref{it-VIII-29.3}{Proposition 29.3} is about sentences of the form
+\(∀x\,(φ ⇒ ψ)\) with \(φ\) and \(ψ\) geometric. No other \(⇒\), \(¬\) or
+\(∀\) is allowed.}
+\mistake{Translating ``there is'' by ``there is a global section''.}{It is always ``locally there is''; a global one exists when it is
+unique.}
+\mistake{Taking a definition from a classical text and using it internally.}{Classically equivalent definitions may differ. Say which one is meant,
+and say what it means outside.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Blechschmidt's thesis contains a long dictionary between notions of
+algebraic geometry and internal statements, and it treats the Zariski
+topos of \xref{sec-VIII-19}{section 19} as a universe in which schemes
+are certain sets.
+
+In \emph{synthetic differential geometry} one argues inside a topos in
+which \(R\) has nilpotent elements \(d\) with \(d^{2} = 0\) (A. Kock,
+\emph{Synthetic Differential Geometry}).
+
+P. Johnstone's \emph{Sketches}, part D, is the reference for the logic.
+
+With this section you have met the main languages in which the
+literature states its results: sites, elementary toposes, geometric
+theories, 2-categories, fibrations and internal arguments. One is
+missing, the language of types, and it is the subject of
+\xref{sec-VIII-30}{section 30}.
+
+\takeaway{An intuitionistic proof about sets in the language of
+\xref{sec-VIII-13}{section 13}, without choice, is a proof about every
+topos (with a natural numbers object, if the proof uses \(ℕ\)). ``There
+is'' and ``or'' mean ``locally'', \(¬¬\) means ``on a dense open part'',
+and geometric statements can be checked on stalks.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-29.3}{29.3},
+\xref{ex-\bookid-29.4}{29.4}, \xref{ex-\bookid-29.6}{29.6},
+\xref{ex-\bookid-29.11}{29.11}, \xref{ex-\bookid-29.12}{29.12}.
+
+\exercise{29.1}{}{}{Let \(R\) be a sheaf of commutative rings on \(X\) and \(a ∈ R(X)\).
+Write ``\(a\) is not a zero divisor'' as a formula, show that it can be
+checked on stalks, and decide whether \(t\) is one in the ring of the
+Example.}
+\exercise{29.2}{}{}{Which of the following steps are allowed in an internal argument?
+
+(a) ``If a were not invertible, we would get a contradiction. So \(a\)
+is invertible.''
+
+(b) ``If a were invertible, we would get a contradiction. So \(a\) is
+not invertible.''
+
+(c) ``\(f\) is surjective. Choose \(y_{1}\), \(y_{2}\), \(y_{3}\) with
+\(f(y_{i}) = x_{i}\).''
+
+(d) ``\(f\;{:}\;Y → X\) is surjective. For each \(x\) choose \(g(x)\)
+with \(f(g(x)) = x\).''
+
+(e) ``For each \(x\) there is exactly one \(y\) with \(χ(x, y)\). Call
+it \(g(x)\).''
+
+(f) ``Let \(a\) be a real function. Either \(a = 0\) or \(a ≠ 0\).''}
+\exercise{29.3}{}{}{Prove intuitionistically:
+
+(a) \((φ ⇒ ¬¬ψ) ⇒ (¬¬φ ⇒ ¬¬ψ)\);
+
+(b) \((¬¬φ ∧ ¬¬ψ) ⇒ ¬¬(φ ∧ ψ)\). Which facts about dense open sets are
+these in \(\operatorname{Sh}(X)\)?}
+\exercise{29.4}{}{}{Let \(F\) be a sheaf on \(X\). Translate ``\(F\) is inhabited'' and
+``\(F\) is not empty'', that is \(¬¬∃s ∈ F\,(s = s)\). Give a sheaf on
+\(ℝ\) that satisfies the second and not the first.}
+\exercise{29.5}{}{}{Show that \(∀a ∈ R\,(a^{2} = 0 ⇒ a = 0)\) is valid in
+\(\operatorname{Sh}(X)\) if and only if every ring \(R(U)\) has only 0
+as nilpotent element, if and only if this holds for every stalk.}
+\exercise{29.6}{}{}{Let \(R\) be a local ring in a topos. Prove internally: if \(ab\) is
+invertible, then \(a\) is invertible; and if \(a + b\) is invertible,
+then \(a\) or \(b\) is. Translate the second statement for the sheaf
+\(R\) of the Example.}
+\exercise{29.7}{}{}{Show that \(∀m ∈ N\,∀n ∈ N\,(m = n ∨ ¬(m = n))\) is valid in every topos
+\(\operatorname{Sh}(𝒞, J)\).}
+\exercise{29.8}{}{}{Let \(A ↣ X × Y\) be a subobject of a topos \(ℰ\). Show that
+\(∀x ∈ X\,∃y ∈ Y\,((x, y) ∈ A)\) is valid in \(ℰ\) if and only if \(A\),
+with its projection to \(X\), satisfies ``\(A\) is inhabited'' in
+\(ℰ/X\).}
+\exercise{29.9}{◆}{}{Let \(R\) be a ring, \(M\) an \(R\)-module and \(f\;{:}\;M → R^{n}\)
+linear and surjective. Prove internally that there is a linear
+\(s\;{:}\;R^{n} → M\) with \(f ∘ s = 1\). What does this say about
+sheaves of modules?}
+\exercise{29.10}{◆}{}{Let \(X\) be a Hausdorff space and \(F\) a sheaf on \(X\) with étale
+space \(E\). Show that \(F\) is decidable in \(\operatorname{Sh}(X)\) if
+and only if \(E\) is a Hausdorff space. Is the sheaf of continuous
+functions on \(ℝ\) decidable?}
+\exercise{29.11}{◆}{}{Let \(ℰ\) be a topos with natural numbers object \(N\). Show that
+``every inhabited subset of \(N\) has a least element'' is valid in
+\(ℰ\) if and only if \(ℰ\) is Boolean.}
+\exercise{29.12}{◆}{}{Let \(R\) be the sheaf of continuous real functions on \(ℝ\). Show that
+\(∀a ∈ R\,(a = 0 ∨ ¬(a = 0))\) holds in every stalk but is not valid in
+\(\operatorname{Sh}(ℝ)\), and that
+\(∀a ∈ R\,(¬\operatorname{inv}(a) ⇒ a = 0)\) is valid in
+\(\operatorname{Sh}(ℝ)\) but fails in the stalk at 0. Why does this not
+contradict \xref{it-VIII-29.3}{Proposition 29.3}?}
+\exercise{29.13}{◆}{}{In the stack semantics, consider the sentence ``every surjective
+\(f\;{:}\;A → B\) has a right inverse'', with quantifiers over all
+\(A\), \(B\) and \(f\). Translate it. Show that it is valid in the topos
+\(BG\) of right \(G\)-sets, for a group \(G\), although not every epic
+of \(BG\) has a right inverse if \(G ≠ 1\).}
+\exercise{29.14}{★}{}{(Nakayama's lemma.) Let \(R\) be a commutative ring and
+\(J = \{a ∈ R \mid ∀b\,\operatorname{inv}(1 − ab)\}\).
+
+(a) Prove intuitionistically: if \(M\) is generated by \(n\) elements
+and every element of \(M\) is a finite sum of elements \(am\) with
+\(a ∈ J\) and \(m ∈ M\), then \(M = 0\).
+
+(b) Let \(R\) be a sheaf of rings on \(X\) with local stalks, \(M\) an
+\(R\)-module of finite type, \(x ∈ X\), and \(s_{1}\), \(\ldots\),
+\(s_{k}\) sections of \(M\) over a neighbourhood of \(x\). Let \(𝔪\) be
+the maximal ideal of \(R_{x}\). Suppose that the classes of the
+\(s_{i}\) generate \(M_{x}/𝔪M_{x}\). Show that \(s_{1}\), \(\ldots\),
+\(s_{k}\) generate \(M\) on a neighbourhood of \(x\).}
+\exercise{29.15}{★}{}{Let \(R\) be a commutative ring with \(0 ≠ 1\) and
+\(∀a\,(a = 0 ∨ \operatorname{inv}(a))\).
+
+(a) Prove intuitionistically that for every \(m × n\) matrix over \(R\),
+the quotient of \(R^{m}\) by the submodule generated by the columns has
+a finite basis.
+
+(b) Let \(R\) be the constant sheaf \(ℚ\) on \(ℝ\), and let \(I(V) =\)
+\{\(a ∈ R(V)\;{:}\;a = 0\) near 0, if \(0 ∈ V\)\}. Show that \(R\)
+satisfies the hypothesis, and that \(M = R/I\) is generated by one
+element but is not locally free near 0. Why does (a) not apply?}
+
+\hinthead
+
+\hint{29.9}{The standard basis has only \(n\) elements.}
+\hint{29.10}{Translate the formula: for \(s\), \(t ∈ F(U)\), what is the largest open
+set that forces \(¬(s = t)\)?}
+\hint{29.11}{For a truth value \(p\), find an inhabited subset of \(\{0, 1\}\) whose
+least element is 0 if and only if \(p\) holds.}
+\hint{29.12}{Classical logic holds in every stalk, because stalks live in
+\(\mathbf{Set}\).}
+\hint{29.13}{For a right \(G\)-set \(V\), use the epic \(V × G → V\), and recall that
+\(BG/G\) \(≃ \mathbf{Set}\).}
+\hint{29.14}{(a) Solve for the last generator. (b) Apply (a) in \(\mathbf{Set}\) to
+the module \(M_{x}\) modulo the submodule generated by the \(s_{i}\),
+then use \xref{it-VIII-29.3}{Proposition 29.3}.}
+\hint{29.15}{(a) Gaussian elimination: every entry is 0 or invertible. (b) Compute
+the stalks.}

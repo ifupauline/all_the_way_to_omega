@@ -1,0 +1,174 @@
+\specialpage{mixed}{Mixed problems}
+
+These problems come in no particular order, and none of them says which
+method to use. Deciding is part of the exercise, as it is in Book II and
+everywhere else: nobody tells you which section a problem belongs to. If
+you are stuck, the table in \xref{sec-I-19}{section 19} is a good first
+guide; the hint then names the method and the first step.
+
+\exerciseheadplain{Problems}
+
+\exercise{M1}{}{}{Find all real numbers \(x\) with \(| x − 1| + | x + 2| = 5\).}
+\exercise{M2}{}{}{Prove that for every integer \(n\), \(\operatorname{gcd}(n, n + 2)\) is
+2 when \(n\) is even and 1 when \(n\) is odd.}
+\exercise{M3}{}{}{Prove or disprove: \((A ∖ B) ∖ C = A ∖ (B ∖ C)\) for all sets \(A\),
+\(B\), \(C\). If it is false, find a correct formula of the form
+\((A \setminus B) \setminus C = A \setminus (\ldots)\), and prove it.}
+\exercise{M4}{}{}{Prove that \(1 · 1! + 2 · 2! + \cdots + n · n! = (n + 1)! − 1\) for
+every \(n ≥ 1\).}
+\exercise{M5}{}{}{On \(ℤ\), let \(a\) \textasciitilde{} \(b\) when 5 divides
+\(a^{2} − b^{2}\). Prove that \textasciitilde{} is an equivalence
+relation, and describe its classes. How many are there?}
+\exercise{M6}{}{}{Let \(a\) and \(b\) be integers. Prove that if \(a + b ≥ 15\), then
+\(a ≥ 8\) or \(b ≥ 8\). Is the same true for real numbers \(a\) and
+\(b\)?}
+\exercise{M7}{}{}{Prove or disprove: if \(f\), \(g\;{:}\;ℝ → ℝ\) are both injective, then
+the function \(f + g\), given by \((f + g)(x) = f(x) + g(x)\), is
+injective.}
+\exercise{M8}{}{}{Find the remainder when \(2^{100} + 3^{100}\) is divided by 5.}
+\exercise{M9}{}{}{Prove that the product of four consecutive integers, plus 1, is always a
+perfect square.}
+\exercise{M10}{}{}{A function \(f\;{:}\;ℝ → ℝ\) is \emph{increasing} if for all \(x\),
+\(y ∈ ℝ\), \(x < y\) implies \(f(x) < f(y)\). Write ``\(f\) is not
+increasing'' as a statement that does not begin with ``not'', and use it
+to show that \(x ↦ x^{2}\) is not increasing on \(ℝ\). Then prove that
+\(g\;{:}\;[0, ∞) → ℝ\), \(g(x) = x^{2}\), is increasing (with \(x\),
+\(y\) ranging over \([0, ∞)\)).}
+\exercise{M11}{}{}{Pens cost 7 euros and notebooks cost 11 euros. Find all the ways to
+spend exactly 100 euros on pens and notebooks.}
+\exercise{M12}{}{}{Prove that \(\sqrt{2} + \sqrt{5}\) is irrational.}
+\exercise{M13}{}{}{Let \(f\;{:}\;X → Y\) be a function and \(S ⊆ Y\). Prove that
+\(f(f^{-1}(S)) ⊆ S\), and that equality holds when \(f\) is surjective.
+Give an example where the inclusion is strict.}
+\exercise{M14}{}{}{Find all \(n ∈ ℕ\) such that \(n + 1\) divides \(n^{2} + 1\).}
+\exercise{M15}{}{}{A sequence is defined by \(a_{0} = 0\), \(a_{1} = 2\) and
+\(a_{n+1} = 4a_{n} − 3a_{n-1}\) for \(n ≥ 1\). Find a formula for
+\(a_{n}\), for all \(n ∈ ℕ\), and prove it.}
+\exercise{M16}{}{}{For real numbers \(x\) and \(y\), decide which statements are true, and
+prove your answers:
+
+(a) \(∀x\,∃y\), \(y^{3} = x\);
+
+(b) \(∃y\,∀x\), \(x ≤ y^{2}\);
+
+(c) \(∀x\,∃y\), \(x < y^{2}\).}
+\exercise{M17}{}{}{Prove that for every integer \(n\), \(n^{4}\) leaves remainder 0 or 1
+when divided by 16.}
+\exercise{M18}{}{}{Prove that \(f\;{:}\;ℕ × ℕ → ℤ_{+}\), \(f(m, n) = 2^{m}(2n + 1)\), is a
+bijection.}
+
+\hinthead
+
+\hint{M1}{Cases. The modulus changes its formula at \(x = 1\) and at \(x = {−}2\),
+so split the real line at those two points into three cases.}
+\hint{M2}{Divisibility. Any common divisor of \(n\) and \(n + 2\) divides their
+difference, 2.}
+\hint{M3}{Counterexample: try the smallest sets, \(A = B = C = \{1\}\). For the
+repair, chase an element: write out what \(x ∈ (A ∖ B) ∖ C\) means.}
+\hint{M4}{Induction on \(n\). In the inductive step, add \((k + 1) · (k + 1)!\) to
+both sides and take out the factor \((k + 1)!\).}
+\hint{M5}{Equivalence relation. The condition says \(a^{2} ≡ b^{2}\) (mod 5), so
+each property comes from a property of congruence. For the classes,
+compute \(n^{2}\) modulo 5 for \(n = 0\), 1, 2, 3, 4.}
+\hint{M6}{Contrapositive. Negate ``\(a ≥ 8\) or \(b ≥ 8\)'' with De Morgan's law,
+then use that \(a\) and \(b\) are integers.}
+\hint{M7}{Counterexample. Look for two injective functions whose sum is constant.}
+\hint{M8}{Congruences. Fermat's little theorem with \(p = 5\) gives \(2^{4} ≡ 1\)
+and \(3^{4} ≡ 1\) (mod 5).}
+\hint{M9}{Direct proof, after exploring. Compute the first few values, recognise
+the squares, and pair the outer and the inner factors of
+\(n(n + 1)(n + 2)(n + 3)\).}
+\hint{M10}{Negation: \(¬∀\) becomes \(∃\), and \(¬(P ⇒ Q)\) becomes \(P ∧ ¬Q\). For
+\(g\), factor \(y^{2} − x^{2}\).}
+\hint{M11}{Bézout. Use the Euclidean algorithm to write \(1 = 7x + 11y\), multiply
+by 100, write down all integer solutions, and then require both numbers
+to be at least 0.}
+\hint{M12}{Contradiction. Suppose \(\sqrt{2} + \sqrt{5} = r\) is rational and
+square both sides. This reduces the problem to the irrationality of
+\(\sqrt{10}\), which you prove as for \(\sqrt{2}\).}
+\hint{M13}{Element chase. Take \(y ∈ f(f^{-1}(S))\) and unpack the definitions of
+image and preimage. For equality, start from \(s ∈ S\).}
+\hint{M14}{Divisibility. Divide \(n^{2} + 1\) by \(n + 1\):
+\(n^{2} + 1 = (n + 1)(n − 1) + 2\).}
+\hint{M15}{Strong induction, with two base cases. Compute \(a_{2}\), \(a_{3}\),
+\(a_{4}\), guess the formula, and in the step use it for both \(a_{n}\)
+and \(a_{n-1}\).}
+\hint{M16}{Quantifiers. In \(∀x\,∃y\), the \(y\) may depend on \(x\), so give it as
+a formula in \(x\). To disprove (b), prove its negation.}
+\hint{M17}{Cases: \(n\) even or \(n\) odd. For odd \(n\), factor
+\(n^{4} − 1 = (n^{2} − 1)(n^{2} + 1)\).}
+\hint{M18}{Bijection: prove injective and surjective separately. For injectivity,
+suppose \(f(m, n) = f(p, q)\); if \(m < p\), divide by \(2^{m}\) and
+compare parities. For surjectivity, use strong induction: halve an even
+number.}
+
+\head{Bridge to Book II}
+
+\looseness=-1These three problems preview abstract algebra using only
+the tools of this Book: sets, functions, composition and congruences.
+Each one is a small case of something Book II studies in general:
+operations and groups (\xref{sec-II-1}{Book II, sections 1} and
+\xref{sec-II-2}{2}), groups of symmetries and permutations
+(\xref{sec-II-6}{Book II, sections 6} and \xref{sec-II-7}{7}), and
+isomorphism (\xref{sec-II-8}{Book II, section 8}).
+
+\exerciseheadplain{Problems}
+
+\exercise{B1}{}{}{On \(ℚ\), define a new operation by \(a \star b = a + b + ab\).
+
+(a) Is \(⋆\) commutative, that is, \(a \star b = b \star a\) for all
+\(a\), \(b\)? Is it associative, that is,
+\((a \star b) \star c = a \star (b \star c)\) for all \(a\), \(b\),
+\(c\)?
+
+(b) Find an element \(e\) with \(e \star a = a \star e = a\) for every
+\(a\).
+
+(c) For which \(a\) is there a \(b\) with \(a \star b = b \star a = e\)?
+
+(d) Show that \(1 + (a \star b) = (1 + a)(1 + b)\), and use it to
+explain your answers to (a)--(c).}
+\exercise{B2}{}{}{\looseness=-1Label the corners of an equilateral triangle 1, 2, 3
+counterclockwise. Let \(r\) be the rotation by 120° counterclockwise,
+which moves corner 1 to the position of corner 2, 2 to 3 and 3 to 1, and
+let \(s\) be the reflection in the line through corner 1 and the
+midpoint of the opposite side, which fixes 1 and swaps 2 and 3. Record
+each symmetry by where it sends 1, 2 and 3, and write \(rs\) for
+\(r ∘ s\) (first \(s\), then \(r\)).
+
+(a) Show that \(e\), \(r\), \(r^{2}\), \(s\), \(rs\) and \(r^{2}s\) are
+six different symmetries.
+
+(b) Write the composition table: the entry in row \(g\) and column \(f\)
+is \(g ∘ f\).
+
+(c) Is composition commutative here?
+
+(d) Which symmetries are their own inverse?
+
+(e) Explain why every row of the table contains each symmetry exactly
+once.}
+\exercise{B3}{}{}{(a) Write the addition table of \(ℤ_{4}\). What is the identity for
+addition, and what is the inverse of each element?
+
+(b) Write the multiplication table of the set \(\{1, 3, 5, 7\}\) in
+\(ℤ_{8}\). Check that the product of two of these elements is again one
+of them, and find the identity and the inverse of each element.
+
+(c) Which elements of \(ℤ_{8}\) have a multiplicative inverse, and why
+exactly these?
+
+(d) Both tables have four elements, an identity and inverses. Can the
+elements of one table be renamed so that it becomes the other?}
+
+\hinthead
+
+\hint{B1}{Expand both sides of the associative law and compare. For (c), solve
+\(a + b + ab = 0\) for \(b\), and watch for division by zero.}
+\hint{B2}{Compute each composition corner by corner: \((g ∘ f)(1) = g(f(1))\), and
+so on. For (e), use that composing with \(g\) can be undone by composing
+with \(g^{-1}\).}
+\hint{B3}{For (c), use \xref{sec-I-16}{section 16}: \(a\) has an inverse modulo
+\(n\) exactly when \(\operatorname{gcd}(a, n) = 1\). For (d), count in
+each table the elements that, combined with themselves, give the
+identity.}

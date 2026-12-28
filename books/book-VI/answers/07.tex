@@ -1,0 +1,157 @@
+\answerhead{sec-\bookid-7}{7}{Natural deduction for predicate logic}
+
+\answer{7.1}{}{(1) \(∀x(φ ∧ ψ)\), hypothesis 1. (2) \(φ ∧ ψ\), \({∀}\mathrm{E}\) from 1
+with \(t = x\). (3) \(φ\), \({∧}\mathrm{E}\). (4) \(∀x\,φ\),
+\({∀}\mathrm{I}\): the only open hypothesis, \(∀x(φ ∧ ψ)\), has no free
+\(x\). (5)--(7) In the same way, from a second copy of hypothesis 1,
+\(∀x\,ψ\). (8) \(∀x\,φ ∧ ∀x\,ψ\), \({∧}\mathrm{I}\) from 4 and 7. (9)
+\(∀x(φ ∧ ψ) → ∀x\,φ ∧ ∀x\,ψ\), \({→}\mathrm{I}\) cancelling 1.}
+\answer{7.2}{}{(1) \(∀x∀y\,φ\), hypothesis 1. (2) \(∀y\,φ\), \({∀}\mathrm{E}\) with
+\(t = x\). (3) \(φ\), \({∀}\mathrm{E}\) with \(t = y\). (4) \(∀x\,φ\),
+\({∀}\mathrm{I}\). (5) \(∀y∀x\,φ\), \({∀}\mathrm{I}\). Both
+\({∀}\mathrm{I}\) are legal, because \(x\) and \(y\) are not free in
+hypothesis 1. (6) \({→}\mathrm{I}\) cancelling 1.}
+\answer{7.3}{}{(1) \(∀x\,φ\), hypothesis 1. (2) \(φ\), \({∀}\mathrm{E}\) with
+\(t = x\). (3) \(∃x\,φ\), \({∃}\mathrm{I}\) with \(t = x\). (4)
+\({→}\mathrm{I}\) cancelling 1. The derivation uses the variable \(x\)
+as a term, an element that is always available. Semantically this is the
+fact that universes are non-empty: in an empty structure \(∀x\,φ\) would
+be true and \(∃x\,φ\) false.}
+\answer{7.4}{}{(1) \(∃x(φ ∧ ψ)\), hypothesis 2. (2) \(φ ∧ ψ\), hypothesis 1. (3) \(φ\)
+and (4) \(ψ\), \({∧}\mathrm{E}\). (5) \(∃x\,φ\) and (6) \(∃x\,ψ\),
+\({∃}\mathrm{I}\) with \(t = x\). (7) \(∃x\,φ ∧ ∃x\,ψ\),
+\({∧}\mathrm{I}\). (8) \(∃x\,φ ∧ ∃x\,ψ\), \({∃}\mathrm{E}\) from 1 and
+2--7, cancelling hypothesis 1: \(x\) is not free in the conclusion, and
+no other hypothesis is open. (9) \({→}\mathrm{I}\) cancelling hypothesis
+2.}
+\answer{7.5}{}{(1) \(∃x(φ → ψ)\), hypothesis 3. (2) \(φ → ψ\), hypothesis 1. (3)
+\(∀x\,φ\), hypothesis 2. (4) \(φ\), \({∀}\mathrm{E}\) from 3 with
+\(t = x\). (5) \(ψ\), \({→}\mathrm{E}\) from 2 and 4. (6) \(∃x\,ψ\),
+\({∃}\mathrm{I}\) with \(t = x\). (7) \(∃x\,ψ\), \({∃}\mathrm{E}\) from
+1 and 2--6, cancelling hypothesis 1: \(x\) is free neither in \(∃x\,ψ\)
+nor in the open hypothesis \(∀x\,φ\). (8) \(∀x\,φ → ∃x\,ψ\),
+\({→}\mathrm{I}\) cancelling hypothesis 2. (9) \({→}\mathrm{I}\)
+cancelling hypothesis 3.}
+\answer{7.6}{}{(1) \(∀x(φ → ψ)\), hypothesis 2. (2) \(∀x\,φ\), hypothesis 1. (3)
+\(φ → ψ\) and (4) \(φ\), \({∀}\mathrm{E}\) with \(t = x\). (5) \(ψ\),
+\({→}\mathrm{E}\). (6) \(∀x\,ψ\), \({∀}\mathrm{I}\): \(x\) is not free
+in hypotheses 1 and 2. (7) \(∀x\,φ → ∀x\,ψ\), \({→}\mathrm{I}\)
+cancelling 1. (8) \({→}\mathrm{I}\) cancelling 2.}
+\answer{7.7}{}{(1) \(x = x\), \(\mathrm{RI}_{1}\). (2) \(∃y(x = y)\), \({∃}\mathrm{I}\)
+with \(φ = (x = y)\) and \(t = x\), since \((x = y)[x/y] = (x = x)\).
+(3) \(∀x∃y(x = y)\), \({∀}\mathrm{I}\), with no open hypothesis.}
+\answer{7.8}{}{(a) The \({∀}\mathrm{I}\): at that point \(P(x)\) is an open hypothesis
+with \(x\) free; it is cancelled only later, by \({∃}\mathrm{E}\).
+
+(b) The \({∀}\mathrm{E}\): \(y\) is not free for \(x\) in \(∃y(x < y)\).
+
+(c) The \({∃}\mathrm{E}\): its conclusion \(P(x)\) contains \(x\) free.
+The \({∀}\mathrm{I}\) after it would be legal, since the only open
+hypothesis left is \(∃x\,P(x)\); the error is in \({∃}\mathrm{E}\).}
+\answer{7.9}{\(\mathrm{RI}_{4}\) rewrites one side of an equation; start from an
+equation you already have, such as \(t = t\), and mark with \(z\) the
+occurrence to be rewritten.}{Let \(z\) be a variable not occurring in \(t\), \(s\), \(r\). Symmetry:
+with \(φ \mathrel{:=} (z = t)\), \(\mathrm{RI}_{1}\) gives \(t = t\),
+which is \(φ[t/z]\), and \(\mathrm{RI}_{4}\) with \(t = s\) gives
+\(φ[s/z]\), which is \(s = t\).
+
+Transitivity: with \(φ \mathrel{:=} (t = z)\), the premise \(t = s\) is
+\(φ[s/z]\), and \(\mathrm{RI}_{4}\) with \(s = r\) gives \(φ[r/z]\),
+which is \(t = r\).
+
+Congruence: with \(φ \mathrel{:=} (f(t) = f(z))\), \(\mathrm{RI}_{1}\)
+gives \(f(t) = f(t)\), which is \(φ[t/z]\), and \(\mathrm{RI}_{4}\) with
+\(t = s\) gives \(f(t) = f(s)\). ∎}
+\answer{7.10}{\(¬∃x\,φ\) and \(∀x\,¬φ\) both say ``every \(φ\) leads to \(⊥\)''; each
+direction is one introduction rule after one elimination rule.}{\(→\): (1) \(¬∃x\,φ\), hypothesis 2. (2) \(φ\), hypothesis 1. (3)
+\(∃x\,φ\), \({∃}\mathrm{I}\) with \(t = x\). (4) \(⊥\),
+\({→}\mathrm{E}\) from 3 and 1. (5) \(¬φ\), \({→}\mathrm{I}\) cancelling
+hypothesis 1. (6) \(∀x\,¬φ\), \({∀}\mathrm{I}\): \(x\) is not free in
+hypothesis 2. (7) \({→}\mathrm{I}\) cancelling hypothesis 2.
+
+\(←\): (1) \(∀x\,¬φ\), hypothesis 3. (2) \(∃x\,φ\), hypothesis 2. (3)
+\(φ\), hypothesis 1. (4) \(¬φ\), \({∀}\mathrm{E}\) from 1 with
+\(t = x\). (5) \(⊥\), \({→}\mathrm{E}\) from 3 and 4. (6) \(⊥\),
+\({∃}\mathrm{E}\) from 2 and 3--5, cancelling hypothesis 1: \(x\) is not
+free in \(⊥\) or in \(∀x\,¬φ\). (7) \(¬∃x\,φ\), \({→}\mathrm{I}\)
+cancelling hypothesis 2. (8) \({→}\mathrm{I}\) cancelling hypothesis 3.
+
+Finally \({∧}\mathrm{I}\) joins the two implications into the \(↔\). No
+RAA was used, so this equivalence holds in intuitionistic logic too
+(\xref{sec-VI-9}{section 9}).}
+\answer{7.11}{The goal is an existential with no witness in sight, so try RAA; then to
+contradict \(¬∀x\,φ\), prove \(∀x\,φ\), again by contradiction for an
+arbitrary \(x\).}{(1) \(¬∀x\,φ\), hypothesis 3. (2) \(¬∃x\,¬φ\), hypothesis 2. (3) \(¬φ\),
+hypothesis 1. (4) \(∃x\,¬φ\), \({∃}\mathrm{I}\) with \(t = x\). (5)
+\(⊥\), \({→}\mathrm{E}\) from 4 and 2. (6) \(φ\), RAA cancelling
+hypothesis 1. (7) \(∀x\,φ\), \({∀}\mathrm{I}\): the open hypotheses 2
+and 3 have no free \(x\). (8) \(⊥\), \({→}\mathrm{E}\) from 7 and 1. (9)
+\(∃x\,¬φ\), RAA cancelling hypothesis 2. (10) \({→}\mathrm{I}\)
+cancelling hypothesis 3. ∎
+
+RAA is used twice; \xref{it-VI-10.8}{Proposition 10.8} (d) shows that
+RAA cannot be avoided.}
+\answer{7.12}{The formulas would be valid in one-element structures; two elements,
+playing different roles, break them.}{Universe \(\{0, 1\}\), \(P = \{0\}\), \(Q = \{1\}\). Then \(∃x\,P(x)\)
+is true and \(∀x\,P(x)\) false, so the first formula is false, and by
+\xref{it-VI-7.6}{Corollary 7.6} it is not derivable. In the same
+structure \(∀x(P(x) ∨ Q(x))\) is true and \(∀x\,P(x) ∨ ∀x\,Q(x)\) false,
+so the second derivability fails too.}
+\answer{7.13}{To prove \(∀x\,φ(x)\), prove \(φ(x)\) for an arbitrary \(x\); the
+hypothesis \(H\) splits \(x\) into two cases, and in each case \(φ(x)\)
+is \(φ(a)\) or \(φ(b)\) rewritten by \(\mathrm{RI}_{4}\).}{Let \(H\) be the hypothesis \(∀x(x = a ∨ x = b)\). \(→\): (1)
+\(∀x\,φ(x)\), hypothesis 1. (2) \(φ(a)\) and (3) \(φ(b)\),
+\({∀}\mathrm{E}\) with \(t = a\) and \(t = b\). (4) \(φ(a) ∧ φ(b)\),
+\({∧}\mathrm{I}\). (5) \({→}\mathrm{I}\) cancelling 1.
+
+\(←\): (1) \(φ(a) ∧ φ(b)\), hypothesis 2. (2) \(x = a ∨ x = b\),
+\({∀}\mathrm{E}\) from \(H\) with \(t = x\).
+
+Case \(x = a\), hypothesis 3: (3) \(a = x\), \(\mathrm{RI}_{2}\). (4)
+\(φ(a)\), \({∧}\mathrm{E}\) from 1. (5) \(φ(x)\), \(\mathrm{RI}_{4}\)
+from 3 and 4, with the formula \(φ[z/x]\) for a new variable \(z\)
+(\(x\) is free for \(z\) there).
+
+Case \(x = b\), hypothesis 4: in the same way, \(φ(x)\).
+
+(6) \(φ(x)\), \({∨}\mathrm{E}\) from 2, cancelling 3 and 4. (7)
+\(∀x\,φ(x)\), \({∀}\mathrm{I}\): the open hypotheses \(H\) and
+\(φ(a) ∧ φ(b)\) do not contain \(x\) free. (8) \({→}\mathrm{I}\)
+cancelling 2. \({∧}\mathrm{I}\) gives the \(↔\).}
+\answer{7.14}{Read the goal as ``if \(f(g(x)) = f(g(y))\) then \(x = y\)'' and peel
+off \(f\), then \(g\), by instantiating the hypotheses with the terms
+you have.}{(1) \(f(g(x)) = f(g(y))\), hypothesis 1. (2)
+\(f(g(x)) = f(g(y)) → g(x) = g(y)\), two \({∀}\mathrm{E}\) from the
+first hypothesis, with \(t = g(x)\) for \(x\), then \(t = g(y)\) for
+\(y\); both are free for, as no variable of \(g(x)\) or \(g(y)\) is
+bound at that point. (3) \(g(x) = g(y)\), \({→}\mathrm{E}\). (4)
+\(g(x) = g(y) → x = y\), two \({∀}\mathrm{E}\) from the second
+hypothesis. (5) \(x = y\), \({→}\mathrm{E}\). (6)
+\(f(g(x)) = f(g(y)) → x = y\), \({→}\mathrm{I}\) cancelling 1.
+
+(7) Two \({∀}\mathrm{I}\), legal since \(x\) and \(y\) are not free in
+the two hypotheses. It expresses that a composite of injective functions
+is injective, derived in pure logic.}
+\answer{7.15}{Copy the case split of \xref{ex-VI-6.10}{exercise 6.10}; in the second
+case the ``someone who does not drink'' is the witness given by
+\xref{ex-VI-7.11}{exercise 7.11}.}{(1) \(∀y\,φ(y) ∨ ¬∀y\,φ(y)\), \xref{it-VI-3.5}{Theorem 3.5} (h).
+
+Case \(∀y\,φ(y)\), hypothesis 1: (2) \(φ(x) → ∀y\,φ(y)\),
+\({→}\mathrm{I}\) cancelling nothing. (3) \(∃x(φ(x) → ∀y\,φ(y))\),
+\({∃}\mathrm{I}\) with \(t = x\).
+
+Case \(¬∀y\,φ(y)\), hypothesis 2: (4) \(∃y\,¬φ(y)\), by
+\xref{ex-VI-7.11}{exercise 7.11} (with \(y\) as the bound variable). (5)
+\(¬φ(y)\), hypothesis 3. (6) \(φ(y)\), hypothesis 4. (7) \(⊥\),
+\({→}\mathrm{E}\) from 6 and 5. (8) \(∀y\,φ(y)\), rule \(⊥\). (9)
+\(φ(y) → ∀y\,φ(y)\), \({→}\mathrm{I}\) cancelling 4. (10)
+\(∃x(φ(x) → ∀y\,φ(y))\), \({∃}\mathrm{I}\) with \(t = y\); \(y\) is free
+for \(x\) in \(φ(x) → ∀y\,φ(y)\), since \(y\) does not occur in \(φ(x)\)
+and \(x\) is not free in \(∀y\,φ(y)\). (11) \(∃x(φ(x) → ∀y\,φ(y))\),
+\({∃}\mathrm{E}\) from 4 and 5--10, cancelling hypothesis 3: \(y\) is
+not free in the conclusion or in hypothesis 2.
+
+(12) \({∨}\mathrm{E}\) from 1, cancelling 1 and 2. ∎
+
+This is the derivation that the semantic proof of
+\xref{ex-VI-6.10}{exercise 6.10} promised.}

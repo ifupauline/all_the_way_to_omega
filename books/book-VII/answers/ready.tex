@@ -1,0 +1,54 @@
+\answerhead{special-\bookid-ready}{}{Am I ready?}
+
+\answer{R1}{}{(a) The pullback is \(f^{-1}(B)\), with its inclusion in \(A\) and the
+restriction of \(f\) to a map \(f^{-1}(B) → B\). If \(f\) is the
+inclusion of \(A ⊆ C\), it is \(A ∩ B\).
+
+(b) Let \(m^{\prime}\;{:}\;P → A\) be the pullback of a monic
+\(m\;{:}\;B → C\) along \(f\;{:}\;A → C\), with \(q\;{:}\;P → B\), so
+\(f ∘ m^{\prime} = m ∘ q\). If \(m^{\prime} ∘ x = m^{\prime} ∘ y\), then
+\(m ∘ q ∘ x = f ∘ m^{\prime} ∘ x = f ∘ m^{\prime} ∘ y = m ∘ q ∘ y\), so
+\(q ∘ x = q ∘ y\). So \(x\) and \(y\) have the same composites with
+\(m^{\prime}\) and \(q\), and \(x = y\) by the uniqueness in the
+definition of a pullback. ∎ Reread \xref{sec-V-12}{Book V, section 12}.}
+\answer{R2}{}{\(g\;{:}\;C × A → B\) corresponds to \(\hat{g}\;{:}\;C → B^{A}\) with
+\(\hat{g}(c)(x) = g(c, x)\), and \(\operatorname{ev}(h, x) = h(x)\); so
+\(g(c, x) = \operatorname{ev}(\hat{g}(c), x)\). \(B^{A}\) has
+\(2^{3} = 8\) elements. Reread \xref{it-V-4.4}{Book V, Proposition 4.4}
+and \xref{it-V-17.4}{Definition 17.4}.}
+\answer{R3}{}{To the elements of \(X(a)\): \(τ\) corresponds to \(τ_{a}(1_{a})\), and
+\(x ∈ X(a)\) to the transformation that sends \(f\;{:}\;a → b\) to
+\(X(f)(x)\). This is the covariant Yoneda lemma. Reread
+\xref{it-V-10.2}{Book V, Corollary 10.2}.}
+\answer{R4}{}{Both statements say that \(f(x) ∈ Y\) for every \(x ∈ X\). So the direct
+image is left adjoint to \(f^{-1}\), between the ordered sets \(𝒫(A)\)
+and \(𝒫(B)\). A left adjoint preserves joins: \(f(X ∪ X^{\prime}) ⊆ Y\)
+iff \(X ∪ X^{\prime} ⊆ f^{-1}(Y)\) iff \(X ⊆ f^{-1}(Y)\) and
+\(X^{\prime} ⊆ f^{-1}(Y)\) iff \(f(X) ∪ f(X^{\prime}) ⊆ Y\); take \(Y\)
+to be each side in turn. ∎ Reread \xref{sec-V-4}{Book V, sections 4} and
+\xref{sec-V-17}{17}.}
+\answer{R5}{}{\(¬m = m ⇒ 0\) is the largest \(x\) with \(x ∧ m ≤ 0\), which is 0. So
+\(¬¬m = ¬0 = 1\) and \(m ∨ ¬m = m\). Next, \(1 ⇒ m = m\), and
+\(m ⇒ 0 = ¬m = 0\). It is not Boolean, since \(m ∨ ¬m ≠ 1\). Reread
+\xref{sec-VI-11}{Book VI, section 11}.}
+\answer{R6}{}{Only \(¬¬p\). The node \(k_{0}\) does not force \(p\), by definition. It
+does not force \(¬p\), because \(k_{1} ≥ k_{0}\) forces \(p\); \(k_{1}\)
+does not force \(¬p\) either. So no node forces \(¬p\), and \(k_{0}\)
+forces \(¬¬p\). It does not force \(p ∨ ¬p\), since it forces neither
+part, and it does not force \(¬¬p → p\), since it forces \(¬¬p\) and not
+\(p\). Reread \xref{sec-VI-10}{Book VI, section 10}.}
+\answer{R7}{}{\(ℝ ∖ U = ({−}∞, 0] ∪ \{1\} ∪ [2, ∞)\), so \(¬U = ({−}∞, 0) ∪ (2, ∞)\).
+Then \(¬¬U\) is the interior of \([0, 2]\), which is \((0, 2)\). So
+\(¬¬U\) is larger than \(U\). Reread
+\xref{sec-IV-11}{Book IV, section 11}.}
+\answer{R8}{}{(a) \(Γ ⊢ φ\) if and only if \(Γ ⊨ φ\); in particular, the derivable
+formulas are the tautologies.
+
+(b) Assume \(φ\) (label 2) and \(¬φ\) (label 1). By \({→}\mathrm{E}\),
+\(⊥\). By \({→}\mathrm{I}\), cancelling label 1, \(¬¬φ\). By
+\({→}\mathrm{I}\), cancelling label 2, \(φ → ¬¬φ\). RAA is not used.
+
+(c) No: \(φ ∨ ¬φ\) is not intuitionistically derivable for an atom
+\(φ\), as the model of R6 shows. Reread
+\xref{sec-VI-3}{Book VI, sections 3}, \xref{sec-VI-4}{4} and
+\xref{sec-VI-9}{9}.}

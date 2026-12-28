@@ -1,0 +1,90 @@
+\answerhead{sec-\bookid-6}{6}{Dimension}
+
+\answer{6.1}{}{3. The vectors \((1, {−}1, 0, 0)\), \((1, 0, {−}1, 0)\),
+\((1, 0, 0, {−}1)\) lie in the subspace \(U\) and are independent (look
+at the last three coordinates), so \(\operatorname{dim}U ≥ 3\)
+(\xref{it-III-4.8}{Theorem 4.8} in \(U\)). And \(U ≠ 𝐅^{4}\), since
+\((1, 0, 0, 0) ∉ U\), so \(\operatorname{dim}U < 4\) by
+\xref{it-III-6.3}{Theorems 6.3} and \xref{it-III-6.5}{6.5}.}
+\answer{6.2}{}{These sets are subspaces: \(\{0\}\), \(ℝ^{2}\), and each line through 0,
+which is \(\operatorname{span}(v)\) for some \(v ≠ 0\). Conversely, a
+subspace \(U\) has dimension 0, 1 or 2 (\xref{it-III-6.3}{Theorem 6.3}).
+Dimension 0 means \(U = \{0\}\). Dimension 1 means \(U\) has a basis
+\(v\) with \(v ≠ 0\), so \(U = \operatorname{span}(v)\) is a line
+through 0. Dimension 2 means \(U = ℝ^{2}\)
+(\xref{it-III-6.5}{Theorem 6.5}). ∎}
+\answer{6.3}{}{4. The polynomials \((z − 6)\), \((z − 6)^{2}\), \((z − 6)^{3}\),
+\((z − 6)^{4}\) lie in \(U = \{p\;{:}\;p(6) = 0\}\) and are independent
+(different degrees, as in \xref{ex-III-4.11}{exercise 4.11}), so
+\(\operatorname{dim}U ≥ 4\). And \(1 ∉ U\), so
+\(\operatorname{dim}U < 5 = \operatorname{dim}𝒫_{4}(𝐅)\)
+(\xref{it-III-6.3}{Theorems 6.3} and \xref{it-III-6.5}{6.5}).}
+\answer{6.4}{}{\(\operatorname{dim}(U + W) ≤ n\) by \xref{it-III-6.3}{Theorem 6.3}, so
+by \xref{it-III-6.7}{Theorem 6.7},
+\(\operatorname{dim}(U ∩ W) = \operatorname{dim}U + \operatorname{dim}W − \operatorname{dim}(U + W) ≥ \operatorname{dim}U + \operatorname{dim}W − n > 0\).
+A subspace of positive dimension is not \(\{0\}\). ∎}
+\answer{6.5}{}{By \xref{it-III-6.7}{Theorem 6.7} and \(\operatorname{dim}(U + W) ≤ 6\),
+\(\operatorname{dim}(U ∩ W) ≥ 4 + 4 − 6 = 2\). A basis of \(U ∩ W\)
+contains at least two vectors, and they are independent. ∎}
+\answer{6.6}{}{A basis of \(U\) is an independent list in \(W\) of length
+\(\operatorname{dim}W\), hence a basis of \(W\)
+(\xref{it-III-6.4}{Theorem 6.4} in \(W\)). So
+\(W = \operatorname{span}\) of that list \(= U\). ∎}
+\answer{6.7}{}{6, with basis \((1, 0, 0)\), \((i, 0, 0)\), \((0, 1, 0)\),
+\((0, i, 0)\), \((0, 0, 1)\), \((0, 0, i)\), as in
+\xref{ex-III-5.14}{exercise 5.14}.}
+\answer{6.8}{}{2. \((3, 4, 5) = 2(2, 3, 4) − (1, 2, 3)\), so by
+\xref{it-III-4.7}{Lemma 4.7} the span is
+\(\operatorname{span}((1, 2, 3), (2, 3, 4))\), and these two are
+independent because neither is a multiple of the other.}
+\answer{6.9}{The formula for three sets counts each point by how many sets contain
+it; in \(ℝ^{2}\) there is no room for three independent directions, so
+try the most crowded configuration, three lines.}{Three different lines \(U_{1}\), \(U_{2}\), \(U_{3}\) through 0. Two
+different lines meet only in 0, and any two of them already span
+\(ℝ^{2}\) (\xref{it-III-6.7}{Theorem 6.7} gives
+\(\operatorname{dim}(U_{1} + U_{2}) = 2\)). So the left side is 2, but
+the right side is \(1 + 1 + 1 − 0 − 0 − 0 + 0 = 3\).}
+\answer{6.10}{}{\(U ∩ \operatorname{span}(v) = \{0\}\): if \(av ∈ U\) with \(a ≠ 0\),
+then \(v = (1/a)(av) ∈ U\), which is false. So
+\(\operatorname{dim}(U + \operatorname{span}(v)) = (n − 1) + 1 − 0 = n\)
+by \xref{it-III-6.7}{Theorem 6.7}, hence
+\(U + \operatorname{span}(v) = V\) by \xref{it-III-6.5}{Theorem 6.5},
+and the sum is direct (\xref{it-III-3.7}{Theorem 3.7}). ∎}
+\answer{6.11}{}{2. \(x = {−}2y − iz\), so the elements are
+\(({−}2y − iz, y, z) = y({−}2, 1, 0) + z({−}i, 0, 1)\), and these two
+vectors are independent (look at the last two coordinates).}
+\answer{6.12}{}{By \xref{it-III-5.3}{Theorem 5.3} the spanning list contains a basis,
+which has length \(n\). So \(m ≥ n\). ∎}
+\answer{6.13}{}{Each \(U_{k}\) is finite-dimensional (\xref{it-III-4.9}{Theorem 4.9});
+join bases of \(U_{1}\), \(\ldots\), \(U_{m}\) into one list. It spans
+\(V\), since every \(v\) is \(u_{1} + \cdots + u_{m}\) with
+\(u_{k} ∈ U_{k}\), and each \(u_{k}\) is a combination of its basis.
+
+It is independent: in a relation, group the terms by \(k\) to get
+\(u_{1} + \cdots + u_{m} = 0\), with \(u_{k} ∈ U_{k}\) the part from the
+basis of \(U_{k}\). The sum is direct, so every \(u_{k} = 0\)
+(\xref{it-III-3.6}{Theorem 3.6}), and then the coefficients in each
+basis are 0. So the list is a basis of \(V\), and its length is
+\(\operatorname{dim}U_{1} + \cdots + \operatorname{dim}U_{m}\). ∎}
+\answer{6.14}{Adding a fixed polynomial of degree \(m\) to a polynomial of lower
+degree gives degree exactly \(m\), and adding a vector already in the
+list does not change the span.}{\(z^{m}\), \(z^{m} + 1\), \(z^{m} + z\), \(\ldots\),
+\(z^{m} + z^{m−1}\). Each has degree \(m\). Subtracting \(z^{m}\) from
+the others recovers 1, \(z\), \(\ldots\), \(z^{m−1}\), so the list spans
+\(𝒫_{m}(𝐅)\). It has length \(m + 1 = \operatorname{dim}𝒫_{m}(𝐅)\), so
+it is a basis (\xref{it-III-6.6}{Theorem 6.6}).}
+\answer{6.15}{In \xref{ex-III-6.13}{exercise 6.13}, directness made the joined list
+independent. Here the length is given instead, and ``right length plus
+spanning'' gives independence by \xref{it-III-6.6}{Theorem 6.6}; then
+run the argument of \xref{ex-III-6.13}{exercise 6.13} backwards.}{Join bases of \(U_{1}\), \(\ldots\), \(U_{m}\) into one list. It spans
+the sum, and its length is
+\(Σ\,\operatorname{dim}U_{k} = \operatorname{dim}(U_{1} + \cdots + U_{m})\),
+so it is a basis of the sum (\xref{it-III-6.6}{Theorem 6.6}), in
+particular independent. Now let \(0 = u_{1} + \cdots + u_{m}\) with
+\(u_{k} ∈ U_{k}\). Expanding each \(u_{k}\) in its basis gives a linear
+combination of the joined list equal to 0, so all coefficients vanish
+and every \(u_{k} = 0\). By the direct-sum test
+(\xref{it-III-3.6}{Theorem 3.6}), the sum is direct. ∎
+
+(Axler proves exercises 6.13 and 6.15 together as his 3.94; see
+\xref{sec-III-10}{section 10}.)}

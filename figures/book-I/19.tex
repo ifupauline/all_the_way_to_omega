@@ -1,0 +1,25 @@
+% Section I.19
+\newcommand{\figInineteenCycle}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\small},
+ st/.style={draw=gr!60,fill=bg,rounded corners=3pt,minimum width=2.35cm,minimum height=.75cm,line width=.6pt}]
+\node[st] (e) at (0,0) {explore}; \node[st] (c) at (3.5,0) {conjecture}; \node[st] (p) at (7,0) {prove}; \node[st] (l) at (10.5,0) {look back};
+\draw[act] (e) -- (c); \draw[act] (c) -- (p); \draw[act] (p) -- (l);
+\draw[go,rounded corners=8pt] (l.south) -- (10.5,-1.15) -- (0,-1.15) -- (e.south); \node[fill=white,inner sep=3pt] at (5.25,-1.15) {generalise, specialise: a new question};
+\draw[go,dashed,rounded corners=8pt] (p.north) -- (7,.95) -- (0.25,.95) -- (.25,.375); \node[fill=white,inner sep=3pt] at (3.6,.95) {stuck, or false? more examples};
+\end{tikzpicture}}{\lab{A cycle, not a line.} A finished proof leads to the next question, and an attempt that fails leads back to the examples.}}
+
+\newcommand{\figInineteenWider}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\small}]
+\draw[blob] (0,0) ellipse (4.5 and 1.65); \draw[draw=ac,fill=ac!10,line width=.8pt] (-1.2,-.2) ellipse (2.75 and 1.02);
+\node[text=ac] at (-1.2,.33) {the primes: true};
+\foreach \x/\y/\t in {-2.8/-.4/2,-1.8/-.55/3,-.8/-.55/5,.2/-.4/7} {\node[pt] at (\x,\y) {}; \node[right=1pt] at (\x,\y) {$\t$};}
+\node[circle,draw=black,fill=white,inner sep=1.4pt] at (2.55,.05) {}; \node[right=1pt] at (2.6,.05) {$4$: false}; \node at (0,1.22) {all integers $\ge 2$};
+\end{tikzpicture}}{\lab{How far can we go?} “$p$ divides $n^p - n$ for every integer $n$.” Going from $3$ to all primes, we generalise, and the statement stays true. Going beyond the primes, we meet $4$, where it fails.}}
+
+\newcommand{\figInineteenTriangles}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\small}]
+\draw[gr,line width=.5pt] (.22,0) -- (.22,.22) -- (0,.22); \draw[bl,line width=.9pt] (0,0) -- node[below,text=black] {$a$} (2.6,0) -- node[above right=-2pt,text=black] {$c$} (0,1.6) -- node[left,text=black] {$b$} cycle;
+\node[anchor=base] at (1.2,-.95) {$c^2 = a^2 + b^2$};
+\begin{scope}[shift={(6,0)}]
+\draw[go,-,line width=.6pt] (.42,0) arc[start angle=0,end angle=60,radius=.42]; \node at (.62,.32) {$C$};
+\draw[ac,line width=.9pt] (0,0) -- node[below,text=black] {$a$} (2.6,0) -- node[above right=-2pt,text=black] {$c$} (60:1.6) -- node[above left=-2pt,text=black] {$b$} cycle;
+\node[anchor=base] at (1.2,-.95) {$c^2 = a^2 + b^2 - 2ab\cos C$};
+\end{scope}
+\end{tikzpicture}}{\lab{A new conclusion for a wider statement.} Left: only right angles. Right: any angle $C$. When $C$ is a right angle, $\cos C = 0$ and the second formula becomes the first.}}

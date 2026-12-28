@@ -1,0 +1,580 @@
+\gdef\seclabel{Core}\sectionpage{9}{Images, slices, internal Heyting algebras and injectives}{after Mac Lane and Moerdijk, §IV.6--10\par\lab{You need} \xref{sec-VIII-8}{Section 8} (power objects, exponentials, colimits);
+\xref{sec-VII-7}{Book VII, sections 7}, \xref{sec-VII-12}{12} and
+\xref{sec-VII-27}{27} (images, Heyting algebras, slices);
+\xref{sec-V-10}{Book V, section 10} (the Yoneda lemma)}
+
+\head{The question}
+
+Does what we know about sets stay true for \emph{families} of sets? And
+which operations on subobjects are themselves arrows of the topos?
+
+Let \(ℰ\) be a topos. By \xref{sec-VIII-8}{section 8} it has finite
+limits, finite colimits and exponentials, and the results of Book VII
+apply. But Book VII left some facts unproved: that slices are toposes
+(\xref{it-VII-27.1}{Book VII, Theorem 27.1}), and that epics and
+coproducts are stable under pullback (\xref{it-VIII-7.8}{Theorems 7.8}
+and \xref{it-VIII-7.9}{7.9}). This section proves them. Everything
+follows from the first.
+
+\head{The idea}
+
+The slice \(ℰ/B\) is the category of families of objects indexed by
+\(B\). The fundamental theorem says that families of ``sets'' behave as
+``sets'' do. So a statement proved for all toposes is automatically true
+with parameters: apply it in \(ℰ/B\). This trick is used all the time.
+\xref{it-VIII-9.9}{Theorem 9.9} below proves a fact about \(A → 1\),
+applies it in a slice, and gets the fact for every arrow.
+
+Pulling back is substitution, or reindexing: \(k^{*}\) takes a family
+indexed by \(a ∈ A\) to the family indexed by \(b ∈ B\) whose member at
+\(b\) is the old member at \(k(b)\).
+
+\figVIIInineReindex
+
+It has adjoints on both sides, so it preserves everything that is a
+limit or a colimit. This is why quotients, unions and epics in a topos
+are stable under change of parameter, as in \(\mathbf{Set}\). In most
+categories they are not.
+
+\head{Images}
+
+Every arrow \(f\) factors as \(f = m ∘ e\), with \(e\) epic and \(m\)
+monic. The monic \(m\) is the \emph{image} of \(f\), the smallest
+subobject through which \(f\) factors, and the factorisation is unique
+up to a unique isomorphism (\xref{sec-VII-7}{Book VII, section 7}; Mac
+Lane and Moerdijk, Propositions IV.6.1 and IV.6.2).
+
+\figVIIInineImage
+
+\nexttarget{it-\bookid-9.1}\statement{Proposition 9.1}{Subobjects are reflective}{Mac Lane and Moerdijk, Propositions IV.6.4 and IV.6.5}{Call an object \(U\) \emph{open}, or \emph{subterminal}, if \(U → 1\) is
+monic. This holds if and only if every object \(X\) has at most one
+arrow \(X → U\). A subobject of \(B\) is the same thing as an open
+object of \(ℰ/B\), up to isomorphism, and the inclusion
+\(\operatorname{Sub}(B) → ℰ/B\) has a left adjoint, which sends
+\(f\;{:}\;A → B\) to its image.}
+
+\emph{Proof.} The first statement is \xref{ex-VIII-9.1}{exercise 9.1}.
+In \(ℰ/B\) the terminal object is \(1_{B}\), and an arrow of \(ℰ/B\) is
+monic if and only if it is monic in \(ℰ\). So the open objects of
+\(ℰ/B\) are the monics into \(B\). There is an arrow over \(B\) from
+\(f\) to a monic \(m\) if and only if \(f\) factors through \(m\), if
+and only if \(\operatorname{im}f ⊆ m\), and there is at most one. This
+is the adjunction. ∎
+
+In \(\operatorname{Sh}(X)\) the open objects are the open subsets of
+\(X\) (\xref{sec-VIII-2}{section 2}), which explains the name.
+
+\head{Slices are toposes}
+
+\nexttarget{it-\bookid-9.2}\statement{Theorem 9.2}{Fundamental theorem of toposes}{Mac Lane and Moerdijk, Theorems IV.7.1 and IV.7.2}{Let \(ℰ\) be a topos.
+
+(a) For every object \(B\), the slice \(ℰ/B\) is a topos.
+
+(b) For every arrow \(k\;{:}\;B → A\), the pullback functor
+\(k^{*}\;{:}\;ℰ/A → ℰ/B\) has a left adjoint \(Σ_{k}\), composition with
+\(k\), and a right adjoint \(Π_{k}\).
+
+(c) \(k^{*}\) is a logical functor (\xref{it-VIII-8.7}{Definition 8.7}):
+it preserves finite limits, the subobject classifier and exponentials.}
+
+\figVIIInineString
+
+\head{Proof, step by step: slices are toposes (Theorem 9.2)}
+
+Let \(f\;{:}\;C → B\) be an object of \(ℰ/B\). Think of it as the family
+of its fibres \(C_{b}\).
+
+\begin{steps}
+\step{Finite limits.}{An arrow over \(B\) into a pullback is a pair of arrows over \(B\).}{The terminal object of \(ℰ/B\) is \(1_{B}\). The product of \(f\) and
+\(g\;{:}\;D → B\) is the pullback \(C ×_{B} D\) with its arrow to \(B\).
+Equalisers are computed in \(ℰ\).}
+\step{Subobject classifier.}{\(\operatorname{Sub}(f)\) in \(ℰ/B\) is \(\operatorname{Sub}(C)\) in
+\(ℰ\), and arrows \(C → Ω × B\) over \(B\) are arrows \(C → Ω\).}{It is the projection \(Ω × B → B\).}
+\step{The family of fibres.}{The pullback of \(⟨1_{C}, f⟩\) along \(1_{C} × g\) consists of the pairs
+\((c, d)\) with \(f(c) = g(d)\).}{Let \(w\;{:}\;B → P(C)\) name the subobject
+\(⟨1_{C}, f⟩\;{:}\;C ↣ C × B\). In \(\mathbf{Set}\),
+\(w(b) = f^{-1}(b)\). For \(g\;{:}\;D → B\), the arrow \(w ∘ g\) names
+\(C ×_{B} D\), as a subobject of \(C × D\).}
+\step{Relations in the slice.}{\(S ⊆ R\) if and only if \(S ∩ R = S\), and \(∧\) corresponds to the
+intersection of subobjects of \(C × D\). (The arrow \(∧\) needs only
+pullbacks and the Yoneda lemma, not \xref{it-VIII-9.5}{Theorem 9.5}.)}{A subobject of the product \(f × g\) in \(ℰ/B\) is a subobject \(S\) of
+\(C ×_{B} D\). That is a subobject \(S\) of \(C × D\) with
+\(S ⊆ C ×_{B} D\). Let \(s\;{:}\;D → P(C)\) name \(S\). Using the meet
+\(∧ \;{:}\;P(C) × P(C) → P(C)\), the condition is \(s ∧ (w ∘ g) = s\).}
+\step{Power object of \(f\).}{The power object of a family should be the family of power sets.}{The condition is an equation about the arrow
+\(⟨s, g⟩\;{:}\;D → P(C) × B\). So let \(P_{B}(f)\) be the equaliser
+
+\display{P_B(f)\;\rightarrowtail\;P(C)\times B\;\overset{\mathrm{pr}_1}{\underset{\wedge\circ(1\times w)}{\rightrightarrows}}\;P(C),}
+
+with the arrow to \(B\) given by the projection. In \(\mathbf{Set}\),
+\(P_{B}(f) = \{(S, b)\;{:}\;S ⊆ f^{-1}(b)\}\).}
+\step{Universal property.}{Finite limits and natural bijections
+\(\operatorname{Sub}(f × g) ≅ \operatorname{Hom}(g, P_{B}(f))\) are
+enough.}{An arrow \(D → P_{B}(f)\) over \(B\), for \(g\;{:}\;D → B\), is an arrow
+\(⟨s, g⟩\) that equalises the two arrows. By step 4 it is a subobject of
+\(f × g\) in \(ℰ/B\). These bijections are natural in \(g\). So \(ℰ/B\)
+is a topos, by \xref{it-VIII-8.1}{Definition 8.1}.}
+\step{The right adjoint \(Π\), first case.}{An element of \(Π_{B}(q)\) is a section of \(q\), a function
+\(b ↦ y(b)\) with \(q(y(b)) = b\).}{Let \(𝒯\) be a cartesian closed category with finite limits and let
+\(B\) be an object. The functor \(B^{*}\;{:}\;𝒯 → 𝒯/B\) sends \(X\) to
+the projection \(X × B → B\). For \(q\;{:}\;Y → B\), let \(Π_{B}(q)\) be
+the pullback of \(q^{B}\;{:}\;Y^{B} → B^{B}\) along the name
+\(1 → B^{B}\) of \(1_{B}\).
+
+An arrow \(X → Π_{B}(q)\) is an arrow \(t\;{:}\;X → Y^{B}\) such that
+\(q^{B} ∘ t\) is constant at the name of \(1_{B}\). Its transpose is an
+arrow \(X × B → Y\) whose composite with \(q\) is the projection to
+\(B\). So
+\(\operatorname{Hom}(X, Π_{B}(q)) ≅ \operatorname{Hom}(B^{*}(X), q)\),
+and \(B^{*} ⊣ Π_{B}\).}
+\step{The right adjoint \(Π\), general case.}{An object over \(k\) in \(ℰ/A\) is an arrow \(Y → B\), and the product
+with \(k\) in \(ℰ/A\) is the pullback along \(k\).}{Let \(k\;{:}\;B → A\). Take \(𝒯 = ℰ/A\), which is a topos by step 6, and
+in it the object \(k\). The slice of \(ℰ/A\) over \(k\) is \(ℰ/B\), and
+the functor ``product with \(k\)'' becomes \(k^{*}\). So step 7 gives
+\(k^{*} ⊣ Π_{k}\). The adjunction \(Σ_{k} ⊣ k^{*}\) is
+\xref{it-V-18.5}{Book V, Theorem 18.5}.}
+\step{\(k^{*}\) is logical.}{The Yoneda lemma.}{It preserves limits, since it has a left adjoint. It sends \(Ω × A → A\)
+to \(Ω × B → B\).
+
+For exponentials, let \(X\) and \(Y\) be objects of \(ℰ/A\) and \(Z\) an
+object of \(ℰ/B\). By the pullback lemma,
+\(Σ_{k}(Z) × X ≅ Σ_{k}(Z × k^{*}(X))\), with products taken in \(ℰ/A\)
+and in \(ℰ/B\). Hence, naturally in \(Z\),
+
+\display{\begin{gathered} \operatorname{Hom}(Z,k^{*}(Y^{X}))\cong\operatorname{Hom}(\Sigma_k Z\times X,\,Y)\cong\operatorname{Hom}(\Sigma_k(Z\times k^{*}X),\,Y) \\ \cong\operatorname{Hom}(Z\times k^{*}X,\,k^{*}Y)\cong\operatorname{Hom}(Z,(k^{*}Y)^{k^{*}X}). \end{gathered}}
+
+So \(k^{*}(Y^{X})\) is an exponential of \(k^{*}(Y)\) by \(k^{*}(X)\).
+Its evaluation is \(k^{*}\)(ev): this is the arrow that corresponds to
+the identity when \(Z = k^{*}(Y^{X})\). So \(k^{*}\) preserves
+exponentials. ∎}
+\end{steps}
+
+\head{What follows: stable epics, stable coproducts}
+
+\nexttarget{it-\bookid-9.3}\statement{Corollary 9.3}{Exactness properties}{Mac Lane and Moerdijk, Propositions IV.7.3, IV.7.4, IV.7.6, IV.7.7 and Corollary IV.7.5}{In a topos:
+
+\nopagebreak
+
+(a) the pullback of an epic is epic, and coproducts are stable under
+pullback;
+
+(b) if \(f\) and \(g\) are epic, so is \(f × g\);
+
+(c) 0 is strict: every arrow \(A → 0\) is an isomorphism; and every
+arrow \(0 → B\) is monic;
+
+(d) if \(S\) and \(T\) are disjoint subobjects of \(B\), that is
+\(S ∩ T = 0\), then \(S ∪ T\) is a coproduct of \(S\) and \(T\).}
+
+\emph{Proof.} (a) A colimit in \(ℰ\) of a diagram of objects over \(A\)
+has a unique compatible arrow to \(A\), and with it it is a colimit in
+\(ℰ/A\). So colimits in \(ℰ/A\) are computed in \(ℰ\). \(k^{*}\) has a
+right adjoint, so it preserves them.
+
+An arrow \(e\;{:}\;X → A\) is epic if and only if the square with sides
+\(e\), \(e\), \(1_{A}\), \(1_{A}\) is a pushout (the dual of
+\xref{it-V-12.9}{Book V, Lemma 12.9}), so \(k^{*}\) preserves epics; and
+it preserves coproducts.
+
+(b) \(f × g = (f × 1) ∘ (1 × g)\), and each factor is a pullback of
+\(f\) or \(g\) along a projection.
+
+(c) This is \xref{it-VII-1.7}{Book VII, Theorem 1.7}.
+
+(d) By \xref{it-VII-8.8}{Book VII, Lemma 8.8}, whose proof uses only
+(a), the arrow \(S + T → B\) is monic; its image is \(S ∪ T\). ∎
+
+\head{Heyting algebras, outside and inside}
+
+There are two levels of logic. \emph{Outside}, the subobjects of \(B\)
+form an ordinary Heyting algebra. \emph{Inside}, \(P(B)\) is an object
+whose operations are arrows of \(ℰ\). The Yoneda lemma passes from one
+to the other. An operation on subobjects comes from inside exactly when
+it commutes with pulling back. So each stability theorem has a second
+reading: it says that an operation exists in the internal language of
+\(ℰ\).
+
+For each \(B\), \(\operatorname{Sub}(B)\) is a Heyting algebra
+(\xref{it-VII-12.4}{Book VII, Corollary 12.4}). It is a set. But
+\(P(B)\) is an object of \(ℰ\), and it carries the same operations as
+\emph{arrows}.
+
+\nexttarget{it-\bookid-9.4}\statement{Definition 9.4}{Internal Heyting algebra}{Mac Lane and Moerdijk, §IV.8}{An \emph{internal Heyting algebra} in \(ℰ\) is an object \(L\) with
+arrows \(⊤\), \(⊥\;{:}\;1 → L\) and \(∧\), \(∨\), \(⇒ \;{:}\;L × L → L\)
+such that, for every object \(X\), the operations they induce on the set
+\(\operatorname{Hom}(X, L)\) by composition make it a Heyting algebra. A
+\emph{homomorphism} \(L → L^{\prime}\) is an arrow that commutes with
+the five operations.}
+
+The axioms can be written as equations, so the condition can also be
+stated as a list of commutative diagrams. For \(⇒\) one may take
+\(a ⇒ a = ⊤\), \(a ∧ (a ⇒ b) = a ∧ b\), \(b ∧ (a ⇒ b) = b\) and
+\(a ⇒ (b ∧ c) = (a ⇒ b) ∧ (a ⇒ c)\).
+
+\nexttarget{it-\bookid-9.5}\statement{Theorem 9.5}{}{Mac Lane and Moerdijk, Theorem IV.8.1}{(a) \emph{External.} For every \(k\;{:}\;A → B\), the map
+\(k^{-1}\;{:}\;\operatorname{Sub}(B) → \operatorname{Sub}(A)\) is a
+homomorphism of Heyting algebras.
+
+(b) \emph{Internal.} Every \(P(A)\) has exactly one structure of
+internal Heyting algebra such that, for every \(X\), the bijection
+\(\operatorname{Hom}(X, P(A)) ≅ \operatorname{Sub}(A × X)\) is an
+isomorphism of Heyting algebras. \(P(k)\;{:}\;P(B) → P(A)\) is a
+homomorphism. In particular \(Ω ≅ P(1)\) is an internal Heyting algebra,
+and its operations are the truth arrows of
+\xref{sec-VII-9}{Book VII, section 9}.}
+
+\emph{Proof.} (a) The operations on \(\operatorname{Sub}(B)\) are given
+by composing characters with the truth arrows
+(\xref{it-VII-10.1}{Book VII, Definitions 10.1} and
+\xref{it-VII-12.1}{12.1}), and \(k^{-1}\) composes characters with
+\(k\). The two compositions are on different sides, so they commute.
+
+(b) For \(h\;{:}\;X^{\prime} → X\), the map
+\((1 × h)^{-1}\;{:}\;\operatorname{Sub}(A × X) → \operatorname{Sub}(A × X^{\prime})\)
+is a homomorphism by (a). So the operations on the sets
+\(\operatorname{Hom}(X, P(A)) ≅ \operatorname{Sub}(A × X)\) are natural
+in \(X\). By the Yoneda lemma each of them is composition with exactly
+one arrow. \(P(k)\) corresponds to the maps \((k × 1)^{-1}\), which are
+homomorphisms. ∎
+
+\head{Quantifiers commute with substitution}
+
+Beck--Chevalley is the stability of the quantifiers. In logic it says
+that substituting for a free variable commutes with quantifying over
+another variable.
+
+\nexttarget{it-\bookid-9.6}\statement{Proposition 9.6}{Beck--Chevalley and Frobenius}{Mac Lane and Moerdijk, §IV.9, Proposition IV.9.1}{Let the square be a pullback. Then \(g^{-1} ∘ ∃_{f} = ∃_{q} ∘ p^{-1}\)
+and \(g^{-1} ∘ ∀_{f} = ∀_{q} ∘ p^{-1}\) as maps
+\(\operatorname{Sub}(B) → \operatorname{Sub}(C)\). And
+\(∃_{f}(U ∩ f^{-1}(V)) = ∃_{f}(U) ∩ V\) for all
+\(U ∈ \operatorname{Sub}(B)\) and \(V ∈ \operatorname{Sub}(A)\).
+
+\figVIIInineBeck}
+
+\emph{Proof.} \(∃\): factor \(U ↣ B → A\) as an epic followed by the
+monic \(∃_{f}(U) ↣ A\), and pull this back along \(g\). The result is
+\(p^{-1}(U) → g^{-1}(∃_{f}(U)) ↣ C\), an epic
+(\xref{it-VIII-9.3}{Corollary 9.3}) followed by a monic, so it is the
+image factorisation (this is
+\xref{ex-VII-27.15}{Book VII, exercise 27.15}).
+
+\(∀\): \xref{ex-VIII-9.7}{exercise 9.7}. The last equation is
+\xref{ex-VIII-9.8}{exercise 9.8}. ∎
+
+\nexttarget{it-\bookid-9.7}\statement{Theorem 9.7}{Internal quantifiers}{Mac Lane and Moerdijk, Theorem IV.9.2 and Proposition IV.9.4}{For every \(f\;{:}\;A → B\) there are arrows \(∃_{f}\),
+\(∀_{f}\;{:}\;P(A) → P(B)\) such that, if \(g\;{:}\;X → P(A)\) names
+\(S ∈ \operatorname{Sub}(A × X)\), then \(∃_{f} ∘ g\) and \(∀_{f} ∘ g\)
+name the images of \(S\) under \(∃\) and \(∀\) along \(f × 1_{X}\). They
+are \emph{internal adjoints} of \(P(f)\): for all \(g\;{:}\;X → P(A)\)
+and \(h\;{:}\;X → P(B)\), in the orders of
+\(\operatorname{Hom}(X, P(A))\) and \(\operatorname{Hom}(X, P(B))\),
+
+\display{\exists_f\circ g\le h \iff g\le P(f)\circ h,\qquad\qquad P(f)\circ h\le g\iff h\le \forall_f\circ g.}}
+
+\emph{Proof.} For \(h\;{:}\;X^{\prime} → X\), the square with sides
+\(f × 1\) and \(1 × h\) is a pullback. By
+\xref{it-VIII-9.6}{Proposition 9.6}, \(∃\) and \(∀\) along \(f × 1\)
+commute with pulling back along \(1 × h\). So they are natural in \(X\),
+and come from arrows by the Yoneda lemma. The adjunctions are those of
+\(∃\) and \(∀\) along \(f × 1_{X}\)
+(\xref{it-VII-27.4}{Book VII, Theorem 27.4}). ∎
+
+For \(f\) monic, \(∃_{f}\) is the arrow of
+\xref{it-VIII-8.4}{Definition 8.4}.
+
+\head{Injective objects}
+
+\nexttarget{it-\bookid-9.8}\statement{Definition 9.8}{Injective}{Mac Lane and Moerdijk, §IV.10}{An object \(K\) is \emph{injective} if for every monic \(m\;{:}\;S ↣ B\)
+every arrow \(f\;{:}\;S → K\) extends to some \(g\;{:}\;B → K\) with
+\(g ∘ m = f\).}
+
+\figVIIInineInjective
+
+\xref{it-VIII-9.10}{Theorem 9.10} below says that power objects have
+this property. First we use slices once more.
+
+\head{Every epic is the coequaliser of its kernel pair}
+
+\nexttarget{it-\bookid-9.9}\statement{Theorem 9.9}{Every epic is the coequaliser of its kernel pair}{}{(Mac Lane and Moerdijk, Theorem IV.7.8.) Let \(f\;{:}\;C → B\) be epic
+in a topos, and let \(π_{1}\), \(π_{2}\;{:}\;C ×_{B} C → C\) be its
+\emph{kernel pair}, the pullback of \(f\) along itself. Then \(f\) is a
+coequaliser of \(π_{1}\) and \(π_{2}\).}
+
+\figVIIInineKernel
+
+\emph{Proof.} \emph{First case: \(B = 1\).} Let \(A\) be an object with
+\(A → 1\) epic. We show that \(A → 1\) is a coequaliser of the
+projections \(π_{1}\), \(π_{2}\;{:}\;A × A → A\). Let \(q\;{:}\;A → Q\)
+be their coequaliser, and let \(π_{1}^{\prime}\), \(π_{2}^{\prime}\) be
+the projections of \(Q × Q\). Then
+
+\display{\pi_1'\circ(q\times q)=q\circ\pi_1=q\circ\pi_2=\pi_2'\circ(q\times q).}
+
+The arrow \(q × q\) is epic by \xref{it-VIII-9.3}{Corollary 9.3} (b), so
+\(π_{1}^{\prime} = π_{2}^{\prime}\). So any two arrows \(x\),
+\(y\;{:}\;X → Q\) are equal:
+\(x = π_{1}^{\prime} ∘ ⟨x, y⟩ = π_{2}^{\prime} ∘ ⟨x, y⟩ = y\).
+
+This says that \(Q → 1\) is monic. It is also epic, because \(A → 1\) is
+epic and factors through it. So \(Q → 1\) is an isomorphism, and
+\(A → 1\) is a coequaliser.
+
+\emph{General case.} In the topos \(ℰ/B\) consider the object
+\(f\;{:}\;C → B\). Its arrow to the terminal object \(1_{B}\) is \(f\)
+itself, which is epic in \(ℰ/B\). The product \(f × f\) in \(ℰ/B\) is
+\(C ×_{B} C\). By the first case, \(f\) is a coequaliser of \(π_{1}\)
+and \(π_{2}\) in \(ℰ/B\). The forgetful functor \(ℰ/B → ℰ\) is a left
+adjoint (it is \(Σ\) along \(B → 1\)), so \(f\) is a coequaliser in
+\(ℰ\). ∎
+
+\head{Power objects are injective, and pushouts of monics are monic}
+
+\nexttarget{it-\bookid-9.10}\statement{Theorem 9.10}{Injective objects and pushouts of monics}{Mac Lane and Moerdijk, Proposition IV.10.1, Corollaries IV.10.2--IV.10.4}{In a topos:
+
+\nopagebreak
+
+(a) every power object \(P(C)\) is injective; in particular \(Ω\) is;
+
+(b) every object has a monic to an injective object;
+
+(c) let \(m\;{:}\;S ↣ B\) be monic and \(f\;{:}\;S → C\) any arrow. In
+the pushout square of \(m\) and \(f\), the arrow
+\(m^{\prime}\;{:}\;C → Q\) is monic, and the square is also a pullback.
+
+\figVIIIninePushout}
+
+\emph{Proof.} (a) Let \(m\;{:}\;S ↣ B\) be monic and let
+\(t\;{:}\;S → P(C)\) name \(R ∈ \operatorname{Sub}(C × S)\). Let
+\(g\;{:}\;B → P(C)\) name the composite \(R ↣ C × S ↣ C × B\). Then
+\(g ∘ m\) names the pullback of this composite along \(1 × m\), which is
+\(R\), because \(1 × m\) is monic. So \(g ∘ m = t\). For \(C = 1\) we
+get \(Ω\).
+
+(b) Take \(\{·\}_{C}\;{:}\;C → P(C)\), which is monic
+(\xref{it-VIII-8.3}{Lemma 8.3}).
+
+(c) Consider the subobject \(⟨f, m⟩\;{:}\;S ↣ C × B\); it is monic
+because \(m\) is. Let \(g\;{:}\;B → P(C)\) name it. As in (a), \(g ∘ m\)
+names its pullback along \(1 × m\), which is
+\(⟨f, 1_{S}⟩\;{:}\;S ↣ C × S\). By \xref{it-VIII-8.3}{Lemma 8.3},
+\(\{·\}_{C} ∘ f\) names the same subobject.
+
+So \(g ∘ m = \{·\}_{C} ∘ f\), and there is \(h\;{:}\;Q → P(C)\) with
+\(h ∘ f^{\prime} = g\) and \(h ∘ m^{\prime} = \{·\}_{C}\). Since
+\(\{·\}_{C}\) is monic, \(m^{\prime}\) is monic.
+
+\emph{The square is a pullback.} Let \(u\;{:}\;X → B\) and
+\(v\;{:}\;X → C\) satisfy \(f^{\prime} ∘ u = m^{\prime} ∘ v\). Then
+\(g ∘ u = h ∘ f^{\prime} ∘ u = h ∘ m^{\prime} ∘ v = \{·\}_{C} ∘ v\). The
+arrow \(\{·\}_{C} ∘ v\) names \(⟨v, 1_{X}⟩\;{:}\;X ↣ C × X\). The arrow
+\(g ∘ u\) names the pullback of \(⟨f, m⟩\) along \(1 × u\).
+
+Since these are the same subobject, \((1 × u) ∘ ⟨v, 1_{X}⟩ = ⟨v, u⟩\)
+factors through \(⟨f, m⟩\). So there is \(x\;{:}\;X → S\) with
+\(f ∘ x = v\) and \(m ∘ x = u\). It is unique because \(m\) is monic. ∎
+
+\head{Quotients by equivalence relations}
+
+In \(\mathbf{Set}\), dividing by an equivalence relation identifies the
+related elements and nothing else. The same is true in every topos.
+
+\nexttarget{it-\bookid-9.11}\statement{Theorem 9.11}{Equivalence relations are kernel pairs}{cf. Mac Lane and Moerdijk, ch. IV, ex. 14}{An \emph{equivalence relation} on \(A\) is a subobject
+\(⟨p, q⟩\;{:}\;R ↣ A × A\) such that, for every \(X\), the pairs
+\((x, y)\) of arrows \(X → A\) for which \(⟨x, y⟩\) factors through
+\(R\) form an equivalence relation on the set
+\(\operatorname{Hom}(X, A)\). Let \(e\;{:}\;A → Q\) be the coequaliser
+of \(p\) and \(q\). Then:
+
+\nopagebreak
+
+(a) \(R\), with \(p\) and \(q\), is the kernel pair of \(e\);
+
+(b) an arrow \(f\;{:}\;A → B\) factors through \(e\) if and only if
+\(f ∘ p = f ∘ q\), and then in exactly one way.}
+
+\figVIIInineQuotient
+
+\head{Proof, step by step: equivalence relations are kernel pairs (Theorem 9.11)}
+
+Write \(x ∼ y\) if \(⟨x, y⟩\;{:}\;X → A × A\) factors through \(R\).
+
+\begin{steps}
+\step{Send \(x\) to its class.}{In \(\mathbf{Set}\), \(r(x) = \{z\;{:}\;z ∼ x\}\), and two elements are
+related exactly when they have the same class.}{Let \(r\;{:}\;A → P(A)\) name the subobject \(R\) of \(A × A\).}
+\step{When \(r ∘ x = r ∘ y\).}{A subobject of \(A × X\) is known when one knows which arrows \(⟨c, t⟩\)
+factor through it.}{The arrow \(r ∘ x\) names the pullback of \(R\) along \(1 × x\). So
+\(r ∘ x = r ∘ y\) if and only if, for all arrows \(t\;{:}\;Z → X\) and
+\(c\;{:}\;Z → A\), \(c ∼ x ∘ t ⟺ c ∼ y ∘ t\).}
+\step{Related arrows have the same class.}{Transitivity and symmetry.}{If \(x ∼ y\), then \(x ∘ t ∼ y ∘ t\) for every \(t\), and the condition
+of step 2 follows.}
+\step{The same class means related.}{Reflexivity. So \(R\) is the kernel pair of \(r\).}{If \(r ∘ x = r ∘ y\), take \(t = 1_{X}\) and \(c = x\) in step 2. Since
+\(x ∼ x\), also \(x ∼ y\).}
+\step{Pass to the image.}{\(m ∘ e^{\prime} ∘ x = m ∘ e^{\prime} ∘ y\) if and only if
+\(e^{\prime} ∘ x = e^{\prime} ∘ y\).}{Let \(r = m ∘ e^{\prime}\) with \(e^{\prime}\) epic and \(m\) monic.
+Then \(R\) is also the kernel pair of \(e^{\prime}\).}
+\step{The image is the quotient.}{}{By \xref{it-VIII-9.9}{Theorem 9.9}, the epic \(e^{\prime}\) is a
+coequaliser of its kernel pair, which is \(p\), \(q\). So \(e^{\prime}\)
+is \(e\), up to an isomorphism of \(Q\). This proves (a). Part (b) is
+the definition of a coequaliser. ∎}
+\end{steps}
+
+In step 1 the power object does the work: the class of \(x\) is a
+subobject, and \(P(A)\) contains all of them. Part (b) is
+\xref{it-VIII-18.6}{Theorem 18.6} of Book I. Part (a) says that \(Q\) is
+not too small: \(e\) identifies only what \(R\) relates. One says that
+equivalence relations in a topos are \emph{effective}.
+
+\head{Example: power objects and sections in a slice of Set}
+
+Let \(f\;{:}\;C → B\) with \(C = \{1, 2, 3\}\), \(B = \{a, b\}\),
+\(f(1) = f(2) = a\) and \(f(3) = b\). As a family it is (\(\{1, 2\}\),
+\(\{3\}\)).
+
+\figVIIInineExample
+
+\emph{The power object.} \(P_{B}(f) = \{(S, x)\;{:}\;S ⊆ f^{-1}(x)\}\).
+Over $a$ there are the 4 subsets of \(\{1, 2\}\), and over \(b\) the 2
+subsets of \(\{3\}\). So \(P_{B}(f)\) has 6 elements. By contrast
+\(P(C) × B\) has 16. The arrow \(w\) of the walkthrough is
+\(w(a) = \{1, 2\}\) and \(w(b) = \{3\}\). The equaliser condition
+\(S ∩ w(x) = S\) selects the 6 pairs.
+
+\emph{Global elements.} The terminal object of \(\mathbf{Set}/B\) is
+\(B\), so an element \(1 → P_{B}(f)\) in the slice is a choice of one
+subset over \(a\) and one over \(b\). There are \(4 · 2 = 8\), the
+number of subsets of \(C\). This is
+\(\operatorname{Sub}(f) = \operatorname{Sub}(C)\).
+
+\emph{\(Π\) along \(B → 1\).} By step 7, \(Π_{B}(f)\) is the set of
+functions \(s\;{:}\;B → C\) with \(f ∘ s = 1_{B}\), that is, of pairs
+\((s(a), s(b)) ∈ \{1, 2\} × \{3\}\). It has 2 elements: the product of
+the family. \(Σ_{B}(f) = C\) has 3 elements: the sum of the family.
+
+\emph{A square of \xref{it-VIII-9.10}{Theorem 9.10}.} Let
+\(S = \{1, 2\} ⊆ B^{\prime} = \{1, 2, 3\}\) and let
+\(f_{0}\;{:}\;S → \{∗\}\). The pushout \(Q\) identifies 1 and 2 in
+\(B^{\prime}\) and leaves 3 alone, so \(Q = \{∗, 3\}\). The arrow
+\(\{∗\} → Q\) is injective, and the inverse image of \(∗\) in
+\(B^{\prime}\) is exactly \(\{1, 2\} = S\): the square is a pullback.
+
+\begin{mistakes}
+\mistake{Using ``pullbacks of epics are epic'' in any category.}{It holds in toposes, because \(k^{*}\) has a right adjoint. In
+\(\mathbf{Top}\) a pullback of a quotient map need not be a quotient
+map.}
+\mistake{Computing \(∀_{f}\) as an image.}{\(∃_{f}\) is an image; \(∀_{f}(S)\) is \(Π_{f}(S)\), the part of \(B\)
+over which the whole fibre lies in \(S\).}
+\mistake{Confusing the set \(\operatorname{Sub}(A)\) with the object \(P(A)\).}{\(\operatorname{Sub}(A) ≅ \operatorname{Hom}(1, P(A))\) is the set of
+global elements of \(P(A)\), and it may say little about \(P(A)\) (in
+\(\mathbf{Set}^{→}\), for example, an object is not determined by its
+global elements).}
+\mistake{Thinking that extensions to an injective object are unique.}{They exist, and there are usually many. Uniqueness, along special
+monics, is the sheaf condition of \xref{sec-VIII-10}{section 10}.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Disjoint and stable coproducts, epics that are coequalisers of their
+kernel pairs, and stable quotients of equivalence relations
+(\xref{it-VIII-9.11}{Theorem 9.11} and
+\xref{ex-VIII-9.14}{exercise 9.14}) are, with small coproducts and a set
+of generators, the axioms of Giraud's theorem
+(\xref{sec-VIII-25}{section 25}). \xref{it-VIII-9.9}{Theorem 9.9} is the
+key to sheafification in \xref{sec-VIII-10}{section 10}.
+
+The internal Heyting algebra \(Ω\) and the arrows \(∃_{f}\) and
+\(∀_{f}\) are the semantics of the Mitchell--Bénabou language
+(\xref{sec-VIII-13}{section 13}). \(Σ_{k} ⊣ k^{*} ⊣ Π_{k}\) makes the
+family of slices \(ℰ/B\) an indexed category
+(\xref{sec-VIII-27}{section 27}), and it is the model of dependent sums
+and products in type theory (B. Jacobs, \emph{Categorical Logic and Type
+Theory}).
+
+\takeaway{Every slice of a topos is a topos, and pulling back along \(k\) has a
+left adjoint \(Σ_{k}\) and a right adjoint \(Π_{k}\). So epics, unions
+and coproducts are stable under pullback, and quantifiers commute with
+substitution. By the Yoneda lemma the stable operations on subobjects
+become arrows: \(P(A)\) is an internal Heyting algebra with internal
+quantifiers. Power objects are injective, and pushouts of monics are
+monic.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-9.2}{9.2},
+\xref{ex-\bookid-9.5}{9.5}, \xref{ex-\bookid-9.8}{9.8},
+\xref{ex-\bookid-9.10}{9.10}, \xref{ex-\bookid-9.12}{9.12}.
+
+\exercise{9.1}{}{}{Show that \(U → 1\) is monic if and only if every \(X\) has at most one
+arrow \(X → U\). Describe the open objects of \(\operatorname{PSh}(𝒞)\).}
+\exercise{9.2}{}{}{Let \(f\;{:}\;C → B\) be as in the Example, and \(k\;{:}\;\{x, y\} → B\)
+with \(k(x) = k(y) = a\). Compute \(k^{*}(f)\), and \(Π_{k}(g)\) for the
+object \(g\;{:}\;\{1, 2, 3\} → \{x, y\}\) with \(g(1) = x\),
+\(g(2) = g(3) = y\).}
+\exercise{9.3}{}{}{Show that the image of an arrow \(φ\;{:}\;P → Q\) of
+\(\operatorname{PSh}(𝒞)\) is the pointwise image, and that the image of
+an arrow \(φ\;{:}\;F → G\) of \(\operatorname{Sh}(𝒞, J)\) consists of
+the \(y ∈ G(C)\) such that \(y·f\) is in the pointwise image for all
+\(f\) in some covering sieve.}
+\exercise{9.4}{}{}{Show that an arrow of \(ℰ/B\) is monic, or epic, if and only if it is
+monic, or epic, in \(ℰ\).}
+\exercise{9.5}{}{}{Show that retracts and finite products of injective objects are
+injective. Which sets are injective in \(\mathbf{Set}\)?}
+\exercise{9.6}{}{}{Show that \(ℰ/B\) is Boolean if \(ℰ\) is Boolean. Is \(\mathbf{Set}/B\)
+bivalent when \(B\) has two elements?}
+\exercise{9.7}{}{}{Deduce \(g^{-1} ∘ ∀_{f} = ∀_{q} ∘ p^{-1}\) in
+\xref{it-VIII-9.6}{Proposition 9.6} from the equation for \(∃\).}
+\exercise{9.8}{}{}{Deduce \(∃_{f}(U ∩ f^{-1}(V)) = ∃_{f}(U) ∩ V\) from the fact that
+\(f^{-1}\) preserves \(⇒\).}
+\exercise{9.9}{◆}{}{Show that \(f\;{:}\;A → B\) is monic if and only if
+\(∃_{f}\;{:}\;P(A) → P(B)\) is monic (cf. Mac Lane and Moerdijk, ch. IV,
+ex. 6).}
+\exercise{9.10}{◆}{}{Show that the injections \(X → X + Y\) and \(Y → X + Y\) of a coproduct
+in a topos are monic and disjoint. Deduce that
+\(m + n\;{:}\;S + T → X + Y\) is monic when \(m\;{:}\;S ↣ X\) and
+\(n\;{:}\;T ↣ Y\) are (cf. Mac Lane and Moerdijk, Corollaries IV.10.5
+and IV.10.6).}
+\exercise{9.11}{◆}{}{Let \(S\) and \(T\) be subobjects of \(E\). Show that the square of
+inclusions \(S ∩ T → S\), \(S ∩ T → T\), \(S → S ∪ T\), \(T → S ∪ T\) is
+both a pullback and a pushout (cf. Mac Lane and Moerdijk, ch. IV, ex.
+10).}
+\exercise{9.12}{◆}{cf. Mac Lane and Moerdijk, ch. IV, ex. 15}{An object \(K\) is \emph{projective} if for every epic
+\(e\;{:}\;Y → X\), every arrow \(K → X\) factors through \(e\).
+
+(a) Show that \(K\) is projective if and only if every epic \(Y → K\)
+has a right inverse.
+
+(b) Show that \(y(C)\) is projective in \(\operatorname{PSh}(𝒞)\).
+
+(c) Show that 1 is not projective in \(\operatorname{Sh}(X)\) for
+\(X = ℂ ∖ \{0\}\).}
+\exercise{9.13}{◆}{}{Show that an object \(K\) of a topos is injective if and only if it is a
+retract of a power object.}
+\exercise{9.14}{◆}{}{(Quotients are stable.) Let \(R\) be an equivalence relation on \(A\)
+with quotient \(e\;{:}\;A → Q\). Let \(k\;{:}\;Q^{\prime} → Q\) be any
+arrow, \(A^{\prime} = A ×_{Q} Q^{\prime}\), and let
+\(e^{\prime}\;{:}\;A^{\prime} → Q^{\prime}\) be the projection. Define
+\(R^{\prime}\) on \(A^{\prime}\) by: \(a_{1} ∼ a_{2}\) if
+\(e^{\prime}(a_{1}) = e^{\prime}(a_{2})\), for generalised elements.
+Show that \(R^{\prime}\) is an equivalence relation, that \(e^{\prime}\)
+is its quotient, and that \(R^{\prime}\) is the pullback of \(R\) along
+\(A^{\prime} × A^{\prime} → A × A\), intersected with the pairs that lie
+over the same element of \(Q^{\prime}\).}
+\exercise{9.15}{★}{}{Show that \(k\;{:}\;B → A\) is epic if and only if
+\(k^{*}\;{:}\;ℰ/A → ℰ/B\) reflects isomorphisms.}
+
+\hinthead
+
+\hint{9.9}{Compare \(∃_{f} ∘ \{·\}_{A}\) with \(\{·\}_{B} ∘ f\). For \(f\) monic
+use \xref{it-VIII-8.5}{Lemma 8.5}.}
+\hint{9.10}{\(X + Y\) is a pushout of \(X ← 0 → Y\).}
+\hint{9.11}{The arrow \(S + T → S ∪ T\) is epic. Compute its kernel pair with
+\xref{it-VIII-9.3}{Corollary 9.3} and use
+\xref{it-VIII-9.9}{Theorem 9.9}.}
+\hint{9.12}{(a) Pull an epic back along the given arrow. (c)
+\xref{it-VII-25.10}{Book VII, Proposition 25.10} has a function with
+only local square roots.}
+\hint{9.13}{Extend the identity of \(K\) along \(\{·\}_{K}\).}
+\hint{9.14}{Pullbacks of epics are epic (\xref{it-VIII-9.3}{Corollary 9.3}). Then
+use \xref{it-VIII-9.9}{Theorem 9.9}.}
+\hint{9.15}{If \(k^{*}(h)\) is an isomorphism and \(k\) is epic, show first that
+\(h\) is epic; then apply the same argument to the diagonal
+\(X → X ×_{Y} X\) of \(h\).}

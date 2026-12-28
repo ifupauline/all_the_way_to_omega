@@ -1,0 +1,81 @@
+\gdef\bmplain{4 – Truth: from open sets to Ω}\sectionpage{4}{Truth: from open sets to $Ω$}{}
+
+\head{The journey}
+
+\figCfourTruth
+
+\head{1. Subsets are maps into \(\{0, 1\}\)}
+
+\emph{\xref{it-V-7.6}{Book V, Proposition 7.6}.} To give a subset of
+\(A\) is to answer, for each \(a\), the question ``is \(a\) in it?''
+with yes or no.
+
+\head{2. Open sets as answers}
+
+\emph{\xref{sec-IV-11}{Book IV, section 11}.} Let a statement about the
+points of a space be answered by the open set on which it is true. Then
+``and'' is \(∩\), ``or'' is \(∪\), and ``\(φ\) implies \(ψ\)'' is the
+largest open set on which \(φ\) is contained in \(ψ\). ``Not \(U\)'' is
+the interior of the complement, and \(U ∪ ¬U\) may miss the boundary
+(\xref{sec-IV-11}{Book IV, section 11}). Excluded middle fails for a
+reason that you can draw.
+
+\head{3. The Sierpiński space}
+
+\emph{\xref{sec-IV-11}{Book IV, section 11}.} A space with two points
+and three open sets classifies open subsets: open subsets of \(X\)
+correspond to continuous maps from \(X\) into it. This is station 1
+again, with a different object in the place of \(\{0, 1\}\).
+
+\head{4. The logic behind it}
+
+\emph{\xref{sec-VI-9}{Book VI, sections 9}--\xref{sec-VI-11}{11}.} Take
+the rules of proof and remove ``assume \(¬φ\) and derive a
+contradiction, therefore \(φ\)''. What remains is intuitionistic logic.
+Its models are the Heyting algebras, and the open sets of \(ℝ\) are one
+of them. Its other models are Kripke's: knowledge grows from stage to
+stage, and ``not \(φ\)'' means that \(φ\) will never be known.
+
+\head{5. \(Ω\)}
+
+\emph{\xref{sec-VII-2}{Book VII, sections 2}, \xref{sec-VII-9}{9} and
+\xref{sec-VII-12}{12}.} A topos is a category in which station 1 works:
+subobjects of \(A\) are arrows \(A → Ω\). Nothing about logic is
+assumed, and still \(\operatorname{Sub}(A)\) is always a Heyting algebra
+(\xref{it-VII-12.4}{Book VII, Corollary 12.4}). In a presheaf topos the
+truth value of a statement at a stage is a sieve, that is, the set of
+all later stages at which it is true
+(\xref{sec-VII-14}{Book VII, sections 14} and \xref{sec-VII-15}{15}).
+
+\head{6. Locales}
+
+\emph{\xref{sec-VIII-20}{Book VIII, sections 20} and
+\xref{sec-VIII-21}{21}.} Now turn station 2 around. If a lattice behaves
+like the open sets of a space, call it a space, even when it has no
+points (\xref{it-VIII-20.11}{Book VIII, Theorem 20.11}). The truth
+values of a localic topos are exactly this lattice.
+
+\head{What to see}
+
+In station 2, a space gives a logic. In station 6, a logic gives a
+space. A topos can be read in both ways, and Book VIII uses both.
+
+\nopagebreak
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.961\hsize\raggedright\arraybackslash}X>{\hsize=1.039\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Setting} & \leavevmode{\sffamily\bfseries\color{ac} Truth values} & \leavevmode{\sffamily\bfseries\color{ac} ``Not \(φ\)'' says} \\\midrule
+sets & yes, no & \(φ\) is false \\
+a space \(X\) & the open sets of \(X\) & \(φ\) is true at no point nearby \\
+a Kripke model & the sets of stages closed under ``later'' & \(φ\) is true at no later stage \\
+\(\operatorname{PSh}(𝒞)\), at \(C\) & the sieves on \(C\) & \(φ\) is true after no arrow into \(C\) \\
+\(\operatorname{Sh}(𝒞, J)\), at \(C\) & the closed sieves on \(C\) & \(φ\) is true only where the empty family is a cover \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\head{Try it}
+
+Let \(U\) be the open set \((0, 1) ∪ (1, 2)\) of \(ℝ\). Compute \(¬U\)
+and \(¬¬U\), and say in words what \(¬¬U\) means.
+
+\emph{Answer.} \(¬U = ({−}∞, 0) ∪ (2, ∞)\) and \(¬¬U = (0, 2)\). The
+statement ``\(x ∈ U\)'' is not refuted anywhere near 1, although it is
+false at 1.

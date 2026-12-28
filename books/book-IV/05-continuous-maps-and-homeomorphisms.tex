@@ -1,0 +1,467 @@
+\gdef\seclabel{Core}\sectionpage{5}{Continuous maps and homeomorphisms}{after Munkres, §18 (and Theorem 19.6)\par\lab{You need} \xref{sec-IV-2}{Sections 2} (bases), \xref{sec-IV-3}{3} (subspaces and
+products) and \xref{sec-IV-4}{4} (closure);
+\xref{sec-I-2}{Book I, section 2} (inverse images)}
+
+\head{The question}
+
+On the real line, a function is continuous when a small change of \(x\)
+makes only a small change of \(f(x)\). How can we say this in a space
+that has no distances, only open sets? And when should two spaces count
+as the same?
+
+\head{The idea}
+
+Continuity says: points near \(x\) go to points near \(f(x)\). ``Near
+\(f(x)\)'' means ``in a given open set \(V\) around \(f(x)\)'', and the
+definition asks that everything close enough to \(x\) land in \(V\).
+
+\figIVfiveIdea
+
+That is \xref{it-IV-5.3}{Definition 5.3}, and
+\xref{it-IV-5.4}{Theorem 5.4} says that asking it at every point is the
+same as asking that preimages of open sets be open.
+\xref{sec-IV-6}{Section 6} shows that on \(ℝ\) this is exactly the
+\(ε\)--\(δ\) definition of calculus.
+
+A continuous map may squash and glue; what it may not do is tear.
+
+\head{Continuous maps}
+
+We use ``map'' and ``function'' for the same thing, and always say
+``continuous'' when we mean it.
+
+\nexttarget{it-\bookid-5.1}\statement{Definition 5.1}{Continuous map}{}{Let \(X\) and \(Y\) be topological spaces. A function \(f\;{:}\;X → Y\)
+is \emph{continuous} if \(f^{-1}(V)\) is open in \(X\) for every open
+set \(V\) of \(Y\).}
+
+Continuity depends on \(f\) and on the two topologies. The same formula
+can be continuous for one choice of topologies and not for another
+(\xref{ex-IV-5.2}{exercise 5.2}).
+
+Why preimages and not images? Because preimages respect everything a
+topology is made of: unions, intersections and complements
+(\xref{it-I-2.6}{Book I, Theorem 2.6}). Images do not. The map
+\(x ↦ x^{2}\) is continuous on \(ℝ\) (\xref{it-IV-6.13}{Theorem 6.13}),
+yet it sends the open interval \(({−}1, 1)\) to \([0, 1)\), which is not
+open.
+
+\figIVfiveSquare
+
+It is not necessary to test every open set of \(Y\): those of a basis
+are enough.
+
+\nexttarget{it-\bookid-5.2}\statement{Proposition 5.2}{A basis is enough}{}{If \(ℬ\) is a basis for the topology of \(Y\)
+(\xref{it-IV-2.1}{Definition 2.1}), then \(f\;{:}\;X → Y\) is continuous
+if and only if \(f^{-1}(B)\) is open in \(X\) for every \(B ∈ ℬ\).}
+
+\emph{Proof.} Basis elements are open, so one direction is clear.
+Conversely, every open \(V\) is a union of basis elements
+(\xref{it-IV-2.3}{Lemma 2.3}), \(V = ⋃B_{i}\), and
+\(f^{-1}(V) = ⋃f^{-1}(B_{i})\) (\xref{it-I-2.6}{Book I, Theorem 2.6},
+whose proof works for any family of sets) is a union of open sets. ∎
+
+\head{Four ways to say it}
+
+\nexttarget{it-\bookid-5.3}\statement{Definition 5.3}{Continuity at a point}{}{A function \(f\;{:}\;X → Y\) is \emph{continuous at the point \(x\)} if
+for every open set \(V\) containing \(f(x)\) there is an open set \(U\)
+containing \(x\) with \(f(U) ⊆ V\).}
+
+\nexttarget{it-\bookid-5.4}\statement{Theorem 5.4}{Forms of continuity}{Munkres, Theorem 18.1}{For a function \(f\;{:}\;X → Y\) between topological spaces, the
+following are equivalent:
+
+\nopagebreak
+
+\begin{enumerate}
+\tightlist
+\item
+  \(f\) is continuous;
+\item
+  \(f(\overline{A})\) is contained in the closure of \(f(A)\), for every
+  subset \(A\) of \(X\);
+\item
+  \(f^{-1}(B)\) is closed in \(X\) for every closed set \(B\) of \(Y\);
+\item
+  \(f\) is continuous at every point of \(X\).
+\end{enumerate}
+
+In symbols, condition 2 reads
+
+\display{f(\overline{A}) \subseteq \overline{f(A)} \qquad \text{for all } A \subseteq X}}
+
+\head{Proof, step by step: the forms of continuity (Theorem 5.4)}
+
+\begin{steps}
+\step{(1) \(⇒\) (2).}{A point lies in the closure of a set exactly when every neighbourhood of
+the point meets the set (\xref{it-IV-4.6}{Theorem 4.6}).}{Let \(x ∈ \overline{A}\) and let \(V\) be an open set containing
+\(f(x)\). Then \(f^{-1}(V)\) is open and contains \(x\), so it meets
+\(A\), say in a point \(a\). Then \(f(a) ∈ V ∩ f(A)\). So every open set
+around \(f(x)\) meets \(f(A)\), and \(f(x)\) lies in the closure of
+\(f(A)\).}
+\step{(2) \(⇒\) (3).}{A set is closed exactly when it equals its closure
+(\xref{it-IV-4.4}{Definition 4.4}), and closure preserves inclusion
+(\xref{ex-IV-4.6}{exercise 4.6}).}{Let \(B\) be closed in \(Y\) and \(A = f^{-1}(B)\). Then \(f(A) ⊆ B\),
+so the closure of \(f(A)\) is contained in \(\overline{B} = B\). For
+\(x ∈ \overline{A}\), (2) gives \(f(x) ∈ B\), so \(x ∈ A\). Hence
+\(\overline{A} ⊆ A\), and \(A\) is closed.}
+\step{(3) \(⇒\) (1).}{Preimages commute with complements
+(\xref{it-I-2.6}{Book I, Theorem 2.6}).}{If \(V\) is open in \(Y\), then \(Y ∖ V\) is closed, so
+\(f^{-1}(Y ∖ V) = X ∖ f^{-1}(V)\) is closed, and \(f^{-1}(V)\) is open.}
+\step{(1) \(⇒\) (4).}{\(U\) is open by (1), contains \(x\), and \(f(U) ⊆ V\).}{Given \(x\) and an open \(V\) containing \(f(x)\), take
+\(U = f^{-1}(V)\).}
+\step{(4) \(⇒\) (1).}{A set that contains an open set around each of its points is open, being
+the union of these open sets.}{Let \(V\) be open and \(x ∈ f^{-1}(V)\). By (4) there is an open
+\(U_{x}\) containing \(x\) with \(f(U_{x}) ⊆ V\), that is,
+\(U_{x} ⊆ f^{-1}(V)\). So \(f^{-1}(V)\) is the union of the open sets
+\(U_{x}\), and it is open. ∎}
+\end{steps}
+
+Form (3) is often the quickest way to show a set is closed: write it as
+the preimage of a closed set under a continuous map
+(\xref{ex-IV-6.9}{exercise 6.9}).
+
+\head{Homeomorphisms}
+
+\nexttarget{it-\bookid-5.5}\statement{Definition 5.5}{Homeomorphism}{}{A \emph{homeomorphism} is a bijection \(f\;{:}\;X → Y\) such that both
+\(f\) and its inverse \(f^{-1}\;{:}\;Y → X\) are continuous. \(X\) and
+\(Y\) are \emph{homeomorphic}, written \(X ≅ Y\), if there is a
+homeomorphism between them. A property of spaces is \emph{topological}
+if it is defined from the open sets alone; such a property passes from
+\(X\) to every space homeomorphic to \(X\).}
+
+\nexttarget{it-\bookid-5.6}\statement{Proposition 5.6}{}{}{A bijection \(f\;{:}\;X → Y\) is a homeomorphism if and only if, for
+every subset \(U\) of \(X\), \(U\) is open in \(X\) exactly when
+\(f(U)\) is open in \(Y\). So a homeomorphism gives a bijection
+\(U ↦ f(U)\) from \(𝒪(X)\) to \(𝒪(Y)\).}
+
+\emph{Proof.} For a bijection, the preimage of \(U\) under \(f^{-1}\) is
+\(f(U)\). So ``\(f^{-1}\) is continuous'' says that \(f(U)\) is open
+whenever \(U\) is open. And ``\(f\) is continuous'' says that
+\(f^{-1}(V)\) is open whenever \(V\) is open; writing \(V = f(U)\), with
+\(U = f^{-1}(V)\), this says that \(U\) is open whenever \(f(U)\) is. ∎
+
+A homeomorphism is a renaming of the points that carries the open sets
+of \(X\) exactly onto those of \(Y\)
+(\xref{it-IV-5.6}{Proposition 5.6}). Everything defined from the open
+sets is then the same on both sides: being Hausdorff, the number of open
+sets, the closure of a set.
+
+Distance and size are not topological: the interval \(({−}1, 1)\) is
+homeomorphic to all of \(ℝ\) (\xref{ex-IV-5.12}{exercise 5.12}).
+
+\figIVfiveLamp
+
+And a continuous bijection need not be a homeomorphism: the Example
+below glues two pieces together, and its inverse would have to tear them
+apart.
+
+\nexttarget{it-\bookid-5.7}\statement{Definition 5.7}{Embedding}{}{An injective continuous map \(f\;{:}\;X → Y\) is an \emph{embedding} if
+the bijection \(X → f(X)\) it defines is a homeomorphism, where \(f(X)\)
+has the subspace topology (\xref{it-IV-3.1}{Definition 3.1}).}
+
+\head{Rules for continuous maps}
+
+\nexttarget{it-\bookid-5.8}\statement{Theorem 5.8}{Rules for continuous maps}{Munkres, Theorem 18.2}{Let \(X\), \(Y\) and \(Z\) be spaces.
+
+(a) \emph{Constants.} A constant map \(X → Y\) is continuous.
+
+(b) \emph{Inclusion.} If \(A\) is a subspace of \(X\), the inclusion
+\(j\;{:}\;A → X\), \(j(a) = a\), is continuous.
+
+(c) \emph{Composites.} If \(f\;{:}\;X → Y\) and \(g\;{:}\;Y → Z\) are
+continuous, so is \(g ∘ f\). The identity map of a space is continuous.
+
+(d) \emph{Restricting the domain.} If \(f\;{:}\;X → Y\) is continuous
+and \(A\) is a subspace of \(X\), then the restriction
+\(f|A\;{:}\;A → Y\) is continuous.
+
+(e) \emph{Changing the range.} Let \(Z\) be a subspace of \(Y\) and
+\(g\;{:}\;W → Z\) a function from a space \(W\). Then \(g\) is
+continuous if and only if \(j ∘ g\;{:}\;W → Y\) is continuous, where
+\(j\;{:}\;Z → Y\) is the inclusion. In particular a continuous
+\(f\;{:}\;X → Y\) stays continuous when its range is shrunk to a
+subspace containing \(f(X)\), or enlarged to a space having \(Y\) as a
+subspace.
+
+(f) \emph{Local form.} If \(X\) is a union of open sets \(U_{i}\) and
+each restriction \(f|U_{i}\) is continuous, then \(f\;{:}\;X → Y\) is
+continuous.}
+
+\emph{Proof.} (a) The preimage of an open \(V\) is \(X\) or \(∅\).
+
+(b) \(j^{-1}(U) = U ∩ A\), which is open in \(A\) by the definition of
+the subspace topology.
+
+(c) \((g ∘ f)^{-1}(W) = f^{-1}(g^{-1}(W))\); the identity map pulls back
+every open set to itself.
+
+(d) \(f|A = f ∘ j\); use (b) and (c).
+
+(e) If \(g\) is continuous, so is \(j ∘ g\) by (b) and (c). Conversely,
+an open set of \(Z\) has the form \(Z ∩ U\) with \(U\) open in \(Y\),
+and \(g^{-1}(Z ∩ U) = (j ∘ g)^{-1}(U)\), because \(g\) takes its values
+in \(Z\).
+
+(f) For \(V\) open in \(Y\), \(f^{-1}(V) ∩ U_{i} = (f|U_{i})^{-1}(V)\)
+is open in \(U_{i}\), hence open in \(X\), because an open subset of an
+open subspace is open in \(X\) (\xref{it-IV-3.3}{Lemma 3.3}). Then
+\(f^{-1}(V) = ⋃(f^{-1}(V) ∩ U_{i})\) is open. ∎
+
+Two further theorems, the pasting lemma (\xref{it-IV-5.9}{Theorem 5.9})
+and maps into a product (\xref{it-IV-5.10}{Theorem 5.10}), are proved
+below.
+
+\head{The pasting lemma}
+
+A function is often given by two formulas, one on each of two pieces of
+\(X\). When do the two continuous pieces make one continuous function?
+
+\nexttarget{it-\bookid-5.9}\statement{Theorem 5.9}{The pasting lemma}{Munkres, Theorem 18.3}{Let \(X = A ∪ B\) with \(A\) and \(B\) closed in \(X\), and let
+\(f\;{:}\;A → Y\) and \(g\;{:}\;B → Y\) be continuous, with
+\(f(x) = g(x)\) for every \(x ∈ A ∩ B\). Then the function
+\(h\;{:}\;X → Y\) given by \(h(x) = f(x)\) for \(x ∈ A\) and
+\(h(x) = g(x)\) for \(x ∈ B\) is continuous.}
+
+\figIVfivePaste
+
+\emph{Proof.} \(h\) is well defined because \(f\) and \(g\) agree on
+\(A ∩ B\). Let \(C\) be closed in \(Y\). Then
+\(h^{-1}(C) = f^{-1}(C) ∪ g^{-1}(C)\). By \xref{it-IV-5.4}{Theorem 5.4}
+(3), \(f^{-1}(C)\) is closed in \(A\), and a closed subset of a closed
+subspace is closed in \(X\) (\xref{ex-IV-4.5}{exercise 4.5}). The same
+holds for \(g^{-1}(C)\), and a union of two closed sets is closed. So
+\(h^{-1}(C)\) is closed for every closed \(C\), and \(h\) is continuous
+by \xref{it-IV-5.4}{Theorem 5.4}. ∎
+
+The same holds when \(A\) and \(B\) are both open: that is rule (f) of
+\xref{it-IV-5.8}{Theorem 5.8}. With one open and one closed piece it can
+fail (\xref{ex-IV-5.7}{exercise 5.7}).
+
+\head{Maps into a product}
+
+\nexttarget{it-\bookid-5.10}\statement{Theorem 5.10}{Maps into a product}{Munkres, Theorems 18.4 and 19.6}{Let \((X_{α})\), \(α ∈ J\), be a family of spaces, and give \(∏X_{α}\)
+the product topology (\xref{it-IV-3.8}{Definition 3.8}), with
+projections \(π_{β}\), \(π_{β}(x) = x_{β}\). Then:
+
+\nopagebreak
+
+(a) each projection \(π_{β}\) is continuous;
+
+(b) a function \(f\;{:}\;A → ∏X_{α}\) from a space \(A\) is continuous
+if and only if each component \(f_{α} = π_{α} ∘ f\;{:}\;A → X_{α}\) is
+continuous.
+
+Equivalently: for every family of continuous maps
+\(f_{α}\;{:}\;A → X_{α}\) there is exactly one continuous map
+\(f\;{:}\;A → ∏X_{α}\) with \(π_{α} ∘ f = f_{α}\) for every \(α\),
+namely \(f(a) = (f_{α}(a))\). For two factors:
+\(f = (f_{1}, f_{2})\;{:}\;A → X × Y\) is continuous if and only if
+\(f_{1}\) and \(f_{2}\) are.}
+
+\figIVfiveProduct
+
+\xref{it-IV-5.10}{Theorem 5.10} says that a map into a product is
+continuous exactly when each of its components is;
+\xref{it-IV-3.9}{Theorem 3.9} already said this in the language of
+preimages, and rule (e) is \xref{it-IV-3.9}{Theorem 3.9} (a) in the same
+way.
+
+\emph{Proof.} Part (b) is \xref{it-IV-3.9}{Theorem 3.9} (b) in the
+language of continuity; we prove it again with the basis of
+\xref{it-IV-3.12}{Theorem 3.12}.
+
+(a) If \(U\) is open in \(X_{β}\), then \(π_{β}^{-1}(U)\) belongs to the
+subbasis of \xref{it-IV-3.8}{Definition 3.8}, so it is open.
+
+(b) If \(f\) is continuous, each \(f_{α} = π_{α} ∘ f\) is a composite of
+continuous maps (\xref{it-IV-5.8}{Theorem 5.8} (c)).
+
+Conversely, suppose every \(f_{α}\) is continuous. A basis element of
+the product topology has the form \(B = ∏U_{α}\)
+(\xref{it-IV-3.12}{Theorem 3.12}), with \(U_{α}\) open in \(X_{α}\) for
+every \(α\) and \(U_{α} = X_{α}\) for all \(α\) outside a finite set
+\(F ⊆ J\). A point \(a\) lies in \(f^{-1}(B)\) exactly when
+\(f_{α}(a) ∈ U_{α}\) for every \(α\), and for \(α ∉ F\) this holds
+automatically. So
+
+\display{f^{-1}\Big(\prod_{\alpha} U_\alpha\Big) = \bigcap_{\alpha \in F} f_\alpha^{-1}(U_\alpha)}
+
+a finite intersection of open sets (equal to \(A\) when \(F\) is empty).
+So \(f\) is continuous by \xref{it-IV-5.2}{Proposition 5.2}.
+
+Uniqueness: \(π_{α} ∘ f = f_{α}\) says that the \(α\)-th coordinate of
+\(f(a)\) is \(f_{α}(a)\), for every \(α\); this fixes \(f(a)\). ∎
+
+The finite set \(F\) is exactly where the proof uses the definition of
+the product topology: an intersection of infinitely many open sets need
+not be open.
+
+So the theorem holds for the product topology, in which a basic open set
+restricts only finitely many coordinates, and fails for the box
+topology: the map \(t ↦ (t, t, t, \ldots)\) has continuous components,
+but the preimage of the box $\prod\,(-1/(n+1),\, 1/(n+1))$, over
+\(n ∈ ℕ\), is \(\{0\}\) (\xref{ex-IV-3.14}{exercise 3.14}). This is the
+main reason for preferring the product topology.
+
+\head{Example: a continuous bijection that is not a homeomorphism}
+
+Let \(X = [0, 1) ∪ [2, 3)\) and \(Y = [0, 2)\), both subspaces of \(ℝ\),
+and define \(f\;{:}\;X → Y\) by
+
+\display{f(x) = \begin{cases} x & \text{if } 0 \le x < 1 \\ x - 1 & \text{if } 2 \le x < 3 \end{cases}}
+
+\figIVfiveGlue
+
+\emph{\(f\) is continuous.} The translation \(t ↦ t − 1\) is continuous
+on \(ℝ\), since the preimage of an interval \((a, b)\) is
+\((a + 1, b + 1)\); so is the identity. The pieces
+\([0, 1) = X ∩ ({−}1, 1)\) and \([2, 3) = X ∩ (3/2, 4)\) are open in
+\(X\). On each piece \(f\) is the restriction of a continuous map
+\(ℝ → ℝ\), continuous by \xref{it-IV-5.8}{Theorem 5.8} (d) and (e). By
+the local form (f), \(f\) is continuous.
+
+\emph{\(f\) is a bijection.} It maps \([0, 1)\) onto \([0, 1)\) and
+\([2, 3)\) onto \([1, 2)\), and these two images are disjoint with union
+\([0, 2)\).
+
+\emph{\(f^{-1}\) is not continuous.} The set \(U = [2, 3)\) is open in
+\(X\), but \(f(U) = [1, 2)\) is not open in \(Y\): an open set of \(Y\)
+containing 1 has the form \(V ∩ Y\) with \(V\) open in \(ℝ\), so it
+contains \((1 − δ, 1 + δ) ∩ Y\) for some \(0 < δ < 1\), and hence the
+point \(1 − δ/2\), which is not in \([1, 2)\). By
+\xref{it-IV-5.6}{Proposition 5.6}, \(f\) is not a homeomorphism.
+
+The picture: \(f\) slides the second piece left until it touches the
+first. The gap between 1 and 2 closes, and the two pieces are glued at
+the point 1. Gluing is allowed for a continuous map; undoing it would
+mean tearing \([0, 2)\) apart at 1, and no continuous map can do that.
+\xref{sec-IV-8}{Section 8} makes this precise: \(Y\) is connected and
+\(X\) is not (\xref{it-IV-8.9}{Theorem 8.9}), so they are not
+homeomorphic at all.
+
+\begin{mistakes}
+\mistake{Testing continuity with images: ``\(f\) sends open sets to open sets''.
+That property is called being an \emph{open map}, and it is a different
+one. The identity map from \(ℝ\) with its standard topology to \(ℝ\)
+with the discrete topology sends open sets to open sets, but it is not
+continuous.}{Take preimages of open sets of the target.}
+\mistake{Thinking a continuous bijection is a homeomorphism.}{The inverse must be checked separately, as the Example shows.}
+\mistake{Forgetting the topologies. The identity map of \(ℝ\) is continuous from
+the discrete topology to the standard one, but not back
+(\xref{ex-IV-5.2}{exercise 5.2}).}{Always say which topology the domain and the target carry.}
+\mistake{Pasting along pieces that are neither both closed nor both open.}{The pasting lemma needs the pieces to be both closed
+(\xref{it-IV-5.9}{Theorem 5.9}) or both open
+(\xref{it-IV-5.8}{Theorem 5.8} (f)), and the functions to agree on the
+overlap.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Spaces and continuous maps form a category, \(\mathbf{Top}\)
+(\xref{sec-V-1}{Book V, section 1}): composites and identities are
+continuous by \xref{it-IV-5.8}{Theorem 5.8} (c), and the isomorphisms of
+\(\mathbf{Top}\) are exactly the homeomorphisms.
+\xref{it-IV-5.10}{Theorem 5.10} says that \(∏X_{α}\), with its
+projections, is the product of the spaces \(X_{α}\) in \(\mathbf{Top}\),
+in the sense of \xref{sec-V-12}{Book V, section 12} (limits).
+\xref{sec-IV-7}{Section 7} proves the mirror image for quotients, and
+\xref{sec-V-13}{Book V, section 13} (colimits) turns it into a
+definition.
+
+\xref{sec-IV-11}{Section 11} looks at continuity from the side of the
+open sets: \(f^{-1}\) is a map \(𝒪(Y) → 𝒪(X)\) that preserves finite
+intersections and all unions, and the continuous maps into the
+Sierpiński space are the same thing as the open sets
+(\xref{ex-IV-5.10}{exercise 5.10}).
+
+\takeaway{A map is continuous when preimages of open sets are open; a
+homeomorphism matches the open sets of two spaces exactly, and a map
+into a product is continuous exactly when its components are.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-5.1}{5.1},
+\xref{ex-\bookid-5.7}{5.7}, \xref{ex-\bookid-5.10}{5.10},
+\xref{ex-\bookid-5.13}{5.13}, \xref{ex-\bookid-5.14}{5.14}.
+
+\exercise{5.1}{}{}{Let \(X = \{a, b, c\}\) with the topology \(\{∅, \{a\}, \{a, b\}, X\}\),
+and let \(S\) be the Sierpiński space \(\{0, 1\}\), with open sets
+\(∅\), \(\{1\}\) and \(\{0, 1\}\). How many of the 8 functions \(X → S\)
+are continuous? List them.}
+\exercise{5.2}{}{}{Let \(ℝ_{d}\) be \(ℝ\) with the discrete topology. Show that the
+identity map \(ℝ_{d} → ℝ\) is continuous, but the identity map
+\(ℝ → ℝ_{d}\) is not.}
+\exercise{5.3}{}{cf. Munkres, §18, ex. 3}{Let \(𝒯\) and \(𝒯^{\prime}\) be two topologies on a set \(X\). Show that
+the identity map \((X, 𝒯^{\prime}) → (X, 𝒯)\) is continuous if and only
+if \(𝒯 ⊆ 𝒯^{\prime}\), and that it is a homeomorphism if and only if
+\(𝒯 = 𝒯^{\prime}\).}
+\exercise{5.4}{}{}{Let \(a\), \(b ∈ ℝ\) with \(a ≠ 0\). Prove that \(f(x) = ax + b\) is a
+homeomorphism from \(ℝ\) to \(ℝ\).}
+\exercise{5.5}{}{}{Show that every function from a discrete space is continuous, and that
+every function into an indiscrete space is continuous.}
+\exercise{5.6}{}{cf. Munkres, §18, ex. 5}{Let \(a < b\). Show that the subspace \((a, b)\) of \(ℝ\) is
+homeomorphic to \((0, 1)\), and that \([a, b]\) is homeomorphic to
+\([0, 1]\).}
+\exercise{5.7}{}{}{(a) Use the pasting lemma to show that \(x ↦ | x|\) is continuous on
+\(ℝ\).
+
+(b) Let \(H(x) = 0\) for \(x < 0\) and \(H(x) = 1\) for \(x ≥ 0\). Show
+that \(H\) is not continuous, and say why the pasting lemma does not
+apply to the pieces \(({−}∞, 0)\) and \([0, ∞)\), on each of which \(H\)
+is constant.}
+\exercise{5.8}{}{cf. Munkres, §18, ex. 4}{Let \(X\) and \(Y\) be spaces and \(y_{0} ∈ Y\). Show that
+\(x ↦ (x, y_{0})\) is an embedding of \(X\) in \(X × Y\).}
+\exercise{5.9}{}{cf. Munkres, §18, ex. 10}{Let \(f\;{:}\;A → B\) and \(g\;{:}\;C → D\) be continuous. Show that
+\(f × g\;{:}\;A × C → B × D\), \((a, c) ↦ (f(a), g(c))\), is continuous.}
+\exercise{5.10}{◆}{}{Let \(S\) be the Sierpiński space.
+
+(a) Show that a function \(f\;{:}\;X → S\) from a space \(X\) is
+continuous if and only if \(f^{-1}(\{1\})\) is open in \(X\).
+
+(b) Which of the four functions \(S → S\) are continuous? Which are
+homeomorphisms?}
+\exercise{5.11}{◆}{cf. Munkres, §18, ex. 2}{Let \(f\;{:}\;X → Y\) be continuous and \(A ⊆ X\). If
+\(x ∈ \overline{A}\), must \(f(x)\) lie in the closure of \(f(A)\)? If
+\(x\) is a limit point of \(A\) (\xref{it-IV-4.9}{Definition 4.9}), must
+\(f(x)\) be a limit point of \(f(A)\)?}
+\exercise{5.12}{◆}{}{Let \(I\) and \(J\) be open intervals of \(ℝ\) (bounded or not, possibly
+\(ℝ\) itself), and let \(f\;{:}\;I → J\) be a strictly increasing
+bijection. Prove that \(f\) is a homeomorphism. Deduce that
+\(x ↦ x/(1 − | x|)\) is a homeomorphism from \(({−}1, 1)\) to \(ℝ\).}
+\exercise{5.13}{◆}{}{Let \(≤\) be the specialisation preorder
+(\xref{it-IV-1.9}{Definition 1.9}).
+
+(a) Show that every continuous map \(f\;{:}\;X → Y\) is \emph{monotone}:
+\(x ≤ x^{\prime}\) implies \(f(x) ≤ f(x^{\prime})\).
+
+(b) Show that if \(X\) is finite, every monotone function
+\(f\;{:}\;X → Y\) into a space \(Y\) is continuous. So the continuous
+maps between finite spaces are exactly the monotone maps between their
+preorders.}
+\exercise{5.14}{◆}{cf. Munkres, §18, ex. 13}{Let \(f\), \(g\;{:}\;X → Y\) be continuous, with \(Y\) Hausdorff. Prove
+that \(\{x ∈ X\;{:}\;f(x) = g(x)\}\) is closed in \(X\). Deduce that if
+\(f\) and \(g\) agree on a set \(A\) with \(\overline{A} = X\), then
+\(f = g\).}
+\exercise{5.15}{★}{cf. Munkres, §18, ex. 9}{A family of subsets \((A_{i})\) of \(X\) is \emph{locally finite} if
+every point of \(X\) lies in an open set that meets only finitely many
+of the \(A_{i}\). Let \(X\) be the union of a locally finite family of
+closed sets \(A_{i}\), and let \(f\;{:}\;X → Y\) be a function such that
+every restriction \(f|A_{i}\) is continuous. Prove that \(f\) is
+continuous. Then show by an example that the conclusion fails for an
+arbitrary family of closed sets.}
+
+\hinthead
+
+\hint{5.10}{The open sets of \(S\) are \(∅\), \(\{1\}\) and \(S\); only one of them
+gives a condition. For (b), test the map that swaps 0 and 1.}
+\hint{5.11}{The first is a form of continuity in \xref{it-IV-5.4}{Theorem 5.4}. For
+the second, try a constant map.}
+\hint{5.12}{Open sets of \(I\) are unions of open intervals contained in \(I\). Show
+that the preimage of such an interval contains, around each of its
+points, an interval.}
+\hint{5.13}{For (b), show that \(f^{-1}(V)\) is an up-set for every open \(V\) of
+\(Y\), and use \xref{it-IV-1.10}{Theorem 1.10}.}
+\hint{5.14}{Show that the complement is open: if \(f(x) ≠ g(x)\), separate \(f(x)\)
+and \(g(x)\) by disjoint open sets and pull them back.}
+\hint{5.15}{First do the case of finitely many closed sets, like the pasting lemma.
+Then apply it inside an open set that meets only finitely many
+\(A_{i}\), and finish with \xref{it-IV-5.8}{Theorem 5.8} (f).}

@@ -1,0 +1,29 @@
+% Section I.16
+\newcommand{\figIsixteenClock}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\small}]
+\draw[draw=gr!70,fill=bg,line width=.7pt] (0,0) circle (1.45);
+\foreach \k in {0,...,11} {\node[pt] at ({90-30*\k}:1.45) {}; \node at ({90-30*\k}:1.78) {$\k$};}
+\draw[go,line width=1.1pt] ({90-300}:1.12) arc[start angle=-210,end angle=-360,radius=1.12]; \node[text=ac] at (0,.05) {$+5$};
+\node[hot] at (150:1.45) {}; \node[hot] at (0:1.45) {};
+\end{tikzpicture}}{\lab{Five hours after ten.} Start at $10$ and walk five steps. After $11$ comes $0$ again, so we arrive at $3$, the remainder of $15$ on division by $12$.}}
+
+\newcommand{\figIsixteenSteps}{\drawing{\begin{tikzpicture}[x=.72cm,y=1cm,every node/.append style={font=\small}]
+\draw[thinline] (-6.6,0) -- (9.6,0);
+\foreach \x in {-6,...,9} {\node[pt,fill=gr!60,inner sep=1pt] at (\x,0) {}; \node[anchor=base,text=gr] at (\x,-.48) {$\x$};}
+\foreach \x in {-6,-2,2,6} {\node[hot] at (\x,0) {}; \fill[bg] (\x-.34,-.6) rectangle (\x+.34,-.26); \node[anchor=base,text=ac] at (\x,-.48) {$\mathbf{\x}$};}
+\foreach \x in {-6,-2,2} \draw[act,<->,shorten <=3pt,shorten >=3pt] (\x,.05) to[bend left=38] node[above=1pt,text=black] {$4$} (\x+4,.05);
+\end{tikzpicture}}{\lab{Congruent modulo $4$.} The marked numbers are all congruent to $2$: from one to another you go by steps of $4$. Each of them leaves remainder $2$ on division by $4$.}}
+
+\newcommand{\figIsixteenDivide}{\drawing{\begin{tikzpicture}[x=1cm,y=.62cm,every node/.append style={font=\small}]
+\begin{scope}
+\draw[blob] (0,-2) ellipse (.62 and 2.75); \draw[blob] (3,-2) ellipse (.62 and 2.75);
+\foreach \k in {0,...,4} {\node[pt] (a\k) at (.12,-\k) {}; \node[left] at (.1,-\k) {$\k$}; \node[pt] (b\k) at (2.88,-\k) {}; \node[right] at (2.9,-\k) {$\k$};}
+\foreach \x/\y in {0/0,1/2,2/4,3/1,4/3} \draw[act,shorten <=2pt,shorten >=2pt] (a\x) -- (b\y);
+\node at (1.5,1.15) {times $2$ in $\mathbb Z_5$};
+\end{scope}
+\begin{scope}[shift={(6.3,0)}]
+\draw[blob] (0,-2) ellipse (.62 and 2.75); \draw[blob] (3,-2) ellipse (.62 and 2.75);
+\foreach \k in {0,...,3} {\node[pt] (a\k) at (.12,-\k-.5) {}; \node[left] at (.1,-\k-.5) {$\k$}; \node[pt] (b\k) at (2.88,-\k-.5) {}; \node[right] at (2.9,-\k-.5) {$\k$};}
+\foreach \x/\y in {0/0,1/2,2/0,3/2} \draw[go,shorten <=2pt,shorten >=2pt] (a\x) -- (b\y);
+\node at (1.5,1.15) {times $2$ in $\mathbb Z_4$};
+\end{scope}
+\end{tikzpicture}}{\lab{When multiplication can be undone.} In $\mathbb Z_5$ every number is hit exactly once, so we can go back, and $3$ is the inverse of $2$. In $\mathbb Z_4$ two arrows meet at $0$ and two at $2$, and no arrow reaches $1$: there is no way back.}}

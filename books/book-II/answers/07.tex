@@ -1,0 +1,58 @@
+\answerhead{sec-\bookid-7}{7}{Permutations of a finite set}
+
+\answer{7.1}{}{$(1\;2\;3)(2\;3\;4)$ \(=\) $(1\;2)(3\;4)$.}
+\answer{7.2}{}{\(f =\) $(1\;4\;3)(2\;6)$, with 5 fixed. Order
+\(\operatorname{lcm}(3, 2) = 6\). Odd: a 3-cycle is even and a
+transposition is odd.}
+\answer{7.3}{}{$(1\;2\;3\;4\;5)$ \(=\) $(1\;5)(1\;4)(1\;3)(1\;2)$, four transpositions:
+even.}
+\answer{7.4}{}{The two cycles are disjoint, so they commute and we can treat them
+separately. The 7-cycle has order 7, and \(100 = 14 · 7 + 2\), so its
+100th power is its square, which moves each number two places along:
+$(1\;3\;5\;7\;2\;4\;6)$. The 3-cycle has order 3, and
+\(100 = 33 · 3 + 1\), so its 100th power is itself. So \(σ^{100} =\)
+$(1\;3\;5\;7\;2\;4\;6)(8\;9\;10)$.
+
+A 7-cycle is a product of 6 transpositions and a 3-cycle is a product of
+2 (\xref{it-II-7.3}{Proposition 7.3}). So \(σ\) is a product of 8
+transpositions, and it is even.}
+\answer{7.5}{}{$(1\;3\;5\;2)$\({}^{-1} =\) $(2\;5\;3\;1)$ \(=\) $(1\;2\;5\;3)$: run the
+cycle backwards.}
+\answer{7.6}{}{$(1\;2)(3\;4\;5)$ has order \(\operatorname{lcm}(2, 3) = 6\). The cycle
+types in \(S_{5}\) (5, 4, 3, 2, \(3 + 2\), \(2 + 2\) and the identity)
+give orders 5, 4, 3, 2, 6, 2 and 1, so 6 is the largest.}
+\answer{7.7}{}{\(| A_{4}| = 4!/2 = 12\): the identity, the eight 3-cycles, and the
+three products of two disjoint transpositions.}
+\answer{7.8}{}{The identity is even (it is $(1\;2)(1\;2)$). A product of two even
+permutations is even (\xref{it-II-7.6}{Proposition 7.6}). If
+\(π = t_{1}\cdots t_{m}\), then \(π^{-1} = t_{m}\cdots t_{1}\), since
+each transposition is its own inverse; so \(π^{-1}\) has the same parity
+as \(π\). ∎}
+\answer{7.9}{}{$σ(1\;3\;5)σ^{-1}$ \(=\) $(2\;4\;5)$ \(=\) $(σ(1)\;σ(3)\;σ(5))$.
+Conjugating a cycle renames the points in it, so it preserves the cycle
+type (\xref{it-II-7.8}{Theorem 7.8}).}
+\answer{7.10}{}{Every permutation is a product of transpositions
+(\xref{it-II-7.3}{Proposition 7.3}), and every transposition $(a\;b)$
+with \(a\), \(b ≠ 1\) equals $(1\;a)(1\;b)(1\;a)$. ∎}
+\answer{7.11}{}{$(1\;2\;3\;4\;5\;6)$ \(=\) $(1\;6)(1\;5)(1\;4)(1\;3)(1\;2)$: five
+transpositions, so odd.}
+\answer{7.12}{}{Identity: 1. Transpositions: 6. 3-cycles: 8. 4-cycles: 6. Products of
+two disjoint transpositions: 3. Total \(1 + 6 + 8 + 6 + 3 = 24\).}
+\answer{7.13}{}{3-cycles are even. An even permutation is a product of an even number of
+transpositions, so of pairs. For a pair with a common point,
+$(a\;b)(a\;c)$ \(=\) $(a\;c\;b)$. For disjoint pairs, $(a\;b)(c\;d)$
+\(=\) $(a\;b\;c)(b\;c\;d)$. (Pairs with two common points are the
+identity.) ∎}
+\answer{7.14}{}{Conjugation preserves cycle type (\xref{it-II-7.8}{Theorem 7.8} and the
+remark after it). Conversely, let \(π\) and \(ρ\) have the same cycle
+type. Write their cycles one above the other, longest first, with fixed
+points written as cycles of length 1, so that every point appears
+exactly once in each line. Let \(σ\) send each point in $\pi$'s line to
+the point written below it; \(σ\) is a bijection. By
+\xref{it-II-7.8}{Theorem 7.8}, \(σπσ^{-1}\) renames each cycle of \(π\)
+into the cycle of \(ρ\) below it, so \(σπσ^{-1} = ρ\). ∎}
+\answer{7.15}{List the ways to write 7 as a sum of cycle lengths. The largest lcm
+comes from two long cycles whose lengths have no common factor, which is
+why \(3 + 4\) beats 7.}{12, from a 3-cycle times a disjoint 4-cycle. The other cycle types give
+at most 10: 7 gives 7, \(5 + 2\) gives 10, 6 gives 6, \(3 + 2 + 2\)
+gives 6, and the rest give less.}

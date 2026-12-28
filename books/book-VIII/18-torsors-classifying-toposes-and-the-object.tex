@@ -1,0 +1,435 @@
+\gdef\seclabel{Core}\sectionpage{18}{Torsors, classifying toposes and the object classifier}{after Mac Lane and Moerdijk, §VIII.1--4\par\lab{You need} \xref{sec-VIII-15}{Sections 15} (constant objects),
+\xref{sec-VIII-16}{16} (the point of \(BG\)) and \xref{sec-VIII-17}{17}
+(Diaconescu's theorem and filtering functors);
+\xref{sec-VIII-4}{section 4} (étale spaces)}
+
+\head{The question}
+
+In topology, the \emph{classifying space} of a group \(G\) is a space
+that carries one universal bundle, and every \(G\)-bundle over any
+(reasonable) space \(Y\) is the pullback of it along a map from \(Y\),
+unique up to homotopy (Mac Lane and Moerdijk, §VIII.1). A classifying
+topos does the same for a kind of structure: one topos contains one
+universal example, and every example in every topos is an inverse image
+of it. This section proves this for torsors and for plain objects.
+
+\head{The idea}
+
+Think of the classifying topos \(ℬ\) as the ``space of all structures of
+a given kind \(𝕋\)''. A map from another generalised space \(ℰ\) into it
+chooses, continuously, a structure at each place of \(ℰ\), and that is
+what a structure in \(ℰ\) is: a family of ordinary structures that
+varies over \(ℰ\).
+
+\figVIIIeighteenSpace
+
+For \(G\)-torsors on a space \(X\) this is literal: a torsor in
+\(\operatorname{Sh}(X)\) is a family of torsors \(E_{x}\) in
+\(\mathbf{Set}\), glued together continuously. Each \(E_{x}\) alone
+looks like \(G\). What can be interesting is how they are glued.
+
+The universal structure \(U\) is a structure about which nothing special
+is known, only what follows from the definition. Every property that is
+expressed by finite limits and colimits and holds for \(U\) holds for
+all structures in all toposes, because inverse images preserve finite
+limits and colimits.
+
+\emph{The method} is always the same. First find a site whose flat
+continuous functors are the structures in question. Then Diaconescu's
+theorem does the rest. For torsors the site is the group itself. For
+objects it is \(\mathbf{Fin}^{\mathrm{op}}\), because ``an object
+\(E\)'' is the same as ``all its finite powers \(E^{n}\), with the
+arrows between them given by functions between the indices''.
+
+\figVIIIeighteenMethod
+
+\head{Torsors}
+
+Throughout, \(ℰ\) and \(ℱ\) are toposes with all small colimits, for
+instance Grothendieck toposes. So there is a geometric morphism
+\(γ\;{:}\;ℰ → \mathbf{Set}\), unique up to isomorphism, and \(γ^{*}(S)\)
+is the coproduct of \(S\) copies of 1
+(\xref{it-VIII-15.7}{Theorem 15.7}).
+
+For a group \(G\) in \(\mathbf{Set}\), \(γ^{*}(G)\) is a group object of
+\(ℰ\). Since \(γ^{*}(G) × T\) is a coproduct of \(G\) copies of \(T\),
+an action \(μ\;{:}\;γ^{*}(G) × T → T\) is the same as a family of arrows
+\(g\;{:}\;T → T\), one for each \(g ∈ G\), where 1 acts as the identity
+and \(gh\) acts as \(g ∘ h\). In other words it is a functor
+\(A\;{:}\;G → ℰ\) with \(A(∗) = T\).
+
+\nexttarget{it-\bookid-18.1}\statement{Definition 18.1}{Torsor}{Mac Lane and Moerdijk, Definition VIII.2.6}{Let \(G\) be a group. A \emph{\(G\)-torsor} in \(ℰ\) is an object \(T\)
+with a left action \(μ\) of \(γ^{*}(G)\) such that
+
+\begin{itemize}
+\tightlist
+\item
+  (i) \(T → 1\) is epic;
+\item
+  (ii) \((μ, π_{2})\;{:}\;γ^{*}(G) × T → T × T\),
+  ``\((g, x) ↦ (g·x, x)\)'', is an isomorphism.
+\end{itemize}
+
+The \(G\)-torsors in \(ℰ\) and the arrows that respect the action form a
+category \(\operatorname{Tor}(ℰ, G)\).}
+
+In \(\mathbf{Set}\), (i) says that \(T\) is not empty, and (ii) that for
+all \(x\), \(y ∈ T\) there is exactly one \(g\) with \(g·x = y\). So
+these are the torsors of \xref{sec-VIII-16}{section 16}.
+
+\figVIIIeighteenGrid
+
+\head{Torsors on a space are bundles}
+
+\nexttarget{it-\bookid-18.2}\statement{Proposition 18.2}{Torsors on a space}{Mac Lane and Moerdijk, Theorem VIII.2.1 and Lemma VIII.2.4}{Let \(p\;{:}\;E → X\) be a local homeomorphism with a continuous action
+of the discrete group \(G\) on \(E\), over \(X\). The following are
+equivalent:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  (a) the sheaf of sections of \(p\) is a \(G\)-torsor in
+  \(\operatorname{Sh}(X)\);
+\item
+  (b) every fibre \(E_{x}\) is non-empty, and \(G\) acts freely and
+  transitively on it;
+\item
+  (c) every point of \(X\) has an open neighbourhood \(U\) with a
+  homeomorphism \(G × U ≅ p^{-1}(U)\) over \(U\) that respects the
+  action. (Topologists call such a \(p\) a \emph{principal
+  \(G\)-bundle}.)
+\end{itemize}}
+
+\emph{Proof.} (a) \(⇔\) (b): an arrow of \(\operatorname{Sh}(X)\) is
+epic, or an isomorphism, exactly when it is so on every stalk
+(\xref{it-VIII-3.9}{Theorem 3.9};
+\xref{ex-VII-28.11}{Book VII, exercise 28.11}). Taking stalks preserves
+finite products and all coproducts, and the stalk at \(x\) is the fibre
+\(E_{x}\). So (i) and (ii) of \xref{it-VIII-18.1}{Definition 18.1} hold
+if and only if they hold for each \(E_{x}\) in \(\mathbf{Set}\).
+
+\((\mathrm{c})\Rightarrow(\mathrm{b})\) is clear.
+
+\((\mathrm{b})\Rightarrow(\mathrm{c})\): let \(x ∈ X\). Since
+\(E_{x} ≠ ∅\) and \(p\) is a local homeomorphism, there is a continuous
+section \(s\;{:}\;U → E\) over an open \(U ∋ x\). The map
+\(G × U → p^{-1}(U)\), \((g, u) ↦ g·s(u)\), respects the action and is a
+bijection on fibres by (b). It is an arrow of local homeomorphisms over
+\(U\) that is bijective on fibres, so it is a homeomorphism. ∎
+
+The example of the double cover, at the end of this section, shows a
+torsor that looks trivial near every point and is not trivial as a
+whole.
+
+\head{One topos for all \(G\)-torsors}
+
+\nexttarget{it-\bookid-18.3}\statement{Theorem 18.3}{\(BG\) classifies torsors}{Mac Lane and Moerdijk, Theorem VIII.2.7}{Let \(BG\) \(= \operatorname{PSh}(G)\) be the topos of right \(G\)-sets,
+and \(U_{G}\) the set \(G\) with right multiplication, on which \(G\)
+acts on the left by multiplication. Then \(U_{G}\) is a \(G\)-torsor in
+\(BG\), and for every \(ℰ\) the functor \(f ↦ f^{*}(U_{G})\) is an
+equivalence
+
+\display{\mathrm{Hom}(\mathcal{E}, BG) \;\simeq\; \mathrm{Tor}(\mathcal{E}, G).}}
+
+\head{Proof, step by step: the topos of $G$-sets classifies torsors (Theorem 18.3)}
+
+Regard \(G\) as a category with one object \(∗\), so \(BG\)
+\(= \operatorname{PSh}(G)\).
+
+\begin{steps}
+\step{Reduce to flat functors.}{\(y(∗)\) is the set \(G\) of all arrows \(∗ → ∗\), with \(G\) acting on
+the right by restriction, and \(y(g)\) is left multiplication by \(g\).}{By \xref{it-VIII-17.7}{Theorem 17.7} with the trivial topology,
+\(f ↦ f^{*} ∘ y\) is an equivalence from
+\(\mathrm{Hom}(\mathcal{E},BG)\) to the category of filtering functors
+\(A\;{:}\;G → ℰ\). Here \(y(∗) = U_{G}\), so the functor \(f^{*} ∘ y\)
+is the object \(f^{*}(U_{G})\) with its left action of \(G\).}
+\step{Translate.}{Both categories are full subcategories of the category of functors
+\(G → ℰ\).}{A functor \(A\;{:}\;G → ℰ\) is an object \(T\) with a left action, and
+natural transformations are the arrows that respect the action. It
+remains to show: \(A\) is filtering if and only if \(T\) is a
+\(G\)-torsor.}
+\step{Condition (i) of \xref{it-VIII-17.5}{Definition 17.5}}{\(G\) has only one object.}{says that \(T → 1\) is epic. This is (i) of
+\xref{it-VIII-18.1}{Definition 18.1}.}
+\step{Condition (ii)}{\(⟨g, h⟩ = ⟨gh^{-1}, 1⟩ ∘ h\), and \(h\) is an isomorphism of \(T\). So
+we may keep only the arrows \(⟨k, 1⟩\), \(k ∈ G\). Together these are
+the arrow \((μ, π_{2})\) out of the coproduct \(γ^{*}(G) × T\) of \(G\)
+copies of \(T\).}{says that the arrows \(⟨g, h⟩\;{:}\;T → T × T\), for \(g\), \(h ∈ G\),
+are jointly epimorphic. This holds if and only if \((μ, π_{2})\) is
+epic.}
+\step{Condition (iii)}{There is no arrow \(w\) of \(G\) with \(gw = hw\), so the empty family
+must cover this equaliser; and only 0 is covered by the empty family.
+For \(g = h\) the condition holds always: take \(w = 1\).}{says that for \(g ≠ h\) the equaliser of \(g\), \(h\;{:}\;T ⇉ T\) is 0.}
+\step{Condition (iii) holds if and only if \((μ, π_{2})\) is monic.}{An arrow out of a coproduct is monic if and only if its components are
+monic and any two different ones have pullback 0 (coproducts are
+disjoint, and stable under pullback). The components \(⟨k, 1⟩\) are
+monic, because \(π_{2} ∘ ⟨k, 1⟩ = 1\). The pullback of \(⟨g, 1⟩\) and
+\(⟨h, 1⟩\) is the equaliser of \(g\) and \(h\).}{The square to look at, for \(g ≠ h\), is this one:
+
+\figVIIIeighteenGraphs}
+\step{Conclusion.}{The identity morphism corresponds to \(y\), which is flat.}{\(A\) is filtering if and only if \(T → 1\) is epic and \((μ, π_{2})\)
+is epic and monic, hence an isomorphism: \(T\) is a torsor. For \(ℰ =\)
+\(BG\) and \(f = 1\) this shows that \(U_{G}\) is a torsor. ∎}
+\end{steps}
+
+\head{Classifying toposes}
+
+Torsors are one kind of structure. \xref{it-VIII-18.3}{Theorem 18.3} has
+a form that makes sense for any other kind: one topos holds the
+universal example, and all examples are inverse images of it.
+
+\nexttarget{it-\bookid-18.4}\statement{Definition 18.4}{Classifying topos}{Mac Lane and Moerdijk, §VIII.3}{Suppose that a kind of structure \(𝕋\) is given: for every \(ℰ\) a
+category \(𝕋(ℰ)\) of structures of this kind in \(ℰ\), and for every
+geometric morphism \(f\;{:}\;ℱ → ℰ\) a functor
+\(f^{*}\;{:}\;𝕋(ℰ) → 𝕋(ℱ)\), compatible up to isomorphism with
+composition. A natural transformation \(f^{*} ⇒ g^{*}\) must also give
+arrows \(f^{*}(M) → g^{*}(M)\), natural in \(M\); this is what makes
+\(f ↦ f^{*}(M)\) a functor.
+
+A \emph{classifying topos} for \(𝕋\) is a topos \(ℬ\) with small
+colimits, together with a structure \(U\) in \(𝕋(ℬ)\), such that for
+every \(ℰ\) the functor
+
+\display{\mathrm{Hom}(\mathcal{E}, \mathcal{B}) \to \mathbb{T}(\mathcal{E}), \qquad f \mapsto f^{*}(U)}
+
+is an equivalence of categories. \(U\) is the \emph{universal} (or
+\emph{generic}) structure.}
+
+So for every structure \(M\) in \(ℰ\) there is a geometric morphism
+\(f\;{:}\;ℰ → ℬ\), unique up to isomorphism, with \(f^{*}(U) ≅ M\). And
+arrows \(M → M^{\prime}\) are the same as 2-cells between the
+corresponding morphisms. A classifying topos is unique up to equivalence
+(\xref{ex-VIII-18.8}{exercise 18.8}). For \(ℰ = \mathbf{Set}\):
+\emph{the points of \(ℬ\) are the structures of kind \(𝕋\) in}
+\(\mathbf{Set}\).
+
+These equivalences fit together: for \(f\;{:}\;ℱ → ℰ\), the following
+square commutes up to isomorphism, because
+\((g ∘ f)^{*}(U) ≅ f^{*}(g^{*}(U))\).
+
+\figVIIIeighteenSquare
+
+\nexttarget{it-\bookid-18.5}\statement{Proposition 18.5}{The basic example}{Mac Lane and Moerdijk, §VIII.3}{For a small site \((𝒞, J)\), \(\operatorname{Sh}(𝒞, J)\) classifies the
+flat functors on \(𝒞\) that are continuous for \(J\). The universal one
+is \(a ∘ y\;{:}\;𝒞 → \operatorname{Sh}(𝒞, J)\).}
+
+This is \xref{it-VIII-17.7}{Theorem 17.7} in new words. Every other
+example starts from it: describe the flat continuous functors on a
+well-chosen site in familiar terms.
+
+\head{An object is all its finite powers}
+
+The simplest structure is ``an object'', with \(𝕋(ℰ) = ℰ\). We look for
+a category with finite limits that is generated, freely, by one object.
+Let \(\mathbf{Fin}\) be the category of the finite sets
+\(n = \{1, \ldots, n\}\), \(n ∈ ℕ\), and all functions. It is small, and
+equivalent to the category of all finite sets.
+
+\nexttarget{it-\bookid-18.6}\statement{Lemma 18.6}{}{Mac Lane and Moerdijk, Lemmas VIII.4.1 and VIII.4.2}{\(\mathbf{Fin}^{\mathrm{op}}\) has finite limits. For every category
+\(𝒜\) with finite limits, evaluation at the set 1, \(F ↦ F(1)\), is an
+equivalence from the category of left exact functors
+\(\mathbf{Fin}^{\mathrm{op}} → 𝒜\) to \(𝒜\). The functor that
+corresponds to an object \(E\) sends \(n\) to \(E^{n}\), and
+\(u\;{:}\;m → n\) to the arrow \(E^{n} → E^{m}\) whose \(i\)-th
+component is the projection with index \(u(i)\).}
+
+\figVIIIeighteenPowers
+
+\emph{Proof.} \(\mathbf{Fin}\) has finite colimits, computed as in
+\(\mathbf{Set}\). So \(\mathbf{Fin}^{\mathrm{op}}\) has finite limits.
+
+\emph{\(E^{n}\) is left exact in \(n\).} For an object \(X\) of \(𝒜\),
+an arrow \(X → E^{n}\) is a function from \(n\) to the set \(𝒜(X, E)\):
+\(𝒜(X, E^{n}) ≅ \mathbf{Set}(n, 𝒜(X, E))\), naturally in \(X\) and
+\(n\). The functor \(\mathbf{Set}({−}, 𝒜(X, E))\) turns finite colimits
+of \(\mathbf{Fin}\) into limits. This holds for every \(X\), so
+\(n ↦ E^{n}\) turns finite colimits into limits, by the Yoneda lemma.
+
+\emph{Every left exact \(F\) has this form.} In \(\mathbf{Fin}\), the
+set \(n\) is the coproduct of \(n\) copies of 1, with the elements
+\(1 → n\) as injections. So in \(\mathbf{Fin}^{\mathrm{op}}\) it is a
+product, and \(F(n) ≅ F(1)^{n}\), with projections \(F(i\;{:}\;1 → n)\).
+An arrow \(u\;{:}\;m → n\) satisfies \(u ∘ i = u(i)\), so \(F(u)\) is
+the arrow described in the statement, for \(E = F(1)\).
+
+\emph{Arrows.} A natural transformation \(F ⇒ F^{\prime}\) commutes with
+the projections, so it is determined by its component
+\(e\;{:}\;F(1) → F^{\prime}(1)\), and the arrows \(e^{n}\) do form a
+natural transformation. So evaluation at 1 is full and faithful, and it
+is onto up to isomorphism. ∎
+
+\head{The object classifier}
+
+\nexttarget{it-\bookid-18.7}\statement{Theorem 18.7}{The object classifier}{Mac Lane and Moerdijk, Theorem VIII.4.3}{Let \(𝒮[U] = [\mathbf{Fin}, \mathbf{Set}]\) be the topos of all functors
+\(\mathbf{Fin} → \mathbf{Set}\), and
+\(U\;{:}\;\mathbf{Fin} → \mathbf{Set}\) the inclusion. For every \(ℰ\),
+\(f ↦ f^{*}(U)\) is an equivalence \(\operatorname{Hom}(ℰ, 𝒮[U]) ≃ ℰ\).
+So \(𝒮[U]\) classifies objects, and \(U\) is the universal object.}
+
+\emph{Proof.} \(𝒮[U] = \operatorname{PSh}(𝒞)\) for
+\(𝒞 = \mathbf{Fin}^{\mathrm{op}}\), a small category with finite limits.
+By \xref{it-VIII-17.7}{Theorem 17.7}, for the trivial topology,
+\(f ↦ f^{*} ∘ y\) is an equivalence from \(\operatorname{Hom}(ℰ, 𝒮[U])\)
+to the category of left exact functors
+\(\mathbf{Fin}^{\mathrm{op}} → ℰ\). By \xref{it-VIII-18.6}{Lemma 18.6},
+evaluation at 1 is an equivalence from that category to \(ℰ\).
+
+The composite sends \(f\) to \(f^{*}(y(1))\). And \(y(1)\) is the
+functor \(\mathbf{Fin}(1, {−})\), which sends \(n\) to the set of
+functions \(1 → n\), that is, to \(n\) itself. So \(y(1) ≅ U\). ∎
+
+Explicitly, the geometric morphism \(f\) that corresponds to \(E\) has
+\(f_{*}(X)(n) = ℰ(E^{n}, X)\), and \(f^{*}(P)\) is the tensor product of
+\(P\) with the functor \(n ↦ E^{n}\).
+
+\head{Example: the double cover of the circle}
+
+Let \(S^{1}\) be the circle of complex numbers of absolute value 1, and
+\(G = \{1, {−}1\}\). Let \(p\;{:}\;S^{1} → S^{1}\), \(p(z) = z^{2}\),
+with \(G\) acting on the upper circle by multiplication.
+
+\figVIIIeighteenDouble
+
+\emph{It is a torsor.} \(p\) is a local homeomorphism: near \(z_{0}\), a
+continuous choice of square root is an inverse. The fibre over \(w\) is
+\(\{z, {−}z\}\) with \(z^{2} = w\). It has two elements, exchanged by
+\({−}1\). So \(G\) acts freely and transitively on it, and by
+\xref{it-VIII-18.2}{Proposition 18.2} \(p\) is a \(G\)-torsor \(T\) in
+\(\operatorname{Sh}(S^{1})\).
+
+\emph{It is not trivial.} The \emph{trivial} torsor is \(γ^{*}(G)\), the
+constant sheaf, that is \(S^{1} × G → S^{1}\). It has the global section
+\(w ↦ (w, 1)\). Suppose that \(T\) had one: a continuous
+\(s\;{:}\;S^{1} → S^{1}\) with \(s(w)^{2} = w\). Let \(K = s(S^{1})\)
+and \({−}K = \{{−}z\;{:}\;z ∈ K\}\). Every \(z ∈ S^{1}\) is \(s(z^{2})\)
+or \({−}s(z^{2})\), so \(S^{1} = K ∪ ({−}K)\).
+
+If \(s(w) = {−}s(w^{\prime})\), then squaring gives \(w = w^{\prime}\),
+and \(s(w) = {−}s(w)\) is impossible. So \(K\) and \({−}K\) are
+disjoint. They are compact, hence closed, and non-empty. This
+contradicts the connectedness of \(S^{1}\)
+(\xref{sec-IV-8}{Book IV, section 8}). So \(T\) has no global section,
+and \(T\) is not isomorphic to \(γ^{*}(G)\).
+
+\emph{What the classifying topos sees.} By
+\xref{it-VIII-18.3}{Theorem 18.3}, \(T\) corresponds to a geometric
+morphism \(f\;{:}\;\operatorname{Sh}(S^{1}) →\) \(BG\). If \(f\)
+factored as \(\operatorname{Sh}(S^{1}) → \mathbf{Set} →\) \(BG\), then
+\(T\) would be \(γ^{*}\) of a \(G\)-torsor in \(\mathbf{Set}\), hence
+isomorphic to \(γ^{*}(G)\) (\xref{sec-VIII-16}{section 16}). So \(f\)
+does not factor through \(\mathbf{Set}\).
+
+On the other hand, at every point \(w\) of \(S^{1}\) the composite
+\(\mathbf{Set} → \operatorname{Sh}(S^{1}) →\) \(BG\) is the unique point
+of \(BG\). The map \(f\) is ``constant at each point'' and still not
+constant: it records how the fibres are glued around the circle.
+
+\begin{mistakes}
+\mistake{Forgetting condition (i): ``a torsor is an action with \((μ, π_{2})\) an
+isomorphism''.}{\(T → 1\) must also be epic; the object 0 satisfies (ii)
+(\xref{ex-VIII-18.7}{exercise 18.7}).}
+\mistake{Expecting a torsor to have a global section because \(T → 1\) is epic.}{Epic gives sections \emph{locally}; a torsor with a global section is
+trivial (\xref{ex-VIII-18.9}{exercise 18.9}).}
+\mistake{Mixing up \([\mathbf{Fin}, \mathbf{Set}]\) and
+\(\operatorname{PSh}(\mathbf{Fin})\).}{The object classifier is the topos of \emph{covariant} functors on
+\(\mathbf{Fin}\), that is, presheaves on \(\mathbf{Fin}^{\mathrm{op}}\).}
+\mistake{Thinking that everything true of the universal structure is true of all
+structures.}{This holds for what inverse images preserve. In \(𝒮[U]\),
+\(U^{U} ≅ U + 1\), and this fails for most sets
+(\xref{ex-VIII-18.13}{exercise 18.13}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VIII-19}{Section 19} classifies rings and local rings.
+\xref{sec-VIII-24}{Section 24} constructs a classifying topos for every
+geometric theory. Conversely, by \xref{it-VIII-18.5}{Proposition 18.5}
+every Grothendieck topos classifies something. That one topos can
+classify several theories is the starting point of O. Caramello's
+\emph{Theories, Sites, Toposes} (2018). In
+\xref{sec-VIII-26}{section 26}, \xref{it-VIII-18.4}{Definition 18.4}
+becomes ``\(ℬ\) represents the pseudo-functor \(𝕋\)'', and
+\xref{sec-VIII-28}{section 28} studies torsors as a stack.
+
+\takeaway{A classifying topos \(ℬ\) for a kind of structure contains a universal
+structure \(U\) such that every structure in every \(ℰ\) is \(f^{*}(U)\)
+for an essentially unique \(f\;{:}\;ℰ → ℬ\). By Diaconescu's theorem,
+\(BG\) classifies \(G\)-torsors and \([\mathbf{Fin}, \mathbf{Set}]\)
+classifies objects.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-18.4}{18.4},
+\xref{ex-\bookid-18.6}{18.6}, \xref{ex-\bookid-18.9}{18.9},
+\xref{ex-\bookid-18.12}{18.12}, \xref{ex-\bookid-18.13}{18.13}.
+
+\exercise{18.1}{}{}{Show that \(G\), acting on itself by left multiplication, is a
+\(G\)-torsor in \(\mathbf{Set}\), and that every \(G\)-torsor in
+\(\mathbf{Set}\) is isomorphic to it.}
+\exercise{18.2}{}{}{Show that every morphism of \(G\)-torsors in \(\mathbf{Set}\) is an
+isomorphism.}
+\exercise{18.3}{}{}{Check directly, without \xref{it-VIII-18.3}{Theorem 18.3}, that
+\(U_{G}\) is a \(G\)-torsor in \(BG\).}
+\exercise{18.4}{}{}{Let \(f\;{:}\;ℱ → ℰ\) be a geometric morphism and \(T\) a \(G\)-torsor
+in \(ℰ\). Show that \(f^{*}(T)\) is a \(G\)-torsor in \(ℱ\).}
+\exercise{18.5}{}{}{Describe the terminal object, the product of \(m\) and \(n\), and
+equalisers in \(\mathbf{Fin}^{\mathrm{op}}\).}
+\exercise{18.6}{}{}{Let \(S\) be a set and \(f\) the point of \(𝒮[U]\) that corresponds to
+\(S\). Show that \(f^{*}\) sends the functor \(\mathbf{Fin}(n, {−})\) to
+\(S^{n}\). What is \(f^{*}(P)\), for any \(P\) in \(𝒮[U]\), when \(S\)
+is the set \(n = \{1, \ldots, n\}\)?}
+\exercise{18.7}{}{}{Let \(G\) be any group.
+
+(a) Show that the initial object 0 of \(ℰ\), with the only possible
+action, satisfies condition (ii) of
+\xref{it-VIII-18.1}{Definition 18.1}.
+
+(b) Let \(G\) be the trivial group. Show that the \(G\)-torsors are the
+objects isomorphic to 1, and compare \xref{it-VIII-18.3}{Theorem 18.3}
+with \xref{it-VII-28.4}{Book VII, Theorem 28.4}.}
+\exercise{18.8}{}{cf. Mac Lane and Moerdijk, ch. VIII, ex. 5}{Show that a classifying topos is unique: if \((ℬ, U)\) and
+\((ℬ^{\prime}, U^{\prime})\) both classify \(𝕋\), there is an
+equivalence \(f\;{:}\;ℬ^{\prime} → ℬ\) with \(f^{*}(U) ≅ U^{\prime}\).}
+\exercise{18.9}{◆}{}{Show that a \(G\)-torsor \(T\) in \(ℰ\) is isomorphic to the trivial
+torsor \(γ^{*}(G)\) if and only if there is an arrow \(1 → T\).}
+\exercise{18.10}{◆}{cf. Mac Lane and Moerdijk, ch. VIII, ex. 3}{Show that every arrow of \(\operatorname{Tor}(ℰ, G)\) is an isomorphism.}
+\exercise{18.11}{◆}{cf. Mac Lane and Moerdijk, ch. VIII, ex. 1}{Show that \(\mathbf{Set} × \mathbf{Set}\) classifies the complemented
+subobjects of 1: \(\operatorname{Hom}(ℰ, \mathbf{Set} × \mathbf{Set})\)
+is equivalent to the set of pairs \((A_{0}, A_{1})\) of subobjects of 1
+with \(A_{0} ∩ A_{1} = 0\) and \(A_{0} ∪ A_{1} = 1\).}
+\exercise{18.12}{◆}{}{Let \(Σ = \{0, 1\}\) be the Sierpiński space, with the open sets \(∅\),
+\(\{1\}\) and \(Σ\). Show that \(\operatorname{Sh}(Σ)\) classifies
+subobjects of 1:
+\(\operatorname{Hom}(ℰ, \operatorname{Sh}(Σ)) ≃ \operatorname{Sub}(1)\),
+the ordered set of subobjects of 1 in \(ℰ\). Which theorem of Book IV
+does this generalise?}
+\exercise{18.13}{◆}{}{In \(𝒮[U]\), show that the exponential \(U^{U}\) is isomorphic to
+\(U + 1\). Deduce that inverse image functors do not preserve
+exponentials.}
+\exercise{18.14}{★}{cf. Mac Lane and Moerdijk, ch. VIII, ex. 6}{Let \(X\) be an object of a topos \(ℰ\), \(π\;{:}\;ℰ/X → ℰ\) the
+geometric morphism with \(π^{*}(E) = (X × E → X)\), and
+\(f\;{:}\;ℱ → ℰ\) a geometric morphism. Consider the pairs \((h, α)\) of
+a geometric morphism \(h\;{:}\;ℱ → ℰ/X\) and an isomorphism
+\(α\;{:}\;π ∘ h ≅ f\). Show that, up to isomorphisms \(h ≅ h^{\prime}\)
+compatible with \(α\) and \(α^{\prime}\), they correspond to the arrows
+\(s\;{:}\;1 → f^{*}(X)\).}
+\exercise{18.15}{★}{cf. Mac Lane and Moerdijk, ch. VII, ex. 2}{Let \(G\) and \(H\) be groups. Show that, up to isomorphism, the
+geometric morphisms \(BG\) \(→\) \(BH\) correspond to the group
+homomorphisms \(φ\;{:}\;G → H\) modulo conjugation,
+\(φ ∼ hφ({−})h^{-1}\) for \(h ∈ H\).}
+
+\hinthead
+
+\hint{18.9}{Pull the isomorphism \((μ, π_{2})\) back along the arrow \(1 → T\).}
+\hint{18.10}{Argue as in \xref{ex-VIII-18.2}{exercise 18.2}, with elements defined
+locally.}
+\hint{18.11}{\(\mathbf{Set} × \mathbf{Set}\) is \(\operatorname{PSh}(𝒞)\) for the
+discrete category with two objects. Read off the conditions of
+\xref{it-VIII-17.5}{Definition 17.5}.}
+\hint{18.12}{Use the site \(𝒪(Σ)\) and list its covering sieves.}
+\hint{18.13}{\(U\) is representable, and so is \(U × \mathbf{Fin}(n, {−})\).}
+\hint{18.14}{The object \(π^{*}(X)\) of \(ℰ/X\) has a global section \(δ\), the
+diagonal. Every object of \(ℰ/X\) is a pullback along \(δ\).}
+\hint{18.15}{By \xref{it-VIII-18.3}{Theorem 18.3}, describe the \(H\)-torsors in
+\(BG\): sets with a left action of \(H\) and a right action of \(G\).}

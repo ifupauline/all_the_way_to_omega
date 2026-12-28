@@ -1,0 +1,89 @@
+\sectionpage{6}{An object is what its arrows say: from Cayley to classifying toposes}{}
+
+\head{The journey}
+
+\figCsixArrows
+
+\head{1. Cayley}
+
+\emph{\xref{it-II-8.2}{Book II, Theorem 8.2}.} A group element is known
+by what it does to all the others.
+
+\head{2. Double dual}
+
+\emph{\xref{sec-III-11}{Book III, section 11}.} A vector \(v\) gives a
+function on the dual space: \(φ ↦ φ(v)\). In finite dimension \(v\) is
+determined by it, and every linear function on \(V^{\prime}\) arises in
+this way.
+
+\head{3. Generalised elements}
+
+\emph{\xref{sec-V-9}{Book V, section 9}.} In a category there are no
+elements, but there are arrows \(S → A\), ``elements of \(A\) of shape
+\(S\)''. In \(\mathbf{Set}\) the shape 1 is enough. In most categories
+it is not.
+
+\head{4. The Yoneda lemma}
+
+\emph{\xref{it-V-10.1}{Book V, Theorem 10.1}.} To give a natural
+transformation from the arrows into \(A\) to a presheaf \(X\) is to give
+one element of \(X(A)\). So \(A\) is determined, up to isomorphism, by
+the arrows into it (\xref{it-V-11.5}{Book V, Corollary 11.5}), and a
+natural transformation from the arrows into \(A\) is determined by what
+it does to one element, the identity of \(A\).
+
+\head{5. Sieves}
+
+\emph{\xref{sec-VII-14}{Book VII, section 14};
+\xref{sec-VIII-1}{Book VIII, section 1}.} Ask Yoneda what \(Ω\) must be
+in \(\operatorname{PSh}(𝒞)\): \(Ω(C)\) has to be the set of arrows
+\(y(C) → Ω\), that is, of subobjects of \(y(C)\). A subobject of
+\(y(C)\) is a sieve. So \(Ω\) was not invented; it was computed
+(\xref{it-VIII-1.4}{Book VIII, Theorem 1.4}).
+
+\head{6. Diaconescu's theorem}
+
+\emph{\xref{it-VIII-17.7}{Book VIII, Theorem 17.7}.} A geometric
+morphism \(ℰ → \operatorname{PSh}(𝒞)\) is known by what its inverse
+image does to the representables, and this is a flat functor \(𝒞 → ℰ\).
+
+\head{7. The generic model}
+
+\emph{\xref{sec-VIII-18}{Book VIII, sections 18}, \xref{sec-VIII-19}{19}
+and \xref{sec-VIII-24}{24}.} For a geometric theory \(T\), the functor
+that sends a topos to its category of \(T\)-models is represented by a
+topos \(ℬ(T)\). By Yoneda, the representation is one element: a model of
+\(T\) in \(ℬ(T)\), of which every other model is an inverse image. It
+satisfies exactly the geometric statements that \(T\) proves
+(\xref{it-VIII-24.7}{Book VIII, Theorem 24.7}).
+
+\head{What to see}
+
+``Universal element'' is a definition of half a line
+(\xref{sec-V-11}{Book V, section 11}), and it contains the free group,
+the tensor product, \(Ω\) and the classifying topos. Whenever you read
+``represents'' or ``classifies'' in a paper, ask at once: what is the
+universal element?
+
+\nopagebreak
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.788\hsize\raggedright\arraybackslash}X>{\hsize=0.973\hsize\raggedright\arraybackslash}X>{\hsize=1.239\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Representing object} & \leavevmode{\sffamily\bfseries\color{ac} It represents} & \leavevmode{\sffamily\bfseries\color{ac} The universal element} \\\midrule
+\(ℤ\) & the underlying set of a group & the element 1 \\
+\(\{0, 1\}\), in \(\mathbf{Set}\) & subsets & the subset \(\{1\}\) \\
+Sierpiński space & open subsets & the open point \\
+\(Ω\), in a topos & subobjects & true : \(1 → Ω\) \\
+\(Ω^{X}\) & relations between \(A\) and \(X\) & the membership relation \\
+\(𝒮[U]\) & objects of a topos & the generic object \(U\) \\
+\(BG\) & torsors & the group \(G\), acting on itself on the other side \\
+\(ℬ(T)\) & models of \(T\) & the generic model \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\head{Try it}
+
+Add a line for the ring \(ℤ[x]\) of polynomials with integer
+coefficients.
+
+\emph{Answer.} It represents the underlying set of a commutative ring,
+and the universal element is \(x\): a homomorphism \(ℤ[x] → R\) is
+determined by the image of \(x\), which can be any element.

@@ -1,0 +1,45 @@
+% Section VII.24
+\newcommand{\figVIItwentyfourIdea}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=1pt] (-2,0) -- (2,0); \draw[ac,line width=1.6pt] (-2,1.75) -- (.55,1.75); \draw[bl,line width=1.6pt] (-.6,1.35) -- (2,1.35);
+\draw[go] (-1.2,1.6) -- (-1.2,.15); \draw[act] (1.2,1.2) -- (1.2,.15); \node[right] at (2.1,0) {$V$}; \node[left] at (-2.05,1.75) {$V_1$}; \node[right] at (2.05,1.35) {$V_2$};
+\node[font=\small] at (0,-1.05) {two inclusions cover $V$};
+\draw[thinline] (3.75,-1.1) -- (3.75,2.4);
+\begin{scope}[shift={(7,0)}]
+\draw[line width=1pt] (0,0) ellipse (1.5 and .4); \draw[ac,line width=1.4pt] plot[domain=0:720,samples=145,smooth cycle] ({1.5*cos(\x)},{1.6+.4*sin(\x)+.33*cos(\x/2)});
+\draw[go] (0,.88) -- (0,.46); \node[right] at (.12,.68) {$f$}; \node[right] at (1.6,0) {$a$}; \node[right] at (1.6,1.6) {$a_1$};
+\node[font=\small] at (0,-1.05) {one arrow covers $a$};
+\end{scope}
+\end{tikzpicture}}{\lab{Covers as arrows.} Left: an open cover, seen as a family of arrows into $V$. Right: a closed curve that goes round the circle $a$ twice. The arrow $f$ is not an inclusion, but it reaches every point of $a$, and a site may count it as a cover.}}
+
+\newcommand{\figVIItwentyfourRules}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={text=black}]
+\node (a) at (0,0) {$a$}; \draw[go] (a) to[out=125,in=55,looseness=8] node[above] {$1_a$} (a); \node at (0,-.9) {(A)};
+\begin{scope}[shift={(4,0)}] \node (a) at (0,0) {$a$}; \node (x) at (-1,1.1) {$a_x$}; \node (y) at (1,1.1) {$a_y$}; \node[pt] (p) at (-1.7,2.3) {}; \node[pt] (q) at (-.4,2.3) {}; \node[pt] (r) at (1,2.3) {};
+\draw[act] (x) -- (a); \draw[act] (y) -- (a); \draw[act,shorten <=2pt] (p) -- (x); \draw[act,shorten <=2pt] (q) -- (x); \draw[act,shorten <=2pt] (r) -- (y);
+\draw[go,dashed] (p) to[out=-100,in=172] (a); \draw[go,dashed] (r) to[out=-40,in=8,looseness=1.25] (a); \draw[go,dashed] (q) to[bend left=12] (a); \node at (0,-.9) {(B)};\end{scope}
+\begin{scope}[shift={(8,0)}] \node (b) at (0,0) {$b$}; \node (a) at (2.4,0) {$a$}; \node (x) at (2.4,1.7) {$a_x$}; \node (p) at (0,1.7) {$b_x$};
+\draw[act] (x) -- node[right] {$f_x$} (a); \draw[->,gr,line width=.8pt] (b) -- node[below] {$g$} (a); \draw[->,gr,line width=.8pt] (p) -- (x); \draw[go,dashed] (p) -- (b); \draw[gr,line width=.55pt] (.38,1.18) -- (.58,1.18) -- (.58,1.38); \node at (1.2,-.9) {(C)};\end{scope}
+\end{tikzpicture}}{\lab{The three rules for covers.} Blue arrows belong to given covers; the rules say that the red arrows form covers too. (A) The identity covers. (B) Covers of the pieces give a cover of the whole. (C) A cover of $a$ can be pulled back to a cover of $b$.}}
+
+\newcommand{\figVIItwentyfourMatch}{\drawing{\begin{tikzcd}[ampersand replacement=\&,labels={inner sep=.8ex},column sep=2.6em,row sep=2.5em]
+p \figVIIcorner \arrow[r] \arrow[d] \& a_y \arrow[d, "f_y"] \\ a_x \arrow[r, "f_x"'] \& a
+\end{tikzcd}\hspace{4.5em}\begin{tikzcd}[ampersand replacement=\&,labels={inner sep=.8ex},column sep=2.6em,row sep=2.5em]
+F(p) \& F(a_y) \arrow[l] \\ F(a_x) \arrow[u] \& F(a) \arrow[l, "F(f_x)"] \arrow[u, "F(f_y)"']
+\end{tikzcd}\hspace{3em}\begin{tikzcd}[ampersand replacement=\&,labels={inner sep=.8ex},column sep=2.6em,row sep=2.5em]
+\text{equal} \& s_y \arrow[l, mapsto] \\ s_x \arrow[u, mapsto] \& s \arrow[l, mapsto, dashed] \arrow[u, mapsto, dashed]
+\end{tikzcd}}{\lab{The overlap is a pullback.} $F$ reverses the arrows of the left square. The elements $s_x$ and $s_y$ are compatible if they meet in $F(p)$; if this holds for all $x$ and $y$, a sheaf has exactly one $s$ (dashed) that restricts to all of them.}}
+
+\newcommand{\figVIItwentyfourJ}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.2em,row sep=2.6em]
+1 \arrow[dr, dashed] \arrow[drr, bend left=20, "1_1"] \arrow[ddr, bend right=24, "\mathrm{true}"'] \& \& \\[-1.1em] \& J \figVIIcorner \arrow[r] \arrow[d, tail] \& 1 \arrow[d, "\mathrm{true}"] \\ \& \Omega \arrow[r, "j"'] \& \Omega
+\end{tikzcd}}}
+
+\newcommand{\figVIItwentyfourExtend}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4.5em,row sep=2.6em]
+a \arrow[r, tail, "f", "\text{dense}"'] \arrow[dr, "g"'] \& d \arrow[d, dashed, "g'"] \\ \& b
+\end{tikzcd}}}
+
+\newcommand{\figVIItwentyfourOmega}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,5.4} {\draw[blob] (\s,1.5) ellipse (1.55 and 2.25);}
+\foreach \s/\n/\side in {.35/L/left,5.05/R/right} {\node[hot,label=\side:$m$] (a\n) at (\s,3) {}; \node[pt,label=\side:$m+1$] (b\n) at (\s,2.25) {}; \node[pt,label=\side:$m+2$] (c\n) at (\s,1.5) {}; \node at (\s,.85) {$\vdots$}; \node[hot,fill=bl,label=\side:$\infty$] (z\n) at (\s,0) {};}
+\foreach \x in {a,b,c} \draw[go,shorten <=3pt,shorten >=3pt] (\x L) -- (aR); \draw[act,shorten <=3pt,shorten >=3pt] (zL) -- (zR);
+\node at (2.7,3.35) {$\neg\neg$}; 
+\node[right,font=\small] at (7.3,3) {true now}; \node[right,font=\small] at (7.3,1.85) {true from a later stage on}; \node[right,font=\small] at (7.3,0) {never true};
+\end{tikzpicture}}{\lab{Double negation at stage $m$.} Every label $n$ that becomes true at some time is sent to the top. Only ``never'' stays where it is. So $\neg\neg$ keeps two truth values.}}

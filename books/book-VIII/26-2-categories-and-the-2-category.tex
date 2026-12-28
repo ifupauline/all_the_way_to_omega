@@ -1,0 +1,548 @@
+\gdef\seclabel{When needed}\sectionpage{26}{2-categories and the 2-category of toposes}{after Johnson and Yau, 2-Dimensional Categories; Lack, ``A 2-categories
+companion''; Johnstone, Sketches of an Elephant, B1.1\par\lab{You need} \xref{sec-VIII-15}{Sections 15} (geometric morphisms and their arrows),
+\xref{sec-VIII-18}{18} (classifying toposes) and \xref{sec-VIII-4}{4}
+(inverse images of sheaves); \xref{sec-V-3}{Book V, sections 3} and
+\xref{sec-V-5}{5} (equivalences and adjunctions)\par\lab{When needed:} when a paper uses 2-categories.}
+
+\head{The question}
+
+Toposes are compared by geometric morphisms, and geometric morphisms by
+natural transformations. So there are three levels: objects, arrows, and
+arrows between arrows. How does one calculate with all three at once?
+
+Papers on toposes use this language from the first page. Most of it is
+familiar from categories, functors and natural transformations.
+
+\head{The idea}
+
+In a category one may ask whether two arrows are equal. In a 2-category
+the better question is whether they are isomorphic, by which 2-cell, and
+whether the chosen 2-cells fit together. Pulling back along \(g\) and
+then along \(f\) is in general not equal to pulling back along
+\(g ∘ f\), but there is a \emph{canonical} isomorphism between the two.
+The coherence equations say that all ways of combining canonical
+isomorphisms give the same result.
+
+\figVIIItwentysixIdea
+
+So equality of objects is replaced by isomorphism, and isomorphism of
+objects by equivalence. For toposes, isomorphism of categories is too
+strict. \(\operatorname{Sh}(X)\) and the topos of étale spaces over
+\(X\) are equivalent, and nobody wants to distinguish them. Every
+sensible property of toposes is invariant under equivalence.
+
+\head{Objects, 1-cells and 2-cells}
+
+\nexttarget{it-\bookid-26.1}\statement{Definition 26.1}{2-category}{Johnson and Yau, ch. 2}{A \emph{2-category} \(𝒦\) consists of
+
+\begin{itemize}
+\tightlist
+\item
+  objects \(A\), \(B\), \(C\), \(\ldots\);
+\item
+  for any two objects a category \(𝒦(A, B)\). Its objects are the
+  \emph{1-cells} \(f\;{:}\;A → B\), and its arrows are the
+  \emph{2-cells} \(α\;{:}\;f ⇒ g\). The composite in \(𝒦(A, B)\) of
+  \(α\;{:}\;f ⇒ g\) and \(β\;{:}\;g ⇒ h\) is the \emph{vertical
+  composite} \(β · α\);
+\item
+  identity 1-cells \(1_{A}\), and functors
+  \(𝒦(B, C) × 𝒦(A, B) → 𝒦(A, C)\), sending \((h, f)\) to \(h ∘ f\). This
+  composition is strictly associative and has the \(1_{A}\) as strict
+  units, for 1-cells and for 2-cells.
+\end{itemize}}
+
+The value of the composition functor at a pair of 2-cells \((γ, α)\) is
+the \emph{horizontal composite} \(γ \ast α\). \emph{Whiskering} is the
+case where one of the two is an identity: \(hα = 1_{h} \ast α\) and
+\(γf = γ \ast 1_{f}\).
+
+\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=huge]
+A \arrow[r, bend left=35, "f", ""{name=U1, below}] \arrow[r, bend right=35, "g"', ""{name=D1, above}] \& B \arrow[r, bend left=35, "h", ""{name=U2, below}] \arrow[r, bend right=35, "k"', ""{name=D2, above}] \& C
+\arrow[Rightarrow, from=U1, to=D1, "\alpha"]
+\arrow[Rightarrow, from=U2, to=D2, "\gamma"]
+\end{tikzcd}}{\lab{A 2-cell fills the space between two 1-cells.} Here $\alpha$ and $\gamma$ can be composed horizontally: $\gamma*\alpha$ goes from $h\circ f$ to $k\circ g$, along both upper edges to both lower edges.}
+
+\nexttarget{it-\bookid-26.2}\statement{Proposition 26.2}{Interchange}{}{For \(α\;{:}\;f ⇒ g\) and \(γ\;{:}\;h ⇒ k\) as in the diagram,
+
+\display{(k\alpha)\cdot(\gamma f) \;=\; \gamma * \alpha \;=\; (\gamma g)\cdot(h\alpha).}}
+
+In words: one may first move along \(γ\) and then along \(α\), or the
+other way round.
+
+\figVIIItwentysixInterchange
+
+\emph{Proof.} In the product category,
+\((γ, α) = (1_{k}, α) · (γ, 1_{f}) = (γ, 1_{g}) · (1_{h}, α)\). Apply
+the composition functor. ∎
+
+\head{Example: categories, and ordinary categories}
+
+Small categories, functors and natural transformations form the
+2-category \(\mathbf{Cat}\). Here \((hα)_{x} = h(α_{x})\) and
+\((γf)_{x}\) is \(γ\) at \(f(x)\), and the interchange law is the
+naturality of \(γ\).
+
+We write \(\mathbf{CAT}\) for the same with all locally small
+categories; there the categories \(𝒦(A, B)\) may be large.
+
+An ordinary category is a 2-category with only identity 2-cells.
+Reversing the 1-cells of \(𝒦\) gives \(𝒦^{\mathrm{op}}\). The 2-cells
+keep their direction.
+
+\head{The 2-category of toposes}
+
+\nexttarget{it-\bookid-26.3}\statement{Proposition 26.3}{The 2-category of toposes}{cf. Definition 15.1}{Toposes, geometric morphisms and the arrows of the categories
+\(\operatorname{Hom}(ℱ, ℰ)\) form a 2-category \(\mathbf{Topos}\). So a
+2-cell \(α\;{:}\;f ⇒ g\) is a natural transformation
+
+\display{\alpha : f^{*} \Rightarrow g^{*} .}}
+
+\figVIIItwentysixTopos
+
+Such 2-cells are called \emph{geometric transformations}. For
+\(h\;{:}\;ℰ → 𝒟\) and \(k\;{:}\;𝒢 → ℱ\), whiskering is given by
+
+\display{(h\alpha)_D = \alpha_{h^{*}D} : f^{*}h^{*}D \to g^{*}h^{*}D, \qquad (\alpha k)_E = k^{*}(\alpha_E) : k^{*}f^{*}E \to k^{*}g^{*}E .}
+
+\emph{Proof.} Composition of geometric morphisms is composition of the
+functors \(f^{*}\) and of the functors \(f_{*}\) in the opposite order,
+so it is strictly associative. On 2-cells, all operations are those of
+\(\mathbf{CAT}\), applied to inverse images. So the axioms hold because
+they hold in \(\mathbf{CAT}\). ∎
+
+In other words, \(f ↦ f^{*}\) is a 2-functor
+\(\mathbf{Topos}^{\mathrm{op}} → \mathbf{CAT}\). Papers also write
+\(\mathbf{Top}\) or \(𝔗𝔬𝔭\) for this 2-category.
+
+\emph{The direction of 2-cells is a convention.} Ours is the usual one
+today. With it, points of the object classifier are sets, and 2-cells
+between them are functions (\xref{it-VIII-18.7}{Theorem 18.7}). A 2-cell
+\(f ⇒ g\) is also the same as a natural transformation \(g_{*} ⇒ f_{*}\)
+(\xref{ex-VIII-15.10}{exercise 15.10}). Some texts orient 2-cells by
+direct images, so check before you use a result.
+
+\head{Equivalences and adjunctions inside a 2-category}
+
+\nexttarget{it-\bookid-26.4}\statement{Definition 26.4}{Equivalence and adjunction}{}{Let \(𝒦\) be a 2-category.
+
+(a) A 1-cell \(f\;{:}\;A → B\) is an \emph{equivalence} if there are
+\(g\;{:}\;B → A\) and invertible 2-cells \(1_{A} ≅ g ∘ f\) and
+\(f ∘ g ≅ 1_{B}\). It is an \emph{isomorphism} if there is such a \(g\)
+with equalities.
+
+(b) An \emph{adjunction} \(l ⊣ r\) consists of 1-cells \(l\;{:}\;A → B\)
+and \(r\;{:}\;B → A\) with 2-cells \(η\;{:}\;1_{A} ⇒ r ∘ l\) and
+\(ε\;{:}\;l ∘ r ⇒ 1_{B}\) that satisfy the \emph{triangle identities}
+\((εl) · (lη) = 1_{l}\) and \((rε) · (ηr) = 1_{r}\).}
+
+\figVIIItwentysixTriangles
+
+In \(\mathbf{CAT}\) these are the usual notions
+(\xref{it-V-3.5}{Book V, Definition 3.5} and
+\xref{it-V-5.4}{Theorem 5.4}).
+
+\head{Mates: moving a 2-cell across two adjunctions}
+
+\nexttarget{it-\bookid-26.5}\statement{Theorem 26.5}{Mates}{Johnson and Yau, ch. 6}{Let \(l ⊣ r\) and \(l^{\prime} ⊣ r^{\prime}\) be adjunctions, with
+\(l\;{:}\;A → B\) and \(l^{\prime}\;{:}\;A^{\prime} → B^{\prime}\), and
+let \(a\;{:}\;A → A^{\prime}\) and \(b\;{:}\;B → B^{\prime}\) be
+1-cells. There is a bijection between 2-cells
+\(λ\;{:}\;l^{\prime} ∘ a ⇒ b ∘ l\) and 2-cells
+\(ρ\;{:}\;a ∘ r ⇒ r^{\prime} ∘ b\), given by
+
+\display{\rho = (r'b\varepsilon)\cdot(r'\lambda r)\cdot(\eta' a r), \qquad \lambda = (\varepsilon' b l)\cdot(l'\rho l)\cdot(l' a \eta).}}
+
+\figVIIItwentysixMates
+
+The two are called \emph{mates}.
+
+\figVIIItwentysixWires
+
+If \(λ\) is invertible, \(ρ\) need not be. When it is, one says that the
+square satisfies the \emph{Beck--Chevalley condition}.
+
+\head{Proof, step by step: the mate correspondence (Theorem 26.5)}
+
+Write \(Φ(λ)\) for the first formula and \(Ψ(ρ)\) for the second. In the
+language of wires, the proof is one picture: a wire that goes down, up
+and down again can be pulled straight.
+
+\figVIIItwentysixSnake
+
+\begin{steps}
+\step{The formulas make sense.}{\(η^{\prime}\) introduces \(r^{\prime}l^{\prime}\), \(λ\) replaces
+\(l^{\prime}a\) by \(bl\), and \(ε\) removes \(lr\).}{\(Φ(λ)\) is the composite
+\(a ∘ r ⇒ r^{\prime}l^{\prime}ar ⇒ r^{\prime}blr ⇒ r^{\prime}b\).}
+\step{Write out \(Ψ(Φ(λ))\).}{Whiskering is a functor, so it can be applied to each factor of
+\(Φ(λ)\).}{It is
+
+\display{(\varepsilon' b l)\cdot(l'r'b\varepsilon l)\cdot(l'r'\lambda r l)\cdot(l'\eta' a r l)\cdot(l'a\eta).}}
+\step{Move \(ε^{\prime}\) to the right.}{In each case \(ε^{\prime}\) and the other 2-cell act on different parts
+of the string, so \xref{it-VIII-26.2}{Proposition 26.2} applies.}{By interchange,
+\((\varepsilon' bl)\cdot(l'r'b\varepsilon l)=(b\varepsilon l)\cdot(\varepsilon' blrl)\),
+and then
+\((\varepsilon' blrl)\cdot(l'r'\lambda rl)=(\lambda rl)\cdot(\varepsilon' l'arl)\).}
+\step{Cancel \(l^{\prime}\).}{This is the triangle identity for \(l^{\prime} ⊣ r^{\prime}\), whiskered
+with \(arl\).}{We have \((ε^{\prime}l^{\prime}arl) · (l^{\prime}η^{\prime}arl) = 1\).}
+\step{What is left.}{\(λ\) acts on the left part of the string and \(η\) on the right part.}{It is \((bεl) · (λrl) · (l^{\prime}aη)\), and by interchange
+\((λrl) · (l^{\prime}aη) = (blη) · λ\).}
+\step{Cancel \(l\).}{Triangle identity for \(l ⊣ r\), whiskered with \(b\). So
+\(Ψ(Φ(λ)) = λ\).}{What remains is \((bεl) · (blη) · λ = λ\).}
+\step{The other composite.}{In \(𝒦^{\mathrm{op}}\) left and right adjoints change places, and so do
+\(λ\) and \(ρ\). So this is steps 1--6 for \(𝒦^{\mathrm{op}}\).}{\(Φ(Ψ(ρ)) = ρ\) by the same argument, with the other two triangle
+identities. ∎}
+\end{steps}
+
+The equations of \xref{it-VIII-26.4}{Definition 26.4} and
+\xref{it-VIII-26.5}{Theorem 26.5} contain no elements and no objects of
+categories. They hold in every 2-category: in \(\mathbf{CAT}\), in
+\(\mathbf{Topos}\), and in the 2-category of pseudo-functors,
+pseudo-natural transformations and modifications. That is the profit.
+Something proved once by manipulating 2-cells applies everywhere.
+
+\head{Base change}
+
+Let a square of geometric morphisms commute up to an isomorphism,
+\(g ∘ p ≅ f ∘ q\). Then \(q^{*} ∘ f^{*} ≅ p^{*} ∘ g^{*}\). Its mate, for
+the adjunctions \(g^{*} ⊣ g_{*}\) and \(q^{*} ⊣ q_{*}\), is the
+\emph{base change map}
+
+\display{f^{*} \circ g_{*} \;\Rightarrow\; q_{*} \circ p^{*} .}
+
+\drawing{\begin{tikzcd}[ampersand replacement=\&]
+\mathcal{P} \arrow[r, "p"] \arrow[d, "q"'] \& \mathcal{A} \arrow[d, "g"] \\
+\mathcal{B} \arrow[r, "f"'] \& \mathcal{C}
+\end{tikzcd}}{\lab{Two ways from $\mathcal{A}$ to $\mathcal{B}$.} Push forward to $\mathcal{C}$ and pull back, or pull back to $\mathcal{P}$ and push forward. The base change map compares $f^{*}\circ g_{*}$ with $q_{*}\circ p^{*}$.}
+
+\head{Example: a base change map that is not invertible}
+
+Let \(U = ℝ ∖ \{0\}\), with inclusions \(j\;{:}\;U → ℝ\) and
+\(i\;{:}\;\{0\} → ℝ\). Their pullback is the empty space.
+
+\drawing{\begin{tikzcd}[ampersand replacement=\&]
+\varnothing \figVIIcorner \arrow[r, "p"] \arrow[d, "q"'] \& U \arrow[d, "j"] \\
+\{0\} \arrow[r, "i"'] \& \mathbb{R}
+\end{tikzcd}}{\lab{A pullback of spaces.} The point $0$ and its complement have nothing in common, so their pullback is empty.}
+
+\emph{First square.} Sheaves on the point are sets, and
+\(\operatorname{Sh}(∅)\) has one object up to isomorphism. The base
+change map is \(i^{*}\,j_{*}\,F → q_{*}\,p^{*}\,F\), for a sheaf \(F\)
+on \(U\). The right side is a one-element set, since \(q_{*}\) preserves
+the terminal object.
+
+The left side is the stalk at 0 of \(j_{*}F\). Take for \(F\) the
+constant sheaf with two elements 0, 1. For the interval
+\(V = ({−}e, e)\) we have \((j_{*}F)(V) = F(V ∖ \{0\})\), the locally
+constant functions on two intervals. There are 4 of them, and smaller
+intervals give the same 4. So the stalk has 4 elements.
+
+\figVIIItwentysixPunctured
+
+The base change map goes from 4 elements to 1, and it is not invertible.
+The square is a pullback of spaces, but the Beck--Chevalley condition
+fails.
+
+\emph{Second square.} Exchange the roles of \(i\) and \(j\). For a set
+\(S\), now regarded as a sheaf on \(\{0\}\), the base change map is
+\(j^{*}\,i_{*}\,S → p_{*}\,q^{*}\,S\). Here \((i_{*}S)(V) = S\) if
+\(0 ∈ V\), and it has one element otherwise. So \(j^{*}\,i_{*}\,S\) is
+terminal, and so is the right side. The map is invertible.
+
+\emph{The reason.} Let \(j\;{:}\;U → X\) be the inclusion of an open set
+and \(g\;{:}\;E → X\) any map. For \(V ⊆ U\) open,
+\((j^{*}\,g_{*}\,F)(V) = F(g^{-1}(V))\), and the other side gives the
+same set. So base change along open inclusions always holds. Along a
+closed point it needs a hypothesis on \(g\).
+
+\head{Functors up to isomorphism}
+
+\nexttarget{it-\bookid-26.6}\statement{Definition 26.6}{Pseudo-functor}{Johnson and Yau, ch. 4}{Let \(𝒦\) and \(ℒ\) be 2-categories. A \emph{pseudo-functor}
+\(F\;{:}\;𝒦 → ℒ\) consists of an object \(F(A)\) for each object \(A\),
+functors \(F\;{:}\;𝒦(A, B) → ℒ(F(A), F(B))\), and invertible 2-cells
+
+\display{\varphi_{g,f} : F(g)\circ F(f) \Rightarrow F(g\circ f), \qquad \varphi_A : 1_{F(A)} \Rightarrow F(1_A),}
+
+natural in \(g\) and \(f\), such that the following \emph{coherence}
+equations hold:
+
+\nopagebreak
+
+\display{\begin{aligned}
+\varphi_{h,\,g f}\cdot \big(F(h)\,\varphi_{g,f}\big) &= \varphi_{h g,\,f}\cdot\big(\varphi_{h,g}\,F(f)\big), \\
+\varphi_{f,1}\cdot\big(F(f)\,\varphi_A\big) = 1_{F(f)} &= \varphi_{1,f}\cdot\big(\varphi_B\,F(f)\big) \qquad (f : A \to B).
+\end{aligned}}}
+
+\figVIIItwentysixCoherence
+
+If all \(φ\) are identities, \(F\) is \(a\) (strict) \emph{2-functor}.
+If they are not required to be invertible, \(F\) is a \emph{lax}
+functor.
+
+The basic example is \(X ↦ \operatorname{Sh}(X)\), \(f ↦ f^{*}\), from
+\(\mathbf{Top}^{\mathrm{op}}\) to \(\mathbf{CAT}\). Pulling back étale
+spaces twice, and pulling back once along the composite, give isomorphic
+results, not equal ones.
+
+\nexttarget{it-\bookid-26.7}\statement{Definition 26.7}{Pseudo-natural transformation; modification}{}{Let \(F\), \(G\;{:}\;𝒦 → ℒ\) be pseudo-functors. A \emph{pseudo-natural
+transformation} \(t\;{:}\;F ⇒ G\) consists of 1-cells
+\(t_{A}\;{:}\;F(A) → G(A)\) and invertible 2-cells
+\(t_{f}\;{:}\;G(f) ∘ t_{A} ⇒ t_{B} ∘ F(f)\), natural in \(f\), with
+
+\display{t_{gf}\cdot(\varphi^{G}_{g,f}\,t_A) = (t_C\,\varphi^{F}_{g,f})\cdot(t_g\,F(f))\cdot(G(g)\,t_f), \qquad t_{1}\cdot(\varphi^{G}_A\, t_A) = t_A\,\varphi^{F}_A .}}
+
+\figVIIItwentysixPseudonatural
+
+A \emph{modification} \(m\;{:}\;s ⇛ t\) consists of 2-cells
+\(m_{A}\;{:}\;s_{A} ⇒ t_{A}\) with
+\(t_{f} · (G(f)\,m_{A}) = (m_{B}\,F(f)) · s_{f}\) for all \(f\).
+
+A pseudo-natural transformation is an \emph{equivalence} if every
+\(t_{A}\) is an equivalence.
+
+\head{Bicategories, and why the isomorphisms can be suppressed}
+
+In a \emph{bicategory}, composition of 1-cells is associative and unital
+only up to given invertible 2-cells, which satisfy two coherence laws,
+the \emph{pentagon} and the \emph{triangle} (Leinster, ``Basic
+bicategories'').
+
+An example in any topos \(ℰ\) is the bicategory of \emph{spans}. A
+1-cell \(A → B\) is a pair of arrows \(A ← S → B\). Composition is by
+pullback, and pullbacks are associative only up to isomorphism.
+
+\figVIIItwentysixSpan
+
+\nexttarget{it-\bookid-26.8}\statement{Theorem 26.8}{Coherence; Mac Lane and Paré}{}{Every bicategory is equivalent, in the sense suitable for bicategories,
+to a 2-category. For a small category \(𝒞\), every pseudo-functor
+\(𝒞^{\mathrm{op}} → \mathbf{CAT}\) is equivalent to a strict functor.}
+
+We do not prove the first part (Johnson and Yau, ch. 8). The second is
+\xref{ex-VIII-27.14}{exercise 27.14}. The theorem is the reason why
+papers suppress the \(φ\) from the notation.
+
+\head{Pseudo-functors preserve adjunctions}
+
+\nexttarget{it-\bookid-26.9}\statement{Theorem 26.9}{Pseudo-functors preserve adjunctions}{}{Let \(F\;{:}\;𝒦 → ℒ\) be a pseudo-functor and \(l ⊣ r\) an adjunction in
+\(𝒦\), with \(l\;{:}\;A → B\), unit \(η\) and counit \(ε\). Then
+\(F(l) ⊣ F(r)\) in \(ℒ\), with
+
+\display{\bar\eta = \varphi_{r,l}^{-1}\cdot F(\eta)\cdot\varphi_A, \qquad \bar\varepsilon = \varphi_B^{-1}\cdot F(\varepsilon)\cdot \varphi_{l,r}.}
+
+Moreover \(F\) sends equivalences to equivalences.}
+
+\emph{Proof.} We check the first triangle identity. The second is
+similar. The left side is the vertical composite of six 2-cells:
+
+\nopagebreak
+
+\display{(\bar\varepsilon F(l))\cdot(F(l)\bar\eta) = (\varphi_B^{-1}F(l))\cdot(F(\varepsilon)F(l))\cdot(\varphi_{l,r}F(l))\cdot(F(l)\varphi_{r,l})^{-1}\cdot(F(l)F(\eta))\cdot(F(l)\varphi_A).}
+
+\emph{The middle.} The associativity equation for \(h = l\), \(g = r\),
+\(f = l\) gives
+
+\display{(\varphi_{l,r}F(l))\cdot(F(l)\varphi_{r,l})^{-1} = \varphi_{lr,\,l}^{-1}\cdot\varphi_{l,\,rl}.}
+
+\emph{Naturality.} \(φ\) is natural in both variables, so
+
+\display{\varphi_{l,\,rl}\cdot(F(l)F(\eta)) = F(l\eta)\cdot\varphi_{l,1}, \qquad (F(\varepsilon)F(l))\cdot\varphi_{lr,\,l}^{-1} = \varphi_{1,l}^{-1}\cdot F(\varepsilon l).}
+
+\emph{Together.} The composite is
+
+\display{\big(\varphi_{1,l}\cdot(\varphi_B F(l))\big)^{-1}\cdot F\big((\varepsilon l)\cdot(l\eta)\big)\cdot\big(\varphi_{l,1}\cdot(F(l)\varphi_A)\big).}
+
+The outer factors are identities by the unit equations, and the middle
+one is \(F(1_{l}) = 1\). So the composite is 1.
+
+\emph{Equivalences.} If \(f ∘ g ≅ 1\) and \(g ∘ f ≅ 1\), then
+\(F(f) ∘ F(g) ≅ F(f ∘ g) ≅ F(1) ≅ 1\), and the same for the other
+composite. ∎
+
+\head{Classifying toposes represent}
+
+\nexttarget{it-\bookid-26.10}\statement{Theorem 26.10}{Classifying toposes represent}{Johnson and Yau, ch. 8}{This is the Yoneda lemma for pseudo-functors. Let
+\(F\;{:}\;𝒦^{\mathrm{op}} → \mathbf{CAT}\) be a pseudo-functor and \(B\)
+an object of \(𝒦\) such that all categories \(𝒦(A, B)\) have small
+hom-sets.
+
+(This holds for \(\operatorname{Hom}(ℰ, ℬ)\) if \(ℬ\) is a Grothendieck
+topos: \(f^{*}\) and \(g^{*}\) preserve colimits, so a natural
+transformation \(f^{*} → g^{*}\) is determined by its components at a
+set of generators.)
+
+(a) Every object \(u\) of \(F(B)\) gives a pseudo-natural transformation
+\(t^{u}\;{:}\;𝒦({−}, B) ⇒ F\). Its functor \(𝒦(A, B) → F(A)\) sends
+\(f\) to \(F(f)(u)\).
+
+(b) Every pseudo-natural \(t\;{:}\;𝒦({−}, B) ⇒ F\) is isomorphic to
+\(t^{u}\) for \(u = t_{B}(1_{B})\), and modifications \(t^{u} ⇛ t^{v}\)
+correspond to arrows \(u → v\) of \(F(B)\).
+
+(c) Let \(𝒦\) be the 2-category of cocomplete toposes. A classifying
+topos for a kind of structure \(𝕋\) is an object \(ℬ\) with an
+equivalence of pseudo-functors \(\operatorname{Hom}({−}, ℬ) ≃ 𝕋\).}
+
+\figVIIItwentysixRepresent
+
+\emph{Proof.} We leave out the routine coherence checks.
+
+(a) On 2-cells, the functor at \(A\) sends \(α\;{:}\;f ⇒ g\) to the
+component of \(F(α)\) at \(u\). For \(h\;{:}\;A^{\prime} → A\), the
+2-cell of \(t^{u}\) at \(h\) has as components the isomorphisms
+\(F(h)(F(f)(u)) ≅ F(f ∘ h)(u)\) given by \(φ\). The equations of
+\xref{it-VIII-26.7}{Definition 26.7} become the coherence equations of
+\(F\).
+
+(b) Let \(f\;{:}\;A → B\). The 2-cell \(t_{f}\), taken at the object
+\(1_{B}\) of \(𝒦(B, B)\), is an isomorphism
+
+\display{F(f)(u) = F(f)(t_B(1_B)) \;\cong\; t_A(1_B\circ f) = t_A(f).}
+
+These isomorphisms are natural in \(f\), and form a modification
+\(t^{u} ⇛ t\).
+
+Now let \(m\;{:}\;t^{u} ⇛ t^{v}\). The law of a modification, for \(f\)
+and the object \(1_{B}\), expresses \(m_A(f) : F(f)(u) \to F(f)(v)\) by
+\(F(f)\) applied to \(m_{B}(1_{B})\). So \(m\) is determined by
+\(m_B(1_B) : F(1)(u) \to F(1)(v)\), that is, via \(φ\), by an arrow
+\(x\;{:}\;u → v\). Conversely \(x\) gives the modification with
+components \(F(f)(x)\).
+
+(c) \xref{it-VIII-18.4}{Definition 18.4} asks for categories \(𝕋(ℰ)\)
+and functors \(f^{*}\), compatible up to isomorphism with composition.
+Made precise, this is a pseudo-functor \(𝕋\) on \(𝒦^{\mathrm{op}}\) with
+values in \(\mathbf{CAT}\). A 2-cell \(α\;{:}\;f ⇒ g\) acts on
+structures by the components \(f^{*}(M) → g^{*}(M)\) of \(α\).
+
+By (a) and (b), a pseudo-natural
+\(t\;{:}\;\operatorname{Hom}({−}, ℬ) ⇒ 𝕋\) is the same, up to
+isomorphism, as a structure \(U\) in \(𝕋(ℬ)\), with \(t(f) = f^{*}(U)\).
+It is an equivalence if and only if every functor \(f ↦ f^{*}(U)\) is
+one. This is the condition in \xref{it-VIII-18.4}{Definition 18.4}. ∎
+
+\begin{mistakes}
+\mistake{Taking the direction of 2-cells for granted.}{In this Book \(f ⇒ g\) means \(f^{*} → g^{*}\), equivalently
+\(g_{*} → f_{*}\). With the other convention, all statements about
+2-cells are reversed.}
+\mistake{Calling a square ``commutative'' without saying which isomorphism fills
+it.}{The 2-cell is part of the data, and the mate depends on it.}
+\mistake{Expecting the mate of an invertible 2-cell to be invertible.}{This is the Beck--Chevalley condition, an extra property (see the
+Example).}
+\mistake{Describing a pseudo-functor by ``\(F(g ∘ f) ≅ F(g) ∘ F(f)\)''.}{The isomorphisms must be given and must satisfy the coherence equations
+(\xref{ex-VIII-26.15}{exercise 26.15} shows that they carry
+information).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VIII-27}{Section 27} organises pseudo-functors
+\(𝒞^{\mathrm{op}} → \mathbf{CAT}\) as fibrations, and uses the
+Beck--Chevalley condition to define coproducts indexed by the objects of
+a topos. \xref{sec-VIII-28}{Section 28} studies pseudo-functors that
+satisfy a sheaf condition.
+
+In the literature, base change theorems for toposes are a chapter of
+their own. For a pullback square of toposes the base change map is an
+isomorphism if \(g\) is \emph{tidy}, and only a monic in general if
+\(g\) is \emph{proper}. It is also an isomorphism if \(f\) is
+\emph{locally connected}, a notion that includes open inclusions
+(\emph{Sketches of an Elephant}, C3.2–C3.4; I. Moerdijk and J.
+Vermeulen, \emph{Proper Maps of Toposes}, 2000).
+
+F. Loregian and E. Riehl, ``Categorical notions of fibration'' (2020),
+define fibrations inside any 2-category.
+
+\takeaway{Toposes, geometric morphisms and natural transformations
+\(f^{*} → g^{*}\) form a 2-category. Adjunctions, equivalences and mates
+make sense in every 2-category, and pseudo-functors preserve them. A
+classifying topos is an object that represents a pseudo-functor.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-26.2}{26.2},
+\xref{ex-\bookid-26.3}{26.3}, \xref{ex-\bookid-26.7}{26.7},
+\xref{ex-\bookid-26.9}{26.9}, \xref{ex-\bookid-26.12}{26.12}.
+
+\exercise{26.1}{}{}{In \(\mathbf{Cat}\), write down the components of \(hα\), \(γf\) and
+\(γ \ast α\) for \(α\;{:}\;f ⇒ g\) and \(γ\;{:}\;h ⇒ k\), and explain
+why the interchange law holds.}
+\exercise{26.2}{}{}{Let \(α\;{:}\;f ⇒ g\) be a 2-cell between geometric morphisms \(ℱ → ℰ\),
+and let \(k\;{:}\;\mathbf{Set} → ℱ\) be a point. Describe the 2-cell
+\(αk\) between points of \(ℰ\). For \(ℱ = \operatorname{Sh}(X)\) and
+\(k\) the point given by \(x ∈ X\), say what it is in terms of stalks.}
+\exercise{26.3}{}{}{Ordered sets, order-preserving maps and the relation \(f ≤ g\) (that is,
+\(f(x) ≤ g(x)\) for all \(x\)) form a 2-category. What are its
+adjunctions? Show that every equivalence in it is an isomorphism.}
+\exercise{26.4}{}{}{Let \(F\;{:}\;𝒞^{\mathrm{op}} → \mathbf{CAT}\) be a pseudo-functor on an
+ordinary category such that every \(F(C)\) is a small discrete category
+(a set of objects with only identity arrows). Show that \(F\) is a
+presheaf.}
+\exercise{26.5}{}{}{Show that a composite of equivalences is an equivalence, and that a
+1-cell isomorphic to an equivalence is an equivalence.}
+\exercise{26.6}{}{}{Let \(l ⊣ r\) with \(l\;{:}\;A → B\), and \(m ⊣ s\) with
+\(m\;{:}\;B → C\), in a 2-category. Show that \(m ∘ l ⊣ r ∘ s\). Give
+the unit and the counit.}
+\exercise{26.7}{}{}{Let \(Σ = \{0, 1\}\) be the Sierpiński space with open sets \(∅\),
+\(\{1\}\), \(Σ\). Determine the category
+\(\operatorname{Hom}(\mathbf{Set}, \operatorname{Sh}(Σ))\) of points.}
+\exercise{26.8}{}{}{A span \(A ← S → B\) of finite sets gives the matrix with entry, at
+\((b, a)\), the number of elements of \(S\) over \(a\) and \(b\). Show
+that the composite of spans corresponds to the product of matrices, and
+that isomorphism classes of spans correspond to matrices.}
+\exercise{26.9}{◆}{}{Let \(l ⊣ r\) and \(l^{\prime} ⊣ r\) in a 2-category, with the same
+\(r\;{:}\;B → A\). Show that \(l ≅ l^{\prime}\).}
+\exercise{26.10}{◆}{}{Let \(f\;{:}\;A → B\) be an equivalence, with \(g\;{:}\;B → A\) and
+invertible 2-cells \(η\;{:}\;1 ⇒ g ∘ f\) and \(ζ\;{:}\;f ∘ g ⇒ 1\). Show
+that there is an invertible \(ε\;{:}\;f ∘ g ⇒ 1\) such that \(η\) and
+\(ε\) form an adjunction \(f ⊣ g\).}
+\exercise{26.11}{◆}{}{Show that a geometric morphism \(f\) is an equivalence in
+\(\mathbf{Topos}\) if and only if \(f^{*}\) is an equivalence of
+categories.}
+\exercise{26.12}{◆}{}{Let \(f\;{:}\;ℱ → ℰ\) and \(g\;{:}\;ℰ → ℱ\) be geometric morphisms. Show
+that \(f ⊣ g\) in \(\mathbf{Topos}\) if and only if \(g^{*} ⊣ f^{*}\) as
+functors, and that then \(f^{*} ≅ g_{*}\). Give an example with
+\(ℱ = \mathbf{Set}\) and \(ℰ = \operatorname{Sh}(Σ)\), \(Σ\) as in
+\xref{ex-VIII-26.7}{exercise 26.7}.}
+\exercise{26.13}{◆}{}{Let \(G\) and \(H\) be groups, regarded as categories with one object.
+Use \xref{ex-VIII-15.15}{exercises 15.15} and
+\xref{ex-VIII-18.15}{18.15} to show that the functor category \([G, H]\)
+is equivalent to \(\mathrm{Hom}(BG, BH)\).}
+\exercise{26.14}{★}{}{Let \(l\;{:}\;A → B\) be a 1-cell of a 2-category \(𝒦\). Suppose that
+for every object \(X\) the functor \(l ∘ {−}\;{:}\;𝒦(X, A) → 𝒦(X, B)\)
+has a right adjoint \(R_{X}\), and that for every
+\(k\;{:}\;X^{\prime} → X\) and \(v\;{:}\;X → B\) the canonical 2-cell
+\(R_{X}(v) ∘ k ⇒ R_{X^{\prime}}(v ∘ k)\), the transpose of the counit
+whiskered with \(k\), is invertible. Show that \(l\) has a right adjoint
+in \(𝒦\).}
+\exercise{26.15}{★}{}{Let \(A\) be an abelian group, written additively, and let \(𝒜\) be the
+2-category with one object, one 1-cell, and the elements of \(A\) as
+2-cells, with both compositions given by addition. Let \(G\) be a group,
+regarded as a category with one object.
+
+(a) Show that a pseudo-functor \(G → 𝒜\) is the same as a function
+\(c\;{:}\;G × G → A\) with \(c(h, gf) + c(g, f) = c(hg, f) + c(h, g)\).
+
+(b) When are two of them equivalent?
+
+(c) For \(G = A = ℤ/2\), find one that is not equivalent to a strict
+2-functor. Why does this not contradict
+\xref{it-VIII-26.8}{Theorem 26.8}?}
+
+\hinthead
+
+\hint{26.9}{Write down a 2-cell \(l ⇒ l^{\prime}\) made from a unit and a counit,
+and one in the other direction.}
+\hint{26.10}{The first triangle identity may fail for \(ζ\) by an invertible 2-cell.
+Correct \(ζ\) by it.}
+\hint{26.11}{A right adjoint of an equivalence is a quasi-inverse, and it is also a
+left adjoint.}
+\hint{26.12}{Read off the unit and the counit of \(f ⊣ g\) as natural transformations
+between inverse images. For the example, find a point of \(Σ\) whose
+stalk functor is \(Γ\).}
+\hint{26.13}{An arrow \(φ ⇒ ψ\) in \([G, H]\) is an element \(t\) of \(H\). Compare
+its equation with that of \xref{ex-VIII-15.15}{exercise 15.15}.}
+\hint{26.14}{Put \(r = R_{B}(1_{B})\). First show that \(r ∘ −\) is right adjoint to
+\(l ∘ −\).}
+\hint{26.15}{Which of the data of \xref{it-VIII-26.6}{Definition 26.6} are left? For
+(c), a function \(t\) with \(c(g, f) = t(gf) − t(g) − t(f)\) has to be
+excluded.}

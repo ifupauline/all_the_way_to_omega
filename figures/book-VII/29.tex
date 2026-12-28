@@ -1,0 +1,39 @@
+% Section VII.29
+\newcommand{\figVIItwentynineTravel}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob,rounded corners=8pt] (-2.2,-1.2) rectangle (2.2,1.2); \draw[blob,rounded corners=8pt] (5.6,-1.2) rectangle (10,1.2);
+\node[above] at (0,1.25) {the topos $\mathcal{E}$}; \node[above] at (7.8,1.25) {the topos $\mathcal{F}$};
+\node at (0,.6) {${\approx}\ \ \ \wedge\ \ \ \top\ \ \ \vee\ \ \ \exists\ \ \ \bot$}; \node at (7.8,.6) {${\approx}\ \ \ \wedge\ \ \ \top\ \ \ \vee\ \ \ \exists\ \ \ \bot$};
+\node at (0,-.6) {$\supset\quad {\sim}\quad \forall$}; \node at (7.8,-.6) {$\supset\quad {\sim}\quad \forall$};
+\draw[go] (2.35,.6) -- node[above,text=black] {$f^*$} (5.45,.6);
+\draw[gr,line width=.7pt,dashed] (2.35,-.6) -- (3.55,-.6); \draw[gr,line width=1pt] (3.65,-.85) -- (3.65,-.35);
+\node[font=\small,gr] at (4.5,-.6) {may fail};
+\end{tikzpicture}}{\lab{What travels along $f^*$.} The operations in the upper row are the same before and after applying $f^*$. Those in the lower row can change: a negation computed in $\mathcal{E}$ and then moved need not be the negation computed in $\mathcal{F}$.}}
+
+\newcommand{\figVIItwentynineDictionary}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,bx/.style={draw=gr!60,fill=bg,rounded corners=5pt,line width=.6pt,align=center,minimum height=1.45cm,minimum width=3.3cm}]
+\node[bx] (a) at (0,0) {geometric morphism\\$\mathcal{E} \to \mathrm{Sh}(\mathcal{C},\mathrm{Cov})$}; \node[bx] (b) at (4.7,0) {continuous functor\\$\mathcal{C} \to \mathcal{E}$}; \node[bx] (c) at (9.4,0) {model of $T_{\mathcal{C}}$\\in $\mathcal{E}$};
+\draw[<->,ac,line width=.8pt] (a) -- (b); \draw[<->,ac,line width=.8pt] (b) -- (c);
+\node[font=\small,gr] at (0,-1.1) {geometry}; \node[font=\small,gr] at (4.7,-1.1) {categories}; \node[font=\small,gr] at (9.4,-1.1) {logic};
+\end{tikzpicture}}{\lab{One thing with three names.} The first step is the reduction theorem (Theorem 28.7), the second is Theorem 29.2. For $\mathcal{E} = \mathbf{Set}$ the first box says ``point''.}}
+
+\newcommand{\figVIItwentynineGeneric}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[draw=gr!60,fill=bg,rounded corners=6pt,line width=.6pt,align=center,minimum height=1.5cm,minimum width=3cm] (t) at (7,0) {$\mathbf{Set}[T]$\\{\small with the model} $\mathfrak{A}_T$};
+\node (e) at (0,1.3) {$\mathcal{E}$}; \node (f) at (0,0) {$\mathcal{F}$}; \node (s) at (0,-1.3) {$\mathbf{Set}$};
+\draw[go] (e) -- node[above,text=black,pos=.42,inner sep=2pt] {$f$} (t.165); \draw[go] (f) -- node[above,text=black,pos=.42,inner sep=2pt] {$g$} (t.180); \draw[go] (s) -- node[above,text=black,pos=.42,inner sep=2pt] {$p$} (t.195);
+\node[left] at (-.6,1.3) {the model $f^*\mathfrak{A}_T$ in}; \node[left] at (-.6,0) {the model $g^*\mathfrak{A}_T$ in}; \node[left] at (-.6,-1.3) {an ordinary model $p^*\mathfrak{A}_T$ in};
+\end{tikzpicture}}{\lab{All models come from one.} Every arrow into $\mathbf{Set}[T]$ pulls the generic model back to a model of $T$, and every model of $T$ in a Grothendieck topos is obtained in this way.}}
+
+\newcommand{\figVIItwentynineDetour}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (a) at (0,1.8) {$\mathfrak{A} \models T$}; \node (b) at (0,0) {$f^*\mathfrak{A} \models T$}; \node (c) at (6,0) {$f^*\mathfrak{A} \models \theta$}; \node (d) at (6,1.8) {$\mathfrak{A} \models \theta$};
+\draw[act] (a) -- node[left,text=black] {(B)} (b); \draw[act] (b) -- node[below,text=black] {classical proof} (c); \draw[act] (c) -- node[right,text=black] {(C)} (d); \draw[go,dashed] (a) -- (d);
+\node[left] at (-1.7,1.8) {in $\mathcal{E}$}; \node[left] at (-1.7,0) {in $\mathrm{Sh}(B)$};
+\end{tikzpicture}}{\lab{The detour through a Boolean topos.} We want the dashed arrow. We go down to $\mathrm{Sh}(B)$, where classical logic holds, and come back up. Both vertical arrows need geometric sequents.}}
+
+\newcommand{\figVIItwentynineLocal}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,op/.style={circle,draw=bl,fill=white,line width=.7pt,inner sep=1.2pt}]
+\draw[gr!80,line width=.7pt] (0,0) -- (8,0); \draw[gr!60,dashed,line width=.6pt] (0,1.3) -- (8,1.3); \node[left] at (-.1,0) {$0$}; \node[left] at (-.1,1.3) {$1$};
+\draw[ac,line width=1.4pt,domain=0:8,samples=80] plot (\x,{.65+1.15*sin(\x*45-60)}); \node[right,text=black] at (8.05,-.3) {$s$};
+\foreach \x in {.569,6.098} \node[pt] at (\x,0) {}; \foreach \x in {2.098,4.569} \node[pt] at (\x,1.3) {};
+\foreach \x/\y in {.569/0,6.098/0} \draw[gr!60,densely dotted,line width=.6pt] (\x,\y) -- (\x,-1.05); \foreach \x/\y in {2.098/1.3,4.569/1.3} \draw[gr!60,densely dotted,line width=.6pt] (\x,\y) -- (\x,-1.65);
+\draw[bl,line width=1.7pt] (0,-1.05) -- (8,-1.05); \draw[bl,line width=1.7pt] (0,-1.65) -- (8,-1.65);
+\foreach \x in {0,.569,6.098,8} \node[op] at (\x,-1.05) {}; \foreach \x in {0,2.098,4.569,8} \node[op] at (\x,-1.65) {};
+\node[left] at (-.1,-1.05) {$V_1$}; \node[left] at (-.1,-1.65) {$V_2$}; \node[right] at (8.1,-1.05) {$1/s$ exists}; \node[right] at (8.1,-1.65) {$1/(1-s)$ exists};
+\end{tikzpicture}}{\lab{Locally, $s$ or $1-s$ has an inverse.} $V_1$ leaves out the points where $s = 0$, $V_2$ the points where $s = 1$. No point is left out twice, so they cover $V$. On all of $V$ neither inverse exists.}}

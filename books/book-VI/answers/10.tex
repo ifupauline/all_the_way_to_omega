@@ -1,0 +1,162 @@
+\answerhead{sec-\bookid-10}{10}{Kripke semantics}
+
+\answer{10.1}{}{At \(k_{1}\), a maximal node: \(p\), \(¬¬p\), \(p ∨ ¬p\), \(¬p ∨ ¬¬p\)
+and \(¬¬p → p\) are forced, and \(¬p\) is not. At \(k_{0}\): \(¬¬p\) and
+\(¬p ∨ ¬¬p\) are forced; \(p\), \(¬p\), \(p ∨ ¬p\) and \(¬¬p → p\) are
+not. (\(k_{0} ⊩ ¬¬p\) because \(k_{1}\) lies above every node;
+\(k_{0} ⊮ ¬¬p → p\) because \(k_{0}\) itself forces \(¬¬p\) but not
+\(p\).)}
+\answer{10.2}{}{Use Model B with \(p\) at \(k_{1}\) and \(q\) at \(k_{2}\). No node
+forces both \(p\) and \(q\), so \(k_{0} ⊩ ¬(p ∧ q)\). But \(k_{0} ⊮ ¬p\)
+(\(k_{1}\) forces \(p\)) and \(k_{0} ⊮ ¬q\) (\(k_{2}\) forces \(q\)), so
+\(k_{0} ⊮ ¬p ∨ ¬q\). Hence \(k_{0}\) does not force the implication, and
+by \xref{it-VI-10.7}{Theorem 10.7} it is not derivable. ∎}
+\answer{10.3}{}{Take three nodes, \(k_{1}\) and \(k_{2}\) above \(k_{0}\) and not
+comparable, with \(p\) forced at \(k_{1}\) only. \(k_{0} ⊮ ¬p\) because
+\(k_{1}\) forces \(p\). \(k_{0} ⊮ ¬¬p\) because \(k_{2} ≥ k_{0}\) has no
+node above it forcing \(p\) (\xref{it-VI-10.4}{Proposition 10.4} (b)).
+So \(k_{0} ⊮ ¬p ∨ ¬¬p\). ∎}
+\answer{10.4}{}{Induction on \(φ\). For atoms it is the definition of \(v\); \(⊥\) is
+neither forced nor true; \(∧\) and \(∨\) follow from the induction
+hypothesis. For \(φ → ψ\): the only \(l ≥ k\) is \(k\), so \(k ⊩ φ → ψ\)
+iff (\(k ⊩ φ\) implies \(k ⊩ ψ\)) iff (\(v\) makes \(φ\) true implies
+\(v\) makes \(ψ\) true) iff \(v\) makes \(φ → ψ\) true. Now \(v\) makes
+\(φ ∨ ¬φ\) true for every \(φ\), so \(k ⊩ φ ∨ ¬φ\). ∎}
+\answer{10.5}{}{If every node forces \(φ\), so does \(k_{0}\). Conversely, if
+\(k_{0} ⊩ φ\), then every node \(l\) satisfies \(k_{0} ≤ l\), so
+\(l ⊩ φ\) by persistence (\xref{it-VI-10.3}{Lemma 10.3}). ∎}
+\answer{10.6}{}{\(k_{0} ⊮ p → q\), because \(k_{1} ≥ k_{0}\) forces \(p\) but not \(q\).
+\(k_{0} ⊩ q → p\), because the only node forcing \(q\) is \(k_{2}\), and
+it forces \(p\). \(k_{0} ⊮ ¬q\), because \(k_{2}\) forces \(q\).
+\(k_{0} ⊩ ¬¬q\), because every node has \(k_{2}\) above it. Note that
+\(k_{0} ⊩ (p → q) ∨ (q → p)\), as \xref{ex-VI-10.11}{exercise 10.11}
+predicts for a chain.}
+\answer{10.7}{}{Take two nodes \(k_{0} ≤ k_{1}\): \(k_{0}\) has domain \(\{0\}\) and
+forces nothing; \(k_{1}\) has domain \(\{0, 1\}\) and forces \(P(1)\).
+Note that \(k_{1} ⊩ ∃x\,P(x)\), with witness 1, and that \(P(0)\) is
+forced at no node.
+
+\emph{The witness formula.} The only element of \(D(k_{0})\) is 0, so
+\(k_{0}\) would have to force \(∃x\,P(x) → P(0)\). But \(k_{1} ≥ k_{0}\)
+forces \(∃x\,P(x)\) and not \(P(0)\).
+
+\emph{The second formula.} Every node above \(k_{0}\) has \(k_{1}\)
+above it, so \(k_{0} ⊩ ¬¬∃x\,P(x)\) by
+\xref{it-VI-10.4}{Proposition 10.4} (b). But \(k_{0} ⊩ ∃x\,¬¬P(x)\)
+would need \(k_{0} ⊩ ¬¬P(0)\), and no node forces \(P(0)\).
+
+So \(k_{0}\) forces neither formula, and by
+\xref{it-VI-10.7}{Theorem 10.7} neither is derivable. The first is
+classically derivable by \xref{it-VI-7.7}{Theorem 7.7}. The second is
+classically valid: \(¬¬∃x\,P(x)\) gives \(∃x\,P(x)\), and a witness
+\(a\) of \(P(a)\) also satisfies \(¬¬P(a)\). ∎
+
+In words: at \(k_{0}\) we know that a \(P\) will turn up, but the object
+that will be \(P\) does not exist yet, so no present object can be
+named.}
+\answer{10.8}{}{Suppose \(k ⊩ ¬φ\) and some \(l ≥ k\) forces \(¬¬φ\). By
+\xref{it-VI-10.4}{Proposition 10.4} (b), some \(m ≥ l\) forces \(φ\);
+but \(m ≥ k\), against \(k ⊩ ¬φ\) (\xref{it-VI-10.4}{Proposition 10.4}
+(a)). So no \(l ≥ k\) forces \(¬¬φ\), and \(k ⊩ ¬¬¬φ\). Conversely,
+suppose \(k ⊩ ¬¬¬φ\) and some \(l ≥ k\) forces \(φ\). By persistence
+every node above \(l\) forces \(φ\), so \(l ⊩ ¬¬φ\) by
+\xref{it-VI-10.4}{Proposition 10.4} (b), against \(k ⊩ ¬¬¬φ\). So no
+\(l ≥ k\) forces \(φ\), and \(k ⊩ ¬φ\). ∎}
+\answer{10.9}{}{If \(⊢_{i} p ∨ ¬p\), then by \xref{it-VI-10.13}{Theorem 10.13},
+\(⊢_{i} p\) or \(⊢_{i} ¬p\), so \(⊢ p\) or \(⊢ ¬p\) classically, and by
+soundness (\xref{sec-VI-4}{section 4}) \(p\) or \(¬p\) would be a
+tautology. Neither is: \(p\) is false when \(p\) is false, and \(¬p\) is
+false when \(p\) is true. In the same way, \(⊢_{i} ¬p ∨ ¬¬p\) would give
+\(⊢_{i} ¬p\) or \(⊢_{i} ¬¬p\), and \(¬¬p\) is false when \(p\) is false.
+∎}
+\answer{10.10}{Model A will not do, since there \(k_{0}\) forces \(¬¬p\) but not \(p\).
+To make \(¬¬p → p\) hold at \(k_{0}\), no node may force \(¬¬p\) without
+forcing \(p\); a second branch on which \(p\) never appears does this,
+while the first branch still blocks \(¬p\).}{Take \(k_{1}\) and \(k_{2}\) above \(k_{0}\), not comparable, with \(p\)
+forced at \(k_{1}\) only. Which nodes force \(¬¬p\)? \(k_{1}\) does;
+\(k_{2}\) does not (nothing above it forces \(p\)); \(k_{0}\) does not,
+because \(k_{2}\) lies above it. So the only node forcing \(¬¬p\) is
+\(k_{1}\), which forces \(p\), and therefore \(k_{0} ⊩ ¬¬p → p\). But
+\(k_{0} ⊮ p\), and \(k_{0} ⊮ ¬p\) because of \(k_{1}\); so
+\(k_{0} ⊮ p ∨ ¬p\), and \(k_{0}\) does not force the implication.
+
+The converse \((p ∨ ¬p) → (¬¬p → p)\) is derivable: the derivation in
+the proof of \xref{it-VI-9.8}{Proposition 9.8} derives \(¬¬p → p\) from
+\(p ∨ ¬p\), and \({→}\mathrm{I}\) finishes. ∎}
+\answer{10.11}{In Model B the formula fails because the two witnesses lie on different
+branches; on a chain there are no different branches.}{Let \(k\) be a node and suppose \(k ⊮ φ → ψ\) and \(k ⊮ ψ → φ\). Then
+there is \(l ≥ k\) with \(l ⊩ φ\) and \(l ⊮ ψ\), and \(m ≥ k\) with
+\(m ⊩ ψ\) and \(m ⊮ φ\). In a chain, \(l ≤ m\) or \(m ≤ l\). If
+\(l ≤ m\), persistence gives \(m ⊩ φ\), a contradiction; if \(m ≤ l\),
+it gives \(l ⊩ ψ\), again a contradiction. So \(k\) forces one of the
+two implications, and hence the disjunction. ∎}
+\answer{10.12}{Rewrite ``\(k_{0}\) forces \(φ ↔ ψ\)'' as ``\(φ\) and \(ψ\) are forced
+at the same nodes above \(k_{0}\)''; then everything is about counting
+up-sets.}{(a) Take \(k_{0} ≤ k_{1}\), with \(p_{1}\) forced nowhere, \(p_{2}\)
+forced at \(k_{1}\) only, and \(p_{3}\) forced at both nodes. In
+general, \(k_{0} ⊩ φ ↔ ψ\) iff \(φ\) and \(ψ\) are forced at exactly the
+same nodes (all nodes lie above \(k_{0}\)). The three atoms are forced
+at three different sets of nodes (\(∅\), \(\{k_{1}\}\) and
+\(\{k_{0}, k_{1}\}\)), so \(k_{0}\) forces none of the three
+equivalences, and not their disjunction. Classically the formula is a
+tautology: two of three truth values agree.
+
+(b) The set of nodes forcing a formula is an up-set
+(\xref{it-VI-10.3}{Lemma 10.3}), and the two-node chain has only three
+up-sets: \(∅\), \(\{k_{1}\}\) and \(\{k_{0}, k_{1}\}\). By the
+pigeonhole principle, two of \(φ_{1}\), \(\ldots\), \(φ_{4}\), say
+\(φ_{i}\) and \(φ_{j}\), are forced at the same nodes. Then
+\(k_{0} ⊩ φ_{i} ↔ φ_{j}\), and so \(k_{0}\) forces the disjunction. ∎}
+\answer{10.13}{Classically, the proof splits on \(r ∨ ¬r\). Make \(r\) undecided at the
+bottom, and let the element for which \(P\) fails appear only when \(r\)
+becomes true.}{Two nodes \(k_{0} ≤ k_{1}\): \(k_{0}\) has domain \(\{0\}\) and forces
+\(P(0)\); \(k_{1}\) has domain \(\{0, 1\}\) and forces \(P(0)\) and
+\(r\). This is a Kripke model.
+
+\emph{Antecedent:} we check, for every node \(l ≥ k_{0}\) and every
+\(a ∈ D(l)\), that \(l ⊩ r ∨ P(a)\). At \(k_{0}\), \(a = 0\): \(P(0)\).
+At \(k_{1}\), \(a = 0\): \(P(0)\); \(a = 1\): \(r\). So
+\(k_{0} ⊩ ∀x\,(r ∨ P(x))\).
+
+\emph{Consequent:} \(k_{0} ⊮ r\), and \(k_{0} ⊮ ∀x\,P(x)\), because
+\(k_{1} ⊮ P(1)\). So \(k_{0} ⊮ r ∨ ∀x\,P(x)\), and the implication fails
+at \(k_{0}\). Classically it is valid: if \(r\) is false, every \(x\)
+satisfies \(P(x)\). ∎}
+\answer{10.14}{Each fixed element becomes \(P\) eventually, but at every stage the
+newest element is not yet \(P\), so ``all are \(P\)'' is never reached.}{The domains grow and the forced facts persist (if \(j < n\), then
+\(j < m\) for \(m ≥ n\)), so this is a Kripke model.
+
+\emph{\(∀x\,¬¬P(x)\):} let \(k_{i} ≥ k_{0}\) and \(a ∈ D(k_{i})\). For
+every \(k_{j} ≥ k_{i}\), the node \(k_{m}\) with
+\(m = \operatorname{max}(j, a + 1)\) lies above \(k_{j}\) and forces
+\(P(a)\), since \(a < m\). So \(k_{i} ⊩ ¬¬P(a)\) by
+\xref{it-VI-10.4}{Proposition 10.4} (b), and \(k_{0} ⊩ ∀x\,¬¬P(x)\).
+
+\emph{\(¬¬∀x\,P(x)\):} \(k_{j} ⊩ ∀x\,P(x)\) would need \(k_{j} ⊩ P(j)\),
+as \(j ∈ D(k_{j})\); but \(j < j\) is false. So no node forces
+\(∀x\,P(x)\), and \(k_{0} ⊮ ¬¬∀x\,P(x)\).
+
+\emph{\(¬¬∀x\,(P(x) ∨ ¬P(x))\):} at \(k_{j}\), the element \(j\) has
+\(k_{j} ⊮ P(j)\), and \(k_{j} ⊮ ¬P(j)\) because \(k_{j+1}\) forces
+\(P(j)\). So no node \(k_{j}\) forces \(∀x\,(P(x) ∨ ¬P(x))\), and
+\(k_{0}\) does not force its double negation.
+
+The formula \(∀x\,(P(x) ∨ ¬P(x))\) is classically derivable, but by
+\xref{it-VI-10.7}{Theorem 10.7} its double negation is not
+intuitionistically derivable: Glivenko's theorem fails for predicate
+logic. ∎}
+\answer{10.15}{\(¬¬φ\) asks for \(φ\) ``eventually'', and the places where forcing is
+classical are the maximal nodes; finiteness guarantees that every node
+can reach one.}{Let \(k\) be a node and \(l ≥ k\). The set \({↑}l\) is finite and
+non-empty, so it has a maximal element \(m\), and \(m\) is maximal in
+the whole poset: any node above \(m\) is above \(l\), so it is in
+\({↑}l\). By \xref{ex-VI-10.4}{exercise 10.4}, \(m\) forces exactly the
+formulas made true by a valuation; \(φ\) is a tautology, so \(m ⊩ φ\).
+So every \(l ≥ k\) has \(m ≥ l\) with \(m ⊩ φ\), and \(k ⊩ ¬¬φ\) by
+\xref{it-VI-10.4}{Proposition 10.4} (b). ∎
+
+Now, if \(φ\) is a tautology and \(⊬_{i} ¬¬φ\), the finite model
+property would give a finite model with a node not forcing \(¬¬φ\),
+which is impossible; so \(⊢_{i} ¬¬φ\), and since \(⊢ φ\) means that
+\(φ\) is a tautology (\xref{sec-VI-4}{section 4}), this is Glivenko's
+theorem.}

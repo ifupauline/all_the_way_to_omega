@@ -1,0 +1,57 @@
+% Section VI.10
+\newcommand{\figVItenModels}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[pt,label=left:$k_0$] (a) at (0,0) {}; \node[hot,label=left:$k_1$] (b) at (0,1.4) {};
+\draw[act,shorten <=2pt,shorten >=2pt] (a) -- (b);
+\node[right] at (.25,1.4) {$p$ is known}; \node[right,align=left] at (.25,0) {nothing yet: not $p$, not $\neg p$,\\but already $\neg\neg p$};
+\node at (1.6,-1.05) {Model A};
+\draw[thinline] (5.75,-.8) -- (5.75,1.9);
+\begin{scope}[shift={(9,0)}]
+\node[pt,label=below:$k_0$] (a) at (0,0) {}; \node[hot,label=left:$k_1$] (b) at (-1.2,1.4) {}; \node[hot,fill=bl,label=right:$k_2$] (c) at (1.2,1.4) {};
+\draw[act,shorten <=2pt,shorten >=2pt] (a) -- (b); \draw[act,shorten <=2pt,shorten >=2pt] (a) -- (c);
+\node[above] at (-1.2,1.5) {$p$, not $q$}; \node[above] at (1.2,1.5) {$q$, not $p$};
+\node[right,align=left] at (.55,.25) {neither $p\to q$\\nor $q\to p$}; \node at (0,-1.05) {Model B};
+\end{scope}
+\end{tikzpicture}}{\lab{Two small models.} An arrow leads to a possible later state. In Model A the only future learns $p$; in Model B there are two futures, and they learn different things.}}
+
+\newcommand{\figVItenFuture}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[bg] (0,-.35) -- (-2.15,2.5) -- (2.15,2.5) -- cycle; \draw[gr!60,line width=.6pt] (-2.15,2.5) -- (0,-.35) -- (2.15,2.5);
+\node[below] at (0,-.35) {$k$}; \node[hot] (k) at (0,.15) {}; \node[pt] (a) at (-.75,1.2) {}; \node[pt] (b) at (.7,1.1) {}; \node[pt] (c) at (-1.2,2.15) {}; \node[pt] (d) at (-.2,2.15) {}; \node[pt] (e) at (1.15,2.05) {};
+\foreach \x/\y in {k/a,k/b,a/c,a/d,b/e} \draw[act,shorten <=2pt,shorten >=2pt] (\x) -- (\y);
+\node[pt,fill=gr] (z) at (-1.7,-.5) {}; \draw[->,gr,line width=.6pt,shorten <=2pt,shorten >=2pt] (z) -- (k); 
+\node[pt,fill=gr] (y) at (-2.6,.9) {}; \draw[->,gr,line width=.6pt,shorten <=2pt,shorten >=2pt] (z) -- (y);
+\node[right] at (2.6,1.75) {$\to,\ \neg,\ \forall$: look at every node here}; \draw[thinline] (2.5,1.75) -- (1.7,1.75);
+\node[right] at (2.6,.15) {$\wedge,\ \vee,\ \exists$: look at $k$ only}; \draw[thinline] (2.5,.15) -- (.2,.15);
+\end{tikzpicture}}{\lab{The present and the future.} The shaded part contains $k$ and everything above it. The nodes outside it, below $k$ or on another branch, play no part in what $k$ forces.}}
+
+\newcommand{\figVItenNegation}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,6} {\begin{scope}[shift={(\s,0)}]
+\fill[bg] (0,-.35) -- (-2.05,2.45) -- (2.05,2.45) -- cycle; \draw[gr!60,line width=.6pt] (-2.05,2.45) -- (0,-.35) -- (2.05,2.45);
+\end{scope}}
+\node[below] at (0,-.35) {$k$}; \node[pt] (k) at (0,.15) {}; \node[pt] (a) at (-.7,1.15) {}; \node[pt] (b) at (.7,1.15) {}; \node[pt] (c) at (-1.1,2.1) {}; \node[pt] (d) at (.2,2.1) {}; \node[pt] (e) at (1.1,2.1) {};
+\foreach \x/\y in {k/a,k/b,a/c,b/d,b/e} \draw[act,shorten <=2pt,shorten >=2pt] (\x) -- (\y);
+\node[align=center] at (0,-1.35) {$k\Vdash\neg\varphi$\\{\small no node from $k$ upwards forces $\varphi$}};
+\begin{scope}[shift={(6,0)}]
+\node[below] at (0,-.35) {$k$}; \node[pt] (k) at (0,.15) {}; \node[pt] (a) at (-.7,1.15) {}; \node[pt] (b) at (.7,1.15) {}; \node[hot,label=right:$\varphi$] (c) at (-1.1,2.1) {}; \node[hot,label=right:$\varphi$] (d) at (.1,2.1) {}; \node[hot,label=right:$\varphi$] (e) at (1.05,2.1) {};
+\foreach \x/\y in {k/a,k/b,a/c,b/d,b/e} \draw[act,shorten <=2pt,shorten >=2pt] (\x) -- (\y);
+\node[align=center] at (0,-1.35) {$k\Vdash\neg\neg\varphi$\\{\small from every node, $\varphi$ can still be reached}};
+\end{scope}
+\end{tikzpicture}}{\lab{Never, and never excluded.} Red nodes force $\varphi$, black ones do not. On the right $k$ does not force $\varphi$, but no future closes the door on $\varphi$.}}
+
+\newcommand{\figVItenGlue}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\n/\side/\f in {-2.4/1/left/\varphi,2.4/2/right/\psi} {\begin{scope}[shift={(\s,1.2)}]
+\draw[blob] (0,-.45) .. controls (-2.2,.9) and (-1.7,2) .. (0,2) .. controls (1.7,2) and (2.2,.9) .. (0,-.45);
+\node[pt,label=\side:$k_\n$] (k\n) at (0,.1) {}; \node[pt] (a) at (-.65,1.05) {}; \node[pt] (b) at (.6,.95) {}; \node[pt] (c) at (-.3,1.7) {};
+\foreach \x/\y in {k\n/a,k\n/b,a/c} \draw[act,shorten <=2pt,shorten >=2pt] (\x) -- (\y);
+\end{scope}}
+\node[left] at (-4.1,1.6) {$k_1\not\Vdash\varphi$}; \node[right] at (4.1,1.6) {$k_2\not\Vdash\psi$};
+\node[hot] (z) at (0,0) {}; \node[below] at (0,-.08) {$k_0\not\Vdash\varphi\vee\psi$};
+\draw[go,dashed,shorten <=2pt,shorten >=2pt] (z) -- (k1); \draw[go,dashed,shorten <=2pt,shorten >=2pt] (z) -- (k2);
+\end{tikzpicture}}{\lab{Two models on one new root.} If $k_0$ forced $\varphi$, so would $k_1$; if it forced $\psi$, so would $k_2$. The nodes of the old models do not see the new node, because they only look upwards.}}
+
+\newcommand{\figVItenMissing}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.5 and .55); \draw[blob] (0,2) ellipse (1.5 and .55);
+\node[pt,label=left:$0$] (a) at (-.5,0) {}; \node[hot,label=left:$0$] (b) at (-.5,2) {}; \node[pt,label=right:$1$] (c) at (.5,2) {};
+\draw[act,shorten <=3pt,shorten >=3pt] (a) -- (b);
+\node[left] at (-1.8,0) {$D(k_0)$}; \node[left] at (-1.8,2) {$D(k_1)$};
+\node[right,align=left] at (1.9,2) {$P(0)$ holds; $1$ is new, and $P(1)$ fails}; \node[right,align=left] at (1.9,0) {only $0$ exists, and it may still become $P$};
+\end{tikzpicture}}{\lab{The counterexample has not been born yet.} At $k_0$ it is already certain that ``everything is $P$'' will never hold. But the object that spoils it, $1$, exists only at $k_1$.}}

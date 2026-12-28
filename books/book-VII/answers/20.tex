@@ -1,0 +1,152 @@
+\answerhead{sec-\bookid-20}{20}{Axioms of choice}
+
+\answer{20.1}{}{Let \(f ∘ s = 1\) and \(s ∘ x = s ∘ y\). Then
+\(x = f ∘ s ∘ x = f ∘ s ∘ y = y\). ∎}
+\answer{20.2}{}{A section picks \(s(a) ∈ \{1, 2\}\) and \(s(b) ∈ \{3, 4\}\):
+\(2 · 2 = 4\) sections. For \(h\), the equation \(h(g(h(x))) = h(x)\)
+for \(x = 1\), 2, 3 says \(h(g(a)) = a\) and \(h(g(b)) = b\), so
+\(g(a) ∈ \{1, 2\}\) and \(g(b) = 3\); \(g(c)\) is arbitrary, since \(c\)
+is not in the image of \(h\). So there are \(2 · 1 · 3 = 6\) such \(g\).}
+\answer{20.3}{}{If \(a ≅ 0\), then \({!}_{a}\) is monic (every arrow out of 0 is monic,
+\xref{it-VII-1.7}{Theorem 1.7} (d)), so its image is itself and
+\(\operatorname{sup}(a) ≅ 0\). Conversely, if
+\(\operatorname{sup}(a) ≅ 0\), then \(e_{a}\) is an arrow \(a → 0\), so
+\(a ≅ 0\) by the same theorem. ∎}
+\answer{20.4}{}{Images in \(\mathbf{Bn}(I)\) are computed as in \(\mathbf{Set}\), so the
+support is the subset \(p(A) =\) \{\(i\) : the stalk over \(i\) is not
+empty\}, as a sub-bundle of the identity of \(I\).}
+\answer{20.5}{}{An epic \(h\) from \((A, f)\) to \((B, g)\) is surjective (epics in
+\(\mathbf{Bn}(I)\) are the epics of \(\mathbf{Set}\)) with
+\(g ∘ h = f\). By the axiom of choice, \(h\) has a section \(s\) in
+\(\mathbf{Set}\), and \(f ∘ s = g ∘ h ∘ s = g\), so \(s\) is an arrow of
+\(\mathbf{Bn}(I)\). ∎}
+\answer{20.6}{}{The bundle is not initial because \(\{∗\}\) is not empty. The terminal
+object is the identity of \(I\), so an element is a function
+\(s\;{:}\;I → \{∗\}\) with \(p(s(k)) = k\) for every \(k ∈ I\). At
+\(k = j\) this would need \(p(∗) = j\), but \(p(∗) = i ≠ j\). ∎}
+\answer{20.7}{}{\(B\) consists of the glued point {[}1{]} and \(2_{1}\), \(3_{1}\),
+\(2_{2}\), \(3_{2}\). A section must send \(2_{1}\) to \(2_{1}\), and so
+on, and {[}1{]} to \(1_{1}\) or to \(1_{2}\).
+
+If \(s\)({[}1{]}) \(= 1_{1}\), then \(V_{1} =\) \{{[}1{]}, \(2_{1}\),
+\(3_{1}\)\} and \(V_{2} = \{2_{2}, 3_{2}\}\), so
+\(U_{1} = j_{1}^{-1}(V_{1}) = \{1, 2, 3\}\) and
+\(U_{2} = j_{2}^{-1}(V_{2}) = \{2, 3\}\).
+
+If \(s\)({[}1{]}) \(= 1_{2}\), then \(V_{1} = \{2_{1}, 3_{1}\}\) and
+\(V_{2} =\) \{{[}1{]}, \(2_{2}\), \(3_{2}\)\}, so \(U_{1} = \{2, 3\}\)
+and \(U_{2} = \{1, 2, 3\}\). In both cases \(U_{1} ∩ U_{2} = \{2, 3\}\),
+the complement of \(A\).}
+\answer{20.8}{}{If \(f\) is epic: \((f ∘ g) ∘ f = 1 ∘ f\) gives \(f ∘ g = 1\). If \(f\)
+is monic: \(f ∘ (g ∘ f) = f ∘ 1\) gives \(g ∘ f = 1\). ∎}
+\answer{20.9}{}{\(ℤ_{2}\) acting on itself is not empty, hence not initial, and it has
+no fixed point, since \(1 + x ≠ x\); so it has no element and NE fails.
+Its arrow to 1 is surjective, and images in \(ℤ_{2}\)-\(\mathbf{Set}\)
+are computed as in \(\mathbf{Set}\), so its support is 1. A section of
+\(ℤ_{2} → 1\) would be an element, which does not exist; so SS fails. ∎}
+\answer{20.10}{A section must commute with 0; make two points demand different values
+of the section at the same point.}{An \(M_{2}\)-set is a set \(X\) with a map \(x ↦ 0·x\) that satisfies
+\(0·(0·x) = 0·x\), since \(0 · 0 = 0\). \emph{NE:} if \(X\) is not empty
+and \(x ∈ X\), then \(0·x\) is fixed: \(1·(0·x) = 0·x\) and
+\(0·(0·x) = 0·x\).
+
+\emph{SS:} for \(X ≠ ∅\) the support is 1 (as in
+\xref{ex-VII-20.9}{exercise 20.9}), and a fixed point is a section of
+\(X → 1\); for \(X = ∅\) use \xref{ex-VII-20.3}{exercise 20.3}.
+
+\emph{ES fails:} let \(a = \{x, x^{\prime}, y, y^{\prime}\}\) with
+\(0·x = y\), \(0·x^{\prime} = y^{\prime}\) and \(y\), \(y^{\prime}\)
+fixed, and \(b = \{p, p^{\prime}, q\}\) with \(0·p = 0·p^{\prime} = q\)
+and \(q\) fixed. Let \(f(x) = p\), \(f(x^{\prime}) = p^{\prime}\),
+\(f(y) = f(y^{\prime}) = q\). Then \(f\) is equivariant and surjective,
+hence epic.
+
+A section \(s\) must have \(s(p) = x\) and
+\(s(p^{\prime}) = x^{\prime}\), the only preimages, and then
+\(s(q) = s(0·p) = 0·s(p) = y\) and
+\(s(q) = s(0·p^{\prime}) = y^{\prime} ≠ y\). So no section exists. ∎
+
+(By \xref{it-VII-20.10}{Theorem 20.10} ES had to fail, since \(M_{2}\)
+is not Boolean.)}
+\answer{20.11}{Run Diaconescu's construction for a subobject of 1 without a complement.}{An arrow from \(f\;{:}\;A_{0} → A_{1}\) to \(g\;{:}\;B_{0} → B_{1}\) in
+\(\mathbf{Set}^{→}\) is a pair \((u_{0}, u_{1})\) with
+\(g ∘ u_{0} = u_{1} ∘ f\). For (\(1_{2}\), !\({}_{2}\)):
+!\({}_{2} ∘ 1_{2} = {!}_{2} ∘ 1_{2}\), so it is an arrow, and both
+components are surjective, so it is epic (as in every functor category,
+epics are computed componentwise).
+
+A section \((s_{0}, s_{1})\) would satisfy \(1_{2} ∘ s_{0} = 1_{2}\)
+(first component of the composite) and
+\(1_{2} ∘ s_{0} = s_{1} ∘ {!}_{2}\) (the square for \(s\)). Then
+\(s_{1} ∘ {!}_{2} = 1_{2}\), which is impossible, because
+\(s_{1} ∘ {!}_{2}\) is constant. ∎
+
+This epic is exactly the gluing map \(q\) of the walkthrough for
+\(d = 1\) and the subobject \(0 → 1\) of the terminal object
+\(1_{1}\;{:}\;1 → 1\).}
+\answer{20.12}{This is Goldblatt's proof (§7.6) that a classical topos satisfying NE is
+well-pointed, with SS producing a partial element where NE would produce
+an element.}{Let \(f ≠ g\;{:}\;a → b\), let \(h\;{:}\;e ↣ a\) be their equaliser, and
+\({−}h\;{:}\;c ↣ a\) its complement; \(ℰ\) is Boolean, so
+\(h ∪ {−}h ≃ 1_{a}\) and \(h ∩ {−}h ≃ 0_{a}\). If \(c ≅ 0\), then
+\({−}h ≃ 0_{a}\) and \(h ≃ 1_{a}\), so \(h\) is an isomorphism and
+\(f = g\), which is false. So \(c ≇ 0\), and also
+\(\operatorname{sup}(c) ≇ 0\) (\xref{ex-VII-20.3}{exercise 20.3}).
+
+By SS, \(e_{c}\) has a section \(s\;{:}\;\operatorname{sup}(c) → c\).
+Put \(x = {−}h ∘ s\;{:}\;\operatorname{sup}(c) → a\), a partial element,
+since \(\operatorname{sup}(c) ↣ 1\).
+
+Suppose \(f ∘ x = g ∘ x\). Then \(x\) factors through the equaliser
+\(h\), and also through \({−}h\). So \(\operatorname{sup}(c)\) has an
+arrow into the pullback of \(h\) and \({−}h\), which is \(h ∩ {−}h ≅ 0\)
+(\xref{it-VII-10.2}{Theorems 10.2} and \xref{it-VII-10.10}{10.10}). Then
+\(\operatorname{sup}(c) ≅ 0\), which is false. So \(f ∘ x ≠ g ∘ x\). ∎}
+\answer{20.13}{In \(\mathbf{Set}\), \(g\) must invert \(f\) on the image and do
+something on the rest; the complement of the image is where the element
+\(x\) is needed.}{Let \(f\;{:}\;a → b\) with \(a ≇ 0\). A well-pointed topos is Boolean
+(\xref{it-VII-8.11}{Theorems 8.11} and \xref{it-VII-11.4}{11.4}) and
+satisfies NE (\xref{it-VII-8.12}{Theorem 8.12}), so \(a\) has an element
+\(x\;{:}\;1 → a\).
+
+Factor \(f = \operatorname{im}f ∘ e\) with \(e\;{:}\;a → f(a)\) epic,
+and let \(k\;{:}\;c ↣ b\) be the complement of \(\operatorname{im}f\).
+Disjoint monics give a monic
+\([\operatorname{im}f, k]\;{:}\;f(a) + c → b\)
+(\xref{it-VII-8.8}{Lemma 8.8}), whose image is
+\(\operatorname{im}f ∪ k ≃ 1_{b}\) (\xref{it-VII-10.3}{Theorem 10.3}),
+so it is also epic, hence an isomorphism \(t\).
+
+By ES, \(e\) has a section \(s\). Put
+\(g = [s, x ∘ {!}_{c}] ∘ t^{-1}\;{:}\;b → a\). Since
+\(t^{-1} ∘ \operatorname{im}f\) is the first injection,
+\(g ∘ \operatorname{im}f = s\). Hence
+\(f ∘ g ∘ f = \operatorname{im}f ∘ e ∘ g ∘ \operatorname{im}f ∘ e = \operatorname{im}f ∘ e ∘ s ∘ e = \operatorname{im}f ∘ e = f\).
+∎}
+\answer{20.14}{}{\(\mathbf{Set}^{2}\) is equivalent to \(\mathbf{Bn}(I)\) for
+\(I = \{1, 2\}\) (\xref{sec-VII-4}{section 4}). \emph{ES} holds: epics
+are pairs of surjections, and sections can be chosen in each component.
+\emph{SS} holds, since ES implies SS.
+
+\emph{NE} fails: \((∅, \{0\})\) is not initial and has no element (an
+element would need a function \(\{0\} → ∅\)). \emph{AC} fails, by
+\xref{it-VII-20.12}{Theorem 20.12}.
+
+It is \emph{Boolean}, since
+\(\operatorname{Sub}(A_{1}, A_{2}) ≅ 𝒫(A_{1}) × 𝒫(A_{2})\) is a Boolean
+algebra (also by \xref{it-VII-20.10}{Theorem 20.10}). It is not
+\emph{bivalent}: its truth values are the four subobjects of \(1 =\)
+(\(\{0\}\), \(\{0\}\)).
+
+It is \emph{weakly extensional} by \xref{it-VII-20.11}{Theorem 20.11};
+directly, two different arrows differ in one component, and the partial
+elements with domain \((\{0\}, ∅)\) or \((∅, \{0\})\) see each
+component. It is not \emph{well-pointed}, by
+\xref{it-VII-20.5}{Corollary 20.5}. ∎}
+\answer{20.15}{\xref{it-VII-20.9}{Theorem 20.9} needs well-pointedness, and
+\xref{it-VII-20.5}{Corollary 20.5} lists what that takes; check that ES
+and NE supply each item.}{If AC holds, then ES and NE hold by \xref{it-VII-20.12}{Theorem 20.12}.
+Conversely, suppose ES and NE. By \xref{it-VII-20.10}{Theorem 20.10},
+\(ℰ\) is Boolean. By \xref{it-VII-20.4}{Theorem 20.4}, NE gives
+bivalence and SS. By \xref{it-VII-20.5}{Corollary 20.5}, \(ℰ\) is
+well-pointed. By \xref{it-VII-20.9}{Theorem 20.9}, \(ℰ\) satisfies AC. ∎}

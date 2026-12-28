@@ -1,0 +1,173 @@
+\answerhead{sec-\bookid-17}{17}{Flat functors and Diaconescu's theorem}
+
+\answer{17.1}{}{Let 0 be initial.
+
+(i) The category has the object 0.
+
+(ii) For \(i\), \(j\) there are the arrows \(0 → i\) and \(0 → j\).
+
+(iii) For \(u\), \(v\;{:}\;i ⇉ j\) let \(w\;{:}\;0 → i\); then
+\(u ∘ w = v ∘ w\), since there is only one arrow \(0 → j\). ∎}
+\answer{17.2}{}{Condition (iii) is automatic, since parallel arrows are equal. So an
+ordered set is filtering iff it is non-empty and any two elements have a
+lower bound. \((ℤ, ≤ )\) is filtering: take the minimum. The open
+neighbourhoods of \(x\) are filtering: take \(U ∩ V\). The non-empty
+open subsets of \(ℝ\) are not: \((0, 1)\) and \((2, 3)\) have no
+non-empty open subset in common.}
+\answer{17.3}{}{In \(∫A\) all arrows are identities, so by (ii) any two objects of
+\(∫A\) are equal, and by (i) there is one. So there is exactly one
+object \(c\) with \(A(c) ≠ ∅\), and \(A(c)\) has one element. Conversely
+such an \(A\) is filtering. Then \(P ⊗_{𝒞} A = P(c)\). So the points of
+\(\operatorname{PSh}(𝒞)\) are, up to isomorphism, the evaluations at the
+objects of \(𝒞\).}
+\answer{17.4}{}{In \(∫𝒞(C, {−})\) the object \((C, 1_{C})\) is initial: an arrow
+\((C, 1_{C}) → (D, u)\) is a \(w\;{:}\;C → D\) with \(w ∘ 1_{C} = u\),
+so \(w = u\). By \xref{ex-VIII-17.1}{exercise 17.1}, \(∫𝒞(C, {−})\) is
+filtering. The inverse image of the point is
+\(P ↦ P ⊗_{𝒞} 𝒞(C, {−}) ≅ P(C)\), by \(p ⊗ u ↦ p·u\)
+(\xref{sec-VIII-15}{section 15}). ∎}
+\answer{17.5}{}{A family of functions is epimorphic iff it is jointly surjective.
+
+(i) The functions \(A(C) → 1\) are jointly surjective iff some \(A(C)\)
+is non-empty.
+
+(ii) The functions \(⟨A(u), A(v)⟩\) are jointly surjective iff every
+pair \((a, b)\) is \((u·c, v·c)\) for some \(u\), \(v\), \(c\).
+
+(iii) \(E = \{a\;{:}\;u·a = v·a\}\), and the functions into it are
+jointly surjective iff each such \(a\) is \(w·c\) with
+\(u ∘ w = v ∘ w\). ∎}
+\answer{17.6}{}{\(g^{*}\) preserves 1, binary products and equalisers, because it is
+left exact, and epimorphic families, by \xref{it-VIII-17.6}{Lemma 17.6}
+(a). So it sends each family in \xref{it-VIII-17.5}{Definition 17.5} for
+\(A\) to the family for \(g^{*} ∘ A\). If \(A ≅ f^{*} ∘ y\) for
+\(f\;{:}\;ℰ → \operatorname{PSh}(𝒞)\), then
+\(g^{*} ∘ A ≅ (f ∘ g)^{*} ∘ y\), so \(g^{*} ∘ A\) corresponds to
+\(f ∘ g\). ∎}
+\answer{17.7}{}{Finite limits in \(𝒪(Y)\) are the top element \(Y\) and binary
+intersections, and \(f^{-1}\) preserves them. If \(⋃V_{i} = V\), then
+\(⋃f^{-1}(V_{i}) = f^{-1}(V)\), so covers are preserved. The induced
+geometric morphism \(\operatorname{Sh}(X) → \operatorname{Sh}(Y)\) has
+the direct image \(F ↦ F ∘ f^{-1}\), that is, \(V ↦ F(f^{-1}(V))\). It
+is the geometric morphism of \xref{sec-VIII-4}{section 4}. ∎}
+\answer{17.8}{}{If \(S\) covers \(W ⊆ U\) in \(𝒪(X)\), its members are open subsets of
+\(W\), hence open subsets of \(U\), and they cover \(W\) in \(𝒪(U)\). So
+\(R = S\) lifts \(S\). The functor \(φ\) preserves the top element
+\((φ(X) = U)\) and intersections, and \(⋃(V_{i} ∩ U) = V ∩ U\), so it is
+a morphism of sites.
+
+From \(π\) we get \(f^{*}(F) = a(F ∘ π) = F ∘ π\), because the
+restriction of \(F\) to the open subsets of \(U\) is already a sheaf.
+From \(φ\) we get \(g_{*}(F)(V) = F(V ∩ U)\). Now \(W ⊆ V ∩ U\) iff
+\(π(W) ⊆ V\), for \(W ∈ 𝒪(U)\): \(π\) is left adjoint to \(φ\). So
+composition with \(π\) is left adjoint to composition with \(φ\)
+(\xref{sec-VIII-15}{section 15}), which gives \(f^{*} ⊣ g_{*}\) on
+sheaves. So \(f_{*} ≅ g_{*}\). ∎}
+\answer{17.9}{A zigzag of generators is a finite diagram in \(∫A\), and a cone on it
+collapses it to one span.}{If such \(u\), \(v\), \(b\) exist,
+\(p ⊗ a = p ⊗ u·b = p·u ⊗ b = p^{\prime}·v ⊗ b = p^{\prime} ⊗ v·b = p^{\prime} ⊗ a^{\prime}\).
+
+Conversely, write \((p, a) ≈ (p^{\prime}, a^{\prime})\) if they exist.
+This relation is reflexive and symmetric. It contains the pairs
+\((p·u, a)\), \((p, u·a)\) that generate \(∼\): take \(D = C\), with the
+arrows 1 and \(u\), and \(b = a\). It is transitive: given \((u, v, b)\)
+from \((p, a)\) to \((p^{\prime}, a^{\prime})\) and
+\((u^{\prime}, v^{\prime}, b^{\prime})\) from
+\((p^{\prime}, a^{\prime})\) to
+\((p^{\prime\prime}, a^{\prime\prime})\),
+\xref{it-VIII-17.2}{Lemma 17.2} gives a cone in \(∫A\) on
+\((D, b) → (C^{\prime}, a^{\prime}) ← (D^{\prime}, b^{\prime})\), with
+legs \(w\) and \(w^{\prime}\).
+
+Then
+\(p·(u ∘ w) = p^{\prime}·(v ∘ w) = p^{\prime}·(u^{\prime} ∘ w^{\prime}) = p^{\prime\prime}·(v^{\prime} ∘ w^{\prime})\),
+and the vertex is a common element. So \(≈\) is an equivalence relation
+that contains the generators and is contained in \(∼\); they are equal.
+∎}
+\answer{17.10}{\xref{it-VIII-17.4}{Theorem 17.4} is about tensor products, so ask which
+\(A\) makes \(P ⊗_{𝒞} A\) the colimit.}{Let \(𝒞 = 𝒟^{\mathrm{op}}\) and let \(A\;{:}\;𝒞 → \mathbf{Set}\) be
+constant with value \(\{⋆\}\). A functor \(P\;{:}\;𝒟 → \mathbf{Set}\) is
+a presheaf on \(𝒞\), and \(P ⊗_{𝒞} A\) is the set of all \(p ∈ P(D)\)
+modulo \(p ∼ P(d)(p)\) for arrows \(d\) of \(𝒟\), that is,
+\(\operatorname{colim}P\). So \(\operatorname{colim}\) is left exact iff
+\(A\) is flat, iff \(∫A\) is filtering
+(\xref{it-VIII-17.4}{Theorem 17.4}). Here \(∫A ≅ 𝒞 = 𝒟^{\mathrm{op}}\),
+and \(𝒟^{\mathrm{op}}\) is filtering iff \(𝒟\) is filtered. ∎}
+\answer{17.11}{In an ordered set there is at most one arrow between two objects, so
+``come from a common element'' leaves no freedom.}{Let \(A\;{:}\;P → \mathbf{Set}\) be filtering. If \(a\), \(b ∈ A(p)\),
+then by (ii) they are images of one \(c ∈ A(q)\) under arrows \(q → p\).
+There is only one such arrow, so \(a = b\). So \(A\) is determined, up
+to isomorphism, by \(F = \{p\;{:}\;A(p) ≠ ∅\}\). \(F\) is non-empty by
+(i) and closed upwards since \(A\) is a functor. Condition (ii) says
+that \(p\), \(q ∈ F\) have a lower bound in \(F\), and (iii) is
+automatic. Conversely a filter \(F\) gives a filtering functor.
+
+By \xref{it-VIII-16.9}{Theorems 16.9} and \xref{it-VIII-17.4}{17.4} the
+points correspond to filters, with \(P ⊗ A\) the filtered colimit of the
+\(P(p)\), \(p ∈ F\). ∎}
+\answer{17.12}{The definition of an equivalence relation speaks about all arrows
+\(X → E\), and \(f^{*}\) says nothing about arrows from other objects.
+The word ``kernel pair'' turns it into a finite limit, which \(f^{*}\)
+preserves.}{By \xref{it-VIII-9.11}{Theorem 9.11}, \(R\) is the kernel pair of the
+quotient \(e\;{:}\;E → E/R\), that is, the pullback of \(e\) along
+itself. \(f^{*}\) is left exact, so \(f^{*}(R)\) is the kernel pair of
+\(f^{*}(e)\), and a kernel pair is an equivalence relation. \(f^{*}\)
+has a right adjoint, so it preserves coequalisers. Hence \(f^{*}(e)\) is
+the coequaliser of the two projections \(f^{*}(R) ⇉ f^{*}(E)\), and
+\(f^{*}(E/R)\) is the quotient. ∎}
+\answer{17.13}{Flatness fails for the non-free left \(G\)-set 1 (Example of
+\xref{sec-VIII-16}{section 16}), and \(G × G\) is where freeness was
+used.}{\(ξ\) is \({−} ⊗_{G} 1\), where 1 is the one-element left \(G\)-set, so
+it has a right adjoint and preserves colimits. And \(1/G\) has one
+element. The only representable is \(G = y(∗)\), and arrows \(G → G\)
+are left multiplications, hence isomorphisms. The pullback of two
+isomorphisms is preserved by every functor.
+
+But \(G × G\) is the pullback of \(G → 1 ← G\), and \(ξ(G × G)\) has as
+many elements as \(G\), by the orbit invariant \((g, h) ↦ gh^{-1}\),
+while \(ξ(G) × ξ(G)\) has one element. As \(G\) is not trivial, this
+pullback is not preserved. ∎
+
+(So Lemma \(\mathrm{C}\) in Mac Lane and Moerdijk's proof of their
+Theorem VII.9.1 is not true as stated. The proof of
+\xref{it-VIII-17.10}{Theorem 17.10} does not use it.)}
+\answer{17.14}{A map into a product should be a pair of maps; look for the two
+``coordinate'' functors \(𝒞 → 𝒞 × 𝒟 ← 𝒟\).}{By \xref{it-VIII-17.7}{Theorem 17.7}, the three categories are those of
+left exact functors \(𝒞 × 𝒟 → ℰ\), \(𝒞 → ℰ\) and \(𝒟 → ℰ\). Limits in
+\(𝒞 × 𝒟\) are computed in each component. Given left exact
+\(A\;{:}\;𝒞 → ℰ\) and \(B\;{:}\;𝒟 → ℰ\), the functor
+\((C, D) ↦ A(C) × B(D)\) is left exact, because products commute with
+finite limits.
+
+Conversely, let \(F\;{:}\;𝒞 × 𝒟 → ℰ\) be left exact. The functors
+\(C ↦ (C, 1)\) and \(D ↦ (1, D)\) are left exact, so \(A(C) = F(C, 1)\)
+and \(B(D) = F(1, D)\) are left exact. Since
+\((C, D) = (C, 1) × (1, D)\), \(F(C, D) ≅ A(C) × B(D)\), naturally.
+Starting from \(A\) and \(B\), we get back \(A(C) × B(1) ≅ A(C)\) and
+\(A(1) × B(D) ≅ B(D)\). All this is natural for natural transformations,
+so it is an equivalence. ∎}
+\answer{17.15}{The formula \(f^{*}(F) = a(F ∘ π)\) is given; apply it to \(F = y(C)\)
+to guess \(A(C)\).}{\emph{Inverse image.} Let \(H(C) = 𝒞(π({−}), C)\), a presheaf on \(𝒟\),
+so \(A = a ∘ H\). The functor $a$ preserves colimits, so
+\(P ⊗_{𝒞} A ≅ a(P ⊗_{𝒞} H)\) for every presheaf \(P\) on \(𝒞\). Colimits
+of presheaves are computed objectwise, so
+\((P ⊗_{𝒞} H)(D) = P ⊗_{𝒞} 𝒞(π(D), {−}) ≅ P(π(D))\). Hence
+\(P ⊗_{𝒞} A ≅ a(P ∘ π)\).
+
+\emph{Flat.} \(P ↦ P ∘ π\) and $a$ are left exact, so \(A\) is flat.
+
+\emph{Continuous.} Let \(S ∈ J(C)\). Let \(B ⊆ H(C)\) be the union of
+the images of \(H(u)\;{:}\;H(C^{\prime}) → H(C)\), for
+\(u\;{:}\;C^{\prime} → C\) in \(S\). Take \(g ∈ H(C)(D)\), that is
+\(g\;{:}\;π(D) → C\). The sieve \(g^{*}(S)\) covers \(π(D)\). By the
+covering lifting property there is \(R ∈ K(D)\) with \(g ∘ π(v) ∈ S\)
+for all \(v ∈ R\). So the restriction \(g·v = g ∘ π(v)\) is in \(B\) for
+all \(v ∈ R\).
+
+This says that \(B\) is dense in \(H(C)\), so \(a(B) → a(H(C)) = A(C)\)
+is an isomorphism. The arrows \(H(C^{\prime}) → B\) are jointly
+epimorphic, so the \(A(u)\), \(u ∈ S\), are an epimorphic family.
+
+By \xref{it-VIII-17.7}{Theorem 17.7}, \(A\) gives
+\(f\;{:}\;\operatorname{Sh}(𝒟, K) → \operatorname{Sh}(𝒞, J)\) with
+\(f^{*}(F) = F ⊗_{𝒞} A ≅ a(F ∘ π)\). ∎}

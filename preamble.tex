@@ -1,0 +1,88 @@
+% All the Way to Ω – final design. One column, no margin. Two colours: terracotta for structure, blue for links and corrections.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=3.3cm,right=3.3cm,top=2.5cm,bottom=2.2cm,headsep=0.8cm,footskip=1cm]{geometry}
+\usepackage{amsmath}\usepackage{fontspec}\usepackage{unicode-math}
+\usepackage{xcolor}\usepackage[most]{tcolorbox}\usepackage{booktabs,tabularx,array}\usepackage{enumitem}\usepackage{multicol}
+\usepackage{adjustbox}\usepackage{tikz-cd}\usepackage{pgfplots}\pgfplotsset{compat=1.16}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,backgrounds,decorations.pathreplacing,decorations.pathmorphing,patterns}
+\usepackage{needspace}\usepackage{fancyhdr}\usepackage{newunicodechar}\usepackage{microtype}\usepackage[hidelinks,bookmarksnumbered=false,bookmarksopenlevel=0]{hyperref}
+\newcommand{\FD}{fonts/}\newif\ifwhole
+\setmainfont{XCharter}[Path=\FD,Extension=.otf,UprightFont=*-Roman,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Scale=0.945]
+\setsansfont{FiraSans}[Path=\FD,Extension=.ttf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Scale=0.88]
+\setmathfont{XCharter-Math.otf}[Path=\FD,Scale=0.945]
+\newfontfamily\sym{DejaVuSans}[Path=\FD,Extension=.ttf,UprightFont=*,BoldFont=*-Bold,Scale=0.72]
+\newunicodechar{∎}{\leavevmode\unskip\nobreak\hfill\penalty50\hskip1em\null\nobreak\hfill\ensuremath{\mdlgblksquare}}
+\newunicodechar{✓}{{\sym ✓}}\newunicodechar{✕}{{\sym ✕}}\newunicodechar{◆}{{\sym ◆}}\newunicodechar{★}{{\sym ★}}\newunicodechar{▶}{{\sym ▶}}
+\providecommand{\blacksquare}{\mdlgblksquare}\providecommand{\square}{\mdlgwhtsquare}
+\definecolor{ac}{HTML}{9A3412}\definecolor{bl}{HTML}{1E3A8A}\definecolor{gr}{HTML}{57534E}\definecolor{bg}{HTML}{FAF6F0}\definecolor{ln}{HTML}{DDD3C5}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 2pt}\linespread{1.1}\setlength{\emergencystretch}{3em}
+\newcommand{\soft}{\rightskip=0pt plus 1.6em\relax}
+\AtBeginDocument{\medmuskip=4mu plus 1mu minus 0.5mu \thickmuskip=5mu plus 2mu minus 0.5mu \relpenalty=2000 \binoppenalty=6000 \soft}
+% ---------- nothing is cut: no paragraph, display, box, table or exercise is split between two pages
+\interlinepenalty=10000 \predisplaypenalty=10000 \postdisplaypenalty=10000 \interdisplaylinepenalty=10000 \clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom \allowdisplaybreaks[0]
+% ---------- page
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}\setlength{\headheight}{14pt}
+\newcommand{\bookid}{}\newcommand{\bookname}{}\newcommand{\secname}{}
+\fancyhead[L]{\footnotesize\sffamily\color{gr}\bookname}\fancyhead[R]{\footnotesize\sffamily\color{gr}\secname}
+\fancyfoot[L]{\footnotesize\sffamily\color{gr}\hyperref[contents]{All the Way to $\Omega$}}\fancyfoot[R]{\small\sffamily\color{gr}\thepage}
+\newcommand{\nohyph}{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\relax}
+\newcommand{\lab}[1]{{\bfseries\color{ac}#1}}
+\newcommand{\thinrule}{{\color{ac}\hrule height 0.8pt}}
+% links: blue when the target exists in this file, blue without a link otherwise
+\makeatletter
+\newcommand{\xref}[2]{\leavevmode{\color{bl}\@ifundefined{r@#1}{#2}{\hyperref[#1]{#2}}}}
+\newcommand{\pg}[1]{\@ifundefined{r@#1}{}{\pageref{#1}}}
+\makeatother
+\newcommand{\target}[1]{\phantomsection\label{#1}}
+\newcounter{bmk}\newcommand{\seclabel}{}\newcommand{\toclabel}[1]{\enspace{\sffamily\footnotesize\color{gr}#1}}\newcommand{\bmplain}{}\newcommand{\bmark}[2]{\stepcounter{bmk}\ifx\bmplain\empty\pdfbookmark[#1]{\detokenize{#2}}{bm\arabic{bmk}}\else\pdfbookmark[#1]{\bmplain}{bm\arabic{bmk}}\global\let\bmplain\empty\fi}
+% ---------- titles
+\newcommand{\booktitle}[4]{\clearpage\thispagestyle{empty}\target{book-\bookid}\bmark{0}{#1 – #2}\vspace*{0.2\textheight}{\sffamily\bfseries\color{ac}\large #1\par}\vspace{8pt}{\fontsize{36}{42}\selectfont\bfseries\nohyph #2\par}\vspace{8pt}{\fontsize{15}{20}\selectfont\itshape\nohyph #3\par}\vspace{16pt}\thinrule\vspace{10pt}{\small\color{gr}#4\par}\clearpage\renewcommand{\secname}{About this \if C\bookid volume\else Book\fi}}
+\newif\ifsamepage\newcommand{\partpage}[2]{\clearpage\target{part-\bookid-#1}\bmark{1}{Part #1 – #2}{\sffamily\color{ac}{\bfseries PART #1}\quad\large #2\par}\vspace{6pt}\thinrule\vspace{26pt}\global\samepagetrue}
+\newcommand{\sectionpage}[3]{\ifsamepage\global\samepagefalse\else\clearpage\fi\renewcommand{\secname}{#1\enspace #2}\target{sec-\bookid-#1}\bmark{2}{#1 – #2}{\color{ac}\sffamily\fontsize{38}{38}\selectfont\bfseries #1\hfill{\normalfont\sffamily\small\color{gr}\seclabel}\par}\gdef\seclabel{}\vspace{1pt}{\fontsize{24}{29}\selectfont\bfseries\nohyph\let\operatorname\mathbf #2\par}\vspace{3pt}{\small\color{gr}\setlength{\parskip}{2pt}#3\par}\vspace{6pt}\thinrule\vspace{8pt}}
+\newcommand{\specialpage}[2]{\clearpage\renewcommand{\secname}{#2}\target{special-\bookid-#1}\bmark{1}{#2}{\fontsize{27}{33}\selectfont\bfseries\nohyph #2\par}\vspace{8pt}\thinrule\vspace{12pt}}
+\newcommand{\answerspage}{\clearpage\renewcommand{\secname}{Answers}\target{answers-\bookid}\bmark{1}{Answers}{\fontsize{27}{33}\selectfont\bfseries Answers\par}\vspace{8pt}\thinrule\vspace{8pt}}
+\newcommand{\head}[1]{\par\Needspace{8\baselineskip}\vspace{11pt plus 3pt}{\sffamily\large\bfseries\color{ac}#1\par}\nobreak\vspace{-1pt}}
+\newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\vspace{3pt}{\bfseries #1\par}\nobreak\vspace{-2pt}}
+% ---------- blocks
+\newcommand{\note}[1]{\par\nobreak\vspace{-1pt}\noindent\begin{minipage}{\linewidth}\soft\small\color{gr}\setlength{\parskip}{3pt}#1\end{minipage}\par\vspace{3pt}}
+\newcommand{\pendingtarget}{}\newcommand{\nexttarget}[1]{\gdef\pendingtarget{\target{#1}}}
+\newcommand{\statement}[4]{\par\begin{tcolorbox}[enhanced,frame hidden,colback=bg,sharp corners,boxrule=0pt,borderline west={2pt}{0pt}{ac},left=11pt,right=10pt,top=7pt,bottom=8pt,before skip=11pt,after skip=11pt,parbox=false,before upper={\soft\setlength{\parskip}{6pt}}]{\pendingtarget\gdef\pendingtarget{}\sffamily\small\lab{#1}\if\relax\detokenize{#2}\relax\else\enspace\textbf{#2}\fi\if\relax\detokenize{#3}\relax\else\hspace{1em plus 1fill}{\color{gr}\itshape #3}\fi\par}\nobreak #4\end{tcolorbox}\par}
+\newcommand{\reason}[2]{\par\vspace{1pt}\noindent\setbox0=\hbox{\begin{minipage}[t]{\dimexpr\linewidth-10pt\relax}\leavevmode\soft\setlength{\parskip}{3pt}\small\color{gr}\strut\textit{\color{ac}#1}\enspace #2\strut\end{minipage}}{\color{ln}\vrule width 1.5pt height\ht0 depth\dp0}\hskip 8pt\box0}
+\newcounter{st}\newenvironment{steps}{\setcounter{st}{0}}{\par\vspace{7pt}}
+\newcommand{\step}[3]{\par\vspace{7pt}\stepcounter{st}\noindent\hbox to\linewidth{\makebox[1.7em][l]{\sffamily\bfseries\color{ac}\thest}\begin{minipage}[t]{\dimexpr\linewidth-1.7em\relax}\soft\setlength{\parskip}{5pt plus 1pt}\if\relax\detokenize{#1}\relax\else\textbf{#1}\ \fi #3\if\relax\detokenize{#2}\relax\else\reason{Why?}{#2}\fi\end{minipage}\hss}\par}
+\newenvironment{mistakes}{\par\vspace{11pt plus 3pt}\noindent\begin{minipage}{\linewidth}\soft{\sffamily\large\bfseries\color{ac}Common mistakes\par}\vspace{3pt}}{\end{minipage}\par}
+\newcommand{\mistake}[2]{\par\vspace{6pt}\noindent\begin{minipage}{\linewidth}\setlength{\parskip}{2pt}\makebox[1.5em][l]{\color{ac}{\sym ✕}}\parbox[t]{\dimexpr\linewidth-1.5em}{\soft\textbf{#1}\strut}\if\relax\detokenize{#2}\relax\else\par\makebox[1.5em][l]{\color{bl}{\sym ✓}}\parbox[t]{\dimexpr\linewidth-1.5em}{\soft #2\strut}\fi\end{minipage}\par}
+\newcommand{\takeaway}[1]{\par\vspace{14pt}\noindent\begin{minipage}{\linewidth}\thinrule\vspace{8pt}{\sffamily\small\bfseries\color{ac}Remember}\par\vspace{3pt}{\soft\large\itshape #1\par}\vspace{8pt}\thinrule\end{minipage}\par}
+\newcommand{\framed}[2]{\par\vspace{14pt}\noindent\begin{minipage}{\linewidth}\soft\setlength{\parskip}{4pt}{\sffamily\large\bfseries\color{ac}#1\par}\vspace{3pt}#2\end{minipage}\par}
+\newcommand{\exercisehead}[1]{\par\Needspace{8\baselineskip}\vspace{14pt}{\sffamily\Large\bfseries\color{ac}#1}\hfill{\small\color{gr}{\sym ◆} needs an idea\if0\bookid\else\quad{\sym ★} challenge\fi}\par\nobreak\vspace{3pt}}
+\newcommand{\exerciseheadplain}[1]{\par\Needspace{8\baselineskip}\vspace{14pt}{\sffamily\Large\bfseries\color{ac}#1\par}\nobreak\vspace{3pt}}
+\newcommand{\exnum}[2]{\makebox[3.4em][l]{\sffamily\small\bfseries\color{ac}#1\,{\sym #2}}}
+\newcommand{\numbered}[4]{\par\vspace{-1pt}\noindent\hbox to\linewidth{\exnum{#1}{#2}\begin{minipage}[t]{\dimexpr\linewidth-3.4em\relax}\soft\setlength{\parskip}{5pt}\strut #4\if\relax\detokenize{#3}\relax\else\ {\small\color{gr}(#3)}\fi\strut\end{minipage}\hss}\par}
+\newcommand{\exercise}[4]{\numbered{\target{ex-\bookid-#1}\hyperref[ans-\bookid-#1]{#1}}{#2}{#3}{#4}}
+\newcommand{\hinthead}{\par\Needspace{6\baselineskip}\vspace{11pt}{\sffamily\bfseries\color{gr}Hints\par}\nobreak\vspace{-2pt}}
+\newcommand{\hint}[2]{\par\vspace{-4pt}\noindent\begin{minipage}[t]{\linewidth}\small\color{gr}\makebox[3.9em][l]{\sffamily\footnotesize\bfseries #1}\parbox[t]{\dimexpr\linewidth-3.9em}{\soft #2\strut}\end{minipage}\par}
+\newcommand{\answerhead}[3]{\par\Needspace{9\baselineskip}\vspace{16pt}\renewcommand{\secname}{Answers\if\relax\detokenize{#2}\relax\else\ · #2\enspace #3\fi}{\Large\bfseries\hyperref[#1]{\if\relax\detokenize{#2}\relax\else{\color{ac}#2}\enspace\fi #3}\par}\nobreak\vspace{3pt}{\color{ln}\hrule height 0.8pt}\nobreak\vspace{4pt}}
+\newcommand{\answer}[3]{\vspace{5pt}\numbered{\target{ans-\bookid-#1}\hyperref[ex-\bookid-#1]{#1}}{}{}{#3\if\relax\detokenize{#2}\relax\else\reason{How to find it.}{#2}\fi}}
+% ---------- displays, lists, tables
+\newcommand{\display}[1]{\par\nobreak\vspace{1pt}{\centering\adjustbox{max width=\linewidth}{\(\displaystyle #1\)}\par}\nobreak\vspace{1pt}}
+\setlist{itemsep=2pt,topsep=2pt,parsep=2pt,leftmargin=1.6em}\setlist[itemize]{label={\color{ac}\small\textbullet}}
+\providecommand{\tightlist}{}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}\renewcommand{\arraystretch}{1.25}
+% ---------- contents
+\newcommand{\contentspage}{\clearpage\renewcommand{\secname}{Contents}\target{contents}\bmark{1}{Contents}{\fontsize{27}{33}\selectfont\bfseries Contents\par}\vspace{8pt}\thinrule\vspace{6pt}\setlength{\parskip}{1.5pt}}
+\newcommand{\tocline}[3]{\par\noindent\hyperref[#1]{\makebox[2.2em][l]{\sffamily\small\color{ac}#2}#3}\nobreak{\color{ln}\ \dotfill\ }{\sffamily\small\pageref{#1}}\par}
+\newcommand{\tochead}[2]{\par\Needspace{4\baselineskip}\vspace{4pt}{\bfseries\hyperref[#1]{#2}\hfill{\sffamily\small\pageref{#1}}}\par\nobreak}
+% ---------- drawings, with the caption underneath
+\tikzcdset{arrow style=tikz, diagrams={>={Stealth[length=2mm]}}, every arrow/.append style={ac, line width=0.7pt}, every label/.append style={font=\small,text=black}}
+\tikzset{>={Stealth[length=2mm]}, blob/.style={draw=gr!60,fill=bg,line width=0.6pt}, pt/.style={circle,fill=black,inner sep=1.3pt}, hot/.style={circle,fill=ac,inner sep=1.7pt}, go/.style={->,ac,line width=0.8pt}, act/.style={->,bl,line width=0.8pt}, thinline/.style={gr!70,line width=0.5pt}}
+\newcommand{\drawing}[2]{\par\vspace{6pt}\noindent\begin{minipage}{\linewidth}\centering #1\par\if\relax\detokenize{#2}\relax\else\vspace{7pt}\begin{minipage}{.94\linewidth}\centering\small\color{gr}#2\par\end{minipage}\fi\end{minipage}\par\vspace{7pt}}
+\newcommand{\inlinedrawing}[1]{\par{\centering #1\par}}
+% ---------- the drawings of the first version, in the new colours
+\definecolor{blueT}{HTML}{9A3412}\definecolor{blueSub}{HTML}{B9603C}\definecolor{blueBg}{HTML}{FAF6F0}
+\definecolor{tealT}{HTML}{1E3A8A}\definecolor{tealFrame}{HTML}{8292BF}\definecolor{tealBg}{HTML}{F1F3F9}
+\definecolor{greenT}{HTML}{1E3A8A}\definecolor{greenBg}{HTML}{F1F3F9}\definecolor{coral}{HTML}{9A3412}\definecolor{coralFrame}{HTML}{D9A48F}\definecolor{coralBg}{HTML}{FAF0EA}
+\definecolor{redT}{HTML}{9A3412}\definecolor{purpleT}{HTML}{57534E}\definecolor{purpleFrame}{HTML}{B8B2AB}\definecolor{purpleBg}{HTML}{F5F3F0}\definecolor{purpleTitleBg}{HTML}{ECE8E2}
+\definecolor{grayT}{HTML}{57534E}\definecolor{exFrame}{HTML}{BFB8AF}\definecolor{exBg}{HTML}{FAF8F5}\definecolor{exTitleBg}{HTML}{ECE8E2}
+\newcommand{\memofigure}[2]{\drawing{#1}{#2}}\newcommand{\safeneed}[1]{}\newcommand{\diagramcaption}[1]{{\centering\small\color{gr}#1\par}\vspace{5pt}}
+\newenvironment{diagram}{\par\begin{center}\begin{tikzcd}}{\end{tikzcd}\end{center}}

@@ -1,0 +1,7 @@
+% Companion 10
+\newcommand{\figCtenGrid}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[ac!12] (0,0) rectangle (4,1.2); \fill[bg] (4,0) rectangle (8,1.2) (0,-1.2) rectangle (4,0); \fill[bl!9] (4,-1.2) rectangle (8,0);
+\draw[gr!70,line width=.6pt] (0,-1.2) rectangle (8,1.2) (4,-1.2) -- (4,1.2) (0,0) -- (8,0);
+\node[font=\small] at (2,1.5) {two truth values}; \node[font=\small] at (6,1.5) {more than two}; \node[left,font=\small] at (-.15,.6) {Boolean}; \node[left,font=\small] at (-.15,-.6) {not Boolean};
+\node at (2,.6) {$\mathbf{Set}$, $G$-sets}; \node at (6,.6) {$\mathbf{Set}^2$}; \node at (2,-.6) {$M_2$-sets}; \node at (6,-.6) {$\mathbf{Set}^{\to}$, $\mathrm{Sh}(\mathbb{R})$};
+\end{tikzpicture}}{\lab{All four boxes are filled.} So neither of the two properties follows from the other.}}

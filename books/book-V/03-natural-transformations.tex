@@ -1,0 +1,336 @@
+\gdef\seclabel{Core}\sectionpage{3}{Natural transformations}{after Leinster, section 1.3\par\lab{You need} \xref{sec-V-1}{Sections 1} (isomorphisms, groups and orders as
+categories) and \xref{sec-V-2}{2} (functors);
+\xref{sec-III-11}{Book III, section 11} (the dual and the double dual)}
+
+\head{The question}
+
+Functors are the maps between categories. What is a map between two
+\emph{functors}, and when should two categories count as ``the same''?
+
+\head{The idea}
+
+A natural transformation is a way of passing from one functor to another
+that is \emph{uniform}: it commutes with every map. Typically it is
+defined in the same way at every object, without arbitrary choices.
+
+\figVthreeIdea
+
+The map \(Λ_{V}\;{:}\;V → V^{**}\) from a space to its double dual
+(\xref{sec-III-11}{Book III, section 11}) is natural; for
+finite-dimensional \(V\), an isomorphism \(V → V^{*}\) in general needs
+a choice, such as a basis, and changes with that choice.
+
+\head{What a natural transformation is}
+
+\nexttarget{it-\bookid-3.1}\statement{Definition 3.1}{Natural transformation}{Leinster 1.3.1}{Let \(F\), \(G\;{:}\;𝒜 → ℬ\) be functors. A \emph{natural
+transformation} \(α\;{:}\;F ⇒ G\) is a family of maps
+\(α_{A}\;{:}\;F(A) → G(A)\) of \(ℬ\), one for each object \(A\) of \(𝒜\)
+(the \emph{components} of \(α\)), such that for every map
+\(f\;{:}\;A → B\) of \(𝒜\) the \emph{naturality square} commutes:
+
+\nopagebreak
+
+\display{G(f) \circ \alpha_A = \alpha_B \circ F(f)}}
+
+\figVthreeSquare
+
+In words: going across with \(α\) and then along with \(G(f)\) is the
+same as going along with \(F(f)\) and then across with \(α\). The test
+is the naturality square.
+
+\emph{Examples (Leinster 1.3.4, 1.3.9, 1.3.14).} Three cases that you
+already know in another language:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  For \(G\)-sets \(X\) and \(Y\), the natural transformations \(X ⇒ Y\)
+  are the \(G\)-equivariant maps (\xref{ex-V-3.2}{exercise 3.2}).
+\item
+  For order-preserving maps \(f\), \(g\), there is a natural
+  transformation \(f ⇒ g\) exactly when \(f(p) ≤ g(p)\) for all \(p\)
+  (\xref{ex-V-3.3}{exercise 3.3}).
+\item
+  The maps \(Λ_{V}\;{:}\;V → V^{**}\) of
+  \xref{it-III-11.16}{Book III, Theorem 11.16} form a natural
+  transformation \(1 ⇒ ({−})^{**}\) (\xref{ex-V-3.6}{exercise 3.6}).
+\end{itemize}
+
+\head{Example: the determinant}
+
+The determinant is natural (Leinster 1.3.5). For a commutative ring
+\(R\), let \(R^{×}\) be the group of invertible elements of \(R\)
+(\xref{it-II-16.6}{Book II, Theorem 16.6}). We use the standard facts
+that the determinant of an \(n × n\) matrix over \(R\) is a sum of
+products of entries with signs, and that
+\(\operatorname{det}(AB) = \operatorname{det}(A)\,\operatorname{det}(B)\)
+and \(\operatorname{det}(I) = 1\). Then
+\(\operatorname{det}_{R}\;{:}\;\operatorname{GL}_{n}(R) → R^{×}\) is a
+group homomorphism
+(\(\operatorname{det}(A)\,\operatorname{det}(A^{-1}) = 1\), so
+\(\operatorname{det}(A)\) is invertible).
+
+For a ring homomorphism \(φ\;{:}\;R → S\), applying \(φ\) to the entries
+of a matrix and then taking the determinant gives the same as taking the
+determinant and then applying \(φ\), because \(φ\) respects sums,
+products and signs.
+
+\figVthreeDet
+
+That is the naturality square, so det :
+\({\operatorname{GL}_{n}} ⇒ ({−})^{×}\) is a natural transformation
+between functors \(\mathbf{CRing} → \mathbf{Grp}\)
+(\xref{ex-V-2.12}{exercise 2.12} for \(\operatorname{GL}_{n}\)). The
+determinant is ``defined in the same way for every ring'', and
+naturality is the precise form of that phrase.
+
+\head{Functors form a category}
+
+\nexttarget{it-\bookid-3.2}\statement{Definition 3.2}{Functor category}{Leinster 1.3.6}{Natural transformations \(α\;{:}\;F ⇒ G\) and \(β\;{:}\;G ⇒ H\) compose
+componentwise, \((β ∘ α)_{A} = β_{A} ∘ α_{A}\)
+(\xref{ex-V-3.5}{exercise 3.5}), and each functor \(F\) has an identity
+\(1_{F}\) with components \(1_{FA}\). The functors \(𝒜 → ℬ\) and the
+natural transformations between them form the \emph{functor category}
+\([𝒜, ℬ]\).}
+
+So the word ``isomorphism'' (\xref{it-V-1.2}{Definition 1.2}) makes
+sense for functors too.
+
+\nexttarget{it-\bookid-3.3}\statement{Definition 3.3}{Natural isomorphism}{Leinster 1.3.10, 1.3.12}{A \emph{natural isomorphism} is an isomorphism in \([𝒜, ℬ]\). If there
+is one from \(F\) to \(G\), then \(F\) and \(G\) are \emph{naturally
+isomorphic}, \(F ≅ G\), and we say that \(F(A) ≅ G(A)\) \emph{naturally
+in \(A\)}.}
+
+\nexttarget{it-\bookid-3.4}\statement{Lemma 3.4}{}{Leinster 1.3.11}{A natural transformation \(α\) is a natural isomorphism if and only if
+every component \(α_{A}\) is an isomorphism.}
+
+\head{Proof, step by step: natural isomorphisms are componentwise (Lemma 3.4)}
+
+\begin{steps}
+\step{From \(α\) to its components.}{Composition and identities in \([𝒜, ℬ]\) are computed componentwise
+(\xref{it-V-3.2}{Definition 3.2}).}{If \(α\) is an isomorphism in \([𝒜, ℬ]\), its inverse \(β\) satisfies
+\(β_{A} ∘ α_{A} = 1\) and \(α_{A} ∘ β_{A} = 1\) for every \(A\), so each
+\(α_{A}\) is an isomorphism.}
+\step{From the components to a candidate.}{The inverse components exist; naturality is what must be proved.}{Conversely, suppose each \(α_{A}\) is an isomorphism, and set
+\(β_{A} = α_{A}^{-1}\). The only question is whether \(β\;{:}\;G ⇒ F\)
+is natural.}
+\step{The candidate is natural.}{\(β_{B} ∘ α_{B} = 1\) and \(α_{A} ∘ β_{A} = 1\) cancel the outer maps.}{Start from the naturality of \(α\), \(G(f) ∘ α_{A} = α_{B} ∘ F(f)\).
+Compose with \(β_{B}\) on the left and \(β_{A}\) on the right:
+\(β_{B} ∘ G(f) = F(f) ∘ β_{A}\). That is the naturality square of \(β\),
+so \(β\) is an inverse of \(α\) in \([𝒜, ℬ]\). ∎}
+\end{steps}
+
+\Needspace{12\baselineskip}
+
+\head{When two categories are ``the same''}
+
+\nexttarget{it-\bookid-3.5}\statement{Definition 3.5}{Equivalence of categories}{Leinster 1.3.15}{An \emph{equivalence} between \(𝒜\) and \(ℬ\) consists of functors
+\(F\;{:}\;𝒜 → ℬ\) and \(G\;{:}\;ℬ → 𝒜\) and natural isomorphisms
+\(η\;{:}\;1_{𝒜} ⇒ G ∘ F\) and \(ε\;{:}\;F ∘ G ⇒ 1_{ℬ}\). Then \(𝒜\) and
+\(ℬ\) are \emph{equivalent}, written \(𝒜 ≃ ℬ\), and \(F\) and \(G\) are
+\emph{equivalences}. An isomorphism of categories
+(\xref{it-V-2.2}{Definition 2.2}) asks for \(G ∘ F = 1_{𝒜}\) and
+\(F ∘ G = 1_{ℬ}\); an equivalence asks only for isomorphisms.}
+
+Equivalence is the right notion of ``same category''. The standard
+example compares spaces with matrices.
+
+\emph{Example (Leinster 1.3.33).} Let \(\mathbf{FDVect}_{k}\) be the
+full subcategory of \(\mathbf{Vect}_{k}\) whose objects are the
+finite-dimensional spaces, and \(\mathbf{Mat}_{k}\) the category whose
+objects are the natural numbers 0, 1, 2, \(\ldots\), whose maps
+\(n → m\) are the \(m × n\) matrices over \(k\), and whose composition
+is matrix multiplication. \xref{ex-V-3.7}{Exercise 3.7} shows that
+\(\mathbf{Mat}_{k} ≃ \mathbf{FDVect}_{k}\).
+
+\figVthreeEquivalence
+
+Isomorphism of categories is too strict: \(\mathbf{FDVect}_{k}\) has
+many different but isomorphic copies of each \(k^{n}\), while
+\(\mathbf{Mat}_{k}\) has exactly one object for each dimension. They are
+not isomorphic (\xref{ex-V-3.8}{exercise 3.8}), but they are equivalent
+(\xref{ex-V-3.7}{exercise 3.7}), and for every categorical purpose they
+are the same.
+
+Equality of objects is too fine a notion to matter; isomorphism is what
+counts, and for categories this means asking for \(G ∘ F ≅ 1\) rather
+than \(G ∘ F = 1\).
+
+\head{Testing for equivalence}
+
+To use \xref{it-V-3.5}{Definition 3.5} directly, one must build \(G\),
+\(η\) and \(ε\). There is a test that looks at \(F\) alone.
+
+\nexttarget{it-\bookid-3.6}\statement{Definition 3.6}{Essentially surjective}{Leinster 1.3.17}{A functor \(F\;{:}\;𝒜 → ℬ\) is \emph{essentially surjective on objects}
+if every object of \(ℬ\) is isomorphic to \(F(A)\) for some object \(A\)
+of \(𝒜\).}
+
+\xref{it-V-3.7}{Proposition 3.7} below gives the practical test for
+equivalence:
+
+\nopagebreak
+
+\display{F \text{ is an equivalence} \iff F \text{ is full, faithful and essentially surjective on objects}}
+
+\nexttarget{it-\bookid-3.7}\statement{Proposition 3.7}{Testing for equivalence}{}{A functor \(F\;{:}\;𝒜 → ℬ\) is an equivalence if and only if it is full,
+faithful and essentially surjective on objects (Leinster 1.3.18).}
+
+\head{Proof, first half: an equivalence passes the test}
+
+\begin{steps}
+\step{\(F\) is essentially surjective.}{}{If \(F\) is an equivalence, with \(G\), \(η\) and \(ε\) as in
+\xref{it-V-3.5}{Definition 3.5}, then each \(B\) is isomorphic to
+\(F(G(B))\), by \(ε_{B}\), so \(F\) is essentially surjective.}
+\step{\(F\) is faithful.}{The formula recovers \(f\) from \(F(f)\).}{For \(f\;{:}\;A → A^{\prime}\), naturality of \(η\) gives
+\(f = η_{A^{\prime}}^{-1} ∘ GF(f) ∘ η_{A}\). So \(F(f) = F(f^{\prime})\)
+forces \(f = f^{\prime}\): \(F\) is faithful, and by the same argument
+with \(ε\), so is \(G\).}
+\step{\(F\) is full.}{Step 2 says what \(f\) must be if \(F(f) = g\), so there is only one
+candidate.}{Given \(g\;{:}\;F(A) → F(A^{\prime})\), put
+\(f = η_{A^{\prime}}^{-1} ∘ G(g) ∘ η_{A}\). By naturality of \(η\),
+\(GF(f) = η_{A^{\prime}} ∘ f ∘ η_{A}^{-1} = G(g)\), and since \(G\) is
+faithful, \(F(f) = g\): \(F\) is full.}
+\end{steps}
+
+\head{Proof, second half: the test gives an equivalence}
+
+If \(F\) is full, faithful and essentially surjective, we must build
+\(G\), then \(ε\), then \(η\).
+
+\begin{steps}
+\step{\(G\) on objects.}{}{For each object \(B\) of \(ℬ\), choose an object \(G(B)\) of \(𝒜\) and
+an isomorphism \(ε_{B}\;{:}\;F(G(B)) → B\) (essential surjectivity; the
+choices use the axiom of choice, in a form for collections when the
+objects of \(ℬ\) do not form a set, see \xref{sec-V-8}{section 8}).}
+\step{\(G\) on maps.}{}{For \(g\;{:}\;B → B^{\prime}\), the map
+\(ε_{B^{\prime}}^{-1} ∘ g ∘ ε_{B}\;{:}\;F(G(B)) → F(G(B^{\prime}))\) is
+\(F(h)\) for exactly one \(h\;{:}\;G(B) → G(B^{\prime})\), because \(F\)
+is full and faithful; set \(G(g) = h\).
+
+\figVthreeLift}
+\step{\(G\) is a functor.}{\(F\) is faithful, so two maps with the same image under \(F\) are
+equal. In the same way, \(F(G(1_{B}))\) and \(F(1_{GB})\) are both the
+identity.}{Uniqueness makes \(G\) a functor: \(F(G(g^{\prime}) ∘ G(g))\) and
+\(F(G(g^{\prime} ∘ g))\) are both
+\(ε_{B^{\prime\prime}}^{-1} ∘ g^{\prime} ∘ g ∘ ε_{B}\).}
+\step{\(ε\) is a natural isomorphism.}{This equation is the square of step 2.}{By construction \(ε_{B^{\prime}} ∘ F(G(g)) = g ∘ ε_{B}\), so
+\(ε\;{:}\;F ∘ G ⇒ 1_{ℬ}\) is a natural isomorphism.}
+\step{The other isomorphism, one object at a time.}{}{For an object \(A\) of \(𝒜\), the isomorphism
+\(ε_{FA}\;{:}\;F(G(F(A))) → F(A)\) is \(F(θ_{A})\) for a unique
+\(θ_{A}\;{:}\;G(F(A)) → A\), which is an isomorphism because a full and
+faithful functor reflects isomorphisms
+(\xref{ex-V-3.14}{exercise 3.14}).}
+\step{It is natural too.}{}{The \(θ_{A}\) are natural: for \(f\;{:}\;A → A^{\prime}\), \(F\) sends
+\(f ∘ θ_{A}\) and \(θ_{A^{\prime}} ∘ G(F(f))\) to the two sides of the
+naturality square of \(ε\) at \(F(f)\), and \(F\) is faithful.}
+\step{Conclusion.}{}{So \(θ\;{:}\;G ∘ F ⇒ 1_{𝒜}\) is a natural isomorphism, and its inverse
+(\xref{it-V-3.4}{Lemma 3.4}) is the required \(η\;{:}\;1_{𝒜} ⇒ G ∘ F\).
+∎}
+\end{steps}
+
+\begin{mistakes}
+\mistake{Checking the naturality square for one map only.}{The square must commute for every map \(f\;{:}\;A → B\) of \(𝒜\).}
+\mistake{Confusing ``\(F(A) ≅ G(A)\) for every \(A\)'' with ``\(F ≅ G\)''.}{The isomorphisms must form a natural family. For a finite set \(X\) with
+\(n ≥ 2\) elements, the permutations of \(X\) and the ways of listing
+\(X\) in order are both \(n!\) in number, but no choice of bijections
+between them is natural with respect to the bijections of \(X\): a
+natural one would have to send the identity permutation to a listing
+that every permutation of \(X\) preserves (Leinster 1.3.31).}
+\mistake{Confusing equivalence with isomorphism of categories.}{An equivalence asks only for \(G ∘ F ≅ 1\) and \(F ∘ G ≅ 1\), not for
+equalities.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Natural transformations are the maps of the functor category
+\([𝒜^{\mathrm{op}}, \mathbf{Set}]\), the category of presheaves on
+\(𝒜\). The Yoneda lemma (\xref{sec-V-10}{section 10}) computes the
+natural transformations out of a representable presheaf. When \(𝒜\) is
+small (its maps form a set, \xref{sec-V-8}{section 8}),
+\xref{sec-V-16}{section 16} shows that this category has all limits and
+colimits, computed object by object, and Book VII shows that it is a
+topos.
+
+A natural transformation between presheaves on the open sets of a space
+is a family of functions that commutes with restriction; these are
+exactly the maps of sheaves in Book VIII. \xref{sec-V-22}{Section 22}
+(Kan extensions) asks for the best approximation of a functor along
+another, a universal property stated with natural transformations.
+
+\takeaway{A natural transformation is a family of maps compatible with every map
+of the category; equivalences are the full, faithful and essentially
+surjective functors.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-3.2}{3.2},
+\xref{ex-\bookid-3.3}{3.3}, \xref{ex-\bookid-3.7}{3.7},
+\xref{ex-\bookid-3.10}{3.10}, \xref{ex-\bookid-3.12}{3.12}.
+
+\exercise{3.1}{}{}{Show that the identity \(1_{F}\;{:}\;F ⇒ F\) is natural.}
+\exercise{3.2}{}{}{For a group \(G\) and functors \(X\), \(Y\;{:}\;G → \mathbf{Set}\)
+(\(G\)-sets), show that the natural transformations \(X ⇒ Y\) are
+exactly the \(G\)-equivariant maps, the functions \(α\) with
+\(α(g · x) = g · α(x)\).}
+\exercise{3.3}{◆}{}{For order-preserving maps \(f\), \(g\;{:}\;P → Q\) between preordered
+sets, show that there is a natural transformation \(f ⇒ g\) if and only
+if \(f(p) ≤ g(p)\) for all \(p\), and that it is then unique.}
+\exercise{3.4}{}{}{Check the naturality square of det :
+\({\operatorname{GL}_{2}} ⇒ ({−})^{×}\) for a ring homomorphism
+\(φ\;{:}\;R → S\).}
+\exercise{3.5}{}{}{Show that the componentwise composite of two natural transformations is
+natural.}
+\exercise{3.6}{}{}{Show that the maps \(Λ_{V}\;{:}\;V → V^{**}\) of
+\xref{it-III-11.16}{Book III, Theorem 11.16} form a natural
+transformation \(1 ⇒ ({−})^{**}\) between functors
+\(\mathbf{Vect}_{k} → \mathbf{Vect}_{k}\).}
+\exercise{3.7}{◆}{cf. Leinster, 1.3}{Show that \(\mathbf{Mat}_{k}\) and \(\mathbf{FDVect}_{k}\) are
+equivalent. Is there a canonical functor in one of the two directions?}
+\exercise{3.8}{◆}{}{Explain why these two categories are not isomorphic.}
+\exercise{3.9}{}{}{Describe \([\mathbf{1}, 𝒜]\), where \(\mathbf{1}\) has one object and
+one map.}
+\exercise{3.10}{}{}{Describe the category \([\mathbf{2}, \mathbf{Set}]\), where
+\(\mathbf{2}\) is the ordered set \(\{0 < 1\}\).}
+\exercise{3.11}{}{}{For a discrete category \(D\), describe the natural transformations
+between functors \(D → ℬ\).}
+\exercise{3.12}{◆}{}{Show that the only natural transformation
+\(1_{\mathbf{Set}} ⇒ 1_{\mathbf{Set}}\) is the identity.}
+\exercise{3.13}{◆}{cf. Leinster, 1.3}{Show that a composite of equivalences is an equivalence.}
+\exercise{3.14}{◆}{}{If \(F\) is full and faithful, prove that \(f\) is an isomorphism
+whenever \(F(f)\) is.}
+\exercise{3.15}{★}{}{Find all natural transformations
+\(1_{\mathbf{Grp}} ⇒ 1_{\mathbf{Grp}}\).}
+
+\hinthead
+
+\hint{3.3}{Between two objects of a preordered set there is at most one map.}
+\hint{3.7}{Use \xref{it-V-3.7}{Proposition 3.7} with the functor \(n ↦ k^{n}\).}
+\hint{3.8}{In \(\mathbf{Mat}_{k}\), isomorphic objects are equal.}
+\hint{3.12}{Use the maps \(1 → X\) that pick out an element.}
+\hint{3.13}{Compose the functors, and build the components of the new natural
+isomorphisms from the old ones.}
+\hint{3.14}{Lift the inverse of \(F(f)\) to \(𝒜\) using fullness, then use
+faithfulness.}
+\hint{3.15}{A homomorphism \(ℤ → G\) picks out an element of \(G\). Show that
+\(α_{G}(g) = g^{n}\) for a fixed \(n ∈ ℤ\), then test which \(n\) give
+homomorphisms of the dihedral groups.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  Inverses in a category are unique (\xref{it-V-1.3}{Proposition 1.3}),
+  and composites of isomorphisms are isomorphisms
+  (\xref{ex-V-1.4}{exercise 1.4}).
+\item
+  Functors preserve isomorphisms (\xref{it-V-2.7}{Proposition 2.7}).
+\item
+  A natural transformation is a natural isomorphism if and only if each
+  component is an isomorphism (\xref{it-V-3.4}{Lemma 3.4}).
+\item
+  A functor is an equivalence if and only if it is full, faithful and
+  essentially surjective on objects (\xref{it-V-3.7}{Proposition 3.7}).
+\end{enumerate}}

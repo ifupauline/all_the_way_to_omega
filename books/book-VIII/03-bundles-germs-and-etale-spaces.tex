@@ -1,0 +1,498 @@
+\gdef\seclabel{When needed}\sectionpage{3}{Bundles, germs and étale spaces}{after Mac Lane and Moerdijk, §II.4--6\par\lab{You need} \xref{sec-VIII-2}{Section 2} (sheaves on a space);
+\xref{sec-IV-12}{Book IV, section 12} (bundles, sections, local
+homeomorphisms); \xref{sec-V-5}{Book V, sections 5} (units and counits)
+and \xref{sec-V-19}{19} (filtered colimits);
+\xref{sec-VII-23}{Book VII, section 23} (sheaves and germs)\par\lab{When needed:} for sheaves as local homeomorphisms, and for stalks.}
+
+\head{The question}
+
+\xref{it-VII-23.3}{Book VII, Theorem 23.3} stated that sheaves on \(X\)
+are the same as local homeomorphisms over \(X\), and left most of it
+unproved. This section proves it. The proof also produces, for every
+presheaf, the \emph{associated sheaf}: the best approximation of the
+presheaf by a sheaf.
+
+\head{The idea}
+
+A sheaf has two pictures. The \emph{functorial} one lists the elements
+over each open set. The \emph{geometric} one is a space lying over
+\(X\), made of all germs: over each point there is a stalk, and every
+element \(s ∈ F(U)\) is a slice \(\dot{s}(U)\) lying flat over \(U\).
+Mac Lane and Moerdijk compare it to a shish kebab, with the stalk as the
+skewer.
+
+\figVIIIthreeSlices
+
+The two pictures explain each other. That sections glue is the statement
+that continuity is local. That a sheaf is recovered from its germs is
+the statement that an element is determined by what it is near each
+point, and that any coherent choice of germs comes from an element.
+
+\head{From spaces over \(X\) to sheaves: sections}
+
+\nexttarget{it-\bookid-3.1}\statement{Definition 3.1}{Bundle; sections; étale bundle}{Mac Lane and Moerdijk, §II.4 and §II.6}{A \emph{bundle} over \(X\) is a continuous map \(p\;{:}\;Y → X\). The
+category of bundles is the slice \(\mathbf{Top}/X\): an arrow from \(p\)
+to \(p^{\prime}\) is a continuous map \(h\) with \(p^{\prime} ∘ h = p\).
+
+For \(U ⊆ X\) open, let \(Γ(Y)(U)\) be the set of sections of \(p\) over
+\(U\), that is of continuous \(s\;{:}\;U → Y\) with \(p(s(x)) = x\)
+(\xref{it-IV-12.10}{Book IV, Definition 12.10}). By
+\xref{it-IV-12.14}{Book IV, Theorem 12.14}, \(Γ(Y)\) is a sheaf.
+Composing sections with \(h\) makes \(Γ\) a functor
+\(\mathbf{Top}/X → \operatorname{PSh}(X)\) with values in
+\(\operatorname{Sh}(X)\).
+
+The bundle is \emph{étale} if \(p\) is a local homeomorphism
+(\xref{it-IV-12.9}{Book IV, Definition 12.9}). \(\mathbf{Et}(X)\) is the
+full subcategory of étale bundles; we also call \(Y\) an \emph{étale
+space} over \(X\).}
+
+\head{From presheaves to spaces over \(X\): germs}
+
+\nexttarget{it-\bookid-3.2}\statement{Definition 3.2}{Germ; stalk}{Mac Lane and Moerdijk, §II.5}{Let \(P\) be a presheaf on \(X\) and \(x ∈ X\). For open neighbourhoods
+\(U\), \(V\) of \(x\), elements \(s ∈ P(U)\) and \(t ∈ P(V)\) have the
+same \emph{germ} at \(x\) if \(s|W = t|W\) for some open \(W\) with
+\(x ∈ W ⊆ U ∩ V\). The \emph{stalk} \(P_{x}\) is the set of all germs
+\(\mathrm{germ}_{x}(s)\), with \(s ∈ P(U)\) and \(x ∈ U\). It is the
+colimit of the sets \(P(U)\) over the neighbourhoods \(U\) of \(x\), a
+filtered colimit (\xref{sec-V-19}{Book V, section 19}). An arrow
+\(h\;{:}\;P → Q\) induces \(h_{x}\;{:}\;P_{x} → Q_{x}\),
+\(\mathrm{germ}_{x}(s) ↦ \mathrm{germ}_{x}(h_{U}(s))\).}
+
+\nexttarget{it-\bookid-3.3}\statement{Definition 3.3}{The bundle of germs}{Mac Lane and Moerdijk, §II.5}{Let \(Λ(P)\) be the disjoint union of the stalks \(P_{x}\), \(x ∈ X\),
+and \(p\;{:}\;Λ(P) → X\) the map sending \(P_{x}\) to \(x\). Each
+\(s ∈ P(U)\) gives a function
+
+\display{\dot{s} : U \to \Lambda(P), \qquad \dot{s}(x) = \mathrm{germ}_x(s)}
+
+Give \(Λ(P)\) the topology whose open sets are the unions of sets
+\(\dot{s}(U)\), for \(U\) open and \(s ∈ P(U)\).}
+
+\nexttarget{it-\bookid-3.4}\statement{Theorem 3.4}{The space of germs is étale}{Mac Lane and Moerdijk, §II.5}{The sets \(\dot{s}(U)\) form a basis. The map \(p\;{:}\;Λ(P) → X\) is a
+local homeomorphism, and each \(\dot{s}\) is a section of \(p\) over
+\(U\) and a homeomorphism from \(U\) onto the open set \(\dot{s}(U)\).
+The maps \(h_{x}\) together form a continuous map
+\(Λ(h)\;{:}\;Λ(P) → Λ(Q)\) over \(X\), so \(Λ\) is a functor
+\(\operatorname{PSh}(X) → \mathbf{Et}(X)\).}
+
+\emph{Proof.} \emph{A basis.} Let \(s ∈ P(U)\) and \(t ∈ P(V)\). The set
+\(N = \{x ∈ U ∩ V\;{:}\;\mathrm{germ}_{x}(s) = \mathrm{germ}_{x}(t)\}\)
+is open: if \(s\) and \(t\) agree on \(W ∋ x\), then \(W ⊆ N\). Moreover
+\(\dot{s}(U) ∩ \dot{t}(V) = \dot{s}(N)\), and \(\dot{s}(N)\) is the set
+given by \(s|N ∈ P(N)\). So the sets \(\dot{s}(U)\) form a basis.
+
+\figVIIIthreeBasis
+
+\emph{The maps \(\dot{s}\) and \(p\).} The set
+\(\dot{s}^{-1}(\dot{t}(V))\) is \(N\), so \(\dot{s}\) is continuous. It
+is injective, since \(p ∘ \dot{s}\) is the inclusion of \(U\), and it
+sends an open \(W ⊆ U\) to the open set given by \(s|W\). So \(\dot{s}\)
+is a homeomorphism onto \(\dot{s}(U)\). On \(\dot{s}(U)\) the map \(p\)
+is its inverse. Hence \(p\) is continuous and a local homeomorphism.
+
+\emph{Arrows.} For \(h\;{:}\;P → Q\), put \(t = h_{U}(s)\). Then
+\(Λ(h) ∘ \dot{s} = \dot{t}\). So on the open set \(\dot{s}(U)\),
+\(Λ(h)\) is \(p\) followed by the continuous map \(\dot{t}\), and it is
+continuous. ∎
+
+\head{Sections of an étale space}
+
+\nexttarget{it-\bookid-3.5}\statement{Proposition 3.5}{Sections of an étale bundle}{Mac Lane and Moerdijk, Proposition II.6.1}{Let \(p\;{:}\;E → X\) be étale.
+
+(a) \(p\) is an open map, and every section of \(p\) over an open set is
+an open map.
+
+(b) Through every point \(e ∈ E\) passes a section \(s\) with
+\(s(p(e)) = e\), and the images of sections form a basis of \(E\).
+
+(c) The set where two sections agree is open. So evaluation
+\(\mathrm{germ}_{x}(s) ↦ s(x)\) is a bijection from the stalk
+\(Γ(E)_{x}\) to the fibre \(p^{-1}(x)\).
+
+(d) A function \(k\) from \(E\) to a space \(T\) is continuous if
+\(k ∘ s\) is continuous for every \(s\) in a family of sections whose
+images cover \(E\).}
+
+\emph{Proof.} Let \(N ⊆ E\) be open such that \(p\) restricts to a
+homeomorphism from \(N\) onto the open set \(p(N)\), and let \(q\) be
+its inverse. Then \(q\) is a section over \(p(N)\). By the definition of
+étale, such \(N\) contain every point and can be taken inside any given
+neighbourhood. This gives (b).
+
+In (a), \(p\) is open by \xref{it-IV-12.11}{Book IV, Proposition 12.11}.
+Let \(s\) be a section over \(U\), \(W ⊆ U\) open and \(x ∈ W\). Take
+\(N ∋ s(x)\) as above. On the open set \(W ∩ s^{-1}(N) ∋ x\), \(s\) is
+\(q\), so \(s\) maps it onto an open set, contained in \(s(W)\). So
+\(s(W)\) is open.
+
+In (c), the first statement is
+\xref{it-IV-12.11}{Book IV, Proposition 12.11}. It says that two
+sections with the same value at \(x\) have the same germ at \(x\), so
+evaluation is injective. By (b) it is surjective.
+
+For (d): by (a), \(s\) is a homeomorphism from \(U\) onto the open set
+\(s(U)\), so \(k\) is continuous on \(s(U)\). These open sets cover
+\(E\). ∎
+
+\head{The two constructions are adjoint}
+
+\nexttarget{it-\bookid-3.6}\statement{Theorem 3.6}{Presheaves and bundles}{Mac Lane and Moerdijk, Theorem II.6.2}{The functor \(Λ\;{:}\;\operatorname{PSh}(X) → \mathbf{Top}/X\) is left
+adjoint to \(Γ\). The unit and the counit are
+
+\display{\eta_P : P \to \Gamma\Lambda(P),\ \ s \mapsto \dot{s} \qquad\qquad \varepsilon_Y : \Lambda\Gamma(Y) \to Y,\ \ \mathrm{germ}_x(s) \mapsto s(x)}}
+
+Moreover \(η_{P}\) is an isomorphism if and only if \(P\) is a sheaf,
+and \(ε_{Y}\) is an isomorphism if and only if \(Y\) is étale. The
+walkthrough below proves this.
+
+\figVIIIthreeAdjunction
+
+\head{Proof, step by step: germs and sections are adjoint (Theorem 3.6)}
+
+\begin{steps}
+\step{The unit.}{\(\dot{s}\) is a continuous section by \xref{it-VIII-3.4}{Theorem 3.4};
+the function of \(s|V\) is \(\dot{s}\) restricted to \(V\); and
+\(Λ(h) ∘ \dot{s}\) is the function of \(h_{U}(s)\).}{\(η_{P}\) sends \(s ∈ P(U)\) to the section \(\dot{s}\). It is an arrow
+of presheaves, natural in \(P\).}
+\step{The counit is well defined.}{This is the definition of the germ in the presheaf \(Γ(Y)\).}{If \(s\) and \(t\) are sections of \(Y\) with the same germ at \(x\),
+they agree near \(x\), so \(s(x) = t(x)\).}
+\step{The counit is continuous.}{\(s\) is continuous, and \(ε_{Y}(\mathrm{germ}_{y}(s)) = s(y) ∈ W\) for
+\(y ∈ N\).}{Let \(W ⊆ Y\) be open and \(ε_{Y}(\mathrm{germ}_{x}(s)) = s(x) ∈ W\).
+Then \(N = s^{-1}(W)\) is open, and the basic open set
+\(\{\mathrm{germ}_{y}(s)\;{:}\;y ∈ N\}\) contains
+\(\mathrm{germ}_{x}(s)\) and is sent into \(W\). It is natural in \(Y\).}
+\step{First triangle identity.}{\(η\) sends \(s\) to \(\dot{s}\), and \(Γ(ε_{Y})\) composes a section
+with \(ε_{Y}\).}{For \(s ∈ Γ(Y)(U)\), the section \(ε_{Y} ∘ \dot{s}\) is
+\(x ↦ ε_{Y}(\mathrm{germ}_{x}(s)) = s(x)\), that is \(s\). So the
+composite \(Γ(Y) → ΓΛΓ(Y) → Γ(Y)\) is the identity (left triangle
+below).}
+\step{Second triangle identity.}{\xref{it-V-5.4}{Book V, Theorem 5.4}.}{For \(s ∈ P(U)\), \(Λ(η_{P})\) sends \(\mathrm{germ}_{x}(s)\) to the
+germ at \(x\) of the section \(\dot{s}\), and \(ε\) sends this to
+\(\dot{s}(x) = \mathrm{germ}_{x}(s)\). So the composite
+\(Λ(P) → ΛΓΛ(P) → Λ(P)\) is the identity, and \(Λ ⊣ Γ\).
+
+\figVIIIthreeTriangles}
+\step{\(η_{P}\) for a sheaf.}{\xref{ex-VII-23.15}{Book VII, exercise 23.15}. Injectivity is the
+uniqueness of gluing. For surjectivity, a section is locally of the form
+\(\dot{s}\), and the local elements glue.}{If \(P\) is a sheaf, \(s ↦ \dot{s}\) is a bijection from \(P(U)\) to the
+sections of \(Λ(P)\) over \(U\), for every \(U\). Conversely, if
+\(η_{P}\) is an isomorphism, \(P\) is isomorphic to the sheaf \(ΓΛ(P)\),
+so it is a sheaf.}
+\step{\(ε_{Y}\) for an étale bundle.}{\xref{it-VIII-3.5}{Proposition 3.5} (c) gives the bijection on each
+fibre, \xref{it-VIII-3.5}{Proposition 3.5} (a) says that \(s(U)\) is
+open, and \xref{it-VIII-3.4}{Theorem 3.4} says that \(ΛΓ(Y)\) is étale.}{If \(Y\) is étale, \(ε_{Y}\) is a bijection. It sends the basic open set
+of a section \(s\) over \(U\) onto \(s(U)\), which is open. So \(ε_{Y}\)
+is a continuous open bijection: a homeomorphism. Conversely, if
+\(ε_{Y}\) is a homeomorphism over \(X\), \(Y\) is étale because
+\(ΛΓ(Y)\) is. ∎}
+\end{steps}
+
+\head{Sheaves are the same as étale spaces}
+
+\nexttarget{it-\bookid-3.7}\statement{Corollary 3.7}{}{Mac Lane and Moerdijk, Corollaries II.6.3 and II.6.5}{(a) \(Γ\) and \(Λ\) restrict to an equivalence
+\(\operatorname{Sh}(X) ≃ \mathbf{Et}(X)\).
+
+(b) For sheaves \(F\) and \(G\), an arrow \(F → G\) is the same as a
+continuous map \(Λ(F) → Λ(G)\) over \(X\). It is also the same as a
+family of functions \(h_{x}\;{:}\;F_{x} → G_{x}\) such that, for all
+\(s ∈ F(U)\), the function \(x ↦ h_{x}(\mathrm{germ}_{x}(s))\) is a
+continuous section of \(Λ(G)\). In particular, two arrows with the same
+stalk maps are equal.}
+
+\emph{Proof.} (a) By \xref{it-VIII-3.6}{Theorem 3.6}, \(η\) and \(ε\)
+are isomorphisms on sheaves and on étale bundles. \(Γ\) takes values in
+sheaves and \(Λ\) in étale bundles.
+
+(b) The first statement is the full and faithful part of (a). A family
+\((h_{x})\) is the same as a function \(Λ(F) → Λ(G)\) over \(X\). By
+\xref{it-VIII-3.5}{Proposition 3.5} (d), applied to the sections
+\(\dot{s}\), it is continuous exactly when the stated condition holds. ∎
+
+\head{The associated sheaf}
+
+\nexttarget{it-\bookid-3.8}\statement{Theorem 3.8}{The associated sheaf}{Mac Lane and Moerdijk, Theorem II.5.2 and Corollary II.5.4}{Put \(a(P) = ΓΛ(P)\), the sheaf of continuous sections of the germs of
+\(P\).
+
+(a) \(a\) is left adjoint to the inclusion
+\(\operatorname{Sh}(X) → \operatorname{PSh}(X)\): every arrow \(θ\) from
+\(P\) to a sheaf \(F\) factors as \(θ = σ ∘ η_{P}\) for exactly one
+\(σ\;{:}\;a(P) → F\).
+
+(b) \(η_{P}\) induces bijections \(P_{x} → a(P)_{x}\) on all stalks.
+
+(c) \(a\) preserves finite limits.
+
+\(a\) is the \emph{associated sheaf functor}, or \emph{sheafification}.}
+
+\figVIIIthreeSheafify
+
+Sheafification follows from the geometric picture: take all germs of
+\(P\), then all continuous sections. This repairs both possible failures
+of a presheaf. Elements that agree locally become equal, because they
+have the same germs. Compatible families that did not glue now do,
+because sections glue. The stalks do not change: near a point, \(P\) and
+\(a(P)\) are the same.
+
+\figVIIIthreeRepair
+
+\emph{Proof.} (a) For a sheaf \(F\) there are bijections
+
+\display{\begin{aligned} \mathrm{Hom}(P, F) &\cong \mathrm{Hom}(P, \Gamma\Lambda(F)) \cong (\mathbf{Top}/X)(\Lambda(P), \Lambda(F)) \\ &\cong \mathrm{Hom}(\Gamma\Lambda(P), \Gamma\Lambda(F)) \cong \mathrm{Hom}(a(P), F). \end{aligned}}
+
+The steps are: \(η_{F}\) is an isomorphism; \(Λ ⊣ Γ\); \(Γ\) is full and
+faithful on étale bundles; \(η_{F}\) again. The identity of \(a(P)\)
+corresponds to \(η_{P}\).
+
+(b) Compose with the evaluation \(a(P)_{x} → p^{-1}(x) = P_{x}\) of
+\xref{it-VIII-3.5}{Proposition 3.5} (c). The germ of \(s\) goes to the
+germ of \(\dot{s}\), then to \(\dot{s}(x) = \mathrm{germ}_{x}(s)\). So
+the composite is the identity, and evaluation is a bijection.
+
+(c) Let \(L\) be the limit of a finite diagram of presheaves \(P_{k}\),
+and \(M\) the limit of the \(a(P_{k})\), both pointwise. The arrows
+\(a(L) → a(P_{k})\) give a canonical arrow \(c\;{:}\;a(L) → M\). The
+stalk at \(x\) is a filtered colimit, so it preserves pointwise finite
+limits (\xref{it-V-19.4}{Book V, Theorem 19.4}). So \(c_{x}\) is, up to
+the bijections of (b), the identity of the limit of the \((P_{k})_{x}\).
+All \(c_{x}\) are bijections, so \(c\) is an isomorphism
+(\xref{ex-VII-28.11}{Book VII, exercise 28.11}). ∎
+
+\head{Checking on stalks}
+
+Stalks are the tool for checking statements about sheaves: an arrow is
+monic or epic exactly when it is so on every stalk
+(\xref{it-VIII-3.9}{Theorem 3.9}), and an isomorphism exactly when it is
+bijective on every stalk
+(\xref{ex-VII-28.11}{Book VII, exercise 28.11}). But stalks alone do not
+determine a sheaf. The topology of \(Λ(F)\), which says how the germs
+hang together, is the other half of the information.
+
+\nexttarget{it-\bookid-3.9}\statement{Theorem 3.9}{Monic and epic arrows of sheaves}{}{(Mac Lane and Moerdijk, Proposition II.6.6.) Let \(h\;{:}\;F → G\) be an
+arrow of \(\operatorname{Sh}(X)\).
+
+(a) \(h\) is monic if and only if every \(h_{x}\) is injective, if and
+only if every \(h_{U}\) is injective.
+
+(b) \(h\) is epic if and only if every \(h_{x}\) is surjective, if and
+only if every element of \(G\) is \emph{locally} in the image: for every
+\(t ∈ G(U)\) there are an open cover \((U_{i})\) of \(U\) and
+\(s_{i} ∈ F(U_{i})\) with \(h(s_{i}) = t|U_{i}\).}
+
+\emph{Proof.} \emph{From stalks to \(h\).} Suppose \(k ∘ h = l ∘ h\)
+with \(k\), \(l\;{:}\;G → H\). Then \(k_{x} ∘ h_{x} = l_{x} ∘ h_{x}\)
+for all \(x\). If all \(h_{x}\) are surjective, then \(k_{x} = l_{x}\)
+for all \(x\), so \(k = l\) by \xref{it-VIII-3.7}{Corollary 3.7} (b),
+and \(h\) is epic. The same argument on the other side shows that \(h\)
+is monic if all \(h_{x}\) are injective.
+
+\emph{Monic.} If \(h\) is monic, every \(h_{U}\) is injective by
+\xref{it-VIII-2.7}{Corollary 2.7}. If every \(h_{U}\) is injective, so
+is every \(h_{x}\): suppose
+\(h_{x}(\mathrm{germ}_{x}(s)) = h_{x}(\mathrm{germ}_{x}(t))\). Then
+\(h(s)\) and \(h(t)\) agree on some neighbourhood \(W\) of \(x\), so
+\(h_{W}(s|W) = h_{W}(t|W)\), so \(s|W = t|W\), and the germs are equal.
+
+\emph{Epic.} Let \(h\) be epic. The functor \(F ↦ F_{x}\) from
+\(\operatorname{Sh}(X)\) to \(\mathbf{Set}\) is a left adjoint, of the
+skyscraper functor \(A \mapsto \mathrm{Sky}_x(A)\)
+(\xref{ex-VII-28.6}{Book VII, exercise 28.6}), so it preserves pushouts.
+An arrow is epic exactly when the square with sides \(h\), \(h\), 1, 1
+is a pushout (\xref{ex-V-M15}{Book V, mixed problem M15}). So \(h_{x}\)
+is epic in \(\mathbf{Set}\), that is, surjective.
+
+\emph{Local form.} If all \(h_{x}\) are surjective, let \(t ∈ G(U)\) and
+\(x ∈ U\). Then \(\mathrm{germ}_{x}(t) = \mathrm{germ}_{x}(h(s))\) for
+some \(s ∈ F(V)\) with \(x ∈ V\). So \(t\) and \(h(s)\) agree on a
+neighbourhood of \(x\) contained in \(U ∩ V\), and these neighbourhoods
+cover \(U\). Conversely, given a germ \(\mathrm{germ}_{x}(t)\) with
+\(t ∈ G(U)\), take \(U_{i} ∋ x\) in the cover. Then
+\(\mathrm{germ}_{x}(t) = h_{x}(\mathrm{germ}_{x}(s_{i}))\). ∎
+
+In (b) the functions \(h_{U}\) themselves need not be surjective
+(\xref{ex-VIII-3.10}{exercise 3.10}). This gap, between ``locally'' and
+``globally'', is what sheaf cohomology measures.
+
+\figVIIIthreeHelix
+
+\head{A diagonal test for étale maps}
+
+\nexttarget{it-\bookid-3.10}\statement{Theorem 3.10}{A diagonal test for étale maps}{}{(Mac Lane and Moerdijk, ch. II, ex. 10.) A continuous map
+\(p\;{:}\;Y → X\) is a local homeomorphism if and only if \(p\) and the
+diagonal \(δ\;{:}\;Y → Y ×_{X} Y\), \(y ↦ (y, y)\), are both open maps.}
+
+\figVIIIthreeDiagonal
+
+\emph{Proof.} Let \(p\) be a local homeomorphism. Then \(p\) is open
+(\xref{it-VIII-3.5}{Proposition 3.5} (a)). Let \(V ⊆ Y\) be open and
+\(y ∈ V\). There is an open \(N\) with \(y ∈ N ⊆ V\) on which \(p\) is
+injective. An element \((a, b)\) of \(Y ×_{X} Y\) with \(a\), \(b ∈ N\)
+satisfies \(p(a) = p(b)\), so \(a = b\). So the open set
+\((N × N) ∩ (Y ×_{X} Y)\) is \(δ(N)\), and it is contained in \(δ(V)\).
+So \(δ(V)\) is a union of open sets.
+
+Conversely, let \(p\) and \(δ\) be open, and \(y ∈ Y\). The set \(δ(Y)\)
+is open in \(Y ×_{X} Y\) and contains \((y, y)\), so there is an open
+\(N ∋ y\) with \((N × N) ∩ (Y ×_{X} Y) ⊆ δ(Y)\). This says that \(p\) is
+injective on \(N\). Since \(p\) is continuous and open, it restricts to
+a homeomorphism from \(N\) onto the open set \(p(N)\). ∎
+
+So ``étale'' can be said without points, with open maps and pullbacks
+only. In this form the definition also makes sense for locales, the
+``spaces without points'' of \xref{sec-VIII-20}{section 20}; open maps
+of locales are studied in \xref{sec-VIII-21}{section 21}.
+
+\head{Example: a space of germs that is not Hausdorff}
+
+Let \(C\) be the sheaf of continuous real functions on \(ℝ\). Let
+\(f(x) = x^{2}\) for \(x > 0\) and \(f(x) = 0\) for \(x ≤ 0\), and let
+\(g = 0\).
+
+\emph{Two different germs over 0.} \(f\) and \(g\) differ at every
+\(x > 0\), so on every neighbourhood of 0. So
+\(\mathrm{germ}_{0}(f) ≠ \mathrm{germ}_{0}(g)\), although
+\(f(0) = g(0)\). A germ contains more than a value.
+
+\figVIIIthreeSplit
+
+\emph{They cannot be separated.} A neighbourhood of
+\(\mathrm{germ}_{0}(f)\) contains a basic set
+\(\{\mathrm{germ}_{x}(k)\;{:}\;x ∈ U\}\) with
+\(\mathrm{germ}_{0}(k) = \mathrm{germ}_{0}(f)\). So \(k = f\) near 0,
+and the neighbourhood contains \(\mathrm{germ}_{x}(f)\) for all \(x\)
+close to 0. In the same way, a neighbourhood of \(\mathrm{germ}_{0}(g)\)
+contains \(\mathrm{germ}_{x}(g)\) for all \(x\) close to 0. But for
+\(x < 0\), \(f\) and \(g\) agree near \(x\), so
+\(\mathrm{germ}_{x}(f) = \mathrm{germ}_{x}(g)\). So the two
+neighbourhoods meet. The space \(Λ(C)\) is not Hausdorff, although \(ℝ\)
+is.
+
+\emph{The picture.} The slices \(\dot{f}\) and \(\dot{g}\) over \(ℝ\)
+coincide over \(({−}∞, 0)\) and are disjoint over \([0, ∞)\). They split
+at 0 ``without a last common point'': the set where they agree is open,
+as \xref{it-VIII-3.5}{Proposition 3.5} (c) requires.
+
+For holomorphic functions on \(ℂ\) this cannot happen. Two holomorphic
+functions on a connected open set that agree on a non-empty open subset
+are equal. So germs at \(x\) that are different stay different over a
+whole disc around \(x\), and the space of germs of holomorphic functions
+is Hausdorff. It is a union of Riemann surfaces: the classical theory of
+analytic continuation is the study of this étale space.
+
+\begin{mistakes}
+\mistake{Thinking that every bundle with nice fibres is étale.}{The fibres of an étale map are discrete. Over a non-empty space \(X\), a
+vector bundle with non-zero fibres is not étale, and neither is
+\(X × ℝ → X\) (\xref{ex-VIII-3.3}{exercise 3.3}).}
+\mistake{Thinking that a germ is determined by a value, or by all derivatives, at
+the point.}{A germ is an element up to restriction to smaller neighbourhoods. In the
+Example \(f(0) = g(0)\). If \(f(x)\) is replaced by
+\(\operatorname{exp}({−}1/x)\) for \(x > 0\), all derivatives of \(f\)
+and \(g\) at 0 agree as well, and still the germs at 0 are different.}
+\mistake{Checking that an arrow of sheaves is epic by asking that each \(h_{U}\)
+be surjective.}{Only local surjectivity is needed (\xref{it-VIII-3.9}{Theorem 3.9}). For
+monic arrows the test on each \(U\) is correct.}
+\mistake{Thinking that sheaves with isomorphic stalks are isomorphic.}{There must be one arrow that induces the bijections. The connected
+two-sheeted covering of the circle and the trivial covering
+\(S^{1} × \{0, 1\}\) have two-element stalks everywhere, but only the
+second has a global section.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VIII-4}{Section 4} uses étale spaces to define the inverse
+image of a sheaf along a continuous map. \xref{sec-VIII-6}{Section 6}
+constructs the associated sheaf for any site, where there are no germs,
+by applying Grothendieck's \emph{plus construction} twice. The stalk
+functors are points of the topos \(\operatorname{Sh}(X)\), and for sober
+\(X\) there are no others up to isomorphism
+(\xref{sec-VII-28}{Book VII, section 28}), and
+\xref{sec-VIII-16}{section 16} describes the points of the topos of
+sheaves on any site. For sheaves of abelian groups, the failure of
+surjectivity on sections in \xref{it-VIII-3.9}{Theorem 3.9} (b) is
+measured by the cohomology groups \(H^{n}(X, F)\) (\mbox{R.} Godement,
+\emph{Topologie algébrique et théorie des faisceaux}).
+
+\takeaway{Every sheaf is the sheaf of sections of its étale space of germs, and
+\(\operatorname{Sh}(X) ≃ \mathbf{Et}(X)\). For any presheaf \(P\), the
+sheaf \(a(P) = ΓΛ(P)\) is the universal sheaf under \(P\). It has the
+same stalks, and \(a\) preserves finite limits. Monic, epic and
+isomorphic are tested on stalks.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-3.3}{3.3},
+\xref{ex-\bookid-3.4}{3.4}, \xref{ex-\bookid-3.10}{3.10},
+\xref{ex-\bookid-3.11}{3.11}, \xref{ex-\bookid-3.15}{3.15}.
+
+\exercise{3.1}{}{}{For the sheaf \(C\) of continuous real functions on \(ℝ\), show that
+\(\mathrm{germ}_{x}(s) ↦ s(x)\) is a well-defined surjection
+\(C_{x} → ℝ\), and that it is not injective for any \(x\).}
+\exercise{3.2}{}{}{Let \(U ⊆ X\) be open. Compute the stalks of \(y(U)\) and show that
+\(Λ(y(U))\) is the inclusion \(U → X\).}
+\exercise{3.3}{}{}{A \emph{covering map} \(p\;{:}\;Y → X\) is a continuous map such that
+every \(x ∈ X\) has an open neighbourhood \(U\) for which \(p^{-1}(U)\)
+is a disjoint union of open sets, each mapped homeomorphically onto
+\(U\) by \(p\). Show that a covering map is étale, and that the
+projection \(X × ℝ → X\) is not étale when \(X ≠ ∅\).}
+\exercise{3.4}{}{cf. Mac Lane and Moerdijk, ch. II, ex. 7}{For a set \(T\), let \(P\) be the constant presheaf on \(X\) with value
+\(T\). Show that \(Λ(P)\) is the projection \(X × T → X\), where \(T\)
+has the discrete topology, and that \(a(P)(U)\) is the set of locally
+constant functions \(U → T\).}
+\exercise{3.5}{}{}{Let \(T\) be a space and \(Y = X × T\) with the projection to \(X\).
+Describe \(Γ(Y)\). For \(X = T = ℝ\), show that the counit
+\(ε_{Y}\;{:}\;ΛΓ(Y) → Y\) is surjective but not injective.}
+\exercise{3.6}{}{}{Let \(X\) be the Sierpiński space with open sets \(∅\), \(\{1\}\),
+\(X\), and \(F\) a sheaf on \(X\), seen as a function
+\(r\;{:}\;F(X) → F(\{1\})\). Describe the stalks, the points and the
+open sets of \(Λ(F)\).}
+\exercise{3.7}{}{}{Let \(X\) be a finite discrete space and \(P\) a presheaf on \(X\). Show
+that \(P_{x} = P(\{x\})\), and that \(a(P)(U)\) is the product of the
+sets \(P(\{x\})\) for \(x ∈ U\). How many elements has \(a(P)(X)\) for
+\(X = \{0, 1\}\), \(P(\{0\}) = P(\{1\}) = \{a, b\}\)?}
+\exercise{3.8}{}{}{Let \(p\;{:}\;E → X\) be étale and \(A ⊆ E\). Show that the restriction
+of \(p\) to the subspace \(A\) is étale if and only if \(A\) is open in
+\(E\).}
+\exercise{3.9}{◆}{cf. Mac Lane and Moerdijk, ch. II, ex. 10}{Let \(p\;{:}\;Y → X\) and \(q\;{:}\;Z → X\) be étale, and
+\(f\;{:}\;Y → Z\) continuous with \(q ∘ f = p\). Show that \(f\) is
+étale.}
+\exercise{3.10}{◆}{}{On the circle \(S^{1}\) let \(F(U)\) be the set of continuous functions
+\(U → ℝ\), \(G(U)\) the set of continuous maps \(U → S^{1}\), and
+\(h\;{:}\;F → G\) composition with \(t ↦\) (cos \(2πt\), sin \(2πt\)).
+Show that \(h\) is epic in \(\operatorname{Sh}(S^{1})\), but that \(h\)
+is not surjective over \(U = S^{1}\).}
+\exercise{3.11}{◆}{}{Show that \(η_{P}\;{:}\;P → a(P)\) is monic if and only if \(P\) is
+separated.}
+\exercise{3.12}{◆}{}{Let \(S\) be a sieve on \(U\), regarded as a presheaf, and \(W\) the
+union of its members. Show that \(a(S) ≅ y(W)\). Deduce that \(S\)
+covers \(U\) if and only if \(a\) sends the inclusion \(S → y(U)\) to an
+isomorphism.}
+\exercise{3.13}{◆}{cf. Mac Lane and Moerdijk, ch. II, ex. 3}{Let a group \(G\) act on a space \(X\) by homeomorphisms, such that
+every \(x\) has an open neighbourhood \(U\) with \(gU ∩ U = ∅\) for all
+\(g ≠ 1\). Show that the quotient map \(X → X/G\) onto the space of
+orbits is a covering map.}
+\exercise{3.14}{◆}{cf. Mac Lane and Moerdijk, ch. II, ex. 5}{Call a sheaf \(F\) on \(X\) \emph{locally constant} if every point of
+\(X\) has an open neighbourhood \(W\) such that \(F|W\) is isomorphic to
+the sheaf of locally constant functions into some set. Show that \(F\)
+is locally constant if and only if \(Λ(F) → X\) is a covering map.}
+\exercise{3.15}{★}{}{Let \(P\) be a presheaf and \(F\), \(G\) sheaves on \(X\). Show that an
+arrow of presheaves \(h\;{:}\;P → F\) exhibits \(F\) as the associated
+sheaf of \(P\) (that is, the arrow \(σ\;{:}\;a(P) → F\) with
+\(σ ∘ η_{P} = h\) is an isomorphism) if and only if (i) every element of
+\(F\) is locally in the image of \(h\), and (ii) two elements of
+\(P(U)\) with the same image under \(h\) agree on the members of some
+open cover of \(U\). Use this to show that every arrow \(k\;{:}\;F → G\)
+of sheaves has an image in \(\operatorname{Sh}(X)\), namely the
+associated sheaf of the presheaf \(U ↦ k_{U}(F(U))\).}
+
+\hinthead
+
+\hint{3.9}{Near \(y\), compare \(p\) with a local inverse of \(q\).}
+\hint{3.10}{For ``epic'', use sections of the covering \(ℝ → S^{1}\) over small
+arcs. For the second part, ask for a preimage of the identity of
+\(S^{1}\).}
+\hint{3.11}{When do \(s\) and \(t\) have the same germ at every point?}
+\hint{3.12}{Compute the stalks of \(S\) and the space \(Λ(S)\).}
+\hint{3.13}{The preimage of the image of \(U\) is the union of the sets \(gU\).}
+\hint{3.14}{Over \(W\), translate ``isomorphic to the constant sheaf'' into étale
+spaces with \xref{ex-VIII-3.4}{exercise 3.4}.}
+\hint{3.15}{An arrow of sheaves is an isomorphism when it is bijective on stalks.
+Translate (i) and (ii) into statements about \(h_{x}\).}

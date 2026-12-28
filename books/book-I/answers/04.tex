@@ -1,0 +1,70 @@
+\answerhead{sec-\bookid-4}{4}{Solving problems}
+
+\answer{4.1}{}{1, 3, 6, 10, 15, 21. Conjecture: \(n(n + 1)/2\).}
+\answer{4.2}{}{0, 2, 5, 9. Conjecture: \(n(n − 3)/2\).}
+\answer{4.3}{}{Each of the \(n\) vertices joins to \(n − 3\) others by a diagonal (not
+itself, not its two neighbours). That counts \(n(n − 3)\) ends of
+diagonals, and each diagonal has two ends, so there are \(n(n − 3)/2\)
+diagonals.}
+\answer{4.4}{}{Last digits of \(7^{1}\), \(7^{2}\), \(7^{3}\), \(7^{4}\), \(7^{5}\): 7,
+9, 3, 1, 7. The last digit of a product depends only on the last digits
+of the factors, so the cycle 7, 9, 3, 1 repeats with length 4. Since 100
+is a multiple of 4, the last digit of \(7^{100}\) is 1.}
+\answer{4.5}{Work backwards from the goal: a final zero is a factor 10, and a factor
+10 needs a 2 and a 5.}{24. Factors of 2 are far more plentiful than factors of 5, so count the
+5s: 20 multiples of 5 up to 100, plus one extra each from 25, 50, 75 and
+100, which contain \(5^{2}\).}
+\answer{4.6}{}{Scratch work:
+\(ab ≤ 1 ⇔ a(2 − a) ≤ 1 ⇔ a^{2} − 2a + 1 ≥ 0 ⇔ (a − 1)^{2} ≥ 0\). Proof:
+``Suppose \(a + b = 2\), so \(b = 2 − a\). Then
+\(1 − ab = 1 − 2a + a^{2} = (a − 1)^{2} ≥ 0\), so \(ab ≤ 1\).'' ∎}
+\answer{4.7}{}{1, 2, 4, 7, 11. Conjecture: \(1 + n(n + 1)/2\). Reason: the \(n\)-th
+line crosses the \(n − 1\) earlier lines at \(n − 1\) different points,
+which cut it into \(n\) pieces; each piece splits one region in two,
+adding \(n\) regions. So the count is
+\(1 + 1 + 2 + \cdots + n = 1 + n(n + 1)/2\), by
+\xref{ex-I-4.1}{exercise 4.1}.}
+\answer{4.8}{}{\((n − 2) × 180\)°. Draw the diagonals from one vertex: they cut the
+polygon into \(n − 2\) triangles, whose angles exactly make up the
+polygon's angles.}
+\answer{4.9}{}{For \(n = c\), all three terms are divisible by \(c\), and
+\(c^{2} + c + c = c(c + 2)\). For \(n = c − 1\),
+\(n^{2} + n = (c − 1)c\), so the number is \((c − 1)c + c = c^{2}\).
+Both are products of two factors greater than 1.
+
+For \(c = 41\) this gives \(n = 41\), with \(41 · 43\), and \(n = 40\),
+with \(41^{2}\). So no formula of this kind gives only primes.}
+\answer{4.10}{}{Write \(S = 1 + 2 + \cdots + n\) forwards and backwards and add the
+columns: each column is \(n + 1\), and there are \(n\) of them, so
+\(2S = n(n + 1)\). In pictures: two staircases of \(1 + 2 + \cdots + n\)
+squares fit together into an \(n × (n + 1)\) rectangle.}
+\answer{4.11}{}{1, 3, 6 handshakes. Conjecture: \(n(n − 1)/2\). Each person shakes
+\(n − 1\) hands, which gives \(n(n − 1)\), but this counts every
+handshake twice, once for each of its two people.}
+\answer{4.12}{In \xref{ex-I-4.5}{exercise 4.5} the multiples of 25 needed a second
+count; ask what happens to numbers with three or four factors 5.}{249. Again count the factors 5: there are 200 multiples of 5 up to 1000,
+40 multiples of 25, 8 multiples of 125 and 1 multiple of 625. Each
+multiple of \(5^{j}\) contributes one more 5, so the total is
+\(200 + 40 + 8 + 1 = 249\).}
+\answer{4.13}{Reformulate: instead of following the spoon, compare the two cups at the
+end. An extreme case also helps: if the ``spoon'' held all 100 ml, the
+cups would end up with equal mixtures.}{The amounts are equal. At the end cup \(A\) again holds 100 ml. If \(m\)
+ml of it is milk, then the rest, \(100 − m\) ml, is tea. All 100 ml of
+tea is still somewhere, so the missing \(m\) ml of tea is in cup \(B\).
+So \(A\) holds exactly as much milk as \(B\) holds tea.}
+\answer{4.14}{}{\(f(f(x)) = 1/(1 − 1/(1 − x)) = (1 − x)/({−}x) = (x − 1)/x\), and
+\(f(f(f(x))) = 1/(1 − (x − 1)/x) = 1/(1/x) = x\). So applying \(f\)
+three times gives back the start. Starting from 5:
+\(5 → {−}1/4 → 4/5 → 5\). Since \(100 = 3 × 33 + 1\), applying \(f\) one
+hundred times gives \(f(5) = {−}1/4\).}
+\answer{4.15}{Recall the inequality \(x^{2} + y^{2} ≥ 2\)\(xy\) behind
+\xref{ex-I-3.2}{exercises 3.2} and \xref{ex-I-4.6}{4.6}, and notice that
+the right side \(ab + bc + ca\) contains each pair once.}{For all real \(x\) and \(y\), \((x − y)^{2} ≥ 0\) gives
+\(x^{2} + y^{2} ≥ 2\)\(xy\). Apply this to the pairs \((a, b)\),
+\((b, c)\) and \((c, a)\), and add:
+\(2a^{2} + 2b^{2} + 2c^{2} ≥ 2ab + 2bc + 2\)\(ca\). Dividing by 2 gives
+the claim. ∎
+
+Equivalently,
+\(2(a^{2} + b^{2} + c^{2} − ab − bc − ca) = (a − b)^{2} + (b − c)^{2} + (c − a)^{2}\),
+so equality holds exactly when \(a = b = c\).}

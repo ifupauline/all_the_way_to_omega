@@ -1,0 +1,448 @@
+\gdef\seclabel{Core}\sectionpage{7}{Natural deduction for predicate logic}{after van Dalen, §3.8--§3.10\par\lab{You need} \xref{sec-VI-3}{Section 3} (natural deduction, open and cancelled
+hypotheses), \xref{sec-VI-5}{section 5} (free variables, ``free for'')
+and \xref{sec-VI-6}{section 6} (truth, \xref{it-VI-6.4}{Lemma 6.4})}
+
+\head{The question}
+
+Ordinary proofs say ``let \(x\) be arbitrary'' and ``take an \(x\) with
+this property''. Which rules of proof stand behind these phrases, and
+what makes them safe?
+
+\head{The idea}
+
+The four quantifier rules are the moves of ordinary proofs.
+
+\begin{itemize}
+\tightlist
+\item
+  \({∀}\mathrm{E}\) is \emph{instantiation}: what holds for all \(x\)
+  holds for \(t\).
+\item
+  \({∃}\mathrm{I}\) is \emph{exhibiting a witness}: \(t\) has the
+  property, so something has it.
+\item
+  \({∀}\mathrm{I}\) is ``let \(x\) be arbitrary'': if \(φ(x)\) was
+  proved and nothing was assumed about \(x\), then \(φ\) holds for all
+  \(x\). The condition on \({∀}\mathrm{I}\) is the precise meaning of
+  ``nothing was assumed about \(x\)'': no open hypothesis mentions \(x\)
+  free.
+\item
+  \({∃}\mathrm{E}\) is ``let \(x\) be such that \(φ(x)\)'': to use
+  \(∃x\,φ\), give the witness a name \(x\), about which we know only
+  \(φ(x)\), and reason to a conclusion \(ψ\) that does not mention
+  \(x\). Then \(ψ\) holds whichever witness there is.
+\end{itemize}
+
+\figVIsevenBoxes
+
+\head{The quantifier rules}
+
+We keep every rule of \xref{sec-VI-3}{section 3}
+(\xref{it-VI-3.1}{Definition 3.1}): the introduction and elimination
+rules for \(∧\), \(∨\) and \(→\), the rule \(⊥\) (ex falso) and RAA.
+They are now applied to formulas of a first-order language, which may
+contain free variables. As before, \(¬φ\) is \(φ → ⊥\), and a rule that
+cancels a hypothesis cancels every open occurrence of it. We add rules
+for the quantifiers and for identity.
+
+\nexttarget{it-\bookid-7.1}\statement{Definition 7.1}{Quantifier rules}{van Dalen, §3.8 and §3.9}{\display{\dfrac{\varphi}{\forall x\,\varphi}\,{\forall}\mathrm{I} \qquad\qquad \dfrac{\forall x\,\varphi}{\varphi[t/x]}\,{\forall}\mathrm{E} \qquad\qquad \dfrac{\varphi[t/x]}{\exists x\,\varphi}\,{\exists}\mathrm{I} \qquad\qquad \dfrac{\exists x\,\varphi \quad \begin{matrix} [\varphi] \\ \vdots \\ \psi \end{matrix}}{\psi}\,{\exists}\mathrm{E}}
+
+with these conditions:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \({∀}\mathrm{I}\): \(x\) does not occur free in any open hypothesis of
+  the derivation of \(φ\);
+\item
+  \({∀}\mathrm{E}\) and \({∃}\mathrm{I}\): \(t\) is free for \(x\) in
+  \(φ\);
+\item
+  \({∃}\mathrm{E}\): the hypothesis \(φ\) is cancelled in the derivation
+  of \(ψ\), and \(x\) does not occur free in \(ψ\), nor in any open
+  hypothesis of the derivation of \(ψ\) other than \(φ\).
+\end{itemize}}
+
+In \({∃}\mathrm{I}\), the premise \(φ[t/x]\) need not show every place
+where \(t\) occurs: from \(0 = 0\) we may conclude \(∃x(x = 0)\), with
+\(φ = (x = 0)\), or \(∃x(0 = x)\), or \(∃x(x = x)\).
+
+\head{Why the conditions are there}
+
+The conditions are what make the rules sound, and each one blocks a real
+fallacy.
+
+\begin{itemize}
+\tightlist
+\item
+  Without the condition on \({∀}\mathrm{I}\), the hypothesis \(x = 0\)
+  would give \(∀x(x = 0)\): ``\(x\) is 0, so everything is 0''.
+\item
+  Without the conditions on \({∃}\mathrm{E}\), the hypothesis
+  \(∃x(x = 0)\) would give \(x = 0\) for the ``arbitrary'' \(x\).
+\item
+  And without ``free for'', \(∀x∃y(x < y)\) would give \(∃y(y < y)\).
+\end{itemize}
+
+\figVIsevenFail
+
+\xref{ex-VI-6.13}{Exercise 6.13} is the semantic side of the same fact:
+\(Γ ⊨ φ\) gives \(Γ ⊨ ∀x\,φ\) when \(x\) is not free in \(Γ\), but not
+always otherwise.
+
+\head{The identity rules}
+
+\nexttarget{it-\bookid-7.2}\statement{Definition 7.2}{Identity rules}{van Dalen, §3.10}{For all terms \(t\), \(s\), \(r\), and every formula \(φ\) and variable
+\(z\) such that \(t\) and \(s\) are free for \(z\) in \(φ\):
+
+\nopagebreak
+
+\display{\dfrac{}{t = t}\,\mathrm{RI}_1 \qquad\quad \dfrac{t = s}{s = t}\,\mathrm{RI}_2 \qquad\quad \dfrac{t = s \quad s = r}{t = r}\,\mathrm{RI}_3 \qquad\quad \dfrac{t = s \quad \varphi[t/z]}{\varphi[s/z]}\,\mathrm{RI}_4}}
+
+\(\mathrm{RI}_{1}\) has no premise: \(t = t\) may be written down at any
+time, with no open hypothesis. \(\mathrm{RI}_{4}\) replaces equals by
+equals, at the places marked by \(z\). From \(x = y\) and
+\(x · x = x · y\), for instance, it gives \(x · y = x · y\) (with
+\(φ = (x · z = x · y)\)) or \(y · y = y · y\) (with
+\(φ = (z · z = z · y)\)).
+
+\(\mathrm{RI}_{2}\) and \(\mathrm{RI}_{3}\) follow from
+\(\mathrm{RI}_{1}\) and \(\mathrm{RI}_{4}\)
+(\xref{ex-VI-7.9}{exercise 7.9}); we keep them for convenience. Van
+Dalen states \(\mathrm{RI}_{4}\) for several equations at once; ours
+uses them one at a time.
+
+\head{Derivations}
+
+\nexttarget{it-\bookid-7.3}\statement{Definition 7.3}{Derivations and consistency}{}{\emph{Derivations} are built as in \xref{it-VI-3.2}{Definition 3.2}, now
+with the rules of \xref{it-VI-3.1}{Definitions 3.1},
+\xref{it-VI-7.1}{7.1} and \xref{it-VI-7.2}{7.2}; \({∃}\mathrm{E}\)
+cancels the hypothesis \(φ\) in its second subderivation, and
+\(\mathrm{RI}_{1}\) starts a derivation with no open hypothesis.
+\(Γ ⊢ φ\), theorems, and consistency are defined as in
+\xref{it-VI-3.3}{Definitions 3.3} and \xref{it-VI-4.2}{4.2}.
+\xref{it-VI-3.4}{Lemma 3.4} (monotonicity, deduction, cut, finiteness)
+and \xref{it-VI-4.3}{Lemma 4.3} hold with the same proofs.}
+
+Two forms of the quantifier rules are used constantly.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(Γ ⊢ φ\) and \(x\) is not free in any formula of \(Γ\), then
+  \(Γ ⊢ ∀x\,φ\).
+\item
+  If \(Γ\), \(φ ⊢ ψ\) and \(x\) is not free in \(ψ\) or in any formula
+  of \(Γ\), then \(Γ\), \(∃x\,φ ⊢ ψ\).
+\end{itemize}
+
+\emph{How to find a derivation.} As in \xref{sec-VI-3}{section 3}, work
+upwards from the goal with introduction rules and downwards from the
+hypotheses with elimination rules. In predicate logic a good derivation
+usually strips the quantifiers off the hypotheses first
+(\({∀}\mathrm{E}\), and \({∃}\mathrm{E}\) with a fresh witness), works
+with the quantifier-free parts, and puts quantifiers back at the end
+\(({∀}\mathrm{I}, {∃}\mathrm{I})\).
+
+\head{Example: three derivations and one fallacy}
+
+\emph{(a) \(∀x(φ → ψ) → (∃x\,φ → ψ)\), for
+\(x ∉ \operatorname{FV}(ψ)\).} \({∃}\mathrm{E}\) is allowed: \(x\) is
+not free in \(ψ\), nor in the open hypothesis \(∀x(φ → ψ)\).
+
+\display{\dfrac{\dfrac{\dfrac{[\exists x\,\varphi]^2 \qquad \dfrac{[\varphi]^1 \quad \dfrac{[\forall x(\varphi \to \psi)]^3}{\varphi \to \psi}\,{\forall}\mathrm{E}}{\psi}\,{\to}\mathrm{E}}{\psi}\,{\exists}\mathrm{E}_1}{\exists x\,\varphi \to \psi}\,{\to}\mathrm{I}_2}{\forall x(\varphi \to \psi) \to (\exists x\,\varphi \to \psi)}\,{\to}\mathrm{I}_3}
+
+\emph{(b) \(∃x∀y\,R(x, y) → ∀y∃x\,R(x, y)\).} The \({∀}\mathrm{I}\) on
+\(y\) comes after \({∃}\mathrm{E}\) has cancelled hypothesis 1, so the
+only open hypothesis is \(∃x∀y\,R(x, y)\), in which \(y\) is not free.
+
+\display{\dfrac{\dfrac{\dfrac{[\exists x\,\forall y\,R(x,y)]^2 \qquad \dfrac{\dfrac{[\forall y\,R(x,y)]^1}{R(x,y)}\,{\forall}\mathrm{E}}{\exists x\,R(x,y)}\,{\exists}\mathrm{I}}{\exists x\,R(x,y)}\,{\exists}\mathrm{E}_1}{\forall y\,\exists x\,R(x,y)}\,{\forall}\mathrm{I}}{\exists x\,\forall y\,R(x,y) \to \forall y\,\exists x\,R(x,y)}\,{\to}\mathrm{I}_2}
+
+The converse cannot be derived (\xref{it-VI-7.6}{Corollary 7.6} below).
+Trying it shows why: from \(∀y∃x\,R(x, y)\), \({∀}\mathrm{E}\) and
+\({∃}\mathrm{E}\) give \(R(x, y)\) under the hypothesis \(R(x, y)\), but
+\({∀}\mathrm{I}\) on \(y\) is then forbidden, because \(y\) is free in
+that open hypothesis. The witness \(x\) depends on \(y\).
+
+\emph{(c) Identity is symmetric, as a theorem.} \(\mathrm{RI}_{2}\)
+cancels nothing, \({→}\mathrm{I}\) cancels hypothesis 1, and the two
+\({∀}\mathrm{I}\) are legal because no hypothesis is open.
+
+\display{\dfrac{\dfrac{\dfrac{\dfrac{[x = y]^1}{y = x}\,\mathrm{RI}_2}{x = y \to y = x}\,{\to}\mathrm{I}_1}{\forall y\,(x = y \to y = x)}\,{\forall}\mathrm{I}}{\forall x\,\forall y\,(x = y \to y = x)}\,{\forall}\mathrm{I}}
+
+\emph{(d) A fallacy.} The tree below ``derives''
+\(⊢ 0 = 0 → ∀x(x = 0)\); with \(\mathrm{RI}_{1}\) for \(0 = 0\) it would
+give \(⊢ ∀x(x = 0)\), which is false in every structure with at least
+two elements.
+
+\display{\dfrac{\dfrac{\dfrac{\dfrac{[x = 0]^1}{\forall x\,(x = 0)}\,{\forall}\mathrm{I}\ (\text{illegal})}{x = 0 \to \forall x\,(x = 0)}\,{\to}\mathrm{I}_1}{\forall x\,(x = 0 \to \forall x\,(x = 0))}\,{\forall}\mathrm{I}}{0 = 0 \to \forall x\,(x = 0)}\,{\forall}\mathrm{E}}
+
+The first \({∀}\mathrm{I}\) is illegal: \(x\) is free in the open
+hypothesis \(x = 0\). The second \({∀}\mathrm{I}\) is legal, since
+hypothesis 1 has been cancelled.
+
+\head{Constants as variables}
+
+Constants and free variables behave alike in derivations, with one
+difference: \({∀}\mathrm{I}\) and \({∃}\mathrm{E}\) work with a
+variable, not with a constant. \xref{it-VI-7.4}{Theorem 7.4} says that a
+constant about which nothing is assumed may be treated as a variable
+after all. \xref{sec-VI-8}{Section 8} uses this to add new constants as
+names for witnesses without proving anything new.
+
+For a constant symbol \(c\) and a variable \(x\), write \(φ[x/c]\) for
+\(φ\) with every occurrence of \(c\) replaced by \(x\), and
+\(Γ[x/c] = \{ψ[x/c]\;{:}\;ψ ∈ Γ\}\).
+
+\nexttarget{it-\bookid-7.4}\statement{Theorem 7.4}{Constants behave like free variables}{van Dalen, Theorem 3.8.3}{Let \(D\) be a derivation of \(φ\) with open hypotheses in \(Γ\), let
+\(c\) be a constant symbol, and let \(x\) be a variable that does not
+occur in \(D\).
+
+(i) Replacing \(c\) by \(x\) everywhere in \(D\) gives a derivation of
+\(φ[x/c]\) with open hypotheses in \(Γ[x/c]\).
+
+(ii) If \(c\) does not occur in \(Γ\), then \(Γ ⊢ ∀x\,φ[x/c]\).}
+
+\emph{Proof.} We only sketch (i). Every formula of \(D\) changes in the
+same way, so each rule application stays an application of the same
+rule: substitution commutes with the replacement,
+\((ψ[t/y])[x/c] = (ψ[x/c])[t[x/c]/y]\), because \(x\) is new.
+
+The side conditions survive. They concern variables that occur in \(D\),
+all different from \(x\), and replacing a constant by a new variable
+creates no new free occurrence of them and lets no term be captured. A
+full proof is an induction on \(D\).
+
+(ii) By (i), \(D[x/c]\) derives \(φ[x/c]\) from \(Γ[x/c] = Γ\). Its open
+hypotheses are those of \(D\) (they contain no \(c\)), so \(x\) does not
+occur in them, and \({∀}\mathrm{I}\) applies. ∎
+
+\head{Soundness: only truths are derived}
+
+\nexttarget{it-\bookid-7.5}\statement{Theorem 7.5}{Soundness}{van Dalen, Lemma 3.8.2}{If \(Γ ⊢ φ\), then \(Γ ⊨ φ\).}
+
+\head{Proof, step by step: soundness (Theorem 7.5)}
+
+\begin{steps}
+\step{What to prove.}{\(Γ ⊨ φ\) follows, because \(H ⊆ Γ\).}{By induction on derivations: if \(D\) derives \(φ\) with open hypotheses
+\(H\), then \(H ⊨ φ\) in the sense of \xref{it-VI-6.3}{Definition 6.3}.
+
+Fix \(𝔄\) and an assignment a making every formula of \(H[a]\) true; we
+show \(𝔄 ⊨ φ[a]\). For an element \(b\), write \(a(x ↦ b)\) for \(a\)
+with the value of \(x\) changed to \(b\).}
+\step{The rules of \xref{sec-VI-3}{section 3}.}{A connective acts on the instances \(ψ[a]\) exactly as on propositions.}{For each rule, the proof of \xref{it-VI-4.1}{Theorem 4.1} applies word
+for word, with a valuation replaced by ``the sentences \(ψ[a]\) true in
+\(𝔄\)'': the clauses of \xref{it-VI-6.2}{Definition 6.2} for \(∧\),
+\(∨\), \(→\) and \(⊥\) are the truth tables.}
+\step{\({∀}\mathrm{I}\).}{The side condition is exactly what makes changing the value of \(x\)
+harmless.}{\(D\) derives \(φ\) from \(H\), and \(x\) is not free in \(H\). Let
+\(b ∈ | 𝔄|\). The formulas of \(H\) have the same instances under \(a\)
+and under \(a(x ↦ b)\), so the induction hypothesis gives
+\(𝔄 ⊨ φ[a(x ↦ b)]\).
+
+That sentence is \(φ^{\prime}[\bar{b}/x]\), where \(φ^{\prime}\) is
+\(φ\) with its free variables other than \(x\) replaced as in \(a\); and
+\((∀x\,φ)[a] = ∀x\,φ^{\prime}\). As \(b\) was arbitrary,
+\(𝔄 ⊨ (∀x\,φ)[a]\).}
+\step{\({∀}\mathrm{E}\) and \({∃}\mathrm{I}\).}{A closed term and the name of its value are interchangeable
+(\xref{it-VI-6.4}{Lemma 6.4}).}{For \({∀}\mathrm{E}\), the induction hypothesis gives
+\(𝔄 ⊨ ∀x\,φ^{\prime}\), so \(𝔄 ⊨ φ^{\prime}[\bar{b}/x]\) for every
+\(b\), in particular for \(b =\) the value of the closed term \(t[a]\).
+By \xref{it-VI-6.4}{Lemma 6.4}, \(𝔄 ⊨ φ^{\prime}[t[a]/x]\), and this is
+\((φ[t/x])[a]\), because \(t\) is free for \(x\) in \(φ\) (the
+bookkeeping is van Dalen, Lemma 3.5.4).
+
+\({∃}\mathrm{I}\) is the same argument backwards: from
+\(𝔄 ⊨ φ^{\prime}[t[a]/x]\), \xref{it-VI-6.4}{Lemma 6.4} gives
+\(𝔄 ⊨ φ^{\prime}[\bar{b}/x]\) for \(b\) the value of \(t[a]\), so
+\(𝔄 ⊨ ∃x\,φ^{\prime}\).}
+\step{\({∃}\mathrm{E}\).}{Both conditions on \({∃}\mathrm{E}\) are used: the witness \(b\) may be
+any element, so nothing else may depend on the value of \(x\).}{By the induction hypothesis \(𝔄 ⊨ ∃x\,φ^{\prime}\), so
+\(𝔄 ⊨ φ^{\prime}[\bar{b}/x]\) for some \(b\).
+
+Under \(a^{\prime} = a(x ↦ b)\), \(φ[a^{\prime}]\) is that sentence, and
+the other open hypotheses of the derivation of \(ψ\) have the same
+instances as under \(a\), since \(x\) is not free in them.
+
+So the induction hypothesis for that derivation gives
+\(𝔄 ⊨ ψ[a^{\prime}]\), and \(ψ[a^{\prime}] = ψ[a]\) because \(x\) is not
+free in \(ψ\).}
+\step{Identity rules.}{These are the identity axioms of \xref{it-VI-6.9}{Proposition 6.9}.}{\(\mathrm{RI}_{1}\)--\(\mathrm{RI}_{3}\) hold because \(=\) denotes the
+identity. For \(\mathrm{RI}_{4}\), if \(𝔄 ⊨ (t = s)[a]\), then \(t[a]\)
+and \(s[a]\) have the same value, and by \xref{it-VI-6.4}{Lemma 6.4}
+(applied twice, with that value's name in between) \((φ[t/z])[a]\) and
+\((φ[s/z])[a]\) have the same truth value. ∎}
+\end{steps}
+
+\head{A counter-model shows that there is no derivation}
+
+\nexttarget{it-\bookid-7.6}\statement{Corollary 7.6}{}{}{If \(Γ\) is satisfiable, then \(Γ\) is consistent. In particular
+\(⊬ ⊥\): predicate logic is consistent. To show \(Γ ⊬ φ\), it suffices
+to find a structure and an assignment \(a\) that make every formula of
+\(Γ[a]\) true and \(φ[a]\) false.}
+
+\emph{Proof.} If \(Γ ⊢ ⊥\), then \(Γ ⊨ ⊥\) by
+\xref{it-VI-7.5}{Theorem 7.5}, and since \(⊥\) is never true, no
+structure and assignment make \(Γ\) true.
+
+The empty set is satisfiable, as every structure makes it true. The last
+claim is \xref{it-VI-7.5}{Theorem 7.5} read backwards. ∎
+
+For example, \(⊬ ∀x∃y\,R(x, y) → ∃y∀x\,R(x, y)\), because the structure
+with universe \(\{0, 1\}\) and \(R = \{(0, 1), (1, 0)\}\) makes it false
+(\xref{ex-VI-6.9}{exercise 6.9}).
+
+\head{The witness formula}
+
+Is there always an element that satisfies \(φ\) if anything does?
+Classically, yes.
+
+\nexttarget{it-\bookid-7.7}\statement{Theorem 7.7}{A witness formula}{}{Let \(φ\) be a formula and \(y\) a variable that does not occur in
+\(φ\). Then
+
+\display{\vdash \exists y\,\big(\exists x\,\varphi \to \varphi[y/x]\big)}}
+
+In words: either something satisfies \(φ\), and then such a thing is a
+witness, or nothing does, and then anything is a witness, vacuously. The
+formula says that there is an element \(y\) which satisfies \(φ\) if
+anything does. \xref{sec-VI-8}{Section 8} adds a constant for this
+element.
+
+\figVIsevenWitness
+
+\emph{Proof.} We write the derivation as a list of lines. Note first
+that \(x\) is free for \(y\) in \(∃x\,φ → φ[y/x]\): the occurrences of
+\(y\) there are the free occurrences of \(x\) in \(φ\), which lie in the
+scope of no quantifier on \(x\). So \({∃}\mathrm{I}\) applies with
+\(t = x\), and \((∃x\,φ → φ[y/x])[x/y] = ∃x\,φ → φ\), since \(y\) does
+not occur in \(φ\).
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.538\hsize\raggedright\arraybackslash}X>{\hsize=1.462\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} } & \leavevmode{\sffamily\bfseries\color{ac} Formula} & \leavevmode{\sffamily\bfseries\color{ac} Reason} \\\midrule
+1 & \(∃x\,φ ∨ ¬∃x\,φ\) & \xref{it-VI-3.5}{Theorem 3.5} (h). \\
+2 & \(∃x\,φ\) & hypothesis (case 1 of \({∨}\mathrm{E}\)). \\
+3 & \(φ\) & hypothesis, to be cancelled by \({∃}\mathrm{E}\). \\
+4 & \(∃x\,φ → φ\) & \({→}\mathrm{I}\) from 3 (this \({→}\mathrm{I}\) cancels no hypothesis
+\(∃x\,φ\), since none is used above 3). \\
+5 & \(∃y(∃x\,φ → φ[y/x])\) & \({∃}\mathrm{I}\) from 4, with \(t = x\). \\
+6 & \(∃y(∃x\,φ → φ[y/x])\) & \({∃}\mathrm{E}\) from 2 and 3--5, cancelling 3. Legal: \(x\) is not
+free in line 5, and lines 3--5 have no other open hypothesis. \\
+7 & \(¬∃x\,φ\) & hypothesis (case 2 of \({∨}\mathrm{E}\)). \\
+8 & \(∃x\,φ\) & hypothesis. \\
+9 & \(⊥\) & \({→}\mathrm{E}\) from 8 and 7. \\
+10 & \(φ[y/x]\) & rule \(⊥\) from 9. \\
+11 & \(∃x\,φ → φ[y/x]\) & \({→}\mathrm{I}\) from 8--10, cancelling 8. \\
+12 & \(∃y(∃x\,φ → φ[y/x])\) & \({∃}\mathrm{I}\) from 11, with \(t = y\). \\
+13 & \(∃y(∃x\,φ → φ[y/x])\) & \({∨}\mathrm{E}\) from 1, 2--6 and 7--12, cancelling 2 and 7. \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+Line 13 is the theorem. ∎
+
+Line 1 uses RAA, and \xref{ex-VI-10.7}{exercise 10.7} shows that the
+theorem fails in intuitionistic logic, where an existence proof must say
+which element it means.
+
+\begin{mistakes}
+\mistake{Applying \({∀}\mathrm{I}\) while \(x\) is free in an open hypothesis.}{Check every hypothesis that is still open at that point; a hypothesis
+cancelled only further down the tree still counts (as in Example (d)),
+one already cancelled above that point does not.}
+\mistake{Letting the witness of \({∃}\mathrm{E}\) escape.}{In \({∃}\mathrm{E}\) the conclusion \(ψ\) must not contain \(x\) free;
+from \(∃x(0 < x)\) one may not conclude \(0 < x\).}
+\mistake{Instantiating with a term that is not free for the variable.}{\(∀x∃y(x < y)\) gives \(∃y(t < y)\) only for \(t\) without \(y\); to use
+\(t = y\), first rename the bound variable: \(∃z(y < z)\).}
+\mistake{Expecting \({∃}\mathrm{E}\) to produce a term.}{\({∃}\mathrm{E}\) never says which element is the witness; the name
+\(x\) is a placeholder, used only inside its subderivation.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VI-8}{Section 8} proves the converse of soundness: every
+consequence is derivable. \xref{sec-VI-9}{Section 9} drops RAA. The
+quantifier rules stay, but then a derivation of a sentence \(∃x\,φ\)
+without open hypotheses really gives a witness, and
+\xref{it-VI-7.7}{Theorem 7.7} is lost.
+
+The rules for \(∀\) and \(∃\) say, in the language of
+\xref{sec-V-4}{Book V, section 4}, that \(∀\) and \(∃\) are adjoints.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(x\) is not free in \(Γ\), then \(Γ ⊢ ∀x\,φ\) if and only if
+  \(Γ ⊢ φ\): \(∀x\) is right adjoint to regarding \(Γ\) as a formula in
+  the extra variable \(x\).
+\item
+  If \(x\) is not free in \(ψ\), then \(∃x\,φ ⊢ ψ\) if and only if
+  \(φ ⊢ ψ\): \(∃x\) is left adjoint to the same operation.
+\end{itemize}
+
+This is Lawvere's description of the quantifiers
+(\xref{ex-V-15.15}{Book V, exercise 15.15}, for subsets), and Book VII
+defines the quantifiers of a topos in exactly this way.
+
+\takeaway{Predicate logic adds four quantifier rules and the identity rules to
+those of \xref{sec-VI-3}{section 3}; the side conditions on
+\({∀}\mathrm{I}\) and \({∃}\mathrm{E}\) say that nothing is assumed
+about the variable. The system is sound: \(Γ ⊢ φ\) implies \(Γ ⊨ φ\), so
+a counter-model proves non-derivability.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-7.3}{7.3},
+\xref{ex-\bookid-7.6}{7.6}, \xref{ex-\bookid-7.10}{7.10},
+\xref{ex-\bookid-7.11}{7.11}, \xref{ex-\bookid-7.12}{7.12}.
+
+\exercise{7.1}{}{}{Derive \(⊢ ∀x(φ ∧ ψ) → ∀x\,φ ∧ ∀x\,ψ\) (cf. van Dalen, §3.8, ex. 1).}
+\exercise{7.2}{}{}{Derive \(⊢ ∀x∀y\,φ → ∀y∀x\,φ\).}
+\exercise{7.3}{}{}{Derive \(⊢ ∀x\,φ → ∃x\,φ\). Which fact about structures does this
+theorem reflect?}
+\exercise{7.4}{}{}{Derive \(⊢ ∃x(φ ∧ ψ) → ∃x\,φ ∧ ∃x\,ψ\).}
+\exercise{7.5}{}{}{Derive \(⊢ ∃x(φ → ψ) → (∀x\,φ → ∃x\,ψ)\).}
+\exercise{7.6}{}{}{Derive \(⊢ ∀x(φ → ψ) → (∀x\,φ → ∀x\,ψ)\).}
+\exercise{7.7}{}{}{Derive \(⊢ ∀x∃y(x = y)\) (cf. van Dalen, §3.10).}
+\exercise{7.8}{}{}{Find the illegal step in each argument:
+
+(a) from the hypothesis \(P(x)\), \({∀}\mathrm{I}\) gives \(∀x\,P(x)\);
+then \({∃}\mathrm{E}\), with major premise \(∃x\,P(x)\), cancels
+\(P(x)\), so \(∃x\,P(x) ⊢ ∀x\,P(x)\);
+
+(b) from \(∀x∃y(x < y)\), \({∀}\mathrm{E}\) with \(t = y\) gives
+\(∃y(y < y)\);
+
+(c) from \(∃x\,P(x)\) and the subderivation consisting of the hypothesis
+\(P(x)\) alone, \({∃}\mathrm{E}\) gives \(P(x)\), and then
+\({∀}\mathrm{I}\) gives \(∀x\,P(x)\).}
+\exercise{7.9}{◆}{}{Derive the rules \(\mathrm{RI}_{2}\) and \(\mathrm{RI}_{3}\) from
+\(\mathrm{RI}_{1}\) and \(\mathrm{RI}_{4}\), and show
+\(t = s ⊢ f(t) = f(s)\) for a unary function symbol \(f\).}
+\exercise{7.10}{◆}{}{Derive \(⊢ ¬∃x\,φ ↔ ∀x\,¬φ\) without using RAA (cf. van Dalen, §3.9, ex.
+5).}
+\exercise{7.11}{◆}{}{Derive \(⊢ ¬∀x\,φ → ∃x\,¬φ\) (cf. van Dalen, §3.9, ex. 4).}
+\exercise{7.12}{◆}{}{Use \xref{it-VI-7.6}{Corollary 7.6} to show \(⊬ ∃x\,P(x) → ∀x\,P(x)\)
+and \(∀x(P(x) ∨ Q(x)) ⊬ ∀x\,P(x) ∨ ∀x\,Q(x)\).}
+\exercise{7.13}{◆}{}{Let \(a\) and \(b\) be constants. Show
+\(∀x(x = a ∨ x = b) ⊢ ∀x\,φ(x) ↔ φ(a) ∧ φ(b)\) (cf. van Dalen, §3.10,
+ex. 6).}
+\exercise{7.14}{◆}{}{Show \(∀x∀y(f(x) = f(y) → x = y)\),
+\(∀x∀y(g(x) = g(y) → x = y) ⊢ ∀x∀y(f(g(x)) = f(g(y)) → x = y)\), and say
+what it expresses (cf. van Dalen, §3.10, ex. 7).}
+\exercise{7.15}{★}{}{Let \(y\) be a variable that does not occur in \(φ(x)\). Derive
+\(⊢ ∃x(φ(x) → ∀y\,φ(y))\), where \(φ(y)\) is \(φ[y/x]\) (cf. van Dalen,
+§3.5, ex. 15).}
+
+\hinthead
+
+\hint{7.9}{For symmetry, apply \(\mathrm{RI}_{4}\) to the formula \(z = t\) with a
+new variable \(z\), starting from \(\mathrm{RI}_{1}\).}
+\hint{7.10}{For \(→\), assume \(φ\) and derive \(⊥\) with \({∃}\mathrm{I}\); for
+\(←\), use \({∃}\mathrm{E}\) with conclusion \(⊥\).}
+\hint{7.11}{Assume \(¬∃x\,¬φ\) and derive \(∀x\,φ\), by RAA inside
+\({∀}\mathrm{I}\).}
+\hint{7.12}{Two-element structures suffice; see \xref{ex-VI-6.9}{exercise 6.9}.}
+\hint{7.13}{For \(←\), prove \(φ(x)\) by \({∨}\mathrm{E}\) from \(x = a ∨ x = b\),
+using \(\mathrm{RI}_{4}\) in each case.}
+\hint{7.14}{Instantiate the first hypothesis with \(g(x)\) and \(g(y)\).}
+\hint{7.15}{Split on \(∀y\,φ(y) ∨ ¬∀y\,φ(y)\), and use
+\xref{ex-VI-7.11}{exercise 7.11} in the second case.}

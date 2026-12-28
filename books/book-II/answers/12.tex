@@ -1,0 +1,88 @@
+\answerhead{sec-\bookid-12}{12}{Counting cosets}
+
+\answer{12.1}{}{\(⟨4⟩ = \{0, 4, 8\}\), \(⟨4⟩ + 1 = \{1, 5, 9\}\),
+\(⟨4⟩ + 2 = \{2, 6, 10\}\), \(⟨4⟩ + 3 = \{3, 7, 11\}\).}
+\answer{12.2}{}{Right cosets: \(\{e, s\}\), \(\{r, r^{3}s\}\), \(\{r^{2}, r^{2}s\}\),
+\(\{r^{3}, rs\}\). Left cosets: \(\{e, s\}\), \(rH = \{r, rs\}\),
+\(r^{2}H = \{r^{2}, r^{2}s\}\), \(r^{3}H = \{r^{3}, r^{3}s\}\). Only
+\(H\) itself and the coset of \(r^{2}\) are both left and right cosets:
+the subgroup is not normal.}
+\answer{12.3}{}{Two cosets: the rotations \(⟨r⟩\) and the reflections
+\(⟨r⟩s = \{s, rs, r^{2}s, r^{3}s\}\).}
+\answer{12.4}{}{Order 5: no, since 5 does not divide 12. Order 6: it can (\(ℤ_{12}\) has
+\(⟨2⟩\), of order 6), but it need not (\(A_{4}\) has none). Lagrange
+gives only a necessary condition.}
+\answer{12.5}{}{Let \(a ≠ e\). The order of \(⟨a⟩\) divides \(p\) and is greater than 1,
+so it is \(p\), and \(⟨a⟩ = G\). ∎}
+\answer{12.6}{}{\(\operatorname{ord}(a) = m\) divides \(| G|\)
+(\xref{it-II-12.7}{Corollary 12.7}), say \(| G| = mk\), so
+\(a^{|G|} = (a^{m})^{k} = e\). The non-zero residues modulo \(p\) form a
+group of order \(p − 1\), so \(a^{p−1} ≡ 1\) (mod \(p\)) whenever
+\(p ∤ a\). ∎}
+\answer{12.7}{}{If \(Ha = Hb\), then \(a = ea ∈ Hb\), so \(a = hb\) and
+\(ab^{-1} = h ∈ H\). Conversely, if \(ab^{-1} = h ∈ H\), then
+\(a = hb ∈ Hb\), and two cosets that share an element are equal
+(\xref{it-II-12.3}{Theorem 12.3}). ∎}
+\answer{12.8}{}{\(H ∩ K\) is a subgroup of both, so its order divides 4 and 9. Since
+\(\operatorname{gcd}(4, 9) = 1\), it has one element. ∎}
+\answer{12.9}{}{\((ℤ\;{:}\;5ℤ) = 5\), one coset per remainder.
+\((D_{4}\;{:}\;⟨s⟩) = 8/2 = 4\).}
+\answer{12.10}{}{Orders of elements divide 4. If some element has order 4, it generates
+\(G\). Otherwise every \(x ≠ e\) has order 2, so \(x^{2} = e\) for all
+\(x\). ∎}
+\answer{12.11}{}{The rotations commute with \(r\), and no reflection does:
+\((r^{i}s)r = r^{i}r^{3}s = r^{i-1}s\), while \(r(r^{i}s) = r^{i+1}s\),
+and these differ because \(r^{2} ≠ e\). So
+\(C(r) = ⟨r⟩ = \{e, r, r^{2}, r^{3}\}\), of index \(8/4 = 2\), and \(r\)
+has exactly 2 conjugates. This agrees with the class \(\{r, r^{3}\}\)
+found in \xref{sec-II-11}{section 11}.}
+\answer{12.12}{Lagrange limits the orders to 1, 2, 3, 6. To force an order 2, count
+elements with their inverses; to force an order 3, assume it is missing
+and build a forbidden subgroup.}{By \xref{it-II-12.7}{Corollary 12.7}, every element has order 1, 2, 3 or
+6. If some \(a\) has order 6, then \(a^{3}\) has order 2 and \(a^{2}\)
+has order 3. Otherwise every \(x ≠ e\) has order 2 or 3.
+
+\emph{Order 2.} The elements with \(x ≠ x^{-1}\) come in disjoint pairs
+\(\{x, x^{-1}\}\), so an even number of the 6 elements satisfy
+\(x = x^{-1}\). One of them is \(e\), so there is another, \(x ≠ e\)
+with \(x^{2} = e\): it has order 2.
+
+\emph{Order 3.} Suppose no element has order 3. Then \(x^{2} = e\) for
+every \(x\), so \(G\) is abelian (\xref{ex-II-3.2}{exercise 3.2}). Take
+\(a ≠ b\), both different from \(e\).
+
+Then \(H = \{e, a, b, ab\}\) has 4 different elements (\(ab = e\) would
+give \(b = a^{-1} = a\), and \(ab = a\) or \(ab = b\) would give
+\(b = e\) or \(a = e\)), and it is a subgroup: it contains \(e\), each
+element is its own inverse, and it is closed under products, since
+\(a · b = ab\), \(a · ab = b\), \(b · ab = a\) and \(ab · ab = e\)
+(\(G\) is abelian, so the order of the factors does not matter). But 4
+does not divide 6, against Lagrange's theorem. ∎}
+\answer{12.13}{}{If $Ha$ is a subgroup, then \(e ∈\) $Ha$, so \(e =\) $ha$ and
+\(a = h^{-1} ∈ H\). Conversely, if \(a ∈ H\), then \(Ha = H\) (closure
+gives \(Ha ⊆ H\), and \(h = (ha^{-1})a\) gives \(H ⊆ Ha\)). ∎}
+\answer{12.14}{Inversion turns $ha$ into \(a^{-1}h^{-1}\), so it carries the set $Ha$
+onto the set \(a^{-1}H\).}{For left cosets, \(xH = yH ⟺ x^{-1}y ∈ H\) (the mirror image of
+\xref{ex-II-12.7}{exercise 12.7}). So
+\(a^{-1}H = b^{-1}H ⟺ (a^{-1})^{-1}b^{-1} = ab^{-1} ∈ H ⟺ Ha = Hb\).
+Read from right to left, this says the map is well defined; read from
+left to right, that it is injective. It is onto, since $xH$ is the image
+of \(Hx^{-1}\). ∎}
+\answer{12.15}{\(HK = ⋃_{k}Hk\) is a union of cosets, so counting \(HK\) means counting
+how many different cosets $Hk$ appear; the test
+\(Hk = Hk^{\prime} ⟺ kk^{\prime -1} ∈ H\) brings in \(H ∩ K\).}{\(HK\) is the union of the right cosets $Hk$ of \(H\), for \(k ∈ K\).
+Two of them are equal or disjoint (\xref{it-II-12.3}{Theorem 12.3}), and
+each has \(| H|\) elements (\xref{it-II-12.4}{Theorem 12.4}). For \(k\),
+\(k^{\prime} ∈ K\), \(Hk = Hk^{\prime} ⟺ kk^{\prime -1} ∈ H\)
+(\xref{it-II-12.2}{Lemma 12.2}) \(⟺ kk^{\prime -1} ∈ H ∩ K\), because
+\(kk^{\prime -1}\) already lies in \(K\). By
+\xref{it-II-12.2}{Lemma 12.2} for the subgroup \(H ∩ K\) of \(K\), this
+says \((H ∩ K)k = (H ∩ K)k^{\prime}\).
+
+So the distinct cosets $Hk$ correspond one-to-one to the cosets of
+\(H ∩ K\) in \(K\), and there are \(| K| / | H ∩ K|\) of them by
+Lagrange's theorem in \(K\). Hence \(| HK| = | H| · | K| / | H ∩ K|\). ∎
+
+In \(D_{4}\), \(H ∩ K = \{e\}\), so \(| HK| = 2 · 2 / 1 = 4\): indeed
+\(HK = \{e, rs, s, s · rs\}\) with \(s · rs = r^{-1}ss = r^{3}\), four
+different elements.}

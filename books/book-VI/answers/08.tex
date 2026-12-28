@@ -1,0 +1,183 @@
+\answerhead{sec-\bookid-8}{8}{Completeness and compactness}
+
+\answer{8.1}{}{If \(Γ\) has a model, it is consistent by
+\xref{it-VI-7.6}{Corollary 7.6}. If \(Γ\) is consistent, it has a model
+by \xref{it-VI-8.6}{Theorem 8.6}. ∎}
+\answer{8.2}{}{If \(Γ_{0} ⊨ φ\) for a finite \(Γ_{0} ⊆ Γ\), then \(Γ ⊨ φ\), since every
+model of \(Γ\) is a model of \(Γ_{0}\). Conversely, if \(Γ ⊨ φ\), then
+\(Γ ⊢ φ\) by \xref{it-VI-8.7}{Theorem 8.7}, so \(Γ_{0} ⊢ φ\) for a
+finite \(Γ_{0} ⊆ Γ\) (\xref{it-VI-3.4}{Lemma 3.4} (e)), and
+\(Γ_{0} ⊨ φ\) by soundness. ∎
+
+(Alternatively: \(Γ ∪ \{¬φ\}\) has no model, so by
+\xref{it-VI-8.8}{Theorem 8.8} some finite part of it has none.)}
+\answer{8.3}{}{As in the proof of \xref{it-VI-8.3}{Lemma 8.3}: a derivation of \(⊥\)
+from the union uses finitely many hypotheses, which all lie in one
+member of the chain. But \(\{P(c)\}\) and \(\{¬P(c)\}\) are consistent
+(each has a model) and their union is not.}
+\answer{8.4}{}{\(\operatorname{Th}(𝔄)\) is consistent, since \(𝔄\) is a model
+(\xref{it-VI-7.6}{Corollary 7.6}). If \(Δ ⊋ \operatorname{Th}(𝔄)\) is a
+set of sentences, pick \(σ ∈ Δ ∖ \operatorname{Th}(𝔄)\). Then \(𝔄 ⊭ σ\),
+so \(𝔄 ⊨ ¬σ\), and \(¬σ ∈ \operatorname{Th}(𝔄) ⊆ Δ\); with \(σ ∈ Δ\),
+\(Δ\) is inconsistent. So \(\operatorname{Th}(𝔄)\) is maximally
+consistent.
+
+Conversely, let \(Δ\) be maximally consistent. By
+\xref{it-VI-8.6}{Theorem 8.6} it has a model \(𝔄\), so
+\(Δ ⊆ \operatorname{Th}(𝔄)\). \(\operatorname{Th}(𝔄)\) is consistent, so
+by maximality \(Δ = \operatorname{Th}(𝔄)\). ∎}
+\answer{8.5}{}{The models of \(λ_{n}\) are exactly the structures with at least \(n\)
+elements, so ``\(σ\) is true in all of them'' says \(λ_{n} ⊨ σ\), which
+is \(λ_{n} ⊢ σ\) by \xref{it-VI-8.7}{Theorem 8.7}.
+
+Now suppose \(σ\) is true in every infinite structure. The models of
+\(\{λ_{n}\;{:}\;n ≥ 1\}\) are the infinite structures, so
+\(\{λ_{n}\;{:}\;n ≥ 1\} ⊨ σ\). By \xref{ex-VI-8.2}{exercise 8.2},
+finitely many \(λ_{n}\) already imply \(σ\); if \(m\) is the largest
+index among them (\(m = 1\) if there are none), then \(λ_{m}\) implies
+each of them, so \(λ_{m} ⊨ σ\), and \(σ\) is true in every structure
+with at least \(m\) elements. ∎}
+\answer{8.6}{}{Let \(z\) be a variable. By \(\mathrm{RI}_{1}\),
+\(f(t_{1}, t_{2}) = f(t_{1}, t_{2})\). \(\mathrm{RI}_{4}\) with
+\(t_{1} = s_{1}\) and \(φ \mathrel{:=} (f(t_{1}, t_{2}) = f(z, t_{2}))\)
+gives \(f(t_{1}, t_{2}) = f(s_{1}, t_{2})\). \(\mathrm{RI}_{4}\) again,
+with \(t_{2} = s_{2}\) and
+\(φ \mathrel{:=} (f(t_{1}, t_{2}) = f(s_{1}, z))\), gives
+\(f(t_{1}, t_{2}) = f(s_{1}, s_{2})\). The terms are closed, so they are
+free for \(z\), and \(z\) does not occur in them. So
+\(Δ ⊢ f(t_{1}, t_{2}) = f(s_{1}, s_{2})\), and the sentence is in \(Δ\)
+by \xref{it-VI-8.2}{Lemma 8.2}. ∎}
+\answer{8.7}{}{The sentence \(∃x(x < 0)\) is in the language and true in \(ℤ\). The
+only closed term is 0, so the only possible witness is 0, and
+\(∃x(x < 0) → 0 < 0\) is false in \(ℤ\), so it is not in
+\(\operatorname{Th}(⟨ℤ, < , 0⟩)\). ∎}
+\answer{8.8}{}{\(\operatorname{Th}(⟨ℝ, + , · , {−}, 0, 1⟩)\) is consistent, since \(ℝ\)
+is a model. The language has finitely many symbols, so by
+\xref{it-VI-8.9}{Theorem 8.9} (a) it has a countable model \(𝔄\) (an
+infinite one, as \(ℝ\) satisfies every \(λ_{n}\), and so must \(𝔄\)). By
+\xref{ex-VI-8.4}{exercise 8.4}, \(\operatorname{Th}(𝔄)\) is maximally
+consistent and contains \(\operatorname{Th}(ℝ)\), which is also
+maximally consistent; so
+\(\operatorname{Th}(𝔄) = \operatorname{Th}(ℝ)\).
+
+The sentence \(∃x(x · x = 1 + 1)\) is true in \(ℝ\), hence in \(𝔄\), but
+false in \(ℚ\), since \(\sqrt{2}\) is irrational. Isomorphic structures
+satisfy the same sentences (\xref{ex-VI-6.15}{exercise 6.15}), so \(𝔄\)
+is not isomorphic to \(ℚ\). ∎}
+\answer{8.9}{Free variables in \(Γ ⊨ φ\) behave like unknown but fixed elements,
+which is exactly what new constants are; \xref{it-VI-7.4}{Theorem 7.4}
+turns them back.}{Soundness gives ``only if''. Suppose \(Γ ⊨ φ\). Add a new constant
+\(d_{i}\) for each variable \(x_{i}\), and let \(ψ_{d}\) be \(ψ\) with
+every free occurrence of each \(x_{i}\) replaced by \(d_{i}\), a
+sentence. Then \(Γ_{d} ⊨ φ_{d}\): if \(𝔅 ⊨ Γ_{d}\), let \(𝔄\) be \(𝔅\)
+without the \(d_{i}\) and \(a\) the assignment with
+\(a_{i} = d_{i}^{𝔅}\). By \xref{it-VI-6.4}{Lemma 6.4}, applied to the
+\(d_{i}\) one at a time, \(ψ_{d}\) and \(ψ[a]\) have the same truth
+value in \(𝔅\); so \(Γ[a]\) is true, hence \(φ[a]\), hence \(φ_{d}\).
+
+By \xref{it-VI-8.7}{Theorem 8.7}, \(Γ_{d} ⊢ φ_{d}\), so \((ψ_{1})_{d}\),
+\(\ldots\), \((ψ_{k})_{d} ⊢ φ_{d}\) for some \(ψ_{j} ∈ Γ\), and
+\(⊢ χ_{d}\) with \(χ \mathrel{:=} ψ_{1} ∧ \cdots ∧ ψ_{k} → φ\)
+(deduction, \xref{it-VI-3.4}{Lemma 3.4} (c)).
+
+Fix a derivation of \(χ_{d}\); only finitely many \(d_{i}\) occur in it,
+say for \(i ∈ I\). Choose distinct variables \(y_{i}\) \((i ∈ I)\) not
+occurring in it and different from the \(x_{j}\) with \(j ∈ I\) (so that
+no \(x_{j}\) is captured below), and apply \xref{it-VI-7.4}{Theorem 7.4}
+(ii) once for each \(i ∈ I\). This gives
+\(⊢ ∀y_{i_{1}}\cdots∀y_{i_{m}}\,χ^{\prime}\), where \(χ^{\prime}\) is
+\(χ\) with each free \(x_{i}\), \(i ∈ I\), replaced by \(y_{i}\).
+
+Then \({∀}\mathrm{E}\) once for each \(i\), putting \(x_{i}\) back for
+\(y_{i}\), gives \(⊢ χ\): \(x_{i}\) is free for \(y_{i}\), because the
+\(y_{i}\) stand exactly where \(x_{i}\) was free. Finally
+\({→}\mathrm{E}\) with the hypotheses \(ψ_{1}\), \(\ldots\),
+\(ψ_{k} ∈ Γ\) gives \(Γ ⊢ φ\). ∎}
+\answer{8.10}{An infinite axiom list that is really needed must have each finite part
+satisfied by some structure outside the class; here \(ℤ/qℤ\) for large
+\(q\).}{Let \(F\) be the field axioms and, for \(n ≥ 1\),
+\(χ_{n} \mathrel{:=} ¬(1 + \cdots + 1 = 0)\) with \(n\) ones. A field
+has characteristic 0 iff \(n · 1 ≠ 0\) for every \(n ≥ 1\), iff
+\(p · 1 ≠ 0\) for every prime \(p\) (the characteristic of a field is 0
+or a prime). So \(F ∪{}\) \{\(χ_{p}\;{:}\;p\) prime\} axiomatises the
+class.
+
+Suppose finitely many sentences did, and let \(σ\) be their conjunction.
+Then \(F ∪{}\) \{\(χ_{p}\;{:}\;p\) prime\} \(⊨ σ\), and by
+\xref{ex-VI-8.2}{exercise 8.2},
+\(F ∪ \{χ_{p_{1}}, \ldots, χ_{p_{k}}\} ⊨ σ\) for some primes \(p_{1}\),
+\(\ldots\), \(p_{k}\). Let \(q\) be a prime larger than all of them. The
+field \(ℤ/qℤ\) satisfies \(F\) and every \(χ_{p_{i}}\) (since \(q\) does
+not divide \(p_{i}\)), hence \(σ\). But it has characteristic \(q\), a
+contradiction. ∎}
+\answer{8.11}{Negating a single axiom swaps a class with its complement within the
+groups.}{Infinite groups: the group axioms together with
+\(\{λ_{n}\;{:}\;n ≥ 1\}\). Suppose a finite set axiomatised them, with
+conjunction \(σ\). Then the group axioms with \(¬σ\) would have exactly
+the finite groups as models, which \xref{it-VI-8.10}{Corollary 8.10}
+forbids. ∎}
+\answer{8.12}{``Finite order'' is an infinite disjunction ``\(a = e\) or \(a^{2} = e\)
+or \(\ldots\)'', the typical thing that first-order logic cannot say;
+compactness produces an element that fails every disjunct while still
+satisfying \(φ\).}{Suppose \(φ(x)\) exists. Let \(c\) be a new constant, \(c^{n}\) the term
+\(c · c\cdots c\) with \(n\) factors, and \(Σ\) the group axioms
+together with \(φ(c)\) and \(¬(c^{n} = e)\) for all \(n ≥ 1\). A finite
+part of \(Σ\) mentions \(¬(c^{n} = e)\) only for \(n < N\).
+
+In the cyclic group \(ℤ/Nℤ\), written multiplicatively, interpret \(c\)
+as a generator \(g\): \(g^{n} ≠ e\) for \(0 < n < N\), and \(g\) has
+finite order, so \(φ(\bar{g})\) is true.
+
+So every finite part has a model, and by compactness \(Σ\) has a model
+\(G\). Its element \(a = c^{G}\) satisfies \(φ(\bar{a})\)
+(\xref{it-VI-6.4}{Lemma 6.4}) and \(a^{n} ≠ e\) for every \(n ≥ 1\), so
+it has infinite order: a contradiction. ∎}
+\answer{8.13}{``True in characteristic 0'' is a consequence of infinitely many axioms,
+and compactness says that finitely many suffice.}{With \(F\) and \(χ_{p}\) as in \xref{ex-VI-8.10}{exercise 8.10},
+\(F ∪{}\) \{\(χ_{p}\;{:}\;p\) prime\} \(⊨ σ\). By
+\xref{ex-VI-8.2}{exercise 8.2},
+\(F ∪ \{χ_{p_{1}}, \ldots, χ_{p_{k}}\} ⊨ σ\) for finitely many primes.
+Let \(N\) be the largest \(p_{i}\). A field of characteristic \(p > N\)
+has \(n · 1 = 0\) only when \(p\) divides \(n\), and \(p\) divides no
+\(p_{i}\), so it satisfies every \(χ_{p_{i}}\), hence \(σ\). ∎}
+\answer{8.14}{Write down what you want (an infinite descending chain) as infinitely
+many sentences about new constants, and check that each finite part is
+satisfied in \(ℕ\).}{Add constants \(c_{0}\), \(c_{1}\), \(c_{2}\), \(\ldots\) and let
+\(Σ = \operatorname{Th}(⟨ℕ, < ⟩) ∪ \{c_{n+1} < c_{n}\;{:}\;n ∈ ℕ\}\). A
+finite part mentions only \(c_{0}\), \(\ldots\), \(c_{k}\) for some
+\(k\); interpret \(c_{i}\) as \(k − i\) in \(ℕ\), and then
+\(c_{i+1} < c_{i}\) holds for \(i < k\). By compactness \(Σ\) has a
+model; forgetting the constants gives \(⟨M, < ⟩\) satisfying
+\(\operatorname{Th}(⟨ℕ, < ⟩)\), with \(a_{n} = c_{n}^{M}\) forming a
+descending sequence.
+
+The set \(\{a_{n}\}\) has no least element, so \(<\) on \(M\) is not a
+well-ordering, although \(⟨ℕ, < ⟩\) is well-ordered and \(⟨M, < ⟩\)
+satisfies exactly the same sentences. So no set of sentences can say
+``well-ordering''. ∎}
+\answer{8.15}{A colouring is an infinite list of finite conditions, each about one or
+two vertices; compactness turns ``each finite part can be met'' into
+``all can be met at once''.}{Only ``if'' needs proof, and we may assume that \(V\) is not empty. Take
+a constant \(c_{v}\) for each \(v ∈ V\) and unary predicate symbols
+\(C_{1}\), \(\ldots\), \(C_{k}\), and let \(Σ\) consist of
+\(C_{1}(c_{v}) ∨ \cdots ∨ C_{k}(c_{v})\) for each \(v ∈ V\) and
+\(¬(C_{i}(c_{v}) ∧ C_{i}(c_{w}))\) for each edge \(\{v, w\}\) and each
+\(i\).
+
+A finite \(Σ_{0} ⊆ Σ\) mentions finitely many vertices, forming a set
+\(V_{0}\). By hypothesis the subgraph on \(V_{0}\) has a colouring
+\(κ_{0}\). Let \(𝔄\) have universe \(V\), \(c_{v}^{𝔄} = v\) and
+\(C_{i}^{𝔄} = \{v ∈ V_{0}\;{:}\;κ_{0}(v) = i\}\). Every sentence of
+\(Σ_{0}\) is about vertices in \(V_{0}\), and \(𝔄\) satisfies it,
+because \(κ_{0}\) is a proper colouring.
+
+By compactness (\xref{it-VI-8.8}{Theorem 8.8}, which holds for languages
+of any size, since \xref{it-VI-8.3}{Lemma 8.3} uses Zorn's lemma) \(Σ\)
+has a model \(𝔅\). Let \(κ(v)\) be the least \(i\) with
+\(𝔅 ⊨ C_{i}(c_{v})\), which exists by the first kind of sentence. If
+\(\{v, w\} ∈ E\) and \(κ(v) = κ(w) = i\), then
+\(𝔅 ⊨ C_{i}(c_{v}) ∧ C_{i}(c_{w})\), against the second kind. So \(κ\)
+is a \(k\)-colouring. ∎
+
+The elements \(c_{v}^{𝔅}\) need not be distinct; we only read colours
+off them.}

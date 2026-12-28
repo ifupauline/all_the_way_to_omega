@@ -1,0 +1,45 @@
+% Section V.16
+\newcommand{\figVsixteenPointwise}{\drawing{\begin{tikzpicture}[x=1cm,y=.74cm]
+% at A
+\draw[blob,rounded corners=6pt] (-.4,-.4) rectangle (2.4,1.4);
+\foreach \x in {0,1,2} {\foreach \y in {0,1} \node[pt] at (\x,\y) {}; \node[pt] at (\x,-1) {};} \foreach \y in {0,1} \node[pt] at (-1,\y) {};
+\draw[thinline,dashed] (1,-1) -- (1,1) -- (-1,1); \node[hot] at (1,1) {}; \node[hot] at (1,-1) {}; \node[hot] at (-1,1) {};
+\node[below=2pt] at (1,-1) {$x$}; \node[left=2pt] at (-1,1) {$y$}; \node[right] at (2.15,-1) {$X(A)$}; \node[above=3pt] at (-1,1.15) {$Y(A)$}; \node[above] at (1,1.4) {$(X \times Y)(A)$};
+\node[font=\itshape] at (1,-2.3) {at the object $A$};
+% at B
+\begin{scope}[shift={(8.3,0)}]
+\draw[blob,rounded corners=6pt] (-.4,-.4) rectangle (1.4,1.4);
+\foreach \x in {0,1} {\foreach \y in {0,1} \node[pt] at (\x,\y) {}; \node[pt] at (\x,-1) {};} \foreach \y in {0,1} \node[pt] at (-1,\y) {};
+\draw[thinline,dashed] (1,-1) -- (1,0) -- (-1,0); \node[hot] at (1,0) {}; \node[hot] at (1,-1) {}; \node[hot] at (-1,0) {};
+\node[below=2pt] at (1,-1) {$(Xf)(x)$}; \node[left=2pt] at (-1,0) {$(Yf)(y)$}; \node[right] at (1.15,-1) {$X(B)$}; \node[above=3pt] at (-1,1.15) {$Y(B)$}; \node[above] at (.5,1.4) {$(X \times Y)(B)$};
+\node[font=\itshape] at (.5,-2.3) {at the object $B$};
+\end{scope}
+\draw[go] (3.2,.6) -- node[above,text=black] {$Xf \times Yf$} (5.6,.6);
+\end{tikzpicture}}{\lab{A product of presheaves, one object at a time.} At each object, take the product of the two sets. A map $f : B \to A$ acts on each coordinate separately.}}
+\newcommand{\figVsixteenGraph}{\drawing{\begin{tikzpicture}[x=1cm,y=.75cm]
+\coordinate (P) at (0,0); \coordinate (Q) at (2.7,2.6); \coordinate (R) at (5.4,0);
+\foreach \a/\b in {P/Q,Q/R,P/R} {\coordinate (s) at ($(\a)!.25!(\b)$); \coordinate (t) at ($(\a)!.75!(\b)$); \draw[ac,dashed,line width=.7pt] (\a) -- (s) (t) -- (\b); \draw[act,shorten >=2pt] (s) -- (t); \node[pt] at (s) {}; \node[pt] at (t) {};}
+\node[hot,label=left:$1$] at (P) {}; \node[hot,label=above:$2$] at (Q) {}; \node[hot,label=right:$3$] at (R) {};
+\draw[go] (6.6,1.2) -- node[above,text=black] {glue} (7.9,1.2);
+\begin{scope}[shift={(9,.35)}]
+\coordinate (P) at (0,0); \coordinate (Q) at (1.3,1.7); \coordinate (R) at (2.6,0);
+\foreach \a/\b in {P/Q,Q/R,P/R} \draw[act,shorten >=3pt] (\a) -- (\b);
+\node[hot,label=left:$1$] at (P) {}; \node[hot,label=above:$2$] at (Q) {}; \node[hot,label=right:$3$] at (R) {};
+\end{scope}
+\end{tikzpicture}}{\lab{A graph, taken apart into representables.} Three single vertices and three single edges: glue along the dashed lines, and the graph is back.}}
+\newcommand{\figVsixteenGrid}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3em,row sep=2.4em]
+L \arrow[r, dashed] \arrow[d, dashed] \& \lim_I D(I, J) \arrow[r] \arrow[d] \& \lim_I D(I, J') \arrow[d] \\
+\lim_J D(I, J) \arrow[r] \arrow[d] \& D(I, J) \arrow[r, bl] \arrow[d, bl] \& D(I, J') \arrow[d, bl] \\
+\lim_J D(I', J) \arrow[r] \& D(I', J) \arrow[r, bl] \& D(I', J')
+\end{tikzcd}}{\lab{Columns first, or rows first.} In blue, a part of the diagram $D$. The top row holds the limit of each column, the left column the limit of each row. The limit $L$ of the top row is also the limit of the left column.}}
+\newcommand{\figVsixteenElements}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,1.9) ellipse (1.2 and .75); \draw[blob] (5,1.9) ellipse (1.2 and .75);
+\node[above] at (0,2.65) {$X(A')$}; \node[above] at (5,2.65) {$X(A)$};
+\node[hot,label=left:$x'$] (y) at (.15,1.9) {}; \node[hot,label=right:$x$] (x) at (4.85,1.9) {};
+\node[pt] at (-.5,2.2) {}; \node[pt] at (-.35,1.5) {}; \node[pt] at (5.35,2.3) {}; \node[pt] at (5.4,1.5) {};
+\draw[act,shorten >=2pt,shorten <=2pt] (x) -- node[above,text=black] {$Xf$} (y);
+\node (a) at (0,.35) {$A'$}; \node (b) at (5,.35) {$A$}; \draw[go] (a) -- node[above,text=black] {$f$} (b);
+\end{tikzpicture}}{\lab{One map $f : (A', x') \to (A, x)$ of $E(X)$.} It runs from $A'$ to $A$, as in $\mathcal{A}$; the presheaf runs the other way and takes $x$ back to $x'$.}}
+\newcommand{\figVsixteenCocone}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=2.6em,row sep=2.8em]
+H_{A'} \arrow[rr, "H_f"] \arrow[dr, "\tilde{x}'"'] \& \& H_A \arrow[dl, "\tilde{x}"] \\ \& X \&
+\end{tikzcd}}{\lab{The cocone of the density theorem.} There is one arrow into $X$ for each element of $X$, and one such triangle for each map $f : (A', x') \to (A, x)$ of $E(X)$.}}

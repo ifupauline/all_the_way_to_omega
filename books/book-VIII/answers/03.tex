@@ -1,0 +1,150 @@
+\answerhead{sec-\bookid-3}{3}{Bundles, germs and étale spaces}
+
+\answer{3.1}{}{If \(s\) and \(t\) agree on a neighbourhood of \(x\), then
+\(s(x) = t(x)\), so the map is well defined. The constant functions show
+that it is surjective. The functions \(s = 0\) and \(t(y) = y − x\) have
+the same value at \(x\) but differ at every other point, so their germs
+differ. ∎}
+\answer{3.2}{}{A germ of \(y(U)\) at \(x\) comes from an open \(V\) with \(x ∈ V ⊆ U\),
+and any two such elements restrict to the same element on the
+intersection. So the stalk has one element if \(x ∈ U\) and none
+otherwise. So \(p\;{:}\;Λ(y(U)) → X\) is injective with image \(U\). It
+is a local homeomorphism, hence open and continuous, so it is a
+homeomorphism onto \(U\). ∎}
+\answer{3.3}{}{Let \(y ∈ Y\) and \(U\) a neighbourhood of \(p(y)\) as in the
+definition. Then \(y\) lies in one of the disjoint open sets, which
+\(p\) maps homeomorphically onto the open set \(U\). So \(p\) is étale.
+For \(X × ℝ\), every open set containing \((x, t)\) contains
+\((x, t^{\prime})\) for \(t^{\prime}\) close to \(t\). So the projection
+is injective on no non-empty open set, and it is not a local
+homeomorphism. ∎}
+\answer{3.4}{}{Let \(U\) and \(V\) be neighbourhoods of \(x\). Elements
+\(s ∈ P(U) = T\) and \(t ∈ P(V) = T\) have the same germ at \(x\) if and
+only if \(s = t\), since all restrictions are identities. So
+\(P_{x} = T\) and \(Λ(P) = X × T\) as a set over \(X\). The basic set
+\(\dot{s}(U)\) is \(U × \{s\}\). These sets are a basis of the product
+topology with \(T\) discrete. A section over \(U\) is \(x ↦ (x, k(x))\)
+with \(k\;{:}\;U → T\) continuous, that is, locally constant. ∎}
+\answer{3.5}{}{A section over \(U\) is \(x ↦ (x, k(x))\) with \(k\) continuous, so
+\(Γ(Y)(U)\) is the set of continuous functions \(U → T\). For
+\(X = T = ℝ\), the counit sends \(\mathrm{germ}_{x}(k)\) to
+\((x, k(x))\). It is surjective because of the constant functions, and
+not injective by \xref{ex-VIII-3.1}{exercise 3.1}.}
+\answer{3.6}{}{The smallest neighbourhood of 0 is \(X\) and that of 1 is \(\{1\}\). So
+\(F_{0} = F(X)\) and \(F_{1} = F(\{1\})\), and \(Λ(F)\) is the disjoint
+union of \(F(X)\) and \(F(\{1\})\). An element \(s ∈ F(X)\) gives the
+basic set \(\{s, r(s)\}\), and an element \(t ∈ F(\{1\})\) the basic set
+\(\{t\}\). So a set is open if and only if it contains \(r(s)\) whenever
+it contains \(s ∈ F(X)\).}
+\answer{3.7}{}{\(\{x\}\) is the smallest neighbourhood of \(x\), so
+\(P_{x} = P(\{x\})\). Then \(Λ(P)\) is a discrete space, since the sets
+\(\dot{s}(\{x\})\) are single points, and a section over \(U\) is any
+choice of an element of \(P(\{x\})\) for each \(x ∈ U\). For the example
+there are \(2 · 2 = 4\) elements: the constant presheaf of
+\xref{sec-VII-23}{Book VII, section 23} is repaired in this way. ∎}
+\answer{3.8}{}{If \(A\) is open, a small enough open \(N\) around a point of \(A\) lies
+in \(A\), so \(p\) restricted to \(A\) is étale. Conversely, let \(p|A\)
+be étale and \(e ∈ A\). By \xref{it-VIII-3.5}{Proposition 3.5} (b) for
+\(p|A\) there is a section \(s\) of \(p|A\) over an open \(U\) with
+\(s(p(e)) = e\). It is a continuous section of \(p\), so \(s(U)\) is
+open in \(E\) by \xref{it-VIII-3.5}{Proposition 3.5} (a), and
+\(e ∈ s(U) ⊆ A\). So \(A\) is open. ∎}
+\answer{3.9}{Locally \(q\) can be inverted, and then \(q ∘ f = p\) can be solved for
+\(f\).}{Let \(y ∈ Y\). Choose an open \(M ∋ f(y)\) that \(q\) maps
+homeomorphically onto an open set, and let \(r\;{:}\;q(M) → M\) be the
+inverse. Choose an open \(N ∋ y\) with \(N ⊆ f^{-1}(M)\) that \(p\) maps
+homeomorphically onto an open set \(p(N)\). For \(n ∈ N\), \(f(n) ∈ M\)
+and \(q(f(n)) = p(n)\), so \(f(n) = r(p(n))\).
+
+So on \(N\) the map \(f\) is the homeomorphism \(N → p(N)\) followed by
+\(r\), a homeomorphism from \(q(M)\) onto \(M\). Since \(p(N)\) is open
+in \(q(M)\), \(f(N)\) is open in \(M\), hence in \(Z\). So \(f\) is
+étale. ∎}
+\answer{3.10}{Look for a covering map; its sections exist locally, and globally only
+when the covering is trivial.}{Let \(t ∈ G(U)\) and \(x ∈ U\). By
+\xref{it-IV-12.12}{Book IV, Proposition 12.12}, the point \(t(x)\) has
+an open neighbourhood \(A ⊆ S^{1}\) with a continuous section
+\(q\;{:}\;A → ℝ\) of the map \(e(t) =\) (cos \(2πt\), sin \(2πt\)). On
+\(V = t^{-1}(A) ∋ x\), the function \(q ∘ t\) is in \(F(V)\) and
+\(h(q ∘ t) = t|V\). So every element of \(G\) is locally in the image,
+and \(h\) is epic by \xref{it-VIII-3.9}{Theorem 3.9}.
+
+Over \(S^{1}\), a preimage of the identity would be a continuous
+\(s\;{:}\;S^{1} → ℝ\) with \(e ∘ s = 1\), a section of \(e\) over the
+whole circle. There is none
+(\xref{ex-IV-12.13}{Book IV, exercise 12.13}). ∎}
+\answer{3.11}{Write out \(\dot{s} = \dot{t}\) point by point; the neighbourhoods form
+a cover.}{\(η_{P}\) is monic if and only if all its components are injective. For
+\(s\), \(t ∈ P(U)\), \(\dot{s} = \dot{t}\) means that every \(x ∈ U\)
+has a neighbourhood on which \(s\) and \(t\) agree, that is, \(s\) and
+\(t\) agree on the members of some open cover of \(U\). So all
+components are injective exactly when agreement on a cover implies
+equality, that is, when \(P\) is separated. ∎}
+\answer{3.12}{Sheafification only sees germs, and the germs of a sieve only see the
+union of its members.}{As in \xref{ex-VIII-3.2}{exercise 3.2}, the stalk \(S_{x}\) has one
+element if \(x\) lies in some member of \(S\), that is \(x ∈ W\), and
+none otherwise. So \(Λ(S) → X\) is an injective étale map with image
+\(W\), that is, the inclusion of \(W\), and its sections over \(V\)
+exist, and are unique, exactly when \(V ⊆ W\). So \(a(S) ≅ y(W)\). The
+arrow \(a(S) → a(y(U)) ≅ y(U)\) is the inclusion \(y(W) → y(U)\). It is
+an isomorphism if and only if \(W = U\), that is, \(S\) covers \(U\). ∎}
+\answer{3.13}{The translates of \(U\) are the only candidates for the sheets.}{Let \(p\;{:}\;X → X/G\) be the quotient map. For \(W ⊆ X\) open,
+\(p^{-1}(p(W)) = ⋃gW\) is open, so \(p(W)\) is open: \(p\) is an open
+map. Let \(x\) and \(U\) be as in the hypothesis. The sets \(gU\) are
+open with union \(p^{-1}(p(U))\).
+
+They are disjoint: if \(gU ∩ kU ≠ ∅\), then \(k^{-1}gU ∩ U ≠ ∅\), so
+\(k^{-1}g = 1\). On \(gU\), \(p\) is injective: if \(p(gu) = p(gv)\)
+with \(u\), \(v ∈ U\), then \(gu = kgv\) for some \(k\), so
+\(u = g^{-1}kgv ∈ g^{-1}kgU ∩ U\), so \(g^{-1}kg = 1\) and \(k = 1\).
+And \(p(gU) = p(U)\). So \(p\) maps each \(gU\) homeomorphically onto
+the open set \(p(U)\), and every point of \(X/G\) has such a
+neighbourhood. ∎}
+\answer{3.14}{A sheaf condition over \(W\) becomes a statement about the piece of
+étale space over \(W\).}{The sections of \(Λ(F)\) over open subsets of \(W\) form \(F|W\), so
+\(Λ(F|W)\) is the part of \(Λ(F)\) over \(W\). By
+\xref{it-VIII-3.7}{Corollary 3.7} and \xref{ex-VIII-3.4}{exercise 3.4},
+\(F|W\) is isomorphic to the sheaf of locally constant functions into
+\(T\) if and only if this part is homeomorphic over \(W\) to \(W × T\),
+with \(T\) discrete.
+
+And \(p^{-1}(W)\) is homeomorphic over \(W\) to such a product if and
+only if it is a disjoint union of open sets, each mapped
+homeomorphically onto \(W\): take \(T\) to be the set of these open
+sets. So \(F\) is locally constant if and only if every point has a
+neighbourhood \(W\) as in \xref{ex-VIII-3.3}{exercise 3.3}. ∎
+
+A warning: Mac Lane and Moerdijk ask instead that every \(x\) have a
+basis of neighbourhoods such that \(F(V) → F(U)\) is a bijection for
+\(U ⊆ V\) in this basis. That is weaker. On \(ℝ\), the sheaf \(y(U)\)
+for \(U = (0, ∞)\) satisfies it: near 0 all the sets \(F(V)\) are empty.
+But \(U → ℝ\) is not a covering map at 0.}
+\answer{3.15}{``Associated sheaf'' means ``same stalks''; writing injectivity and
+surjectivity on stalks in terms of elements gives (i) and (ii).}{By \xref{it-VIII-3.8}{Theorem 3.8} (b) and \(σ ∘ η_{P} = h\), the map
+\(σ_{x}\) is \(h_{x}\) up to the bijection \(P_{x} ≅ a(P)_{x}\). So
+\(σ\) is an isomorphism if and only if all \(h_{x}\) are bijective
+(\xref{ex-VII-28.11}{Book VII, exercise 28.11}).
+
+\emph{Surjective:} by the argument ``local form'' in the proof of
+\xref{it-VIII-3.9}{Theorem 3.9}, which does not use that the domain is a
+sheaf, all \(h_{x}\) are surjective if and only if (i) holds.
+
+\emph{Injective:} suppose all \(h_{x}\) are injective and \(s\),
+\(t ∈ P(U)\) have the same image. Then
+\(\mathrm{germ}_{x}(s) = \mathrm{germ}_{x}(t)\) for all \(x ∈ U\), so
+\(s\) and \(t\) agree near every point: (ii). Conversely assume (ii),
+and let \(h_{x}(\mathrm{germ}_{x}(s)) = h_{x}(\mathrm{germ}_{x}(t))\).
+On some \(W ∋ x\), \(h(s|W) = h(t|W)\), so \(s\) and \(t\) agree on the
+members of a cover of \(W\), one of which contains \(x\). So
+\(\mathrm{germ}_{x}(s) = \mathrm{germ}_{x}(t)\).
+
+\emph{Images.} Let \(P(U) = k_{U}(F(U)) ⊆ G(U)\), and let \(I(U)\) be
+the set of elements of \(G(U)\) that are locally in \(P\). \(I\) is a
+subsheaf of \(G\) by \xref{it-VIII-2.2}{Proposition 2.2}. The inclusion
+\(P → I\) satisfies (i) by definition of \(I\) and (ii) because it is
+injective, so \(I ≅ a(P)\).
+
+Now \(k\) factors as \(F → I → G\). The second arrow is monic. The first
+is epic by \xref{it-VIII-3.9}{Theorem 3.9} (b). A subsheaf of \(G\)
+through which \(k\) factors contains \(P\), hence \(I\) by
+\xref{it-VIII-2.2}{Proposition 2.2}. So \(I\) is the image of \(k\). ∎}

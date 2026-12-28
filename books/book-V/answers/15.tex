@@ -1,0 +1,100 @@
+\answerhead{sec-\bookid-15}{15}{Limits in terms of representables and adjoints}
+
+\answer{15.1}{}{If \(D\) has values \(X\) and \(Y\), a cone with vertex \(A\) is a pair
+of maps \(A → X\), \(A → Y\), with no condition, since \(\mathbf{I}\)
+has only identity maps:
+\(\operatorname{Cone}(A, D) ≅ 𝒜(A, X) × 𝒜(A, Y)\).}
+\answer{15.2}{}{For \(f\;{:}\;A^{\prime} → A\) and a cone \((f_{I})\) with vertex \(A\),
+\(D(u) ∘ f_{I} ∘ f = f_{J} ∘ f\), so \((f_{I} ∘ f)\) is a cone. The
+identity of \(A\) gives back the same cone, and precomposing with \(f\)
+and then with \(g\;{:}\;A^{\prime\prime} → A^{\prime}\) is precomposing
+with \(f ∘ g\). So this is a contravariant functor. ∎}
+\answer{15.3}{}{For \(f\;{:}\;A^{\prime} → A\), the cone \((f_{I} ∘ f)\) corresponds to
+the transformation with components \(f_{I} ∘ f\), which is the composite
+\(ΔA^{\prime} ⇒ ΔA ⇒ D\) of \(Δf\) and the transformation \((f_{I})\).
+For \(α\;{:}\;D ⇒ D^{\prime}\), both sides send \((f_{I})\) to
+\((α_{I} ∘ f_{I})\). So the identifications commute with the actions of
+maps on both sides. ∎}
+\answer{15.4}{}{\(𝒜(A, X × Y) ≅ 𝒜(A, X) × 𝒜(A, Y) = (𝒜 × 𝒜)((A, A), (X, Y))\), by
+\(f ↦ (p_{1} ∘ f, p_{2} ∘ f)\), and this bijection is natural in \(A\)
+and in \((X, Y)\), since both sides act on maps by composition. This is
+\(Δ ⊣ ×\). ∎}
+\answer{15.5}{}{\(𝒜(X + Y, A) ≅ 𝒜(X, A) × 𝒜(Y, A) = (𝒜 × 𝒜)((X, Y), (A, A))\), by
+\(f ↦ (f ∘ i_{1}, f ∘ i_{2})\), naturally. This is \(+ ⊣ Δ\). ∎}
+\answer{15.6}{}{Two limits \(L\) and \(L^{\prime}\) of \(D\) both represent
+\(\operatorname{Cone}({−}, D)\), so \(H_{L} ≅ H_{L^{\prime}}\), and
+\(L ≅ L^{\prime}\) by \xref{it-V-11.5}{Corollary 11.5}. Following the
+universal elements shows that the isomorphism takes one limit cone to
+the other; it is unique with this property by the uniqueness in
+\xref{it-V-12.4}{Definition 12.4}. ∎}
+\answer{15.7}{}{There is exactly one functor from the empty category to \(𝒜\), so
+\([\mathbf{I}, 𝒜] ≅ \mathbf{1}\), and \(Δ\) is the unique functor
+\(𝒜 → \mathbf{1}\). Its right adjoint picks an object \(T\) with
+\(𝒜(A, T)\) a one-element set for every \(A\), that is, a terminal
+object; it exists if and only if \(𝒜\) has one
+(\xref{ex-V-15.8}{exercise 15.8}). This matches
+\xref{ex-V-12.3}{exercise 12.3}: the limit of the empty diagram is a
+terminal object.}
+\answer{15.8}{}{A functor \(R\;{:}\;\mathbf{1} → 𝒜\) is an object \(T\). \(R\) is right
+adjoint to \(𝒜 → \mathbf{1}\) when \(𝒜(A, T)\) is in bijection with
+\(\mathbf{1}(⋆, ⋆)\), which has one element, naturally in \(A\): that
+is, when \(T\) is terminal. Naturality is automatic between one-element
+sets. ∎}
+\answer{15.9}{}{\((z, z) ≤ (x, y)\) in \(P × P\) means \(z ≤ x\) and \(z ≤ y\). The
+adjunction \(Δ ⊣ ∧\) says that this holds exactly when \(z ≤ x ∧ y\):
+the meet is the greatest lower bound.}
+\answer{15.10}{A map out of the left adjoint must be the same as a \(G\)-map into a
+trivial \(G\)-set; ask which information about \(X\) such a map can see.}{A \(G\)-map \(f\) from a \(G\)-set \(X\) to a set \(A\) with trivial
+action satisfies \(f(gx) = g\,f(x) = f(x)\): it is constant on orbits,
+so it is the same as a function \(X/G → A\) from the set of orbits. So
+\(\mathbf{Set}(X/G, A) ≅ [G, \mathbf{Set}](X, ΔA)\), naturally in \(X\)
+and \(A\), and \(X ↦ X/G\) is left adjoint to \(Δ\). ∎
+
+By \xref{it-V-15.6}{Proposition 15.6}, \(X/G\) is the colimit of the
+diagram \(X\;{:}\;G → \mathbf{Set}\).}
+\answer{15.11}{}{A \(G\)-map \(f\;{:}\;ΔA → X\) satisfies \(f(a) = f(ga) = g\,f(a)\) for
+every \(g\), so it takes values in the fixed points \(X^{G}\).
+Conversely, any function \(A → X^{G}\) is a \(G\)-map \(ΔA → X\). So
+\([G, \mathbf{Set}](ΔA, X) ≅ \mathbf{Set}(A, X^{G})\), naturally, and
+the fixed-point functor is right adjoint to \(Δ\). ∎
+
+By \xref{it-V-15.6}{Proposition 15.6}, \(X^{G}\) is the limit of
+\(X\;{:}\;G → \mathbf{Set}\).}
+\answer{15.12}{}{The presheaf \(A ↦ \{f\;{:}\;A → X\;{:}\;s ∘ f = t ∘ f\}\), the set of
+forks with vertex \(A\), acting on maps by precomposition. An equaliser
+\(i\;{:}\;E → X\) represents it, with universal element \(i\).}
+\answer{15.13}{Write down the naturality condition for constant functors; it says that
+components agree along maps, so the question is which components are
+forced to agree, and connectedness answers it.}{A natural transformation \(ΔA ⇒ ΔB\) has components
+\(f_{I}\;{:}\;A → B\), and its naturality square for \(u\;{:}\;I → J\)
+says \(f_{J} ∘ 1_{A} = 1_{B} ∘ f_{I}\), that is, \(f_{I} = f_{J}\).
+Along a zigzag the components stay equal, so since \(\mathbf{I}\) is
+connected all the \(f_{I}\) are equal to one map \(f\), and the
+transformation is \(Δf\). Since \(\mathbf{I}\) is non-empty, \(f\) is
+determined by the transformation. So \(a ↦ Δa\) is a bijection
+\(𝒜(A, B) → [\mathbf{I}, 𝒜](ΔA, ΔB)\): \(Δ\) is full and faithful. ∎}
+\answer{15.14}{An initial object of \(\mathbf{I}\) sees all of \(D\) through the maps
+\(D(u_{I})\), so the only candidate for the limit is the value of \(D\)
+there.}{For each \(I\) let \(u_{I}\;{:}\;0 → I\) be the unique map. For
+\(v\;{:}\;I → J\), \(v ∘ u_{I} = u_{J}\) by uniqueness, so
+\(D(v) ∘ D(u_{I}) = D(u_{J})\): \((D(0), (D(u_{I})))\) is a cone.
+
+Let \((A, f)\) be a cone. The cone condition for \(u_{I}\) gives
+\(D(u_{I}) ∘ f_{0} = f_{I}\), so \(f_{0}\) is a factorisation. Any
+factorisation \(g\) satisfies \(D(u_{I}) ∘ g = f_{I}\) for all \(I\); at
+\(I = 0\) we have \(u_{0} = 1_{0}\), so \(g = f_{0}\). ∎}
+\answer{15.15}{The right adjoint \(R(U)\) must be the largest \(V\) with
+\(f^{-1}(V) ⊆ U\); so collect all the \(b\) whose preimages lie in
+\(U\). Reading ``\(b ∈ R(U)\)'' aloud gives ``for all \(a\) over \(b\),
+\(a ∈ U\)'': a universal quantifier.}{For ordered sets, \(F ⊣ G\) means \(F(V) ≤ U ⟺ V ≤ G(U)\)
+(\xref{sec-V-4}{section 4}).
+
+Left adjoint: \(f(V) ⊆ U ⟺ V ⊆ f^{-1}(U)\), since both say that
+\(f(v) ∈ U\) for every \(v ∈ V\).
+
+Right adjoint: let \(R(U) =\) \{\(b\) : every \(a\) with \(f(a) = b\)
+lies in \(U\)\}. If \(f^{-1}(V) ⊆ U\) and \(b ∈ V\), every \(a\) with
+\(f(a) = b\) is in \(f^{-1}(V) ⊆ U\), so \(b ∈ R(U)\). If \(V ⊆ R(U)\)
+and \(a ∈ f^{-1}(V)\), then \(f(a) ∈ V ⊆ R(U)\), and \(a\) is one of the
+preimages of \(f(a)\), so \(a ∈ U\). Hence \(f^{-1}(V) ⊆ U ⟺ V ⊆ R(U)\),
+that is, \(f^{-1} ⊣ R\). ∎}

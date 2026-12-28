@@ -1,0 +1,54 @@
+% Section VII.1
+\tikzcdset{VIIcd/.style={labels={inner sep=.8ex}}}
+\providecommand{\figVIIcorner}{\arrow[dr, phantom, start anchor=center, end anchor=center, "{\color{gr}\vrule width 5.5pt height .55pt depth 0pt\vrule width .55pt height 6pt depth 0pt}"{pos=.27,inner sep=0pt}]}
+\newcommand{\figVIIoneInside}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (.95 and 1.15); \draw[blob] (3.3,0) ellipse (.95 and 1.15); \node[above] at (0,1.2) {$A$}; \node[above] at (3.3,1.2) {$B$};
+\node[hot] (x) at (.05,.45) {}; \node[left,inner sep=2pt] at (-.05,.45) {$x$}; \node[pt] (p) at (-.3,-.2) {}; \node[pt] (q) at (.15,-.7) {};
+\node[hot] (y) at (3.2,.3) {}; \node[right,inner sep=2pt] at (3.3,.3) {$f(x)$}; \node[pt] (r) at (3.2,-.45) {};
+\draw[go] (x) -- (y); \draw[thinline,->] (p) -- (r); \draw[thinline,->] (q) -- (r); \node at (1.65,1.42) {$f$}; \draw[act] (.95,1.2) -- (2.35,1.2);
+\node[font=\small,gr] at (1.65,-1.6) {with $\in$: look inside};
+\draw[thinline] (5.3,-1.7) -- (5.3,1.6);
+\node (o) at (6.5,.1) {$1$}; \node (a) at (8.4,.1) {$a$}; \node (b) at (10.3,.1) {$b$};
+\draw[go] (o) -- node[above,text=black] {$x$} (a); \draw[act] (a) -- node[above,text=black] {$f$} (b); \draw[go] (o) to[bend right=42] node[below,text=black] {$f\circ x$} (b);
+\node[font=\small,gr] at (8.4,-1.6) {with arrows: compose};
+\end{tikzpicture}}{\lab{The same fact, said twice.} On the left we see the points of the sets. On the right we only see arrows: the point $x$ has become an arrow from a one-point object, and applying $f$ has become composing with $f$.}}
+
+\newcommand{\figVIIoneSquares}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=2.6em,row sep=2.4em]
+a\times b \figVIIcorner \arrow[r, "\mathrm{pr}_b"] \arrow[d, "\mathrm{pr}_a"'] \& b \arrow[d, "!"] \\ a \arrow[r, "!"'] \& 1
+\end{tikzcd}\hspace{2.6em}\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=2.6em,row sep=2.4em]
+e \figVIIcorner \arrow[r] \arrow[d, tail, "i"'] \& b \arrow[d, tail, "{\langle 1_b,1_b\rangle}"] \\ a \arrow[r, "{\langle f,g\rangle}"'] \& b\times b
+\end{tikzcd}\hspace{2.6em}\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=2.6em,row sep=2.4em]
+a \figVIIcorner \arrow[r, "1_a"] \arrow[d, "1_a"'] \& a \arrow[d, tail, "m"] \\ a \arrow[r, tail, "m"'] \& b
+\end{tikzcd}}{\lab{Three pullback squares.} A product; the equaliser $i$ of $f$ and $g$; the test for a monic $m$. The small corner in a square says ``this square is a pullback''. It is used in the whole Book.}}
+
+\newcommand{\figVIIoneExponential}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=4.4em,row sep=3em]
+c \arrow[d, dashed, "\exists!\,\hat g"'] \\ b^a
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=4.4em,row sep=3em]
+c\times a \arrow[d, dashed, "\hat g\times 1_a"'] \arrow[dr, "g"] \& \\ b^a\times a \arrow[r, "\mathrm{ev}"'] \& b
+\end{tikzcd}}{\lab{One arrow of two variables, one arrow into $b^a$.} In $\mathbf{Set}$, $\hat g(c)$ is the function $g(c,-)$, and $\mathrm{ev}$ applies it to the second variable.}}
+
+\newcommand{\figVIIoneTwoSquares}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3.4em,row sep=2.6em]
+a \arrow[r, "f"] \arrow[d, "u"'] \& b \figVIIcorner \arrow[r, "g"] \arrow[d, "v"'] \& c \arrow[d, "w"] \\ d \arrow[r, "h"'] \& e \arrow[r, "j"'] \& k
+\end{tikzcd}}}
+
+\newcommand{\figVIIoneLemmaProof}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3.4em,row sep=2.6em]
+z \arrow[drrr, bend left=22, "s"] \arrow[drr, dashed, bend left=9, "r"{pos=.6}] \arrow[dr, dashed, "q"'{pos=.6}] \arrow[ddr, bend right=24, "t"'] \& \& \& \\
+\& a \arrow[r, "f"'] \arrow[d, "u"] \& b \arrow[r, "g"'] \arrow[d, "v"] \& c \arrow[d, "w"] \\ \& d \arrow[r, "h"'] \& e \arrow[r, "j"'] \& k
+\end{tikzcd}}{\lab{First $r$, then $q$.} In steps 1 to 3, $s$ and $t$ are given. The right square gives $r$, and the left square then gives $q$. In steps 4 and 5, $r$ and $t$ are given, and the rectangle gives $q$.}}
+
+\newcommand{\figVIIoneStages}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (.95 and 1.2); \draw[blob] (4,0) ellipse (.95 and 1.2); \node[above] at (0,1.22) {$A$: now}; \node[above] at (4,1.22) {$B$: later};
+\node[pt] (a) at (0,.7) {}; \node[pt] (b) at (0,.1) {}; \node[pt] (c) at (0,-.55) {};
+\node[pt] (p) at (4,.4) {}; \node[pt] (q) at (4,-.2) {}; \node[hot] (r) at (4,-.8) {};
+\draw[act] (a) -- (p); \draw[act] (b) -- (p); \draw[act] (c) -- (q); \node at (2,1) {$f$};
+\node[right,align=left] (n) at (5.5,-.8) {appears only later:\\no element of $f$ reaches it}; \draw[thinline] (5.45,-.8) -- (4.15,-.8);
+\end{tikzpicture}}{\lab{A set at two stages.} The three points of $A$ are the three elements of $f$. Two of them become equal later, and one point of $B$ was not there before.}}
+
+\newcommand{\figVIIoneInvisible}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.05 and .55); \draw[blob] (5,0) ellipse (1.35 and .55); \draw[blob] (0,1.9) ellipse (1.05 and .55); \draw[blob] (5,1.9) ellipse (1.35 and .55);
+\node at (0,1.9) {$\varnothing$}; \node[left] at (-1.5,1.9) {now}; \node[left] at (-1.5,0) {later};
+\node[pt,label=left:$0$] (o) at (0,0) {}; \node[pt,label=right:$0$] (x) at (4.45,0) {}; \node[pt,label=right:$1$] (y) at (5.5,0) {};
+\node[pt,label=right:$0$] (X) at (4.45,1.9) {}; \node[pt,label=right:$1$] (Y) at (5.5,1.9) {}; \draw[thinline,->] (X) -- (x); \draw[thinline,->] (Y) -- (y);
+\node[above] at (0,2.45) {$f$}; \node[above] at (5,2.45) {$g$};
+\draw[go] (o) to[out=18,in=165] node[above,text=black,pos=.45] {first arrow} (x); \draw[act] (o) to[out=-35,in=-120] node[below,text=black,pos=.45] {second arrow} (y);
+\end{tikzpicture}}{\lab{Two arrows that no element can tell apart.} Now, there is nothing to send. Later, the one point of $f$ can go to $0$ or to $1$.}}

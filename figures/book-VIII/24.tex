@@ -1,0 +1,54 @@
+% Section VIII.24
+\providecommand{\figVIIcorner}{\arrow[dr, phantom, start anchor=center, end anchor=center, "{\color{gr}\vrule width 5.5pt height .55pt depth 0pt\vrule width .55pt height 6pt depth 0pt}"{pos=.27,inner sep=0pt}]}
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIItwentyfourRead}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (t) at (0,1.5) {$[x.\,\top]$}; \node (a) at (-1.55,0) {$[x.\,\varphi]$}; \node (b) at (1.55,0) {$[x.\,\psi]$}; \node (c) at (0,-1.5) {$[x.\,\varphi\wedge\psi]$}; \foreach \u/\v in {a/t,b/t,c/a,c/b} \draw[go] (\u) -- (\v);
+\draw[act] (2.75,0) -- node[above,text=black] {a model $M$} (4.75,0);
+\begin{scope}[shift={(7.4,0)}] \draw[blob] (0,0) ellipse (2.2 and 1.6); \fill[ac!10] (-.6,-.15) ellipse (1.2 and .85); \fill[bl!10] (.6,-.15) ellipse (1.2 and .85); \begin{scope} \clip (-.6,-.15) ellipse (1.2 and .85); \fill[gr!35] (.6,-.15) ellipse (1.2 and .85); \end{scope} \draw[ac,line width=.8pt] (-.6,-.15) ellipse (1.2 and .85); \draw[bl,line width=.8pt] (.6,-.15) ellipse (1.2 and .85);
+\node at (0,1.15) {$M(X)$}; \node at (-1.2,-.15) {$M(\varphi)$}; \node at (1.2,-.15) {$M(\psi)$}; \draw[thinline] (0,-.35) -- (.9,-1.9); \node[below] at (.9,-1.85) {$M(\varphi\wedge\psi)$}; \end{scope}
+\node at (0,-2.2) {in $\mathcal{C}_T$}; \node at (6.4,-2.2) {in $\mathcal{E}$};
+\end{tikzpicture}}{\lab{A category of formulas, and one reading of it.} Left: some objects of $\mathcal{C}_T$ for one variable $x$ of sort $X$. They are only formulas. Right: a model gives each formula a real subobject of $M(X)$, and the arrows on the left become inclusions.}}
+
+\newcommand{\figVIIItwentyfourGraph}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gr!60,fill=bg,line width=.6pt] (0,0) rectangle (5,2.5); \draw[line width=1.2pt] (0,-.3) -- (5,-.3); \draw[line width=1.2pt] (-.3,0) -- (-.3,2.5); \node[right] at (5.05,-.3) {$\varphi$}; \node[above] at (-.3,2.5) {$\psi$};
+\draw[ac,line width=1.4pt] (0,.6) .. controls (1.2,.6) and (1.6,2.2) .. (2.7,2) .. controls (3.7,1.8) and (4,.9) .. (5,1.1); \node at (4.3,1.6) {$\theta$};
+\node[pt,label=below:$x$] at (1.5,-.3) {}; \node[pt,label=left:$y$] at (-.3,1.4) {}; \draw[act,dashed] (1.5,-.22) -- (1.5,1.33); \draw[act,dashed] (1.43,1.4) -- (-.2,1.4); \node[hot] at (1.5,1.4) {};
+\node[right,align=left,font=\small] at (6.1,1.5) {$\theta\vdash\varphi\wedge\psi$: inside the box\\[3pt] $\varphi\vdash_x\exists y\,\theta$: above each $x$ something\\[3pt] $\theta\wedge\theta[y'/y]\vdash y=y'$: only one thing};
+\end{tikzpicture}}{\lab{An arrow is a formula that is a graph.} The formula $\theta(x,y)$ says ``$x$ is sent to $y$''. The three sequents make it the graph of a function, and $T$ must be able to prove them.}}
+
+\newcommand{\figVIIItwentyfourPullback}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em,row sep=2.8em]
+{[x,y.\,\exists z\,(\theta\wedge\tau)]} \figVIIcorner \arrow[r] \arrow[d] \& {[y.\,\psi]} \arrow[d, "{[\tau]}"] \\ {[x.\,\varphi]} \arrow[r, "{[\theta]}"'] \& {[z.\,\chi]}
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3em,row sep=2.8em]
+{[x.\,\varphi\wedge\psi]} \figVIIcorner \arrow[r, tail] \arrow[d, tail] \& {[x.\,\psi]} \arrow[d, tail] \\ {[x.\,\varphi]} \arrow[r, tail] \& {[x.\,\top]}
+\end{tikzcd}}{\lab{Pullbacks are conjunctions.} Left: the pairs $(x,y)$ that are sent to the same $z$, written as a formula. Right: the special case of two subobjects. Their intersection is $\varphi\wedge\psi$.}}
+
+\newcommand{\figVIIItwentyfourCover}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ac,fill=ac!16,line width=.7pt,fill opacity=.8] (0,0) rectangle (3,1); \draw[bl,fill=bl!14,line width=.7pt,fill opacity=.8] (2.3,0) rectangle (5.4,1); \draw[gr,fill=gr!22,line width=.7pt,fill opacity=.8] (4.7,0) rectangle (8,1); \draw[line width=1.1pt] (0,0) rectangle (8,1); \node[right] at (8.1,.5) {$\psi$};
+\foreach \x/\i/\c in {1.15/1/ac,3.85/2/bl,6.7/3/gr} {\draw[\c!80,fill=bg,line width=.7pt] (\x,2.45) ellipse (.95 and .42); \node at (\x,2.45) {$\varphi_{\i}$}; \draw[->,line width=.8pt] (\x,1.95) -- node[right] {$\theta_{\i}$} (\x,1.08); \node at (\x,.5) {$\exists x_{\i}\,\theta_{\i}$};}
+\end{tikzpicture}}{\lab{A cover is a provable disjunction.} The image of $\varphi_i$ under $\theta_i$ is described by the formula $\exists x_i\,\theta_i$. The family covers when $T$ proves that every $y$ with $\psi(y)$ lies in one of the images.}}
+
+\newcommand{\figVIIItwentyfourGlue}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em,row sep=2.6em]
+{[x_i.\,\varphi_i]} \arrow[r, "{[\theta_i]}"] \arrow[dr, "{[\tau_i]}"'] \& {[y.\,\psi]} \arrow[d, dashed, "{[\rho]}"] \\ \& {[z.\,\chi]}
+\end{tikzcd}}}
+
+\newcommand{\figVIIItwentyfourSpace}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\w in {0/1.35,5/1.75,10/1.35} \draw[blob] (\x,1.9) ellipse (\w cm and .75cm);
+\node at (0,1.9) {$p^*(U_T)$}; \node at (5,1.9) {$U_T$}; \node at (10,1.9) {$M\cong f^*(U_T)$};
+\node (s) at (0,0) {$\mathbf{Set}$}; \node (b) at (5,0) {$\mathcal{B}(T)$}; \node (e) at (10,0) {$\mathcal{E}$}; \draw[go] (s) -- node[below,text=black] {$p$} (b); \draw[go] (e) -- node[below,text=black] {$f$} (b); \draw[act] (3.1,1.9) -- node[above,text=black] {$p^*$} (1.5,1.9); \draw[act] (6.9,1.9) -- node[above,text=black] {$f^*$} (8.5,1.9);
+\foreach \x in {0,5,10} \draw[thinline,dashed] (\x,1.1) -- (\x,.3); \node[font=\small] at (0,-.6) {an ordinary model}; \node[font=\small] at (5,-.6) {the generic model}; \node[font=\small] at (10,-.6) {any model};
+\end{tikzpicture}}{\lab{One model gives all the others.} The model $U_T$ lives in $\mathcal{B}(T)$. Every model in every cocomplete topos is a pullback of it, along a morphism that is unique up to isomorphism. The points $p$ give the models in $\mathbf{Set}$.}}
+
+\newcommand{\figVIIItwentyfourOver}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=1.4em,row sep=2.4em]
+y([x.\,\varphi]) \arrow[rr, dashed] \arrow[dr, tail] \& \& y([x.\,\psi]) \arrow[dl, tail] \\ \& y([x.\,\top]) \&
+\end{tikzcd}}}
+
+\newcommand{\figVIIItwentyfourCircle}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,imp/.style={double,double distance=2.2pt,-{Implies[length=2.2mm]},line width=.5pt,ac},bx/.style={draw=gr!60,fill=bg,line width=.6pt,align=center,inner sep=6pt,minimum width=3.5cm,minimum height=1cm}]
+\node[bx] (p) at (0,2.7) {$T$-provable}; \node[bx] (e) at (7.4,2.7) {holds in every model\\in every topos}; \node[bx] (u) at (0,0) {holds in the\\generic model $U_T$}; \node[bx] (s) at (7.4,0) {holds in every model\\in $\mathbf{Set}$};
+\draw[imp] (p) -- node[above,text=black] {soundness} (e); \draw[imp] (e) -- node[right,text=black] {clear} (s); \draw[imp] (s) -- node[below,text=black] {Deligne} (u); \draw[imp] (u) -- node[left,text=black,align=right] {$y$ is full\\and faithful} (p); \draw[imp] (e) -- node[above left,text=black,inner sep=2pt] {clear} (u);
+\end{tikzpicture}}{\lab{Four ways to be true, for geometric sequents.} Each arrow says ``implies''. One can go round the square, so all four statements are equivalent. The upper left triangle is Theorem 24.7; Deligne's theorem adds the corner $\mathbf{Set}$.}}
+
+\newcommand{\figVIIItwentyfourOne}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (na) at (0,0) {$\bot$}; \node (nb) at (0,1.1) {$P$}; \node (nc) at (0,2.2) {$\top$}; \draw[go] (na) -- (nb); \draw[go] (nb) -- (nc); \node at (0,-.9) {the site $\mathcal{C}_T$};
+\begin{scope}[shift={(4.4,0)}] \draw[blob] (0,1.1) ellipse (1.25 and 1.45); \draw[ac,densely dashed,fill=ac!12,line width=.8pt] (0,1.75) ellipse (.72 and .5); \node[hot] at (-.3,1.75) {}; \node[right] at (-.25,1.75) {$1$}; \node[pt] at (-.3,.45) {}; \node[right] at (-.25,.45) {$0$}; \node at (0,-.9) {its points: the space $S$}; \end{scope}
+\begin{scope}[shift={(9.3,0)}] \foreach \x/\u/\v in {-1.5/{}/{},0/{}/x,1.5/x/x} {\draw[blob] (\x,2) ellipse (.42 and .34); \draw[blob] (\x,.4) ellipse (.42 and .34); \draw[thinline,->] (\x,1.6) -- (\x,.8);} \node[pt] (a) at (1.5,2) {}; \node[pt] at (1.5,.4) {}; \node[hot] at (0,.4) {}; \node at (-1.5,-.2) {$0$}; \node at (0,-.2) {$U_T(P)$}; \node at (1.5,-.2) {$1$}; \node at (-.75,1.2) {$<$}; \node at (.75,1.2) {$<$}; \node at (0,-.9) {the subobjects of $1$ in $\mathcal{B}(T)$}; \end{scope}
+\end{tikzpicture}}{\lab{The theory of one proposition $P$.} In the space $S$, $P$ is true on the red open set. A sheaf is a function $F(\top)\to F(P)$, drawn downwards. The generic $P$ is neither false nor true.}}

@@ -1,0 +1,242 @@
+\answerhead{special-\bookid-mixed}{}{Mixed problems}
+
+\answer{M1}{}{This is a topology: the union and intersection of \(\{a\}\) and
+\(\{b\}\) are \(\{a, b\}\) and \(∅\), and all other unions and
+intersections are among the listed sets. The closed sets are \(X\),
+\(\{b, c\}\), \(\{a, c\}\), \(\{c\}\) and \(∅\).
+
+(a) The closure of \(\{a\}\) is the smallest closed set containing
+\(a\), namely \(\{a, c\}\). The interior of \(\{a, c\}\) is the largest
+open set inside it, \(\{a\}\).
+
+(b) Not Hausdorff: the only open set containing \(c\) is \(X\), which
+meets every open set containing \(a\). Connected: in a separation \(U\),
+\(V\), the set containing \(c\) would be \(X\), and the other would be
+empty. Compact, as every finite space is
+(\xref{ex-IV-9.2}{exercise 9.2}).
+
+(c) The open sets containing \(a\) have intersection \(\{a\}\), and
+likewise for \(b\), while the only open set containing \(c\) is \(X\).
+So \(a ≤ a\), \(b ≤ b\), and \(c ≤ a\), \(c ≤ b\), \(c ≤ c\), and no
+other relations hold.
+
+The closures of the points are \(\bar{a} = \{a, c\}\),
+\(\bar{b} = \{b, c\}\) and \(\bar{c} = \{c\}\), and they are irreducible
+(\xref{it-IV-12.2}{Lemma 12.2}). \(X\) is not irreducible, since
+\(X ⊆ \{a, c\} ∪ \{b, c\}\) but \(X\) lies in neither. So the
+irreducible closed sets are \(\{c\}\), \(\{a, c\}\), \(\{b, c\}\), each
+the closure of exactly one point, and \(X\) is sober.
+
+(d) Five, one for each open set (\xref{it-IV-11.9}{Theorem 11.9}):
+\(U ↦ χ_{U}\).}
+\answer{M2}{}{Suppose \(f\) is such a map. Then \(f(ℝ) = f(ℚ) ∪ f(ℝ ∖ ℚ)\). The first
+set is countable, being the image of a countable set, and the second is
+contained in \(ℚ\), so it is countable too. So \(f(ℝ)\) is countable.
+But \(f(ℝ)\) is connected (\xref{it-IV-8.6}{Theorem 8.6}), hence an
+interval (\xref{it-IV-8.9}{Theorem 8.9}).
+
+An interval with two points \(a < b\) contains \([a, b]\), which is
+uncountable (\xref{it-I-17.7}{Book I, Theorem 17.7}, or
+\xref{ex-IV-9.15}{exercise 9.15}). So \(f(ℝ)\) is a single point \(c\),
+and \(f\) is constant. Then \(c = f(0)\) is irrational, because 0 is
+rational, and \(c = f(\sqrt{2})\) is rational, because \(\sqrt{2}\) is
+irrational: a contradiction. ∎}
+\answer{M3}{}{\emph{First inclusion.} The complement of
+\(\overline{A} × \overline{B}\) in \(X × Y\) is
+\(((X ∖ \overline{A}) × Y) ∪ (X × (Y ∖ \overline{B}))\), a union of two
+open sets, so \(\overline{A} × \overline{B}\) is closed. It contains
+\(A × B\), so it contains the closure of \(A × B\).
+
+\emph{Second inclusion.} Let \((x, y) ∈ \overline{A} × \overline{B}\),
+and let \(U × V\) be a basic open set containing \((x, y)\)
+(\xref{it-IV-3.5}{Definition 3.5}). \(U\) is an open set containing
+\(x ∈ \overline{A}\), so it meets \(A\), at a say; likewise \(V\) meets
+\(B\) at some \(b\). Then \((a, b) ∈ (U × V) ∩ (A × B)\). By
+\xref{it-IV-4.6}{Theorem 4.6} (b), \((x, y)\) is in the closure of
+\(A × B\). ∎}
+\answer{M4}{}{(a) Let \(C_{1}\), \(\ldots\), \(C_{n}\) be finitely many members of
+\(𝒞\). Since \(𝒞\) is a chain, one of them is contained in all the
+others (induction on \(n\)), so their intersection is that member, which
+is non-empty. So \(𝒞\) has the finite intersection property, and by
+\xref{it-IV-9.8}{Theorem 9.8} its intersection is non-empty.
+
+(b) Let \(P\) be the set of non-empty closed subsets of \(X\), ordered
+by \(⊇\) (so ``larger'' means ``smaller set''). \(P\) contains \(X\), so
+it is non-empty. A non-empty chain \(𝒞\) in \(P\) has as an upper bound
+its intersection, which is closed (\xref{it-IV-4.2}{Theorem 4.2}) and
+non-empty by (a). By Zorn's lemma (\xref{sec-IV-10}{section 10}), \(P\)
+has a maximal element \(M\): a non-empty closed set such that no
+non-empty closed set is strictly contained in it.
+
+(c) In a Hausdorff space one-point sets are closed
+(\xref{it-IV-4.14}{Theorem 4.14}), so for \(x ∈ M\), \(\{x\}\) is a
+non-empty closed subset of \(M\), and \(M = \{x\}\): the minimal sets
+are the points.
+
+In the Sierpiński space the closed sets are \(∅\), \(\{0\}\) and \(S\),
+so \(\{0\}\) is the only minimal non-empty closed set; \(\{1\}\) is not
+closed.}
+\answer{M5}{}{(a) \((ℝ ∖ U) ∪ V =\)
+$(-\infty,0]\cup[2,\infty)\cup(1,3)=(-\infty,0]\cup(1,\infty)$, and its
+interior is \(W = ({−}∞, 0) ∪ (1, ∞)\). Then
+\(W ∩ U = (1, 2) ⊆ (1, 3) = V\). If \(W^{\prime}\) is open and strictly
+larger than \(W\), it contains a point \(z ∉ W\), that is
+\(z ∈ [0, 1]\).
+
+If \(z ∈ (0, 1]\), then \(z ∈ W^{\prime} ∩ U\) but \(z ∉ V\). If
+\(z = 0\), then \(W^{\prime}\) contains an interval \(({−}δ, δ)\), whose
+points in \((0, 1)\) lie in \(W^{\prime} ∩ U\) but not in \(V\). So
+\(W\) is the largest open set with \(W ∩ U ⊆ V\), as
+\xref{it-IV-11.5}{Theorem 11.5} says.
+
+(b) If \(U ∪ ¬U = X\), then \(X ∖ U ⊆ ¬U ⊆ X ∖ U\), so \(X ∖ U = ¬U\),
+which is open. So \(U\) is clopen, and by
+\xref{it-IV-8.2}{Proposition 8.2}, \(U = ∅\) or \(U = X\). Conversely,
+\(∅ ∪ ¬∅ = ∅ ∪ X = X\) and \(X ∪ ¬X = X\). ∎
+
+(This is \xref{ex-IV-11.11}{exercise 11.11} combined with
+\xref{sec-IV-8}{section 8}: on a connected space, the only truth values
+that obey excluded middle are ``false'' and ``true''.)}
+\answer{M6}{}{(a) Let \(𝒜\) be a family of open sets of \(X\) whose union contains
+\(K\) (\xref{it-IV-9.2}{Lemma 9.2}). Some \(A ∈ 𝒜\) contains \(x\).
+Since \(x_{n} → x\), there is \(N\) with \(x_{n} ∈ A\) for all \(n ≥ N\)
+(\xref{it-IV-4.10}{Definition 4.10}). Choose one member of \(𝒜\) for
+each of the finitely many points \(x_{n}\) with \(n < N\). These, with
+\(A\), are finitely many members covering \(K\). ∎
+
+(b) In a Hausdorff space compact sets are closed
+(\xref{it-IV-9.12}{Theorem 9.12}). ∎
+
+No Hausdorff condition is needed for (a): in an indiscrete space every
+sequence converges to every point, and every subset is compact.}
+\answer{M7}{}{Suppose \(h\;{:}\;S^{1} → A\) is a homeomorphism onto a subspace
+\(A ⊆ ℝ\). \(S^{1}\) is compact (closed and bounded,
+\xref{it-IV-9.10}{Theorem 9.10}) and connected
+(\xref{ex-IV-8.8}{exercise 8.8}), so \(A\) is a compact connected subset
+of \(ℝ\): an interval (\xref{it-IV-8.9}{Theorem 8.9}) that is closed and
+bounded (\xref{it-IV-9.10}{Theorem 9.10}). \(A\) has infinitely many
+points, so by the extreme value theorem
+(\xref{it-IV-9.11}{Theorem 9.11}, applied to the inclusion \(A → ℝ\)) it
+has a least element \(a\) and a largest element \(b\), with \(a < b\),
+and \(A = [a, b]\).
+
+Let \(c = (a + b)/2\) and \(q = h^{-1}(c)\). Then \(h\) restricts to a
+homeomorphism from \(S^{1} ∖ \{q\}\) onto \([a, b] ∖ \{c\}\), which is
+not connected. But \(S^{1} ∖ \{q\}\) is connected: if \(q =\) (cos
+\(θ_{0}\), sin \(θ_{0}\)), it is the image of the interval
+\((θ_{0}, θ_{0} + 2π)\) under \(t ↦\) (cos \(t\), sin \(t\))
+(\xref{it-IV-8.9}{Theorems 8.9} and \xref{it-IV-8.6}{8.6}). This is a
+contradiction. ∎}
+\answer{M8}{}{(a) If \(U ⊆ V\) and \(U\) contains a ray, so does \(V\). \(ℝ\) contains
+every ray. If \(U ⊇ (a, ∞)\) and \(V ⊇ (b, ∞)\), then \(U ∩ V ⊇ (c, ∞)\)
+with \(c\) the larger of \(a\) and \(b\); conversely, if \(U ∩ V\)
+contains a ray, so do \(U\) and \(V\). So \(p(U ∩ V) = p(U) ∩ p(V)\).
+
+(b) A point of \(𝒪(ℝ)\) is a frame map
+(\xref{it-IV-12.5}{Definition 12.5}), so it must preserve all unions.
+But \(ℝ\) is the union of the intervals \(({−}n, n)\), \(n ≥ 1\), and
+\(p(ℝ) = 1\), while \(p(({−}n, n)) = ∅\) for every \(n\), since a
+bounded interval contains no ray. So \(p\) does not preserve this union.
+
+(c) \(ℝ\) is Hausdorff, hence sober (\xref{it-IV-12.13}{Theorem 12.13}),
+so every point of \(𝒪(ℝ)\) is \(ε_{x}\) for some \(x ∈ ℝ\)
+(\xref{it-IV-12.7}{Corollary 12.7}).
+
+Such a point gives the value 1 to the bounded interval
+\((x − 1, x + 1)\). The open sets that \(p\) calls ``true'' form a
+filter of open sets that is not completely prime: it describes a ``point
+at infinity'' that \(ℝ\) does not have.}
+\answer{M9}{}{Let \(c\;{:}\;ℝ → S^{1}\), \(c(t) =\) (cos \(2πt\), sin \(2πt\)), and
+\(F\;{:}\;ℝ^{2} → S^{1} × S^{1}\), \(F(x, y) = (c(x), c(y))\). \(F\) is
+continuous, since its components are (\xref{it-IV-3.9}{Theorem 3.9}),
+and onto. Since \(c(t) = c(t^{\prime})\) exactly when
+\(t − t^{\prime} ∈ ℤ\), \(F(x, y) = F(x^{\prime}, y^{\prime})\) exactly
+when \((x, y) ∼ (x^{\prime}, y^{\prime})\). By
+\xref{it-IV-7.9}{Theorem 7.9}, \(F\) induces a continuous map
+\(G\;{:}\;ℝ^{2}/{{∼}} → S^{1} × S^{1}\) with \(G ∘ q = F\), where \(q\)
+is the quotient map, and \(G\) is a bijection by the previous sentence.
+
+Every class contains a point of \([0, 1]^{2}\), so
+\(ℝ^{2}/{{∼}} = q([0, 1]^{2})\), which is compact by
+\xref{it-IV-9.9}{Theorems 9.9}, \xref{it-IV-9.13}{9.13} and
+\xref{it-IV-9.4}{9.4}. \(S^{1} × S^{1}\) is Hausdorff
+(\xref{it-IV-4.12}{Theorem 4.12}). By \xref{it-IV-9.5}{Theorem 9.5},
+\(G\) is a homeomorphism. ∎}
+\answer{M10}{}{(a) Let \(x ∉ E\), so \(f(x) ≠ g(x)\). Choose disjoint open sets
+\(U ∋ f(x)\) and \(V ∋ g(x)\). Then \(W = f^{-1}(U) ∩ g^{-1}(V)\) is
+open and contains \(x\), and for \(w ∈ W\), \(f(w) ∈ U\) and
+\(g(w) ∈ V\), so \(f(w) ≠ g(w)\). Thus \(W ⊆ X ∖ E\), and \(X ∖ E\) is
+open.
+
+(b) If \(D ⊆ E\) and the closure of \(D\) is \(X\), then \(X ⊆ E\),
+since \(E\) is closed. ∎
+
+(c) On \(X = S\), take \(f\) the identity and \(g\) the constant map 1,
+both continuous. They agree on \(\{1\}\), whose closure is \(S\) (the
+closed sets of \(S\) are \(∅\), \(\{0\}\) and \(S\)), but
+\(f(0) = 0 ≠ 1 = g(0)\).}
+\answer{M11}{}{(a) Let \(U\) be open in \(X\). If \(x ∈ U\), then \(y ∈ U\) because
+\(x ≤ y\) (\xref{it-IV-1.9}{Definition 1.9}), so \(γ^{-1}(U) = [0, 1]\).
+If \(x ∉ U\) and \(y ∈ U\), then \(γ^{-1}(U) = (0, 1]\). If neither,
+\(γ^{-1}(U) = ∅\). All three are open in \([0, 1]\), so \(γ\) is
+continuous, a path from \(x\) to \(y\).
+
+(b) A path-connected space is connected
+(\xref{it-IV-8.12}{Proposition 8.12}). Conversely, let \(X\) be finite
+and connected, and \(x\), \(y ∈ X\).
+
+By \xref{ex-IV-8.15}{exercise 8.15} there is a chain \(x = x_{0}\),
+\(\ldots\), \(x_{n} = y\) with some \(z_{i} ∈ {↑}x_{i-1} ∩ {↑}x_{i}\)
+for each \(i\), that is, \(x_{i-1} ≤ z_{i}\) and \(x_{i} ≤ z_{i}\)
+(\xref{it-IV-1.10}{Theorem 1.10}). By (a) there are paths from
+\(x_{i-1}\) to \(z_{i}\) and from \(x_{i}\) to \(z_{i}\); reversing the
+second and joining (\xref{it-IV-8.13}{Definition 8.13}), \(x_{i-1}\) and
+\(x_{i}\) lie in the same path component. Hence so do \(x\) and \(y\). ∎
+
+For example, the Sierpiński space and the space of M1 are path
+connected.}
+\answer{M12}{}{Let \(h\;{:}\;[0, 1] → ℝ^{2}\), \(h(x) = (x, f(x))\). Its components are
+continuous, so \(h\) is continuous (\xref{it-IV-3.9}{Theorem 3.9}), and
+\(G = h([0, 1])\). So \(G\) is compact (\xref{it-IV-9.9}{Theorems 9.9}
+and \xref{it-IV-9.4}{9.4}) and connected (\xref{it-IV-8.9}{Theorems 8.9}
+and \xref{it-IV-8.6}{8.6}). As a map onto \(G\), \(h\) is a continuous
+bijection from a compact space to a Hausdorff space (\(G\) is a subspace
+of \(ℝ^{2}\), \xref{it-IV-4.12}{Theorem 4.12}), so it is a homeomorphism
+by \xref{it-IV-9.5}{Theorem 9.5}. (Directly: its inverse is the
+restriction of the first projection.) ∎}
+\answer{M13}{}{(a) Let \(z\) be outside the closed ball, so \(d(x, z) > r\), and put
+\(δ = d(x, z) − r > 0\). If \(d(z, w) < δ\), then
+\(d(x, w) ≥ d(x, z) − d(z, w) > r\). So the ball \(B(z, δ)\) lies
+outside the closed ball, whose complement is therefore open.
+
+(b) Let \(X\) be a set with at least two points and \(d\) the discrete
+metric (\(d(u, v) = 1\) for \(u ≠ v\)). Then \(B(x, 1) = \{x\}\), which
+is closed because every subset is closed in the discrete topology
+(\xref{ex-IV-6.1}{exercise 6.1}). So its closure is \(\{x\}\), while the
+closed ball \(\{y\;{:}\;d(x, y) ≤ 1\}\) is all of \(X\).}
+\answer{M14}{}{(a) \(f\) is a closed map by \xref{ex-IV-9.9}{exercise 9.9}, and a
+continuous closed surjection is a quotient map
+(\xref{it-IV-7.5}{Proposition 7.5}). ∎
+
+(b) The map \(f\;{:}\;[0, 1) → S^{1}\), \(f(t) =\) (cos \(2πt\), sin
+\(2πt\)), is a continuous surjection onto the Hausdorff space \(S^{1}\).
+It is a bijection, and a bijective quotient map is a homeomorphism: for
+\(U\) open in \([0, 1)\), \(U = f^{-1}(f(U))\), so \(f(U)\) is open. But
+\(f\) is not a homeomorphism (\xref{ex-IV-9.11}{exercise 9.11}), so it
+is not a quotient map.}
+\answer{M15}{}{Let \(A = \{x ∈ U\;{:}\;s(x) = t(x)\}\). It contains \(x_{0}\), and it
+is open by \xref{it-IV-12.11}{Proposition 12.11} (3).
+
+It is closed in \(U\): if \(x ∈ U ∖ A\), then \(s(x) ≠ t(x)\), and since
+\(E\) is Hausdorff there are disjoint open sets \(V ∋ s(x)\) and
+\(W ∋ t(x)\); the open set \(s^{-1}(V) ∩ t^{-1}(W)\) contains \(x\), and
+on it \(s\) and \(t\) take values in the disjoint sets \(V\) and \(W\),
+so it lies in \(U ∖ A\). (This is \(M10\) (a) for the maps \(s\) and
+\(t\) into \(E\).) Since \(U\) is connected, \(A = U\)
+(\xref{it-IV-8.2}{Proposition 8.2}), that is \(s = t\). ∎
+
+For the map \(ℝ → S^{1}\) of \xref{it-IV-12.12}{Proposition 12.12},
+\(E = ℝ\) is Hausdorff, so a section over a connected open set is fixed
+by its value at a single point. Without the Hausdorff condition on \(E\)
+this can fail; we do not give the standard example, ``the line with two
+origins''.}

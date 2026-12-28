@@ -1,0 +1,78 @@
+\answerhead{sec-\bookid-8}{8}{Small and large categories}
+
+\answer{8.1}{}{\(\mathbf{Set}\) and \(\mathbf{Grp}\): locally small, not small.
+\(D_{4}\) and \((ℝ, ≤ )\): small, hence also locally small.}
+\answer{8.2}{}{As in \xref{ex-V-1.1}{exercise 1.1}, a category with one object \(⋆\) is
+a monoid \(𝒜(⋆, ⋆)\) under composition, and a monoid \(M\) is a
+one-object category with maps the elements of \(M\). The category is
+small exactly when its maps form a set, which holds because a monoid has
+an underlying set. ∎}
+\answer{8.3}{}{For any set \(A\), \(| A| < | 𝒫(A)|\) by \xref{it-V-8.3}{Theorem 8.3},
+so \(A\) is not the largest set. If \(S\) were the set of all sets,
+every subset \(T ⊆ S\) would be a set, hence an element of \(S\). Then
+the function \(S → 𝒫(S)\) sending \(x\) to \(x\) if \(x ⊆ S\), and to
+\(∅\) otherwise, would hit every \(T ⊆ S\) (at \(x = T\)): a surjection
+\(S → 𝒫(S)\), contradicting Cantor's theorem. ∎}
+\answer{8.4}{}{With \(ℕ = \{0, 1, 2, \ldots\}\): \(n ↦ n/2\) if \(n\) is even, and
+\(n ↦ {−}(n + 1)/2\) if \(n\) is odd. This sends 0, 1, 2, 3, 4,
+\(\ldots\) to 0, \({−}1\), 1, \({−}2\), 2, \(\ldots\), hitting every
+integer exactly once.}
+\answer{8.5}{}{The inclusion \((0, 1) → [0, 1]\) is injective, and so is
+\(x ↦ (x + 1)/3\), which maps \([0, 1]\) into \([1/3, 2/3] ⊆ (0, 1)\).
+By Cantor--Bernstein, there is a bijection \([0, 1] → (0, 1)\). ∎}
+\answer{8.6}{}{A natural transformation \(α\;{:}\;F ⇒ G\) is a family of maps
+\(α_{A} ∈ ℬ(F(A), G(A))\), one for each object \(A\) of \(𝒜\); that is,
+an element of the product of the sets \(ℬ(F(A), G(A))\) over the objects
+\(A\). Since \(𝒜\) is small, this is a product of sets indexed by a set,
+hence a set, and the natural transformations form a subset of it. ∎}
+\answer{8.7}{}{The product category \(𝒜 × ℬ\) (objects and maps are pairs) with its two
+projection functors is a product: a pair of functors \(𝒞 → 𝒜\) and
+\(𝒞 → ℬ\) is the same as one functor \(𝒞 → 𝒜 × ℬ\). It is small when
+\(𝒜\) and \(ℬ\) are. The category \(\mathbf{1}\) is terminal: there is
+exactly one functor from any category to it.}
+\answer{8.8}{}{The product would be indexed by the class of objects of \(𝒜\), which is
+not a set, so nothing says that the product is a set.
+
+It can fail to be one: let \(𝒜\) be the discrete category whose objects
+are all sets, and let \(F = G\;{:}\;𝒜 → \mathbf{Set}\) send every object
+to 2. A natural transformation \(F ⇒ G\) is then any family of maps
+\(2 → 2\), one for each set. For each set \(X\) there is the family that
+swaps true and false at \(X\) and is the identity elsewhere, so there
+are at least as many of these transformations as there are sets.}
+\answer{8.9}{}{The inclusion of the full subcategory is full and faithful, and every
+finite set with \(n\) elements is isomorphic to \(\{1, \ldots, n\}\), so
+it is essentially surjective on objects. By
+\xref{it-V-3.7}{Proposition 3.7} (Leinster 1.3.18), it is an
+equivalence. ∎}
+\answer{8.10}{}{That full subcategory is small: it has one object for each \(n ∈ ℕ\),
+and finitely many maps between any two objects. So the category of
+finite sets is equivalent to a small category. ∎}
+\answer{8.11}{}{An ordered set is a small category (its maps are the pairs \(p ≤ q\)),
+and an order-preserving map is a functor between such categories
+(\xref{ex-V-2.3}{exercise 2.3}), that is, a map of \(\mathbf{Cat}\). ∎}
+\answer{8.12}{}{Send \(S ⊆ ℕ\) to the sum of \(10^{-n}\) over \(n ∈ S\) (with
+\(ℕ = \{0, 1, 2, \ldots\}\), so the number is at most 1.111\(\ldots\)).
+Its decimal expansion has digit 1 in the places \(n ∈ S\) and 0
+elsewhere. Expansions using only the digits 0 and 1 never end in
+repeating 9s, so they are unique, and different \(S\) give different
+numbers.}
+\answer{8.13}{}{A functor \(\mathbf{1} → 𝒜\) is determined by the image of the one
+object, and every object can be chosen. A functor \(\mathbf{2} → 𝒜\) is
+determined by the image of the map \(0 → 1\), which can be any map of
+\(𝒜\); the identities must go to identities, and there are no other
+composites to check. ∎}
+\answer{8.14}{}{\(\mathbf{1}\), and the category with two objects and exactly one map
+between any two objects. The functor to \(\mathbf{1}\) is full and
+faithful (\xref{ex-V-2.14}{exercise 2.14}) and essentially surjective,
+so it is an equivalence by \xref{it-V-3.7}{Proposition 3.7} (Leinster
+1.3.18). The categories are not isomorphic, since they have different
+numbers of objects.}
+\answer{8.15}{To beat every set of the family at once, first build one set at least as
+big as all of them, their union, and then use Cantor's theorem to step
+strictly above it. (Leinster uses the sum of the \(A_{i}\) instead of
+the union, which avoids asking whether the \(A_{i}\) share elements.)}{Let \(U\) be the union of all the sets \(A_{i}\), a set because \(I\) is
+a set. Suppose \(𝒫(U) ≅ A_{j}\) for some \(j\). Since \(A_{j} ⊆ U\),
+composing gives an injection \(𝒫(U) → U\), so \(| 𝒫(U)| ≤ | U|\). Also
+\(| U| ≤ | 𝒫(U)|\), by \(x ↦ \{x\}\). By Cantor--Bernstein
+\(| U| = | 𝒫(U)|\), contradicting Cantor's theorem. So \(𝒫(U)\) is
+isomorphic to none of the \(A_{i}\). ∎}

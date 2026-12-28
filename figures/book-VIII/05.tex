@@ -1,0 +1,70 @@
+% Section VIII.5
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIIfiveAxioms}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\node (C) at (0,0) {$C$}; \draw[go] (C) to[out=145,in=35,looseness=6] node[above,text=black] {$1_C$} (C); \node (a) at (-.75,-1.5) {$\scriptstyle\bullet$}; \node (b) at (0,-1.5) {$\scriptstyle\bullet$}; \node (c) at (.75,-1.5) {$\scriptstyle\bullet$};
+\foreach \n in {a,b,c} \draw[go] (\n) -- (C); \node[font=\small,align=center] at (0,-3.2) {(i) all arrows into $C$\\cover $C$};
+\end{scope}
+\begin{scope}[shift={(4.9,0)}]
+\node (C) at (.8,0) {$C$}; \node (D) at (-1.3,0) {$D$}; \draw[act] (D) -- node[above,text=black] {$h$} (C);
+\foreach \n/\x in {a/.3,b/1.3} {\node (\n) at (\x,-1.5) {$\scriptstyle\bullet$}; \draw[go] (\n) -- (C);} \foreach \n/\x in {c/-1.8,d/-.8} {\node (\n) at (\x,-1.5) {$\scriptstyle\bullet$}; \draw[go,dashed] (\n) -- (D);}
+\node at (.8,-1.85) {$S$}; \node at (-1.3,-1.85) {$h^{*}(S)$}; \node[font=\small,align=center] at (-.25,-3.2) {(ii) a cover of $C$ gives\\a cover of $D$};
+\end{scope}
+\begin{scope}[shift={(10,0)}]
+\node (C) at (0,0) {$C$}; \node (D) at (-.95,-1) {$D_1$}; \node (E) at (.95,-1) {$D_2$}; \draw[act] (D) -- (C); \draw[act] (E) -- (C); \node at (1.05,-.4) {$S$};
+\foreach \n/\x/\p in {a/-1.4/D,b/-.6/D,c/.6/E,d/1.4/E} {\node (\n) at (\x,-2.1) {$\scriptstyle\bullet$}; \draw[go] (\n) -- (\p);} \node at (1.95,-1.6) {$R$};
+\node[font=\small,align=center] at (0,-3.2) {(iii) covers of all pieces\\of a cover give a cover};
+\end{scope}
+\end{tikzpicture}}{\lab{The three axioms.} In (iii) the arrows of $S$ are blue. The sieve $R$ covers each piece $D_1$, $D_2$, \dots\ of the cover $S$, that is, along each arrow of $S$. Then $R$ covers $C$.}}
+
+\newcommand{\figVIIIfiveUntwist}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,6.6} \draw[line width=.9pt] (\s,-1.35) ellipse (1.5 and .34);
+\draw[ac,line width=1.1pt] (0,.8) ellipse (1.5 and .3); \draw[ac,line width=1.1pt] (0,.02) ellipse (1.5 and .3);
+\draw[ac,line width=1.1pt,domain=0:720,samples=160] plot ({6.6+1.5*cos(\x)},{.4+.34*sin(\x)+.35*cos(\x/2)});
+\draw[act] (0,-.4) -- (0,-.95); \draw[act] (6.6,-.4) -- (6.6,-.95); \draw[act] (2,-1.35) -- node[above,text=black] {$z\mapsto z^2$} (4.6,-1.35); \draw[act,dashed] (2,.4) -- (4.6,.4);
+\node[font=\small] at (0,1.4) {two separate circles}; \node[font=\small] at (6.6,1.55) {one circle, wound twice}; \node[right] at (8.2,-1.35) {$S^1$}; \node[left] at (-1.6,-1.35) {$S^1$};
+\end{tikzpicture}}{\lab{Untwisted by a pullback.} Right: the double covering of the circle by a circle is not two copies of the base. Left: its pullback along $z \mapsto z^2$, an arrow that is not injective, falls apart into two copies.}}
+
+\newcommand{\figVIIIfivePullback}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.4em,row sep=2.8em]
+D \times_C C_i \figVIIcorner \arrow[r] \arrow[d, dashed, "p_i"'] \& C_i \arrow[d, "f_i"] \\ D \arrow[r, "g"'] \& C
+\end{tikzcd}}{\lab{The pulled-back family.} It lies in the sieve pulled back along $g$.}}
+
+\newcommand{\figVIIIfiveIntegers}{\drawing{\begin{tikzpicture}[x=.9cm,y=1cm]
+\foreach \x/\p in {0/2,1/3,2/5,3/7,4/11,5/13} \node at (\x,1.45) {$\p$}; \node at (6,1.45) {$\cdots$}; \node[left,font=\small] at (-1,1.45) {primes};
+\foreach \y/\l in {.8/\mathbb{Z},.15/{\mathbb{Z}[1/2]},-.5/{\mathbb{Z}[1/3]},-1.15/{\mathbb{Z}[1/6]}} {\draw[gr!50,line width=.5pt] (-.4,\y) -- (6.3,\y); \node[left] at (-1,\y) {$\l$};}
+\foreach \x in {0,...,5} \node[pt] at (\x,.8) {}; \foreach \x in {1,...,5} \node[hot] at (\x,.15) {}; \foreach \x in {0,2,3,4,5} \node[circle,fill=bl,inner sep=1.7pt] at (\x,-.5) {}; \foreach \x in {2,...,5} \node[pt] at (\x,-1.15) {};
+\foreach \x/\y in {0/.15,1/-.5,0/-1.15,1/-1.15} \node[circle,draw=gr!80,fill=white,line width=.6pt,inner sep=1.6pt] at (\x,\y) {};
+\node (Z) at (9.9,1.35) {$\mathbb{Z}$}; \node (a) at (8.7,.2) {$\mathbb{Z}[1/2]$}; \node (b) at (11.1,.2) {$\mathbb{Z}[1/3]$}; \node (c) at (9.9,-.95) {$\mathbb{Z}[1/6]$};
+\draw[go] (Z) -- (a); \draw[act] (Z) -- (b); \draw[act] (a) -- (c); \draw[go] (b) -- (c);
+\end{tikzpicture}}{\lab{Two pieces of $\mathbb{Z}$ and their overlap.} Left: the prime numbers as points. Inverting $2$ removes the point $2$ (white circle), and inverting $3$ removes the point $3$. Each point lies in at least one piece. Right: the rings and their homomorphisms, which go the other way. The Example below continues this.}}
+
+\newcommand{\figVIIIfivePushout}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.4em,row sep=2.8em]
+A \arrow[r] \arrow[d, "h"'] \& A[a^{-1}] \arrow[d] \\ B \arrow[r] \& B[h(a)^{-1}]
+\end{tikzcd}}{\lab{Two orders, one result.} Inverting $a$, then changing the ring, is changing the ring and then inverting $h(a)$.}}
+
+\newcommand{\figVIIIfiveRefine}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (A) at (0,0) {$A$}; \node (a) at (3.2,.95) {$A[a_1^{-1}]$}; \node (b) at (3.2,-.95) {$A[a_2^{-1}]$};
+\node[anchor=west] (p) at (6.1,1.4) {$A[a_1^{-1}][c_{11}^{-1}] \cong A[(a_1b_{11})^{-1}]$}; \node[anchor=west] (q) at (6.1,.5) {$A[a_1^{-1}][c_{12}^{-1}] \cong A[(a_1b_{12})^{-1}]$}; \node[anchor=west] (r) at (6.1,-.95) {$A[a_2^{-1}][c_{21}^{-1}] \cong A[(a_2b_{21})^{-1}]$};
+\draw[act] (A) -- (a); \draw[act] (A) -- (b); \draw[go] (a) -- (p.west); \draw[go] (a) -- (q.west); \draw[go] (b) -- (r.west);
+\end{tikzpicture}}{\lab{A cover of a cover} (here with $n = 2$, $n_1 = 2$ and $n_2 = 1$). By step 1 each ring on the right comes from $A$ by inverting one element.}}
+
+\newcommand{\figVIIIfiveOre}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.4em,row sep=2.6em]
+\scriptstyle\bullet \arrow[r, dashed, "l"] \arrow[d, dashed, "k"'] \& E \arrow[d, "g"] \\ D \arrow[r, "f"'] \& C
+\end{tikzcd}}}
+
+\newcommand{\figVIIIfiveTree}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,of/.style={circle,draw=gr!80,fill=white,line width=.6pt,inner sep=1.6pt},lb/.style={font=\footnotesize,inner sep=5pt}]
+\begin{scope}
+\coordinate (e) at (3,0); \foreach \n/\x/\y in {0/1.4/-1,1/4.6/-1,00/.6/-2,01/2.2/-2,10/3.8/-2,11/5.4/-2} \coordinate (n\n) at (\x,\y);
+\foreach \a/\b in {e/n0,e/n1,n0/n00,n0/n01,n1/n10,n1/n11} \draw[gr!70,line width=.6pt] (\a) -- (\b); \foreach \n in {00,01,10,11} \draw[gr!70,dashed,line width=.5pt] (n\n) -- ++(-.3,-.55) (n\n) -- ++(.3,-.55);
+\foreach \n in {e,n0,n00} \node[of] at (\n) {}; \foreach \n in {n1,n01,n10,n11} \node[hot] at (\n) {};
+\node[lb,above] at (e) {$e$}; \node[lb,left] at (n0) {$0$}; \node[lb,right] at (n1) {$1$}; \foreach \n in {00,01} \node[lb,left] at (n\n) {$\n$}; \foreach \n in {10,11} \node[lb,right] at (n\n) {$\n$};
+\node[font=\small] at (3,-3.05) {``contains a $1$'': covers $e$};
+\end{scope}
+\begin{scope}[shift={(6.9,0)}]
+\coordinate (e) at (3,0); \foreach \n/\x/\y in {0/1.4/-1,1/4.6/-1,00/.6/-2,01/2.2/-2,10/3.8/-2,11/5.4/-2} \coordinate (n\n) at (\x,\y);
+\foreach \a/\b in {e/n0,e/n1,n0/n00,n0/n01,n1/n10,n1/n11} \draw[gr!70,line width=.6pt] (\a) -- (\b); \foreach \n in {00,01,10,11} \draw[gr!70,dashed,line width=.5pt] (n\n) -- ++(-.3,-.55) (n\n) -- ++(.3,-.55);
+\foreach \n in {e,n1,n10,n11} \node[of] at (\n) {}; \foreach \n in {n0,n00,n01} \node[hot] at (\n) {};
+\node[lb,above] at (e) {$e$}; \node[lb,left] at (n0) {$0$}; \node[lb,right] at (n1) {$1$}; \foreach \n in {00,01} \node[lb,left] at (n\n) {$\n$}; \foreach \n in {10,11} \node[lb,right] at (n\n) {$\n$};
+\node[font=\small] at (3,-3.05) {``begins with $0$'': does not cover $e$};
+\end{scope}
+\end{tikzpicture}}{\lab{Can we always still get in?} The strings of the sieve are red. Left: from every string, one can go down and reach a red one, for example by adding a $1$. Right: below the string $1$ there is no red string.}}

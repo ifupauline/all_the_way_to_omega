@@ -1,0 +1,21 @@
+% Section I.7
+\tikzset{Iyes/.style={circle,fill=ac,draw=ac,inner sep=2.2pt}, Ino/.style={circle,fill=white,draw=gr!80,line width=.7pt,inner sep=2.2pt}}
+\newcommand{\figIsevenRows}{\drawing{\begin{tikzpicture}[x=.52cm,y=.78cm]
+\foreach \y/\s/\r/\w in {0/{\forall x,\ P(x)}/{1,1,1,1,1,1}/{true},-1/{\forall x,\ P(x)}/{1,1,1,0,1,1}/{false: one failure is enough},-2.3/{\exists x,\ P(x)}/{0,0,1,0,0,0}/{true: one success is enough},-3.3/{\exists x,\ P(x)}/{0,0,0,0,0,0}/{false}} {
+\node[left] at (.2,\y) {$\s$}; \foreach \v [count=\i] in \r {\ifnum\v=1 \node[Iyes] at (\i,\y) {};\else \node[Ino] at (\i,\y) {};\fi} \node[right,font=\small] at (6.9,\y) {\w};}
+\end{tikzpicture}}{\lab{One row, one situation.} Each point is one value of $x$. It is filled when $P(x)$ is true and hollow when $P(x)$ is false.}}
+
+\newcommand{\figIsevenGrid}{\drawing{\begin{tikzpicture}[x=.62cm,y=.62cm]
+\foreach \s in {0,10} {\foreach \i in {1,...,5} {\draw[ln,line width=.6pt] (\s+\i,.6) -- (\s+\i,4.4);} \foreach \j in {1,...,4} {\draw[ln,line width=.6pt] (\s+.5,\j) -- (\s+5.5,\j);}
+\draw[thinline,->] (\s+.3,.3) -- (\s+5.9,.3) node[right,text=black,font=\small] {$x$}; \draw[thinline,->] (\s+.3,.3) -- (\s+.3,4.7) node[above,text=black,font=\small] {$y$};}
+\foreach \i/\j in {1/2,2/4,3/1,4/3,5/2} \node[hot] at (\i,\j) {};
+\draw[ac,fill=ac!12,line width=.7pt,rounded corners=4pt] (10.6,2.65) rectangle (15.4,3.35); \foreach \i in {1,...,5} \node[hot] at (10+\i,3) {};
+\node at (3,-.6) {$\forall x\ \exists y$}; \node at (13,-.6) {$\exists y\ \forall x$};
+\end{tikzpicture}}{\lab{A dot marks a pair $(x, y)$ that works.} Left: every column has a dot, at a height that may change with $x$. Right: a single height $y$ works for all $x$, so a whole row is full. The right picture is a much stronger claim.}}
+
+\newcommand{\figIsevenEpsilon}{\drawing{\begin{tikzpicture}[x=9.5cm,y=1cm]
+\fill[ac!14] (0,-.28) rectangle (.29,.28); \draw[thinline] (0,0) -- (1.04,0); \draw[thinline] (0,-.12) -- (0,.12); \node[font=\small] at (0,-.62) {$0$};
+\foreach \n in {10,...,60} {\pgfmathsetmacro\x{1/\n}\fill[ac] (\x,0) circle (1.1pt);} \foreach \n in {4,...,9} {\pgfmathsetmacro\x{1/\n}\fill[ac] (\x,0) circle (1.7pt);}
+\foreach \n/\l in {1/1,2/\tfrac12,3/\tfrac13} {\pgfmathsetmacro\x{1/\n}\node[pt] at (\x,0) {}; \node[font=\small] at (\x,-.62) {$\l$};} \node[font=\small] at (.25,-.62) {$\tfrac14$};
+\draw[bl,line width=1pt] (.29,-.32) -- (.29,.32); \node[text=bl] at (.29,.58) {$\varepsilon$};
+\end{tikzpicture}}{\lab{The opponent chooses $\varepsilon$ first.} You answer with an $N$ whose point $1/N$ lies in the coloured part. For this $\varepsilon$ the answer $N = 4$ works; a smaller $\varepsilon$ would need a larger $N$.}}

@@ -1,0 +1,92 @@
+% Section IV.9
+\tikzset{ivop/.style={circle,draw=#1,fill=white,line width=.7pt,inner sep=1.3pt},ivcl/.style={circle,fill=#1,inner sep=1.5pt}}
+\newcommand{\figIVnineCover}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\clip[rounded corners=12pt] (0,0) rectangle (4.2,2.6);
+\fill[bg] (0,0) rectangle (4.2,2.6);
+\foreach \x/\y in {.7/.65,2.1/.6,3.5/.7,.7/1.95,2.1/2,3.5/1.9} \draw[thinline,densely dashed] (\x,\y) circle (1.05);
+\foreach \x/\y/\r in {.3/.4/.5,1.2/.3/.6,1.4/1.3/.75,2.7/1.2/.65,3.1/.3/.55,3.9/1.3/.6,.3/1.4/.55,1.3/2.3/.5,2.8/2.2/.6,3.9/2.4/.5,2.1/1.4/.45,3.9/.2/.45,.95/1.2/.4,3.2/1.6/.4,1.8/.9/.35} {\draw[thinline,densely dashed] (\x,\y) circle (\r); \fill[gr] (\x,\y) circle (.7pt);}
+\end{scope}
+\draw[gr,line width=.8pt,rounded corners=12pt] (0,0) rectangle (4.2,2.6); \node[above] at (2.1,2.65) {$X$};
+\draw[go] (4.6,1.3) -- node[above,text=black,font=\small] {keep six} (6.2,1.3);
+\begin{scope}[shift={(6.6,0)}]
+\begin{scope}
+\clip[rounded corners=12pt] (0,0) rectangle (4.2,2.6);
+\foreach \x/\y in {.7/.65,2.1/.6,3.5/.7,.7/1.95,2.1/2,3.5/1.9} {\fill[ac,fill opacity=.1] (\x,\y) circle (1.05); \draw[ac,densely dashed,line width=.9pt] (\x,\y) circle (1.05); \fill[ac] (\x,\y) circle (1.2pt);}
+\end{scope}
+\draw[gr,line width=.8pt,rounded corners=12pt] (0,0) rectangle (4.2,2.6); \node[above] at (2.1,2.65) {$X$};
+\end{scope}
+\end{tikzpicture}}{\lab{Finitely many are enough.} Left, a few of the open sets of a cover: there may be one around every point. Right, six of them that already fill $X$. In a compact space, every open cover can be thinned out like this.}}
+
+\newcommand{\figIVnineCreep}{\drawing{\begin{tikzpicture}[x=5cm,y=1cm]
+\draw[line width=.9pt] (0,0) -- (1,0); \node[ivop=black] at (0,0) {}; \node[ivcl=black] at (1,0) {};
+\node[above=2pt] at (0,0) {$0$}; \node[above=2pt] at (1,0) {$1$}; \node[above=2pt] at (.5,0) {$(0,1]$};
+\foreach \n in {2,3,4,5,6} {\draw[bl,line width=.9pt] ({1/\n},{-.42*(\n-1)}) -- (1,{-.42*(\n-1)}); \node[ivop=bl] at ({1/\n},{-.42*(\n-1)}) {}; \node[ivcl=bl] at (1,{-.42*(\n-1)}) {}; \node[left=3pt,font=\footnotesize] at ({1/\n},{-.42*(\n-1)}) {$1/\n$};}
+\node at (.58,-2.42) {$\vdots$};
+\draw[thinline,dashed] (0,-.12) -- (0,-1.88);
+\begin{scope}[shift={(1.35,0)}]
+\draw[line width=.9pt] (0,0) -- (1,0); \node[ivcl=black] at (0,0) {}; \node[ivcl=black] at (1,0) {};
+\node[above=2pt] at (0,0) {$0$}; \node[above=2pt] at (1,0) {$1$}; \node[above=2pt] at (.5,0) {$[0,1]$};
+\draw[bl,line width=.9pt] (.25,-1.26) -- (1,-1.26); \node[ivop=bl] at (.25,-1.26) {}; \node[ivcl=bl] at (1,-1.26) {}; \node[below=2pt,font=\small] at (.62,-1.26) {$(\frac14,1]$ is enough};
+\draw[ac,line width=1.3pt] (0,-.7) -- (.32,-.7); \node[ivcl=ac] at (0,-.7) {}; \node[ivop=ac] at (.32,-.7) {}; \node[right=3pt,font=\small] at (.32,-.7) {$[0,\varepsilon)$};
+\draw[thinline,dashed] (.25,-.12) -- (.25,-1.2);
+\end{scope}
+\end{tikzpicture}}{\lab{The missing endpoint.} Left, the sets $(1/n,1]$ creep towards $0$; each finite collection stops short. Right, some set of the cover must contain $0$, and with it a tail $[0,\varepsilon)$. Then one set $(1/n,1]$ with $1/n < \varepsilon$ finishes the job.}}
+
+\newcommand{\figIVnineTube}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\clip (0,0) rectangle (5,3);
+\filldraw[fill=bg,draw=gr,densely dashed,line width=.7pt] plot[smooth] coordinates {(.95,-.2) (1,.5) (1.05,1) (1.3,1.35) (1.55,1.6) (1.35,1.9) (1.2,2.3) (1.1,3.2)} -- plot[smooth] coordinates {(3.6,3.2) (3.55,2.4) (3.4,1.9) (3.25,1.6) (3.5,1.3) (3.8,.9) (3.85,-.2)};
+\fill[ac!22] (1.8,0) rectangle (3,3);
+\end{scope}
+\draw[bl,densely dashed,line width=.7pt] (1.3,0) rectangle (3.5,1.15); \draw[bl,densely dashed,line width=.7pt] (1.8,.95) rectangle (3,2.15); \draw[bl,densely dashed,line width=.7pt] (1.5,1.95) rectangle (3.2,3);
+\draw[gr,line width=.8pt] (0,0) rectangle (5,3);
+\draw[line width=1.1pt] (2.35,0) -- (2.35,3);
+\node[font=\small] at (4.35,2.5) {$X\times Y$}; \node[font=\small] at (3.38,1.62) {}; \node[font=\small] (N) at (4.35,1.55) {$N$}; \draw[thinline] (N) -- (3.42,1.55);
+\node[left] at (0,1.5) {$Y$};
+\draw[line width=.8pt] (0,-.45) -- (5,-.45); \draw[ac,line width=2pt] (1.8,-.45) -- (3,-.45); \node[pt] at (2.35,-.45) {}; \node[below=2pt] at (2.35,-.45) {$x_0$}; \node[below=2pt,text=ac] at (2.85,-.45) {$W$}; \node[right] at (5,-.45) {$X$};
+\begin{scope}[shift={(8.6,1.5)},x=1.7cm,y=.62cm]
+\fill[bg] plot[domain=-2.55:2.55,samples=80,variable=\t] ({1/(1+\t*\t)},\t) -- plot[domain=2.55:-2.55,samples=80,variable=\t] ({-1/(1+\t*\t)},\t) -- cycle;
+\fill[ac!22] (-.25,-2.55) rectangle (.25,2.55);
+\draw[gr,densely dashed,line width=.7pt] plot[domain=-2.55:2.55,samples=80,variable=\t] ({1/(1+\t*\t)},\t); \draw[gr,densely dashed,line width=.7pt] plot[domain=-2.55:2.55,samples=80,variable=\t] ({-1/(1+\t*\t)},\t);
+\draw[line width=1.1pt] (0,-2.55) -- (0,2.55);
+\draw[thinline] (-1.3,0) -- (1.3,0);
+\node[font=\small] at (.6,.32) {$N$};
+\node[font=\small,anchor=west] (o) at (.55,2.05) {outside $N$}; \draw[thinline] (o.west) -- (.225,2.15);
+\node[font=\small] at (0,-3.25) {$Y=\mathbb R$, not compact};
+\end{scope}
+\end{tikzpicture}}{\lab{A tube around the slice.} Left, finitely many boxes inside $N$ (blue) cover the slice $\{x_0\}\times Y$. The tube $W\times Y$ over the part $W$ common to all of them stays inside $N$. Right, when $N$ gets thinner and thinner, every tube, however narrow, sticks out of $N$.}}
+
+\newcommand{\figIVnineSup}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=.9pt] (0,0) -- (10,0);
+\foreach \x/\l in {0/a,4.7/z,6.5/y,10/b} {\node[pt] at (\x,0) {}; \node[below=4pt] at (\x,0) {$\l\vphantom{b}$};}
+\node[hot] at (5.7,0) {}; \node[below=4pt] at (5.7,0) {$c\vphantom{b}$};
+\foreach \u/\v/\h in {-.4/1.5/.3,1.1/3/.45,2.6/5/.3} \draw[bl,line width=.9pt] (\u,\h) node[font=\small] {$($} -- (\v,\h) node[font=\small] {$)$};
+\node[font=\small] at (2.3,.95) {finitely many members cover $[a,z]$};
+\draw[ac,line width=1.2pt] (4,.6) node {$($} -- (7.4,.6) node {$)$}; \node[font=\small,above] at (5.7,.62) {$A$};
+\node[font=\small,below=11pt] at (4,0) {$c-\delta$}; \node[font=\small,below=11pt] at (7.4,0) {$c+\delta$};
+\draw[thinline,dashed] (4,.45) -- (4,-.42) (7.4,.45) -- (7.4,-.42);
+\end{tikzpicture}}{\lab{The good points cannot stop at $c$.} The set $A$ contains $c$, so it reaches back to a good point $z$ and forward to a point $y$ beyond $c$. Add $A$ to the finitely many sets that cover $[a,z]$, and $y$ is good too.}}
+
+\newcommand{\figIVnineSeparate}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (4.4,0) ellipse (.75 and 1.95); \node (Yn) at (6.5,.72) {$Y$}; \draw[thinline] (Yn) -- (4.95,.72);
+\foreach \y/\r in {1.38/1,0/1.05,-1.38/1} \fill[bl,fill opacity=.07] (4.4,\y) circle (\r);
+\foreach \y/\r/\i in {1.38/1/1,0/1.05/2,-1.38/1/3} {\draw[bl,densely dashed,line width=.8pt] (4.4,\y) circle (\r); \node[pt] at (4.2,\y) {}; \node[right=1pt,font=\small] at (4.2,\y) {$y_\i$};}
+\node[right] at (5.35,1.6) {$V_1$}; \node[right] at (5.45,0) {$V_2$}; \node[right] at (5.35,-1.6) {$V_3$};
+\begin{scope} \clip[rotate around={-20:(1.5,-.62)}] (1.5,-.62) ellipse (2.2 and .85); \clip[rotate around={20:(1.5,.62)}] (1.5,.62) ellipse (2.2 and .85); \fill[ac!30] (0,0) ellipse (.95 and 1.5); \end{scope}
+\draw[ac,densely dashed,line width=.8pt,rotate around={-20:(1.5,-.62)}] (1.5,-.62) ellipse (2.2 and .85);
+\draw[ac,densely dashed,line width=.8pt,rotate around={20:(1.5,.62)}] (1.5,.62) ellipse (2.2 and .85);
+\draw[ac,densely dashed,line width=.8pt] (0,0) ellipse (.95 and 1.5);
+\node[hot,label={[label distance=-1pt]right:$x$}] at (0,0) {};
+\node at (2,1.98) {$U_3$}; \node at (2,-1.98) {$U_1$}; \node at (0,1.75) {$U_2$};
+\node (U) at (-1.7,0) {$U$}; \draw[thinline] (U) -- (-.3,0);
+\end{tikzpicture}}{\lab{A point and a compact set.} Each $U_i$ misses its own $V_i$, but may meet the others: here $U_1$ meets $V_3$. The common part $U$ of the $U_i$ (shaded) misses all of them. It is open because there are only finitely many.}}
+
+\newcommand{\figIVnineCircle}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=1pt] (-1.1,0) -- (1.1,0); \node[hot,label=below:$0$] at (-1.1,0) {}; \node[hot,label=below:$1$] at (1.1,0) {}; \node at (0,-1.35) {$[0,1]$};
+\draw[line width=1pt] (4.9,-.1) .. controls (5.6,1) and (6.1,.6) .. (5.7,.15) .. controls (5.3,-.35) and (6,-.8) .. (5.2,-.8) .. controls (4.2,-.8) and (3.6,.1) .. (4,.6) .. controls (4.4,1) and (4.6,.4) .. (4.9,-.1);
+\node[hot] at (4.9,-.1) {}; \node[font=\small,below=2pt] at (4.85,-.1) {$0=1$}; \node at (4.8,-1.35) {$Z$};
+\draw[line width=1pt] (9.3,0) circle (.85); \node[hot,label=right:{$(1,0)$}] at (10.15,0) {}; \node at (9.3,-1.35) {$S^1$};
+\draw[go] (1.7,0) -- node[above,text=black] {$q$} (3.3,0); \draw[go,dashed] (6.5,0) -- node[above,text=black] {$g$} (8.1,0);
+\draw[act] (.3,.5) to[out=35,in=145] node[above,text=black] {$f$} (8.6,.95);
+\end{tikzpicture}}{\lab{Two ends, one point.} The map $f$ sends $0$ and $1$ to the same point, so it passes through the quotient $Z$: there is exactly one $g$ with $g\circ q=f$. We show that $g$ is a homeomorphism.}}

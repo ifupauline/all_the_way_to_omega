@@ -1,0 +1,275 @@
+\gdef\seclabel{Core}\sectionpage{16}{Modular arithmetic}{after Houston, chapter 29\par\lab{You need} \xref{sec-I-14}{Sections 14} (remainders) and \xref{sec-I-15}{15}
+(Bézout's identity, Euclid's lemma)}
+
+\head{The question}
+
+Which calculations can we do if we keep only the remainders on division
+by \(n\), and what can go wrong?
+
+\head{The idea}
+
+Modular arithmetic is clock arithmetic: you keep only the remainder
+after division by \(n\). On a 12-hour clock, \(10 + 5 = 3\).
+
+\figIsixteenClock
+
+Not everything carries over from ordinary arithmetic. Cancellation can
+fail (see Common mistakes).
+
+\head{Congruence}
+
+\nexttarget{it-\bookid-16.1}\statement{Definition 16.1}{Congruence}{}{Let \(n ≥ 1\). Integers \(a\) and \(b\) are \emph{congruent modulo
+\(n\)}, written \(a ≡ b\) (mod \(n\)), if \(n \mid (a − b)\).
+
+\display{a \equiv b \pmod{n} \iff n \mid (a - b)}}
+
+\figIsixteenSteps
+
+\nexttarget{it-\bookid-16.2}\statement{Proposition 16.2}{}{Houston, Theorem 29.6}{\(a ≡ b\) (mod \(n\)) if and only if \(a\) and \(b\) leave the same
+remainder on division by \(n\).}
+
+Two definitions of congruence are in use: same remainder (Houston's), or
+\(n \mid (a − b)\) (ours). \xref{it-I-16.2}{Proposition 16.2} says they
+agree, so use whichever is easier at the moment.
+
+\emph{Proof.} Write \(a = qn + r\) and \(b = q^{\prime}n + r^{\prime}\)
+with \(0 ≤ r\), \(r^{\prime} < n\) (\xref{it-I-14.3}{Theorem 14.3}).
+Then \(a − b = (q − q^{\prime})n + (r − r^{\prime})\). If
+\(r = r^{\prime}\), then \(n \mid a − b\).
+
+Conversely, if \(n \mid a − b\), then \(n\) divides
+\((a − b) − (q − q^{\prime})n = r − r^{\prime}\)
+(\xref{it-I-14.2}{Proposition 14.2}). But \({−}n < r − r^{\prime} < n\),
+and the only multiple of \(n\) in that range is 0. So
+\(r = r^{\prime}\). ∎
+
+\head{Calculating with remainders}
+
+\nexttarget{it-\bookid-16.3}\statement{Theorem 16.3}{}{Houston, Theorem 29.9}{If \(a ≡ a^{\prime}\) and \(b ≡ b^{\prime}\) (mod \(n\)), then
+
+\display{a + b \equiv a' + b' \qquad ab \equiv a'b' \qquad a^k \equiv a'^k \ (k \in \mathbb{N}) \pmod{n}}}
+
+\emph{Proof.}
+\((a + b) − (a^{\prime} + b^{\prime}) = (a − a^{\prime}) + (b − b^{\prime})\)
+is a sum of two multiples of \(n\). Products are
+\xref{ex-I-16.7}{exercise 16.7}, and powers follow by induction on \(k\)
+(\xref{ex-I-16.11}{exercise 16.11}). ∎
+
+\xref{it-I-16.3}{Theorem 16.3} is the key fact. Sums, products and
+powers depend only on the remainders, so you can reduce at every step of
+a calculation.
+
+\emph{A first use:} the last two digits of \(3^{20}\). Working modulo
+100: \(3^{5} = 243 ≡ 43\), then \(3^{10} ≡ 43^{2} = 1849 ≡ 49\), then
+\(3^{20} ≡ 49^{2} = 2401 ≡ 1\). So \(3^{20}\) ends in 01.
+
+\head{Inverses: when can we divide?}
+
+\nexttarget{it-\bookid-16.4}\statement{Definition 16.4}{\(ℤ_{n}\); inverse}{}{\(ℤ_{n}\) is the set \(\{0, 1, \ldots, n − 1\}\) of remainders, with
+addition and multiplication followed by taking the remainder on division
+by \(n\). (\xref{sec-I-18}{Section 18} builds \(ℤ_{n}\) again, as a set
+of classes.) An integer \(b\) is an \emph{inverse of a modulo \(n\)} if
+\(ab ≡ 1\) (mod \(n\)).}
+
+\figIsixteenDivide
+
+\nexttarget{it-\bookid-16.5}\statement{Theorem 16.5}{}{}{An integer \(a\) has an inverse modulo \(n\) if and only if
+\(\operatorname{gcd}(a, n) = 1\).}
+
+\emph{Proof.} If \(ab ≡ 1\) (mod \(n\)), then \(ab − 1 = nk\) for some
+\(k\), so \(ab − nk = 1\), and every common divisor of \(a\) and \(n\)
+divides 1 (\xref{it-I-14.2}{Proposition 14.2}). Conversely, if
+\(\operatorname{gcd}(a, n) = 1\), Bézout
+(\xref{it-I-15.4}{Theorem 15.4}) gives \(ax + ny = 1\), so \(ax ≡ 1\)
+(mod \(n\)). ∎
+
+\nexttarget{it-\bookid-16.6}\statement{Corollary 16.6}{Cancellation}{}{If \(\operatorname{gcd}(a, n) = 1\) and \(ax ≡ ay\) (mod \(n\)), then
+\(x ≡ y\) (mod \(n\)). In particular, modulo a prime \(p\) you may
+cancel any \(a\) with \(p ∤ a\).}
+
+\emph{Proof.} Let \(b\) be an inverse of \(a\). Multiplying by \(b\)
+(\xref{it-I-16.3}{Theorem 16.3}) gives \((ba)x ≡ (ba)y\), and
+\(ba ≡ 1\), so \(x ≡ y\). If \(p\) is prime and \(p ∤ a\), then
+\(\operatorname{gcd}(a, p) = 1\), since the only positive divisors of
+\(p\) are 1 and \(p\). ∎
+
+You may ``divide'' by \(a\) only when \(a\) has an inverse, that is,
+when \(\operatorname{gcd}(a, n) = 1\) (\xref{it-I-16.5}{Theorem 16.5}
+and \xref{it-I-16.6}{Corollary 16.6}). Modulo a prime, every \(a ≢ 0\)
+has an inverse, so \(ℤ_{p}\) behaves much like the rational numbers.
+
+\head{Example: solving a congruence}
+
+Solve \(3x ≡ 4\) (mod 7).
+
+\begin{itemize}
+\tightlist
+\item
+  Find the inverse of 3 modulo 7: \(3 · 5 = 15 ≡ 1\), so the inverse is
+  5.
+\item
+  Multiply both sides by 5: \(x ≡ 20 ≡ 6\) (mod 7).
+\item
+  Check: \(3 · 6 = 18 = 2 · 7 + 4 ≡ 4\). ✓
+\end{itemize}
+
+\head{Fermat's little theorem}
+
+\nexttarget{it-\bookid-16.7}\statement{Theorem 16.7}{Fermat's little theorem}{Houston, Theorem 29.13}{Let \(p\) be prime. Then \(x^{p} ≡ x\) (mod \(p\)) for every integer
+\(x\). If moreover \(p ∤ a\), then \(a^{p-1} ≡ 1\) (mod \(p\)) (Houston,
+Corollary 29.15).
+
+\display{p \text{ prime},\ p \nmid a \;\Longrightarrow\; a^{p-1} \equiv 1 \pmod{p}}}
+
+Fermat's little theorem has two forms. The first, \(x^{p} ≡ x\), holds
+for every \(x\), including multiples of \(p\). The second,
+\(a^{p-1} ≡ 1\), needs \(p ∤ a\).
+
+\head{Proof, step by step: Fermat's little theorem (Theorem 16.7)}
+
+Houston proves it by induction on \(x\), using the binomial theorem.
+Here is another classical proof, which needs only cancellation.
+
+\begin{steps}
+\step{Look at the multiples of \(a\).}{We will compare their product with \(1 · 2\cdots(p − 1) = (p − 1)!\).}{Fix \(a\) with \(p ∤ a\), and look at the \(p − 1\) numbers \(a\),
+\(2a\), \(3a\), \(\ldots\), \((p − 1)a\).}
+\step{None of them is zero.}{\(0 < k < p\), and \(p ∤ a\) by hypothesis.}{None of them is \(≡ 0\) (mod \(p\)). If \(p \mid ka\) with
+\(1 ≤ k ≤ p − 1\), Euclid's lemma (\xref{it-I-15.6}{Corollary 15.6})
+gives \(p \mid k\) or \(p \mid a\), and both are impossible.}
+\step{They are all different.}{Cancellation is allowed because \(p ∤ a\).}{No two of them are congruent. If \(ia ≡ ja\), then \(i ≡ j\) by
+cancellation (\xref{it-I-16.6}{Corollary 16.6}); and two numbers from 1
+to \(p − 1\) that differ by a multiple of \(p\) are equal.}
+\step{They are the old numbers, reshuffled.}{\(p − 1\) different elements of a set with \(p − 1\) elements fill the
+whole set.}{So their remainders are \(p − 1\) different numbers from
+\(\{1, 2, \ldots, p − 1\}\). They are therefore exactly 1, 2,
+\(\ldots\), \(p − 1\), in some order.}
+\step{Multiply them all.}{By \xref{it-I-16.3}{Theorem 16.3}, a product depends only on the
+remainders of its factors, and the order of the factors does not matter.}{This gives \(a · 2a\cdots(p − 1)a ≡ 1 · 2\cdots(p − 1)\), that is,
+\((p − 1)! · a^{p-1} ≡ (p − 1)!\) (mod \(p\)).}
+\step{Cancel.}{\xref{it-I-16.6}{Corollary 16.6} again.}{\(p ∤ (p − 1)!\), because a prime that divides a product divides one of
+its factors (\xref{it-I-15.6}{Corollary 15.6}), and every factor lies
+between 1 and \(p − 1\). So we may cancel \((p − 1)!\): \(a^{p-1} ≡ 1\)
+(mod \(p\)).}
+\step{The first form.}{This splits into the two cases the hypothesis \(p ∤ a\) left out.}{Finally, \(x^{p} ≡ x\) for every \(x\). If \(p \mid x\), both sides are
+\(≡ 0\). If \(p ∤ x\), multiply \(x^{p-1} ≡ 1\) by \(x\). ∎}
+\end{steps}
+
+\head{Testing whether a number is prime}
+
+The contrapositive of the second form is a primality test: if \(n ≥ 2\)
+and \(a^{n-1} ≢ 1\) (mod \(n\)) for some \(a\) not divisible by \(n\),
+then \(n\) is not prime.
+
+The converse fails: \(n\) can be composite although \(a^{n-1} ≡ 1\) (mod
+\(n\)) for the \(a\) you tried. So the test can prove a number
+composite, but passing it for some values of \(a\) does not prove it
+prime (\xref{ex-I-16.9}{exercise 16.9}).
+
+\head{In practice: RSA}
+
+Public-key cryptography lets anyone encrypt a message that only one
+person can read. The RSA system is built from this section and the last.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{The keys.} Choose two different primes \(p\) and \(q\), put
+  \(n = pq\), and choose \(e ≥ 1\) with
+  \(\operatorname{gcd}(e, (p − 1)(q − 1)) = 1\). The Euclidean algorithm
+  gives an inverse \(d ≥ 1\) of \(e\) modulo \((p − 1)(q − 1)\)
+  (\xref{it-I-16.5}{Theorem 16.5}). Publish \(n\) and \(e\); keep \(d\)
+  secret.
+\item
+  \emph{The message.} A message is a number \(m\) with \(0 ≤ m < n\). It
+  is sent as \(c\), the remainder of \(m^{e}\) modulo \(n\), and read as
+  the remainder of \(c^{d}\) modulo \(n\). This recovers \(m\) because
+  \(m^{ed} ≡ m\) (mod \(n\)), a consequence of Fermat's little theorem
+  (\xref{ex-I-16.15}{exercise 16.15}).
+\item
+  \emph{A toy case:} \(p = 5\), \(q = 11\), \(n = 55\),
+  \((p − 1)(q − 1) = 40\), \(e = 3\), \(d = 27\) (\(3 · 27 = 81 ≡ 1\)
+  mod 40). The message 2 is sent as \(2^{3} = 8\), and indeed
+  \(8^{27} ≡ 2\) (mod 55).
+\end{itemize}
+
+Computing \(d\) seems to require \(p\) and \(q\), that is, factoring
+\(n\). Real systems use primes with hundreds of digits and add random
+padding to messages. Their security rests on the belief, not a theorem,
+that factoring such \(n\) is infeasible.
+
+\begin{mistakes}
+\mistake{\emph{Cancelling without checking.} \(2 · 3 ≡ 2 · 0\) (mod 6), yet
+\(3 ≢ 0\) (mod 6).}{Cancel \(a\) only when \(\operatorname{gcd}(a, n) = 1\)
+(\xref{it-I-16.6}{Corollary 16.6}).}
+\mistake{\emph{Reducing exponents modulo \(n\).} Since \(10 ≡ 3\) (mod 7), it is
+tempting to write \(2^{10} ≡ 2^{3} = 8 ≡ 1\) (mod 7). But
+\(2^{10} = 1024 ≡ 2\) (mod 7).}{Reduce the base modulo \(n\), never the exponent. (By Fermat, exponents
+may be reduced modulo \(p − 1\) when \(n = p\) is prime and \(p ∤ a\).)}
+\mistake{\emph{Reading Fermat backwards.} \(2^{340} ≡ 1\) (mod 341), but
+\(341 = 11 · 31\).}{For \(n ≥ 2\) and an \(a\) not divisible by \(n\), \(a^{n-1} ≢ 1\)
+proves \(n\) composite; \(a^{n-1} ≡ 1\) does not prove \(n\) prime.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\(ℤ_{n}\) under addition is the \emph{cyclic group} of order \(n\)
+(\xref{sec-II-10}{Book II, section 10}). For \(n ≥ 3\) it is, up to
+renaming the elements, the group of rotations of a regular \(n\)-sided
+polygon: the rotations of the square form a copy of \(ℤ_{4}\). And
+\(ℤ_{n}\) is \(ℤ\) with the multiples of \(n\) collapsed to 0, your
+first quotient group (\xref{sec-II-14}{Book II, section 14}). Fermat's
+little theorem turns out to be a special case of Lagrange's theorem
+(\xref{sec-II-12}{Book II, section 12},
+\xref{ex-II-12.6}{exercise 12.6}).
+
+\takeaway{Reduce modulo \(n\) at every step; divide only by elements coprime to
+\(n\). Modulo a prime, every non-zero element can be divided by, and
+\(a^{p-1} ≡ 1\).}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-16.3}{16.3},
+\xref{ex-\bookid-16.6}{16.6}, \xref{ex-\bookid-16.7}{16.7},
+\xref{ex-\bookid-16.10}{16.10}, \xref{ex-\bookid-16.14}{16.14}.
+
+\exercise{16.1}{}{}{Use Fermat's little theorem to show that 15 is not prime, by computing
+\(2^{14}\) modulo 15.}
+\exercise{16.2}{}{}{Today is Tuesday. What day of the week will it be in 100 days?}
+\exercise{16.3}{}{}{Find the last digit of \(3^{2026}\).}
+\exercise{16.4}{}{}{Write the multiplication table of the non-zero elements of \(ℤ_{5}\) and
+find the inverse of each.}
+\exercise{16.5}{}{}{Solve \(5x ≡ 3\) (mod 7).}
+\exercise{16.6}{}{}{Solve \(4x ≡ 2\) (mod 6). Does \(4x ≡ 1\) (mod 6) have a solution?}
+\exercise{16.7}{}{}{Prove that if \(a ≡ a^{\prime}\) and \(b ≡ b^{\prime}\) (mod \(n\)),
+then \(ab ≡ a^{\prime}b^{\prime}\) (mod \(n\)).}
+\exercise{16.8}{◆}{}{Prove that a natural number is divisible by 9 if and only if the sum of
+its digits is.}
+\exercise{16.9}{}{}{Show that \(2^{340} ≡ 1\) (mod 341), even though \(341 = 11 × 31\). What
+does this say about the converse of Fermat's little theorem?}
+\exercise{16.10}{◆}{}{Prove that \(x^{2} ≡ 3\) (mod 4) has no solution, and deduce that no
+integer of the form \(4k + 3\) is a sum of two squares.}
+\exercise{16.11}{}{cf. Houston, ch. 29}{Prove that if \(a ≡ b\) (mod \(n\)), then \(a^{k} ≡ b^{k}\) (mod \(n\))
+for every \(k ∈ ℕ\).}
+\exercise{16.12}{◆}{cf. Houston, ch. 29}{Prove that \(x^{3} ≡ x\) (mod 6) for every integer \(x\).}
+\exercise{16.13}{◆}{cf. Houston, ch. 29}{Let \(N\) be a natural number with decimal digits
+\(d_{k}\ldots d_{1}d_{0}\). Prove that
+\(N ≡ d_{0} − d_{1} + d_{2} − \cdots + ({−}1)^{k}d_{k}\) (mod 11). Is
+918 082 divisible by 11?}
+\exercise{16.14}{◆}{cf. Houston, ch. 29}{Let \(n ≥ 2\). Prove that the statement ``for all integers \(x\), \(y\),
+if \(xy ≡ 0\) (mod \(n\)), then \(x ≡ 0\) or \(y ≡ 0\) (mod \(n\))'' is
+true if and only if \(n\) is prime.}
+\exercise{16.15}{★}{}{Let \(p ≠ q\) be primes, \(n = pq\), and let \(e\), \(d ≥ 1\) with
+\(ed \equiv 1\) (mod \((p − 1)(q − 1)\)). Prove that \(m^{ed} ≡ m\) (mod
+\(n\)) for every integer \(m\). (This is why RSA decryption works.)}
+
+\hinthead
+
+\hint{16.8}{\(10 ≡ 1\) (mod 9).}
+\hint{16.10}{What are the squares modulo 4? (\xref{ex-I-11.1}{Exercise 11.1}.)}
+\hint{16.12}{Show that \(2 \mid x^{3} − x\) and \(3 \mid x^{3} − x\), then use
+\xref{ex-I-15.11}{exercise 15.11}.}
+\hint{16.13}{\(10 ≡ {−}1\) (mod 11).}
+\hint{16.14}{One direction is Euclid's lemma. For the other, use a factorisation
+\(n = ab\).}
+\hint{16.15}{Write \(ed = 1 + k(p - 1)(q - 1)\), and work modulo \(p\) and modulo
+\(q\) separately.}

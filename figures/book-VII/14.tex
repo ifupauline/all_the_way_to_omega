@@ -1,0 +1,49 @@
+% Section VII.14
+\tikzcdset{VIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIfourteenEnter}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\y/\n in {0/0/a,4/1.15/b,8/1.15/c,4/-1.35/d} {\draw[blob] (\x,\y) ellipse (1.3 and .9);
+\begin{scope}\clip (\x,\y) ellipse (1.3 and .9); \fill[ac!18] (\x-1.4,\y-1) rectangle (\x+1.4,\y-.12); \draw[ac!60,line width=.6pt] (\x-1.4,\y-.12) -- (\x+1.4,\y-.12);\end{scope}}
+\node[font=\small] at (0,-1.15) {stage $a$}; \node[font=\small] at (4,2.3) {stage $b$}; \node[font=\small] at (8,2.3) {stage $c$}; \node[font=\small] at (4,-2.5) {stage $d$};
+\node[pt] (x) at (0,.3) {}; \node[left] at (0,.35) {$x$}; \node[font=\small] at (-.55,-.45) {$F(a)$};
+\node[hot] (y) at (4,.72) {}; \node[hot] (z) at (8,.72) {}; \node[pt] (w) at (4,-1.05) {};
+\draw[go,shorten <=3pt,shorten >=3pt] (x) to[bend left=12] node[above,text=black,pos=.42] {$f$} (y); \draw[go,shorten <=3pt,shorten >=3pt] (y) -- node[above,text=black] {$g$} (z);
+\draw[act,shorten <=3pt,shorten >=3pt] (x) to[bend right=12] node[below,text=black,pos=.42] {$h$} (w);
+\end{tikzpicture}}{\lab{When does $x$ enter $F$?} The shaded parts are $F$ inside $G$. At stage $a$, $x$ is outside. Along $f$ it lands in $F$, and then it stays there along $g$. Along $h$ it does not. So $f$ and $g \circ f$ belong to $\chi_a(x)$, but $1_a$ and $h$ do not.}}
+
+\newcommand{\figVIIfourteenFour}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,3.3,6.6,9.9} \draw[blob,rounded corners=8pt] (\x-1.35,-.75) rectangle (\x+1.35,.75);
+\node[pt] at (-.5,0) {}; \node[pt] at (.5,0) {};
+\node[pt] (u) at (2.7,0) {}; \node[pt] (v) at (3.9,0) {}; \draw[go,shorten <=3pt,shorten >=3pt] (u) -- (v);
+\node[pt] (m) at (6.6,-.25) {}; \draw[go,shorten <=3pt,shorten >=3pt] (m) to[out=190,in=115,looseness=20] (m); \draw[go,shorten <=3pt,shorten >=3pt] (m) to[out=65,in=-10,looseness=20] (m);
+\foreach \x in {8.95,9.4,9.85} \node[pt] at (\x,0) {}; \node at (10.5,0) {$\cdots$};
+\node at (0,-1.15) {$\mathbf{Set}^2$}; \node at (3.3,-1.15) {$\mathbf{Set}^{\to}$}; \node at (6.6,-1.15) {$M$-$\mathbf{Set}$}; \node at (9.9,-1.15) {$\mathbf{Bn}(I)$};
+\end{tikzpicture}}{\lab{Four index categories.} Each box shows the category $\mathcal{C}$ (identities are not drawn). A functor puts a set at each point and a function along each arrow. For $M$-$\mathbf{Set}$ the loops are the elements of $M$; for $\mathbf{Bn}(I)$ the points are the elements of $I$.}}
+
+\newcommand{\figVIIfourteenSieve}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (a) at (0,0) {$a$}; \node (b) at (2,1.1) {$b$}; \node (c) at (4.2,1.1) {$c$}; \node (d) at (2.2,-1) {$d$};
+\draw[go] (a) -- node[above left,text=black,inner sep=1pt] {$f$} (b); \draw[act] (b) -- node[above,text=black] {$g$} (c); \draw[go,dashed] (a) to[bend right=14] node[below right,text=black,inner sep=1pt,pos=.62] {$g \circ f$} (c);
+\draw[->,gr,line width=.8pt] (a) -- node[below left,text=black,inner sep=1pt] {$h$} (d);
+\draw[->,gr,line width=.8pt] (a) to[out=215,in=145,looseness=7] node[left,text=black] {$1_a$} (a);
+\begin{scope}[shift={(6.3,0)}]
+\node[right] at (0,1) {$S_a$: true now}; \node[right] at (0,0) {$S$: true after moving along $f$}; \node[right] at (0,-1) {$\emptyset$: never true};
+\draw[->,gr!70,line width=.6pt] (-.15,-1) -- (-.15,1.1);
+\end{scope}
+\end{tikzpicture}}{\lab{A sieve on $a$.} The arrows of $S$ are red. If $f$ is in $S$, then $g \circ f$ must be in $S$ too (dashed). The arrows $h$ and $1_a$ are not in $S$. Right: sieves as degrees of truth at stage $a$, from less true to more true.}}
+
+\newcommand{\figVIIfourteenSquares}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3em,row sep=2.6em]
+F \arrow[r] \arrow[d, tail] \arrow[dr, phantom, "\scalebox{1.5}{$\lrcorner$}", pos=.14] \& 1 \arrow[d, "\mathrm{true}"] \\ G \arrow[r, dashed, "\chi"'{inner sep=1.3ex}] \& \Omega
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3.4em,row sep=2.6em]
+G(a) \arrow[r, "\chi_a"] \arrow[d, "G(h)"'] \& \Omega(a) \arrow[d, "\Omega(h)"] \\ G(a') \arrow[r, "\chi_{a'}"'] \& \Omega(a')
+\end{tikzcd}}}
+
+\newcommand{\figVIIfourteenTwo}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,1.2) ellipse (1 and 1.75); \draw[blob] (4.6,1.2) ellipse (1 and 1.75);
+\node[pt] (a) at (.25,2.2) {}; \node[hot] (h) at (.25,1.2) {}; \node[pt] (z) at (.25,.2) {}; \node[pt] (b) at (4.35,2.2) {}; \node[pt] (y) at (4.35,.2) {};
+\node[left] at (.2,2.2) {$1$}; \node[left] at (.2,1.2) {$\tfrac12$}; \node[left] at (.2,.2) {$0$}; \node[right] at (4.4,2.2) {$1$}; \node[right] at (4.4,.2) {$0$};
+\draw[go,shorten <=3pt,shorten >=3pt] (a) -- (b); \draw[go,shorten <=3pt,shorten >=3pt] (h) -- (b); \draw[go,shorten <=3pt,shorten >=3pt] (z) -- node[below,text=black] {$t = \Omega(f)$} (y);
+\node[above] at (0,3) {$\Omega(0)$}; \node[above] at (4.6,3) {$\Omega(1)$};
+\begin{scope}[font=\small]
+\node[left,align=right] at (-1.15,2.2) {$\{1_0, f\}$\quad true now}; \node[left] at (-1.15,1.2) {$\{f\}$\quad true later}; \node[left] at (-1.15,.2) {$\emptyset$\quad never true};
+\node[right] at (5.75,2.2) {$\{1_1\}$}; \node[right] at (5.75,.2) {$\emptyset$};
+\end{scope}
+\end{tikzpicture}}{\lab{The truth values of $\mathbf{Set}^{\to}$, as sieves.} At stage 0 there are three, at stage 1 only two. On the way from 0 to 1, ``true later'' becomes ``true''.}}

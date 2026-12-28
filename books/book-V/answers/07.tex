@@ -1,0 +1,77 @@
+\answerhead{sec-\bookid-7}{7}{Constructions with sets}
+
+\answer{7.1}{}{An element \(a ∈ A\) corresponds to the map \(\hat{a}\;{:}\;1 → A\) with
+value \(a\), and a map \(x\;{:}\;1 → A\) to its value \(x(⋆)\); these
+are inverse. For \(f\;{:}\;A → B\), \(f ∘ \hat{a}\) is the map with
+value \(f(a)\), which is the map corresponding to \(f(a)\): the
+bijection is natural. ∎}
+\answer{7.2}{}{Exactly one map \(∅ → A\), the empty function. A map \(A → ∅\) exists
+only when \(A = ∅\) (an element of \(A\) would have nowhere to go), and
+then there is exactly one.}
+\answer{7.3}{}{By \xref{it-V-7.6}{Proposition 7.6}, \(𝒫(A)\) is in bijection with
+\(\mathbf{Set}(A, 2) = 2^{A}\), which has \(2^{n}\) elements by
+\xref{ex-V-7.5}{exercise 7.5}. ∎}
+\answer{7.4}{}{The subsets \(∅\), \(\{1\}\), \(\{2\}\), \(\{1, 2\}\) have inverse
+images \(∅\), \(\{1\}\), \(∅\), \(\{1\}\) under \(i\). The composites
+\(χ_{U} ∘ i\) take the values false, true, false, true at 1, which are
+the characteristic functions of \(∅\), \(\{1\}\), \(∅\), \(\{1\}\). The
+two computations agree.}
+\answer{7.5}{}{A function \(A → B\) chooses one of \(| B|\) values for each of the
+\(| A|\) elements, independently: \(| B|^{|A|}\) choices.}
+\answer{7.6}{}{Send \((a, (0, b))\) to \((0, (a, b))\) and \((a, (1, c))\) to
+\((1, (a, c))\). Every element of \(A × (B + C)\) has exactly one of
+these two forms, and every element of \((A × B) + (A × C)\) is hit
+exactly once, so this is a bijection. ∎}
+\answer{7.7}{}{By \xref{it-V-7.3}{Proposition 7.3}, \(h ↦ (h ∘ i, h ∘ j)\) is a
+bijection from functions \(A + B → C\) to pairs of functions \(A → C\)
+and \(B → C\), that is \(C^{A+B} ≅ C^{A} × C^{B}\). By currying,
+\(h ↦ ((a, b) ↦ h(a)(b))\) is a bijection from functions \(A → C^{B}\)
+to functions \(A × B → C\), that is \((C^{B})^{A} ≅ C^{A×B}\). ∎}
+\answer{7.8}{}{\(\{x ∈ ℝ\;{:}\;x^{2} = x\} = \{0, 1\}\), with its inclusion into \(ℝ\).}
+\answer{7.9}{}{By \xref{it-V-7.11}{Theorem 7.11}, \(\bar{g} ↦ \bar{g} ∘ π\) is a
+bijection from functions \(ℝ/{{∼}} → ℝ\) to functions \(g\;{:}\;ℝ → ℝ\)
+that are constant on classes. Such a \(g\) satisfies
+\(g(x + 1) = g(x)\), since \(x + 1 ∼ x\).
+
+Conversely, if \(g(x + 1) = g(x)\) for all \(x\), then
+\(g(x + n) = g(x)\) for every \(n ∈ ℤ\) (by induction for \(n ≥ 0\); for
+\(n < 0\), the case \({−}n > 0\) at the point \(x + n\) gives
+\(g(x) = g((x + n) + ({−}n)) = g(x + n)\)), so \(g\) is constant on each
+class \(x + ℤ\). ∎}
+\answer{7.10}{}{\(X = ℕ × ℕ\), \(x_{0} = (0, 1)\) and \(f(n, m) = (n + 1, (n + 1)m)\).
+The unique \(u\) is \(u(n) = (n, n!)\): indeed
+\(u(0) = (0, 1) = (0, 0!)\), and
+\(f(n, n!) = (n + 1, (n + 1) · n!) = (n + 1, (n + 1)!)\). The factorial
+is the second coordinate of \(u\).}
+\answer{7.11}{}{For a surjection \(s\;{:}\;A → B\), the sets \(s^{-1}(\{b\})\),
+\(b ∈ B\), are non-empty. A choice function picks one element \(a_{b}\)
+in each, and \(i(b) = a_{b}\) defines \(i\;{:}\;B → A\) with
+\(s(i(b)) = b\) for all \(b\): a section. ∎}
+\answer{7.12}{}{Let \(f\;{:}\;A → C\) be injective and \(a_{0} ∈ A\). Define
+\(g\;{:}\;C → A\) by \(g(f(a)) = a\) on the image (well defined, since
+\(f\) is injective) and \(g(c) = a_{0}\) for \(c\) outside the image.
+Then \(g ∘ f = 1_{A}\). Conversely, if \(g ∘ f = 1_{A}\) and
+\(f(a) = f(a^{\prime})\), then
+\(a = g(f(a)) = g(f(a^{\prime})) = a^{\prime}\). ∎}
+\answer{7.13}{}{In a pair \((a, u) ∈ P\) we have \(u = f(a)\), so \((a, u) ↦ a\) is
+injective on \(P\), and its image is
+\(\{a ∈ A\;{:}\;f(a) ∈ U\} = f^{-1}(U)\). So \((a, u) ↦ a\) is a
+bijection \(P → f^{-1}(U)\), with inverse \(a ↦ (a, f(a))\), and
+composing it with the inclusion \(f^{-1}(U) → A\) gives the projection
+\(P → A\). ∎}
+\answer{7.14}{}{Constant \({\operatorname{false}} ↔ ∅\); constant
+\({\operatorname{true}} ↔ \{1, 2\}\); \(1 ↦ \operatorname{true}\),
+\(2 ↦ {\operatorname{false}} ↔ \{1\}\); \(1 ↦ \operatorname{false}\),
+\(2 ↦ {\operatorname{true}} ↔ \{2\}\).}
+\answer{7.15}{Cantor's diagonal argument builds the set \(\{a\;{:}\;a ∉ φ(a)\}\),
+which in the language of maps is \(a ↦\) not\((φ(a)(a))\). Asking what
+property of ``not'' the argument uses leads to the answer: only that it
+has no fixed point. Replacing ``not'' by an arbitrary \(t\) gives this
+form, which Lawvere found and which works in any cartesian closed
+category.}{Suppose \(φ\) is surjective, and let \(t\;{:}\;2 → 2\) be any map. The
+function \(g(a) = t(φ(a)(a))\) is an element of \(2^{A}\), so
+\(g = φ(a_{0})\) for some \(a_{0} ∈ A\). Then
+\(φ(a_{0})(a_{0}) = g(a_{0}) = t(φ(a_{0})(a_{0}))\), so the element
+\(φ(a_{0})(a_{0})\) of 2 is a fixed point of \(t\). But negation
+\(({\operatorname{true}} ↦ \operatorname{false}, {\operatorname{false}} ↦ \operatorname{true})\)
+has no fixed point. So \(φ\) is not surjective. ∎}

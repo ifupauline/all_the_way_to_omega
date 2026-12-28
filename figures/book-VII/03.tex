@@ -1,0 +1,40 @@
+% Section VII.3
+\tikzcdset{VIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIthreeTruths}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[hot] (a) at (0,1.6) {}; \node[pt] (b) at (0,0) {}; \draw[thinline] (a) -- (b); \node[right] at (.1,1.6) {true}; \node[right] at (.1,0) {false}; \node at (.3,-.8) {$\mathbf{Set}$};
+\begin{scope}[shift={(4.4,0)}]
+\node[hot] (t) at (0,1.6) {}; \node[pt] (l) at (-.9,.8) {}; \node[pt] (r) at (.9,.8) {}; \node[pt] (u) at (0,0) {}; \draw[thinline] (u) -- (l) -- (t) -- (r) -- (u); \node[right] at (.1,1.68) {true}; \node[right] at (.1,-.08) {false}; \node at (0,-.8) {$\mathbf{Set}^2$};
+\end{scope}
+\begin{scope}[shift={(8.4,0)}]
+\node[hot] (t) at (0,1.6) {}; \node[pt] (m) at (0,.8) {}; \node[pt] (u) at (0,0) {}; \draw[thinline] (u) -- (m) -- (t); \node[right] at (.1,1.6) {true}; \node[right] at (.1,.8) {not yet, but later}; \node[right] at (.1,0) {false}; \node at (.4,-.8) {$\mathbf{Set}^{\to}$};
+\end{scope}
+\end{tikzpicture}}{\lab{Three toposes and their truth values.} Higher means ``more true''. In $\mathbf{Set}^2$ the two middle values are ``true in one component only''.}}
+
+\newcommand{\figVIIthreeRelations}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.35 and 1.6); \draw[blob] (5,0) ellipse (1.35 and 1.6); \node[above] at (0,1.6) {$C$: now}; \node[above] at (5,1.6) {$D$: later};
+\draw[ac!70,fill=ac!12,line width=.7pt] (0,.85) ellipse (.72 and .42); \draw[ac!70,fill=ac!12,line width=.7pt] (5,.45) ellipse (.82 and .85); \node[ac] at (-.45,.85) {$A$}; \node[ac] at (5.5,.45) {$B$};
+\node[hot,label={[xshift=-14mm]left:in now: value $1$}] (a) at (.1,.85) {}; \node[pt,label={[xshift=-14mm]left:not yet: value $\frac12$}] (b) at (0,.05) {}; \node[pt,label={[xshift=-14mm]left:never: value $0$}] (c) at (0,-.9) {};
+\node[pt] (p) at (4.9,.85) {}; \node[pt] (q) at (4.9,.05) {}; \node[pt] (r) at (4.9,-.9) {};
+\draw[act] (a) -- (p); \draw[act] (b) -- (q); \draw[act] (c) -- (r); \node at (2.6,1.15) {$g$};
+\node[right] at (6.5,.45) {value $1$}; \node[right] at (6.5,-.9) {value $0$};
+\end{tikzpicture}}{\lab{Three kinds of present points.} The shaded sets $A$ and $B$ form the subobject. The middle point lies outside $A$, but $g$ carries it into $B$.}}
+
+\newcommand{\figVIIthreeOmega}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (.85 and 1.3); \draw[blob] (4,0) ellipse (.85 and 1.3); \node[above] at (0,1.3) {now}; \node[above] at (4,1.3) {later};
+\node[hot,label=left:$1$] (a) at (.1,.75) {}; \node[pt,label=left:$\frac12$] (b) at (.1,0) {}; \node[pt,label=left:$0$] (c) at (.1,-.75) {};
+\node[hot,label=right:$1$] (p) at (3.9,.4) {}; \node[pt,label=right:$0$] (q) at (3.9,-.6) {};
+\draw[act] (a) -- (p); \draw[act] (b) -- (p); \draw[act] (c) -- (q); \node at (2,.95) {$t$};
+\end{tikzpicture}}{\lab{The object $\Omega$ of $\mathbf{Set}^{\to}$.} It is itself a set at two stages. The red points form the subobject true. The value $\frac12$ becomes $1$ later.}}
+
+\newcommand{\figVIIthreeSquare}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=4em,row sep=2.5em]
+C \arrow[r, "\varphi"] \arrow[d, "g"'] \& \{0,\frac12,1\} \arrow[d, "t"] \\ D \arrow[r, "\chi_B"'] \& \{0,1\}
+\end{tikzcd}}}
+
+\newcommand{\figVIIthreeSubobjects}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\a/\b/\v/\n in {0/0/0/{(0,0)}/false at both stages,4.3/0/1/{(\frac12,1)}/true later,8.6/1/1/{(1,1)}/true at both stages} {\begin{scope}[shift={(\x,0)}]
+\draw[blob] (0,0) circle (.42); \draw[blob] (1.7,0) circle (.42); \ifnum\a=1 \fill[ac!22] (0,0) circle (.4); \fi \ifnum\b=1 \fill[ac!22] (1.7,0) circle (.4); \fi
+\ifnum\a=1 \node[hot] (p) at (0,0) {}; \else \node[pt] (p) at (0,0) {}; \fi \ifnum\b=1 \node[hot] (q) at (1.7,0) {}; \else \node[pt] (q) at (1.7,0) {}; \fi
+\draw[thinline,->] (p) -- (q); \node at (.85,-.85) {$\v$}; \node[font=\small,gr] at (.85,-1.35) {\n}; \node[font=\small,gr] at (0,.65) {now}; \node[font=\small,gr] at (1.7,.65) {later};
+\end{scope}}
+\node at (3,0) {$\subset$}; \node at (7.3,0) {$\subset$};
+\end{tikzpicture}}{\lab{The three subobjects of $1$ in $\mathbf{Set}^{\to}$.} Red points are in the subobject. The fourth pattern, in now and out later, is impossible, because $g(A)\subseteq B$. Below each picture is the value picked in $t$.}}

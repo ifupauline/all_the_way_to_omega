@@ -1,0 +1,67 @@
+\answerhead{sec-\bookid-15}{15}{Caramello: when a theory has one countable model}
+
+\answer{15.1}{}{A continuous \(G\)-set \(X\) is the disjoint union of its orbits, and
+each orbit is a continuous \(G\)-set. A sub-\(G\)-set is a union of
+orbits. So \(X\) has only the subobjects \(∅\) and \(X\), and is not
+\(∅\), exactly when it has one orbit. And \(X\) is the coproduct of its
+orbits, so the topos is atomic. ∎
+
+The logic is Boolean for the same reason: the other orbits form the
+complement.}
+\answer{15.2}{}{By \xref{ex-VIII-24.11}{Book VIII, exercise 24.11}, the models in
+\(\mathbf{Set}\) are the infinite sets, with ``different'' for \(D\). A
+countable model is a set of the size of \(ℕ\), and any two of these have
+a bijection between them. A bijection respects \(D\). ∎}
+\answer{15.3}{}{Let \(a\) in \(X\) and \(b\) in \(Y\) be lists with the same equalities,
+\(X\) and \(Y\) infinite, and let \(φ(a)\) be true. A geometric formula
+is built with \(∃\), \(∧\) and \(∨\), so its truth is witnessed by
+finitely many elements of \(X\). Take a countable infinite \(X_{0} ⊆ X\)
+that contains \(a\) and the witnesses; then \(φ(a)\) is true in
+\(X_{0}\). Take a countable infinite \(Y_{0} ⊆ Y\) that contains \(b\).
+
+There is a bijection \(X_{0} → Y_{0}\) with \(a ↦ b\), because the
+equalities agree and infinitely many elements are left on both sides. So
+\(φ(b)\) is true in \(Y_{0}\), and also in \(Y\), because the inclusion
+\(Y_{0} → Y\) is a homomorphism and geometric formulas are preserved
+(\xref{it-VIII-23.8}{Book VIII, Theorem 23.8}). ∎
+
+The types correspond to the partitions of \(\{1, \ldots, n\}\): 1, 2 and
+5. Each is described by one formula, a conjunction of equalities and
+\(D\)\textquotesingle{}\(s\). For dense orders one also records the
+order: 1, 3 and 13.}
+\answer{15.4}{}{An arrow \(L → K\) in \(\mathbf{I}^{\mathrm{op}}\) is an injection
+\(i\;{:}\;K → L\), and it sends \(g ∈ A(L)\) to \(g ∘ i ∈ A(K)\).
+
+\emph{Filtering.} \(A(∅)\) has one element. Let \(a ∈ A(K)\) and
+\(b ∈ A(L)\); let \(M\) be a finite subset of \(ℕ\) with as many
+elements as im \(a ∪ \operatorname{im}b\), and \(c\;{:}\;M → X\) a
+bijection onto this union. Then \(a = c ∘ (c^{-1} ∘ a)\) and
+\(b = c ∘ (c^{-1} ∘ b)\), so \(a\) and \(b\) both come from \(c\).
+Finally, if two injections \(i\), \(j\;{:}\;K → L\) have
+\(g ∘ i = g ∘ j\) for some \(g ∈ A(L)\), then \(i = j\), because \(g\)
+is injective.
+
+\emph{Continuous.} For the atomic topology we need that \(A(L) → A(K)\)
+is surjective for every injection \(K → L\)
+(\xref{sec-VIII-17}{Book VIII, section 17}). An injective function
+\(K → X\) extends along \(K → L\), because \(X\) is infinite and \(L\)
+is finite. ∎
+
+It is here that ``infinite'' is needed, and only here. All points arise
+in this way. In fact the Schanuel topos classifies the theory \(T\),
+whose one countable model is \(ℕ\), with the automorphism group
+\(\operatorname{Aut}(ℕ)\) (not proved in these Books).}
+\answer{15.5}{}{\emph{Not complete.} The sentence \(∃x\,(x = x)\) is false in the model
+\(∅\) and true in the others, so it is neither provably false nor
+provably true.
+
+\emph{Not Boolean.} Suppose that \(ℬ(T)\) is Boolean. Then the subobject
+of 1 given by \(∃x\,(x = x)\) has a complement in \(ℬ(T)\). Inverse
+images preserve complements and geometric formulas. So for every
+decidable object \(X\) of every Grothendieck topos, the image of
+\(X → 1\) would have a complement.
+
+Take \(X = (∅ → \{0\})\) in \(\mathbf{Set}^{→}\). Here \(X × X = X\), so
+the diagonal is everything, its complement is 0, and \(X\) is decidable.
+The image of \(X → 1\) is \((∅ → \{∗\})\), which has no complement. This
+is a contradiction. ∎}

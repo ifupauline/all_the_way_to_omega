@@ -1,0 +1,423 @@
+\gdef\seclabel{Core}\sectionpage{14}{Functor categories as toposes}{after Goldblatt, §9.1--9.3\par\lab{You need} \xref{sec-VII-2}{Sections 2} (the \(Ω\)-axiom), \xref{sec-VII-3}{3}
+(toposes) and \xref{sec-VII-5}{5} (monoid actions);
+\xref{sec-V-10}{Book V, sections 10} (the Yoneda lemma) and
+\xref{sec-V-16}{16} (limits in functor categories)}
+
+\head{The question}
+
+Many of our toposes consist of sets that change along some arrows. Can
+we treat them all at once? And what are the truth values when a
+statement can become true along the way?
+
+\head{The idea}
+
+A functor \(F\;{:}\;𝒞 → \mathbf{Set}\) is a set that \emph{varies}: a
+set \(F(a)\) at each stage \(a\), and a way \(F(f)\) of moving elements
+along each arrow \(f\). Limits and colimits of variable sets are
+computed stage by stage. Truth is not.
+
+An element \(x\) of \(G(a)\) may fail to lie in the subfunctor \(F\) at
+stage \(a\), and yet arrive in \(F\) after moving along some arrow
+\(f\;{:}\;a → b\). The truth value \(χ_{a}(x)\) is the set of all arrows
+along which \(x\) lands in \(F\), and the sieve condition says that once
+\(x\) has landed, it stays in \(F\) along every further arrow.
+
+\figVIIfourteenEnter
+
+\head{Functor categories}
+
+For categories \(𝒞\) and \(𝒟\), the functors \(𝒞 → 𝒟\) and the natural
+transformations between them form the functor category \([𝒞, 𝒟]\), with
+componentwise composition (\xref{it-V-3.2}{Book V, Definition 3.2}); a
+natural transformation is an isomorphism if and only if every component
+is (\xref{it-V-3.4}{Book V, Lemma 3.4}). Goldblatt writes \(𝒟^{𝒞}\) for
+\([𝒞, 𝒟]\), and for \(𝒟 = \mathbf{Set}\) we follow him.
+
+Four toposes of earlier sections are functor categories (Goldblatt,
+§9.2):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(\mathbf{Set}^{2}\) is \(\mathbf{Set}^{𝒞}\) for the discrete category
+  \(𝒞\) with two objects;
+\item
+  \(\mathbf{Set}^{→}\) is \(\mathbf{Set}^{𝒞}\) for the poset
+  \(𝟐 = \{0 < 1\}\), seen as a category with one arrow
+  \(f\;{:}\;0 → 1\): an object is a function \(F(f)\;{:}\;F(0) → F(1)\);
+\item
+  \(M\)-\(\mathbf{Set}\) is \(\mathbf{Set}^{M}\) for a monoid \(M\) seen
+  as a category with one object, whose arrows are the elements of \(M\),
+  composed by \(∗\): a functor sends the object to a set \(X\) and each
+  \(m\) to a map \(x ↦ m·x\);
+\item
+  \(\mathbf{Bn}(I)\) is equivalent to \(\mathbf{Set}^{I}\) for the set
+  \(I\) seen as a discrete category: a bundle \(p\;{:}\;A → I\) gives
+  the functor \(i ↦ A_{i}\), and a functor \(F\) gives the bundle
+  \(⨆F(i) → I\).
+\end{itemize}
+
+\figVIIfourteenFour
+
+\emph{A warning on conventions.} \(\mathbf{Set}^{𝒞}\) consists of
+\emph{covariant} functors \(𝒞 → \mathbf{Set}\). The rest of this book,
+like Book V, works with presheaves, the contravariant functors
+\(𝒞^{\mathrm{op}} → \mathbf{Set}\). The two are the same thing read in
+opposite directions: \(\mathbf{Set}^{𝒞}\) is the category of presheaves
+on the opposite category \(𝒞^{\mathrm{op}}\) of \(𝒞\).
+
+In Book VII we keep Goldblatt's covariant convention, because for a
+poset \(P\) it lets a set ``develop'' along the order: an element at
+stage \(p\) moves forward to every later stage \(q ≥ p\)
+(\xref{sec-VII-15}{sections 15} and \xref{sec-VII-16}{16}). In the
+presheaf convention one uses \(P^{\mathrm{op}}\) in place of \(P\).
+
+\head{A topos for every small category}
+
+\nexttarget{it-\bookid-14.1}\statement{Theorem 14.1}{}{Goldblatt, §9.3}{For every small category \(𝒞\), \(\mathbf{Set}^{𝒞}\) is a topos. Its
+terminal object is the constant functor 1 with value \(\{0\}\), and all
+limits and colimits are computed \emph{pointwise}: for example
+\((F × G)(a) = F(a) × G(a)\), with \((F × G)(f) = F(f) × G(f)\).}
+
+\emph{Proof.} Limits and colimits of every small shape exist and are
+pointwise (\xref{it-V-16.3}{Book V, Theorem 16.3}). Exponentials are
+given by \xref{it-VII-14.5}{Proposition 14.5} and the subobject
+classifier by \xref{it-VII-14.4}{Theorem 14.4}. ∎
+
+\nexttarget{it-\bookid-14.2}\statement{Proposition 14.2}{Monics are pointwise injective}{}{A natural transformation \(τ\;{:}\;F ⇒ G\) is monic in
+\(\mathbf{Set}^{𝒞}\) if and only if every component \(τ_{a}\) is
+injective. Hence every subobject of \(G\) is represented by exactly one
+\emph{subfunctor} \(F ⊆ G\): a functor with \(F(a) ⊆ G(a)\) for every
+\(a\), such that each \(G(f)\) maps \(F(a)\) into \(F(b)\) and \(F(f)\)
+is the restriction of \(G(f)\).}
+
+\emph{Proof.} \(τ\) is monic if and only if the square with sides
+\(1_{F}\), \(1_{F}\), \(τ\), \(τ\) is a pullback
+(\xref{it-V-12.9}{Book V, Lemma 12.9}). Pullbacks are pointwise, so this
+holds if and only if, for every \(a\), the square with sides 1, 1,
+\(τ_{a}\), \(τ_{a}\) is a pullback in \(\mathbf{Set}\), that is,
+\(τ_{a}\) is monic, that is, injective
+(\xref{ex-V-12.10}{Book V, exercise 12.10}).
+
+For the second statement, a monic \(τ\;{:}\;F ⇒ G\) is isomorphic, over
+\(G\), to the inclusion of the subfunctor \(a ↦ τ_{a}(F(a))\), and two
+subfunctors that are isomorphic over \(G\) are equal. ∎
+
+\head{Sieves: truth values with a direction}
+
+\nexttarget{it-\bookid-14.3}\statement{Definition 14.3}{Sieve}{Goldblatt, §9.3}{Let \(a\) be an object of \(𝒞\). A \emph{sieve on \(a\)} is a set \(S\)
+of arrows with domain \(a\) that is closed under composition on the
+left: if \(f\;{:}\;a → b\) is in \(S\) and \(g\;{:}\;b → c\) is any
+arrow, then \(g ∘ f ∈ S\). The \emph{maximal sieve} \(S_{a}\) consists
+of all arrows with domain \(a\). A sieve on \(a\) contains \(1_{a}\)
+only if it is \(S_{a}\), since then it contains \(f = f ∘ 1_{a}\) for
+every \(f\).}
+
+\figVIIfourteenSieve
+
+\nexttarget{it-\bookid-14.4}\statement{Theorem 14.4}{The subobject classifier of a functor category}{Goldblatt, §9.3, Exercise 5}{Let \(𝒞\) be small.
+
+\begin{itemize}
+\tightlist
+\item
+  \(Ω(a)\) is the set of sieves on \(a\), and for \(f\;{:}\;a → b\),
+  \(Ω(f)\;{:}\;Ω(a) → Ω(b)\) sends \(S\) to \(\{g\;{:}\;g ∘ f ∈ S\}\),
+  where \(g\) ranges over the arrows with domain \(b\).
+\item
+  true : \(1 ⇒ Ω\) has components
+  \(\operatorname{true}_{a}(0) = S_{a}\).
+\item
+  For a subfunctor \(F ⊆ G\), the arrow \(χ\;{:}\;G ⇒ Ω\) has components
+\end{itemize}
+
+\display{\chi_a(x) = \{\, f : a \to b \;:\; G(f)(x) \in F(b) \,\} \qquad (x \in G(a))}
+
+Then \(Ω\) is a functor, true is natural, and \(χ\) is the unique arrow
+\(G ⇒ Ω\) along which true pulls back to \(F\). So (\(Ω\), true) is a
+subobject classifier.}
+
+The walkthrough below proves it.
+
+So \(Ω(a)\) is the set of possible ``degrees of truth at stage \(a\)''.
+The maximal sieve means ``true now, hence true everywhere later''; the
+empty sieve means ``never true''; the sieves between them mean ``true
+after moving along these arrows''. Moving a truth value along
+\(f\;{:}\;a → b\) keeps the arrows \(g\) out of \(b\) with \(g ∘ f\) in
+the sieve: what is still true from the point of view of \(b\).
+
+\head{Proof, step by step: the $Ω$-axiom for functor categories (Theorem 14.4)}
+
+Let \(F ⊆ G\) be a subfunctor and \(χ\) as in
+\xref{it-VII-14.4}{Theorem 14.4}. We need exactly one \(χ\) that makes
+the left square a pullback; the right square is its naturality at an
+arrow \(h\;{:}\;a → a^{\prime}\).
+
+\figVIIfourteenSquares
+
+\begin{steps}
+\step{\(Ω\) is a functor and true is natural.}{\(S_{a}\) contains every arrow out of \(a\), in particular every
+\(g ∘ f\).}{\(Ω(f)(S)\) is a sieve and \(Ω\) preserves identities and composites
+(\xref{ex-VII-14.4}{exercise 14.4}). For \(f\;{:}\;a → b\),
+\(Ω(f)(S_{a}) = \{g\;{:}\;g ∘ f ∈ S_{a}\}\) contains every \(g\) with
+domain \(b\), so it is \(S_{b}\).}
+\step{\(χ_{a}(x)\) is a sieve.}{\(G\) is a functor and \(F\) is a subfunctor, so \(G(g)\) maps \(F(b)\)
+into \(F(c)\).}{If \(G(f)(x) ∈ F(b)\) and \(g\;{:}\;b → c\), then
+\(G(g ∘ f)(x) = G(g)(G(f)(x)) ∈ F(c)\).}
+\step{\(χ\) is natural.}{\(G(f)(G(h)(x)) = G(f ∘ h)(x)\), then the definitions of \(χ\) and
+\(Ω(h)\).}{For \(h\;{:}\;a → a^{\prime}\) and \(x ∈ G(a)\),
+\(χ_{a^{\prime}}(G(h)(x)) = \{f\;{:}\;G(f ∘ h)(x) ∈ F(b)\} = \{f\;{:}\;f ∘ h ∈ χ_{a}(x)\} = Ω(h)(χ_{a}(x))\).}
+\step{\(F\) is the pullback of true along \(χ\).}{A sieve is maximal exactly when it contains the identity.}{Pullbacks are pointwise, so it is enough to show, at each \(a\), that
+\(χ_{a}(x) = S_{a}\) if and only if \(x ∈ F(a)\). By
+\xref{it-VII-14.3}{Definition 14.3}, \(χ_{a}(x) = S_{a}\) if and only if
+\(1_{a} ∈ χ_{a}(x)\), that is \(G(1_{a})(x) = x ∈ F(a)\).}
+\step{Uniqueness.}{\(1_{b} ∈ Ω(f)(S)\) means \(1_{b} ∘ f ∈ S\); then naturality of \(σ\);
+then \xref{it-VII-14.3}{Definition 14.3}; then the hypothesis on \(σ\).}{Let \(σ\;{:}\;G ⇒ Ω\) also pull true back to \(F\); by step 4 read for
+\(σ\), \(σ_{b}(y) = S_{b}\) if and only if \(y ∈ F(b)\).
+
+For \(x ∈ G(a)\) and \(f\;{:}\;a → b\): \(f ∈ σ_{a}(x)\) if and only if
+\(1_{b} ∈ Ω(f)(σ_{a}(x)) = σ_{b}(G(f)(x))\), if and only if
+\(σ_{b}(G(f)(x)) = S_{b}\), if and only if \(G(f)(x) ∈ F(b)\). So
+\(σ_{a}(x) = χ_{a}(x)\).}
+\step{Conclusion.}{The \(Ω\)-axiom asks for exactly one character for every subobject, and
+steps 2--5 give it for subfunctors.}{Every subobject of \(G\) is a subfunctor
+(\xref{it-VII-14.2}{Proposition 14.2}), and each subfunctor has exactly
+one character. ∎}
+\end{steps}
+
+\head{Exponentials}
+
+\nexttarget{it-\bookid-14.5}\statement{Proposition 14.5}{Exponentials}{Goldblatt, §9.3}{For functors \(F\), \(G\;{:}\;𝒞 → \mathbf{Set}\), the exponential
+\(G^{F}\) has, as its value at \(a\), the set of natural transformations
+\(𝒞(a, {−}) × F ⇒ G\). For \(k\;{:}\;a → d\), it sends \(θ\) to
+\(θ ∘ (𝒞(k, {−}) × 1_{F})\), where
+\(𝒞(k, {−})\;{:}\;𝒞(d, {−}) ⇒ 𝒞(a, {−})\) is \(h ↦ h ∘ k\). Evaluation
+$\mathrm{ev} \;{:}\; G^F \times F \Rightarrow G$ has components
+\(\operatorname{ev}_{a}(θ, x) = θ_{a}(1_{a}, x)\).}
+
+This is \xref{it-V-17.5}{Book V, Theorem 17.5}, applied to presheaves on
+\(𝒞^{\mathrm{op}}\) (whose representable functors are the
+\(𝒞(a, {−})\)); Book V states it without full proof.
+\xref{ex-VII-14.13}{Exercise 14.13} shows, with the Yoneda lemma, that
+no other formula is possible.
+
+Goldblatt describes the same set as the natural transformations between
+\(F\) and \(G\) restricted to the category of arrows out of \(a\).
+Exponentials, like truth values, are \emph{not} pointwise
+(\xref{ex-VII-14.10}{exercise 14.10}).
+
+\head{The logic at one stage}
+
+\nexttarget{it-\bookid-14.6}\statement{Proposition 14.6}{Truth values at a stage}{Goldblatt, §9.3, Exercise 8}{For each object \(a\), \(Ω(a)\) is a Heyting algebra under \(∩\) and
+\(∪\), with least element \(∅\), greatest element \(S_{a}\) and
+
+\display{\neg S = \{\, f : g \circ f \notin S \text{ for every } g \,\} \qquad S \Rightarrow T = \{\, f : \text{for every } g,\ g \circ f \in S \text{ implies } g \circ f \in T \,\}}
+
+where \(f\) ranges over the arrows with domain \(a\) and \(g\) over the
+arrows with domain the codomain of \(f\).}
+
+\emph{Proof.} On the arrows with domain \(a\), put \(f ≼ h\) if
+\(h = g ∘ f\) for some \(g\). This relation is reflexive \((g = 1)\) and
+transitive (by associativity), so it is a preorder, and the sieves on
+\(a\) are exactly its up-sets
+(\xref{it-IV-1.8}{Book IV, Definition 1.8}).
+
+The proof of \xref{it-VI-11.3}{Book VI, Proposition 11.3} uses only
+reflexivity and transitivity, so it shows that the up-sets of a preorder
+form a Heyting algebra under \(∩\) and \(∪\), with \(¬S =\) \{\(f\) : no
+\(h ≽ f\) lies in \(S\)\} and \(S ⇒ T =\) \{\(f\) : every \(h ≽ f\) in
+\(S\) lies in \(T\)\}. These are the formulas above. ∎
+
+\head{Why sieves, and nothing else}
+
+The \(Ω\)-axiom forces this answer. By the Yoneda lemma, the elements of
+\(Ω(a)\) must correspond to the arrows \(𝒞(a, {−}) ⇒ Ω\), that is, to
+the subobjects of the representable functor \(𝒞(a, {−})\); and those
+subfunctors are exactly the sieves on \(a\)
+(\xref{it-VII-14.7}{Theorem 14.7}). This is how one finds \(Ω\) in the
+first place.
+
+\nexttarget{it-\bookid-14.7}\statement{Theorem 14.7}{Sieves are subfunctors of a representable}{Goldblatt, §9.3, Exercise 7}{For each object \(a\), the sieves on a correspond bijectively to the
+subfunctors of \(𝒞(a, {−})\): a sieve \(S\) corresponds to the
+subfunctor \(b ↦ S ∩ 𝒞(a, b)\). Hence
+\(Ω(a) ≅ \operatorname{Sub}(𝒞(a, {−}))\).}
+
+\emph{Proof.} The functor \(𝒞(a, {−})\) sends \(g\;{:}\;b → c\) to the
+map \(f ↦ g ∘ f\) from \(𝒞(a, b)\) to \(𝒞(a, c)\). A family of subsets
+\(R(b) ⊆ 𝒞(a, b)\) is a subfunctor exactly when \(g ∘ f ∈ R(c)\) for all
+\(f ∈ R(b)\) and all \(g\;{:}\;b → c\). For a sieve \(S\), the sets
+\(S ∩ 𝒞(a, b)\) satisfy this, because \(S\) is closed under left
+composition.
+
+Conversely, for a subfunctor \(R\), the union \(S\) of all the sets
+\(R(b)\) is a set of arrows with domain \(a\), closed under left
+composition by the same condition: a sieve. The two constructions are
+inverse to each other, since an arrow with domain \(a\) lies in exactly
+one \(𝒞(a, b)\). The last statement follows from
+\xref{it-VII-14.2}{Proposition 14.2}. ∎
+
+Combined with the covariant Yoneda lemma
+(\xref{it-V-10.2}{Book V, Corollary 10.2}) and the \(Ω\)-axiom,
+\(Ω(a) ≅ \operatorname{Nat}(𝒞(a, {−}), Ω) ≅ \operatorname{Sub}(𝒞(a, {−}))\):
+\xref{it-VII-14.7}{Theorem 14.7} shows that the sieves are the only
+possible choice.
+
+\head{Example: the poset with two elements}
+
+\emph{The poset \(𝟐 = \{0 < 1\}\)}, with the arrow \(f\;{:}\;0 → 1\).
+The arrows out of 0 are \(1_{0}\) and \(f\), and the only arrow out of 1
+is \(1_{1}\). The sieves on 0 are \(∅\), \(\{f\}\) and \(\{1_{0}, f\}\)
+(the set \(\{1_{0}\}\) is not a sieve, since it would have to contain
+\(f ∘ 1_{0}\)). The sieves on 1 are \(∅\) and \(\{1_{1}\}\). \(Ω(f)\)
+sends \(\{1_{0}, f\}\) and \(\{f\}\) to \(\{1_{1}\}\), because
+\(g = 1_{1}\) satisfies \(g ∘ f = f\), and sends \(∅\) to \(∅\).
+
+\figVIIfourteenTwo
+
+Writing 1, \(\tfrac12\), 0 for \(\{1_{0}, f\}\), \(\{f\}\), \(∅\) at
+stage 0, and 1, 0 for \(\{1_{1}\}\), \(∅\) at stage 1, \(Ω\) is the
+function \(t\;{:}\;\{0, \tfrac12, 1\} → \{0, 1\}\) with
+\(t(\tfrac12) = t(1) = 1\) and \(t(0) = 0\): the subobject classifier of
+\(\mathbf{Set}^{→}\) found in \xref{sec-VII-3}{section 3}. The value
+\(\tfrac12\) is ``not true now, true after moving along \(f\)''.
+
+By \xref{it-VII-14.6}{Proposition 14.6}, \(Ω(0)\) is the chain
+\(0 < \tfrac12 < 1\), and \(¬\tfrac12 = 0\): each of \(1_{0}\) and \(f\)
+can be composed on the left into \(f ∈ \{f\}\) (by \(f\) and by
+\(1_{1}\)), so neither lies in \(¬\{f\}\).
+
+\head{Example: a monoid}
+
+\emph{A monoid \(M\).} There is one object, and the arrows out of it are
+the elements of \(M\); left composition with \(g\) is left
+multiplication by \(g\). So a sieve is a set \(S ⊆ M\) with
+\(g \ast m ∈ S\) for all \(m ∈ S\) and \(g ∈ M\): a left ideal.
+
+\(Ω(m)\) sends \(S\) to \(\{g\;{:}\;g \ast m ∈ S\} = ω(m, S)\), and the
+character of a sub-\(M\)-set \(X ⊆ Y\) is
+\(χ(y) = \{m\;{:}\;m·y ∈ X\}\). This is the classifier of
+\(M\)-\(\mathbf{Set}\) from \xref{sec-VII-5}{section 5}
+(\xref{ex-VII-14.5}{exercise 14.5}).
+
+\head{In practice: databases as functors}
+
+A database schema can be drawn as a small category \(𝒞\): the objects
+are the tables, the arrows are the foreign keys (a column of one table
+that points to rows of another), and equations between paths of arrows
+are integrity constraints. A database instance on this schema is then a
+functor \(𝒞 → \mathbf{Set}\): each table gets its set of rows, and each
+foreign key a function between them. This is the functorial data model
+of D. I. Spivak (2012), implemented in the open-source Categorical Query
+Language (CQL).
+
+\xref{it-VII-14.1}{Theorem 14.1} says that the instances of a schema
+form a topos; a sub-instance is a subfunctor, and the sieve \(χ_{a}(x)\)
+lists the chains of foreign keys that lead from the row \(x\) into the
+sub-instance.
+
+\begin{mistakes}
+\mistake{Computing truth pointwise, as if \(Ω(a)\) were \(\{0, 1\}\).}{\(Ω(a)\) is the set of sieves on \(a\), because an element can enter a
+subfunctor later. Every \(Ω(a)\) has just the two sieves \(∅\) and
+\(S_{a}\) only when every arrow \(f\) has a left inverse (some \(g\)
+with \(g ∘ f = 1\)), as in a discrete category
+(\xref{ex-VII-14.6}{exercise 14.6}) or a group.}
+\mistake{Mixing the two conventions.}{In \(\mathbf{Set}^{𝒞}\) (covariant) sieves on \(a\) are sets of arrows
+\emph{out of} $a$ closed under composition on the \emph{left}; for
+presheaves on \(𝒞\) they are sets of arrows \emph{into} $a$ closed under
+composition on the \emph{right}.}
+\mistake{Assuming exponentials are pointwise, so that the value of \(G^{F}\) at
+\(a\) is \(G(a)^{F(a)}\) for every \(a\).}{The value of \(G^{F}\) at \(a\) is the set of natural transformations
+\(𝒞(a, {−}) × F ⇒ G\), which takes all later stages into account
+(\xref{ex-VII-14.10}{exercise 14.10}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+For a poset \(P\), an arrow \(p → q\) is just the fact \(p ≤ q\), so a
+sieve on \(p\) is a hereditary subset of \([p)\):
+\xref{sec-VII-15}{section 15} computes \(Ω\) for \(\mathbf{Set}^{P}\) in
+this way, and \xref{sec-VII-16}{section 16} shows that its truth arrows
+are the Kripke operations of \xref{sec-VII-13}{section 13}.
+\xref{sec-VII-18}{Section 18} shows that first-order Kripke models on
+\(P\) are the models in \(\mathbf{Set}^{P}\) of a first-order language.
+With presheaves, the sieves are closed under composition on the
+\emph{right} (Goldblatt calls these \emph{cribles}, §14.1 and §14.3);
+they are the starting point of Grothendieck topologies in
+\xref{sec-VII-24}{section 24}, and of Book VIII (Mac Lane and Moerdijk,
+chapter I).
+
+\takeaway{For a small category \(𝒞\), the variable sets \(𝒞 → \mathbf{Set}\) form
+a topos: limits and colimits are pointwise, a subobject is a subfunctor,
+and the truth values at stage \(a\) are the sieves on \(a\), which form
+a Heyting algebra; the character of \(F ⊆ G\) records the arrows along
+which an element enters \(F\).}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-14.7}{14.7},
+\xref{ex-\bookid-14.8}{14.8}, \xref{ex-\bookid-14.10}{14.10},
+\xref{ex-\bookid-14.14}{14.14}, \xref{ex-\bookid-14.15}{14.15}.
+
+\exercise{14.1}{}{}{Describe the terminal object, the initial object, the product \(F × G\)
+and the coproduct \(F + G\) in \(\mathbf{Set}^{𝒞}\) for a small category
+\(𝒞\).}
+\exercise{14.2}{}{}{Let \(C\) and \(D\) be sets, seen as discrete categories. Show that the
+functors \(C → D\) are the functions \(C → D\), and that the only
+natural transformations are identities.}
+\exercise{14.3}{}{}{In the poset \(𝟐 = \{0 < 1\}\), check directly that the sieves on 0 are
+\(∅\), \(\{f\}\) and \(\{1_{0}, f\}\).}
+\exercise{14.4}{}{}{Show that \(Ω(f)(S)\) is a sieve on \(b\) whenever \(S\) is a sieve on
+\(a\) and \(f\;{:}\;a → b\), and that \(Ω\) preserves identities and
+composites.}
+\exercise{14.5}{}{}{For a monoid \(M\), show that the functors \(M → \mathbf{Set}\) are the
+\(M\)-sets of \xref{sec-VII-5}{section 5}, that the sieves are the left
+ideals, that \(Ω(m) = ω(m, {−})\), and that the character formula of
+\xref{it-VII-14.4}{Theorem 14.4} is that of \xref{sec-VII-5}{section 5}.}
+\exercise{14.6}{}{}{Let \(I\) be a discrete category. Show that every \(Ω(a)\) has exactly
+two elements, and deduce that \(\mathbf{Set}^{I}\) is Boolean.}
+\exercise{14.7}{}{}{Find the sieves on 0 in the poset \(0 < 1 < 2\).}
+\exercise{14.8}{}{}{In \(\mathbf{Set}^{→}\) let \(G(0) = \{x, y\}\), \(G(1) = \{z\}\), with
+\(G(f)\) the constant map, and let \(F\) be the subfunctor with
+\(F(0) = \{x\}\), \(F(1) = \{z\}\). Compute \(χ_{0}(x)\), \(χ_{0}(y)\)
+and \(χ_{1}(z)\), and name them as in the Example.}
+\exercise{14.9}{◆}{}{Show that each \(Ω(f)\;{:}\;Ω(a) → Ω(b)\) preserves \(∩\), \(∪\), \(¬\)
+and \(⇒\).}
+\exercise{14.10}{◆}{}{In \(\mathbf{Set}^{→}\) let \(F(0) = ∅\), \(F(1) = \{∗\}\), and let
+\(G\) be the initial object. Compute the value of \(G^{F}\) at 0, and
+compare it with the set \(G(0)^{F(0)}\) of functions from \(F(0)\) to
+\(G(0)\).}
+\exercise{14.11}{◆}{}{Show that \(τ\;{:}\;F ⇒ G\) is epic in \(\mathbf{Set}^{𝒞}\) if and only
+if every component \(τ_{a}\) is surjective.}
+\exercise{14.12}{◆}{}{Suppose \(𝒞\) has an initial object \(a_{0}\). Show that the elements
+\(1 ⇒ F\) of an object \(F\) of \(\mathbf{Set}^{𝒞}\) correspond to the
+elements of \(F(a_{0})\), and deduce that the truth values of
+\(\mathbf{Set}^{𝒞}\) correspond to the sieves on \(a_{0}\). How many
+truth values have \(\mathbf{Set}^{→}\) and \(\mathbf{Set}^{P}\) for
+\(P = \{0 < 1 < 2\}\)?}
+\exercise{14.13}{◆}{}{Use the covariant Yoneda lemma to show that if an exponential \(G^{F}\)
+exists in \(\mathbf{Set}^{𝒞}\) then its value at \(a\) is in bijection
+with the set of natural transformations \(𝒞(a, {−}) × F ⇒ G\).}
+\exercise{14.14}{◆}{}{Call a set \(U\) of objects of \(𝒞\) \emph{closed upward} if \(a ∈ U\)
+and \(f\;{:}\;a → b\) imply \(b ∈ U\). Show that
+\(\operatorname{Sub}(1)\) in \(\mathbf{Set}^{𝒞}\) is isomorphic to the
+set of closed-upward sets of objects, ordered by inclusion, with meet
+\(∩\) and join \(∪\).}
+\exercise{14.15}{★}{}{Let \(𝒞\) have two objects \(a\), \(b\) and, besides the identities, two
+parallel arrows \(f\), \(g\;{:}\;a → b\). Compute \(Ω(a)\), \(Ω(b)\),
+the maps \(Ω(f)\), \(Ω(g)\), and the truth values of
+\(\mathbf{Set}^{𝒞}\) for this \(𝒞\). Is this topos bivalent?}
+
+\hinthead
+
+\hint{14.9}{Write out \(Ω(f)(¬S)\) and \(¬(Ω(f)(S))\) as sets of arrows \(g\) with
+domain \(b\), and compare.}
+\hint{14.10}{Find \(𝒞(0, {−}) × F\) and use that \(𝒞(0, {−})\) is terminal.}
+\hint{14.11}{Use the description of epics by pushouts
+(\xref{ex-V-M15}{Book V, mixed problem M15}) and pointwise colimits.}
+\hint{14.12}{Naturality forces \(x_{b} = F\)(!)\((x_{a_{0}})\), where
+\({!}\;{:}\;a_{0} → b\) is the unique arrow.}
+\hint{14.13}{Compute the natural transformations \(𝒞(a, {−}) ⇒ G^{F}\) in two ways.}
+\hint{14.14}{A subfunctor of 1 has each \(F(a)\) equal to \(∅\) or \(\{0\}\).}
+\hint{14.15}{A sieve on \(a\) that contains \(1_{a}\) is maximal. For truth values,
+use naturality along \(f\) and along \(g\).}

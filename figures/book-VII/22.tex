@@ -1,0 +1,38 @@
+% Section VII.22
+\newcommand{\figVIItwentytwoBridge}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (-.1,0) ellipse (2.75 and 1.8); \draw[blob] (7.7,0) ellipse (2.75 and 1.8);
+\node[align=center] at (-.1,.72) {\textbf{models of set theory}\\$\mathfrak{A} = (A, E)$}; \node[align=center] at (7.7,.72) {\textbf{well-pointed toposes}\\$\mathcal{E}$};
+\node at (0,-.2) {Infinity}; \node at (0,-.75) {choice}; \node at (7.6,-.2) {numbers object $N$}; \node at (7.6,-.75) {epics split};
+\draw[thinline,dashed] (.85,-.2) -- (5.9,-.2); \draw[thinline,dashed] (.75,-.75) -- (6.6,-.75);
+\draw[go] (1.8,1.6) to[bend left=22] node[above,text=black] {sets and functions of $\mathfrak{A}$} (5.8,1.6);
+\draw[act] (5.8,-1.6) to[bend left=22] node[below,text=black] {objects inside transitive objects} (1.8,-1.6);
+\end{tikzpicture}}{\lab{Two foundations and the way between them.} From left to right we forget what is inside the sets and keep the functions. From right to left we rebuild membership. The dashed lines join axioms that correspond.}}
+
+\newcommand{\figVIItwentytwoViews}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[hot,label=above:{$2 = \{\emptyset, \{\emptyset\}\}$}] (t) at (0,2) {}; \node[pt,label=left:$\emptyset$] (z) at (-1,1) {}; \node[pt,label=right:$\{\emptyset\}$] (o) at (1,1) {}; \node[pt,label=right:$\emptyset$] (y) at (1,0) {};
+\foreach \u/\v in {t/z,t/o,o/y} \draw[gr,line width=.7pt] (\u) -- (\v);
+\node[font=\small] at (0,-.7) {in ZF: a tree of members};
+\draw[thinline] (3.4,-.8) -- (3.4,2.5);
+\draw[blob] (6.6,1) ellipse (1.25 and .75); \node[pt] at (6.15,1) {}; \node[pt] at (7.05,1) {}; \node at (6.6,2.15) {$1 + 1$};
+\node[font=\small] at (6.6,-.7) {in a topos: two bare points};
+\end{tikzpicture}}{\lab{The set $2$, seen in two ways.} On the left, going down one line means ``has the member''. One of the two members of $2$ is itself a member of the other. On the right this information is not there.}}
+
+\newcommand{\figVIItwentytwoClosure}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (1.75,.1) ellipse (3.1 and 1.35); \draw[ac,dashed,line width=.7pt,fill=ac!7] (3.5,0) circle (.62);
+\node[pt,label=below:$0$] (a) at (0,0) {}; \node[pt,label=below:$1$] (b) at (1.75,0) {}; \node[hot,label=below:$2$] (c) at (3.5,.1) {};
+\draw[act,shorten <=3pt,shorten >=3pt] (b) -- (a); \draw[act,shorten <=3pt,shorten >=3pt] (c) -- (b); \draw[act,shorten <=3pt,shorten >=3pt] (c) to[bend right=38] (a);
+\node[right] at (5.2,.55) {$T = \mathrm{TC}(B) = \{0, 1, 2\}$}; \draw[thinline] (5.2,.55) -- (4.7,.5);
+\node[right] at (5.2,-.45) {$B = \{2\}$}; \draw[thinline] (5.2,-.45) -- (4.08,-.2);
+\end{tikzpicture}}{\lab{Follow the arrows until nothing new comes.} An arrow leads from a set to a member of it. $B = \{2\}$ is not transitive: arrows lead out of it, to $0$ and $1$. The transitive closure adds what the arrows reach, and no arrow leaves $T$.}}
+
+\newcommand{\figVIItwentytwoRecursive}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=5em,row sep=2.8em]
+a \arrow[r, tail, "r"] \arrow[d, dashed, "f"'] \& \Omega^a \arrow[d, "\mathcal{P}f"] \\ b \& \Omega^b \arrow[l, "g"]
+\end{tikzcd}}{\lab{Recursion on members.} To compute $f$ at a point $x$: take the members of $x$ (along $r$), apply $f$ to all of them (down), then combine the results with $g$ (back). The tso is recursive when for every $g$ exactly one $f$ (dashed) makes the square commute.}}
+
+\newcommand{\figVIItwentytwoTwo}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,1) ellipse (.85 and 1.35); \draw[blob] (5.2,1) ellipse (1.5 and 1.95); \node[above] at (0,2.4) {$a$}; \node[above] at (5.2,2.98) {$\mathcal{P}(a)$};
+\node[pt,label=left:$1$] (o) at (.1,1.6) {}; \node[pt,label=left:$0$] (z) at (.1,.4) {};
+\node[pt,label=right:{$\{0, 1\}$}] at (4.7,2.35) {}; \node[pt,label=right:$\{1\}$] at (4.7,1.55) {}; \node[hot,label=right:$\{0\}$] (s) at (4.7,.65) {}; \node[hot,label=right:$\emptyset$] (e) at (4.7,-.25) {};
+\draw[go,shorten <=3pt,shorten >=3pt] (o) -- node[above,text=black] {$r$} (s); \draw[go,shorten <=3pt,shorten >=3pt] (z) -- (e);
+\node[right,font=\small,align=left] at (7.1,.65) {$1$ has the one member $0$}; \node[right,font=\small] at (7.1,-.25) {$0$ has no members};
+\end{tikzpicture}}{\lab{Membership, stored in an arrow.} The points of $a$ have no inside. The arrow $r$ tells each point which points count as its members.}}

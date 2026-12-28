@@ -1,0 +1,61 @@
+\answerhead{sec-\bookid-3}{3}{Elementary properties of groups}
+
+\answer{3.1}{}{(a) \(x = a^{-1}cb^{-1}\).
+
+(b) \(x =\) $a^{-1}ba$.
+
+(c) \(ax = b^{-1}\), so \(x = a^{-1}b^{-1}\).}
+\answer{3.2}{}{Every element is its own inverse, so
+\(ab = (ab)^{-1} = b^{-1}a^{-1} = ba\). ∎}
+\answer{3.3}{}{\((ab)^{2} = a^{2}b^{2}\) means $abab$ \(=\) $aabb$. Cancelling \(a\) on
+the left and \(b\) on the right gives \(ba = ab\). Conversely, if
+\(ba = ab\), then $abab$ \(= a(ba)b = a(ab)b =\) $aabb$. ∎}
+\answer{3.4}{}{Multiply \(ab = ba\) by \(b^{-1}\) on both sides:
+\(b^{-1}(ab)b^{-1} = b^{-1}(ba)b^{-1}\), which simplifies to
+\(b^{-1}a = ab^{-1}\). ∎}
+\answer{3.5}{}{\((abc)(c^{-1}b^{-1}a^{-1}) = ab(cc^{-1})b^{-1}a^{-1} = a(bb^{-1})a^{-1} = e\),
+so by \xref{it-II-3.2}{Theorem 3.2} the two are inverses. ∎}
+\answer{3.6}{}{Formula: \((rs)^{-1} = s^{-1}r^{-1} = sr^{3}\), and using
+\(sr = r^{3}s\) three times, \(sr^{3} = r^{9}s = rs\). Directly: \(rs\)
+is a reflection, and every reflection is its own inverse. Both give
+\((rs)^{-1} = rs\).}
+\answer{3.7}{Elements come in pairs \(\{x, x^{-1}\}\) unless \(x = x^{-1}\). Counting
+in pairs is the standard way to learn whether a count is even or odd.}{Pair each element with its inverse. The pairs \(\{x, x^{-1}\}\) with
+\(x ≠ x^{-1}\) contain an even number of elements in total. The
+remaining elements are those with \(x = x^{-1}\), so their number is
+\(| G|\) minus an even number, which is even. It includes \(e\), so
+there is at least one more such element. ∎}
+\answer{3.8}{}{\((a, b)(c, d) = (ac, bd)\) and \((c, d)(a, b) = (ca, db)\). These are
+equal for all choices exactly when \(ac = ca\) in \(G\) and \(bd = db\)
+in \(H\) for all choices. ∎}
+\answer{3.9}{}{\(b^{-1}a^{-1} = (ab)^{-1} = a^{-1}b^{-1}\) for all \(a\), \(b\). Taking
+inverses of both sides gives \(ab = ba\). ∎}
+\answer{3.10}{}{Take \(a = r\), \(b = s\). Then \(ab = rs\), and \(c\) must satisfy
+\(cr = rs\), so \(c = rsr^{-1} = rsr^{3} = r(rs) = r^{2}s ≠ s\). Check:
+\((r^{2}s)r = r^{2}(sr) = r^{2}r^{3}s = r^{5}s = rs\). So \(ab = ca\)
+with \(b ≠ c\).}
+\answer{3.11}{}{Rotations: \(r^{2} = r^{2}\), \((r^{3})^{2} = r^{6} = r^{2}\), while
+\(e^{2} = e\) and \((r^{2})^{2} = e\). Every reflection squares to
+\(e\). So \(x = r\) or \(x = r^{3}\).}
+\answer{3.12}{}{$abab$ \(= e\), so \(ab = (ab)^{-1} = b^{-1}a^{-1} = ba\), since
+\(a^{-1} = a\) and \(b^{-1} = b\). ∎}
+\answer{3.13}{}{\(n = 1\) is clear. If \((ab)^{n} = a^{n}b^{n}\), then
+\((ab)^{n+1} = a^{n}b^{n}ab = a^{n}ab^{n}b = a^{n+1}b^{n+1}\), moving a
+past \(b^{n}\) by commutativity. ∎}
+\answer{3.14}{}{\(x = a^{-1}b\) is a solution, since \(a(a^{-1}b) = b\). If
+\(ax = ay = b\), cancellation gives \(x = y\). So \(x ↦ ax\) is
+surjective (every \(b\) is a value) and injective (no value is taken
+twice): a bijection. ∎}
+\answer{3.15}{One exponent alone says little. Compare the identities for two
+neighbouring exponents: dividing one by the other isolates a single
+\(a\) and a single \(b\). Doing this twice gives two commutation rules,
+and comparing them gives \(ab = ba\).}{By the case \(i = k + 1\),
+\((ab)^{k+1} = a^{k+1}b^{k+1} = a^{k} · a · b^{k} · b\). By the case
+\(i = k\), it also equals \((ab)^{k}ab =\) $a^{k}b^{k}ab$. Cancelling
+\(a^{k}\) on the left and \(b\) on the right gives \(b^{k}a = ab^{k}\).
+
+The same argument with \(k + 1\) and \(k + 2\) gives
+\(b^{k+1}a = ab^{k+1}\). Now
+\(b^{k+1}a = b(b^{k}a) = b(ab^{k}) = bab^{k}\), and
+\(ab^{k+1} = abb^{k}\). So \(bab^{k} = abb^{k}\), and cancelling
+\(b^{k}\) on the right gives \(ba = ab\). ∎}

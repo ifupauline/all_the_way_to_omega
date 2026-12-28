@@ -1,0 +1,112 @@
+\answerhead{sec-\bookid-19}{19}{Putting it all together}
+
+\answer{19.1}{}{Cases (\xref{ex-I-11.1}{exercise 11.1}): \(n^{2}\) leaves remainder 0 or
+1 on division by 4, so \(n^{2} − 2\) leaves remainder 2 or 3, never 0. ∎}
+\answer{19.2}{}{Contradiction. Suppose \(x = p/q\) in lowest terms, with \(q ≠ 0\) and
+\(p^{3} = 2q^{3}\). Then \(p^{3}\) is even. An odd number cubed is odd,
+so \(p\) is even: \(p = 2r\). Then \(8r^{3} = 2q^{3}\), so
+\(q^{3} = 4r^{3}\) is even, and \(q\) is even too. Both \(p\) and \(q\)
+are even, which contradicts lowest terms. ∎}
+\answer{19.3}{}{For \(n = 0\) the product is 0, divisible by 6. For \(n ≥ 1\),
+\xref{ex-I-13.2}{exercise 13.2} gives
+\(n(n + 1)(2n + 1) = 6(1^{2} + 2^{2} + \cdots + n^{2})\), six times an
+integer. ∎}
+\answer{19.4}{List \(f(0)\), \(f(1)\), \(f(2)\), \(f(3)\), \(\ldots = 1\), 0, 3, 2,
+\(\ldots\): \(f\) swaps 0 and 1, 2 and 3, and so on, and doing a swap
+twice changes nothing.}{If \(n\) is even, \(f(n) = n + 1\) is odd, so
+\(f(n + 1) = (n + 1) − 1 = n\). If \(n\) is odd, \(f(n) = n − 1\) is
+even, so \(f(n − 1) = (n − 1) + 1 = n\). In both cases \(f(f(n)) = n\).
+So \(f\) is its own inverse, hence a bijection
+(\xref{sec-I-17}{section 17}). ∎}
+\answer{19.5}{}{Counterexample: \(A = ∅\), \(B = \{1\}\), \(C = \{2\}\); both products
+are \(∅\), but \(B ≠ C\). With the hypothesis \(A ≠ ∅\) it holds. Pick
+\(a ∈ A\). For \(b ∈ B\), \((a, b) ∈ A × B = A × C\), so \(b ∈ C\).
+Hence \(B ⊆ C\), and symmetrically \(C ⊆ B\). ∎}
+\answer{19.6}{}{Yes. Since \(5b\) is a multiple of 5, \(5 \mid (a + 4b)\) if and only if
+\(5 \mid (a + 4b) − 5b = a − b\). So \textasciitilde{} is congruence
+modulo 5 in disguise, an equivalence relation
+(\xref{ex-I-18.2}{exercise 18.2}).}
+\answer{19.7}{}{The claim fails at once: for \(n = 1\), the left side is 1 but
+\(F_{3} = 2\). The sums 1, 2, 4, 7, 12 are always one less than
+\(F_{3}\), \(\ldots\), \(F_{7} = 2\), 3, 5, 8, 13. Repaired claim:
+\(F_{1} + \cdots + F_{n} = F_{n+2} − 1\) for \(n ≥ 1\). Induction. Base:
+\(1 = 2 − 1\). Step: if the sum up to \(F_{k}\) is \(F_{k+2} − 1\),
+adding \(F_{k+1}\) gives \(F_{k+2} + F_{k+1} − 1 = F_{k+3} − 1\). ∎}
+\answer{19.8}{}{Since \(5 ≡ {−}1\) (mod 6), \(5^{5} ≡ ({−}1)^{5} = {−}1 ≡ 5\) (mod 6),
+not 1. Directly: \(5^{5} = 3125 = 520 · 6 + 5\). Primality is needed,
+even though \(\operatorname{gcd}(5, 6) = 1\).}
+\answer{19.9}{}{Let \(f\;{:}\;A → B\) and \(g\;{:}\;B → C\) be bijections. Injective by
+\xref{ex-I-17.5}{exercise 17.5}. Surjective: given \(c ∈ C\), write
+\(c = g(b)\) and \(b = f(a)\), so \(c = (g ∘ f)(a)\). Moreover
+\((f^{-1} ∘ g^{-1}) ∘ (g ∘ f) = f^{-1} ∘ (g^{-1} ∘ g) ∘ f = f^{-1} ∘ f = \operatorname{id}_{A}\),
+and likewise \((g ∘ f) ∘ (f^{-1} ∘ g^{-1}) = \operatorname{id}_{C}\). So
+\(f^{-1} ∘ g^{-1}\) is the inverse of \(g ∘ f\). ∎
+
+Like socks and shoes, you undo in reverse order.}
+\answer{19.10}{}{(a) Rotations \(e\), \(r\), \(r^{2}\), \(r^{3}\) (by 0°, 90°, 180°,
+270°) and reflections \(s\), \(r ∘ s\), \(r^{2} ∘ s\), \(r^{3} ∘ s\).
+
+(b) \(r ∘ s\): \((x, y) ↦ ({−}x, y) ↦ ({−}y, {−}x)\), the reflection in
+the line \(y = {−}x\). \(s ∘ r\): \((x, y) ↦ ({−}y, x) ↦ (y, x)\), the
+reflection in the line \(y = x\). At the corner \((1, 1)\) they give
+\(({−}1, {−}1)\) and \((1, 1)\).
+
+(c) \(r ∘ s ≠ s ∘ r\): composing symmetries of the square is not
+commutative.}
+\answer{19.11}{\(5^{2} − 1 = 24\), \(7^{2} − 1 = 48\), \(11^{2} − 1 = 120\),
+\(13^{2} − 1 = 168\) are all multiples of 24; and \(24 = 8 · 3\) with 8
+and 3 coprime, so prove each factor separately.}{(a) No: \(n = 3\) gives \(n^{2} − 1 = 8\).
+
+(b) Let \(n\) be divisible by neither 2 nor 3. Since \(n\) is odd,
+\(8 \mid n^{2} − 1\) (\xref{ex-I-11.5}{exercise 11.5}). Since
+\(n = 3k + 1\) or \(3k + 2\), \(n^{2} = 3(3k^{2} + 2k) + 1\) or
+\(n^{2} = 3(3k^{2} + 4k + 1) + 1\), so \(3 \mid n^{2} − 1\) in both
+cases. Write \(n^{2} − 1 = 8m\). Then \(3 \mid 8m\) and
+\(\operatorname{gcd}(3, 8) = 1\), so \(3 \mid m\)
+(\xref{ex-I-15.8}{exercise 15.8}). Writing \(m = 3j\) gives
+\(n^{2} − 1 = 24j\). ∎}
+\answer{19.12}{Test the cheapest property first; reflexivity with \(a = 1\) gives a
+necessary condition, and then you check whether it is also sufficient.}{Exactly when \(n \mid (k + 1)\), that is, \(k ≡ {−}1\) (mod \(n\)). If
+\textasciitilde{} is reflexive, then 1 \textasciitilde{} 1, so
+\(n \mid 1 + k\). Conversely, if \(n \mid k + 1\), then
+\(a + kb = (a − b) + (k + 1)b\), so \(n \mid (a + kb)\) if and only if
+\(n \mid (a − b)\): \textasciitilde{} is congruence modulo \(n\), an
+equivalence relation (\xref{ex-I-18.2}{exercise 18.2}). ∎
+
+For \(n = 5\) and \(k = 4\) this is \xref{ex-I-19.6}{exercise 19.6}, and
+for \(n = 3\) and \(k = 2\) it is \xref{ex-I-18.12}{exercise 18.12}.}
+\answer{19.13}{}{The amounts 1, 2, 4 and 7 cannot be made: the only sums of 3s and 5s
+below 8 are 3, 5 and 6. Every amount \(n ≥ 8\) can, by strong induction:
+\(8 = 3 + 5\), \(9 = 3 + 3 + 3\) and \(10 = 5 + 5\); for \(n ≥ 11\),
+\(n − 3 ≥ 8\) can be made, and one more 3-cent stamp gives \(n\). ∎
+
+With 4 and 6: every amount \(4x + 6y = 2(2x + 3y)\) is even, so no odd
+amount can be made, and there are infinitely many odd amounts. ∎
+
+In general, only multiples of \(\operatorname{gcd}(a, b)\) can be made
+(\xref{sec-I-15}{section 15}).}
+\answer{19.14}{In the \(\sqrt{2}\) proof, the key fact was ``\(2 \mid p^{2}\) implies
+\(2 \mid p\)''. Euclid's lemma gives the same for every prime, so build
+the argument around a prime that divides \(q\).}{Suppose \(\sqrt{n} = p/q\) with \(p\), \(q ∈ ℕ\), \(q ≥ 1\) and the
+fraction in lowest terms. Then \(p^{2} = nq^{2}\). Suppose, for
+contradiction, that \(q > 1\). Then \(q\) has a prime divisor \(r\)
+(\xref{ex-I-13.8}{exercise 13.8}). Since \(r \mid q\), \(r\) divides
+\(nq^{2} = p^{2}\), so \(r \mid p\) by Euclid's lemma
+(\xref{ex-I-15.9}{exercise 15.9}). Now \(r > 1\) divides both \(p\) and
+\(q\), which contradicts lowest terms. So \(q = 1\) and \(n = p^{2}\) is
+a perfect square. ∎
+
+Conversely, if \(n = m^{2}\), then \(\sqrt{n} = m\) is rational. So for
+\(n ∈ ℕ\), \(\sqrt{n}\) is irrational if and only if \(n\) is not a
+perfect square.}
+\answer{19.15}{\(30 = 2 · 3 · 5\), so specialise to one prime at a time; each case was
+already proved, and the only new ingredient is a way to combine divisors
+with no common factor.}{Let \(N = n^{5} − n = (n − 1)n(n + 1)(n^{2} + 1)\). By
+\xref{it-I-19.2}{Proposition 19.2}, \(5 \mid N\). The product
+\((n − 1)n\) of two consecutive integers is even, so \(2 \mid N\). And
+\((n − 1)n(n + 1) = n^{3} − n\) is divisible by 3
+(\xref{ex-I-11.4}{exercise 11.4}), so \(3 \mid N\). Now combine. Write
+\(N = 5a\). Then \(3 \mid 5a\) and \(\operatorname{gcd}(3, 5) = 1\), so
+\(3 \mid a\) (\xref{ex-I-15.8}{exercise 15.8}): \(N = 15b\). Then
+\(2 \mid 15b\) and \(\operatorname{gcd}(2, 15) = 1\), so \(2 \mid b\):
+\(N = 30c\). ∎}

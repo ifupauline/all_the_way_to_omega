@@ -1,0 +1,69 @@
+\answerhead{sec-\bookid-16}{16}{Modular arithmetic}
+
+\answer{16.1}{}{\(2^{4} = 16 ≡ 1\), so \(2^{14} = (2^{4})^{3} × 2^{2} ≡ 4\) (mod 15). If
+15 were prime, Fermat would give \(2^{14} ≡ 1\). So 15 is not prime: the
+contrapositive of the theorem at work.}
+\answer{16.2}{}{\(100 = 14 · 7 + 2\), so two days after Tuesday: Thursday.}
+\answer{16.3}{}{Last digits of powers of 3 cycle through 3, 9, 7, 1.
+\(2026 = 4 · 506 + 2\), so the last digit is 9.}
+\answer{16.4}{}{Inverses: \(1^{-1} = 1\), \(2^{-1} = 3\), \(3^{-1} = 2\),
+\(4^{-1} = 4\).
+
+\par\vspace{2pt}{\small\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}c|cccc@{}}
+{\boldmath\color{ac}\bfseries $\times$} & {\boldmath\color{ac}\bfseries 1} & {\boldmath\color{ac}\bfseries 2} & {\boldmath\color{ac}\bfseries 3} & {\boldmath\color{ac}\bfseries 4} \\ \hline
+{\boldmath\color{ac}\bfseries 1} & 1 & 2 & 3 & 4 \\
+{\boldmath\color{ac}\bfseries 2} & 2 & 4 & 1 & 3 \\
+{\boldmath\color{ac}\bfseries 3} & 3 & 1 & 4 & 2 \\
+{\boldmath\color{ac}\bfseries 4} & 4 & 3 & 2 & 1
+\end{tabular}}\par\vspace{2pt}}
+\answer{16.5}{}{\(5 · 3 = 15 ≡ 1\), so \(5^{-1} = 3\). Then \(x ≡ 9 ≡ 2\) (mod 7).
+Check: \(10 ≡ 3\).}
+\answer{16.6}{}{\(x ≡ 2\) or \(x ≡ 5\) (mod 6): two solutions, so you cannot simply
+divide by 4. \(4x ≡ 1\) has no solution: \(4x − 6m\) is always even, and
+\(\operatorname{gcd}(4, 6) = 2\) does not divide 1.}
+\answer{16.7}{}{\(ab − a^{\prime}b^{\prime} = a(b − b^{\prime}) + b^{\prime}(a − a^{\prime})\),
+and \(n\) divides both terms. ∎}
+\answer{16.8}{}{Write \(N = \sum d_i\,10^i\). Since \(10 ≡ 1\) (mod 9), every
+\(10^{i} ≡ 1\) (\xref{it-I-16.3}{Theorem 16.3}), so
+\(N \equiv \sum d_i\) (mod 9). By \xref{it-I-16.2}{Proposition 16.2}
+they leave the same remainder, so one is divisible by 9 exactly when the
+other is. ∎}
+\answer{16.9}{}{\(2^{10} = 1024 = 3 × 341 + 1 ≡ 1\), so \(2^{340} = (2^{10})^{34} ≡ 1\)
+(mod 341). The converse, ``if \(a^{n-1} ≡ 1\) (mod \(n\)), then \(n\) is
+prime'', is therefore false.}
+\answer{16.10}{}{By \xref{ex-I-11.1}{exercise 11.1}, every square is 0 or 1 modulo 4,
+never 3. So \(x^{2} + y^{2}\) is 0, 1 or 2 modulo 4, never 3. ∎}
+\answer{16.11}{}{By induction on \(k\). For \(k = 0\): \(a^{0} = 1 ≡ 1 = b^{0}\). If
+\(a^{k} ≡ b^{k}\), then \(a^{k+1} = a^{k} · a ≡ b^{k} · b = b^{k+1}\) by
+\xref{it-I-16.3}{Theorem 16.3} (products). ∎}
+\answer{16.12}{}{\(x^{3} − x = (x − 1)x(x + 1)\). One of \(x − 1\) and \(x\) is even, so
+\(2 \mid x^{3} − x\); and \(3 \mid x^{3} − x\) by
+\xref{ex-I-14.13}{exercise 14.13}. Since
+\(\operatorname{gcd}(2, 3) = 1\), \xref{ex-I-15.11}{exercise 15.11}
+gives \(6 \mid x^{3} − x\). ∎
+
+(Checking the six remainders 0, \(\ldots\), 5 also works.)}
+\answer{16.13}{}{Since \(10 ≡ {−}1\) (mod 11), we have \(10^{i} ≡ ({−}1)^{i}\)
+(\xref{it-I-16.3}{Theorem 16.3}), so
+\(N = \sum d_i\,10^i \equiv \sum (-1)^i d_i\). ∎
+
+For 918 082, reading the digits from the right:
+\(2 − 8 + 0 − 8 + 1 − 9 = {−}22 ≡ 0\), so yes: 918 \(082 = 11 · 83\)
+462.}
+\answer{16.14}{}{If \(n = p\) is prime and \(p \mid xy\), then \(p \mid x\) or
+\(p \mid y\) (\xref{it-I-15.6}{Corollary 15.6}), so the statement is
+true. If \(n ≥ 2\) is not prime, write \(n = ab\) with \(1 < a\),
+\(b < n\). Then \(ab = n ≡ 0\) (mod \(n\)), but \(a ≢ 0\) and \(b ≢ 0\),
+since \(0 < a\), \(b < n\). So the statement is false. ∎}
+\answer{16.15}{Fermat works modulo a prime, and \(n\) is not prime. So split \(n\) into
+its primes, use Fermat for each, and glue the results with
+\xref{ex-I-15.11}{exercise 15.11}.}{Since \(ed \geq 1\), \(ed - 1\) is a non-negative multiple of
+\((p − 1)(q − 1)\): \(ed = 1 + {k(p - 1)(q - 1)}\) with \(k ∈ ℕ\).
+
+Work modulo \(p\). If \(p \mid m\), both \(m^{ed}\) and \(m\) are
+\(≡ 0\). If \(p ∤ m\), put \(t = k(q − 1)\); then
+\(m^{ed} = m · (m^{p-1})^{t} ≡ m · 1^{t} = m\) by Fermat and
+\xref{it-I-16.3}{Theorem 16.3}. Either way \(p \mid m^{ed} − m\). In the
+same way \(q \mid m^{ed} − m\). The distinct primes \(p\) and \(q\) are
+coprime, so \(pq \mid m^{ed} − m\) by \xref{ex-I-15.11}{exercise 15.11}.
+∎}

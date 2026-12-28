@@ -1,0 +1,55 @@
+% Section IV.4.  dashed edge = not in the set, solid edge = in the set
+\tikzset{IVo/.style={draw=ac,densely dashed,fill=ac!9,line width=.7pt}, IVl/.style={draw=ac,densely dashed,line width=.7pt},
+ IVin/.style={circle,fill=ac,inner sep=1.7pt}, IVout/.style={circle,draw=ac,fill=white,line width=.8pt,inner sep=1.5pt}}
+\newcommand{\figIVfourTouch}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[draw=gr,densely dashed,line width=.7pt,fill=bg] (0,0) ellipse (2 and 1.15); \node at (-.5,0) {$A$};
+\foreach \r in {.72,.46,.24} \draw[IVl] (2,0) circle (\r); \node[hot] at (2,0) {};
+\draw[thinline] (2.08,.05) -- (3,.75) node[right,text=black] {$x$};
+\draw[IVl] (4.9,-.55) circle (.6); \node[hot,label=below:$y$] at (4.9,-.45) {};
+\end{tikzpicture}}{\lab{Touched, or not.} Every open disc around $x$ meets $A$, however small it is: $x$ lies in the closure of $A$, although it is not a point of $A$. Around $y$ one disc misses $A$, and that is enough to keep $y$ out.}}
+
+\newcommand{\figIVfourShape}{plot[smooth cycle,tension=.8] coordinates {(-1.15,0) (-.6,.75) (.35,.65) (1.1,.35) (1,-.55) (0,-.7) (-.8,-.65)}}
+\newcommand{\figIVfourEdge}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[ac!14] \figIVfourShape;
+\begin{scope}\clip (-2,-1) rectangle (0,1); \draw[IVl] \figIVfourShape;\end{scope}
+\begin{scope}\clip (0,-1) rectangle (2,1); \draw[ac,line width=1.3pt] \figIVfourShape;\end{scope}
+\node at (0,-1.2) {$A$};
+\begin{scope}[shift={(3.3,0)}]\fill[ac!14] \figIVfourShape; \draw[IVl] \figIVfourShape; \node at (0,-1.2) {$A^{\circ}$};\end{scope}
+\begin{scope}[shift={(6.6,0)}]\fill[ac!14] \figIVfourShape; \draw[ac,line width=1.3pt] \figIVfourShape; \node at (0,-1.2) {$\overline{A}$};\end{scope}
+\begin{scope}[shift={(9.9,0)}]\draw[ac,line width=1.3pt] \figIVfourShape; \node at (0,-1.2) {$\partial A$};\end{scope}
+\end{tikzpicture}}{\lab{Without the edge, with it, and the edge alone.} The set $A$ contains only a part of its edge, the solid part. So it is neither open nor closed.}}
+
+\newcommand{\figIVfourDown}{\drawing{\begin{tikzpicture}[x=1.15cm,y=1cm]
+\draw[ac,line width=1.1pt,fill=ac!12] plot[smooth cycle,tension=.7] coordinates {(0,.42) (.75,-.35) (1.35,-1.3) (.8,-1.75) (0,-1.6) (-.8,-1.75) (-1.35,-1.3) (-.75,-.35)};
+\draw[densely dashed,draw=bl,line width=.8pt] plot[smooth cycle,tension=.7] coordinates {(0,-.42) (.75,.35) (1.35,1.3) (.8,1.75) (0,1.6) (-.8,1.75) (-1.35,1.3) (-.75,.35)};
+\node[hot] (y) at (0,0) {}; \draw[thinline] (.1,0) -- (.98,0); \node at (1.12,0) {$y$};
+\node[pt] (a) at (-.85,-1.2) {}; \node[pt] (b) at (.85,-1.2) {}; \node[pt] (c) at (-.85,1.2) {}; \node[pt] (d) at (.85,1.2) {}; \node[pt] (e) at (2.4,1.2) {};
+\foreach \p/\q in {a/y,b/y,y/c,y/d,b/e} \draw[act,shorten <=2pt,shorten >=2pt] (\p) -- (\q);
+\node[left,font=\small] at (-1.6,-1.2) {closure of $\{y\}$}; \node[left,font=\small] at (-1.6,1.2) {smallest open set around $y$};
+\end{tikzpicture}}{\lab{Look down for the closure, up for the open set.} A finite space drawn by its preorder: an arrow from $p$ to $q$ means $p \le q$. The points below $y$ are the ones that $\{y\}$ touches.}}
+
+\newcommand{\figIVfourApart}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (2.7 and 1.15);
+\draw[IVl,fill=ac!16] (-1.05,0) circle (.75); \draw[IVl,fill=ac!16] (1.05,0) circle (.75); \node[pt,label=below:$x$] at (-1.05,0) {}; \node[pt,label=below:$y$] at (1.05,0) {};
+\node[font=\small] at (-1.05,.47) {$U$}; \node[font=\small] at (1.05,.47) {$V$}; \node at (0,-1.55) {Hausdorff};
+\begin{scope}[shift={(6.5,0)}]
+\draw[IVo] (0,0) ellipse (2 and 1.05); \draw[IVl,fill=ac!22] (.85,0) circle (.6); \node[pt,label=below:$0$] at (-.85,.1) {}; \node[pt,label=below:$1$] at (.85,.1) {}; \node at (0,-1.55) {the Sierpiński space: not Hausdorff};
+\end{scope}
+\end{tikzpicture}}{\lab{Room between two points.} Left: $U$ and $V$ do not meet. Right: the only open set around $0$ is the whole space, so it always meets the open sets around $1$.}}
+
+\newcommand{\figIVfourLimit}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[IVo] (5.2,0) circle (.8); \draw[IVo] (1.9,-.3) circle (.55);
+\node[hot,label=right:$x$] at (5.2,0) {}; \node[hot,label=below:$y$] at (1.9,-.2) {};
+\foreach \n in {1,...,16} {\pgfmathsetmacro\x{5.2-5/\n}\pgfmathsetmacro\y{.75/\n}\node[pt,inner sep=1pt] at (\x,\y) {};}
+\node at (6.05,.62) {$U$}; \node at (1.18,-.6) {$V$}; \node[font=\small] at (.2,1.05) {$x_1$}; \node[font=\small] at (2.7,.68) {$x_2$}; \node[font=\small] at (3.53,.55) {$x_3$};
+\end{tikzpicture}}{\lab{One limit at most.} From some place on, all terms are in $U$, so they are not in $V$.}}
+
+\newcommand{\figIVfourPile}{\drawing{\begin{tikzpicture}[x=10.6cm,y=1cm]
+\draw[thinline] (-.12,0) -- (1.08,0);
+\draw[IVl,fill=ac,fill opacity=.12] (-.075,-.24) rectangle (.135,.24);
+\foreach \n in {1,...,9} {\pgfmathsetmacro\x{1/\n}\node[pt] at (\x,0) {};} \foreach \n in {10,...,70} {\pgfmathsetmacro\x{1/\n}\fill (\x,0) circle (1pt);}
+\node[hot] at (0,0) {};
+\foreach \x/\l in {0/0,1/1,.5/\tfrac12,.3333/\tfrac13,.25/\tfrac14} \node[font=\small] at (\x,-.55) {$\l$};
+\node[font=\small] at (-.075,-.42) {$a$}; \node[font=\small] at (.135,-.42) {$b$};
+\draw[bl,line width=1.6pt] (.3333,.55) -- (1,.55); \node[IVout,draw=bl] at (.3333,.55) {}; \node[IVout,draw=bl] at (1,.55) {}; \node[font=\small] at (.6667,.83) {around $1/2$: no other point of $K$};
+\end{tikzpicture}}{\lab{The points pile up at $0$.} Every interval $(a, b)$ around $0$ catches all the points $1/n$ from some place on. Every point of $K$ itself has an interval with no other point of $K$.}}

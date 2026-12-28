@@ -1,0 +1,4 @@
+% shared by sections 1–10 of Book II
+% \IIflag{position}{transformation}{label}: the square with a letter F on it, after a symmetry
+\newcommand{\IIflag}[3]{\begin{scope}[shift={(#1)}]\draw[blob] (-.55,-.55) rectangle (.55,.55);\begin{scope}[#2]\fill[ac] (-.24,-.34) -- (-.1,-.34) -- (-.1,-.06) -- (.14,-.06) -- (.14,.07) -- (-.1,.07) -- (-.1,.21) -- (.24,.21) -- (.24,.34) -- (-.24,.34) -- cycle;\end{scope}\node[font=\small] at (0,-.85) {#3};\end{scope}}
+\tikzset{IIcell/.style={draw=ln,fill=white,line width=.5pt,minimum width=.92cm,minimum height=.62cm,inner sep=1pt,font=\small,anchor=center}, IIhd/.style={IIcell,fill=bg,text=ac}, IIhot/.style={IIcell,fill=ac!16}, IIbl/.style={IIcell,fill=bl!10}, IIax/.style={gr!80,densely dashed,line width=.7pt}}

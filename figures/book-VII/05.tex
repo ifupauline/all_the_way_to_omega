@@ -1,0 +1,38 @@
+% Section VII.5
+\tikzcdset{VIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIfiveMoves}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (.6,0) ellipse (4.1 and 1.5); \node[above] at (-2.4,1.15) {$Y$}; \draw[ac!70,fill=ac!12,line width=.7pt] (-1.5,0) ellipse (1.15 and .9); \node[ac] at (-2.3,-.15) {$X$};
+\node[hot] (x) at (-1.2,0) {}; \node[pt] (y) at (1.2,0) {}; \node[pt] (z) at (3.4,0) {}; \node[below] at (1.2,-.08) {$y$};
+\draw[go,shorten <=2pt,shorten >=2pt] (y) -- node[above,text=black] {$m$} (x); \draw[act,shorten <=2pt,shorten >=2pt] (y) -- node[above,text=black] {$n$} (z);
+\draw[act] (x) to[out=125,in=55,looseness=18] (x); \draw[act] (z) to[out=125,in=55,looseness=18] (z); \node[font=\small] at (-1.75,.45) {$m,n$}; \node[font=\small] at (3.95,.5) {$m,n$};
+\node[font=\small,gr,anchor=base] at (-1.4,-1.95) {always in: true}; \node[font=\small,gr,anchor=base] at (1.2,-1.95) {it depends}; \node[font=\small,gr,anchor=base] at (3.9,-1.95) {never in: false};
+\end{tikzpicture}}{\lab{Which moves lead into $X$?} The arrows show two transformations $m$ and $n$. No arrow leaves $X$. The point $y$ is outside, but $m$ brings it in, and nothing that is done afterwards can take it out again.}}
+
+\newcommand{\figVIIfiveEquivariant}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=4em,row sep=2.4em]
+Y \arrow[r, "\chi"] \arrow[d, "p\,\cdot"'] \& \Omega \arrow[d, "{\omega(p,-)}"] \\ Y \arrow[r, "\chi"'] \& \Omega
+\end{tikzcd}}}
+
+\newcommand{\figVIIfiveTwo}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.2 and 1.7); \node[above] at (0,1.7) {$X$}; \draw[blob] (5.2,-.2) ellipse (1.4 and 2); \node[above] at (5.2,1.8) {$\Omega$};
+\node[hot] (a) at (.2,.85) {}; \node[pt] (b) at (.2,-.5) {}; \node[above] at (.2,.9) {$a$}; \node[below] at (.2,-.55) {$b$}; 
+\node[hot] (t) at (5,.85) {}; \node[pt] (m) at (5,-.5) {}; \node[pt] (f) at (5,-1.6) {};
+\node[above] at (5.05,.95) {$\{0,1\}$}; \node[below] at (5.05,-.55) {$\{0\}$}; \node[right] at (5.05,-1.65) {$\varnothing$};
+\draw[act,shorten <=2pt,shorten >=2pt] (b) -- node[left,text=black] {$0$} (a); \draw[act,shorten <=2pt,shorten >=2pt] (m) -- node[right,text=black] {$0$} (t);
+\draw[act] (a) to[out=155,in=205,looseness=16] (a); \draw[act] (t) to[out=25,in=-25,looseness=16] (t); \draw[act] (f) to[out=155,in=205,looseness=16] (f);
+\draw[go,dashed,shorten <=3pt,shorten >=3pt] (a) -- node[above,text=black] {$\chi$} (t); \draw[go,dashed,shorten <=3pt,shorten >=3pt] (b) -- node[above,text=black] {$\chi$} (m);
+\node[right] at (6.8,.85) {true}; \node[right] at (6.8,-.5) {true after $0$; not a fixed point}; \node[right] at (6.8,-1.6) {false};
+\end{tikzpicture}}{\lab{Three points, two truth values.} The blue arrows show what $0$ does; $1$ moves nothing. The dashed arrows are the character of the subset $\{a\}$: they carry each blue arrow of $X$ to a blue arrow of $\Omega$.}}
+
+\newcommand{\figVIIfiveGroup}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,6.4} {\begin{scope}[shift={(\s,0)}] \draw[blob] (.8,0) ellipse (2.4 and 1.05); \draw[ac!70,fill=ac!12,line width=.7pt] (-.4,0) ellipse (.85 and .62); \node[ac] at (-.75,.1) {$X$}; \node[hot] (x\s) at (-.1,0) {}; \node[pt] (y\s) at (2.2,0) {}; \end{scope}}
+\draw[act,shorten <=2pt,shorten >=2pt] (2.2,0) -- node[above,text=black] {$m$} (-.1,0);
+\begin{scope}[shift={(6.4,0)}] \draw[act,shorten <=3pt,shorten >=3pt] (2.2,0) to[bend right=22] node[above,text=black] {$g$} (-.1,0); \draw[go,shorten <=3pt,shorten >=3pt] (-.1,0) to[bend right=22] node[below,text=black] {$g^{-1}$} (2.2,0); \end{scope}
+\node at (.8,-1.45) {monoid: a one-way street}; \node at (7.2,-1.45) {group: impossible};
+\end{tikzpicture}}{\lab{In a group, no point can enter.} If $g$ led from outside into $X$, then $g^{-1}$ would lead out of $X$. But no transformation leaves $X$.}}
+
+\newcommand{\figVIIfiveAutomaton}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ac!70,fill=ac!12,line width=.7pt] (6,.15) ellipse (1.05 and .95); \node[ac,right] at (7.1,.15) {$X$};
+\node[draw=gr,circle,fill=white,inner sep=3pt] (p) at (0,0) {$q_0$}; \node[draw=gr,circle,fill=white,inner sep=3pt] (q) at (3,0) {$q_1$}; \node[hot,label=below:error] (r) at (5.9,0) {};
+\draw[act] (p) to[bend left=16] node[above,text=black] {$b$} (q); \draw[act] (q) to[bend left=16] node[below,text=black] {$a$} (p); \draw[go] (q) -- node[above,text=black] {$b$} (r);
+\draw[act] (p) to[out=155,in=205,looseness=6] node[left,text=black] {$a$} (p); \draw[act] (r) to[out=125,in=55,looseness=18] node[above,text=black,font=\small,yshift=-1pt] {$a,b$} (r);
+\end{tikzpicture}}{\lab{A small machine.} It fails when it reads $b$ twice in a row. So $\chi(q_0)$ is the set of words that contain $bb$, and $\chi(q_1)$ also contains the words in which $b$ is read first.}}

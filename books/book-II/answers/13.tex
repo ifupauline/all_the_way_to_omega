@@ -1,0 +1,68 @@
+\answerhead{sec-\bookid-13}{13}{Homomorphisms}
+
+\answer{13.1}{}{(a) Yes: \(3(m + n) = 3m + 3n\).
+
+(b) No: \(f(0) = 1 ≠ 0\).
+
+(c) Yes: \(| xy| = | x||y|\).
+
+(d) No: \((1 + 1)^{2} = 4\), but \(1^{2} + 1^{2} = 2\).
+
+(e) Yes:
+\(\operatorname{det}(AB) = \operatorname{det}A\,\operatorname{det}B\).}
+\answer{13.2}{}{Let \(x ⊕ y\) denote the sum in \(ℤ_{6}\), the remainder of \(x + y\) on
+division by 6. Then \(x + y = 6q + (x ⊕ y)\), and since 3 divides 6,
+\(x ⊕ y\) and \(x + y\) leave the same remainder modulo 3. So
+\(f(x ⊕ y)\) is the remainder of \(x + y\) modulo 3, which is
+\(f(x) + f(y)\) computed in \(ℤ_{3}\). Kernel \(\{0, 3\}\). ∎}
+\answer{13.3}{}{If \(f\) is injective, only \(e\) maps to \(e = f(e)\). Conversely, if
+\(\operatorname{ker}f = \{e\}\) and \(f(a) = f(b)\), then
+\(f(ab^{-1}) = f(a)f(b)^{-1} = e\), so
+\(ab^{-1} ∈ \operatorname{ker}f = \{e\}\) and \(a = b\). ∎}
+\answer{13.4}{}{With vertices 1, 2, 3, 4 anticlockwise, the diagonals are \(\{1, 3\}\)
+and \(\{2, 4\}\). \(r =\) $(1\;2\;3\;4)$ sends \(\{1, 3\}\) to
+\(\{2, 4\}\): swap. \(s =\) $(1\;2)(3\;4)$: swap. \(rs =\) $(1\;3)$ and
+\(r^{3}s =\) $(2\;4)$: keep. The values on \(r^{2}\), \(r^{3}\) and
+\(r^{2}s\) follow by the homomorphism rule: keep, swap and swap. Kernel
+\(\{e, r^{2}, rs, r^{3}s\}\).}
+\answer{13.5}{}{\(e\) commutes with everything. If \(a\), \(b\) commute with all \(x\),
+so do $ab$ and \(a^{-1}\) (from $ax = xa$, multiply by \(a^{-1}\) on
+both sides). If \(a ∈ Z(G)\), then \(xax^{-1} = a ∈ Z(G)\), so \(Z(G)\)
+is normal. \(Z(D_{4}) = \{e, r^{2}\}\) (the one-element classes of
+\xref{ex-II-11.12}{exercise 11.12}). ∎}
+\answer{13.6}{}{If \(a ∈ H\), then \(xax^{-1} = axx^{-1} = a ∈ H\). ∎}
+\answer{13.7}{With only two cosets on each side there is no room: the coset that is
+not \(H\) must be the complement of \(H\), whichever side you multiply
+on.}{For \(a ∈ H\), \(Ha = H = aH\). For \(a ∉ H\), \(Ha ≠ H\), so $Ha$ is
+the other right coset, \(G ∖ H\); likewise \(aH = G ∖ H\). So
+\(aH = Ha\) for every \(a\), and \(H\) is normal by
+\xref{it-II-13.8}{Proposition 13.8}. ∎}
+\answer{13.8}{}{No: \(rsr^{-1} = r^{2}s ∉ \{e, s\}\).}
+\answer{13.9}{}{The parity of a product is the sum of the parities
+(\xref{sec-II-7}{section 7}), so
+\(\operatorname{sgn}(στ) = \operatorname{sgn}σ · \operatorname{sgn}τ\).
+Its kernel is the set of even permutations, \(A_{n}\), and kernels are
+normal (\xref{it-II-13.5}{Theorem 13.5}). ∎}
+\answer{13.10}{}{If \(a^{n} = e\), then \(f(a)^{n} = f(a^{n}) = f(e) = e\), so ord
+\(f(a)\) divides \(n\) (\xref{sec-II-9}{section 9}). ∎}
+\answer{13.11}{}{A homomorphism \(f\) from \(ℤ_{n}\) is determined by \(k = f(1)\), since
+\(f(m) = mk\); and \(m ↦ mk\) is a well-defined homomorphism exactly
+when \(nk = 0\) in the target. \(ℤ_{4} → ℤ_{2}\): \(k = 0\) or 1, both
+allowed since \(4k = 0\) in \(ℤ_{2}\): two homomorphisms.
+\(ℤ_{2} → ℤ_{4}\): \(2k = 0\) in \(ℤ_{4}\), so \(k = 0\) or 2: two
+homomorphisms.}
+\answer{13.12}{}{It is the kernel of det, a homomorphism to \(ℝ^{*}\)
+(\xref{ex-II-13.1}{exercise 13.1}(e)), and kernels are normal. ∎}
+\answer{13.13}{}{\(e = ee ∈ HN\).
+\((hn)(h^{\prime}n^{\prime})^{-1} = h\,n\,n^{\prime -1}\,h^{\prime -1} = (hh^{\prime -1})(h^{\prime}\,n\,n^{\prime -1}\,h^{\prime -1})\),
+and the second factor is in \(N\) by normality. So \(HN\) passes the
+one-step test. ∎}
+\answer{13.14}{}{The intersection of two subgroups is a subgroup
+(\xref{ex-II-4.5}{exercise 4.5}), and if \(a\) lies in both, so does
+\(xax^{-1}\). ∎}
+\answer{13.15}{The only information about \(H\) is that it is unique of its size. So
+produce another subgroup of the same size, from \(H\) and \(g\), and let
+uniqueness do the rest.}{\(x ↦ gxg^{-1}\) is an isomorphism of \(G\)
+(\xref{ex-II-8.13}{exercise 8.13}), so \(gHg^{-1}\) is a subgroup
+(\xref{it-II-13.7}{Proposition 13.7}) with \(k\) elements. By
+uniqueness, \(gHg^{-1} = H\) for every \(g\), so \(H\) is normal. ∎}

@@ -1,0 +1,46 @@
+% Section VII.27
+\newcommand{\figVIItwentysevenTriple}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,of/.style={circle,draw=gr!80,fill=white,line width=.6pt,inner sep=1.7pt}]
+\draw[blob,rounded corners=8pt] (-.8,.75) rectangle (6.8,3.05); \node[left] at (-.95,1.9) {$a$};
+\foreach \x/\y in {0/1.2,0/1.9,0/2.6,1.5/1.2,4.5/1.2} \node[hot] at (\x,\y) {};
+\foreach \x/\y in {1.5/1.9,3/1.2,3/1.9} \node[of] at (\x,\y) {};
+\foreach \x in {0,1.5,3,4.5} \draw[thinline,->] (\x,.95) -- (\x,-.05); \node[left] at (-.95,.42) {$f$};
+\foreach \r/\y/\l in {b/-.35/$b$,e/-1.35/$\exists_f(g)$,f/-2.15/$\forall_f(g)$} {\draw[blob,rounded corners=8pt] (-.8,\y-.32) rectangle (6.8,\y+.32); \node[left] at (-.95,\y) {\l};}
+\foreach \x in {0,1.5,3,4.5,6} \node[pt] at (\x,-.35) {};
+\foreach \x in {0,1.5,4.5} \node[hot] at (\x,-1.35) {}; \foreach \x in {3,6} \node[of] at (\x,-1.35) {};
+\foreach \x in {0,4.5,6} \node[hot] at (\x,-2.15) {}; \foreach \x in {1.5,3} \node[of] at (\x,-2.15) {};
+\node[right,font=\small] at (6.95,1.9) {red: the property $g$}; \node[right,font=\small] at (6.95,-1.35) {some point above is red}; \node[right,font=\small] at (6.95,-2.15) {no point above is white};
+\end{tikzpicture}}{\lab{From a property on $a$ to a property on $b$.} The points of $a$ stand above their images in $b$. The last point of $b$ has nothing above it: it is not in $\exists_f(g)$, but it is in $\forall_f(g)$.}}
+
+\newcommand{\figVIItwentysevenShadow}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gr!60,line width=.6pt] (0,0) rectangle (7,2.4);
+\path[fill=ac!22,draw=ac!70,line width=.7pt] (1,1.1) .. controls (1.5,.2) and (2,0) .. (2.8,0) -- (4.4,0) .. controls (5.2,0) and (5.7,.7) .. (6,1.5) .. controls (5.6,2.1) and (5,2.4) .. (4.4,2.4) -- (2.8,2.4) .. controls (2,2.4) and (1.3,1.9) .. (1,1.1) -- cycle;
+\node at (3.6,1.2) {$\varphi(u,v)$}; \node[left] at (-.1,2.1) {$c$}; \node[left] at (-.1,1.2) {$v$}; \draw[->,gr,line width=.6pt] (-.25,.2) -- (-.25,.9);
+\foreach \x in {1,2.8,4.4,6} \draw[gr!70,dashed,line width=.5pt] (\x,{(\x==1)*1.1+(\x==6)*1.5}) -- (\x,-1.75);
+\draw[gr!80,line width=.8pt] (0,-.55) -- (7,-.55); \node[left] at (-.1,-.55) {$a$}; \node[right] at (7.1,-.55) {$u$};
+\draw[bl,line width=2pt] (1,-1.15) -- (6,-1.15); \node[right] at (7.1,-1.15) {$\exists v\,\varphi(u,v)$};
+\draw[ac,line width=2pt] (2.8,-1.75) -- (4.4,-1.75); \node[right] at (7.1,-1.75) {$\forall v\,\varphi(u,v)$};
+\end{tikzpicture}}{\lab{The shadow and the full columns.} Project the coloured set to $a$. Then $\exists$ keeps every $u$ whose column meets the set; $\forall$ keeps every $u$ whose whole column lies in it.}}
+
+\newcommand{\figVIItwentysevenStable}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.6em]
+f^*(c) \figVIIcorner \arrow[r, two heads, dashed] \arrow[d] \& f^*(I) \figVIIcorner \arrow[r, tail, dashed] \arrow[d] \& a \arrow[d, "f"] \\ c \arrow[r, two heads, "e"'] \arrow[rr, bend right=32, "k"'] \& I \arrow[r, tail, "i"'] \& b
+\end{tikzcd}}{\lab{Pull an image back, and it is still an image.} The two-headed arrows are epic, the arrows with a tail are monic. The lower row factors $k$ through its image $I$. The upper row is its pullback, and $f^*(I)$ is again an image.}}
+
+\newcommand{\figVIItwentysevenLadder}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\l/\r/\p/\q/\t in {0/\mathcal{E}{\downarrow}a/\mathcal{E}{\downarrow}b/\Sigma_f/f^*/\Pi_f, 6.6/\mathrm{Sub}(a)/\mathrm{Sub}(b)/\exists_f/f^{-1}/\forall_f} {\begin{scope}[shift={(\s,0)}]
+\node (a) at (0,0) {$\l$}; \node (b) at (4,0) {$\r$};
+\draw[go] (.8,.95) -- node[above,text=black] {$\p$} (3.2,.95); \draw[act] (3.2,0) -- node[above,text=black] {$\q$} (.8,0); \draw[go] (.8,-.95) -- node[above,text=black] {$\t$} (3.2,-.95);
+\end{scope}}
+\node[font=\small,gr] at (2,-1.5) {objects over $a$, objects over $b$}; \node[font=\small,gr] at (8.6,-1.5) {properties on $a$, properties on $b$};
+\end{tikzpicture}}{\lab{The same three arrows, twice.} In each picture an arrow is left adjoint to the one below it: $\Sigma_f \dashv f^* \dashv \Pi_f$ and $\exists_f \dashv f^{-1} \dashv \forall_f$.}}
+
+\newcommand{\figVIItwentysevenFactor}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.8em,row sep=2.6em]
+c \arrow[r, dashed] \arrow[rr, bend left=30, tail, "g"] \arrow[dr, dashed, "k"'] \& f^{-1}(d) \figVIIcorner \arrow[r, tail, "f^{-1}(h)"'] \arrow[d] \& a \arrow[d, "f"] \\ \& d \arrow[r, tail, "h"'] \& b
+\end{tikzcd}}}
+
+\newcommand{\figVIItwentysevenFuture}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.1 and .95); \draw[blob] (5,0) ellipse (1.1 and .95); \node[above] at (0,1) {$A(0)$: now}; \node[above] at (5,1) {$A(1)$: later};
+\node[hot] (u) at (0,.4) {}; \node[left] at (-.08,.4) {$u$}; \node[hot] (w) at (5,.4) {}; \node[right] at (5.08,.4) {$u$}; \node[circle,draw=gr!80,fill=white,line width=.6pt,inner sep=1.7pt] at (5,-.4) {}; \node[right] at (5.08,-.4) {$v$};
+\draw[act,shorten <=3pt,shorten >=3pt] (u) -- (w);
+\node[left] at (-1.6,-1.6) {$\exists_t(S)$}; \node at (0,-1.6) {true}; \node at (5,-1.6) {true};
+\node[left] at (-1.6,-2.25) {$\forall_t(S)$}; \node at (0,-2.25) {false}; \node at (5,-2.25) {false};
+\end{tikzpicture}}{\lab{Everything is red now, but not later.} The red points are in $S$. The element $v$ does not exist yet at stage 0, but it already makes ``everything is in $S$'' false there.}}

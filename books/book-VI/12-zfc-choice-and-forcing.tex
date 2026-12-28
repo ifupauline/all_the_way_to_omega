@@ -1,0 +1,815 @@
+\gdef\seclabel{When needed}\sectionpage{12}{ZFC, choice and forcing}{after Kunen, Set Theory; Mac Lane and Moerdijk, ch. VI\par\lab{You need} \xref{sec-VI-5}{Sections 5} (first-order languages), \xref{sec-VI-8}{8}
+(completeness, Löwenheim--Skolem), \xref{sec-VI-10}{10} (Kripke models)
+and \xref{sec-VI-11}{11} (regular elements);
+\xref{sec-IV-10}{Book IV, section 10} (choice)\par\lab{When needed:} for forcing, before \xref{sec-VIII-12}{Book VIII, section 12}.}
+
+\head{The question}
+
+Books I--V used sets freely. This section names the axioms behind them,
+and explains what it means that some statements, such as the axiom of
+choice and the continuum hypothesis, can be neither proved nor refuted
+from these axioms.
+
+We prove only what is short. The two great theorems of the subject,
+Gödel's and Cohen's, are stated, and the idea of Cohen's method is
+explained.
+
+\head{The idea}
+
+\emph{Why axioms at all.} Around 1900 it turned out that ``every
+property defines a set'' leads to contradictions: the set of all sets
+that are not elements of themselves would be an element of itself
+exactly when it is not (Russell's paradox,
+\xref{ex-VI-12.2}{exercise 12.2}).
+
+ZF replaces the unlimited rule by a list of safe ways to build sets. New
+sets are made only from sets that are already there, stage after stage.
+
+\figVItwelveStages
+
+Such a list of axioms describes many possible worlds of sets, as the
+axioms of a group describe many groups. Some statements hold in one
+world and fail in another. The second half of this section explains how
+Cohen builds a new world out of an old one, by adding one new set.
+
+\head{The language and the axioms}
+
+\nexttarget{it-\bookid-12.1}\statement{Definition 12.1}{The language of set theory}{}{The \emph{language of set theory} is the first-order language
+(\xref{sec-VI-5}{section 5}) with equality and a single binary relation
+symbol \(∈\), and no constant or function symbols. In the intended
+reading, the variables range over sets and \(x ∈ y\) means ``\(x\) is an
+element of \(y\)''. All other notions are abbreviations, for example:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(x ⊆ y\) stands for \(∀z\,(z ∈ x → z ∈ y)\);
+\item
+  \(∀z ∈ x\,φ\) stands for \(∀z\,(z ∈ x → φ)\), and \(∃z ∈ x\,φ\) for
+  \(∃z\,(z ∈ x ∧ φ)\);
+\item
+  \(∃\)!\(y\,φ(y)\) (``there is exactly one \(y\)'') stands for
+  \(∃y\,(φ(y) ∧ ∀y^{\prime}\,(φ(y^{\prime}) → y^{\prime} = y))\), where
+  \(y^{\prime}\) is a variable not in \(φ(y)\).
+\end{itemize}}
+
+Once the axioms below provide \(∅\), \(\{x, y\}\) and the other usual
+sets, statements about them are abbreviations too: ``\(x = ∅\)'' stands
+for \(∀w\,¬(w ∈ x)\), and so on.
+
+\nexttarget{it-\bookid-12.2}\statement{Definition 12.2}{ZF and ZFC}{}{\emph{Zermelo--Fraenkel set theory}, ZF, is the theory in the language
+of set theory whose axioms are the sentences 1--9 below. Items 6 and 7
+are \emph{schemas}: one axiom for each formula \(φ\). Any further free
+variables of \(φ\) (parameters) are bound by \(∀\) in front of the
+axiom.}
+
+\begin{enumerate}
+\tightlist
+\item
+  \emph{Extensionality.} Two sets with the same elements are equal:
+  \(∀x∀y\,(∀z\,(z ∈ x ↔ z ∈ y) → x = y)\).
+\item
+  \emph{Empty set.} There is a set with no elements: \(∃x∀y\,¬(y ∈ x)\).
+\item
+  \emph{Pairing.} For any \(x\) and \(y\) there is a set whose elements
+  are exactly \(x\) and \(y\): \(∀x∀y∃z∀w\,(w ∈ z ↔ (w = x ∨ w = y))\).
+\item
+  \emph{Union.} For any set \(x\) there is a set whose elements are the
+  elements of the elements of \(x\):
+  \(∀x∃u∀w\,(w ∈ u ↔ ∃y\,(y ∈ x ∧ w ∈ y))\).
+\item
+  \emph{Power set.} For any set \(x\) there is a set whose elements are
+  the subsets of \(x\): \(∀x∃p∀y\,(y ∈ p ↔ y ⊆ x)\).
+\item
+  \emph{Separation.} For each formula \(φ(z)\) in which \(x\) is not
+  free: the elements of a set \(a\) that satisfy \(φ\) form a set,
+  \(∀a∃x∀z\,(z ∈ x ↔ (z ∈ a ∧ φ(z)))\).
+\item
+  \emph{Replacement.} For each formula \(φ(x, y)\) in which \(b\) is not
+  free: if \(φ\) assigns to each element of a set \(a\) exactly one
+  \(y\), then all these \(y\) lie in one set, \(∀a\)
+  (\(∀x ∈ a\,∃\)!\(y\,φ(x, y) → ∃b\,∀x ∈ a\,∃y ∈ b\,φ(x, y)\)).
+\item
+  \emph{Infinity.} There is a set that contains \(∅\) and contains
+  \(y ∪ \{y\}\) whenever it contains \(y\):
+  \(∃x\,(∅ ∈ x ∧ ∀y ∈ x\,(y ∪ \{y\} ∈ x))\). Here ``\(∅ ∈ x\)''
+  abbreviates \(∃e\,(e ∈ x ∧ ∀w\,¬(w ∈ e))\), and ``\(y ∪ \{y\} ∈ x\)''
+  abbreviates \(∃s\,(s ∈ x ∧ ∀w\,(w ∈ s ↔ (w ∈ y ∨ w = y)))\).
+\item
+  \emph{Foundation.} Every non-empty set \(x\) has an element \(y\) with
+  no element in common with \(x\):
+  \(∀x\,(∃y\,(y ∈ x) → ∃y\,(y ∈ x ∧ ¬∃z\,(z ∈ y ∧ z ∈ x)))\).
+\end{enumerate}
+
+\Needspace{7\baselineskip}
+
+\emph{ZFC} is ZF together with the axiom of choice (AC):
+
+\nopagebreak
+
+\begin{enumerate}
+\setcounter{enumi}{9}
+\tightlist
+\item
+  \emph{Choice.} For every set \(x\) of non-empty, pairwise disjoint
+  sets there is a set \(c\) that has exactly one element in common with
+  each member of \(x\): \(∀x\)
+  (\((∀y ∈ x\,∃z\,(z ∈ y) ∧ ∀y ∈ x\,∀y^{\prime} ∈ x\,(¬(y = y^{\prime}) → ¬∃z\,(z ∈ y ∧ z ∈ y^{\prime}))) → ∃c\,∀y ∈ x\,∃\)!\(z\)
+  \((z ∈ y ∧ z ∈ c)\)).
+\end{enumerate}
+
+\head{Reading the list}
+
+Read the list as a toolkit.
+
+\begin{itemize}
+\tightlist
+\item
+  Pairing, Union, Power set, Separation and Replacement build new sets
+  from given ones; Separation only cuts a subset out of a set you
+  already have, which is what blocks Russell's paradox.
+\item
+  Infinity starts the natural numbers.
+\item
+  Extensionality says that a set is nothing but its elements.
+\item
+  Foundation rules out loops of \(∈\) such as \(x ∈ x\)
+  (\xref{ex-VI-12.3}{exercise 12.3}); ordinary mathematics never needs
+  it.
+\end{itemize}
+
+From these axioms one builds everything else.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Small sets.} Pairing and Union give \(\{a\}\) and \(a ∪ b\)
+  (\xref{ex-VI-12.1}{exercise 12.1}), Separation gives \(a ∩ b\) and
+  \(a ∖ b\) (\xref{ex-VI-12.2}{exercise 12.2}), and the \emph{ordered
+  pair} \((a, b) = \{\{a\}, \{a, b\}\}\) has the property that
+  \((a, b) = (c, d)\) only when \(a = c\) and \(b = d\)
+  (\xref{ex-VI-12.4}{exercise 12.4}).
+\item
+  \emph{Products and functions.} The product \(A × B\) is the set of
+  ordered pairs \((a, b)\) with \(a ∈ A\) and \(b ∈ B\), cut out by
+  Separation from the power set of the power set of \(A ∪ B\). A
+  \emph{function} \(f\;{:}\;A → B\) is a subset of \(A × B\) that
+  contains exactly one pair \((a, b)\) for each \(a ∈ A\).
+\item
+  \emph{Natural numbers.} The natural numbers are \(0 = ∅\),
+  \(1 = \{0\}\), \(2 = \{0, 1\}\), and in general \(n + 1 = n ∪ \{n\}\),
+  and \(ℕ\) is the smallest set with the property in Infinity: take one
+  such set \(x\), and cut out of it, by Separation, the elements that
+  lie in every subset of \(x\) with that property.
+\item
+  \emph{Other numbers.} From \(ℕ\) one builds \(ℤ\) and \(ℚ\) as sets of
+  equivalence classes and \(ℝ\), for example, as a set of Dedekind cuts.
+\end{itemize}
+
+Apart from the large categories of Book V, such as \(\mathbf{Set}\)
+itself, everything in Books I--V can be written as a set built in this
+way, and the proofs about these sets can in principle be carried out in
+ZFC. Since the collection of all sets is not a set,
+\xref{sec-V-8}{Book V, section 8} had to distinguish small categories
+from large ones.
+
+\head{ZF is a first-order theory}
+
+ZF is a set of sentences in the sense of \xref{sec-VI-8}{section 8}, so
+the theorems of that section apply to it. By completeness, whatever
+holds in every model of ZFC is provable from ZFC. By the
+Löwenheim--Skolem theorem, if ZFC has a model at all, it has a countable
+one.
+
+Inside such a countable model \(M\) there is an element that \(M\) takes
+to be \(ℝ\), and \(M\) satisfies ``\(ℝ\) is uncountable''. This is not a
+contradiction (it is called \emph{Skolem's paradox}): ``uncountable''
+means ``there is no bijection with \(ℕ\)'', and the bijections that
+exist outside \(M\) are simply not elements of \emph{\(M\)}. Countable
+models are the starting point of forcing.
+
+\head{The axiom of choice}
+
+Choosing one element from one non-empty set needs no axiom: it is the
+rule \({∃}\mathrm{E}\) of \xref{sec-VI-7}{section 7}, which says that
+from ``there is an \(x\) in \(A\)'' you may continue with a name for
+such an \(x\). Finitely many choices are finitely many uses of this rule
+(\xref{ex-VI-12.6}{exercise 12.6}). The axiom of choice is about
+infinitely many choices made at once, when no rule tells you which
+element to take.
+
+For the non-empty subsets of \(ℕ\) there is a rule, ``take the least
+element'' (\xref{ex-VI-12.7}{exercise 12.7}). For the non-empty subsets
+of \(ℝ\) nobody knows a rule, and Cohen's work explains why: if ZF is
+consistent, it is consistent with ZF that there is none.
+
+\nexttarget{it-\bookid-12.3}\statement{Theorem 12.3}{Forms of choice}{}{In ZF, without using axiom 10, the following statements are equivalent.
+
+(i) Axiom 10: every set of non-empty, pairwise disjoint sets has a set
+that meets each of them in exactly one element.
+
+(ii) Every family \(A_{i}\) \((i ∈ I)\) of non-empty sets has a
+\emph{choice function}: a function \(c\;{:}\;I → ⋃_{i}A_{i}\) with
+\(c(i) ∈ A_{i}\) for every \(i\)
+(\xref{it-IV-10.3}{Book IV, Definition 10.3}).
+
+(iii) Every surjection \(f\;{:}\;A → B\) has a \emph{section}: a
+function \(g\;{:}\;B → A\) with \(f ∘ g = \operatorname{id}_{B}\)
+(\xref{it-V-7.10}{Book V, Definition 7.10}).
+
+(iv) Every set has a well-ordering
+(\xref{it-IV-10.2}{Book IV, Definition 10.2}).
+
+(v) Zorn's lemma: if every chain in a partially ordered set \(P\) has an
+upper bound in \(P\), then \(P\) has a maximal element.}
+
+\figVItwelveChoice
+
+Form (iii) of \xref{it-VI-12.3}{Theorem 12.3} is the version that Book V
+used (\xref{it-V-7.10}{Book V, Definition 7.10}).
+
+The walkthrough below proves (ii) \(⇔\) (iii), and
+\xref{ex-VI-12.11}{exercise 12.11} proves (i) \(⇔\) (ii). The
+equivalence of (ii), (iv) and (v) is
+\xref{it-IV-10.4}{Book IV, Theorem 10.4} (only partly proved there); its
+full proof uses only the axioms of ZF besides the statements themselves.
+
+\head{Proof, step by step: choice and sections (Theorem 12.3)}
+
+We prove (ii) \(⇔\) (iii), noting which axioms of ZF each step uses.
+(Compare \xref{ex-IV-10.6}{Book IV, exercise 10.6}, which proved this
+without watching the axioms.)
+
+\begin{steps}
+\step{From (ii): the fibres form a family.}{Power set gives \(𝒫(A)\), and \(B × 𝒫(A)\) is built as after
+\xref{it-VI-12.2}{Definition 12.2}; to apply (ii) we need the family to
+be a set.}{Let \(f\;{:}\;A → B\) be surjective. For \(b ∈ B\) the fibre
+\(f^{-1}(\{b\}) = \{a ∈ A\;{:}\;f(a) = b\}\) is a set by Separation, and
+the family of fibres \(f^{-1}(\{b\})\), \(b ∈ B\), is the function
+\(b ↦ f^{-1}(\{b\})\), a subset of \(B × 𝒫(A)\), again by Separation.}
+\step{Each fibre is non-empty.}{\(f\) is surjective.}{For \(b ∈ B\) there is \(a ∈ A\) with \(f(a) = b\).}
+\step{Choose.}{\(c(b) ∈ f^{-1}(\{b\})\) means exactly \(f(c(b)) = b\).}{By (ii) there is \(c\;{:}\;B → A\) with \(c(b) ∈ f^{-1}(\{b\})\) for
+every \(b\). Then \(f(c(b)) = b\), that is,
+\(f ∘ c = \operatorname{id}_{B}\), and \(c\) is a section of \(f\).}
+\step{From (iii): the disjoint union.}{Union gives \(⋃_{i}A_{i}\), and Separation cuts \(A\) out of the
+product. Tagging each element with its index \(i\) makes copies of the
+\(A_{i}\) that do not overlap.}{Let \(A_{i}\) \((i ∈ I)\) be a family of non-empty sets, and put \(A =\)
+\{\((i, a)\;{:}\;i ∈ I\) and \(a ∈ A_{i}\)\}, a subset of
+\(I × ⋃_{i}A_{i}\).}
+\step{The projection is surjective.}{This is the only place where ``non-empty'' is used.}{\(π\;{:}\;A → I\), \(π(i, a) = i\), is onto: for \(i ∈ I\), the set
+\(A_{i}\) is non-empty, so some \((i, a)\) lies in \(A\).}
+\step{Read off a choice function.}{\(π ∘ s = \operatorname{id}_{I}\) says that \(s(i)\) lies over \(i\).}{By (iii), \(π\) has a section \(s\;{:}\;I → A\). Then \(s(i)\) is a pair
+whose first component is \(π(s(i)) = i\); let \(c(i)\) be its second
+component. Then \((i, c(i)) ∈ A\), that is, \(c(i) ∈ A_{i}\). ∎}
+\end{steps}
+
+Both directions turn one kind of choice into the other: a choice
+function picks a point in each fibre of the projection, and a section of
+a surjection picks a point in each fibre of the surjection.
+
+Many other theorems are equivalent to AC over ZF, among them Tychonoff's
+theorem that every product of compact spaces is compact (Kelley, 1950)
+and the statement that every vector space has a basis (Blass, 1984). The
+ultrafilter lemma (\xref{it-IV-10.7}{Book IV, Theorem 10.7}) follows
+from AC but is strictly weaker: it does not imply AC over ZF (Halpern
+and Lévy). We do not prove these facts.
+
+In intuitionistic set theory, choice has a surprising consequence: it
+proves the law of excluded middle (\xref{ex-VI-12.15}{exercise 12.15}).
+This is why, in Book VII, a topos in which choice holds has classical
+logic.
+
+\head{Independent statements}
+
+\nexttarget{it-\bookid-12.4}\statement{Definition 12.4}{Consistent and independent}{}{A set of sentences \(T\) is \emph{consistent} if \(T ⊬ ⊥\). A sentence
+\(φ\) is \emph{independent} of \(T\) if \(T ⊬ φ\) and \(T ⊬ ¬φ\).}
+
+By the completeness theorem (\xref{sec-VI-8}{section 8}), \(T\) is
+consistent if and only if \(T\) has a model. And \(T ∪ \{φ\}\) is
+consistent if and only if \(T ⊬ ¬φ\) (\xref{ex-VI-12.5}{exercise 12.5}).
+So \(φ\) is independent of \(T\) exactly when both \(T ∪ \{φ\}\) and
+\(T ∪ \{¬φ\}\) have models.
+
+\nexttarget{it-\bookid-12.5}\statement{Definition 12.5}{Continuum hypothesis}{}{The \emph{continuum hypothesis} (CH) is the statement: every infinite
+subset of \(ℝ\) is in bijection with \(ℕ\) or with \(ℝ\).}
+
+Cantor proved that \(ℝ\) is not in bijection with \(ℕ\), and asked in
+1878 whether there is a size strictly between the two. CH says there is
+not. It was the first of Hilbert's 23 problems in 1900.
+
+\nexttarget{it-\bookid-12.6}\statement{Theorem 12.6}{Independence of AC and CH}{Gödel 1938, Cohen 1963}{Suppose that ZF is consistent. Then:
+
+\nopagebreak
+
+(a) ZFC and \(\mathrm{ZFC} + \mathrm{CH}\) are consistent (Gödel);
+
+(b) \(\mathrm{ZF} + ¬\mathrm{AC}\) and \(\mathrm{ZFC} + ¬\mathrm{CH}\)
+are consistent (Cohen).
+
+Hence AC is independent of ZF, and CH is independent of ZFC.}
+
+We do not prove this theorem. The hypothesis ``ZF is consistent'' cannot
+be dropped, and, if ZF is consistent, it cannot be proved in ZF itself
+(by Gödel's second incompleteness theorem, which this Book does not
+cover). So results of this kind are \emph{relative} consistency proofs:
+if the old axioms are free of contradiction, adding the new one does not
+create one.
+
+``CH is independent of ZFC'' does not mean ``nobody has found a proof
+yet''. It is a theorem: if ZFC is consistent, there are models of ZFC in
+which CH holds and models in which it fails, so the axioms do not decide
+it. Compare Book II: the axioms of a group do not decide whether
+\(xy = yx\), because there are abelian and non-abelian groups.
+
+\figVItwelveModels
+
+Gödel found a model of CH by \emph{shrinking}: inside any model of ZF he
+took only the sets that must be there, the \emph{constructible} sets,
+and showed that they satisfy AC and CH. Cohen found a model of
+\(¬\mathrm{CH}\) by \emph{enlarging}: he added new sets to a countable
+model.
+
+\head{The idea of forcing}
+
+Start with a countable transitive model \(M\). We want to add a new
+subset of \(ℕ\), given by a function \(g\;{:}\;ℕ → \{0, 1\}\), which is
+not in \(M\). A \emph{condition} is a finite piece of information about
+\(g\), such as ``\(g(0) = 1\) and \(g(5) = 0\)''.
+
+\note{\textbf{Meaning.} A countable transitive model is a countable set \(M\)
+that satisfies the axioms of ZFC and contains all elements of its
+elements (\xref{it-VI-12.8}{Theorem 12.8}).}
+
+\figVItwelveTree
+
+A dense set is a requirement that can always still be met, whatever
+finite information has been fixed so far: ``\(g\) is defined at \(n\)'',
+or ``\(g\) differs from the function \(x\) somewhere''. A generic filter
+is a consistent collection of conditions that meets every requirement
+\(M\) can formulate, and \xref{it-VI-12.10}{Lemma 12.10} shows that one
+exists because \(M\) is countable.
+
+The resulting \(g\) is ``typical'': it has no special property that
+\(M\) could name, and in particular it is not one of
+\emph{\(M\)}\textquotesingle{}\(s\) own functions
+(\xref{it-VI-12.11}{Proposition 12.11}). The model \(M[G]\) is
+everything that can be built from \(M\) and \(g\).
+
+\Needspace{18\baselineskip}
+
+\head{Conditions, dense sets and generic filters}
+
+\nexttarget{it-\bookid-12.7}\statement{Definition 12.7}{Forcing posets, dense sets and generic filters}{}{A \emph{forcing poset} is a partially ordered set \((P, ≤ )\) whose
+elements are called \emph{conditions}. We read \(p ≤ q\) as ``\(q\)
+extends \(p\)'': \(q\) carries at least as much information as \(p\).
+Two conditions \(p\) and \(q\) are \emph{compatible} if some \(r\) has
+\(p ≤ r\) and \(q ≤ r\).
+
+\begin{itemize}
+\tightlist
+\item
+  A subset \(D ⊆ P\) is \emph{dense} if for every \(p ∈ P\) there is
+  \(q ∈ D\) with \(p ≤ q\).
+\item
+  A \emph{filter} on \(P\) is a non-empty set \(G ⊆ P\) such that (a) if
+  \(q ∈ G\) and \(p ≤ q\), then \(p ∈ G\), and (b) any two elements of
+  \(G\) have a common extension in \(G\).
+\item
+  If \(𝒟\) is a family of dense subsets of \(P\), a filter \(G\) is
+  \emph{\(𝒟\)-generic} if it meets every \(D ∈ 𝒟\), that is,
+  \(G ∩ D ≠ ∅\).
+\end{itemize}}
+
+Set theorists write the order the other way round (\(q ≤ p\) for ``\(q\)
+extends \(p\)''). We use the direction of Kripke models
+(\xref{sec-VI-10}{section 10}), in which moving up means knowing more.
+
+\head{The forcing theorem}
+
+\nexttarget{it-\bookid-12.8}\statement{Theorem 12.8}{The forcing theorem}{Cohen, 1963}{Let \(M\) be a \emph{countable transitive model} of ZFC: a countable set
+\(M\) such that \((M, ∈ )\) satisfies the axioms of ZFC and every
+element of an element of \(M\) is itself in \(M\). Let \(P ∈ M\) be a
+forcing poset. Call a filter \(G\) on \(P\) \emph{generic over \(M\)} if
+it meets every dense subset of \(P\) that is an element of \(M\). Then,
+for every such \(G\):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  there is a smallest countable transitive model \(M[G]\) of ZFC with
+  \(M ⊆ M[G]\) and \(G ∈ M[G]\);
+\item
+  every element of \(M[G]\) is the value of a \emph{name}: an element of
+  \(M\) that describes the element in terms of the still unknown \(G\);
+\item
+  for a formula \(φ\) whose parameters are names, write \(p ⊩ φ\)
+  (\emph{\(p\) forces \(φ\)}) if \(M[G^{\prime}] ⊨ φ\) for every filter
+  \(G^{\prime}\) generic over \(M\) with \(p ∈ G^{\prime}\). Then
+  \(M[G] ⊨ φ\) if and only if \(p ⊩ φ\) for some \(p ∈ G\) (the
+  \emph{truth lemma}), and the relation \(p ⊩ φ\) can be defined inside
+  \(M\).
+\end{itemize}}
+
+We do not prove this theorem; the full proof is in Kunen, \emph{Set
+Theory}, chapter on forcing.
+
+\emph{A note of honesty.} If ZFC is consistent, it cannot prove that a
+countable transitive model exists, since that would prove the
+consistency of ZFC. The official proofs avoid the assumption, either by
+working with a countable transitive model of finitely many axioms (which
+ZFC does prove to exist) or by replacing \(M[G]\) with a Boolean-valued
+model. The idea is the same.
+
+\head{Forcing and Kripke models}
+
+The people inside \(M\) cannot see \(G\), but they can reason about it:
+\(p ⊩ φ\) says that the finite information \(p\) already guarantees
+\(φ\) in the extension, however the rest of \(G\) turns out.
+
+\nexttarget{it-\bookid-12.9}\statement{Proposition 12.9}{Forcing behaves like Kripke truth}{}{In the situation of \xref{it-VI-12.8}{Theorem 12.8}, for all conditions
+\(p\), \(q\) and formulas \(φ\), \(ψ\):
+
+\nopagebreak
+
+(a) \emph{persistence}: if \(p ⊩ φ\) and \(p ≤ q\), then \(q ⊩ φ\);
+
+(b) \(p ⊩ φ ∧ ψ\) if and only if \(p ⊩ φ\) and \(p ⊩ ψ\);
+
+(c) \(p ⊩ ¬φ\) if and only if no \(q ≥ p\) has \(q ⊩ φ\);
+
+(d) \(p ⊩ φ → ψ\) if and only if every \(q ≥ p\) with \(q ⊩ φ\) has
+\(q ⊩ ψ\);
+
+(e) \(p ⊩ φ ∨ ψ\) if and only if for every \(q ≥ p\) there is \(r ≥ q\)
+with \(r ⊩ φ\) or \(r ⊩ ψ\).}
+
+\emph{Proof of (a) and (b).} (a) Let \(G\) be generic over \(M\) with
+\(q ∈ G\). Since \(p ≤ q\), \(p ∈ G\) by property (a) of a filter, so
+\(M[G] ⊨ φ\). (b) \(M[G] ⊨ φ ∧ ψ\) if and only if \(M[G] ⊨ φ\) and
+\(M[G] ⊨ ψ\). ∎
+
+Part (c) is \xref{ex-VI-12.12}{exercise 12.12}; (d) and (e) are proved
+in the same way, with the truth lemma, and we omit them.
+
+\xref{it-VI-12.9}{Proposition 12.9} says that this behaves almost like
+forcing at a node of a Kripke model (\xref{sec-VI-10}{section 10}) whose
+nodes are the conditions. Truth persists as information grows, and the
+clauses for \(∧\), \(→\) and \(¬\) are exactly Kripke's. The clause for
+\(∀\) is Kripke's as well: \(p ⊩ ∀x\,φ(x)\) when \(p ⊩ φ(τ)\) for every
+name \(τ\), and the names play the role of the objects available at
+later nodes.
+
+Only \(∨\) (and likewise \(∃\)) differs: \(p\) can force \(φ ∨ ψ\)
+without forcing either one. For example, the empty condition forces
+``\(g(0) = 0 ∨ g(0) = 1\)'' but forces neither disjunct.
+
+\figVItwelveFork
+
+The forcing clause for \(φ ∨ ψ\) is the Kripke clause for \(¬¬(φ ∨ ψ)\),
+and in general \(p ⊩ φ\) exactly when the conditions forcing \(φ\) are
+dense above \(p\) (\xref{ex-VI-12.13}{exercise 12.13}).
+
+In the language of \xref{sec-VI-11}{section 11}, the sets
+\(\{p\;{:}\;p ⊩ φ\}\) are up-sets \(U\) of \(P\) with \(¬¬U = U\), the
+regular elements of the Heyting algebra Up\((P)\) of
+\xref{sec-VI-11}{section 11}. They form a Boolean algebra
+(\xref{it-VI-11.13}{Proposition 11.13}). This fits the fact that
+\(M[G]\) is an ordinary structure, in which classical logic holds.
+
+\head{Generic filters exist}
+
+\nexttarget{it-\bookid-12.10}\statement{Lemma 12.10}{Generic filters exist}{}{Let \((P, ≤ )\) be a forcing poset, let \(D_{0}\), \(D_{1}\), \(D_{2}\),
+\(\ldots\) be countably many dense subsets of \(P\), and let \(p ∈ P\).
+Then there is a filter \(G\) on \(P\) with \(p ∈ G\) that meets every
+\(D_{n}\). (Rasiowa and Sikorski, 1950.)}
+
+\figVItwelveChain
+
+\head{Proof of Lemma 12.10}
+
+\begin{steps}
+\step{Climb, one requirement at a time.}{Density says that from every condition the set \(D_{n}\) can still be
+reached.}{Put \(p_{0} = p\). Given \(p_{n}\), the set \(D_{n}\) is dense, so there
+is \(p_{n+1} ∈ D_{n}\) with \(p_{n} ≤ p_{n+1}\); choose one. This gives
+\(p_{0} ≤ p_{1} ≤ p_{2} ≤ \cdots\) with \(p_{n+1} ∈ D_{n}\).}
+\step{Take everything below the chain.}{}{Let \(G =\) \{\(q ∈ P\;{:}\;q ≤ p_{n}\) for some \(n\)\}. Then
+\(p = p_{0} ∈ G\), and \(G\) meets \(D_{n}\) in \(p_{n+1}\).}
+\step{\(G\) is a filter.}{These are the two conditions of \xref{it-VI-12.7}{Definition 12.7}.}{If \(q ∈ G\), say \(q ≤ p_{n}\), and \(r ≤ q\), then \(r ≤ p_{n}\), so
+\(r ∈ G\). If \(q ≤ p_{m}\) and \(q^{\prime} ≤ p_{n}\), then with \(k\)
+the larger of \(m\) and \(n\), both \(q\) and \(q^{\prime}\) are
+\(≤ p_{k}\), which lies in \(G\). So \(G\) is a filter. ∎}
+\end{steps}
+
+The countably many choices of \(p_{n+1}\) are made one after the other;
+in general this uses a weak form of the axiom of choice (\emph{dependent
+choice}). When \(P\) is countable no axiom is needed: list \(P\) and
+take the first element of the list that works. This is always the case
+in forcing over a countable transitive model \(M\): if \(P ∈ M\), then
+\(P ⊆ M\) because \(M\) is transitive, so \(P\) is countable.
+
+\Needspace{16\baselineskip}
+
+\head{A Cohen real}
+
+\nexttarget{it-\bookid-12.11}\statement{Proposition 12.11}{A Cohen real}{}{Let \(C\) be the set of finite partial functions from \(ℕ\) to
+\(\{0, 1\}\): functions \(p\) whose domain \(\operatorname{dom}p\) is a
+finite subset of \(ℕ\) and whose values are 0 or 1. Order \(C\) by
+\(p ≤ q\) if and only if \(p ⊆ q\) (\(q\) extends \(p\) as a function).
+For \(n ∈ ℕ\), and for a function \(x\;{:}\;ℕ → \{0, 1\}\), let
+
+\display{\begin{aligned} D_n &= \{ p \in C : n \in \operatorname{dom} p \}, \\ E_x &= \{ p \in C : p(m) \neq x(m) \text{ for some } m \in \operatorname{dom} p \} \end{aligned}}
+
+These sets are dense. If a filter \(G\) on \(C\) meets every \(D_{n}\),
+then \(g = ⋃G\) is a function from \(ℕ\) to \(\{0, 1\}\); if \(G\) also
+meets \(E_{x}\), then \(g ≠ x\).}
+
+\head{Proof of Proposition 12.11}
+
+\begin{steps}
+\step{The sets are dense.}{A finite condition always leaves room for one more value.}{Let \(p ∈ C\). Its domain is finite, so there is
+\(m ∉ \operatorname{dom}p\). If \(n ∉ \operatorname{dom}p\), then
+\(p ∪ \{(n, 0)\}\) extends \(p\) and lies in \(D_{n}\); if
+\(n ∈ \operatorname{dom}p\), then \(p ∈ D_{n}\) already. Next,
+\(p ∪ \{(m, 1 − x(m))\}\) extends \(p\) and lies in \(E_{x}\). So both
+sets are dense.}
+\step{\(g\) is a function.}{The conditions in a filter never contradict each other.}{Now let \(G\) be a filter. If \((m, a) ∈ q\) and \((m, b) ∈ q^{\prime}\)
+with \(q\), \(q^{\prime} ∈ G\), then \(q\) and \(q^{\prime}\) have a
+common extension \(r ∈ G\); \(r\) is a function containing both pairs,
+so \(a = b\). Hence \(g\) is a function.}
+\step{\(g\) is defined everywhere.}{}{If \(G\) meets \(D_{n}\), then \(n\) lies in the domain of some
+\(q ∈ G\), and hence in the domain of \(g\); so \(g\) is defined on all
+of \(ℕ\).}
+\step{\(g\) is not \(x\).}{}{If \(q ∈ G ∩ E_{x}\), then \(q(m) ≠ x(m)\) for some \(m\), and since
+\(q ⊆ g\), \(g(m) = q(m) ≠ x(m)\). ∎}
+\end{steps}
+
+Now let \(M\) be a countable transitive model with \(C ∈ M\), and \(G\)
+generic over \(M\). Each \(D_{n}\) is in \(M\), and so is \(E_{x}\) for
+every \(x\;{:}\;ℕ → \{0, 1\}\) that lies in \(M\) (by Separation inside
+\(M\)). So \(g\) differs from every such function of \(M\): \(g ∉ M\).
+This new subset of \(ℕ\) is a \emph{Cohen real}.
+
+\head{Example: building a Cohen real by hand}
+
+Take the poset \(C\) of \xref{it-VI-12.11}{Proposition 12.11} and three
+functions \(ℕ → \{0, 1\}\): \(x_{0}\) is constantly 0, \(x_{1}\) is
+constantly 1, and \(x_{2}\) alternates 0, 1, 0, 1, \(\ldots\), that is
+\(x_{2}(m)\) is the remainder of \(m\) modulo 2.
+
+List six dense sets in the order \(D_{0}\), \(E\) for \(x_{0}\),
+\(D_{1}\), \(E\) for \(x_{1}\), \(D_{2}\), \(E\) for \(x_{2}\), and run
+the proof of \xref{it-VI-12.10}{Lemma 12.10} from \(p_{0} = ∅\) with a
+fixed rule: to meet \(D_{n}\), add the value 0 at \(n\) if \(n\) is not
+yet in the domain; to meet \(E_{x}\), if \(p\) does not already disagree
+with \(x\), add the value \(1 − x(m)\) at the least \(m\) outside the
+domain.
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}lll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} step} & \leavevmode{\sffamily\bfseries\color{ac} requirement} & \leavevmode{\sffamily\bfseries\color{ac} condition after the step} \\\midrule
+1 & \(D_{0}\) & \(0 ↦ 0\) \\
+2 & differ from \(x_{0}\) & \(0 ↦ 0\), \(1 ↦ 1\) \\
+3 & \(D_{1}\) & unchanged: 1 is already in the domain \\
+4 & differ from \(x_{1}\) & unchanged: the value at 0 is \(0 ≠ 1\) \\
+5 & \(D_{2}\) & \(0 ↦ 0\), \(1 ↦ 1\), \(2 ↦ 0\) \\
+6 & differ from \(x_{2}\) & \(0 ↦ 0\), \(1 ↦ 1\), \(2 ↦ 0\), \(3 ↦ 0\) \\
+\bottomrule\end{tabular}}\par\vspace{8pt}
+
+At step 6 the condition agrees with \(x_{2}\) at 0, 1 and 2, so the rule
+sets the value at 3 to \(1 − x_{2}(3) = 0\). After six steps \(g\)
+begins 0, 1, 0, 0, and it already differs from \(x_{0}\) (at 1), from
+\(x_{1}\) (at 0) and from \(x_{2}\) (at 3). (This is the red path in the
+drawing of the tree of conditions above.)
+
+Steps 3 and 4 change nothing; that is allowed, since \(p ≤ p\). Each
+step fixes only finitely many values, and every later requirement can
+still be met. For a countable model \(M\), continue along a list of all
+the dense subsets of \(C\) that lie in \(M\).
+
+In the language of forcing, the condition \(\{0 ↦ 0, 1 ↦ 1\}\) reached
+at step 2 forces ``\(g(1) = 1\)'', which the empty condition does not
+force. A statement such as ``\(g ≠ x_{2}\)'' is different: by
+\xref{it-VI-12.11}{Proposition 12.11} it holds in every \(M[G]\), so
+every condition, even the empty one, forces it.
+
+\head{How Cohen gets \(¬\mathrm{CH}\)}
+
+Replace \(ℕ\) by \(I × ℕ\), where \(I\) is a set of size \(ℵ_{2}\) in
+\(M\), in the language of cardinals (\(ℵ_{1}\) is the least uncountable
+size, \(ℵ_{2}\) the next one). The conditions are the finite partial
+functions from \(I × ℕ\) to \(\{0, 1\}\). A generic filter gives one new
+function \(g_{i}\;{:}\;ℕ → \{0, 1\}\) for each \(i ∈ I\), and density
+shows that they are all different, so \(M[G]\) has at least as many
+reals as \(I\) has elements.
+
+The hard part, which we do not prove, is that the forcing does not
+shrink sizes: the poset has the \emph{countable chain condition} (every
+set of pairwise incompatible conditions is countable), and this ensures
+that sets of size \(ℵ_{1}\) and \(ℵ_{2}\) in \(M\) keep these sizes in
+\(M[G]\). Then a set of \(ℵ_{1}\) of the new reals is an infinite subset
+of \(ℝ\) in bijection neither with \(ℕ\) nor with \(ℝ\), and CH fails in
+\(M[G]\).
+
+\xref{ex-VI-12.14}{Exercise 12.14} shows a poset without this property
+that collapses an uncountable set to a countable one. Cohen's model of
+\(\mathrm{ZF} + ¬\mathrm{AC}\) needs a further idea, a submodel of
+\(M[G]\) made of the sets with enough symmetry, which we do not
+describe.
+
+\head{In practice: choice in a proof assistant}
+
+The logic of the proof assistant Lean is intuitionistic at its core: a
+proof of ``\(A\) or \(B\)'' is a proof of \(A\) or a proof of \(B\), as
+in \xref{sec-VI-9}{section 9}. Lean adds an axiom of choice, called
+Classical.choice, and from it the law of excluded middle, Classical.em,
+is \emph{proved} by Diaconescu's argument of
+\xref{ex-VI-12.15}{exercise 12.15} (with the help of the extensionality
+principles for propositions and for functions). So the classical
+mathematics in Lean's libraries rests, quite literally, on the axiom of
+choice.
+
+\begin{mistakes}
+\mistake{Reading ``CH is independent of ZFC'' as ``nobody has proved or refuted
+CH yet''.}{Independence is a theorem; if ZFC is consistent, there are models of
+\(\mathrm{ZFC} + \mathrm{CH}\) and of \(\mathrm{ZFC} + ¬\mathrm{CH}\),
+so the axioms cannot decide CH (\xref{it-VI-12.6}{Theorem 12.6}).}
+\mistake{Thinking that the axiom of choice is needed to pick one element from a
+non-empty set, or from finitely many.}{One choice is the rule \({∃}\mathrm{E}\), and finitely many choices are
+provable in ZF by induction (\xref{ex-VI-12.6}{exercise 12.6}); AC is
+about infinitely many choices with no rule.}
+\mistake{Thinking that a generic filter meets every dense set, or lies in \(M\).}{``generic over \(M\)'' means meeting every dense set that is an element
+of \(M\). In a poset where every condition has two incompatible
+extensions, such as \(C\), no filter meets every dense set, and a filter
+generic over \(M\) is never an element of \(M\)
+(\xref{ex-VI-12.10}{exercise 12.10}).}
+\mistake{Reading \(p ⊩ φ ∨ ψ\) as ``\(p ⊩ φ\) or \(p ⊩ ψ\)''.}{The empty condition forces ``\(g(0) = 0 ∨ g(0) = 1\)'' but neither
+disjunct; \(p ⊩ φ ∨ ψ\) means that the conditions forcing one of the two
+are dense above \(p\) (\xref{it-VI-12.9}{Proposition 12.9} (e)).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Book VII studies the logic of an arbitrary topos. There the internal
+logic is intuitionistic, and Diaconescu's theorem
+(\xref{ex-VI-12.15}{exercise 12.15}) says that a topos in which the
+axiom of choice holds has classical logic.
+
+Book VIII redoes Cohen's construction with sheaves on a poset of
+conditions like the one of \xref{it-VI-12.11}{Proposition 12.11}. The
+result is not a model of ZFC but a topos, in which excluded middle and
+choice hold and CH fails (\xref{sec-VIII-12}{Book VIII, section 12}).
+There the forcing relation becomes truth in a topos of sheaves, and the
+double negation of \xref{it-VI-12.9}{Proposition 12.9} (e) becomes the
+\emph{double negation topology}, the reason why the result is a Boolean
+topos. The Heyting algebras of \xref{sec-VI-11}{section 11} and the
+Kripke models of \xref{sec-VI-10}{section 10} are the two tools that
+make this translation work.
+
+\takeaway{ZFC is a first-order theory in the language \(\{∈\}\) with ten axioms
+(two of them schemas), and the axiom of choice is equivalent to ``every
+surjection has a section''. AC and CH are independent: if ZF is
+consistent, neither they nor their negations follow from the other
+axioms. Forcing builds new models by adding a generic object, and its
+forcing relation is truth at the nodes of a Kripke model on a poset of
+conditions, read through double negation.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-12.2}{12.2},
+\xref{ex-\bookid-12.8}{12.8}, \xref{ex-\bookid-12.10}{12.10},
+\xref{ex-\bookid-12.13}{12.13}, \xref{ex-\bookid-12.15}{12.15}.
+
+\exercise{12.1}{}{}{Let \(a\), \(b\), \(c\) be sets. Using Pairing, Union and
+Extensionality, show that there is exactly one set \(\{a\}\) whose only
+element is \(a\), exactly one set \(a ∪ b\) whose elements are those of
+\(a\) and those of \(b\), and exactly one set \(\{a, b, c\}\) whose
+elements are \(a\), \(b\) and \(c\).}
+\exercise{12.2}{}{}{(a) Use Separation to show that for sets \(a\) and \(b\), the sets
+\(a ∩ b\) and \(a ∖ b\) exist.
+
+(b) Show that there is no set \(V\) with \(z ∈ V\) for every set \(z\).
+(Apply Separation to \(V\) with the formula \(¬(z ∈ z)\).)}
+\exercise{12.3}{}{}{Use Foundation to show that there is no set \(x\) with \(x ∈ x\), and no
+sets \(x\), \(y\) with \(x ∈ y\) and \(y ∈ x\).}
+\exercise{12.4}{}{}{Let \((a, b) = \{\{a\}, \{a, b\}\}\). Prove that \((a, b) = (c, d)\)
+implies \(a = c\) and \(b = d\). Treat the cases \(a = b\) and \(a ≠ b\)
+separately.}
+\exercise{12.5}{}{}{Let \(T\) be a set of sentences and \(φ\) a sentence, and write \(¬φ\)
+for \(φ → ⊥\) as in \xref{sec-VI-3}{section 3}.
+
+(a) Show that \(T ∪ \{φ\} ⊢ ⊥\) if and only if \(T ⊢ ¬φ\).
+
+(b) Deduce that \(φ\) is independent of \(T\) if and only if
+\(T ∪ \{φ\}\) and \(T ∪ \{¬φ\}\) are both consistent. Which step of your
+proof uses RAA?}
+\exercise{12.6}{}{}{Prove, without the axiom of choice, by induction on \(n ≥ 1\): if
+\(A_{1}\), \(\ldots\), \(A_{n}\) are non-empty sets, there is a function
+\(c\;{:}\;\{1, \ldots, n\} → A_{1} ∪ \cdots ∪ A_{n}\) with
+\(c(i) ∈ A_{i}\) for each \(i\).}
+\exercise{12.7}{}{}{Without the axiom of choice, write down a choice function for each
+family:
+
+(a) the non-empty subsets of \(ℕ\);
+
+(b) the non-empty subsets of \(ℤ\);
+
+(c) the open intervals \((a, b)\) of \(ℝ\) with \(a < b\).}
+\exercise{12.8}{}{}{Let \((P, ≤ )\) be a forcing poset.
+
+(a) Show that if \(D\) is dense and \(D ⊆ E ⊆ P\), then \(E\) is dense.
+
+(b) Call \(D ⊆ P\) an \emph{up-set} if \(p ∈ D\) and \(p ≤ q\) imply
+\(q ∈ D\). Show that the intersection of two dense up-sets is dense.
+
+(c) In the poset \(C\) of \xref{it-VI-12.11}{Proposition 12.11}, find
+two dense sets with no element in common.}
+\exercise{12.9}{}{}{In the poset \(C\) of \xref{it-VI-12.11}{Proposition 12.11}:
+
+(a) find two incompatible conditions;
+
+(b) show that \(F_{n} =\) \{\(p ∈ C\;{:}\;p(m) = 1\) for some \(m ≥ n\)
+in \(\operatorname{dom}p\)\} is dense for each \(n\);
+
+(c) deduce that if a filter \(G\) meets every \(D_{n}\) and every
+\(F_{n}\), then \(g = ⋃G\) takes the value 1 infinitely often.}
+\exercise{12.10}{◆}{}{Let \((P, ≤ )\) be a forcing poset in which every condition has two
+incompatible extensions.
+
+(a) Show that for every filter \(G\) on \(P\), the set \(P ∖ G\) is
+dense.
+
+(b) Deduce that no filter on \(P\) meets every dense subset of \(P\),
+and that if \(P ∈ M\), a filter generic over \(M\) is not an element of
+\(M\).}
+\exercise{12.11}{◆}{}{Prove in ZF that forms (i) and (ii) of \xref{it-VI-12.3}{Theorem 12.3}
+are equivalent.}
+\exercise{12.12}{◆}{}{Prove \xref{it-VI-12.9}{Proposition 12.9} (c): \(p ⊩ ¬φ\) if and only if
+no \(q ≥ p\) has \(q ⊩ φ\). Use the truth lemma, persistence, and
+\xref{it-VI-12.10}{Lemma 12.10}.}
+\exercise{12.13}{◆}{}{(a) In the situation of \xref{it-VI-12.8}{Theorem 12.8}, prove that
+\(p ⊩ φ\) if and only if for every \(q ≥ p\) there is \(r ≥ q\) with
+\(r ⊩ φ\).
+
+(b) Show that the corresponding statement fails for Kripke models: give
+a Kripke model with a node \(k\) and an atom \(p\) such that above every
+node \(l ≥ k\) there is a node forcing \(p\), but \(k\) does not force
+\(p\). Which formula built from \(p\) does \(k\) force?}
+\exercise{12.14}{★}{}{Let \(X\) be an uncountable set, and let \(P\) be the set of finite
+partial functions from \(ℕ\) to \(X\), ordered by inclusion.
+
+(a) Show that \(D_{n} = \{p\;{:}\;n ∈ \operatorname{dom}p\}\), for
+\(n ∈ ℕ\), and \(E_{x} =\) \{\(p\;{:}\;x\) is a value of \(p\)\}, for
+\(x ∈ X\), are dense.
+
+(b) Show that no filter on \(P\) meets all of these dense sets.
+
+(c) What does this say about \xref{it-VI-12.10}{Lemma 12.10}? What
+happens to \(X\) when one forces with \(P\) over a countable transitive
+model \(M\) with \(P ∈ M\), if \(M\) believes that \(X\) is uncountable?}
+\exercise{12.15}{★}{}{(Diaconescu, 1975.) Reason intuitionistically
+(\xref{sec-VI-9}{section 9}): do not use RAA, except that you may use,
+for \(x ∈ \{0, 1\}\), that \(x = 0 ∨ x = 1\), and that \(0 ≠ 1\). Let
+\(P\) be any statement, and put \(A = \{x ∈ \{0, 1\}\;{:}\;x = 0 ∨ P\}\)
+and \(B = \{x ∈ \{0, 1\}\;{:}\;x = 1 ∨ P\}\). Suppose that \(f\) is a
+choice function for the set \(\{A, B\}\), so that \(f(A) ∈ A\) and
+\(f(B) ∈ B\). Prove \(P ∨ ¬P\).}
+
+\hinthead
+
+\hint{12.10}{Elements of a filter are pairwise compatible. For (b), use Separation
+inside \(M\).}
+\hint{12.11}{For (i) \(⇒\) (ii), make the sets disjoint by tagging: replace \(A_{i}\)
+by \(\{i\} × A_{i}\). For (ii) \(⇒\) (i), index the family by itself.}
+\hint{12.12}{For ``\(⇐\)'', take a generic \(G\) containing \(p\), and suppose
+\(M[G] ⊨ φ\); the truth lemma gives an \(r ∈ G\) forcing \(φ\), and
+\(G\) contains a common extension of \(p\) and \(r\).}
+\hint{12.13}{(a) For ``\(⇐\)'', suppose \(p\) does not force \(φ\); find a condition
+\(q ≥ p\) that forces \(¬φ\), and use
+\xref{it-VI-12.9}{Proposition 12.9} (c). (b) Two nodes are enough.}
+\hint{12.14}{A filter meeting all these sets would produce a function from \(ℕ\) onto
+\(X\).}
+\hint{12.15}{Both \(f(A)\) and \(f(B)\) are 0 or 1, so there are four cases. In three
+of them \(P\) follows. In the remaining one, \(f(A) ≠ f(B)\); what would
+\(P\) say about \(A\) and \(B\)?}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  The axiom of choice, in the form of choice functions, holds if and
+  only if every surjection has a section
+  (\xref{it-VI-12.3}{Theorem 12.3}).
+\item
+  For countably many dense subsets of a forcing poset there is a filter
+  that meets all of them, and for the poset \(C\) it gives a function
+  \(ℕ → \{0, 1\}\) different from any given function \(x\)
+  (\xref{it-VI-12.10}{Lemma 12.10} and
+  \xref{it-VI-12.11}{Proposition 12.11}).
+\item
+  Diaconescu's theorem: intuitionistically, a choice function for
+  \(\{A, B\}\) gives \(P ∨ ¬P\) (\xref{ex-VI-12.15}{exercise 12.15}).
+\end{enumerate}}

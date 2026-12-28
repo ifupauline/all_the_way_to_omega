@@ -1,0 +1,52 @@
+% Section VIII.9
+\providecommand{\figVIIcorner}{\arrow[dr, phantom, start anchor=center, end anchor=center, "{\color{gr}\vrule width 5.5pt height .55pt depth 0pt\vrule width .55pt height 6pt depth 0pt}"{pos=.27,inner sep=0pt}]}
+\tikzcdset{VIIInine/.style={ampersand replacement=\&,labels={inner sep=.8ex},column sep=3.2em,row sep=2.6em}}
+\newcommand{\figVIIInineReindex}{\drawing{\begin{tikzpicture}[x=1cm,y=.85cm]
+\foreach \x/\l in {0/x,1.3/y,2.6/z} {\draw[blob] (\x,1.5) ellipse (.42 and .8); \node[pt] at (\x,-.6) {}; \node[below] at (\x,-.7) {$\l$}; \draw[->,gr,line width=.6pt] (\x,.5) -- (\x,-.42);}
+\foreach \x in {0,1.3} {\node[hot] at (\x,1.8) {}; \node[hot] at (\x,1.2) {};} \node[hot,fill=bl] at (2.6,1.5) {};
+\foreach \x/\l in {6.2/1,8.1/2} {\draw[blob] (\x,1.5) ellipse (.42 and .8); \node[pt] at (\x,-.6) {}; \node[below] at (\x,-.7) {$\l$}; \draw[->,gr,line width=.6pt] (\x,.5) -- (\x,-.42);}
+\node[hot] at (6.2,1.8) {}; \node[hot] at (6.2,1.2) {}; \node[hot,fill=bl] at (8.1,1.5) {};
+\draw[act] (3.5,-.6) -- node[above,text=black] {$k$} (5.3,-.6); \node[left] at (-.5,-.6) {$B$}; \node[right] at (8.6,-.6) {$A$}; \draw[go] (5.3,1.5) -- node[above,text=black] {$k^{*}$} (3.5,1.5);
+\end{tikzpicture}}{\lab{Pulling back copies the fibres.} Here $k(x)=k(y)=1$ and $k(z)=2$. The arrow $k$ goes to the right, and families go to the left: over $x$ and over $y$ we see the old fibre over $1$.}}
+
+\newcommand{\figVIIInineImage}{\drawing{\begin{tikzcd}[VIIInine]
+A \arrow[rr, "f"] \arrow[dr, two heads, "e"'] \arrow[ddr, bend right=24] \& \& B \\ \& \mathrm{im}\,f \arrow[ur, tail, "m"'] \arrow[d, dashed] \& \\ \& U \arrow[uur, tail, bend right=24] \&
+\end{tikzcd}}{\lab{The image is the smallest subobject.} If $f$ also factors through a subobject $U$ of $B$, then the image lies in $U$ (dashed).}}
+
+\newcommand{\figVIIInineString}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=6em]
+\mathcal{E}/B \arrow[r, bend left=38, "\Sigma_k"] \arrow[r, bend right=38, "\Pi_k"'] \& \mathcal{E}/A \arrow[l, "k^{*}" description]
+\end{tikzcd}}{\lab{Three functors for one arrow $k:B\to A$.} Pulling back has adjoints on both sides: $\Sigma_k\dashv k^{*}\dashv\Pi_k$. On families, $\Sigma_k$ adds up the members over the same $a$, and $\Pi_k$ multiplies them.}}
+
+\newcommand{\figVIIInineBeck}{\drawing{\begin{tikzcd}[VIIInine]
+D \figVIIcorner \arrow[r, "p"] \arrow[d, "q"'] \& B \arrow[d, "f"] \\ C \arrow[r, "g"'] \& A
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[VIIInine]
+\mathrm{Sub}(B) \arrow[r, "p^{-1}"] \arrow[d, "\exists_f"'] \& \mathrm{Sub}(D) \arrow[d, "\exists_q"] \\ \mathrm{Sub}(A) \arrow[r, "g^{-1}"'] \& \mathrm{Sub}(C)
+\end{tikzcd}}{\lab{Quantify, then substitute; or the other way round.} The left square is a pullback. The right square then commutes: the results agree. The same holds with $\forall$ in place of $\exists$.}}
+
+\newcommand{\figVIIInineInjective}{\inlinedrawing{\begin{tikzcd}[VIIInine]
+S \arrow[r, "f"] \arrow[d, tail, "m"'] \& K \\ B \arrow[ur, dashed, "g"'] \&
+\end{tikzcd}}}
+
+\newcommand{\figVIIInineKernel}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,1.4} \draw[blob] (\x,1.5) ellipse (.45 and .9);
+\foreach \x/\y in {0/2,0/1.5,0/1,1.4/1.8,1.4/1.2} \node[pt] at (\x,\y) {}; \draw[line width=.8pt] (-.6,-.3) -- (2,-.3); \node[hot] at (0,-.3) {}; \node[hot] at (1.4,-.3) {};
+\draw[go] (.7,.55) -- node[right,text=black] {$f$} (.7,-.15); \node[left] at (-.6,1.5) {$C$}; \node[left] at (-.65,-.3) {$B$};
+\begin{scope}[shift={(4.6,.4)}] \draw[gr!50,line width=.5pt] (0,0) grid[step=.5] (2.5,2.5); \fill[ac!22] (0,0) rectangle (1.5,1.5) (1.5,1.5) rectangle (2.5,2.5);
+\draw[gr!50,line width=.5pt] (0,0) grid[step=.5] (2.5,2.5); \draw[ac,line width=.9pt] (0,0) rectangle (1.5,1.5) (1.5,1.5) rectangle (2.5,2.5); \node[below] at (1.25,-.05) {$C$}; \node[left] at (-.05,1.25) {$C$}; \end{scope}
+\node[right] at (7.5,1.65) {$C\times_B C$};
+\end{tikzpicture}}{\lab{A kernel pair lists what $f$ identifies.} Right: the pairs $(c,c')$ with $f(c)=f(c')$, inside the square $C\times C$. The theorem says that $B$ can be found again from these pairs: make the two members of each pair equal.}}
+
+\newcommand{\figVIIIninePushout}{\drawing{\begin{tikzcd}[VIIInine]
+S \arrow[r, "f"] \arrow[d, tail, "m"'] \& C \arrow[d, tail, "m'"] \arrow[ddr, tail, bend left, "\{\cdot\}_C"] \& \\ B \arrow[r, "f'"'] \arrow[drr, bend right=20, "g"'] \& Q \arrow[dr, dashed, "h"] \& \\ \& \& P(C)
+\end{tikzcd}}{\lab{Testing a pushout.} The pushout $Q$ is tested by an arrow $h$ into the injective object $P(C)$. Since $\{\cdot\}_C$ is monic and factors through $m'$, also $m'$ is monic.}}
+
+\newcommand{\figVIIInineExample}{\drawing{\begin{tikzpicture}[x=1cm,y=.85cm]
+\foreach \s in {0,4.2,8.9} {\draw[line width=.8pt] (\s-.55,-.5) -- (\s+2.1,-.5); \node[pt] at (\s,-.5) {}; \node[pt] at (\s+1.6,-.5) {}; \node[below] at (\s,-.6) {$a$}; \node[below] at (\s+1.6,-.6) {$b$};}
+\foreach \s in {0,8.9} {\draw[blob] (\s,1.5) ellipse (.45 and .85); \draw[blob] (\s+1.6,1.5) ellipse (.45 and .85);}
+\node[pt,label={[label distance=-1pt]left:$1$}] at (0,1.85) {}; \node[pt,label={[label distance=-1pt]left:$2$}] at (0,1.1) {}; \node[pt,label={[label distance=-1pt]left:$3$}] at (1.6,1.5) {};
+\draw[blob] (4.2,1.5) ellipse (.72 and 1.5); \draw[blob] (5.8,1.5) ellipse (.62 and 1.05); \foreach \y/\t in {2.5/{\{1,2\}},1.8/{\{1\}},1.15/{\{2\}},.5/{\varnothing}} \node[font=\small] at (4.2,\y) {$\t$}; \foreach \y/\t in {1.9/{\{3\}},1.1/{\varnothing}} \node[font=\small] at (5.8,\y) {$\t$};
+\draw[go,-] (8.9,1.85) -- (10.5,1.5); \draw[act,-] (8.9,1.1) -- (10.5,1.5); \node[pt] at (8.9,1.85) {}; \node[pt] at (8.9,1.1) {}; \node[pt] at (10.5,1.5) {};
+\node at (.8,3.5) {the family $f$}; \node at (5,3.5) {$P_B(f)$}; \node at (9.7,3.5) {the two sections};
+\end{tikzpicture}}{\lab{A family, its power object, its sections.} The power object of a family is the family of the power sets. A section chooses one point in each fibre; here there are two of them (red and blue), and they are the elements of $\Pi_B(f)$.}}
+
+\newcommand{\figVIIInineQuotient}{\drawing{\begin{tikzcd}[ampersand replacement=\&,row sep=1.1cm,column sep=1.5cm] R \arrow[r,shift left=.6ex,"p"] \arrow[r,shift right=.6ex,"q"'] \& A \arrow[r,two heads,"e"] \arrow[dr,"r"'] \& Q \arrow[d,hook,"m"] \\ \& \& P(A) \end{tikzcd}}{\lab{The quotient inside the power object.} $r$ sends an element to its class. The image of $r$ is the set of all classes, and this is $Q$.}}

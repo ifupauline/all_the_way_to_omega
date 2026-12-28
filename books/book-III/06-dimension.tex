@@ -1,0 +1,254 @@
+\gdef\seclabel{When needed}\sectionpage{6}{Dimension}{after Axler, section 2C\par\lab{You need} \xref{sec-III-4}{Sections 4} (\xref{it-III-4.8}{Theorem 4.8}) and
+\xref{sec-III-5}{5} (bases, extending and shrinking lists)\par\lab{When needed:} for dimension, before \xref{sec-III-11}{section 11}.}
+
+\head{The question}
+
+How big is a vector space? Counting its vectors does not help, since a
+space other than \(\{0\}\) has infinitely many
+(\xref{ex-III-2.13}{exercise 2.13}). What should we count instead?
+
+\head{The idea}
+
+We count the vectors of a basis. Dimension is well defined because of
+\xref{it-III-4.8}{Theorem 4.8}: a basis is both independent and
+spanning, so two bases bound each other's length.
+
+That one number then controls everything. A list of the right length
+needs only one of the two properties to be a basis
+(\xref{it-III-6.4}{Theorems 6.4} and \xref{it-III-6.6}{6.6}), which
+halves the work in practice.
+
+\figIIIsixLengths
+
+\head{The dimension of a space}
+
+\nexttarget{it-\bookid-6.1}\statement{Theorem 6.1}{Basis length does not depend on the basis}{Axler 2.34}{Any two bases of a finite-dimensional vector space have the same length.}
+
+\emph{Proof.} If \(B\) and \(B^{\prime}\) are bases, \(B\) is
+independent and \(B^{\prime}\) spans, so length\((B) ≤\)
+length\((B^{\prime})\) by \xref{it-III-4.8}{Theorem 4.8}; exchanging the
+roles gives the other inequality. ∎
+
+\nexttarget{it-\bookid-6.2}\statement{Definition 6.2}{Dimension}{Axler 2.35}{The \emph{dimension} \(\operatorname{dim}V\) of a finite-dimensional
+space \(V\) is the length of any basis of \(V\). For example (Axler
+2.36), \(\operatorname{dim}𝐅^{n} = n\),
+\(\operatorname{dim}𝒫_{m}(𝐅) = m + 1\) (basis 1, \(z\), \(\ldots\),
+\(z^{m}\)), and dim \(\{0\} = 0\).}
+
+\head{Lists and subspaces of the right size}
+
+In the next four results \(V\) is finite-dimensional with
+\(\operatorname{dim}V = n\).
+
+\nexttarget{it-\bookid-6.3}\statement{Theorem 6.3}{Dimension of a subspace}{Axler 2.37}{If \(U\) is a subspace of \(V\), then
+\(\operatorname{dim}U ≤ \operatorname{dim}V\). (A basis of \(U\) is
+independent in \(V\), so its length is at most \(n\) by
+\xref{it-III-4.8}{Theorem 4.8}.)}
+
+\nexttarget{it-\bookid-6.4}\statement{Theorem 6.4}{An independent list of the right length is a basis}{Axler 2.38}{Every independent list of length \(n\) in \(V\) is a basis of \(V\).
+(Extend it to a basis by \xref{it-III-5.5}{Theorem 5.5}; the basis has
+length \(n\), so nothing was added.)}
+
+\nexttarget{it-\bookid-6.5}\statement{Theorem 6.5}{A subspace of full dimension is everything}{Axler 2.39}{If \(U\) is a subspace of \(V\) with
+\(\operatorname{dim}U = \operatorname{dim}V\), then \(U = V\). (A basis
+of \(U\) is an independent list of length \(n\) in \(V\), so it is a
+basis of \(V\) by \xref{it-III-6.4}{Theorem 6.4}, and
+\(U = \operatorname{span}\) of it \(= V\).)}
+
+\nexttarget{it-\bookid-6.6}\statement{Theorem 6.6}{A spanning list of the right length is a basis}{Axler 2.42}{Every spanning list of length \(n\) in \(V\) is a basis of \(V\).
+(Reduce it to a basis by \xref{it-III-5.3}{Theorem 5.3}; the basis has
+length \(n\), so nothing was removed.)}
+
+\head{Example: a basis without checking that it spans}
+
+Let \(U = \{p ∈ 𝒫_{3}(ℝ)\;{:}\;p^{\prime}(5) = 0\}\). The polynomials 1,
+\((x − 5)^{2}\), \((x − 5)^{3}\) lie in \(U\), since their derivatives
+0, \(2(x − 5)\) and \(3(x − 5)^{2}\) vanish at 5. They are independent
+(different degrees, as in \xref{ex-III-4.11}{exercise 4.11}), so
+\(\operatorname{dim}U ≥ 3\) (\xref{it-III-4.8}{Theorem 4.8} in \(U\)).
+And \(U ≠ 𝒫_{3}(ℝ)\), because \(x ∉ U\), so \(\operatorname{dim}U < 4\)
+by \xref{it-III-6.3}{Theorems 6.3} and \xref{it-III-6.5}{6.5}. Hence
+\(\operatorname{dim}U = 3\), and by \xref{it-III-6.4}{Theorem 6.4} the
+list is a basis of \(U\), with no need to check spanning by hand. (This
+is Axler's example 2.41.)
+
+\head{The dimension of a sum}
+
+The formula for the dimension of a sum looks like counting the elements
+of a union of two sets, \(| A ∪ B| = | A| + | B| − | A ∩ B|\).
+
+\nexttarget{it-\bookid-6.7}\statement{Theorem 6.7}{Dimension of a sum}{Axler 2.43}{If \(U_{1}\) and \(U_{2}\) are subspaces of a finite-dimensional space,
+then
+
+\display{\dim (U_1 + U_2) = \dim U_1 + \dim U_2 - \dim (U_1 \cap U_2)}}
+
+\figIIIsixPlanes
+
+The analogy is real for two subspaces, but it breaks for three
+(\xref{ex-III-6.9}{exercise 6.9}).
+
+\head{Proof, step by step: dimension of a sum (Theorem 6.7)}
+
+All the subspaces involved are finite-dimensional
+(\xref{it-III-4.9}{Theorem 4.9}), so they have bases.
+
+\begin{steps}
+\step{Start from the intersection.}{Starting from the intersection makes the overlap visible;
+\xref{it-III-5.5}{Theorem 5.5} allows the extensions.}{Take a basis \(u_{1}\), \(\ldots\), \(u_{m}\) of \(U_{1} ∩ U_{2}\).
+Extend it to a basis \(u_{1}\), \(\ldots\), \(u_{m}\), \(v_{1}\),
+\(\ldots\), \(v_{j}\) of \(U_{1}\) and to a basis \(u_{1}\), \(\ldots\),
+\(u_{m}\), \(w_{1}\), \(\ldots\), \(w_{k}\) of \(U_{2}\).
+
+\figIIIsixBases}
+\step{The joined list spans \(U_{1} + U_{2}\).}{It contains a spanning list of \(U_{1}\) and one of \(U_{2}\), and every
+vector of \(U_{1} + U_{2}\) is a sum of a vector of each.}{The list \(u_{1}\), \(\ldots\), \(u_{m}\), \(v_{1}\), \(\ldots\),
+\(v_{j}\), \(w_{1}\), \(\ldots\), \(w_{k}\) spans \(U_{1} + U_{2}\).}
+\step{It is independent.}{Each basis is independent; the trick is to move the $w$'s to one side so
+that both sides lie in the intersection.}{Suppose \(Σa_{i}u_{i} + Σb_{i}v_{i} + Σc_{i}w_{i} = 0\). Then
+\(Σc_{i}w_{i} = {−}Σa_{i}u_{i} − Σb_{i}v_{i}\). The left side is in
+\(U_{2}\) and the right side in \(U_{1}\), so this vector is in
+\(U_{1} ∩ U_{2}\) and equals \(Σd_{i}u_{i}\) for some \(d_{i}\).
+
+Then \(Σc_{i}w_{i} − Σd_{i}u_{i} = 0\), and since the $u$'s and $w$'s
+form a basis of \(U_{2}\), all \(c_{i}\) (and \(d_{i}\)) are 0. Now
+\(Σa_{i}u_{i} + Σb_{i}v_{i} = 0\), and since the $u$'s and $v$'s form a
+basis of \(U_{1}\), all \(a_{i}\) and \(b_{i}\) are 0.}
+\step{Count.}{\(m + j = \operatorname{dim}U_{1}\), \(m + k = \operatorname{dim}U_{2}\)
+and \(m = \operatorname{dim}(U_{1} ∩ U_{2})\).}{So the list is a basis of \(U_{1} + U_{2}\), and
+\(\operatorname{dim}(U_{1} + U_{2}) = m + j + k = (m + j) + (m + k) − m\).
+∎}
+\end{steps}
+
+\head{In practice: passing a curve through given points}
+
+Given \(n + 1\) points \((x_{0}, y_{0})\), \(\ldots\),
+\((x_{n}, y_{n})\) with distinct \(x_{0}\), \(\ldots\), \(x_{n}\), is
+there a polynomial \(p\) of degree at most \(n\) with
+\(p(x_{i}) = y_{i}\) for every \(i\)? Define the \emph{Lagrange
+polynomials}
+
+\display{\ell_j(z) = \prod_{i \ne j} \frac{z - x_i}{x_j - x_i} \qquad (j = 0, \ldots, n)}
+
+Each \(ℓ_{j}\) lies in \(𝒫_{n}(𝐅)\), with \(ℓ_{j}(x_{j}) = 1\) and
+\(ℓ_{j}(x_{i}) = 0\) for \(i ≠ j\). They are independent: evaluating
+\(Σa_{j}ℓ_{j} = 0\) at \(x_{i}\) gives \(a_{i} = 0\). There are
+\(n + 1 = \operatorname{dim}𝒫_{n}(𝐅)\) of them, so they form a basis
+(\xref{it-III-6.4}{Theorem 6.4}), and spanning comes for free.
+
+The coordinates of \(p\) in this basis are its values:
+\(p = p(x_{0})ℓ_{0} + \cdots + p(x_{n})ℓ_{n}\). So exactly one
+\(p ∈ 𝒫_{n}(𝐅)\) passes through the points, namely
+\(y_{0}ℓ_{0} + \cdots + y_{n}ℓ_{n}\). For the points \((0, 1)\),
+\((1, 3)\), \((2, 7)\) it is \(z^{2} + z + 1\).
+
+Numerical software uses this to fit curves through data (for many
+points, splines or least squares are preferred, since high-degree
+interpolants oscillate), and the same algebra over finite fields is
+behind Reed--Solomon codes, used in QR codes, and Shamir's secret
+sharing.
+
+\figIIIsixLagrange
+
+\begin{mistakes}
+\mistake{Extending the formula for \(\operatorname{dim}(U_{1} + U_{2})\) to three
+subspaces by inclusion--exclusion.}{The formula holds for two subspaces only; for three it can fail
+(\xref{ex-III-6.9}{exercise 6.9}).}
+\mistake{Forgetting which scalars are used.}{Always say over which field; \(\operatorname{dim}ℂ = 1\) over \(ℂ\) but
+2 over \(ℝ\), and \(\operatorname{dim}ℂ^{n} = 2n\) over \(ℝ\).}
+\mistake{Concluding \(U = W\) from \(\operatorname{dim}U = \operatorname{dim}W\).
+Two different lines in \(ℝ^{2}\) have the same dimension.}{Equal finite dimension gives \(U = W\) only when \(U ⊆ W\)
+(\xref{it-III-6.5}{Theorem 6.5}, \xref{ex-III-6.6}{exercise 6.6}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Dimension classifies finite-dimensional spaces: two of them are
+isomorphic exactly when they have the same dimension
+(\xref{sec-III-9}{section 9}). The fundamental theorem of linear maps in
+\xref{sec-III-8}{section 8} is proved by the same ``extend a basis of
+the small space'' trick as \xref{it-III-6.7}{Theorem 6.7}, and the sum
+\(U_{1} + \cdots + U_{m}\) is direct exactly when the dimensions add up
+(\xref{ex-III-6.13}{exercises 6.13} and \xref{ex-III-6.15}{6.15};
+\xref{sec-III-10}{section 10} proves it again with linear maps).
+
+In category theory, the classification says that the category of
+finite-dimensional spaces is \emph{equivalent} to a much smaller one,
+whose objects are the spaces \(𝐅^{n}\), one for each \(n ∈ ℕ\), with all
+linear maps between them as arrows (\xref{sec-V-3}{Book V, section 3}).
+Replacing a category by such a ``skeleton'' is a standard
+simplification.
+
+\takeaway{All bases have the same length; a list of the right length is a basis as
+soon as it is independent or spanning.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-6.3}{6.3},
+\xref{ex-\bookid-6.4}{6.4}, \xref{ex-\bookid-6.9}{6.9},
+\xref{ex-\bookid-6.10}{6.10}, \xref{ex-\bookid-6.13}{6.13}.
+
+\exercise{6.1}{}{}{Find the dimension of
+\(\{(x, y, z, w) ∈ 𝐅^{4}\;{:}\;x + y + z + w = 0\}\).}
+\exercise{6.2}{◆}{cf. Axler, 2C}{Prove that the subspaces of \(ℝ^{2}\) are \(\{0\}\), \(ℝ^{2}\) and the
+lines through 0.}
+\exercise{6.3}{}{cf. Axler, 2C}{Find the dimension of \(\{p ∈ 𝒫_{4}(𝐅)\;{:}\;p(6) = 0\}\).}
+\exercise{6.4}{◆}{cf. Axler, 2C}{If \(\operatorname{dim}V = n\) and \(U\), \(W\) are subspaces with
+\(\operatorname{dim}U + \operatorname{dim}W > n\), prove that
+\(U ∩ W ≠ \{0\}\).}
+\exercise{6.5}{}{cf. Axler, 2C}{If \(U\) and \(W\) are 4-dimensional subspaces of \(ℝ^{6}\), prove that
+\(U ∩ W\) contains two independent vectors.}
+\exercise{6.6}{}{}{If \(U ⊆ W\) are subspaces with
+\(\operatorname{dim}U = \operatorname{dim}W < ∞\), prove that \(U = W\).}
+\exercise{6.7}{}{}{What is the dimension of \(ℂ^{3}\) as a real vector space?}
+\exercise{6.8}{}{}{Find the dimension of
+\(\operatorname{span}((1, 2, 3), (2, 3, 4), (3, 4, 5))\).}
+\exercise{6.9}{◆}{cf. Axler, 2C}{Find three subspaces \(U_{1}\), \(U_{2}\), \(U_{3}\) of \(ℝ^{2}\) for
+which the inclusion--exclusion formula fails:
+\(\operatorname{dim}(U_{1} + U_{2} + U_{3}) ≠ \operatorname{dim}U_{1} + \operatorname{dim}U_{2} + \operatorname{dim}U_{3} − \operatorname{dim}(U_{1} ∩ U_{2}) − \operatorname{dim}(U_{1} ∩ U_{3}) − \operatorname{dim}(U_{2} ∩ U_{3}) + \operatorname{dim}(U_{1} ∩ U_{2} ∩ U_{3})\).}
+\exercise{6.10}{◆}{}{If \(\operatorname{dim}V = n\), \(U\) is a subspace of dimension
+\(n − 1\) and \(v ∉ U\), prove that \(V = U ⊕ \operatorname{span}(v)\).}
+\exercise{6.11}{}{}{Find the dimension of \(\{(x, y, z) ∈ ℂ^{3}\;{:}\;x + 2y + iz = 0\}\) as
+a complex vector space.}
+\exercise{6.12}{}{}{If \(v_{1}\), \(\ldots\), \(v_{m}\) spans \(V\) and
+\(\operatorname{dim}V = n\), prove that \(m ≥ n\).}
+\exercise{6.13}{◆}{}{If \(V = U_{1} ⊕ \cdots ⊕ U_{m}\) is finite-dimensional, prove that
+\(\operatorname{dim}V = \operatorname{dim}U_{1} + \cdots + \operatorname{dim}U_{m}\).}
+\exercise{6.14}{◆}{}{Find a basis of \(𝒫_{m}(𝐅)\) in which every polynomial has degree
+exactly \(m\).}
+\exercise{6.15}{★}{}{Prove the converse of \xref{ex-III-6.13}{exercise 6.13}: if \(U_{1}\),
+\(\ldots\), \(U_{m}\) are subspaces of a finite-dimensional space and
+\(\operatorname{dim}(U_{1} + \cdots + U_{m}) = \operatorname{dim}U_{1} + \cdots + \operatorname{dim}U_{m}\),
+then the sum \(U_{1} + \cdots + U_{m}\) is direct.}
+
+\hinthead
+
+\hint{6.2}{The possible dimensions are 0, 1 and 2.}
+\hint{6.4}{Use the formula for \(\operatorname{dim}(U + W)\) and
+\(\operatorname{dim}(U + W) ≤ n\).}
+\hint{6.9}{Try three different lines.}
+\hint{6.10}{Compute \(\operatorname{dim}(U + \operatorname{span}(v))\).}
+\hint{6.13}{Join bases of the \(U_{k}\) into one list.}
+\hint{6.14}{Start from 1, \(z\), \(\ldots\), \(z^{m}\) and change the vectors of low
+degree without changing the span.}
+\hint{6.15}{Join bases of the \(U_{k}\) into one list and compare its length with
+the dimension of the sum.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  The linear dependence lemma (\xref{it-III-4.7}{Lemma 4.7}).
+\item
+  An independent list is never longer than a spanning list
+  (\xref{it-III-4.8}{Theorem 4.8}).
+\item
+  Every spanning list contains a basis (\xref{it-III-5.3}{Theorem 5.3}),
+  and every subspace of a finite-dimensional space has a complement
+  (\xref{it-III-5.6}{Theorem 5.6}).
+\item
+  Any two bases have the same length (\xref{it-III-6.1}{Theorem 6.1}).
+\item
+  The formula for \(\operatorname{dim}(U_{1} + U_{2})\)
+  (\xref{it-III-6.7}{Theorem 6.7}).
+\end{enumerate}}

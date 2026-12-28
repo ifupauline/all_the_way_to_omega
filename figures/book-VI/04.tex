@@ -1,0 +1,38 @@
+% Section VI.4
+\tikzset{VIbox/.style={draw=gr!60,fill=bg,line width=.6pt,rounded corners=4pt,inner sep=5pt,align=center}, VInote/.style={font=\small,text=gr}, VIyes/.style={ac,line width=1.3pt}, VImaybe/.style={gr,line width=.6pt}, VIdead/.style={gr!70,line width=.6pt,dotted}}
+\newcommand{\figVIfourBridge}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.9 and 1.15); \draw[blob] (8.4,0) ellipse (1.9 and 1.15);
+\node[above] at (0,1.2) {proof}; \node[above] at (8.4,1.2) {truth};
+\node at (0,.2) {$\Gamma \vdash \varphi$}; \node[VInote] at (0,-.4) {some derivation}; \node at (8.4,.2) {$\Gamma \vDash \varphi$}; \node[VInote] at (8.4,-.4) {every valuation};
+\draw[act] (1.95,.3) to[bend left=12] node[above,text=black] {soundness (Theorem 4.1)} (6.45,.3);
+\draw[go] (6.45,-.3) to[bend left=12] node[below,text=black] {completeness (Theorem 4.9)} (1.95,-.3);
+\end{tikzpicture}}{\lab{Two banks, one bridge.} On the left there are only trees of formulas, on the right only truth values. The upper arrow says that no derivation leads to an untruth; the lower one, that no consequence is left without a derivation.}}
+
+\newcommand{\figVIfourChain}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\h/\l in {0/.8/{\Gamma_0},2/.8/{\Gamma_1},4/1.2/{\Gamma_2},6/1.6/{\Gamma_3},8/1.6/{\Gamma_4}} {\draw[blob] (\x,0) rectangle +(1.05,\h); \fill[ac!18] (\x+.02,.02) rectangle +(1.01,.76); \node[below] at (\x+.52,0) {$\l$};}
+\draw[gr!60,line width=.5pt] (4,.8) -- (5.05,.8) (6,.8) -- (7.05,.8) (6,1.2) -- (7.05,1.2) (8,.8) -- (9.05,.8) (8,1.2) -- (9.05,1.2);
+\foreach \x in {0,2,4,6,8} \node[font=\small] at (\x+.52,.4) {$\Gamma$};
+\node[font=\small] at (4.52,1) {$\varphi_1$}; \foreach \x in {6,8} {\node[font=\small] at (\x+.52,1) {$\varphi_1$}; \node[font=\small] at (\x+.52,1.4) {$\varphi_2$};}
+\draw[act] (1.15,.4) -- node[above,text=black,font=\small] {$\varphi_0$?} node[below,text=black,font=\small] {no} (1.9,.4);
+\draw[go] (3.15,.4) -- node[above,text=black,font=\small] {$\varphi_1$?} node[below,text=black,font=\small] {yes} (3.9,.4);
+\draw[go] (5.15,.4) -- node[above,text=black,font=\small] {$\varphi_2$?} node[below,text=black,font=\small] {yes} (5.9,.4);
+\draw[act] (7.15,.4) -- node[above,text=black,font=\small] {$\varphi_3$?} node[below,text=black,font=\small] {no} (7.9,.4);
+\node at (9.65,.4) {$\cdots$}; \draw[ac,dashed,line width=.8pt] (10.2,0) rectangle +(1.05,2.3); \fill[ac!18] (10.22,.02) rectangle +(1.01,.76); \node[font=\small] at (10.72,.4) {$\Gamma$}; \node[below] at (10.72,0) {$\Gamma^+$}; \node at (10.72,1.5) {$\vdots$};
+\end{tikzpicture}}{\lab{Every formula gets its turn.} At stage $n$ we ask: can $\varphi_n$ be added without losing consistency? If yes, it goes in for good; if not, it stays out for good. The dashed column is the union of all the others. (The answers shown are only an example.)}}
+
+\newcommand{\figVIfourPlan}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[VIbox] (a) at (0,2.1) {$\Gamma \nvdash \varphi$}; \node[VIbox] (b) at (4.1,2.1) {$\Gamma \cup \{\neg\varphi\}$\\consistent}; \node[VIbox] (c) at (9.3,2.1) {$\Gamma^+$ maximally\\consistent};
+\node[VIbox] (d) at (9.3,0) {a valuation $v$}; \node[VIbox] (e) at (4.1,0) {$v$ makes $\Gamma \cup \{\neg\varphi\}$ true}; \node[VIbox] (f) at (0,0) {$\Gamma \nvDash \varphi$};
+\draw[go] (a) -- node[above,text=black,font=\small] {RAA} (b); \draw[go] (b) -- node[above,text=black,font=\small] {extend} node[below,text=gr,font=\small] {Lemma 4.6} (c);
+\draw[go] (c) -- node[right,text=black,font=\small,align=left] {read off\\the atoms} (d); \draw[go] (d) -- node[above,text=black,font=\small] {truth} node[below,text=black,font=\small] {lemma} (e); \draw[go] (e) -- (f);
+\end{tikzpicture}}{\lab{The plan of the proof.} The upper row speaks only of derivations, the lower row only of truth. The passage from one to the other is on the right, where a set of formulas is turned into a valuation.}}
+
+\newcommand{\figVIfourBranches}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (r) at (4,3.6) {$\Gamma$}; \coordinate (a) at (1.6,2.6); \coordinate (b) at (6.4,2.6);
+\draw[VIdead] (r) -- node[above left=-2pt,text=black,font=\small] {$p_0$} (a); \draw[VIyes] (r) -- node[above right=-2pt,text=black,font=\small] {$\neg p_0$} (b);
+\coordinate (c) at (4.4,1.5); \coordinate (d) at (8.6,1.5); \draw[VIyes] (b) -- node[above left=-2pt,text=black,font=\small] {$p_1$} (c); \draw[VImaybe] (b) -- node[above right=-2pt,text=black,font=\small] {$\neg p_1$} (d);
+\coordinate (e) at (3.5,.3); \coordinate (f) at (5.3,.3); \coordinate (g) at (7.7,.3); \coordinate (h) at (9.5,.3);
+\draw[VIyes] (c) -- node[left,text=black,font=\small] {$p_2$} (e); \draw[VIdead] (c) -- node[right,text=black,font=\small] {$\neg p_2$} (f); \draw[VImaybe] (d) -- node[left,text=black,font=\small] {$p_2$} (g); \draw[VImaybe] (d) -- node[right,text=black,font=\small] {$\neg p_2$} (h);
+\foreach \n in {a,f} \node[font=\large,text=gr,below=-3pt] at (\n) {$\times$}; \node[hot] at (e) {}; \node[pt] at (g) {}; \node[pt] at (h) {}; \node[pt] at (b) {}; \node[pt] at (c) {}; \node[pt] at (d) {};
+\node[VInote,below] at (3.5,.15) {$0,1,1$}; \node[VInote,below] at (7.7,.15) {$0,0,1$}; \node[VInote,below] at (9.5,.15) {$0,0,0$}; \node[VInote,left] at (2.7,0) {values of $p_0,p_1,p_2$:};
+\end{tikzpicture}}{\lab{Many maximal extensions.} At each level one symbol is decided. A dotted branch ending in $\times$ is inconsistent with $\Gamma$. If the list begins with $p_0, p_1, p_2$, Lindenbaum’s construction takes each symbol when it can, and so follows the thick path.}}

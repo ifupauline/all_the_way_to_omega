@@ -1,0 +1,381 @@
+\gdef\seclabel{Core}\sectionpage{3}{Toposes and first examples}{after Goldblatt, §4.3--4.4\par\lab{You need} \xref{sec-VII-1}{Sections 1} (exponentials, the category of functions,
+strict initial objects) and \xref{sec-VII-2}{2} (the subobject
+classifier); \xref{sec-V-16}{Book V, section 16} (limits in functor
+categories)}
+
+\head{The question}
+
+Which conditions make a category behave like \(\mathbf{Set}\), and how
+different from \(\mathbf{Set}\) can a category still be when it
+satisfies all of them?
+
+\head{The idea}
+
+A topos is a category with all the basic constructions of set theory:
+products, intersections and inverse images (finite limits), disjoint
+unions and quotients (finite colimits), function sets (exponentials) and
+characteristic functions \((Ω)\). Goldblatt calls its objects
+``generalised sets''. The first examples show how different these can be
+from sets.
+
+\begin{itemize}
+\tightlist
+\item
+  In \(\mathbf{Set}^{2}\) an object is a pair of sets, and every
+  statement has two independent truth values, one per component; that
+  gives four truth values.
+\item
+  In \(\mathbf{Set}^{→}\) an object \(f\;{:}\;A → B\) is a set observed
+  at two stages, now (A) and later (B), as in the Example of
+  \xref{sec-VII-1}{section 1}. This gives three truth values.
+\end{itemize}
+
+\figVIIthreeTruths
+
+The definition does not ask for \(Ω\) to be two-valued, and it does not
+ask for elements to determine arrows. Those are extra properties,
+studied in \xref{sec-VII-8}{section 8}, which \(\mathbf{Set}\) has and
+most toposes lack.
+
+\Needspace{20\baselineskip}
+
+\head{What a topos is}
+
+\nexttarget{it-\bookid-3.1}\statement{Definition 3.1}{Topos}{Goldblatt, §4.3}{An \emph{elementary topos} (Lawvere and Tierney, 1969) is a category
+\(ℰ\) that
+
+(1) is finitely complete (equivalently: has a terminal object and
+pullbacks, \xref{sec-VII-1}{section 1}),
+
+(2) is finitely cocomplete (equivalently: has an initial object and
+pushouts, by duality),
+
+(3) has exponentiation (\xref{it-VII-1.2}{Definition 1.2}),
+
+(4) has a subobject classifier (\xref{it-VII-2.4}{Definition 2.4}).}
+
+Conditions (1) and (3) say that \(ℰ\) is cartesian closed. Mikkelsen
+showed that (2) follows from (1), (3) and (4) (Goldblatt, §4.3), so
+\emph{a topos is a cartesian closed category with a subobject
+classifier}. We do not prove Mikkelsen's theorem; a proof is in Mac Lane
+and Moerdijk, chapter IV. In this Part every example is checked directly
+against all four conditions.
+
+\head{Truth values}
+
+\nexttarget{it-\bookid-3.2}\statement{Definition 3.2}{Truth value}{cf. Goldblatt, §4.4--4.5}{In a topos, a \emph{truth value} is an element \(1 → Ω\) of \(Ω\). By
+\xref{it-VII-2.7}{Theorem 2.7}, \(f ↦ χ_{f}\) is a bijection from
+\(\operatorname{Sub}(1)\) to the truth values. A topos is
+\emph{degenerate} if all its objects are isomorphic
+(\xref{it-VII-1.7}{Theorem 1.7}).}
+
+So a topos has as many truth values as its terminal object has
+subobjects. Two of them always exist: \({\operatorname{true}} = χ\) of
+\(1_{1}\) (\xref{ex-VII-2.6}{exercise 2.6}), and the character of the
+monic \(0 → 1\) (\xref{it-VII-1.7}{Theorem 1.7} (d)), which
+\xref{sec-VII-8}{section 8} calls false. They differ unless the topos is
+degenerate (\xref{it-VII-3.7}{Theorem 3.7}).
+
+\head{Sets, finite sets, pairs of sets}
+
+\nexttarget{it-\bookid-3.3}\statement{Proposition 3.3}{Toposes of sets}{Goldblatt, §4.4, Examples 1--3}{\(\mathbf{Set}\), \(\mathbf{Finset}\) and \(\mathbf{Finord}\) are
+toposes, with \(Ω = 2 = \{0, 1\}\) and true the element 1.}
+
+\emph{Proof for} \(\mathbf{Set}\). Limits and colimits:
+\xref{it-V-12.5}{Book V, Propositions 12.5} and \xref{it-V-13.7}{13.7}.
+Exponentials: \(B^{A}\), the set of functions \(A → B\), with
+\(\operatorname{ev}(f, a) = f(a)\) and \(\hat{g}(c) = g(c, {−})\)
+(\xref{it-V-4.4}{Book V, Proposition 4.4}). Subobject classifier:
+\xref{it-VII-2.6}{Proposition 2.6}. \(\mathbf{Finset}\) and
+\(\mathbf{Finord}\) are \xref{ex-VII-3.1}{exercises 3.1} and
+\xref{ex-VII-3.10}{3.10}. ∎
+
+\nexttarget{it-\bookid-3.4}\statement{Proposition 3.4}{Pairs of sets}{Goldblatt, §4.4, Example 4}{\(\mathbf{Set}^{2}\) is a topos. Limits, colimits and exponentials are
+computed in each component (\xref{sec-VII-1}{section 1}), and
+\(Ω = (2, 2)\) with \({\operatorname{true}} = (1, 1)\) (Example of
+\xref{sec-VII-2}{section 2}). More generally, if \(ℰ_{1}\) and \(ℰ_{2}\)
+are toposes, so is \(ℰ_{1} × ℰ_{2}\)
+(\xref{ex-VII-3.11}{exercise 3.11}).}
+
+\head{The category of functions: what is a subobject?}
+
+\nexttarget{it-\bookid-3.5}\statement{Lemma 3.5}{Subobjects in the category of functions}{}{Let \(g\;{:}\;C → D\) be an object of \(\mathbf{Set}^{→}\). Every
+subobject of \(g\) is \(≃\) to a unique pair \((A, B)\) of subsets
+\(A ⊆ C\), \(B ⊆ D\) with \(g(A) ⊆ B\), namely to the arrow (inclusion,
+inclusion) from the restriction \(A → B\) of \(g\) to \(g\). The order
+on \(\operatorname{Sub}(g)\) is \((A, B) ⊆ (A^{\prime}, B^{\prime})\) if
+and only if \(A ⊆ A^{\prime}\) and \(B ⊆ B^{\prime}\).}
+
+\emph{Proof.} By \xref{ex-VII-1.12}{exercise 1.12}, an arrow \((h, k)\)
+from \(f\;{:}\;A_{0} → B_{0}\) to \(g\) is monic exactly when \(h\) and
+\(k\) are injective. Put \(A = h(A_{0})\) and \(B = k(B_{0})\). Then
+\(g(A) = g(h(A_{0})) = k(f(A_{0})) ⊆ B\), and \((h, k)\) factors through
+\((A, B)\) by the bijections \(A_{0} → A\) and \(B_{0} → B\); this
+factorisation is an arrow of \(\mathbf{Set}^{→}\) and has an inverse
+there, so \((h, k) ≃ (A, B)\).
+
+A factorisation of \((A, B)\) through \((A^{\prime}, B^{\prime})\) is a
+pair of functions over the inclusions, which exists exactly when
+\(A ⊆ A^{\prime}\) and \(B ⊆ B^{\prime}\). Hence different pairs are not
+\(≃\). ∎
+
+\head{The category of functions: three answers}
+
+A point \(x\) of \(C\) stands in one of three relations to a subobject
+\((A, B)\) of \(g\):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  it is in \(A\) now (value 1),
+\item
+  it is not in \(A\) now but its later image \(g(x)\) is in \(B\) (value
+  \(\tfrac12\): ``not yet, but later''),
+\item
+  or it is never in (value 0).
+\end{itemize}
+
+\figVIIthreeRelations
+
+\nexttarget{it-\bookid-3.6}\statement{Theorem 3.6}{The topos of functions}{Goldblatt, §4.4, Example 5}{\(\mathbf{Set}^{→}\) is a topos. Its terminal object 1 is the identity
+of \(\{0\}\), and its initial object is \(∅ → ∅\). Limits and colimits
+are computed in each component, and exponentials are described in
+\xref{ex-VII-1.15}{exercise 1.15}. Its subobject classifier is the
+function
+
+\display{t : \{0, \tfrac12, 1\} \to \{0, 1\} \qquad t(0) = 0, \quad t(\tfrac12) = t(1) = 1}
+
+with \({\operatorname{true}} = (1, 1)\;{:}\;1 → t\), the pair of
+functions picking \(1 ∈ \{0, \tfrac12, 1\}\) and \(1 ∈ \{0, 1\}\). The
+character of a subobject \((A, B)\) of \(g\;{:}\;C → D\) is
+\((φ, χ_{B})\), where \(χ_{B}\) is the characteristic function of
+\(B ⊆ D\) and
+
+\display{\varphi(x) = \begin{cases} 1 & \text{if } x \in A \\ \tfrac12 & \text{if } x \notin A \text{ but } g(x) \in B \\ 0 & \text{if } g(x) \notin B \end{cases}}}
+
+\figVIIthreeOmega
+
+For points of \(D\), which exist only later, two values suffice, and
+\(t\) sends each value of a present point to the value of its later
+image.
+
+\emph{Proof of the first claims.} \(\mathbf{Set}^{→}\) is the category
+of functors \(\mathbf{2} → \mathbf{Set}\), so limits and colimits exist
+and are computed componentwise (\xref{it-V-16.3}{Book V, Theorem 16.3});
+\xref{ex-VII-1.15}{exercise 1.15} gives exponentials. The walkthrough
+proves the claim about \(Ω\). ∎
+
+\head{Proof, step by step: the subobject classifier of the category of functions (Theorem 3.6)}
+
+Let \((A, B)\) be a subobject of \(g\;{:}\;C → D\)
+(\xref{it-VII-3.5}{Lemma 3.5}), and let \(φ\) and \(χ_{B}\) be as in
+\xref{it-VII-3.6}{Theorem 3.6}.
+
+\begin{steps}
+\step{\((φ, χ_{B})\) is an arrow from \(g\) to \(t\).}{\(t\) forgets the difference between ``now'' and ``later'', which is
+what the second stage sees.}{That is, \(t ∘ φ = χ_{B} ∘ g\):
+
+\figVIIthreeSquare
+
+Both sides take the value 1 at \(x\) exactly when \(g(x) ∈ B\): if
+\(x ∈ A\), then \(g(x) ∈ g(A) ⊆ B\) and \(φ(x) = 1\); if \(x ∉ A\) and
+\(g(x) ∈ B\), \(φ(x) = \tfrac12\); otherwise both sides are 0.}
+\step{The square commutes and is a pullback.}{\(φ(x) = 1\) exactly when \(x ∈ A\), and \(χ_{B}(y) = 1\) exactly when
+\(y ∈ B\).}{Pullbacks in \(\mathbf{Set}^{→}\) are computed componentwise, so the
+pullback of \({\operatorname{true}} = (1, 1)\) along \((φ, χ_{B})\) is
+the pair \((φ^{-1}(1), χ_{B}^{-1}(1))\) with the restriction of \(g\),
+that is \((A, B)\).}
+\step{Uniqueness, second component.}{The second component of the pullback is computed in \(\mathbf{Set}\),
+where \(B\) has only one character (\xref{it-VII-2.6}{Proposition 2.6}).}{Let \((ψ, θ)\) be any arrow from \(g\) to \(t\) along which true pulls
+back to \((A, B)\). Its second component \(θ\;{:}\;D → \{0, 1\}\) pulls
+back 1 to \(B\), so \(θ = χ_{B}\).}
+\step{Uniqueness, first component.}{The fibre of \(t\) over 1 has two points and the fibre over 0 has one;
+this is exactly the room needed for three kinds of present points.}{The first component \(ψ\) pulls back 1 to \(A\), so \(ψ(x) = 1\) exactly
+when \(x ∈ A\). For \(x ∉ A\), the arrow condition
+\(t(ψ(x)) = θ(g(x)) = χ_{B}(g(x))\) decides: if \(g(x) ∈ B\), then
+\(ψ(x)\) is a value other than 1 over 1, which is \(\tfrac12\); if
+\(g(x) ∉ B\), then \(ψ(x)\) lies over 0, and the only such value is 0.
+So \(ψ = φ\). ∎}
+\end{steps}
+
+\head{Degenerate toposes}
+
+\nexttarget{it-\bookid-3.7}\statement{Theorem 3.7}{Degenerate toposes}{}{For a topos \(ℰ\) the following are equivalent:
+
+\nopagebreak
+
+(a) \(ℰ\) is degenerate;
+
+(b) \(0 ≅ 1\);
+
+(c) \(Ω ≅ 1\);
+
+(d) \(ℰ\) has exactly one truth value.}
+
+\emph{Proof.} (a) $\Rightarrow$ (c): all objects are isomorphic, in
+particular \(Ω\) and 1.
+
+(c) $\Rightarrow$ (d): the truth values are the arrows \(1 → Ω\), and
+there is exactly one arrow \(1 → 1\).
+
+(d) $\Rightarrow$ (b): by \xref{it-VII-2.7}{Theorem 2.7},
+\(\operatorname{Sub}(1)\) has exactly one element. The arrow \(0 → 1\)
+is monic (\xref{it-VII-1.7}{Theorem 1.7} (d)), and so is \(1_{1}\), so
+they are the same subobject: \(0 → 1 = 1_{1} ∘ h\) for an iso \(h\), and
+\(0 ≅ 1\).
+
+(b) $\Rightarrow$ (a): \xref{it-VII-1.7}{Theorem 1.7} (c). ∎
+
+So a non-degenerate topos has at least two truth values, true and the
+character of \(0 → 1\).
+
+\head{Example: counting truth values}
+
+By \xref{it-VII-3.2}{Definition 3.2} we count subobjects of 1, or arrows
+\(1 → Ω\).
+
+\begin{itemize}
+\tightlist
+\item
+  \(\mathbf{Set}\): \(1 = \{0\}\) has two subsets, so there are 2 truth
+  values, 1 and 0.
+\item
+  \(\mathbf{Set}^{2}\): \(1 =\) (\(\{0\}\), \(\{0\}\)) has four
+  subobjects, so there are 4 truth values (\xref{sec-VII-2}{section 2}).
+\item
+  \(\mathbf{Set}^{→}\): by \xref{it-VII-3.5}{Lemma 3.5}, a subobject of
+  1 (the identity of \(\{0\}\)) is a pair \((A, B)\) of subsets of
+  \(\{0\}\) with \(A ⊆ B\). There are three: \((∅, ∅)\), \((∅, \{0\})\)
+  and (\(\{0\}\), \(\{0\}\)).
+\end{itemize}
+
+In \(\mathbf{Set}^{→}\) their characters are the arrows \(1 → t\)
+picking \((0, 0)\), \((\tfrac12, 1)\) and \((1, 1)\): an arrow \(1 → t\)
+is a pair \((x, y)\) with \(x ∈ \{0, \tfrac12, 1\}\), \(y ∈ \{0, 1\}\)
+and \(t(x) = y\), and there are exactly three such pairs. So there are 3
+truth values: ``false at both stages'', ``false now but true later'',
+``true at both stages''.
+
+\figVIIthreeSubobjects
+
+The middle truth value is new. It has no complement in
+\(\operatorname{Sub}(1)\) (\xref{ex-VII-3.13}{exercise 3.13}): no
+subobject of 1 is disjoint from \((∅, \{0\})\) and covers 1 together
+with it. This is the first sign that the logic of a topos need not be
+classical.
+
+\begin{mistakes}
+\mistake{Thinking that the \(Ω\) of \(\mathbf{Set}^{→}\) is a two-element set.}{\(Ω\) is an object of \(\mathbf{Set}^{→}\), the function \(t\), and its
+domain has three elements.}
+\mistake{Identifying the number of truth values with the size of \(Ω\).}{They agree in \(\mathbf{Set}\) (two) and in \(\mathbf{Set}^{→}\) (three,
+the points of the domain of \(t\)), but in \(M_{2}\)-\(\mathbf{Set}\)
+(\xref{sec-VII-5}{section 5}) \(Ω\) has three points and there are two
+truth values.}
+\mistake{Taking any pair of subsets \((A ⊆ C, B ⊆ D)\) as a subobject of
+\(g\;{:}\;C → D\) in \(\mathbf{Set}^{→}\).}{The pair must satisfy \(g(A) ⊆ B\) (\xref{it-VII-3.5}{Lemma 3.5}); for
+\(g\) the identity of \(\{0\}\), \((\{0\}, ∅)\) is not a subobject.}
+\mistake{Proving that a category is not a topos by showing it lacks a property of
+\(\mathbf{Set}\) that is not in the definition, such as two truth
+values.}{Check the four conditions of \xref{it-VII-3.1}{Definition 3.1}; a
+missing initial object, terminal object, exponential or classifier is a
+valid reason.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VII-4}{Section 4} adds two more toposes, bundles over a set
+and sheaves over a space, and \xref{sec-VII-5}{section 5} the toposes of
+monoid actions; in \(M_{2}\)-\(\mathbf{Set}\), \(Ω\) has three points
+but there are only two truth values. \xref{sec-VII-7}{Section 7} proves
+the first structural facts that hold in every topos, such as ``monic and
+epic implies iso''. \xref{sec-VII-8}{Section 8} separates
+\emph{bivalent} toposes (two truth values) from \emph{classical} ones.
+
+\(\mathbf{Set}^{→}\) is the category of functors from the two-element
+chain to \(\mathbf{Set}\) (\xref{sec-VII-14}{section 14}), its \(Ω\) is
+computed by the Yoneda lemma, and its logic is the logic of the Kripke
+models with two nodes \(k_{0} < k_{1}\) (\xref{sec-VII-13}{section 13};
+\xref{sec-VI-10}{Book VI, section 10}, where Model A is one of them).
+\xref{ex-VII-3.15}{Exercise 3.15} previews the ``time till truth''
+classifier of \xref{sec-VII-15}{section 15}.
+
+\takeaway{A topos is a cartesian closed category with a subobject classifier
+(finite colimits then come for free). \(\mathbf{Set}\),
+\(\mathbf{Set}^{2}\) and \(\mathbf{Set}^{→}\) are toposes with 2, 4 and
+3 truth values; in \(\mathbf{Set}^{→}\) the third value means ``not yet
+true, but true later''.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-3.3}{3.3},
+\xref{ex-\bookid-3.5}{3.5}, \xref{ex-\bookid-3.12}{3.12},
+\xref{ex-\bookid-3.14}{3.14}, \xref{ex-\bookid-3.15}{3.15}.
+
+\exercise{3.1}{}{cf. Goldblatt, §4.4}{Show that \(\mathbf{Finset}\) is a topos, with the same \(Ω\) and true
+as \(\mathbf{Set}\).}
+\exercise{3.2}{}{}{In \(\mathbf{Set}^{2}\), how many arrows \(Ω → Ω\) are there? How many
+of them are isomorphisms?}
+\exercise{3.3}{}{}{In \(\mathbf{Set}^{→}\), let \(g\;{:}\;\{1, 2, 3\} → \{a, b\}\) with
+\(g(1) = g(2) = a\) and \(g(3) = b\). Check that \((\{1\}, \{a\})\) is a
+subobject of \(g\), and compute its character.}
+\exercise{3.4}{}{}{List the three subobjects of the terminal object of
+\(\mathbf{Set}^{→}\), with their characters, and draw
+\(\operatorname{Sub}(1)\) as an ordered set.}
+\exercise{3.5}{}{}{In \(\mathbf{Set}^{→}\), let \(e\) be the identity of \(\{0, 1\}\). Show
+that \(\operatorname{Sub}(e)\) has 9 elements, and check that there are
+exactly 9 arrows from \(e\) to \(t\).}
+\exercise{3.6}{}{}{Show that there are exactly 15 arrows from \(t\) to \(t\) in
+\(\mathbf{Set}^{→}\).}
+\exercise{3.7}{}{}{Show that the category of sets and injective functions is not a topos.}
+\exercise{3.8}{}{}{Show that the category \(\mathbf{1}\) (one object, one arrow) is a
+topos, and that it is degenerate.}
+\exercise{3.9}{}{}{Let \(D\) be a non-empty set. Show that the poset \(𝒫(D)\) is cartesian
+closed but not a topos.}
+\exercise{3.10}{◆}{cf. Goldblatt, §4.4, Example 3}{Show that \(\mathbf{Finord}\) is a topos.}
+\exercise{3.11}{◆}{}{If \(ℰ_{1}\) and \(ℰ_{2}\) are toposes, show that \(ℰ_{1} × ℰ_{2}\) is a
+topos, and describe its subobject classifier.}
+\exercise{3.12}{◆}{}{Show that the category of non-empty sets and all functions between them
+is not a topos.}
+\exercise{3.13}{◆}{}{In \(\mathbf{Set}^{→}\), show that the middle subobject \((∅, \{0\})\)
+of 1 has no complement in \(\operatorname{Sub}(1)\): there is no
+subobject \(x\) with \(m ∧ x\) the least element and \(m ∨ x\) the
+greatest element, where \(m = (∅, \{0\})\) and \(∧\), \(∨\) are meet and
+join in \(\operatorname{Sub}(1)\).}
+\exercise{3.14}{◆}{}{Let \(a\) be an object of a topos. Show that \(\operatorname{Sub}(a)\)
+has a least element, represented by \(0 → a\), and a greatest element,
+represented by \(1_{a}\), and that these two are equal if and only if
+\(a ≅ 0\).}
+\exercise{3.15}{★}{}{Let \(\mathbf{3} = \{0 < 1 < 2\}\). An object of the category of
+functors \(\mathbf{3} → \mathbf{Set}\) is a pair of functions
+\(A_{0} → A_{1} → A_{2}\) (call them \(f\) and \(g\)), and an arrow is a
+triple of functions making both squares commute. You may use that limits
+are computed at each stage and that a subobject of
+\((A_{0}, A_{1}, A_{2})\) is, up to \(≃\), a triple of subsets
+\(B_{i} ⊆ A_{i}\) with \(f(B_{0}) ⊆ B_{1}\) and \(g(B_{1}) ⊆ B_{2}\).
+Let \(Ω\) be
+\(Ω_{0} = \{0, 1, 2, ∞\} → Ω_{1} = \{1, 2, ∞\} → Ω_{2} = \{2, ∞\}\),
+with maps \(n ↦ \operatorname{max}(n, 1)\) and
+\(n ↦ \operatorname{max}(n, 2)\) (where \(∞\) is larger than every
+number), and let true pick 0, 1 and 2. Show that (\(Ω\), true) is a
+subobject classifier, the character of \((B_{0}, B_{1}, B_{2})\) sending
+a point of \(A_{i}\) to the first stage \(j ≥ i\) at which its image
+lies in \(B_{j}\) (or \(∞\) if there is none). How many truth values are
+there?}
+
+\hinthead
+
+\hint{3.10}{Every finite set is isomorphic to a finite ordinal, and universal
+properties are not changed by replacing an object with an isomorphic
+one.}
+\hint{3.11}{Everything, including monics and pullbacks, is computed componentwise.}
+\hint{3.12}{Does this category have an initial object?}
+\hint{3.13}{\(\operatorname{Sub}(1)\) is a chain of three elements, so meets and
+joins are minimum and maximum.}
+\hint{3.14}{For the least element use \xref{it-VII-1.7}{Theorem 1.7} (d) and the
+uniqueness of arrows out of 0. For the last part use
+\xref{it-VII-2.7}{Theorem 2.7} (a) or \xref{it-VII-2.2}{Lemma 2.2}.}
+\hint{3.15}{Follow the walkthrough of \xref{it-VII-3.6}{Theorem 3.6}, one stage at a
+time; for uniqueness, the arrow condition says that a value at stage
+\(i\), carried to stage \(i + 1\), is the value of the image.}

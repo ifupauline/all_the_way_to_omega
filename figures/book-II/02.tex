@@ -1,0 +1,31 @@
+% Section II.2
+\newcommand{\figIItwoUndo}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\IIflag{0,0}{}{start}\IIflag{4.2,0}{rotate=90}{after $r$}
+\draw[act] (.8,.25) to[bend left=18] node[above,font=\small,text=black] {quarter turn $r$} (3.4,.25);
+\draw[go] (3.4,-.25) to[bend left=18] node[below,font=\small,text=black] {turn back $r^{-1}$} (.8,-.25);
+\draw[act] (-.7,.3) to[out=165,in=195,looseness=5] node[left,font=\small,text=black,align=right] {do nothing\\$e$} (-.7,-.3);
+\end{tikzpicture}}{\lab{Do, undo, do nothing.} The letter F shows how the square has moved. Every move has a move that brings it back to the start.}}
+
+\newcommand{\figIItwoEight}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\IIflag{0,0}{}{$e$}\IIflag{2.4,0}{rotate=90}{$r$}\IIflag{4.8,0}{rotate=180}{$r^2$}\IIflag{7.2,0}{rotate=270}{$r^3$}
+\IIflag{0,-2.4}{xscale=-1}{$s$}\IIflag{2.4,-2.4}{rotate=90,xscale=-1}{$rs$}\IIflag{4.8,-2.4}{rotate=180,xscale=-1}{$r^2s$}\IIflag{7.2,-2.4}{rotate=270,xscale=-1}{$r^3s$}
+\draw[IIax] (0,-3.05) -- (0,-1.7); \draw[IIax] (1.7,-1.7) -- (3.1,-3.1); \draw[IIax] (4.1,-2.4) -- (5.5,-2.4); \draw[IIax] (6.5,-3.1) -- (7.9,-1.7);
+\end{tikzpicture}}{\lab{The eight symmetries of the square.} First row: the four rotations. Second row: the four reflections, each with its axis; there the F is seen as in a mirror.}}
+
+\newcommand{\figIItwoOrder}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\IIflag{0,0}{}{start}
+\IIflag{3.4,1.1}{xscale=-1}{}\IIflag{6.8,1.1}{rotate=90,xscale=-1}{}
+\IIflag{3.4,-1.1}{rotate=90}{}\IIflag{6.8,-1.1}{xscale=-1,rotate=90}{}
+\draw[act] (.75,.3) -- node[above,text=black] {$s$} (2.65,.95); \draw[act] (4.15,1.1) -- node[above,text=black] {$r$} (6.05,1.1);
+\draw[act] (.75,-.3) -- node[below,text=black] {$r$} (2.65,-.95); \draw[act] (4.15,-1.1) -- node[above,text=black] {$s$} (6.05,-1.1);
+\node[right] at (7.6,1.1) {$rs$}; \node[right] at (7.6,-1.1) {$sr$};
+\end{tikzpicture}}{\lab{The order matters.} In the first row we reflect and then turn, in the second row we turn and then reflect. The two results are different, so $rs \neq sr$.}}
+
+\newcommand{\figIItwoCode}{\drawing{\begin{tikzpicture}[x=.75cm,y=.95cm,c/.style={draw=ln,fill=white,line width=.5pt,minimum width=.75cm,minimum height=.62cm,inner sep=1pt},h/.style={c,fill=ac!16}]
+\foreach \v [count=\k] in {1,0,1,1,0,1} \node[c] at (\k,0) {$\v$};
+\foreach \v [count=\k] in {0,0,0,1,0,0} \node[c] at (\k,-1) {$\v$};
+\foreach \v [count=\k] in {1,0,1,0,0,1} \node[c] at (\k,-2) {$\v$};
+\node[h] at (4,-1) {$1$}; \node[h] at (4,-2) {$0$};
+\node[left,font=\small] at (.35,0) {sent: $a$}; \node[left,font=\small] at (.35,-1) {error pattern: $a+b$}; \node[left,font=\small] at (.35,-2) {received: $b$};
+\node[right,font=\small] at (6.65,0) {four 1s: even}; \node[right,font=\small] at (6.65,-2) {three 1s: odd, so an error};
+\end{tikzpicture}}{\lab{One flipped bit.} The error pattern has a single $1$, in the place where the bit was flipped. The last bit of $a$ is the parity bit.}}

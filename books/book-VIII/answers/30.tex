@@ -1,0 +1,98 @@
+\answerhead{sec-\bookid-30}{30}{Types and toposes: a bridge for readers of type theory}
+
+\answer{30.1}{}{(a) None: there is no element in the fibre over 2.
+
+(b) \(2 · 1 = 2\).
+
+(c) \(Σ_{u}(A) = A\) has 3 elements. \(Π_{u}(A)\) is the set of sections
+of \(A → Γ\), so it is empty. By \xref{it-VIII-30.2}{Theorem 30.2} (a)
+it has as many elements as \(A\) has terms.}
+\answer{30.2}{}{\(p^{*}(A)\) is \(A ×_{Γ} A\) with the first projection, and the
+diagonal followed by the first projection is \(1_{A}\). So it is a
+section. Pull back along \(a\;{:}\;Γ → A\). The type \(p^{*}(A)\)
+becomes \((p ∘ a)^{*}(A) = A\), and the section becomes the arrow
+\(Γ → A\) that is the second component of the diagonal after $a$, that
+is, $a$ itself. So this term is replaced by whatever is substituted.
+This is what a variable does.}
+\answer{30.3}{}{An arrow \(t\;{:}\;X → Γ\) factors through the pullback if and only if
+\(⟨a ∘ t, b ∘ t⟩\) factors through the diagonal, that is,
+\(a ∘ t = b ∘ t\). This is the universal property of the equaliser.
+Equalisers are monic, so \(Id(a, b)\) is a proposition. A term is a
+section of the monic \(Id(a, b) → Γ\). If there is one, the monic is an
+isomorphism, so \(a = b\). If \(a = b\), the equaliser is \(Γ\), with
+exactly one section. ∎}
+\answer{30.4}{}{Over \(ℕ × ℕ\). The domain is the object of pairs \((v, w)\) of lists,
+with the arrow \((v, w) ↦\) (length of \(v\), length of \(w\)). The
+codomain is the pullback of the type of lists along
+\(+ \;{:}\;ℕ × ℕ → ℕ\). Its elements over \((m, n)\) are the lists of
+length \(m + n\). Concatenation is an arrow between them over \(ℕ × ℕ\).
+That it commutes with the projections says that the length of the result
+is \(m + n\).}
+\answer{30.5}{}{The constant type is the projection \(A × B → A\). Its composite with
+\(A → 1\) is \(A × B → 1\). By \xref{it-VIII-30.2}{Theorem 30.2} (a) and
+(c), the terms of \(Π\) in context \(Γ\) correspond to the terms of the
+constant type \(B\) in context \(Γ\), \(x\;{:}\;A\), that is, to arrows
+\(Γ × A → B\), and so to arrows \(Γ → B^{A}\), naturally in \(Γ\). By
+the Yoneda lemma \(Π(x\;{:}\;A)\,B ≅ B^{A}\). ∎}
+\answer{30.6}{The whole difference is that the support of \(e\) is trivial, and \(e\)
+itself is not.}{In context \(x\;{:}\;X\), the type \(Σ(y\;{:}\;Y)\,Id(e(y), x)\)
+consists of the \(y\) with \(e(y) = x\). As an arrow into \(X\) it is
+\(e\;{:}\;Y → X\) itself. Its support is the image of \(e\), which is
+all of \(X\), since \(e\) is epic. So \(∃y\,(e(y) = x)\) holds for the
+generic \(x\), and the formula is valid. By
+\xref{it-VIII-30.2}{Theorem 30.2} (a) with \(Γ = 1\), the global
+elements of \(Π\) are the terms of the type \(e\) in context \(X\), that
+is, the sections of \(e\).
+
+\emph{Example.} In the topos \(BG\) of right \(G\)-sets with \(G ≠ 1\),
+the arrow \(G → 1\) is epic and has no section, since a section would be
+a fixed point of \(G\). ∎}
+\answer{30.7}{If \(Σ\) is already a proposition, then \(Σ\) and \(∃\) agree, and the
+witness is not forgotten.}{As an arrow into \(X\), the type is the composite \(R → X × Y → X\). Its
+support is \(∃y\,R(x, y)\), which is \(X\), so \(R → X\) is epic. If two
+generalised elements \((x, y)\) and \((x, y^{\prime})\) of \(R\) have
+the same image \(x\), then \(y = y^{\prime}\), so \(R → X\) is monic.
+Hence it is an isomorphism. Its inverse \(x ↦ (x, f(x))\) gives the only
+arrow \(f\;{:}\;X → Y\) with \(R(x, f(x))\). ∎}
+\answer{30.8}{Recursion gives arrows into any object, and the total object of a family
+is an object.}{By the universal property of \(N\)
+(\xref{sec-VII-21}{Book VII, section 21}) there is exactly one arrow
+\(f\;{:}\;N → P\) with \(f ∘ 0 = z\) and \(f ∘ s = t ∘ f\). We show that
+it is a section. Let \(h = p ∘ f\). Then \(h ∘ 0 = p ∘ z = 0\), and
+\(h ∘ s = p ∘ t ∘ f = s ∘ p ∘ f = s ∘ h\). The identity \(1_{N}\)
+satisfies the same two equations. So \(h = 1_{N}\), by uniqueness.
+
+If \(P\) is a subobject of \(N\), \(z\) says that \(0 ∈ P\), and \(t\)
+says that \(n ∈ P\) implies \(n + 1 ∈ P\). A section of the monic
+\(P → N\) makes it an isomorphism, so \(P = N\). This is induction. So
+recursion and induction are one rule: recursion for all types, induction
+for propositions. ∎}
+\answer{30.9}{This is the clause for \(∃\) in the Kripke--Joyal semantics.}{A term is a section of the projection \(U × F → U\), that is, an arrow
+\(U → F\). By the Yoneda lemma these arrows are the elements of
+\(F(U)\), because the subobject \(U\) of 1 is the representable sheaf of
+\(U\).
+
+The support \(| F|\) is the image of \(F → 1\), an open set \(W\). It
+has a term in context \(U\) if and only if \(U ⊆ W\). An open \(V\) lies
+in \(W\) if and only if it is covered by open sets \(V_{i}\) with
+\(F(V_{i}) ≠ ∅\). So \(| F|\) has a term in context \(U\) if and only if
+\(U\) has a cover by open sets over which \(F\) has sections. These need
+not come from one section over \(U\). ∎}
+\answer{30.10}{The statement about a fixed \(f\) and \(E\) is turned into a statement
+about the generic function \(g\;{:}\;E → Y\), and this generic function
+lives in context \(Y^{E}\).}{Let \(f\;{:}\;X → Y\) be epic, and \(E\) an object. We must show that
+\(f^{E}\;{:}\;X^{E} → Y^{E}\) is epic. Let \(Γ = Y^{E}\), \(A = Γ × E\),
+and let \(p\;{:}\;A → Γ\) be the projection. Let \(B\) be the pullback
+of \(f\) along the evaluation ev : \(Γ × E → Y\). Then \(B → A\) is
+epic, as a pullback of an epic. By the hypothesis \(Π_{p}(B) → Γ\) is
+epic.
+
+It remains to see that \(Π_{p}(B) → Γ\) is \(f^{E}\). Let
+\(g\;{:}\;Δ → Γ\) be an arrow, with transpose
+\(\hat{g}\;{:}\;Δ × E → Y\). By \xref{it-VIII-30.2}{Theorem 30.2}, the
+arrows from \(g\) to \(Π_{p}(B)\) over \(Γ\) are the terms of \(B\)
+after substitution, in context \(Δ × E\). These are the arrows
+\(h\;{:}\;Δ × E → X\) with \(f ∘ h = \hat{g}\). And these are the
+transposes of the arrows \(Δ → X^{E}\) whose composite with \(f^{E}\) is
+\(g\). So \(Π_{p}(B)\) and \(X^{E}\) have the same generalised elements
+over \(Γ\), and they are isomorphic over \(Γ\). ∎}

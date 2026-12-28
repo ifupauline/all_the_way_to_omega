@@ -1,0 +1,116 @@
+\answerhead{sec-\bookid-3}{3}{Natural deduction}
+
+\answer{3.1}{}{For \(φ → φ\): the one-node derivation \(φ\), followed by
+\({→}\mathrm{I}\) cancelling it: \([φ]^{1}\), then \(φ → φ\) by
+\({→}\mathrm{I}_{1}\). For \(⊥ → φ\): from \([⊥]^{1}\) the rule \(⊥\)
+gives \(φ\), and \({→}\mathrm{I}_{1}\) gives \(⊥ → φ\).}
+\answer{3.2}{}{From \([φ]^{2}\) and \([ψ]^{1}\), \({∧}\mathrm{I}\) gives \(φ ∧ ψ\);
+\({→}\mathrm{I}_{1}\) gives \(ψ → φ ∧ ψ\); \({→}\mathrm{I}_{2}\) gives
+\(φ → (ψ → φ ∧ ψ)\). From \([φ ∧ ψ]^{1}\), \({∧}\mathrm{E}\) gives
+\(φ\), and \({→}\mathrm{I}_{1}\) gives \(φ ∧ ψ → φ\).}
+\answer{3.3}{}{From \([φ ∧ ¬φ]^{1}\), \({∧}\mathrm{E}\) gives \(φ\) and \(¬φ\),
+\({→}\mathrm{E}\) gives \(⊥\), and \({→}\mathrm{I}_{1}\) gives
+\(¬(φ ∧ ¬φ)\). This is \({¬}\mathrm{I}\); no RAA.}
+\answer{3.4}{}{From \([φ]^{1}\) and \([φ → (ψ → σ)]^{3}\), \({→}\mathrm{E}\) gives
+\(ψ → σ\); with \([ψ]^{2}\), \({→}\mathrm{E}\) gives \(σ\). Then
+\({→}\mathrm{I}_{1}\) gives \(φ → σ\), \({→}\mathrm{I}_{2}\) gives
+\(ψ → (φ → σ)\), and \({→}\mathrm{I}_{3}\) gives the theorem.}
+\answer{3.5}{}{From \([φ]^{1}\) and \([φ → ψ]^{3}\), \({→}\mathrm{E}\) gives \(ψ\);
+with \([ψ → σ]^{2}\), \({→}\mathrm{E}\) gives \(σ\). Then
+\({→}\mathrm{I}_{1}\), \({→}\mathrm{I}_{2}\), \({→}\mathrm{I}_{3}\) give
+\(φ → σ\), \((ψ → σ) → (φ → σ)\) and the theorem.}
+\answer{3.6}{}{Left to right: \({∨}\mathrm{E}\) on \([φ ∨ φ]^{3}\), where both cases
+\([φ]^{1}\) and \([φ]^{2}\) already have conclusion \(φ\); then
+\({→}\mathrm{I}_{3}\). Right to left: from \([φ]^{1}\),
+\({∨}\mathrm{I}\) gives \(φ ∨ φ\), and \({→}\mathrm{I}_{1}\) gives
+\(φ → φ ∨ φ\). \({∧}\mathrm{I}\) on the two implications gives the
+\(↔\).}
+\answer{3.7}{}{From \([φ]^{1}\) and \(¬φ\), \({→}\mathrm{E}\) gives \(⊥\); the rule
+\(⊥\) gives \(ψ\); \({→}\mathrm{I}_{1}\) gives \(φ → ψ\), with only
+\(¬φ\) open. From \(ψ\), \({→}\mathrm{I}\) (cancelling nothing) gives
+\(φ → ψ\).}
+\answer{3.8}{}{Let \(α\) be the hypothesis \((φ → ψ) ∧ (φ → ¬ψ)\), numbered 2. From
+\([α]^{2}\), \({∧}\mathrm{E}\) gives \(φ → ψ\) and \(φ → ¬ψ\). With
+\([φ]^{1}\), \({→}\mathrm{E}\) gives \(ψ\) and \(¬ψ\), and
+\({→}\mathrm{E}\) again gives \(⊥\). \({→}\mathrm{I}_{1}\) gives \(¬φ\)
+and \({→}\mathrm{I}_{2}\) gives \(α → ¬φ\).}
+\answer{3.9}{}{Apply \({∨}\mathrm{E}\) to \(φ ∨ ψ\). In the first case, from
+\([φ]^{1}\) and \(¬φ\), \({→}\mathrm{E}\) gives \(⊥\) and the rule \(⊥\)
+gives \(ψ\). In the second case, \([ψ]^{2}\) is already \(ψ\).
+\({∨}\mathrm{E}\) cancels 1 and 2 and gives \(ψ\), with \(φ ∨ ψ\) and
+\(¬φ\) open.}
+\answer{3.10}{The conclusion is a disjunction, but which disjunct holds depends on
+which case of \(ψ ∨ σ\) we are in; so \({∨}\mathrm{E}\) must come first.}{Let \(α = φ ∧ (ψ ∨ σ)\), hypothesis 3. From \([α]^{3}\),
+\({∧}\mathrm{E}\) gives \(ψ ∨ σ\). Case \([ψ]^{1}\): \({∧}\mathrm{E}\)
+on \([α]^{3}\) gives \(φ\), \({∧}\mathrm{I}\) gives \(φ ∧ ψ\),
+\({∨}\mathrm{I}\) gives \((φ ∧ ψ) ∨ (φ ∧ σ)\). Case \([σ]^{2}\):
+likewise \(φ ∧ σ\) and \({∨}\mathrm{I}\). \({∨}\mathrm{E}\) cancels 1
+and 2, and \({→}\mathrm{I}_{3}\) gives the theorem. No RAA is used.}
+\answer{3.11}{The goal \(¬φ\) means ``assume \(φ\), reach \(⊥\)'', and to use \(¬¬¬φ\)
+we need \(¬¬φ\), which follows from \(φ\).}{Hypotheses: \([¬¬¬φ]^{3}\), \([φ]^{2}\). From \([φ]^{2}\) and
+\([¬φ]^{1}\), \({→}\mathrm{E}\) gives \(⊥\) and \({→}\mathrm{I}_{1}\)
+gives \(¬¬φ\). With \([¬¬¬φ]^{3}\), \({→}\mathrm{E}\) gives \(⊥\).
+\({→}\mathrm{I}_{2}\) gives \(¬φ\), and \({→}\mathrm{I}_{3}\) gives
+\(¬¬¬φ → ¬φ\). No RAA is used. Together with
+\xref{it-VI-3.5}{Theorem 3.5} (e) for \(¬φ\), this shows \(¬¬¬φ\) and
+\(¬φ\) are interderivable even without RAA.}
+\answer{3.12}{To use \((φ → ψ) → φ\) we need \(φ → ψ\), and to get it from nothing we
+need a reason to dismiss \(φ\); assuming \(¬φ\) provides one, so RAA on
+\(¬φ\) is the natural frame.}{Hypotheses: \([(φ → ψ) → φ]^{3}\) and \([¬φ]^{2}\). From \([φ]^{1}\) and
+\([¬φ]^{2}\), \({→}\mathrm{E}\) gives \(⊥\), the rule \(⊥\) gives \(ψ\),
+and \({→}\mathrm{I}_{1}\) gives \(φ → ψ\). With hypothesis 3,
+\({→}\mathrm{E}\) gives \(φ\), and with \([¬φ]^{2}\), \({→}\mathrm{E}\)
+gives \(⊥\). \(\mathrm{RAA}_{2}\) gives \(φ\), and \({→}\mathrm{I}_{3}\)
+gives Peirce's law.}
+\answer{3.13}{A disjunction with no way to choose a side calls for RAA; once
+\(¬(¬φ ∨ ¬ψ)\) is assumed, each of \(¬φ\) and \(¬ψ\) leads to \(⊥\),
+which by RAA gives \(φ\) and \(ψ\).}{Hypotheses: \([¬(φ ∧ ψ)]^{4}\) and \([¬(¬φ ∨ ¬ψ)]^{3}\). From
+\([¬φ]^{1}\), \({∨}\mathrm{I}\) gives \(¬φ ∨ ¬ψ\), and \({→}\mathrm{E}\)
+with \([¬(¬φ ∨ ¬ψ)]^{3}\) gives \(⊥\); \(\mathrm{RAA}_{1}\) gives \(φ\).
+In the same way, from \([¬ψ]^{2}\), \(\mathrm{RAA}_{2}\) gives \(ψ\).
+\({∧}\mathrm{I}\) gives \(φ ∧ ψ\), and \({→}\mathrm{E}\) with
+\([¬(φ ∧ ψ)]^{4}\) gives \(⊥\). \(\mathrm{RAA}_{3}\) gives \(¬φ ∨ ¬ψ\),
+and \({→}\mathrm{I}_{4}\) gives the theorem.}
+\answer{3.14}{If \(φ\) holds, \(ψ → φ\) holds, so the disjunction holds; that
+contradicts \(¬δ\), so ``\(φ\) is impossible'', and from an impossible
+\(φ\) anything follows, in particular \(ψ\).}{Let \(δ = (φ → ψ) ∨ (ψ → φ)\) and take \([¬δ]^{2}\) as hypothesis. From
+\([φ]^{1}\), \({→}\mathrm{I}\) (cancelling nothing) gives \(ψ → φ\),
+\({∨}\mathrm{I}\) gives \(δ\), and \({→}\mathrm{E}\) with \([¬δ]^{2}\)
+gives \(⊥\). The rule \(⊥\) gives \(ψ\), and \({→}\mathrm{I}_{1}\) gives
+\(φ → ψ\). \({∨}\mathrm{I}\) gives \(δ\), and \({→}\mathrm{E}\) with
+\([¬δ]^{2}\) gives \(⊥\). \(\mathrm{RAA}_{2}\) gives \(δ\).}
+\answer{3.15}{RAA turns ``\(¬φ\) leads to \(⊥\)'' into \(φ\); without RAA, ``\(¬φ\)
+leads to \(⊥\)'' still gives \(¬¬φ\), so what is missing is exactly the
+step from \(¬¬φ\) to \(φ\), or a case split on \(φ ∨ ¬φ\) that makes the
+\(¬φ\) case vacuous.}{First, if \(Γ ∪ \mathrm{DN} ⊢^{-} χ\), then \(Γ ⊢ χ\): each hypothesis
+\(¬¬φ → φ\) from DN has a derivation without hypotheses
+(\xref{it-VI-3.5}{Theorem 3.5} (g)), and by the cut rule
+(\xref{it-VI-3.4}{Lemma 3.4} (d)) we may replace the hypothesis by it.
+
+In the same way \(Γ ∪ \mathrm{EM} ⊢^{-} χ\) implies \(Γ ⊢ χ\), by
+\xref{it-VI-3.5}{Theorem 3.5} (h).
+
+Next we show, by induction on derivations, that every derivation \(D\)
+of \(χ\) can be turned into a derivation \(D^{\prime}\) of \(χ\) without
+RAA whose open hypotheses lie in
+\(\operatorname{Hyp}(D) ∪ \mathrm{DN}\).
+
+Only the case where \(D\) ends with RAA needs work: \(D\) consists of a
+derivation \(E\) of \(⊥\) with \(¬φ\) among its hypotheses, followed by
+RAA giving \(φ\). By the induction hypothesis, \(E\) becomes
+\(E^{\prime}\) without RAA, with hypotheses in
+\(\operatorname{Hyp}(E) ∪ \mathrm{DN}\). Apply \({→}\mathrm{I}\) to
+\(E^{\prime}\), cancelling \(¬φ\): this gives \(¬¬φ\). Then
+\({→}\mathrm{E}\) with the hypothesis \(¬¬φ → φ ∈ \mathrm{DN}\) gives
+\(φ\).
+
+The same induction with EM: replace the final RAA by \({∨}\mathrm{E}\)
+applied to the hypothesis \(φ ∨ ¬φ ∈ \mathrm{EM}\), with the case
+\([φ]\) concluding \(φ\) at once, and the case \([¬φ]\) given by
+\(E^{\prime}\) followed by the rule \(⊥\), concluding \(φ\).
+
+Hence \(Γ ⊢ χ\) implies \(Γ ∪ \mathrm{DN} ⊢^{-} χ\) and
+\(Γ ∪ \mathrm{EM} ⊢^{-} χ\). ∎
+
+So the three ways to make intuitionistic logic classical, adding RAA,
+double negation elimination or excluded middle, are equivalent.}

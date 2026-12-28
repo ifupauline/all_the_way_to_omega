@@ -1,0 +1,216 @@
+\gdef\seclabel{When needed}\sectionpage{8}{Examples and counterexamples}{after Houston, chapter 12\par\lab{You need} \xref{sec-I-6}{Sections 6} (hypothesis and conclusion) and
+\xref{sec-I-7}{7} (negating ``for all'')\par\lab{When needed:} if ``for every'' and ``there is'' still cause trouble.}
+
+\head{The question}
+
+What can one example prove, and what can it not prove?
+
+\head{The idea}
+
+Examples build intuition; counterexamples mark the limits of a
+statement. Suppose someone claims: whenever \(H\) is true, \(C\) is
+true. To refute the claim, find one case where \(H\) is true and \(C\)
+is false.
+
+\figIeightCounter
+
+A good counterexample is as simple as possible: small numbers, small
+sets, a familiar function.
+
+When a claim turns out false, do not stop at the counterexample. Ask
+what extra condition would make it true. Repairing a false statement is
+how most theorems are found.
+
+\head{Counterexamples and non-examples}
+
+\nexttarget{it-\bookid-8.1}\statement{Definition 8.1}{Counterexample}{}{A \emph{counterexample} to a statement ``\(∀x ∈ A\), \(P(x)\)'' is an
+element \(a ∈ A\) for which \(P(a)\) is false. For a statement of the
+form ``for all \(x\), if \(H(x)\), then \(C(x)\)'', it is an element
+that satisfies the hypothesis \(H\) but not the conclusion \(C\).}
+
+\nexttarget{it-\bookid-8.2}\statement{Definition 8.2}{Non-example}{}{A \emph{non-example} of a definition is an object that fails at least
+one of its conditions.}
+
+Do not confuse a \emph{non-example}, which fails a definition, with a
+\emph{counterexample}, which refutes a statement.
+
+\nexttarget{it-\bookid-8.3}\statement{Proposition 8.3}{}{}{A statement ``\(∀x ∈ A\), \(P(x)\)'' is false if and only if it has a
+counterexample. If \(A\) is finite, the statement can be proved by
+checking every element of \(A\).}
+
+\emph{Proof.} The first sentence is \xref{it-I-7.3}{Theorem 7.3}:
+\(¬(∀x ∈ A, P(x)) ≡ ∃x ∈ A\), \(¬P(x)\). The second is
+\xref{it-I-7.2}{Definition 7.2}: checking every element is exactly what
+``for all'' asks. ∎
+
+\head{Example: when squares are equal}
+
+\emph{Claim:} ``for real numbers \(a\) and \(b\), if \(a^{2} = b^{2}\),
+then \(a = b\)''. \emph{Counterexample:} \(a = 1\), \(b = {−}1\).
+
+\figIeightParabola
+
+\emph{Repair:} ``if \(a^{2} = b^{2}\) and \(a\), \(b ≥ 0\), then
+\(a = b\)''.
+
+\emph{Proof of the repair:} \(a^{2} − b^{2} = (a − b)(a + b) = 0\), so
+\(a = b\) or \(a = {−}b\). If \(a = {−}b\) with both non-negative, then
+\(a = b = 0\). Either way \(a = b\). ∎
+
+\head{Working with examples}
+
+Houston treats examples as the great secret of mathematical thinking.
+Worked examples that you copy teach a procedure; examples that you
+create teach understanding. The strongest exercise is to reverse a
+routine question: instead of finding the maximum of a given function,
+build a function with a maximum where you want it.
+
+Examples serve three purposes: testing statements, remembering
+definitions and theorems, and explaining ideas to others. Keep a stock
+you can produce instantly: \(∅\), \(ℤ\), the identity and constant
+functions, the primes 3, 5 and 13, the symmetries of a square. And
+cultivate scepticism: when you meet a statement, first try to break it.
+
+\begin{itemize}
+\tightlist
+\item
+  Examples never prove a universal statement over an infinite domain,
+  however many you check.
+\item
+  For a definition, look for examples, non-examples and edge cases (0,
+  1, \(∅\), constant functions, negative numbers).
+\item
+  For a theorem, remove each hypothesis in turn and look for a
+  counterexample. This shows why the hypothesis is there.
+\item
+  To create examples, reverse a routine question: instead of ``what is
+  the answer for this object?'', ask ``which object has this answer?''
+\end{itemize}
+
+\head{Proof, step by step: $n^{2} + n + 41$ is not always prime}
+
+\emph{Claim:} for every \(n ∈ ℕ\), the number \(n^{2} + n + 41\) is
+prime. We show it is false.
+
+\begin{steps}
+\step{Test small cases.}{Small cases are cheap and show what the claim says. They are evidence,
+not proof.}{The values \(n = 0\), 1, 2, 3, 4 give 41, 43, 47, 53, 61, all prime.}
+\step{Look for an \(n\) that forces a factor.}{A number is not prime when it has a divisor other than 1 and itself, and
+choosing \(n\) to be a multiple of 41 makes 41 divide all three terms.}{For \(n = 41\) every term is a multiple of 41:
+\(41^{2} + 41 + 41 = 41 · 43\), which is not prime.}
+\step{Look for a smaller one by factoring.}{\(n(n + 1)\) is a multiple of 41 also when \(n + 1 = 41\).}{We have \(n^{2} + n = n(n + 1)\), so for \(n = 40\) we get
+\(40 · 41 + 41 = 41 · 41\).}
+\step{Conclude.}{\xref{it-I-8.3}{Proposition 8.3}; one counterexample is enough.}{The number \(n = 40\) is a counterexample, so the claim is false. ∎}
+\step{Draw the lesson.}{This is the clearest reason never to stop at ``it worked every time I
+tried''.}{The claim holds for all forty values \(n = 0\), 1, \(\ldots\), 39 (Euler
+noticed this). Forty examples did not prove it.
+
+\figIeightEuler}
+\end{steps}
+
+\begin{mistakes}
+\mistake{Offering examples as a proof.}{``It works for \(n = 1\), \(\ldots\), 100'' proves nothing about all
+\(n\); \xref{sec-I-13}{section 13} (induction) gives a real method.}
+\mistake{Using a ``counterexample'' that does not satisfy the hypotheses.}{To refute ``if \(p\) is prime, then \(2^{p} − 1\) is prime'', the number
+must be prime: \(p = 4\) shows nothing; \(p = 11\) does
+(\xref{ex-I-8.7}{exercise 8.7}).}
+\mistake{Confusing a counterexample to the converse with one to the statement.}{\(n = 2\) refutes ``if \(n\) is even, then 4 divides \(n\)'', not ``if 4
+divides \(n\), then \(n\) is even''.}
+\mistake{Confusing a non-example with a counterexample.}{The odd integers are a non-example of ``closed under addition''; they
+refute no statement until someone claims they are closed.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Is every group commutative? On the square, let \(r\) be a rotation by
+90° and \(s\) a reflection. Applying \(r\) then \(s\) does not give the
+same result as \(s\) then \(r\) (\xref{ex-I-19.10}{exercise 19.10}). One
+counterexample settles the question: groups need not be commutative. The
+commutative ones get their own name, abelian groups
+(\xref{sec-II-2}{Book II, section 2}), and the symmetries of the square
+return in \xref{sec-II-6}{Book II, section 6}.
+
+\takeaway{One counterexample destroys a universal claim; a million examples do not
+prove one about infinitely many objects.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-8.4}{8.4},
+\xref{ex-\bookid-8.10}{8.10}, \xref{ex-\bookid-8.11}{8.11},
+\xref{ex-\bookid-8.13}{8.13}, \xref{ex-\bookid-8.15}{8.15}.
+
+\exercise{8.1}{}{}{Give a counterexample to ``every prime is odd''.}
+\exercise{8.2}{}{}{Give a counterexample to ``for all real \(x\), \(x^{2} > x\)''.}
+\exercise{8.3}{}{}{Give a counterexample to ``if \(ab\) is even, then \(a\) and \(b\) are
+both even'', then correct the statement.}
+\exercise{8.4}{}{}{Give a counterexample to ``the sum of two irrational numbers is
+irrational''.}
+\exercise{8.5}{}{}{A set \(S ⊆ ℤ\) is closed under addition if \(a\), \(b ∈ S\) implies
+\(a + b ∈ S\). Give an example and a non-example.}
+\exercise{8.6}{◆}{}{Reverse a routine question: construct a polynomial with a local maximum
+at \(x = {−}1\) and a local minimum at \(x = 2\).}
+\exercise{8.7}{}{}{Give a counterexample to ``if \(n\) is prime, then \(2^{n} − 1\) is
+prime''.}
+\exercise{8.8}{◆}{}{Give a counterexample to ``every natural number is a sum of at most
+three perfect squares'' (0 counts as a square).}
+\exercise{8.9}{◆}{}{A differentiable function is continuous. Show that the converse is
+false.}
+\exercise{8.10}{}{}{For a prime \(p\), if \(p\) divides \(ab\) then \(p\) divides \(a\) or
+\(p\) divides \(b\). Show that this can fail when \(p\) is not prime.}
+\exercise{8.11}{◆}{cf. Houston, ch. 12}{For real numbers, find a counterexample to ``if \(a < b\) and \(c < d\),
+then \(ac < bd\)''. Then add a condition that makes it true, and prove
+the corrected statement.}
+\exercise{8.12}{}{cf. Houston, ch. 12}{Give a counterexample to ``\((a + b)^{2} = a^{2} + b^{2}\) for all real
+\(a\) and \(b\)''. For which pairs \((a, b)\) is it true?}
+\exercise{8.13}{◆}{cf. Houston, ch. 12}{Disprove: ``if \(p\) and \(q\) are real numbers with \(q ≠ 0\) and
+\(p/q\) is rational, then \(p\) and \(q\) are rational''.}
+\exercise{8.14}{★}{cf. Houston, ch. 12}{For real numbers \(x\) and \(y\), find a counterexample to ``if
+\(x < y + 1/n\) for every integer \(n ≥ 1\), then \(x < y\)''. Then
+state the correct conclusion and prove it.}
+\exercise{8.15}{★}{}{A set \(S ⊆ ℤ\) is closed under subtraction if \(a\), \(b ∈ S\) implies
+\(a − b ∈ S\). Prove or disprove:
+
+(a) every \(S ⊆ ℤ\) closed under addition is closed under subtraction;
+
+(b) every non-empty \(S ⊆ ℤ\) closed under subtraction is closed under
+addition.
+
+(c) Is the word ``non-empty'' needed in (b)?}
+
+\hinthead
+
+\hint{8.6}{Choose the derivative first: it must be zero at \({−}1\) and at 2.}
+\hint{8.8}{Test 0, 1, 2, \(\ldots\) in order. Only the squares 0, 1 and 4 matter
+for small numbers.}
+\hint{8.9}{Think of a graph with a corner.}
+\hint{8.11}{Try negative numbers. Then forbid what caused the trouble.}
+\hint{8.13}{Give \(p\) and \(q\) the same irrational factor.}
+\hint{8.14}{Try \(x = y\). For the proof, use the contrapositive: if \(x > y\), find
+one \(n\) that breaks the hypothesis.}
+\hint{8.15}{For (b), write \(a + b\) as \(a − ({−}b)\). How can you get 0, and then
+\({−}b\), into \(S\) using subtraction only?}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  De Morgan's law \(¬(P ∧ Q) ≡ ¬P ∨ ¬Q\) by a truth table, and the
+  second law from the first (\xref{it-I-5.4}{Theorem 5.4}).
+\item
+  An implication is equivalent to its contrapositive, starting from
+  \(P ⇒ Q ≡ ¬P ∨ Q\) (\xref{it-I-6.4}{Theorem 6.4}).
+\item
+  The negation of ``for all \(x\), \(P(x)\)'' is ``there exists \(x\)
+  with not \(P(x)\)'', and the same for ``there exists''
+  (\xref{it-I-7.3}{Theorem 7.3}).
+\item
+  There is no smallest positive real number
+  (\xref{ex-I-7.3}{exercise 7.3}).
+\item
+  For real numbers \(a\), \(b ≥ 0\), if \(a^{2} = b^{2}\), then
+  \(a = b\) (\xref{sec-I-8}{section 8}).
+\item
+  There is an \(n ∈ ℕ\) for which \(n^{2} + n + 41\) is not prime
+  (\xref{sec-I-8}{section 8}).
+\end{enumerate}}

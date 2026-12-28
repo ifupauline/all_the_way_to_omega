@@ -1,0 +1,158 @@
+\answerhead{sec-\bookid-28}{28}{Geometric morphisms and points}
+
+\answer{28.1}{}{The open sets of \(\{∗\}\) are \(∅\) and \(\{∗\}\). A sheaf has exactly
+one element over \(∅\) (it is covered by the empty family). Every cover
+of \(\{∗\}\) has \(\{∗\}\) itself as a member, and a compatible family
+over such a cover is glued by its component \(s_{0}\) over \(\{∗\}\),
+and only by it, since restriction from \(\{∗\}\) to \(\{∗\}\) is the
+identity and the other components are restrictions of \(s_{0}\) by
+compatibility.
+
+So a presheaf \(F\) is a sheaf exactly when \(F(∅)\) has one element,
+and then \(F\) is determined by the set \(F(\{∗\})\), and an arrow by a
+function between these sets. Hence \(F ↦ F(\{∗\})\) is an equivalence
+\(\operatorname{Sh}(\{∗\}) ≃ \mathbf{Set}\). ∎}
+\answer{28.2}{}{A monic is an arrow whose square with two identities is a pullback
+(\xref{it-V-12.9}{Book V, Lemma 12.9}), and a left exact functor
+preserves pullbacks; so it preserves monics. The intersection of
+subobjects is their pullback (\xref{sec-VII-10}{section 10}), so it is
+preserved too. ∎}
+\answer{28.3}{}{\(f^{*}\) is a left adjoint, so it preserves colimits: coproducts, the
+initial object (the empty colimit), and epics
+(\xref{it-VII-28.2}{Proposition 28.2} (a)). \(f_{*}\) is a right
+adjoint, so it preserves limits: the terminal object and pullbacks,
+hence monics. ∎}
+\answer{28.4}{}{An arrow \(1 → F\) is a pair \(x_{0} ∈ F_{0}\), \(x_{1} ∈ F_{1}\) with
+\(F(x_{0}) = x_{1}\), so \(Γ(F) ≅ F_{0}\). By
+\xref{it-VII-28.4}{Theorem 28.4}, \(f^{*}(S)\) is a coproduct of \(S\)
+copies of 1 in \(\mathbf{Set}^{→}\), computed stagewise: the identity
+\(S → S\).}
+\answer{28.5}{}{By \xref{it-VII-28.4}{Theorem 28.4},
+\(f_{*} ≅ \mathbf{Set}(1, {−}) ≅ 1\) and \(f^{*}(S)\) is a coproduct of
+\(S\) copies of 1 in \(\mathbf{Set}\), which is \(S\), naturally. ∎}
+\answer{28.6}{}{\emph{Sheaf.} Let \(\{V_{x}\}\) cover \(V\). If \(y ∉ V\), all sets
+involved have one element. If \(y ∈ V\), then \(y ∈ V_{x}\) for some
+\(x\), and a compatible family consists of elements \(s_{x} ∈ S\) for
+the \(x\) with \(y ∈ V_{x}\) (the other components are trivial); for two
+such \(x\), \(x^{\prime}\), the restriction to
+\(V_{x} ∩ V_{x}^{\prime} ∋ y\) is the identity of \(S\), so
+\(s_{x} = s_{x}^{\prime} = s\), and \(s ∈ S = (\hat{y})_{*}(S)(V)\) is
+the unique gluing.
+
+\emph{Adjunction.} An arrow \(τ\;{:}\;F → (\hat{y})_{*}(S)\) has
+components \(F(V) → S\) for \(V ∋ y\) (the others are forced),
+compatible with restriction, that is, a cocone from the diagram of the
+\(F(V)\), \(V ∋ y\), to \(S\). Such cocones correspond to functions from
+the colimit \(F_{y}\) to \(S\). ∎}
+\answer{28.7}{}{Adjunctions compose:
+\(𝒢(g^{*}(f^{*}(a)), c) ≅ ℱ(f^{*}(a), g_{*}(c)) ≅ ℰ(a, f_{*}(g_{*}(c)))\),
+naturally. A composite of left exact functors is left exact. ∎}
+\answer{28.8}{}{If every \(τ_{c}\) is a bijection, the inverses form a natural
+transformation (\xref{it-V-3.4}{Book V, Lemma 3.4}), so \(τ\) is an iso.
+So if \(\operatorname{ev}_{c}(τ)\) is an iso for all \(c\), \(τ\) is an
+iso: the evaluations jointly reflect isos. ∎}
+\answer{28.9}{A local homeomorphism is locally ``a copy of an open set''; pulling a
+copy of \(p(V)\) back along \(φ\) gives a copy of \(φ^{-1}(p(V))\).}{Let \((x, e) ∈ X ×_{Y} E\), and \(V ∋ e\) open with \(p\) restricted to
+\(V\) a homeomorphism onto the open set \(p(V)\). Let
+\(U = φ^{-1}(p(V))\), an open neighbourhood of \(x\), and
+\(W = (U × V) ∩ (X ×_{Y} E)\), an open neighbourhood of \((x, e)\). The
+projection maps \(W\) onto \(U\), with continuous inverse
+\(x^{\prime} ↦ (x^{\prime}, q(φ(x^{\prime})))\), where \(q\) is the
+inverse of \(p\) on \(V\); so it is a homeomorphism of \(W\) onto the
+open set \(U\). The fibre over \(x\) is
+\(\{(x, e)\;{:}\;p(e) = φ(x)\}\), in bijection with the fibre of \(p\)
+over \(φ(x)\) by \((x, e) ↦ e\). ∎}
+\answer{28.10}{By the Yoneda lemma \(F(c)\) is the set of arrows from the representable
+functor \(𝒞(c, {−})\) into \(F\), and a right adjoint must make ``maps
+\(F → R(S)\)'' match ``maps \(F(c) → S\)''; testing with
+\(F = 𝒞(d, {−})\) forces \(R(S)(d) = \mathbf{Set}(𝒞(d, c), S)\).}{Limits in \(\mathbf{Set}^{𝒞}\) are computed pointwise, so
+\(\operatorname{ev}_{c}\) preserves all limits; in particular it is left
+exact. Put \(R(S)(d) = \mathbf{Set}(𝒞(d, c), S)\); for
+\(v\;{:}\;d → d^{\prime}\), $R(S)(v)$ sends \(t\) to
+\(u^{\prime} ↦ t(u^{\prime} ∘ v)\), so \(R(S)\) is a functor
+\(𝒞 → \mathbf{Set}\). Given \(φ\;{:}\;F(c) → S\), define
+\(τ_{d}(x)(u) = φ(F(u)(x))\) for \(x ∈ F(d)\) and \(u\;{:}\;d → c\).
+
+For \(v\;{:}\;d → d^{\prime}\),
+\(τ_{d^{\prime}}(F(v)(x))(u^{\prime}) = φ(F(u^{\prime} ∘ v)(x)) = τ_{d}(x)(u^{\prime} ∘ v)\),
+which is naturality.
+
+Conversely, \(τ\) gives \(φ(x) = τ_{c}(x)(1_{c})\). These are inverse:
+from \(τ\) we get back
+\(τ_{d}(x)(u) = τ_{c}(F(u)(x))(1_{c}) = τ_{d}(x)(u)\), by naturality of
+\(τ\) along \(u\); from \(φ\) we get back \(φ(F(1_{c})(x)) = φ(x)\).
+Both directions are natural in \(F\) and \(S\). So
+\({\operatorname{ev}_{c}} ⊣ R\), and \((\operatorname{ev}_{c}, R)\) is a
+geometric morphism \(\mathbf{Set} → \mathbf{Set}^{𝒞}\). ∎}
+\answer{28.11}{This is the proof of \xref{sec-VII-23}{section 23} that a sheaf is the
+sheaf of sections of its germs, applied to an arrow instead of an
+object.}{\emph{Injectivity.} Let \(s\), \(t ∈ F(V)\) with
+\(h_{V}(s) = h_{V}(t)\). For each \(y ∈ V\) the germs of \(h(s)\) and
+\(h(t)\) at \(y\) agree, so the germs of \(s\) and \(t\) at \(y\) agree
+(\(h_{y}\) is injective). So \(s\) and \(t\) agree on a neighbourhood of
+each point of \(V\), and \(s = t\) by uniqueness in COM.
+
+\emph{Surjectivity.} Let \(u ∈ G(V)\). For each \(y ∈ V\) the germ of
+\(u\) at \(y\) is \(h_{y}\) of a germ of \(F\), so there are an open
+\(W_{y} ∋ y\) and \(s_{y} ∈ F(W_{y})\) such that \(h(s_{y})\) and \(u\)
+agree on a smaller open neighbourhood of \(y\); shrink \(W_{y}\) to it.
+On \(W_{y} ∩ W_{z}\), \(h(s_{y}) = u = h(s_{z})\), so \(s_{y}\) and
+\(s_{z}\) agree there, by injectivity over \(W_{y} ∩ W_{z}\). By COM
+they glue to \(s ∈ F(V)\), and \(h(s) = u\) since both agree with \(u\)
+on each \(W_{y}\). So every \(h_{V}\) is a bijection, and \(h\) is an
+iso (\xref{it-V-3.4}{Book V, Lemma 3.4}). ∎}
+\answer{28.12}{``Jointly faithful'' is about equal arrows, ``sufficient'' is about
+isos; kernel and cokernel pairs turn ``monic'' and ``epic'' into
+equations between arrows.}{\emph{Only if.} Let \(p^{*}(u) = p^{*}(v)\) for all \(p\), and let \(e\)
+be the equaliser of \(u\) and \(v\). Each \(p^{*}\) preserves
+equalisers, so \(p^{*}(e)\) is an equaliser of \(p^{*}(u) = p^{*}(v)\),
+hence an iso. By sufficiency \(e\) is an iso, so \(u = v\) (proof of
+\xref{it-VII-28.11}{Theorem 28.11}).
+
+\emph{If.} Let \(p^{*}(h)\) be an iso for every \(p\), for
+\(h\;{:}\;a → b\). Let \(k_{1}\), \(k_{2}\;{:}\;K → a\) be the kernel
+pair of \(h\) (the pullback of \(h\) along itself). Each \(p^{*}\)
+preserves pullbacks, so \(p^{*}(k_{1})\), \(p^{*}(k_{2})\) is the kernel
+pair of the monic \(p^{*}(h)\), and these two arrows are equal. By
+hypothesis \(k_{1} = k_{2}\), so \(h\) is monic. Dually, with the
+cokernel pair (the pushout of \(h\) with itself), which \(p^{*}\)
+preserves because it preserves colimits, \(h\) is epic. In a topos an
+arrow that is monic and epic is an iso (\xref{sec-VII-7}{section 7}). ∎}
+\answer{28.13}{In \(\mathbf{Set}\) a coproduct of copies of 1 is a set of labels; in
+sheaves, a label may change from one piece of \(V\) to another, as long
+as it is constant on each piece.}{Let \(L(V)\) be the set of locally constant functions \(V → S\); \(L\)
+is a sheaf, because local constancy is a local property and functions
+glue. For \(σ ∈ S\), the constant function \(σ\) is an element of
+\(L(I)\), that is an arrow \(ι_{σ}\;{:}\;1 → L\). Let \(G\) be a sheaf
+and \((g_{σ})\) a family of elements of \(G(I)\). A locally constant
+\(f\;{:}\;V → S\) makes \(V\) the union of the disjoint open sets
+\(f^{-1}(\{σ\})\).
+
+The elements \(g_{σ}\) restricted to \(f^{-1}(\{σ\})\) are compatible
+(the sets are disjoint) and glue to an element of \(G(V)\); this defines
+an arrow \(L → G\), natural in \(V\), sending \(ι_{σ}\) to \(g_{σ}\). It
+is the only such arrow, because every element of \(L\) is locally a
+restriction of some \(ι_{σ}\). So \(L\) is a coproduct of \(S\) copies
+of 1, and \(f^{*}(S) ≅ L\) by \xref{it-VII-28.4}{Theorem 28.4}. ∎}
+\answer{28.14}{}{If \(a\) is an atom, \(a ∧ y\) is 0 or \(a\): in the first case
+\(a ≤ ¬y\), in the second \(a ≤ y\). Conversely, assume the condition
+and let \(0 ≠ y ≤ a\). If \(a ≤ y\), then \(y = a\). If \(a ≤ ¬y\), then
+\(y ≤ a ≤ ¬y\), so \(y = y ∧ ¬y = 0\), which is excluded. So \(a\) is an
+atom. ∎}
+\answer{28.15}{A point picks out the set \(F\) of ``true elements'', and whenever a
+join is true, one of its members is true; in a complete Boolean algebra
+this forces the meet of \(F\) to be non-zero, and then to be an atom.}{Suppose \(\operatorname{Sh}(B)\) has a point; by
+\xref{it-VII-28.10}{Theorem 28.10} it gives \(h\;{:}\;B → \{0, 1\}\)
+preserving finite meets and all joins, so \(h(1) = 1\) and \(h(0) = 0\).
+
+Let \(F = \{b\;{:}\;h(b) = 1\}\) and \(a = ⋀F\). If \(a = 0\), then the
+join of the elements \(¬b\), \(b ∈ F\), is \(¬a = 1\) (De Morgan's law,
+which holds for arbitrary meets in a complete Boolean algebra). So
+\(1 = h(1)\) is the join of the \(h(¬b)\), and \(h(¬b) = 1\) for some
+\(b ∈ F\); then \(h(b ∧ ¬b) = h(b) ∧ h(¬b) = 1\), although
+\(b ∧ ¬b = 0\). So \(a ≠ 0\).
+
+For every \(y\), \(h(y) ∨ h(¬y) = h(y ∨ ¬y) = 1\), so \(y ∈ F\) or
+\(¬y ∈ F\), and hence \(a ≤ y\) or \(a ≤ ¬y\). By
+\xref{ex-VII-28.14}{exercise 28.14}, \(a\) is an atom, which contradicts
+the hypothesis. So \(\operatorname{Sh}(B)\) has no points. ∎}

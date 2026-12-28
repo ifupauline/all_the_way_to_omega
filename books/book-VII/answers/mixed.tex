@@ -1,0 +1,623 @@
+\answerhead{special-\bookid-mixed}{}{Mixed problems}
+
+\answer{M1}{}{In none of the four is the answer ``yes'' everywhere, and none is
+well-pointed.
+
+(a) The truth values are the subsets of \(\{1, 2, 3\}\)
+(\xref{it-VII-4.4}{Proposition 4.4}): 8 of them. Not bivalent, hence not
+well-pointed (\xref{it-VII-8.7}{Theorem 8.7}). Boolean, since every
+subobject has a complement, taken stalk by stalk
+(\xref{ex-VII-11.1}{exercise 11.1}); so \(α ∨ {∼}α\) is valid
+(\xref{it-VII-11.6}{Corollary 11.6}).
+
+(b) The truth values are the hereditary subsets
+(\xref{it-VII-15.7}{Theorem 15.7}): \(∅\), \(\{1\}\), \(\{2\}\),
+\(\{1, 2\}\) and \(P\), so 5 of them. Not bivalent, not well-pointed.
+\(P\) is not discrete, so \(π ∨ {∼}π\) is not valid
+(\xref{it-VII-16.5}{Corollary 16.5}), and the topos is not Boolean
+(\xref{ex-VII-15.15}{exercise 15.15}).
+
+(c) Two truth values (\xref{it-VII-5.4}{Proposition 5.4}), and
+\(0 ≠ 1\), so the topos is bivalent. \(ℤ_{3}\) is a group, so it is
+classical (\xref{it-VII-8.15}{Theorem 8.15}), that is, Boolean, and
+\(α ∨ {∼}α\) is valid. It is not well-pointed: \(ℤ_{3}\) acting on
+itself by translation is non-zero and has no fixed point, so no element,
+against \xref{it-VII-8.5}{Theorem 8.5}.
+
+(d) Two truth values, by the same proposition: bivalent. \((ℕ, + , 0)\)
+is not a group, so the topos is not Boolean, and therefore not
+well-pointed (\xref{it-VII-8.11}{Theorem 8.11}). But
+\(\operatorname{Sub}(1) = \{0_{1}, 1_{1}\}\) is a Boolean algebra, so
+\(α ∨ {∼}α\) is valid (\xref{it-VII-11.5}{Theorem 11.5}). Case (d) shows
+again that validity of excluded middle, a statement about
+\(\operatorname{Sub}(1)\), is weaker than being Boolean, a statement
+about all \(\operatorname{Sub}(d)\).}
+\answer{M2}{\([x ≈ y] = m\) means ``\(x\) and \(y\) are equal to degree \(m\)'';
+completion adds the thing that \(x\) and \(y\) both become when
+restricted to \(m\).}{(a) Write \(s = (s(x), s(y))\). For the pair \(x\), \(y\), (S1) says
+\(s(x) ∧ m ≤ s(y)\) and \(s(y) ∧ m ≤ s(x)\), and (S2) says
+\(s(x) ∧ s(y) ≤ m\); the conditions for \(x\), \(x\) and for \(y\),
+\(y\) hold for every \(s\). If \(s(x) = 0\), then \(s(y) ∧ m ≤ 0\), so
+\(s(y) = 0\). If \(s(x) = m\), then \(m ≤ s(y)\), so \(s(y) = m\) or 1,
+and both satisfy all conditions. If \(s(x) = 1\), then \(m ≤ s(y)\) and
+\(s(y) ≤ m\), so \(s(y) = m\).
+
+The singletons are \((0, 0)\), \((m, m)\), \((1, m)\) and \((m, 1)\).
+Now \(\{x\} = ([x ≈ x], [y ≈ x]) = (1, m)\) and \(\{y\} = (m, 1)\). The
+other two are not of the form \(\{a\}\), so \(A\) is not complete.
+
+(b) \(A^{*}\) has the four singletons as elements, with
+\([s ≈ t] = (s(x) ∧ t(x)) ∨ (s(y) ∧ t(y))\)
+(\xref{it-VII-26.10}{Theorem 26.10} (d)). The extents are
+\(E(1, m) = E(m, 1) = 1\), \(E(m, m) = m\) and \(E(0, 0) = 0\), and
+\([(1, m) ≈ (m, 1)] = m\). The sheaf \(F\) given by \(A^{*}\) has
+\(F(1) = \{(1, m), (m, 1)\}\), \(F(m) = \{(m, m)\}\) and
+\(F(0) = \{(0, 0)\}\). The restriction of \(s\) to \(m\) is \(s ∧ m\),
+computed in each coordinate, so both elements of \(F(1)\) restrict to
+\((m, m)\).
+
+(c) In the chain \(Ω\), a set \(C ⊆ {↓}p\) with join \(p\) contains
+\(p\), unless \(p = 0\) and \(C\) may be empty. So for \(p ≠ 0\) the
+sheaf condition says nothing, and for \(p = 0\) it says that \(F(0)\)
+has one element. A sheaf on \(Ω\) is therefore the same as a function
+\(F(1) → F(m)\), an object of \(\mathbf{Set}^{→}\) with stage
+\(0 = F(1)\) and stage \(1 = F(m)\). Here it is the function
+\(\{x, y\} → \{z\}\): two elements that are different now and become
+equal at the next stage, as in the Example of
+\xref{sec-VII-18}{section 18}.}
+\answer{M3}{In a well-pointed topos a bijection on elements is an isomorphism, so it
+is enough to write down the obvious arrow.}{(a) By \xref{it-VII-8.11}{Theorem 8.11}, {[}true, false{]} :
+\(1 + 1 → Ω\) is an isomorphism, and by \xref{it-VII-8.7}{Theorem 8.7},
+\(Ω\) has exactly the two elements
+\({\operatorname{true}} ≠ \operatorname{false}\). So \(1 + 1\) has
+exactly two elements, and these are the injections \(ι_{1}\) and
+\(ι_{2}\), since {[}true, false{]} sends them to true and false. Let
+\(x\) and \(y\) be the two elements of \(a\). The arrow
+\(k = [x, y]\;{:}\;1 + 1 → a\) satisfies \(k ∘ ι_{1} = x\) and
+\(k ∘ ι_{2} = y\). So it is injective and surjective
+(\xref{it-VII-8.13}{Definition 8.13}), hence monic and epic
+(\xref{it-VII-8.14}{Theorem 8.14}), hence an isomorphism
+(\xref{it-VII-7.3}{Corollary 7.3}). ∎
+
+(b) Let \(x\;{:}\;1 → a\) be the only element. The object 1 has only one
+element, so \(x\) is injective, and it is surjective since every element
+of \(a\) is \(x = x ∘ 1_{1}\). As before, \(x\) is an isomorphism. ∎
+
+(c) \(\mathbf{Set}^{2}\) is Boolean, and it is not well-pointed, since
+it has four truth values (\xref{it-VII-8.7}{Theorem 8.7}). In it an
+element of \((A, B)\) is a pair of elements, so (\(\{0, 1\}\),
+\(\{0\}\)) has exactly two elements. But \(1 + 1 =\) (\(\{0, 1\}\),
+\(\{0, 1\}\)) has four, so the two objects are not isomorphic.}
+\answer{M4}{ES must first be used to make \(M\) a group, because in a monoid such as
+\(M_{2}\) the action of \(M\) on itself does have a fixed point.}{If \(M\) has one element, \(M\)-\(\mathbf{Set}\) is isomorphic to
+\(\mathbf{Set}\), where epics are surjections and have sections by the
+axiom of choice. Conversely, suppose that every epic of
+\(M\)-\(\mathbf{Set}\) has a section; that is ES. By Diaconescu's
+theorem (\xref{it-VII-20.10}{Theorem 20.10}), \(M\)-\(\mathbf{Set}\) is
+Boolean, hence classical (\xref{it-VII-11.4}{Theorem 11.4}), so \(M\) is
+a group (\xref{it-VII-8.15}{Theorem 8.15}).
+
+Let \(M\) act on itself by \(m·n = m \ast n\). The arrow \(M → 1\) is
+surjective, so it is epic, and it has a section, an element \(1 → M\).
+By \xref{it-VII-5.4}{Proposition 5.4} (a) this element is a fixed point
+\(x\): \(m \ast x = x\) for every \(m ∈ M\). In a group we may cancel
+\(x\), so \(m = e\) for every \(m\), and \(M\) has one element. ∎
+
+So for a group \(G\) with at least two elements, \(G\)-\(\mathbf{Set}\)
+is Boolean but does not satisfy ES: ``Boolean'' does not imply ``epics
+split''.}
+\answer{M5}{}{By \xref{it-VII-13.6}{Corollary 13.6} (c), \(\mathbf{Top}(I) ⊨ α\) if
+and only if \(𝒪(I) ⊨ α\); and \(π\) may take any open set \(U\) as its
+value. Write \(\operatorname{cl}(U)\) for the closure. Then \(¬U\) is
+the interior of \(I ∖ U\), which is \(I ∖ \operatorname{cl}(U)\) (the
+largest open set disjoint from \(U\)), and so
+\(¬¬U = I ∖ \operatorname{cl}(I ∖ \operatorname{cl}(U))\), the interior
+of \(\operatorname{cl}(U)\).
+
+(a) \(U ∪ ¬U = I\) if and only if \(\operatorname{cl}(U) ⊆ U\), that is,
+\(U\) is closed.
+
+(b) \(¬U ∪ ¬¬U = I\) if and only if \(\operatorname{cl}(U)\) is
+contained in its own interior, that is, \(\operatorname{cl}(U)\) is
+open. ∎
+
+(c) \emph{Sierpiński space} \(\{0, 1\}\) with open sets \(∅\),
+\(\{1\}\), \(\{0, 1\}\): \(\{1\}\) is not closed, since its complement
+\(\{0\}\) is not open, so \(π ∨ {∼}π\) is not valid. The closures of the
+three open sets are \(∅\), \(\{0, 1\}\) and \(\{0, 1\}\), all open, so
+\({∼}π ∨ {∼}{∼}π\) is valid.
+
+\emph{The real line:} \((0, 1)\) is not closed, and its closure
+\([0, 1]\) is not open; both sentences fail.
+
+\emph{Cofinite topology on an infinite set:} any two non-empty open sets
+meet, because the union of two finite sets is not the whole set. So the
+closure of a non-empty open set is the whole space, and
+\({∼}π ∨ {∼}{∼}π\) is valid. But a set with a one-point complement is
+open and not closed, since a one-point set is not open; so \(π ∨ {∼}π\)
+is not valid. ∎}
+\answer{M6}{Injectivity of \(h^{*}\) is only useful when applied to well-chosen
+subobjects; the image of \(h\) is the one that \(h\) is meant to fill.}{We use that \(h^{*}(f)\) has character \(χ_{f} ∘ h\), and that
+subobjects with equal characters are equal.
+
+(a) Let \(h\) be epic and \(h^{*}(f) ≃ h^{*}(g)\). Then
+\(χ_{f} ∘ h = χ_{g} ∘ h\), so \(χ_{f} = χ_{g}\) and \(f ≃ g\).
+Conversely, let \(h^{*}\) be injective. The arrow \(h\) factors through
+\(\operatorname{im}h\), so \(χ ∘ h = \operatorname{true}_{c}\) for the
+character \(χ\) of \(\operatorname{im}h\)
+(\xref{it-VII-7.1}{Lemma 7.1}), that is,
+\(h^{*}(\operatorname{im}h) ≃ 1_{c}\). Also \(h^{*}(1_{d}) ≃ 1_{c}\). By
+injectivity \(\operatorname{im}h ≃ 1_{d}\), so \(\operatorname{im}h\) is
+an isomorphism, and \(h\), which is \(\operatorname{im}h\) after an
+epic, is epic. ∎
+
+(b) Let \(h\) be monic and \(g\;{:}\;b ↣ c\) a subobject of \(c\). Then
+\(h ∘ g\) is a subobject of \(d\), and \(h^{*}(h ∘ g) ≃ g\): if
+\(h ∘ u = h ∘ g ∘ v\), then \(u = g ∘ v\), so the square with sides
+\(g\), \(1_{b}\), \(h ∘ g\) and \(h\) is a pullback. ∎
+
+(c) Let \(G = ℤ_{2}\) act on itself by translation and let
+\(h\;{:}\;G → 1\). A non-empty sub-\(G\)-set of \(G\) is all of \(G\),
+so \(\operatorname{Sub}(G) = \{0_{G}, 1_{G}\}\), and these are
+\(h^{*}(0_{1})\) and \(h^{*}(1_{1})\). So \(h^{*}\) is surjective (even
+bijective), but \(h\) is not injective, so it is not monic.}
+\answer{M7}{``Not zero'' means only ``not zero on any smaller open set'', which is
+weak; ``not invertible'' means ``not invertible on any smaller open
+set'', which is strong.}{(a) By \xref{it-VII-25.8}{Theorem 25.8} (a), \(V ⊩ t ≈ 0\) if and only
+if \(x = 0\) for all \(x ∈ V\). An open \(V ⊆ \{0\}\) is empty, so the
+truth value of \(t ≈ 0\) is \(∅\).
+
+By (f), \(V ⊩ ∃w\,(t · w ≈ 1)\) if and only if \(V\) has a cover on
+whose members \(t\) has a continuous inverse. That forces \(x ≠ 0\) on
+\(V\), and conversely \(1/x\) is a witness on \(ℝ ∖ \{0\}\). So the
+truth value is \(ℝ ∖ \{0\}\).
+
+By (e), every open \(V\) forces \({∼}(t ≈ 0)\), since only \(∅\) forces
+\(t ≈ 0\). So \(V\) forces \({∼}(t ≈ 0) ⊃ ∃w\,(t · w ≈ 1)\) if and only
+if every open \(U ⊆ V\) forces \(∃w\,(t · w ≈ 1)\), that is,
+\(V ⊆ ℝ ∖ \{0\}\). The truth value is \(ℝ ∖ \{0\}\).
+
+(b) Let \(U\) be open, \(v ∈ C(U)\), and let \(W ⊆ U\) be open with
+\(W ⊩ {∼}∃w\,(v · w ≈ 1)\); we show that \(v = 0\) on \(W\), which is
+what clauses (g) and (e) ask for. Suppose \(v(x) ≠ 0\) for some
+\(x ∈ W\). Then \(W^{\prime} = \{y ∈ W\;{:}\;v(y) ≠ 0\}\) is open and
+contains \(x\), and \(1/v\) is continuous on \(W^{\prime}\), so
+\(W^{\prime} ⊩ ∃w\,(v · w ≈ 1)\). By clause (e) for \(∼\),
+\(W^{\prime} = ∅\), a contradiction. ∎
+
+(c) \(C\) satisfies ``what is not invertible is zero'' everywhere, but
+not ``what is not zero is invertible'': the function \(x\) is not zero
+on any non-empty open set, and still it has no inverse near 0. So \(C\)
+is a field in one sense and not in the other, and classically equivalent
+definitions must be told apart inside a topos.}
+\answer{M8}{The density condition says ``ignore edges'', so a sheaf must be a graph
+whose edges carry no information.}{Subgraphs are the subobjects, up to \(≃\)
+(\xref{it-VII-14.2}{Proposition 14.2}); intersections and unions are
+computed on edges and on vertices.
+
+(a) Let \(N\) be the \emph{full} subgraph of \(G\) on the vertices that
+are not in \(H\): it contains every edge of \(G\) with both ends outside
+\(H\). An edge of \(N\) is not in \(H\), since \(H\) contains the ends
+of its edges; so \(N ∩ H\) is empty. If \(K\) is a subgraph with
+\(K ∩ H\) empty, then its vertices lie outside \(H\), and so do the ends
+of its edges; so \(K ⊆ N\). Hence \({−}H = N\), by
+\xref{it-VII-10.10}{Theorem 10.10} (b). Applying this twice, \({−}{−}H\)
+is the full subgraph of \(G\) on the vertices of \(H\).
+
+(b) If \(H\) has a complement \(K\), then \(K ⊆ {−}H\) by
+\xref{it-VII-10.10}{Theorem 10.10} (b), so \(H ∪ {−}H\) is all of \(G\);
+conversely, if \(H ∪ {−}H\) is all of \(G\), then \({−}H\) is a
+complement. All vertices lie in \(H ∪ {−}H\). An edge lies in it if and
+only if it is in \(H\) or has both ends outside \(H\). So
+\(H ∪ {−}H = G\) if and only if every edge with an end in \(H\) is in
+\(H\). ∎
+
+Let \(G\) have two vertices \(x\), \(y\) and one edge from \(x\) to
+\(y\), and let \(H\) consist of the two vertices without the edge. Then
+\({−}{−}H = G ≠ H\). So the topos of graphs is not Boolean.
+
+(c) A subgraph \(H ⊆ G\) is dense for \(¬ ∘ ¬\) if and only if
+\({−}H = 0\) (\xref{ex-VII-24.14}{exercise 24.14}), that is, \(H\)
+contains all vertices of \(G\).
+
+\emph{Only if.} Let \(G\) be a sheaf, let \(D\) be the graph with two
+vertices \(x_{0}\), \(y_{0}\) and one edge from \(x_{0}\) to \(y_{0}\),
+and \(D^{\prime} ⊆ D\) the subgraph of the two vertices. \(D^{\prime}\)
+is dense. An arrow \(D^{\prime} → G\) is a pair \((x, y)\) of vertices,
+an arrow \(D → G\) is an edge, and restriction to \(D^{\prime}\) sends
+an edge to the pair of its ends. The sheaf condition says that this is a
+bijection.
+
+\emph{If.} Let \(G\) have exactly one edge for each ordered pair of
+vertices, let \(H ⊆ K\) be dense and \(g\;{:}\;H → G\) an arrow. An
+extension \(K → G\) is given on vertices, all of which are in \(H\). An
+edge of \(K\) from \(x\) to \(y\) must go to the only edge of \(G\) from
+\(g(x)\) to \(g(y)\), and this defines an arrow of graphs. It extends
+\(g\), since \(g\) too sends an edge of \(H\) from \(x\) to \(y\) to an
+edge from \(g(x)\) to \(g(y)\), and there is only one. So there is
+exactly one extension, and since every dense monic is, up to
+isomorphism, the inclusion of a dense subgraph, \(G\) is a sheaf. ∎
+
+A sheaf is determined by its set of vertices, so the topos of
+\(¬¬\)-sheaves is equivalent to \(\mathbf{Set}\); it is Boolean, as
+\xref{it-VII-24.7}{Theorem 24.7} promises.}
+\answer{M9}{Disjunctivity turns a true disjunction into a decision, and excluded
+middle provides the disjunction. \(M_{2}\) shows that ``Boolean'' is not
+needed.}{Suppose \(ℰ\) is bivalent. It is disjunctive by
+\xref{it-VII-12.13}{Theorem 12.13}, and it validates the tautology
+\(π ∨ {∼}π\) by \xref{it-VII-9.10}{Theorem 9.10}.
+
+Conversely, suppose \(ℰ\) is disjunctive and \(ℰ ⊨ π ∨ {∼}π\). Let \(v\)
+be a truth value and take a valuation with \(V(π) = v\). Then
+\(v ∨ ¬v = \operatorname{true}\), so \(v = \operatorname{true}\) or
+\(¬v = \operatorname{true}\). In the second case let \(f\) be the
+subobject of 1 classified by \(v\). Then \({−}f\) has character
+\(¬v = \operatorname{true}\), so \({−}f ≃ 1_{1}\), and
+\(f ≃ f ∩ 1_{1} ≃ f ∩ {−}f ≃ 0_{1}\) (\xref{it-VII-10.10}{Theorem 10.10}
+(c)). So \(v = \operatorname{false}\). Since \(ℰ\) is non-degenerate,
+\({\operatorname{true}} ≠ \operatorname{false}\), and \(ℰ\) is bivalent.
+∎
+
+\(\mathbf{Set}^{→}\) is disjunctive (\xref{ex-VII-12.8}{exercise 12.8})
+but does not validate \(π ∨ {∼}π\) (\xref{ex-VII-9.15}{exercise 9.15}).
+\(\mathbf{Set}^{2}\) is Boolean, so it validates \(π ∨ {∼}π\), but it is
+not bivalent, so by \xref{it-VII-12.13}{Theorem 12.13} it is not
+disjunctive: (true, false) \(∨\) (false, true)
+\(= \operatorname{true}\).}
+\answer{M10}{Write the four conditions around the cycle \(p_{1}\), \(q_{1}\),
+\(p_{2}\), \(q_{2}\); an odd number of exchanges cannot be satisfied.}{The poset has no chain \(p < q < r\), so there is nothing to check for
+composites, and \(F\) is a functor.
+
+(a) An arrow of \(\mathbf{Set}^{P}\) is epic if and only if it is
+surjective at each stage (\xref{ex-VII-14.11}{exercise 14.11}), and no
+\(F(r)\) is empty; so \(F → 1\) is epic. A section would be an element
+of \(F\): a choice of \(x_{r} ∈ F(r)\) for each \(r\), preserved by the
+transition maps. The first three transitions give \(x\) at \(q_{1} = x\)
+at \(p_{1}\), \(x\) at \(q_{2} = x\) at \(p_{1}\) and \(x\) at
+\(q_{1} = x\) at \(p_{2}\). So all four values are equal. But the fourth
+gives \(x\) at \(q_{2} = 1 −\) (\(x\) at \(p_{2}\)), a contradiction. ∎
+
+(b) At each stage, \(F(r) × F(r)\) is the disjoint union of
+\(D(r) = \{(0, 0), (1, 1)\}\) and \(N(r) = \{(0, 1), (1, 0)\}\). Each
+transition map of \(F\) is a bijection of \(\{0, 1\}\), so it sends
+equal elements to equal ones and different elements to different ones.
+So \(D\) and \(N\) are subobjects of \(F × F\), and \(F × F ≅ D + N\),
+since coproducts are pointwise. The first projection restricts to arrows
+\(D → F\) and \(N → F\) that are bijective at each stage; so \(D ≅ F\)
+and \(N ≅ F\). ∎
+
+(c) \(1 + 1\) has the elements \(ι_{1}\) and \(ι_{2}\), and \(F\) has
+none. At each stage both have two elements. ∎
+
+So in \(\mathbf{Set}^{P}\) none of ES, SS and NE holds. \(F\) is a
+``twisted'' set of two elements, the poset version of the two square
+roots of \(z\) over \(ℂ ∖ \{0\}\)
+(\xref{it-VII-25.10}{Proposition 25.10}): locally there are two choices,
+and going round once exchanges them.}
+\answer{M11}{A disjunction in \(\operatorname{Sh}(Y)\) is a local statement, while an
+element of \(C(Y)\) is global; disconnected spaces show the difference.}{(a) Let \(R\) be a local ring in the ordinary sense, and \(x ∈ R\) with
+\(x^{2} = x\), so \(x(1 − x) = 0\). One of \(x\), \(1 − x\) is
+invertible. If \(x\) is, then \(1 − x = 0\), so \(x = 1\); if \(1 − x\)
+is, then \(x = 0\). This argument is a derivation in first-order logic
+from the axioms of \(T\). The theory \(T\) is geometric and so is the
+sequent, so by \xref{it-VII-29.7}{Theorem 29.7} it holds in every model
+of \(T\) in every Grothendieck topos. ∎
+
+(b) \emph{\(0 ≈ 1 ⇒ ⊥\):} \(V ⊩ 0 ≈ 1\) only for \(V = ∅\). \emph{The
+second axiom:} let \(f ∈ C(V)\). The open sets
+\(\{y ∈ V\;{:}\;f(y) ≠ 0\}\) and \(\{y ∈ V\;{:}\;f(y) ≠ 1\}\) cover
+\(V\), and \(f\) has the inverse \(1/f\) on the first, \(1 − f\) the
+inverse 1\(/(1 − f)\) on the second. So \(V\) forces the disjunction.
+The ring axioms are equations between functions. So \(C\) is a model of
+\(T\).
+
+If \(f · f = f\), then \(f(y) ∈ \{0, 1\}\) for every \(y\), and \(f\) is
+continuous, so it is constant on each of the intervals \(({−}∞, 0)\) and
+\((0, ∞)\) (they are connected: \xref{sec-IV-8}{Book IV, section 8}).
+Conversely each choice of 0 or 1 on the two intervals gives a continuous
+function on \(Y\). So there are four: 0, 1, and the two functions that
+are 1 on one interval and 0 on the other.
+
+(c) The truth of \(x ≈ 0 ∨ x ≈ 1\) at \(f\) over \(Y\) means that \(Y\)
+has an open cover on each member of which \(f = 0\) or \(f = 1\). For
+all four functions the cover by the two intervals does this. It does not
+mean that \(f = 0\) on all of \(Y\) or \(f = 1\) on all of \(Y\). The
+ordinary ring \(C(Y)\) is not a local ring: for the function \(f\) that
+is 1 on \((0, ∞)\) and 0 on \(({−}∞, 0)\), neither \(f\) nor \(1 − f\)
+is invertible.}
+\answer{M12}{Counting relations directly means testing \(2^{4}\) or \(2^{9}\) of
+them; the collapse replaces the count by a short list of sets.}{(a) \emph{Claim: a transitive set \(T\) with \(n ≥ 1\) elements is
+\(S ∪ \{x\}\), where \(S\) is a transitive set with \(n − 1\) elements,
+\(x ⊆ S\) and \(x ∉ S\).}
+
+Build subsets of \(T\), starting with \(S_{0} = ∅\). If \(S ⊆ T\) is
+transitive and \(S ≠ T\), then by Regularity \(T ∖ S\) has a member
+\(x\) with no member in \(T ∖ S\). As \(T\) is transitive, \(x ⊆ T\), so
+\(x ⊆ S\), and \(S ∪ \{x\}\) is again transitive. After \(n\) steps we
+reach \(T\), and the set before the last step is \(S\).
+
+So we list. With 0 elements: \(∅\). With 1: \(x ⊆ ∅\), so \(x = ∅\) and
+\(T = \{∅\}\). With 2: \(x ⊆ \{∅\}\) and \(x ∉ \{∅\}\), so \(x = \{∅\}\)
+and \(T = \{∅, \{∅\}\}\). With 3: \(x\) is a subset of \(\{∅, \{∅\}\}\)
+and not a member of it, so \(x = \{\{∅\}\}\) or \(x = \{∅, \{∅\}\}\).
+All of these sets are transitive, so there are five: one each with 0, 1
+and 2 elements, and two with 3 elements, \(\{∅, \{∅\}, \{\{∅\}\}\}\) and
+\(\{∅, \{∅\}, \{∅, \{∅\}\}\}\).
+
+(b) Let \(R\) be an extensional and well-founded relation on \(a\). By
+the collapsing lemma (\xref{it-VII-22.5}{Definition 22.5}; a theorem of
+ZF) there are a transitive set \(T\) and a bijection \(f\;{:}\;a → T\)
+with \(x\,R\,y\) if and only if \(f(x) ∈ f(y)\). If
+\(f^{\prime}\;{:}\;a → T^{\prime}\) is another such pair, then
+\(f^{\prime} ∘ f^{-1}\;{:}\;T → T^{\prime}\) is a bijection that
+preserves and reflects \(∈\), so it is the identity and
+\(T = T^{\prime}\) (\xref{ex-VII-22.15}{exercise 22.15}); hence
+\(f^{\prime} = f\).
+
+Conversely, every bijection \(f\) from \(a\) to a transitive set defines
+such a relation on \(a\), since \(∈\) is extensional and well-founded on
+\(T\). So the number of transitive set objects on a set with \(n\)
+elements is \(n!\) times the number of transitive sets with \(n\)
+elements. For \(n = 2\) it is \(2 · 1 = 2\), and for \(n = 3\) it is
+\(6 · 2 = 12\). ∎}
+\answer{M13}{Equivariance and \(j ∘ {\operatorname{true}} = \operatorname{true}\)
+leave four maps, and \(∧\) removes one of them. For the sheaves, one
+well-chosen dense monic, \(\{0\} ⊆ M_{2}\), already gives the whole
+condition.}{\(Ω = \{∅, \{0\}, M\}\) with \(M = \{0, 1\}\), where 1 acts trivially, 0
+sends \(∅\) to \(∅\) and the other two to \(M\), and true picks \(M\);
+\(∧\) is \(∩\) (\xref{sec-VII-5}{sections 5} and \xref{sec-VII-9}{9}).
+Let \(j\) be a topology. Then \(j(M) = M\). Since \(∅\) is a fixed
+point, \(j(∅)\) is a fixed point: \(∅\) or \(M\). Since
+\(0·j(\{0\}) = j(0·\{0\}) = j(M) = M\), \(j(\{0\})\) is \(\{0\}\) or
+\(M\).
+
+\emph{Case \(j(∅) = ∅\).} If \(j(\{0\}) = \{0\}\), then \(j = 1_{Ω}\).
+If \(j(\{0\}) = M\), then \(j\) is \(¬ ∘ ¬\), because \(¬\{0\} = ∅\) and
+\(¬∅ = M\). Both are topologies (\xref{ex-VII-24.3}{exercises 24.3} and
+\xref{ex-VII-24.9}{24.9}).
+
+\emph{Case \(j(∅) = M\).} From \(∅ = ∅ ∩ \{0\}\) we get
+\(M = j(∅) = j(∅) ∩ j(\{0\}) = j(\{0\})\). So \(j\) is the constant map
+with value \(M\), which is a topology
+(\xref{it-VII-24.9}{Proposition 24.9}). So there are exactly three
+topologies: \(1_{Ω}\), \(¬ ∘ ¬\) and
+\({\operatorname{true}} ∘ {!}_{Ω}\).
+
+\emph{Sheaves.} For \(1_{Ω}\) every object is a sheaf
+(\xref{ex-VII-24.3}{exercise 24.3}). For
+\({\operatorname{true}} ∘ {!}_{Ω}\) only the terminal object is, up to
+isomorphism (\xref{it-VII-24.9}{Proposition 24.9}). For \(¬ ∘ ¬\): a
+sub-\(M_{2}\)-set \(X ⊆ Y\) is dense if and only if \(χ(y) ≠ ∅\) for
+every \(y ∈ Y\), where \(χ(y) = \{m\;{:}\;m·y ∈ X\}\); that is,
+\(0·y ∈ X\) for every \(y ∈ Y\).
+
+\emph{Claim: \(B\) is \(a\,¬¬\)-sheaf if and only if the action on \(B\)
+is trivial.} Suppose \(B\) is a sheaf. Let \(Y\) be \(M_{2}\) acting on
+itself and \(X = \{0\}\), which is dense. Arrows \(Y → B\) are the
+elements of \(B\), by \(g ↦ g(1)\), and arrows \(X → B\) are the fixed
+points of \(B\); restriction to \(X\) sends \(b\) to \(0·b\). So
+\(b ↦ 0·b\) is a bijection from \(B\) to its fixed points. Now \(b\) and
+\(0·b\) have the same image, because \(0·(0·b) = 0·b\). So \(b = 0·b\)
+for every \(b\), and the action is trivial.
+
+Conversely, let the action on \(B\) be trivial, \(X ⊆ Y\) dense and
+\(g\;{:}\;X → B\) an arrow. An extension \(g^{\prime}\) must satisfy
+\(g^{\prime}(y) = 0·g^{\prime}(y) = g^{\prime}(0·y) = g(0·y)\), so there
+is at most one. This formula does define an extension: it is
+equivariant, since \(g(0·(m·y)) = g(0·y)\) for \(m = 0\), 1, and for
+\(y ∈ X\), \(g(0·y) = 0·g(y) = g(y)\). ∎
+
+So the \(¬¬\)-sheaves are the sets with trivial action, with all
+functions as arrows: a category isomorphic to \(\mathbf{Set}\).}
+\answer{M14}{To refute the formula, \(φ\) must become true just when the new element
+that spoils \(∀v\,ψ\) appears.}{(a) By the adjunction \(p^{-1} ⊣ ∀_{p}\)
+(\xref{it-VII-27.4}{Theorem 27.4}), we must show
+\(p^{-1}(f ∪ ∀_{p}(g)) ⊆ p^{-1}(f) ∪ g\). The left side is
+\(p^{-1}(f) ∪ p^{-1}(∀_{p}(g))\) (\xref{it-VII-10.6}{Proposition 10.6}),
+and \(p^{-1}(∀_{p}(g)) ⊆ g\), by the same adjunction applied to
+\(∀_{p}(g) ⊆ ∀_{p}(g)\). ∎
+
+(b) Let \(ℰ\) be Boolean. In the Boolean algebras
+\(\operatorname{Sub}(b)\) and \(\operatorname{Sub}(a)\), \({−}x\) is the
+complement of \(x\), and \(A ⊆ B ∪ C\) if and only if \(A ∩ {−}B ⊆ C\)
+(\xref{it-VII-9.4}{Proposition 9.4} (b)); also
+\(p^{-1}({−}f) ≃ {−}p^{-1}(f)\) (\xref{it-VII-10.6}{Proposition 10.6}).
+For every subobject \(h\) of \(b\), \(h ⊆ ∀_{p}(p^{-1}(f) ∪ g)\) if and
+only if \(p^{-1}(h) ⊆ p^{-1}(f) ∪ g\), if and only if
+\(p^{-1}(h) ∩ p^{-1}({−}f) ⊆ g\), if and only if
+\(p^{-1}(h ∩ {−}f) ⊆ g\), if and only if \(h ∩ {−}f ⊆ ∀_{p}(g)\), if and
+only if \(h ⊆ f ∪ ∀_{p}(g)\). Two subobjects with the same subobjects
+below them are equal. ∎
+
+(c) Let \(a\) be the inclusion \(\{u\} → \{u, v\}\) of stage 0 in stage
+1, let \(b = 1\), and \(p\;{:}\;a → 1\). Let \(f\) be the subobject of 1
+that is empty at stage 0 and full at stage 1, and \(g\) the subobject of
+\(a\) with \(\{u\}\) at both stages. Then \(p^{-1}(f)\) is \(∅\) at
+stage 0 and \(\{u, v\}\) at stage 1, so \(p^{-1}(f) ∪ g\) is all of
+\(a\), and \(∀_{p}\) of it is \(1_{1}\)
+(\xref{it-VII-27.5}{Corollary 27.5}). But \(∀_{p}(g)\) is empty at both
+stages, because \(v\) appears at stage 1 and is not in \(g\)
+(\xref{it-VII-27.7}{Theorem 27.7}). So \(f ∪ ∀_{p}(g) ≃ f\), which is
+not \(1_{1}\).
+
+By \xref{it-VII-27.6}{Proposition 27.6} the formula is
+\(∀v\,(φ ∨ ψ(v)) ⊃ (φ ∨ ∀v\,ψ(v))\), with \(v\) not free in \(φ\). It is
+valid in Boolean toposes and not in all toposes; its converse is valid
+in all.}
+\answer{M15}{List the partial elements first; they must be the elements of
+\(\tilde{a}\), so they tell you its stage-0 set.}{Let \((δ^{\prime}, g)\) be a partial arrow from
+\(δ\;{:}\;D_{0} → D_{1}\) to \(α\). Up to isomorphism \(δ^{\prime}\) is
+given by subsets \(D_{0}^{\prime} ⊆ D_{0}\) and
+\(D_{1}^{\prime} ⊆ D_{1}\) with \(δ(D_{0}^{\prime}) ⊆ D_{1}^{\prime}\)
+(\xref{it-VII-3.5}{Lemma 3.5}), and \(g\) by functions
+\(g_{0}\;{:}\;D_{0}^{\prime} → A_{0}\) and
+\(g_{1}\;{:}\;D_{1}^{\prime} → A_{1}\) with \(α ∘ g_{0} = g_{1} ∘ δ\) on
+\(D_{0}^{\prime}\).
+
+(a) \(η\) is an arrow of \(\mathbf{Set}^{→}\), since \(\tilde{α}\) is
+\(α\) on \(A_{0}\), and it is monic.
+
+\emph{Existence.} Define \(k_{1}(y) = g_{1}(y)\) for
+\(y ∈ D_{1}^{\prime}\) and \(k_{1}(y) = ∗\) otherwise. Define
+\(k_{0}(x) = g_{0}(x)\) if \(x ∈ D_{0}^{\prime}\);
+\(k_{0}(x) = g_{1}(δ(x))\), in the summand \(A_{1}\), if
+\(x ∉ D_{0}^{\prime}\) but \(δ(x) ∈ D_{1}^{\prime}\); and
+\(k_{0}(x) = ∗\) otherwise.
+
+Then \(\tilde{α} ∘ k_{0} = k_{1} ∘ δ\): in the first case both sides at
+\(x\) are \(α(g_{0}(x)) = g_{1}(δ(x))\), in the second both are
+\(g_{1}(δ(x))\), in the third both are \(∗\). So \(k = (k_{0}, k_{1})\)
+is an arrow. Pullbacks are computed at each stage:
+\(k_{0}^{-1}(A_{0}) = D_{0}^{\prime}\), where \(k_{0}\) is \(g_{0}\),
+and \(k_{1}^{-1}(A_{1}) = D_{1}^{\prime}\), where \(k_{1}\) is
+\(g_{1}\). So the square is a pullback.
+
+\emph{Uniqueness.} Let \(k = (k_{0}, k_{1})\) make the square a
+pullback. At stage 1 this says that \(k_{1}\) is \(g_{1}\) on
+\(D_{1}^{\prime}\) and \(∗\) elsewhere, as in \(\mathbf{Set}\)
+(\xref{it-VII-19.4}{Proposition 19.4}). At stage 0, \(k_{0}\) is
+\(g_{0}\) on \(D_{0}^{\prime}\), and for \(x ∉ D_{0}^{\prime}\),
+\(k_{0}(x) ∉ A_{0}\), so \(k_{0}(x)\) lies in \(A_{1} + \{∗\}\). On this
+set \(\tilde{α}\) is injective, and
+\(\tilde{α}(k_{0}(x)) = k_{1}(δ(x))\). So \(k_{0}(x)\) is determined
+too. ∎
+
+(b) Partial elements of \(a\) are elements of \(\tilde{a}\), and an
+element of an object of \(\mathbf{Set}^{→}\) is an element of its
+stage-0 set (its value at stage 1 is then determined). So there are
+\(k + n + 1\): with extent true, the \(k\) elements of \(A_{0}\); with
+extent the middle truth value (undefined at stage 0, defined at stage
+1), the \(n\) elements of \(A_{1}\); with extent false, one.
+
+(c) \(0_{a}\) picks \(∗\) at both stages. So \([η, 0_{a}]\) is the
+inclusion of \(A_{0} + \{∗\}\) in \(A_{0} + A_{1} + \{∗\}\) at stage 0
+and the identity at stage 1. It is an isomorphism if and only if
+\(A_{1} = ∅\), and then \(A_{0} = ∅\) as well: only for \(a ≅ 0\). This
+agrees with \xref{it-VII-19.6}{Theorem 19.6}, since \(\mathbf{Set}^{→}\)
+is not Boolean. For \(a = 1\) we recover \(Ω\), with 3 elements over 2.}
+\answer{M16}{}{The three laws of a topology give \(p ≤ j(p)\), \(j(j(p)) = j(p)\),
+\(j(p ∧ q) = j(p) ∧ j(q)\), and \(p ≤ q\) implies \(j(p) ≤ j(q)\)
+(\xref{sec-VII-25}{section 25}).
+
+(a) We show \(j(p ∨ q) = j(j(p) ∨ j(q))\) for all \(p\), \(q\); with
+\(p = V(α)\) and \(q = V(β)\) this is the claim. From \(p ≤ j(p)\) and
+\(q ≤ j(q)\), \(p ∨ q ≤ j(p) ∨ j(q)\), so \(j(p ∨ q) ≤ j(j(p) ∨ j(q))\).
+Conversely \(j(p) ≤ j(p ∨ q)\) and \(j(q) ≤ j(p ∨ q)\), so
+\(j(p) ∨ j(q) ≤ j(p ∨ q)\), and applying \(j\) gives
+\(j(j(p) ∨ j(q)) ≤ j(j(p ∨ q)) = j(p ∨ q)\). ∎
+
+(b) Let \(j(q) = q\). Then
+\(p ∧ j(p ⇒ q) ≤ j(p) ∧ j(p ⇒ q) = j(p ∧ (p ⇒ q)) ≤ j(q) = q\), so
+\(j(p ⇒ q) ≤ p ⇒ q\). The other inequality always holds. ∎
+
+(c) \emph{Meet and greatest element:} if \(p\), \(q ∈ H_{j}\), then
+\(j(p ∧ q) = j(p) ∧ j(q) = p ∧ q\), so \(p ∧ q ∈ H_{j}\), and it is the
+meet there; and \(j\)(true) \(= \operatorname{true}\).
+
+\emph{Implication:} for \(p\), \(q ∈ H_{j}\), \(p ⇒ q ∈ H_{j}\) by (b),
+and for \(r ∈ H_{j}\), \(r ≤ p ⇒ q\) if and only if \(p ∧ r ≤ q\),
+because this holds in \(H\).
+
+\emph{Join:} \(j(p ∨ q)\) is in \(H_{j}\) and lies above \(p\) and
+\(q\); if \(r ∈ H_{j}\) lies above \(p\) and \(q\), then \(p ∨ q ≤ r\),
+so \(j(p ∨ q) ≤ j(r) = r\). So the join in \(H_{j}\) is \(j(p ∨ q)\),
+and in the same way the least element is \(j\)(false). So \(H_{j}\) is a
+Heyting algebra, with \(∧\) and \(⇒\) as in \(H\), but in general not
+with the same \(∨\) and \(⊥\). ∎
+
+(d) Now \(j(p) = ¬¬p\). The least element is
+\(¬¬{\operatorname{false}} = \operatorname{false}\), so the negation of
+\(p\) in \(H_{j}\) is \(p ⇒ {\operatorname{false}} = ¬p\), as in \(H\).
+The join of \(p\) and \(¬p\) in \(H_{j}\) is \(¬¬(p ∨ ¬p)\). Since
+\(¬(p ∨ ¬p) = ¬p ∧ ¬¬p = \operatorname{false}\), it is
+\(¬{\operatorname{false}} = \operatorname{true}\). By
+\xref{it-VI-11.5}{Book VI, Proposition 11.5} (a), \(H_{j}\) is Boolean.
+∎
+
+The elements of \(H_{j}\) are the arrows \(1 → Ω_{j}\), the truth values
+of the topos of \(j\)-sheaves (\xref{it-VII-24.7}{Theorem 24.7}). By
+(c), a disjunction of \(j\)-sheaf truth values is the ``local''
+disjunction \(∇(α ∨ β)\), as in Kripke--Joyal semantics.}
+\answer{M17}{\(U\) forgets that two different elements may become equal under the
+action, and only a formula that looks ahead, one with \(∼\), \(⊃\) or
+\(∀\), can notice it.}{(a) \(M\)-\(\mathbf{Set}\) is \(\mathbf{Set}^{M}\) for the monoid seen
+as a category with one object, and \(U\) is evaluation at that object,
+so this is a case of \xref{ex-VII-28.10}{exercise 28.10}; here is the
+direct proof. For a set \(S\) let \(R(S)\) be the set of functions
+\(φ\;{:}\;M → S\) with the action \((m·φ)(n) = φ(n \ast m)\); this is an
+action, since
+\((m·(k·φ))(n) = (k·φ)(n \ast m) = φ(n \ast m \ast k) = ((m \ast k)·φ)(n)\).
+
+For an \(M\)-set \(X\) and a function \(g\;{:}\;UX → S\), let
+\(\hat{g}(x)\) be the function \(n ↦ g(n·x)\). It is equivariant:
+\(\hat{g}(m·x)(n) = g((n \ast m)·x) = (m·\hat{g}(x))(n)\). Conversely an
+equivariant \(h\;{:}\;X → R(S)\) gives the function \(x ↦ h(x)(e)\).
+These are inverse to each other: \(\hat{g}(x)(e) = g(x)\), and
+\(h(n·x)(e) = (n·h(x))(e) = h(x)(n)\). The bijection is natural, so
+\(U ⊣ R\).
+
+Limits in \(M\)-\(\mathbf{Set}\) are computed in \(\mathbf{Set}\)
+(\xref{it-VII-5.3}{Theorem 5.3}), so \(U\) is left exact, and \((U, R)\)
+is a geometric morphism \(p\;{:}\;\mathbf{Set} → M\)-\(\mathbf{Set}\)
+with \(p^{*} = U\). \(U\) is faithful, since equivariant maps are
+functions; so \(p\) is surjective.
+
+(b) This is \xref{it-VII-29.4}{Theorem 29.4} (C) for the surjection
+\(p\). ∎
+
+(c) Let \(X = \{a, b\}\) with \(0·a = 0·b = a\). The formula \(x ≈ y\)
+is interpreted by the diagonal \(Δ\) of \(X × X\), and \({∼}(x ≈ y)\) by
+\({−}Δ\), which is the set of pairs that no element of \(M_{2}\) moves
+into \(Δ\) (\xref{ex-VII-11.15}{exercise 11.15}). The pairs outside
+\(Δ\) are \((a, b)\) and \((b, a)\), and 0 sends both to \((a, a) ∈ Δ\).
+So \({−}Δ = ∅\), and \(Δ ∪ {−}Δ = Δ\) is not all of \(X × X\): the
+formula is not true in \(X\). In \(UX\), a set with two elements, it is
+true.
+
+This does not contradict (b), because \(∼\) is not allowed in a
+geometric sequent: \(U\) preserves \(∪\) but not \(−\), since
+\(U({−}Δ) = ∅\) while the complement of \(UΔ\) has two elements. So a
+topos can have a single point that is sufficient and still not be
+Boolean.}
+\answer{M18}{A natural numbers object is defined by arrows \emph{out of} \(N\), and a
+left adjoint is exactly the kind of functor whose value is known through
+the arrows out of it.}{\(f^{*}\) preserves finite limits, so \(f^{*}(1)\) is terminal; let
+\(i\;{:}\;1 → f^{*}(1)\) be the unique isomorphism. ``\(f^{*}(0)\)'' as
+an element of \(f^{*}(N)\) means \(f^{*}(0) ∘ i\).
+
+(a) Let \(x\;{:}\;1 → a\) be an element and \(t\;{:}\;a → a\) an arrow
+of \(ℱ\). The adjunction \(f^{*} ⊣ f_{*}\) gives a natural bijection
+\(h ↦ \hat{h}\) from arrows \(f^{*}(c) → a\) to arrows \(c → f_{*}(a)\).
+Naturality says: for \(u\;{:}\;c^{\prime} → c\), \(h ∘ f^{*}(u)\)
+corresponds to \(\hat{h} ∘ u\), and \(t ∘ h\) corresponds to
+\(f_{*}(t) ∘ \hat{h}\).
+
+Let \(\hat{x}\;{:}\;1 → f_{*}(a)\) correspond to
+\(x ∘ i^{-1}\;{:}\;f^{*}(1) → a\). An arrow \(h\;{:}\;f^{*}(N) → a\)
+satisfies \(h ∘ f^{*}(0) ∘ i = x\) if and only if
+\(h ∘ f^{*}(0) = x ∘ i^{-1}\), if and only if \(\hat{h} ∘ 0 = \hat{x}\).
+It satisfies \(h ∘ f^{*}(s) = t ∘ h\) if and only if
+\(\hat{h} ∘ s = f_{*}(t) ∘ \hat{h}\).
+
+Since \(N\) is a natural numbers object of \(ℰ\), exactly one arrow
+\(\hat{h}\;{:}\;N → f_{*}(a)\) satisfies the two equations on the right.
+So exactly one \(h\) satisfies the two on the left. ∎
+
+(b) A Grothendieck topos \(ℱ\) has a geometric morphism
+\(f\;{:}\;ℱ → \mathbf{Set}\), with \(f^{*}(S)\) a coproduct of \(S\)
+copies of 1 (\xref{sec-VII-28}{section 28}). By (a), \(f^{*}(ℕ)\), a
+coproduct of \(ℕ\) copies of 1, is a natural numbers object of \(ℱ\). In
+\(\mathbf{Set}^{𝒞}\) this is the constant functor \(ℕ\) of
+\xref{it-VII-21.4}{Theorem 21.4}, and on a space the sheaf of locally
+constant functions into \(ℕ\).
+
+(c) If \(f\;{:}\;\mathbf{Finset} → \mathbf{Set}\) were a geometric
+morphism, \(f^{*}(ℕ)\) would be a natural numbers object of
+\(\mathbf{Finset}\). There is none (\xref{ex-VII-21.9}{exercise 21.9}).
+∎
+
+(This does not contradict the general construction of global sections:
+\(\mathbf{Finset}\) does not have coproducts of infinitely many copies
+of 1.)}
+
+\clearpage

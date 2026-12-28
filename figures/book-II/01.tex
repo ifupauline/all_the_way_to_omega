@@ -1,0 +1,24 @@
+% Section II.1
+\newcommand{\figIIoneTests}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}\draw[blob] (0,0) ellipse (1.6 and 1.1); \node at (-1.35,1.1) {$\mathbb R$}; \node[pt,label=left:$3$] (a) at (-.6,.35) {}; \node[pt,label=left:$0$] (b) at (-.6,-.4) {}; \node[font=\large,text=ac] (q) at (.75,0) {?}; \draw[act] (a) -- (q); \draw[act] (b) -- (q); \node[font=\small,align=center] at (0,-1.6) {$3/0$: no answer};\end{scope}
+\begin{scope}[xshift=4.6cm]\draw[blob] (0,0) ellipse (1.6 and 1.1); \node at (-1.35,1.1) {$\mathbb R$}; \node[pt,label=left:$1$] (a) at (-.6,.35) {}; \node[pt,label=left:$4$] (b) at (-.6,-.4) {}; \coordinate (m) at (-.12,0); \coordinate (k) at (.12,0); \node[hot,label=right:$2$] (p) at (.62,.4) {}; \node[hot,label=right:$-2$] (q) at (.62,-.4) {}; \draw[bl,line width=.8pt] (a) -- (m) (b) -- (m) -- (k); \draw[act] (k) -- (p); \draw[act] (k) -- (q); \node[font=\small,align=center] at (0,-1.6) {square is $1\cdot 4$: two answers};\end{scope}
+\begin{scope}[xshift=9.2cm]\draw[blob] (0,0) ellipse (1.6 and 1.1); \node at (-1.35,1.1) {$\mathbb Z$}; \node[pt,label=left:$3$] (a) at (-.6,.35) {}; \node[pt,label=left:$4$] (b) at (-.6,-.4) {}; \coordinate (m) at (.3,0); \node[hot,label=right:$\tfrac34$] (p) at (2.05,0) {}; \draw[bl,line width=.8pt] (a) -- (m) (b) -- (m); \draw[act] (m) -- (p); \node[font=\small,align=center] at (0,-1.6) {$3/4$: the answer is outside};\end{scope}
+\end{tikzpicture}}{\lab{Three ways to fail.} An operation takes two elements of the set and gives back exactly one element of the same set. None of these three rules does that.}}
+
+\newcommand{\figIIoneTable}{\drawing{\begin{tikzpicture}[x=.92cm,y=.62cm]
+\node[IIhd] at (0,0) {$\max$}; \foreach \k in {0,1,2} {\node[IIhd] at (\k+1,0) {$\k$}; \node[IIhd] at (0,-\k-1) {$\k$};}
+\foreach \r/\c/\v in {0/0/0,0/1/1,0/2/2,1/0/1,1/1/1,2/0/2,2/1/2,2/2/2} \node[IIcell] at (\c+1,-\r-1) {$\v$};
+\node[IIhot] at (3,-2) {$2$};
+\draw[act] (-1.5,-2) node[left,text=black,font=\small] {row $a = 1$} -- (-.6,-2); \draw[act] (3,1.5) node[above,text=black,font=\small] {column $b = 2$} -- (3,.6);
+\end{tikzpicture}}{\lab{An operation as a table.} Here $a * b$ is the larger of $a$ and $b$, on the set $\{0, 1, 2\}$. The coloured entry says that $1 * 2 = 2$.}}
+
+\newcommand{\figIIoneTrees}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={inner sep=3pt}]
+\foreach \s/\ta/\tb in {0/{a*b}/{(a*b)*c}} {\node (a) at (0,2) {$a$}; \node (b) at (1.2,2) {$b$}; \node (c) at (2.4,2) {$c$}; \node (x) at (.6,1) {$a*b$}; \node[text=ac] (y) at (1.2,0) {$(a*b)*c$}; \draw[act] (a) -- (x); \draw[act] (b) -- (x); \draw[act] (x) -- (y); \draw[act] (c) -- (y);}
+\node[font=\Large] at (3.9,0) {$=$};
+\begin{scope}[xshift=5.4cm]\node (a) at (0,2) {$a$}; \node (b) at (1.2,2) {$b$}; \node (c) at (2.4,2) {$c$}; \node (x) at (1.8,1) {$b*c$}; \node[text=ac] (y) at (1.2,0) {$a*(b*c)$}; \draw[act] (b) -- (x); \draw[act] (c) -- (x); \draw[act] (x) -- (y); \draw[act] (a) -- (y);\end{scope}
+\end{tikzpicture}}{\lab{What associativity says.} The three elements stay in the same order. You may start on the left or on the right, and the result is the same.}}
+
+\newcommand{\figIIoneDisguise}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=5.5em,row sep=2.4em]
+2,\ 3 \arrow[r, mapsto, "a + b + ab"] \arrow[d, mapsto, "\text{add }1"'] \& 11 \arrow[d, mapsto, "\text{add }1"] \\
+3,\ 4 \arrow[r, mapsto, "\text{multiply}"'] \& 12
+\end{tikzcd}}{\lab{Multiplication in disguise.} Both ways round give the same number. So to compute $2 * 3$ you may add $1$ to each number, multiply, and take the $1$ away again: $3 \cdot 4 - 1 = 11$.}}

@@ -1,0 +1,437 @@
+\gdef\seclabel{Core}\sectionpage{8}{Extensionality and bivalence}{after Goldblatt, §5.4--5.5\par\lab{You need} \xref{sec-VII-2}{Sections 2} and \xref{sec-VII-3}{3} (characters, truth
+values, degenerate toposes), \xref{sec-VII-5}{5} (\(M\)-sets and
+\(M_{2}\)) and \xref{sec-VII-7}{7} (\xref{it-VII-7.3}{Corollary 7.3},
+Facts 1 and 2)}
+
+\head{The question}
+
+In \(\mathbf{Set}\) three things hold together: a function is determined
+by its values on elements, there are exactly two truth values, and
+\(\{0, 1\}\) is the disjoint union of ``true'' and ``false''. This
+section separates the three.
+
+\head{The idea}
+
+\emph{Bivalence} is about the \emph{number} of truth values: only
+``true'' and ``false''. \emph{Classicality} is about the \emph{shape} of
+\(Ω\): the object of truth values is the disjoint union of a ``true''
+part and a ``false'' part. These are different.
+
+\(\mathbf{Set}^{2}\) has four truth values, (true, true), (true, false),
+(false, true) and (false, false), yet its \(Ω\) is still \(1 + 1\),
+computed in each coordinate. \(M_{2}\) has only two truth values, yet
+its \(Ω\) has a third point that is not a truth value, so \(Ω\) is not
+\(1 + 1\).
+
+\figVIIeightOmegas
+
+\emph{Well-pointedness} is the strongest: it says that an object is
+known through its elements, as a set is. It implies the other two. A
+non-degenerate topos that is not well-pointed has ``generalised sets''
+that their elements cannot see, such as \((∅, \{0\})\) in
+\(\mathbf{Set}^{2}\), which has no elements at all and is still not
+initial.
+
+\head{Non-zero and non-empty}
+
+Let \(ℰ\) be a topos. An \emph{element} of an object $a$ is an arrow
+\(x\;{:}\;1 → a\) (\xref{sec-VII-1}{section 1}).
+
+We use the fact that the initial object of a topos is \emph{strict}
+(\xref{it-VII-1.7}{Theorem 1.7} (b)): every arrow \(c → 0\) is an
+isomorphism, so an object with an arrow into 0 is itself initial. In
+particular every arrow \(0 → a\) is monic, since two arrows \(c → 0\)
+have an initial domain and so are equal.
+
+\nexttarget{it-\bookid-8.1}\statement{Definition 8.1}{Non-zero; non-empty}{Goldblatt, §5.4}{An object $a$ is \emph{non-zero} if \(a ≇ 0\), and \emph{non-empty} if
+it has at least one element \(1 → a\).}
+
+Recall that \(ℰ\) is \emph{degenerate} if all its objects are
+isomorphic, and that this happens if and only if \(0 ≅ 1\)
+(\xref{sec-VII-3}{section 3}).
+
+\nexttarget{it-\bookid-8.2}\statement{Proposition 8.2}{}{}{\(ℰ\) is degenerate if and only if there is an arrow \(1 → 0\). In a
+non-degenerate topos, 0 has no elements, so every non-empty object is
+non-zero.}
+
+\emph{Proof.} If \(ℰ\) is degenerate, \(1 ≅ 0\), so there is an arrow
+\(1 → 0\). If there is an arrow \(1 → 0\), then \(1 ≅ 0\) by strictness,
+and \(ℰ\) is degenerate. An element of 0 is an arrow \(1 → 0\), which
+exists only in a degenerate topos. ∎
+
+In \(\mathbf{Set}\) ``non-zero'' and ``non-empty'' agree. In
+\(\mathbf{Set}^{2}\), the object \((∅, \{0\})\) is non-zero, but an
+element would be a pair of functions \(\{0\} → ∅\) and
+\(\{0\} → \{0\}\), so it is empty.
+
+\figVIIeightEmpty
+
+\head{Well-pointed}
+
+\nexttarget{it-\bookid-8.3}\statement{Definition 8.3}{Well-pointed}{Goldblatt, §5.4}{\(ℰ\) is \emph{well-pointed} if it is non-degenerate and satisfies the
+\emph{extensionality principle for arrows}: for all \(f\),
+\(g\;{:}\;a → b\) with \(f ≠ g\), there is an element \(x\;{:}\;1 → a\)
+with \(f ∘ x ≠ g ∘ x\).}
+
+\head{False, and bivalent toposes}
+
+\nexttarget{it-\bookid-8.4}\statement{Definition 8.4}{false; bivalent}{Goldblatt, §5.4}{false : \(1 → Ω\), also written \(⊥\), is the character of the subobject
+\(0 ↣ 1\). So the pullback of true along false is 0. \(ℰ\) is
+\emph{bivalent} if it is non-degenerate and true and false are its only
+truth values (arrows \(1 → Ω\)).}
+
+\nexttarget{it-\bookid-8.5}\statement{Theorem 8.5}{}{Goldblatt, Theorem 5.4.1}{In a well-pointed topos, every non-zero object is non-empty.}
+
+\emph{Proof.} Let $a$ have no elements. Then any two arrows \(a → b\)
+agree on all elements of \(a\), so by extensionality they are equal; in
+particular
+\({\operatorname{true}} ∘ {!}_{a} = {\operatorname{false}} ∘ {!}_{a}\).
+So \({!}_{a}\) and \({!}_{a}\) form a commuting square over true and
+false, and \({!}_{a}\) factors through their pullback, which is 0. An
+arrow \(a → 0\) makes \(a ≅ 0\). ∎
+
+\nexttarget{it-\bookid-8.6}\statement{Proposition 8.6}{false and initial subobjects}{}{For every object $a$, the character of \(0_{a}\;{:}\;0 ↣ a\) is
+\({\operatorname{false}_{a}} = {\operatorname{false}} ∘ {!}_{a}\).
+Moreover \({\operatorname{true}} ≠ \operatorname{false}\) if and only if
+\(ℰ\) is non-degenerate.}
+
+\figVIIeightFalse
+
+\emph{Proof.} First, \(0_{a}\) is the pullback of \(0 ↣ 1\) along
+\({!}_{a}\): a commuting square from \(c\) to $a$ and 0 contains an
+arrow \(c → 0\), so \(c\) is initial, and the factorisation through 0
+exists and is unique. Placing this square next to the pullback that
+defines false (they share the side \(0 ↣ 1\)) and using the pullback
+lemma (\xref{sec-VII-1}{section 1}), \(0_{a}\) is the pullback of true
+along \({\operatorname{false}} ∘ {!}_{a}\), which is therefore its
+character.
+
+For the second claim: the pullback of true along true is 1 (true is
+monic), and along false it is 0; if
+\({\operatorname{true}} = \operatorname{false}\), then \(1 ≅ 0\) and
+\(ℰ\) is degenerate. Conversely, if \(ℰ\) is degenerate, then \(Ω ≅ 1\)
+has only one element. ∎
+
+\nexttarget{it-\bookid-8.7}\statement{Theorem 8.7}{Well-pointed implies bivalent}{Goldblatt, Theorem 5.4.2}{Every well-pointed topos is bivalent.}
+
+The walkthrough below proves it.
+
+\head{Proof, step by step: well-pointed implies bivalent (Theorem 8.7)}
+
+Let \(ℰ\) be well-pointed and \(v\;{:}\;1 → Ω\) a truth value. Let
+\(g\;{:}\;a ↣ 1\) be the pullback of true along \(v\), so that
+\(v = χ_{g}\).
+
+\begin{steps}
+\step{If \(a ≅ 0\), then \(v = \operatorname{false}\).}{Characters of equal subobjects are equal (\xref{sec-VII-2}{section 2}).}{If \(a ≅ 0\), then \(g\) is the subobject \(0 ↣ 1\), whose character is
+false (\xref{it-VII-8.4}{Definition 8.4}). So
+\(v = \operatorname{false}\).}
+\step{If \(a ≇ 0\), there is an element.}{\xref{it-VII-8.5}{Theorem 8.5}.}{If \(a ≇ 0\), then $a$ has an element \(x\;{:}\;1 → a\).}
+\step{Then \(g\) is epic.}{There is only one arrow \(1 → 1\).}{If \(h ∘ g = k ∘ g\), then \(h ∘ g ∘ x = k ∘ g ∘ x\), and
+\(g ∘ x = 1_{1}\), so \(h = k\).}
+\step{So \(v = \operatorname{true}\).}{The character of \(1_{d}\) is \(\operatorname{true}_{d}\), and
+\({\operatorname{true}_{1}} = \operatorname{true}\).}{\(g\) is monic, as a pullback of the monic true, and epic, so it is an
+isomorphism (\xref{it-VII-7.3}{Corollary 7.3}). So \(g ≃ 1_{1}\) as
+subobjects of 1, and \(v = χ_{g}\) is the character of \(1_{1}\), which
+is true. ∎}
+\end{steps}
+
+Well-pointedness was used only in step 2, through
+\xref{it-VII-8.5}{Theorem 8.5}. So the same argument shows: a
+non-degenerate topos in which every non-zero object is non-empty is
+bivalent.
+
+\head{Disjoint monics}
+
+The next lemma is the tool for the disjoint union \(1 + 1\). Two monics
+\(f\;{:}\;a ↣ b\) and \(g\;{:}\;c ↣ b\) are \emph{disjoint} if their
+pullback is 0.
+
+\nexttarget{it-\bookid-8.8}\statement{Lemma 8.8}{}{Goldblatt, §5.4}{In a topos, if \(f\;{:}\;a ↣ b\) and \(g\;{:}\;c ↣ b\) are disjoint
+monics, then \([f, g]\;{:}\;a + c → b\) is monic.}
+
+\figVIIeightDisjoint
+
+\head{Proof of Lemma 8.8}
+
+\begin{steps}
+\step{What to show.}{}{By \xref{it-V-12.9}{Book V, Lemma 12.9}, it suffices to show that the
+pullback of \([f, g]\) along itself is \(a + c\) with both projections
+equal to 1.}
+\step{Pull back along \(f\).}{}{First pull back \([f, g]\) along \(f\). By Fact 2
+(\xref{it-VII-7.9}{Theorem 7.9}), the result is the coproduct of the
+pullback of \(f\) along \(f\), which is $a$ with both legs \(1_{a}\)
+(\(f\) is monic), and the pullback of \(g\) along \(f\), which is 0
+(disjointness). Since \(a + 0 ≅ a\), the pullback of \([f, g]\) along
+\(f\) is $a$, with legs \(i_{a}\;{:}\;a → a + c\) and
+\(1_{a}\;{:}\;a → a\).}
+\step{Pull back along \(g\).}{}{Likewise the pullback of \([f, g]\) along \(g\) is \(c\), with legs
+\(i_{c}\) and \(1_{c}\).}
+\step{Read the squares the other way round.}{}{Read the other way round, these say: the pullback of \(f\) along
+\([f, g]\) is \(i_{a}\), and the pullback of \(g\) along \([f, g]\) is
+\(i_{c}\). By Fact 2 again, applied to the arrows \(f\) and \(g\) and
+the base \([f, g]\), the pullback of \([f, g]\) along \([f, g]\) is
+\(a + c\) with the legs \([i_{a}, i_{c}] = 1\) and
+\(1_{a} + 1_{c} = 1\). ∎}
+\end{steps}
+
+\head{Classical toposes}
+
+\nexttarget{it-\bookid-8.9}\statement{Definition 8.9}{Classical}{Goldblatt, §5.4}{\(ℰ\) is \emph{classical} if {[}true, false{]} : \(1 + 1 → Ω\) is an
+isomorphism.}
+
+\nexttarget{it-\bookid-8.10}\statement{Theorem 8.10}{}{Goldblatt, Theorem 5.4.3}{In every topos, {[}true, false{]} : \(1 + 1 → Ω\) is monic.}
+
+\emph{Proof.} true and false are monic, since their domain is 1, and
+they are disjoint, since the pullback of true along false is 0. Apply
+\xref{it-VII-8.8}{Lemma 8.8}. ∎
+
+\nexttarget{it-\bookid-8.11}\statement{Theorem 8.11}{}{Goldblatt, Theorem 5.4.4}{Every well-pointed topos is classical.}
+
+\emph{Proof.} By \xref{it-VII-8.10}{Theorem 8.10}, {[}true, false{]} is
+monic. It is epic: if \(f ∘{}\) {[}true, false{]} \(= g ∘{}\) {[}true,
+false{]} for \(f\), \(g\;{:}\;Ω → b\), then
+\(f ∘ {\operatorname{true}} = g ∘ \operatorname{true}\) and
+\(f ∘ {\operatorname{false}} = g ∘ \operatorname{false}\).
+
+By \xref{it-VII-8.7}{Theorem 8.7}, true and false are the only elements
+of \(Ω\), so \(f\) and \(g\) agree on all elements, and \(f = g\) by
+extensionality. By \xref{it-VII-7.3}{Corollary 7.3}, {[}true, false{]}
+is an isomorphism. ∎
+
+\nexttarget{it-\bookid-8.12}\statement{Theorem 8.12}{}{Goldblatt, Theorem 5.4.5}{A non-degenerate topos is well-pointed if and only if it is classical
+and every non-zero object is non-empty.}
+
+\emph{Proof of ``only if''.} \xref{it-VII-8.11}{Theorems 8.11} and
+\xref{it-VII-8.5}{8.5}. The ``if'' part needs the algebra of subobjects
+and is proved in \xref{sec-VII-12}{section 12}
+(\xref{it-VII-12.15}{Theorem 12.15}), following Goldblatt, §7.6. ∎
+
+\head{Surjective and injective arrows}
+
+\nexttarget{it-\bookid-8.13}\statement{Definition 8.13}{Surjective; injective}{Goldblatt, §5.5}{An arrow \(f\;{:}\;a → b\) is \emph{surjective} if every element \(y\)
+of \(b\) is \(f ∘ x\) for some element \(x\) of \(a\), and
+\emph{injective} if \(f ∘ x = f ∘ x^{\prime}\) implies
+\(x = x^{\prime}\) for all elements \(x\), \(x^{\prime}\) of \(a\).}
+
+\nexttarget{it-\bookid-8.14}\statement{Theorem 8.14}{}{Goldblatt, Theorem 5.5.1}{In a well-pointed topos, an arrow is epic if and only if it is
+surjective, and monic if and only if it is injective.}
+
+\emph{Proof.} Let \(f\;{:}\;a → b\). If \(f\) is surjective and
+\(h ∘ f = k ∘ f\), then for each element \(y = f ∘ x\) of \(b\),
+\(h ∘ y = h ∘ f ∘ x = k ∘ f ∘ x = k ∘ y\); so \(h = k\) by
+extensionality, and \(f\) is epic. That epic implies surjective is
+\xref{ex-VII-8.15}{exercise 8.15}.
+
+A monic is injective, since elements are arrows. If \(f\) is injective
+and \(f ∘ g = f ∘ h\) for \(g\), \(h\;{:}\;c → a\), then for every
+element \(z\) of \(c\), \(f ∘ (g ∘ z) = f ∘ (h ∘ z)\), so
+\(g ∘ z = h ∘ z\); by extensionality \(g = h\), and \(f\) is monic. ∎
+
+\head{The three properties side by side}
+
+The three properties of \(\mathbf{Set}\) come apart in a general topos,
+and the table shows the combinations that our examples realise.
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=1.185\hsize\raggedright\arraybackslash}Xl>{\hsize=0.815\hsize\raggedright\arraybackslash}Xl@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Topos} & \leavevmode{\sffamily\bfseries\color{ac} Well-pointed} & \leavevmode{\sffamily\bfseries\color{ac} Bivalent} & \leavevmode{\sffamily\bfseries\color{ac} Classical} \\\midrule
+\(\mathbf{Set}\) & yes & yes & yes \\
+\(\mathbf{Set}^{2}\) & no & no (4 truth values) & yes \\
+\(\mathbf{Set}^{→}\) & no & no (3 truth values) & no \\
+\(M_{2}\) & no & yes & no \\
+\(\mathbf{Bn}(I)\), with \(I\) having at least 2 points & no & no & yes \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+Here \(M_{2}\) is the topos \(M_{2}\)-\(\mathbf{Set}\) of
+\xref{sec-VII-5}{section 5}, for the monoid
+\(M_{2} = (\{0, 1\}, · , 1)\). The numbers of truth values come from
+\xref{sec-VII-3}{sections 3} and \xref{sec-VII-4}{4} (for
+\(\mathbf{Bn}(I)\), \xref{it-VII-4.4}{Proposition 4.4}); the other
+entries are checked in the exercises and in the Example.
+
+Even together, bivalence and classicality do not give well-pointedness:
+for a group \(G\) with more than one element, \(G\)-\(\mathbf{Set}\) is
+bivalent (\xref{it-VII-5.4}{Proposition 5.4}) and classical
+(\xref{it-VII-8.15}{Theorem 8.15} below), but \(G\) acting on itself by
+multiplication is non-zero and has no fixed point, hence no element, so
+the topos is not well-pointed (\xref{it-VII-8.5}{Theorem 8.5}).
+
+For non-degenerate toposes, \xref{sec-VII-12}{section 12} shows that
+well-pointedness is the same as extensionality for subobjects, and
+\xref{it-VII-8.12}{Theorem 8.12} says that well-pointed means
+``classical, and enough elements''.
+
+\head{When is \(M\)-Set classical?}
+
+\nexttarget{it-\bookid-8.15}\statement{Theorem 8.15}{\(M\)-Set is classical if and only if \(M\) is a group}{Goldblatt, Theorem 5.4.6}{For a monoid \(M\), the topos \(M\)-\(\mathbf{Set}\) is classical if and
+only if \(M\) is a group.}
+
+\emph{Proof.} In \(M\)-\(\mathbf{Set}\), \(Ω\) is the set \(L_{M}\) of
+left ideals of \(M\) with the action
+\(ω(m, B) = \{n\;{:}\;n \ast m ∈ B\}\), true picks \(M\) and false picks
+\(∅\) (\xref{sec-VII-5}{section 5}). The coproduct \(1 + 1\) is a
+two-point set \(\{u, v\}\) with the trivial action, and {[}true,
+false{]} sends \(u\) to \(M\) and \(v\) to \(∅\). It is injective, since
+\(M ≠ ∅\).
+
+If it is an isomorphism, it is a bijection, so \(L_{M} = \{M, ∅\}\).
+Conversely, if \(L_{M} = \{M, ∅\}\), then {[}true, false{]} is an
+equivariant bijection, and its inverse is equivariant too (if
+\(g(m·y) = m·g(y)\) holds for \(g\), it holds for \(g^{-1}\) by applying
+\(g^{-1}\) to both sides); so it is an isomorphism.
+
+Finally, \(L_{M} = \{M, ∅\}\) if and only if \(M\) is a group, by
+\xref{it-VII-5.6}{Theorem 5.6}. ∎
+
+\head{Example: \(M_{2}\) is bivalent but neither classical nor well-pointed}
+
+Recall from \xref{sec-VII-5}{section 5} that
+\(Ω = L = \{∅, \{0\}, \{0, 1\}\}\), with 1 acting as the identity and 0
+sending \(\{0\}\) and \(\{0, 1\}\) to \(\{0, 1\}\) and \(∅\) to \(∅\).
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Bivalent.} The truth values are the elements of \(Ω\), that is,
+  the fixed points of the action (\xref{sec-VII-5}{section 5}).
+  \(\{0, 1\}\) and \(∅\) are fixed, but \(\{0\}\) is not, since 0 sends
+  it to \(\{0, 1\}\). So true and false are the only truth values. The
+  topos is non-degenerate, since the terminal object is a one-point set
+  and the initial object is \(∅\).
+\item
+  \emph{Not classical.} \(L\) has three points and \(1 + 1\) has two, so
+  {[}true, false{]} is not a bijection. Equivalently, \(M_{2}\) is not a
+  group (\xref{it-VII-8.15}{Theorem 8.15}): 0 has no inverse.
+\item
+  \emph{Not well-pointed.} Let \(f\;{:}\;Ω → Ω\) send \(\{0, 1\}\) and
+  \(\{0\}\) to \(\{0, 1\}\), and \(∅\) to \(∅\). It is equivariant: only
+  the action of 0 needs checking, and for \(B = \{0\}\),
+  \(f(0·\{0\}) = f(\{0, 1\}) = \{0, 1\} = 0·f(\{0\})\), while the cases
+  \(B = ∅\) and \(B = \{0, 1\}\) are immediate. It differs from
+  \(1_{Ω}\) at \(\{0\}\). But
+  \(f ∘ {\operatorname{true}} = \operatorname{true}\) and
+  \(f ∘ {\operatorname{false}} = \operatorname{false}\), so no element
+  of \(Ω\) distinguishes \(f\) from \(1_{Ω}\).
+\item
+  \emph{Yet every non-zero object is non-empty.} If \(X ≠ ∅\) and
+  \(x ∈ X\), then \(0·x\) is a fixed point, since
+  \(0·(0·x) = (0 · 0)·x = 0·x\); so \(X\) has an element. This is
+  consistent with \xref{it-VII-8.12}{Theorem 8.12}, because \(M_{2}\) is
+  not classical; and it gives a second proof of bivalence (see the
+  remark after the proof of \xref{it-VII-8.7}{Theorem 8.7}).
+\end{itemize}
+
+\figVIIeightMtwo
+
+\begin{mistakes}
+\mistake{Thinking that a topos with two truth values is ``like
+\(\mathbf{Set}\)''.}{\(M_{2}\) is bivalent but neither classical nor well-pointed.}
+\mistake{Thinking ``Boolean'' or ``classical'' means ``two truth values''.}{\(\mathbf{Set}^{2}\) is classical with four truth values; classicality
+concerns the shape of \(Ω\), bivalence the number of its elements.}
+\mistake{Confusing non-zero with non-empty.}{A non-empty object is non-zero in a non-degenerate topos, but
+\((∅, \{0\})\) in \(\mathbf{Set}^{2}\) is non-zero and empty.}
+\mistake{Assuming that epic means surjective on elements in every topos.}{This needs well-pointedness; in \(M_{2}\) the arrow \(f\) of the Example
+is a bijection on elements but neither epic nor monic
+(\xref{ex-VII-8.11}{exercise 8.11}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VII-12}{Section 12} proves the ``if'' part of
+\xref{it-VII-8.12}{Theorem 8.12} and shows that a non-degenerate topos
+is well-pointed exactly when subobjects are determined by their
+elements. \xref{sec-VII-11}{Section 11} shows that ``classical'' is the
+same as ``Boolean'', the property that every \(\operatorname{Sub}(d)\)
+is a Boolean algebra. Well-pointed toposes are the categorical models of
+set theory: Lawvere's \emph{elementary theory of the category of sets}
+is a well-pointed topos with a natural numbers object and the axiom of
+choice (\xref{sec-VII-20}{sections 20}--\xref{sec-VII-22}{22}).
+
+\takeaway{Well-pointed (elements determine arrows) implies bivalent (two truth
+values) and classical \((Ω ≅ 1 + 1)\); in general toposes these
+properties come apart, and \(\mathbf{Set}^{2}\), \(\mathbf{Set}^{→}\)
+and \(M_{2}\) show how.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-8.3}{8.3},
+\xref{ex-\bookid-8.5}{8.5}, \xref{ex-\bookid-8.13}{8.13},
+\xref{ex-\bookid-8.14}{8.14}, \xref{ex-\bookid-8.15}{8.15}.
+
+\exercise{8.1}{}{cf. Goldblatt, §5.4}{Find all the non-zero empty objects of \(\mathbf{Set}^{2}\). Are there
+non-empty objects of \(\mathbf{Set}^{2}\) that are isomorphic to 0?}
+\exercise{8.2}{}{}{Show that \(\mathbf{Set}^{2}\) is not well-pointed, by finding two
+distinct arrows \((∅, \{0\}) → (∅, \{0, 1\})\).}
+\exercise{8.3}{}{}{Describe false in \(\mathbf{Set}^{2}\), in \(\mathbf{Bn}(I)\), in
+\(\mathbf{Top}(I)\) and in \(M\)-\(\mathbf{Set}\).}
+\exercise{8.4}{}{}{In \(\mathbf{Set}\), show that \([f, g]\;{:}\;A + C → B\) is injective
+when \(f\) and \(g\) are injective with disjoint images. Explain why
+this is \xref{it-VII-8.8}{Lemma 8.8} for \(\mathbf{Set}\).}
+\exercise{8.5}{}{}{Show that \(\mathbf{Set}^{2}\) is classical, by computing \(1 + 1\) and
+{[}true, false{]} in each coordinate.}
+\exercise{8.6}{}{}{Show that in \(\mathbf{Set}^{→}\) the subobject classifier is not
+isomorphic to \(1 + 1\), so that \(\mathbf{Set}^{→}\) is not classical.}
+\exercise{8.7}{}{}{Let \(ℰ_{1}\) have \(m\) truth values and \(ℰ_{2}\) have \(n\) truth
+values. How many truth values has the topos \(ℰ_{1} × ℰ_{2}\)
+(\xref{ex-VII-3.11}{exercise 3.11})? Deduce that \(ℰ_{1} × ℰ_{2}\) is
+not bivalent when both toposes are non-degenerate, and find a topos with
+exactly six truth values.}
+\exercise{8.8}{}{}{Find a non-zero empty object in \(\mathbf{Set}^{→}\), and one in
+\(\mathbf{Bn}(I)\) when \(I\) has at least two points. Why is there none
+in \(\mathbf{Bn}(I)\) when \(I\) has one point?}
+\exercise{8.9}{◆}{}{Let \(ℰ_{1}\) and \(ℰ_{2}\) be non-degenerate toposes. Show that
+\(ℰ_{1} × ℰ_{2}\) has a non-zero object with no elements. Deduce that
+\(ℰ_{1} × ℰ_{2}\) is never well-pointed.}
+\exercise{8.10}{◆}{cf. Goldblatt, §5.4}{In \(M_{2}\), show that {[}true, false{]} : \(1 + 1 → Ω\) is not epic.}
+\exercise{8.11}{◆}{cf. Goldblatt, §5.5}{In \(M_{2}\), show that the arrow \(f\) of the Example is surjective and
+injective on elements, but neither epic nor monic.}
+\exercise{8.12}{◆}{}{In a topos, show that \(a ≅ 0\) if and only if
+\({\operatorname{true}_{a}} = \operatorname{false}_{a}\).}
+\exercise{8.13}{◆}{}{Find an arrow of \(\mathbf{Set}^{→}\) that is surjective on elements but
+not epic.}
+\exercise{8.14}{◆}{}{Let \(I\) have at least two points. Use \xref{it-VII-8.12}{Theorem 8.12}
+to show that \(\mathbf{Bn}(I)\) is not well-pointed, and then find
+directly two distinct arrows of \(\mathbf{Bn}(I)\) that agree on all
+elements.}
+\exercise{8.15}{★}{cf. Goldblatt, §5.5}{Show that in a well-pointed topos an epic arrow is surjective.}
+
+\hinthead
+
+\hint{8.9}{Take an object that is 0 in one coordinate only.}
+\hint{8.10}{Use the arrow \(f\) of the Example.}
+\hint{8.11}{\(f ∘ f = f\).}
+\hint{8.12}{For ``if'', look at the pullback of true along false.}
+\hint{8.13}{Look at objects whose domain set is empty: they have no elements.}
+\hint{8.14}{\xref{ex-VII-8.5}{Exercises 8.5} and \xref{ex-VII-8.8}{8.8} provide what
+\xref{it-VII-8.12}{Theorem 8.12} needs; for the direct proof, compare
+\(\operatorname{true}_{a}\) and \(\operatorname{false}_{a}\) on an empty
+object \(a\).}
+\hint{8.15}{Given an element \(y\) of \(b\), pull \(f\) back along \(y\), and use
+Fact 1 (\xref{it-VII-7.8}{Theorem 7.8}) and
+\xref{it-VII-8.5}{Theorem 8.5}.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  Every monic \(f\;{:}\;a ↣ b\) is an equaliser of \(χ_{f}\) and
+  \(\operatorname{true}_{b}\), so that in a topos an arrow is an
+  isomorphism if and only if it is monic and epic
+  (\xref{it-VII-7.2}{Theorem 7.2} and \xref{it-VII-7.3}{Corollary 7.3}).
+\item
+  The image \(\operatorname{im}f\) is the smallest subobject through
+  which \(f\) factors, and \(e_{f}\) is epic
+  (\xref{it-VII-7.5}{Theorem 7.5} and \xref{it-VII-7.6}{Corollary 7.6}).
+\item
+  Images are stable under pullback, assuming Fact 1
+  (\xref{it-VII-7.10}{Theorem 7.10}).
+\item
+  Every well-pointed topos is bivalent (\xref{it-VII-8.7}{Theorem 8.7}).
+\item
+  In a topos, {[}true, false{]} : \(1 + 1 → Ω\) is monic, assuming Fact
+  2 (\xref{it-VII-8.8}{Lemma 8.8} and \xref{it-VII-8.10}{Theorem 8.10}).
+\item
+  \(M\)-\(\mathbf{Set}\) is classical if and only if \(M\) is a group
+  (\xref{it-VII-8.15}{Theorem 8.15}).
+\end{enumerate}}

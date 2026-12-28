@@ -1,0 +1,79 @@
+% All the Way to Ω: the whole book.  Build:  latexmk main.tex   (XeLaTeX, three runs)
+\input{preamble}
+\input{preamble-whole}
+\input{figures/common}
+\input{figures/book-0}
+\input{figures/book-I}
+\input{figures/book-II}
+\input{figures/book-III}
+\input{figures/book-IV}
+\input{figures/book-V}
+\input{figures/book-VI}
+\input{figures/book-VII}
+\input{figures/book-VIII}
+\input{figures/companion}
+\hypersetup{pdftitle={All the Way to Ω},pdfauthor={ifupauline and Claude (AI model by Anthropic)}}
+\begin{document}
+\renewcommand{\bookid}{W}\renewcommand{\bookname}{All the Way to $\Omega$}
+\wholetitle
+\input{front/opening}
+\input{front/contents}
+
+\clearpage\renewcommand{\bookid}{C}\renewcommand{\bookname}{The map of the Books}\target{map}\bmark{0}{The map of the Books}
+\input{books/companion-map}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}
+\renewcommand{\bookid}{0}
+\renewcommand{\bookname}{Book 0 · Before We Start}
+\input{books/book-0}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}
+\renewcommand{\bookid}{I}
+\renewcommand{\bookname}{Book I · Thinking Like a Mathematician}
+\input{books/book-I}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}
+\renewcommand{\bookid}{II}
+\renewcommand{\bookname}{Book II · Abstract Algebra}
+\input{books/book-II}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}
+\renewcommand{\bookid}{III}
+\renewcommand{\bookname}{Book III · Linear Algebra}
+\input{books/book-III}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}
+\renewcommand{\bookid}{IV}
+\renewcommand{\bookname}{Book IV · Topology}
+\input{books/book-IV}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}
+\renewcommand{\bookid}{V}
+\renewcommand{\bookname}{Book V · Categories}
+\input{books/book-V}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}
+\renewcommand{\bookid}{VI}
+\renewcommand{\bookname}{Book VI · Logic}
+\input{books/book-VI}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}
+\renewcommand{\bookid}{VII}
+\renewcommand{\bookname}{Book VII · Toposes and Logic}
+\input{books/book-VII}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}
+\renewcommand{\bookid}{VIII}
+\renewcommand{\bookname}{Book VIII · Sheaves, Geometry and Logic}
+\input{books/book-VIII}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}
+\renewcommand{\bookid}{C}
+\renewcommand{\bookname}{Companion}
+\input{books/companion-rest}
+
+\clearpage\renewcommand{\bookname}{All the Way to $\Omega$}
+\input{back/symbols}
+\input{back/theorems}
+\input{back/index}
+\end{document}

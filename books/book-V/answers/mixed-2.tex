@@ -1,0 +1,102 @@
+\answerhead{special-\bookid-mixed}{}{Bridge to Book VI}
+
+\answer{B1}{}{(a) For a formula \(a\), let \([a]\) be the set of assignments that make
+\(a\) true; there are 8 assignments. Then \(a ≤ b\) exactly when
+\([a] ⊆ [b]\), so \(≤\) is reflexive and transitive, and \(a ≤ b ≤ a\)
+exactly when \([a] = [b]\), that is, when \(a\) and \(b\) are logically
+equivalent. It is not antisymmetric: \(p\) and \(¬¬p\) are different
+formulas with \(p ≤ ¬¬p ≤ p\). As a category, \(P\) has one map
+\(a → b\) when \(a ≤ b\), and products and sums are determined up to
+equivalence of formulas.
+
+(b) \([a ∧ b] = [a] ∩ [b]\), so \(c ≤ a ∧ b\) if and only if \(c ≤ a\)
+and \(c ≤ b\): \(a ∧ b\) is a greatest lower bound, a product
+(\xref{ex-V-12.2}{exercise 12.2}). \([a ∨ b] = [a] ∪ [b]\), so
+\(a ∨ b ≤ c\) if and only if \(a ≤ c\) and \(b ≤ c\): a sum
+(\xref{ex-V-13.5}{exercise 13.5}). \([p ∨ ¬p]\) contains every
+assignment, so every \(a ≤ p ∨ ¬p\): terminal. \([p ∧ ¬p] = ∅\), so
+\(p ∧ ¬p ≤ a\) for every \(a\): initial.
+
+(c) Suppose \(a ∧ b ≤ c\), and take an assignment that makes \(a\) true.
+If it makes \(b\) true, it makes \(a ∧ b\) true, hence \(c\); so it
+makes \(b ⇒ c\) true, whose truth table is false only when \(b\) is true
+and \(c\) false. So \(a ≤ (b ⇒ c)\). Conversely, suppose
+\(a ≤ (b ⇒ c)\), and take an assignment making \(a ∧ b\) true. It makes
+\(a\) true, hence \(b ⇒ c\), and it makes \(b\) true, so it makes \(c\)
+true. So \(a ∧ b ≤ c\). ∎
+
+In a preorder all naturality conditions hold automatically, so
+\({−} ∧ b ⊣ b ⇒ −\), and with (b), \(P\) is cartesian closed
+(\xref{it-V-17.4}{Definition 17.4}).
+
+(d) \({-} \wedge a\) is a left adjoint, so it preserves sums:
+\((b ∨ c) ∧ a\) is a sum of \(b ∧ a\) and \(c ∧ a\), that is, equivalent
+to \((b ∧ a) ∨ (c ∧ a)\), and products are symmetric. \(b ⇒ −\) is a
+right adjoint, so it preserves products: \(b ⇒ (c ∧ d)\) is equivalent
+to \((b ⇒ c) ∧ (b ⇒ d)\). Finally, applying (c) to the true inequality
+\((b ⇒ c) ≤ (b ⇒ c)\) gives \((b ⇒ c) ∧ b ≤ c\): the counit of the
+adjunction is \emph{modus ponens}, ``from \(b ⇒ c\) and \(b\), deduce
+\(c\)''. ∎
+
+Book VI replaces ``true under every assignment'' \((⊨)\) by ``provable''
+\((⊢)\), and the rules of proof for \(∧\), \(∨\) and \(⇒\) are exactly
+these universal properties.}
+\answer{B2}{}{(a) As in \xref{ex-V-B1}{problem B1} (b), with sets of points in place
+of sets of assignments: an open \(W\) satisfies \(W ⊆ U ∩ V\) if and
+only if \(W ⊆ U\) and \(W ⊆ V\), and \(U ∩ V\) is open, so it is a
+product. A union of open sets is open, and it is contained in an open
+\(W\) if and only if every member of the family is: it is a sum (a
+colimit of a discrete diagram). \(X\) and \(∅\) are the greatest and the
+least open sets.
+
+(b) \xref{it-IV-11.5}{Book IV, Theorem 11.5} says that
+\(U ∩ {−}\;{:}\;𝒪(X) → 𝒪(X)\) is left adjoint to \(U ⇒ −\). Left
+adjoints preserve colimits (\xref{it-V-17.1}{Theorem 17.1}), and
+\(⋃_{i}V_{i}\) is a colimit, so \(U ∩ ⋃_{i}V_{i}\) is a sum of the
+\(U ∩ V_{i}\) in \(𝒪(X)\), that is, their union. In an ordered set
+isomorphic objects are equal, so \(U ∩ ⋃_{i}V_{i} = ⋃_{i}(U ∩ V_{i})\).
+∎
+
+(c) From \(¬a ≤ (a ⇒ ⊥)\), the adjunction gives \(¬a ∧ a ≤ ⊥\), and
+\(a ∧ ¬a ≅ ¬a ∧ a\) since both are products of \(a\) and \(¬a\).
+Applying the adjunction to \(a ∧ ¬a ≤ ⊥\) gives \(a ≤ (¬a ⇒ ⊥) = ¬¬a\).
+∎
+
+(d) \(¬U\) is the interior of \(ℝ ∖ U = \{0\}\), which is \(∅\), since
+every non-empty open set of \(ℝ\) contains an interval. Then
+\(¬¬U = ¬∅\) is the interior of \(ℝ\), which is \(ℝ\), and \(ℝ ⊄ U\). So
+\(¬¬a ≤ a\), \emph{double negation elimination}, fails, and so does
+excluded middle: \(U ∪ ¬U = U ≠ ℝ\)
+(\xref{it-IV-11.7}{Book IV, Proposition 11.7}). The logic of the open
+sets of a space is \emph{intuitionistic}; Book VI studies it, and Book
+VII shows that it is the logic of every topos.}
+\answer{B3}{}{(a) The bijection sends \(g\;{:}\;A × B → C\) to \(a ↦ (b ↦ g(a, b))\)
+(\xref{it-V-4.4}{Proposition 4.4}), and the counit ev :
+\(C^{B} × B → C\) is \((h, b) ↦ h(b)\), the transpose of the identity of
+\(C^{B}\). It is the same as the inequality \((b ⇒ c) ∧ b ≤ c\) of
+\xref{ex-V-B1}{problem B1} (d), with sets in place of propositions: from
+a function \(B → C\) and an element of \(B\), produce an element of
+\(C\). Both are the counit of ``product with \(B\) is left adjoint to
+exponential by \(B\)''.
+
+(b) If \(X = ∅\), there is a function \(X → Y\) (the empty function) for
+every \(Y\), and \(| X| = 0 ≤ | Y|\). If \(X ≠ ∅\), a function \(X → Y\)
+exists exactly when \(Y ≠ ∅\) (send everything to one element of \(Y\)),
+that is, when \(1 ≤ | Y|\). In the ordered set \(\{0 < 1\}\) there is at
+most one map between two objects, so sending \(X\) to \(| X|\) and each
+function \(X → Y\) to the unique map \(| X| ≤ | Y|\) is a functor. ∎
+
+(c) \(X × Y\) is non-empty if and only if both are:
+\(| X × Y| = | X| ∧ | Y|\). \(X + Y\) is non-empty if and only if one of
+them is: \(| X + Y| = | X| ∨ | Y|\). \(Y^{X}\) is the set of functions
+\(X → Y\), which by (b) is non-empty if and only if \(| X| ≤ | Y|\),
+that is, if and only if \(| X| = 0\) or \(| Y| = 1\), which is the truth
+table of \(| X| ⇒ | Y|\). ∎
+
+So the functor \(X ↦ | X|\) sends products, sums and exponentials to
+\(∧\), \(∨\) and \(⇒\). Read a set \(X\) as the proposition ``\(X\) has
+an element''; a function \(X → Y\) is then a proof that the first
+proposition implies the second, and in fact more than a proof: it
+records \emph{how} each element of \(X\) gives one of \(Y\). This is the
+idea of \emph{propositions as types}, and Book VI meets it as the
+correspondence between proofs and terms.}

@@ -1,0 +1,541 @@
+\gdef\seclabel{When needed}\sectionpage{27}{Fibrations and indexed categories}{after Streicher, ``Fibred categories à la Jean Bénabou''; Johnstone, Sketches
+of an Elephant, B1.2–B1.4; Loregian and Riehl, ``Categorical notions of
+fibration''\par\lab{You need} \xref{sec-VIII-26}{Sections 26} (pseudo-functors and mates) and
+\xref{sec-VIII-9}{9} (slices of a topos);
+\xref{sec-V-16}{Book V, section 16} (the category of elements)\par\lab{When needed:} when a paper uses fibrations or indexed categories.}
+
+\head{The question}
+
+A topos \(ℰ\) contains, over each object \(I\), the category \(ℰ/I\) of
+families indexed by \(I\). An arrow \(u\;{:}\;J → I\) pulls families
+over \(I\) back to families over \(J\). Many constructions have this
+form: a category over each \(I\), and a pulling back functor for each
+arrow.
+
+There are two ways to record it, as one big category with a functor down
+(a \emph{fibration}), or as a pseudo-functor (an \emph{indexed
+category}). Papers move freely between the two.
+
+\head{The idea}
+
+An object over \(I\) should be read as a family of things \(A(i)\), one
+for each \(i\) in \(I\). The arrow \(u\;{:}\;J → I\) reindexes:
+\(u^{*}(A)\) is the family \(j ↦ A(u(j))\).
+
+\figVIIItwentysevenReindex
+
+\head{Cartesian arrows}
+
+Let \(p\;{:}\;𝒳 → 𝒞\) be a functor. We say that \(X\) \emph{lies over}
+\(p(X)\), and that an arrow \(φ\) \emph{lies over} \(p(φ)\).
+
+\nexttarget{it-\bookid-27.1}\statement{Definition 27.1}{Cartesian arrow}{Streicher, §2}{An arrow \(φ\;{:}\;Y → X\) of \(𝒳\) over \(u\;{:}\;J → I\) is
+\emph{cartesian} if for every \(v\;{:}\;K → J\) and every
+\(θ\;{:}\;Z → X\) over \(u ∘ v\) there is exactly one \(ψ\;{:}\;Z → Y\)
+over \(v\) with \(φ ∘ ψ = θ\).
+
+\drawing{\begin{tikzcd}[ampersand replacement=\&,row sep=small]
+Z \arrow[drrr, bend left=18, "\theta"] \arrow[dr, dashed, "\psi"'] \& \& \& \\
+\& Y \arrow[rr, "\varphi"'] \& \& X \\
+K \arrow[dr, "v"'] \& \& \& \\
+\& J \arrow[rr, "u"'] \& \& I
+\end{tikzcd}}{\lab{A cartesian arrow $\varphi$.} Above, the category $\mathcal{X}$; below, the category $\mathcal{C}$. The arrow $\psi$ exists and is unique.}}
+
+\head{Fibrations}
+
+\nexttarget{it-\bookid-27.2}\statement{Definition 27.2}{Fibration; fibre; cleavage}{Streicher, §2--3}{\(p\) is a \emph{fibration} if for every \(u\;{:}\;J → I\) in \(𝒞\) and
+every \(X\) over \(I\) there is a cartesian arrow over \(u\) with
+codomain \(X\), called a \emph{cartesian lift} of \(u\).
+
+\begin{itemize}
+\tightlist
+\item
+  The \emph{fibre} \(𝒳_{I}\) is the category of the objects over \(I\)
+  and the \emph{vertical} arrows, those over \(1_{I}\).
+\item
+  A \emph{cleavage} is a choice of a cartesian lift \(u^{*}(X) → X\) for
+  each \(u\) and \(X\). It is \emph{split} if the lift of \(1_{I}\) is
+  \(1_{X}\) and the lift of \(u ∘ v\) is the composite
+  \((v^{*}u^{*}(X) → u^{*}(X) → X)\).
+\item
+  A functor \(G\;{:}\;𝒳 → 𝒴\) between fibrations \(p\), \(q\) over \(𝒞\)
+  is a \emph{cartesian functor} if \(q ∘ G = p\) and \(G\) preserves
+  cartesian arrows.
+\end{itemize}}
+
+\figVIIItwentysevenFibration
+
+A cartesian arrow \(Y → X\) over \(u\) says ``\(Y\) is the family \(X\),
+reindexed along \(u\)'', without choosing a construction of it.
+
+That is the advantage of fibrations: the statement ``a cartesian lift
+exists'' needs no choices and no coherence equations. The advantage of
+indexed categories is that one can compute.
+
+If \(p^{\mathrm{op}}\) is a fibration, \(p\) is an \emph{opfibration},
+and one says \emph{opcartesian} or \emph{cocartesian}.
+
+\emph{Terminology varies.} Some authors, following Grothendieck's SGA 1,
+require the property of \xref{it-VIII-27.1}{Definition 27.1} only for
+\(v = 1\), and call our arrows \emph{strongly cartesian} or
+\emph{hypercartesian}. In a fibration the two notions agree. Johnstone's
+\emph{Sketches} says \emph{prone} for cartesian.
+
+\head{Working with cartesian arrows}
+
+\nexttarget{it-\bookid-27.3}\statement{Proposition 27.3}{Working with cartesian arrows}{}{Let \(p\;{:}\;𝒳 → 𝒞\) be a fibration.
+
+(a) Two cartesian lifts of \(u\) to \(X\) differ by exactly one vertical
+isomorphism.
+
+(b) Composites of cartesian arrows are cartesian. If \(φ\) and \(φ ∘ ψ\)
+are cartesian, so is \(ψ\).
+
+(c) Every arrow \(θ\;{:}\;Z → X\) over \(u\) is \(φ ∘ ψ\) with \(φ\) a
+cartesian lift of \(u\) and \(ψ\) vertical. Given \(φ\), \(ψ\) is
+unique.
+
+(d) With a cleavage, each \(u\;{:}\;J → I\) gives a functor
+\(u^{*}\;{:}\;𝒳_{I} → 𝒳_{J}\). There are canonical isomorphisms
+\(v^{*} ∘ u^{*} ≅ (u ∘ v)^{*}\) and \(1^{*} ≅ 1\). They make
+\(I ↦ 𝒳_{I}\) a pseudo-functor \(𝒞^{\mathrm{op}} → \mathbf{CAT}\).}
+
+\figVIIItwentysevenFactor
+
+\emph{Proof.} (a) Each of the two factors uniquely through the other,
+over \(1_{J}\), and the composites are identities by uniqueness.
+
+(b) Use the universal properties one after the other.
+
+(c) This is \xref{it-VIII-27.1}{Definition 27.1} with \(v = 1\).
+
+(d) For a vertical \(f\;{:}\;X^{\prime} → X\), let \(u^{*}(f)\) be the
+unique arrow over \(1_{J}\) with
+\((u^{*}(X) → X) ∘ u^{*}(f) = f ∘ (u^{*}(X^{\prime}) → X^{\prime})\). By
+(b), \(v^{*}(u^{*}(X)) → u^{*}(X) → X\) is a cartesian lift of
+\(u ∘ v\), and by (a) it is canonically isomorphic to the chosen one.
+
+The coherence equations of \xref{it-VIII-26.6}{Definition 26.6} hold,
+because both sides are vertical arrows that agree after composition with
+a cartesian arrow. ∎
+
+\head{The Grothendieck construction: from an indexed category to a fibration}
+
+\nexttarget{it-\bookid-27.4}\statement{Definition 27.4}{Indexed category; Grothendieck construction}{}{A \emph{\(𝒞\)-indexed category} is a pseudo-functor
+\(𝔸\;{:}\;𝒞^{\mathrm{op}} → \mathbf{CAT}\). We write \(𝔸(I)\) for its
+values and \(u^{*}\) for \(𝔸(u)\). \emph{Indexed functors} are
+pseudo-natural transformations.
+
+The \emph{Grothendieck construction} of \(𝔸\) is the category \(∫𝔸\):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  objects are the pairs \((I, A)\) with \(A\) an object of \(𝔸(I)\);
+\item
+  an arrow \((J, B) → (I, A)\) is a pair \((u, f)\) with
+  \(u\;{:}\;J → I\) in \(𝒞\) and \(f\;{:}\;B → u^{*}(A)\) in \(𝔸(J)\);
+\item
+  \((u, f) ∘ (v, g) = (u ∘ v, h)\), where \(h\) is the composite, for
+  \(g\;{:}\;C → v^{*}(B)\),
+\end{itemize}
+
+\display{C \xrightarrow{\ g\ } v^{*}B \xrightarrow{\ v^{*}(f)\ } v^{*}u^{*}A \;\cong\; (u\circ v)^{*}A .}}
+
+\figVIIItwentysevenArrow
+
+The Grothendieck construction puts all the categories \(𝔸(I)\) into one.
+Its arrows combine a change of index with an arrow in a fibre. When all
+\(𝔸(I)\) are sets, it is the category of elements
+(\xref{it-V-16.8}{Book V, Definition 16.8}).
+
+\nexttarget{it-\bookid-27.5}\statement{Theorem 27.5}{Grothendieck}{}{\(∫𝔸\) is a category, and the projection \(p\;{:}\;∫𝔸 → 𝒞\),
+\((I, A) ↦ I\), is a fibration. An arrow \((u, f)\) is cartesian if and
+only if \(f\) is an isomorphism. The fibre over \(I\) is isomorphic to
+\(𝔸(I)\).}
+
+\head{Proof, step by step: the Grothendieck construction is a fibration (Theorem 27.5)}
+
+Write \(φ_{uv}\) for the isomorphism \(v^{*} ∘ u^{*} ≅ (u ∘ v)^{*}\) and
+\(φ_{1}\) for \(1 ≅ 1^{*}\).
+
+\begin{steps}
+\step{Identities.}{By naturality of \(φ\) and the unit equations of
+\xref{it-VIII-26.6}{Definition 26.6}.}{The identity of \((I, A)\) is (\(1_{I}\), \(φ_{1}\) at \(A\)). Composed
+with \((u, f)\) on either side it gives \((u, f)\).}
+\step{Associativity.}{\(φ\) is natural, so it can be moved past \(f\). The two isomorphisms
+are built from \(φ\) in two ways, and the associativity equation says
+that they are equal.}{Let \((w, g^{\prime})\), \((v, g)\), \((u, f)\) be composable, with
+\((w, g^{\prime})\) first. Both ways of composing them give
+\(g^{\prime}\), then \(w^{*}(g)\), then \(w^{*}v^{*}(f)\), then an
+isomorphism \(w^{*}v^{*}u^{*}(A) ≅ (u ∘ v ∘ w)^{*}(A)\).}
+\step{Cartesian lifts.}{It lies over \(u\) and ends at \((I, A)\), so we only have to show that
+it is cartesian.}{For \(u\;{:}\;J → I\) and \(A\) in \(𝔸(I)\), take
+\((u, 1)\;{:}\;(J, u^{*}(A)) → (I, A)\).}
+\step{If \(f\) is an isomorphism, \((u, f)\) is cartesian.}{\(φ_{uv}\) and \(v^{*}(f)\) are isomorphisms, so the equation has
+exactly one solution. With \(f = 1\) this finishes step 3, and \(p\) is
+a fibration.}{Let \((u ∘ v, h)\;{:}\;(K, C) → (I, A)\). An arrow \((v, g)\) with
+\((u, f) ∘ (v, g) = (u ∘ v, h)\) is a \(g\;{:}\;C → v^{*}(B)\) with
+
+\display{\varphi_{uv}\circ v^{*}(f)\circ g = h, \qquad\text{that is}\qquad g = v^{*}(f)^{-1}\circ\varphi_{uv}^{-1}\circ h .}}
+\step{If \((u, f)\) is cartesian, \(f\) is an isomorphism.}{\xref{it-VIII-27.3}{Proposition 27.3} (a), whose proof uses only the two
+cartesian arrows. The arrow \(g\) is invertible because \(ψ\) is: an
+inverse of \(ψ\) has the form \((1_{J}, g^{\prime})\), and the
+composition formula makes \(g\) invertible (see also step 6).}{Conversely, let \((u, f)\;{:}\;(J, B) → (I, A)\) be cartesian. By step
+4, \((u, 1)\) is a cartesian lift with the same \(u\) and \(A\). So
+\((u, f) = (u, 1) ∘ ψ\) for a vertical isomorphism \(ψ = (1_{J}, g)\),
+and \(f\) is \(g\) followed by the isomorphism
+\(1^{*}(u^{*}(A)) ≅ u^{*}(A)\). So \(f\) is an isomorphism.}
+\step{Fibres.}{Again the unit equations.}{An arrow \((J, B) → (J, A)\) over \(1_{J}\) is an arrow \(B → 1^{*}(A)\)
+of \(𝔸(J)\). Composing with \(1^{*}(A) ≅ A\) gives a bijection with the
+arrows \(B → A\). It respects identities and composition. ∎}
+\end{steps}
+
+\head{Two examples: arrows and families}
+
+\nexttarget{it-\bookid-27.6}\statement{Proposition 27.6}{Examples}{}{(a) \emph{Self-indexing.} Let \(𝒞\) have pullbacks, and let \(𝒞^{→}\) be
+the category of arrows of \(𝒞\) and commutative squares. The codomain
+functor cod : \(𝒞^{→} → 𝒞\) is a fibration, and its cartesian arrows are
+the pullback squares. The fibre over \(I\) is \(𝒞/I\) and \(u^{*}\) is
+pulling back. It is called the \emph{codomain} or \emph{fundamental}
+fibration, and \(I ↦ 𝒞/I\) the \emph{self-indexing} of \(𝒞\).
+
+(b) \emph{Families.} For a category \(𝒜\) let
+\(\mathrm{Fam}(\mathcal{A})\) have as objects the families of objects
+\(A(i)\), \(i ∈ I\), for sets \(I\). An arrow from \((B(j))\) to
+\((A(i))\) is a function \(u\;{:}\;J → I\) with arrows
+\(B(j) → A(u(j))\). Then \(\mathrm{Fam}(\mathcal{A})\)
+\(→ \mathbf{Set}\) is a split fibration with fibres \(𝒜^{I}\). For
+\(𝒜 = \mathbf{Set}\) it is equivalent to the codomain fibration of
+\(\mathbf{Set}\).}
+
+\emph{Proof.} (a) An arrow of \(𝒞^{→}\) from \(y\;{:}\;Y → J\) to
+\(x\;{:}\;X → I\) over \(u\) is an arrow \(g\;{:}\;Y → X\) with
+\(x ∘ g = u ∘ y\). If the square is a pullback, the arrow \(ψ\) of
+\xref{it-VIII-27.1}{Definition 27.1} is the unique arrow into the
+pullback.
+
+Conversely, let \(g\) be cartesian, and let \(z\;{:}\;Z → J\) and
+\(θ\;{:}\;Z → X\) satisfy \(x ∘ θ = u ∘ z\). Apply the definition to the
+object \(1_{Z}\) over \(K = Z\) and \(v = z\). We get exactly one
+\(ψ\;{:}\;Z → Y\) with \(y ∘ ψ = z\) and \(g ∘ ψ = θ\), so the square is
+a pullback. (So cod is a fibration only if \(𝒞\) has pullbacks.)
+
+(b) Pulling back is reindexing, \(B(j) = A(u(j))\), and this is strictly
+functorial. A family of sets corresponds to the projection of its
+disjoint union onto \(I\). ∎
+
+\head{Coproducts and products over a base}
+
+In category theory over \(\mathbf{Set}\), ``small coproduct'' means a
+coproduct of a family indexed by a set. Over a base topos \(ℰ\), a
+family is indexed by an object \(I\) of \(ℰ\), and \(Σ_{u}\) is the
+coproduct along \(u\;{:}\;J → I\), formed for all \(i ∈ I\) at once.
+
+The \emph{Beck--Chevalley condition} says that the coproduct at the
+index \(i\) depends only on the part of the family over \(i\). So one
+may compute ``fibre by fibre''. Without it, \(Σ_{u}\) would not deserve
+the name.
+
+\nexttarget{it-\bookid-27.7}\statement{Definition 27.7}{Indexed coproducts and products}{Streicher, §6--7}{Let \(𝒞\) have pullbacks. A \(𝒞\)-indexed category \(𝔸\) \emph{has
+\(𝒞\)-indexed coproducts} if every \(u^{*}\) has a left adjoint
+\(Σ_{u}\) and the \emph{Beck--Chevalley condition} holds: for every
+pullback square
+
+\figVIIItwentysevenBeckChevalley
+
+the canonical arrow \(Σ_{q} ∘ p^{*} ⇒ k^{*} ∘ Σ_{u}\), the mate of
+\(q^{*} ∘ k^{*} ≅ p^{*} ∘ u^{*}\), is an isomorphism.
+
+It \emph{has \(𝒞\)-indexed products} if every \(u^{*}\) has a right
+adjoint \(Π_{u}\) and the canonical arrow
+\(k^{*} ∘ Π_{u} ⇒ Π_{q} ∘ p^{*}\) is an isomorphism for every pullback
+square. (Papers also write \(∐_{u}\) and \(∏_{u}\).)}
+
+\nexttarget{it-\bookid-27.8}\statement{Proposition 27.8}{A topos has all coproducts and products indexed by itself}{}{For a topos \(ℰ\), the self-indexing \(I ↦ ℰ/I\) has \(ℰ\)-indexed
+coproducts and products.}
+
+\emph{Proof.} The adjoints are \(Σ_{u} ⊣ u^{*} ⊣ Π_{u}\)
+(\xref{it-VIII-9.2}{Theorem 9.2}).
+
+\emph{Coproducts.} Let \(x\;{:}\;X → J\). Then \(Σ_{u}(X)\) is
+\(u ∘ x\). By the pullback lemma
+(\xref{it-VII-1.5}{Book VII, Lemma 1.5}), \(P ×_{J} X → P → K\) is the
+pullback of \(X → J → I\) along \(k\). This is the isomorphism
+\(Σ_{q}(p^{*}(X)) ≅ k^{*}(Σ_{u}(X))\).
+
+\figVIIItwentysevenPasting
+
+\emph{Products.} A 2-cell between functors with right adjoints is
+invertible if and only if its mate between the right adjoints is. The
+right adjoints of \(Σ_{q} ∘ p^{*}\) and \(k^{*} ∘ Σ_{u}\) are
+\(Π_{p} ∘ q^{*}\) and \(u^{*} ∘ Π_{k}\). So the canonical arrow
+\(u^{*} ∘ Π_{k} ⇒ Π_{p} ∘ q^{*}\) is invertible. This is the condition
+for products with the two sides of the square exchanged. As it holds for
+every pullback square, we are done. ∎
+
+\emph{Toposes over a base.} A geometric morphism \(f\;{:}\;ℱ → ℰ\) makes
+\(ℱ\) an \(ℰ\)-indexed category, \(I ↦ ℱ/f^{*}(I)\). Read it as
+``families of objects of \(ℱ\) indexed by \(I\)''. This is what papers
+mean by \emph{a topos over the base \(ℰ\)}, and \(ℰ\) then plays the
+role of \(\mathbf{Set}\).
+
+\head{Example: families of sets, with numbers}
+
+Let \(ℰ = \mathbf{Set}\), \(I = \{a, b\}\), \(J = \{1, 2, 3\}\), with
+\(u(1) = u(2) = a\) and \(u(3) = b\). Let \(X → J\) have fibres with 2,
+3 and 4 elements.
+
+\emph{Coproduct and product along \(u\).} \(Σ_{u}(X)\) has the fibres
+\(X_{1} + X_{2}\) over \(a\) and \(X_{3}\) over \(b\), of sizes 5 and 4.
+\(Π_{u}(X)\) has the fibres \(X_{1} × X_{2}\) and \(X_{3}\), of sizes 6
+and 4.
+
+\figVIIItwentysevenSigmaPi
+
+\emph{Beck--Chevalley.} Let \(K = \{x, y\}\) with \(k(x) = k(y) = a\).
+Then \(P = K ×_{I} J = \{(x, 1), (x, 2), (y, 1), (y, 2)\}\), and
+\(p^{*}(X)\) has fibres of sizes 2, 3, 2, 3. Along \(q\;{:}\;P → K\) we
+get the sizes \(2 + 3\) and \(2 + 3\) for \(Σ_{q}\), and \(2 · 3\) and
+\(2 · 3\) for \(Π_{q}\). On the other side, \(k^{*}\) of the sizes
+\((5, 4)\) and \((6, 4)\) gives \((5, 5)\) and \((6, 6)\). They agree.
+
+\emph{A square that is not a pullback.} Replace \(P\) by
+\(P^{\prime} = \{(x, 1), (y, 2)\}\). Then \(Σ_{q}\) gives the sizes 2
+and 3. This is not \((5, 5)\). Some of the summands are missing.
+
+\emph{Only a pseudo-functor.} For \(X\) over \(I\) take \(u^{*}(X) =\)
+\{\((j, x)\;{:}\;x\) lies over \(u(j)\)\}. For \(v\;{:}\;K → J\), the
+set \(v^{*}(u^{*}(X))\) consists of elements \((k, (j, x))\), and
+\((u ∘ v)^{*}(X)\) of elements \((k, x)\). They are not equal. The
+canonical bijection \((k, (v(k), x)) ↦ (k, x)\) is the \(φ\) of
+\xref{it-VIII-26.6}{Definition 26.6}.
+
+\head{Fibrations are indexed categories}
+
+\nexttarget{it-\bookid-27.9}\statement{Theorem 27.9}{Fibrations are indexed categories; Grothendieck}{Johnson and Yau, ch. 10}{(a) Let \(p\;{:}\;𝒳 → 𝒞\) be a fibration with a cleavage, and
+\(𝔸\;{:}\;I ↦ 𝒳_{I}\) its pseudo-functor. Then \(∫𝔸 ≅ 𝒳\) over \(𝒞\).
+
+(b) For indexed categories \(𝔸\) and \(𝔹\), the category of
+pseudo-natural transformations \(𝔸 ⇒ 𝔹\) and modifications is isomorphic
+to the category of cartesian functors \(∫𝔸 → ∫𝔹\) over \(𝒞\) and natural
+transformations with vertical components.
+
+So the 2-category of fibrations over \(𝒞\) is equivalent to the
+2-category of pseudo-functors \(𝒞^{\mathrm{op}} → \mathbf{CAT}\).}
+
+\emph{Proof (main steps).} We leave out the verification that the
+equations of \xref{it-VIII-26.7}{Definition 26.7} match.
+
+(a) Send \((I, A)\) to \(A\), and \((u, f)\) to \(B → u^{*}(A) → A\). By
+\xref{it-VIII-27.3}{Proposition 27.3} (c), every arrow of \(𝒳\) over
+\(u\) has this form for exactly one \(f\). Composites agree by the
+definition of \(v^{*}(f)\) and of the canonical isomorphisms. So this is
+an isomorphism of categories.
+
+(b) \emph{From transformations to functors.} Let \(t\;{:}\;𝔸 ⇒ 𝔹\), with
+functors \(t_{I}\) and isomorphisms
+\(t_{u}\;{:}\;u^{*} ∘ t_{I} ⇒ t_{J} ∘ u^{*}\). Put
+
+\display{(I, A) \mapsto (I, t_I A), \qquad (u, f) \mapsto \big(u,\; t_J B \to t_J u^{*}A \cong u^{*}t_I A\big).}
+
+The composition law of \(t\) makes this a functor, and it sends
+invertible \(f\) to invertible arrows. So it is cartesian.
+
+\emph{From functors to transformations.} A cartesian functor \(G\) over
+\(𝒞\) restricts to functors \(G_{I}\) between the fibres. Apply \(G\) to
+the cartesian arrow \(u^{*}(A) → A\). The result is a cartesian lift of
+\(u\) to \(G_{I}(A)\). So there is a unique vertical isomorphism between
+\(G_{J}(u^{*}(A))\) and \(u^{*}(G_{I}(A))\), compatible with the lifts.
+These isomorphisms are natural, and they satisfy the composition law
+because they are unique.
+
+\emph{Inverse to each other.} Both \(t\) and \(G\) are determined by
+what they do on fibres and on the arrows \((u, 1)\), and the
+constructions preserve this information. Finally, a natural
+transformation with vertical components consists of arrows in the
+fibres, natural for vertical arrows and for the arrows \((u, 1)\). This
+is a modification. ∎
+
+\head{Discrete fibrations are presheaves}
+
+What is left when all fibres are sets? Then every lift is unique, and a
+change of index is just a function.
+
+\nexttarget{it-\bookid-27.10}\statement{Theorem 27.10}{Discrete fibrations are presheaves}{}{A functor \(p\;{:}\;𝒳 → 𝒞\) is a \emph{discrete fibration} if for every
+\(u\;{:}\;J → I\) in \(𝒞\) and every \(X\) over \(I\) there is exactly
+one arrow over \(u\) with codomain \(X\). Let \(𝒞\) be small. The
+category of discrete fibrations over \(𝒞\) whose fibres are sets, with
+functors over \(𝒞\) as arrows, is equivalent to
+\(\operatorname{PSh}(𝒞)\). A presheaf \(P\) corresponds to its category
+of elements \(∫P → 𝒞\).}
+
+\figVIIItwentysevenDiscrete
+
+\emph{Proof.} \emph{A discrete fibration is a fibration with discrete
+fibres.} Let \(φ\;{:}\;Y → X\) be the lift of \(u\). Let
+\(θ\;{:}\;Z → X\) lie over \(u ∘ v\), and let \(ψ\) be the unique lift
+of \(v\) with codomain \(Y\). Then \(φ ∘ ψ\) and \(θ\) both lie over
+\(u ∘ v\) and end at \(X\), so they are equal. And \(ψ\) is the only
+candidate. So \(φ\) is cartesian. An arrow over \(1_{I}\) with codomain
+\(X\) is the unique lift \(1_{X}\), so vertical arrows are identities.
+
+\emph{From \(p\) to a presheaf.} Let \(P(I)\) be the set of objects over
+\(I\). For \(X ∈ P(I)\) and \(u\;{:}\;J → I\), let \(X·u\) be the domain
+of the unique lift of \(u\) with codomain \(X\). The lift of \(1_{I}\)
+is \(1_{X}\), so \(X·1 = X\). The composite of the lifts of \(u\) (to
+\(X\)) and of \(v\) (to \(X·u\)) lies over \(u ∘ v\), so
+\((X·u)·v = X·(u ∘ v)\).
+
+\emph{From \(P\) to \(p\).} An arrow \((J, y) → (I, x)\) of \(∫P\) is an
+arrow \(u\;{:}\;J → I\) with \(x·u = y\). So over \(u\) and with
+codomain \((I, x)\) there is exactly one arrow. The two constructions
+are inverse to each other up to isomorphism: an arrow \(Y → X\) over
+\(u\) is determined by \(u\) and \(X\), and it exists if and only if
+\(Y = X·u\).
+
+\emph{Arrows.} Let \(G\;{:}\;𝒳 → 𝒳^{\prime}\) be a functor over \(𝒞\).
+It gives functions \(P(I) → P^{\prime}(I)\). It sends the lift
+\(X·u → X\) to the lift of \(u\) with codomain \(G(X)\), so
+\(G(X·u) = G(X)·u\), and the functions are natural. Conversely, a
+natural transformation gives a functor on objects, and on arrows there
+is only one choice. ∎
+
+\head{In practice: dependent types}
+
+In languages such as Agda, Lean and Rocq a type may depend on a value:
+\(\mathrm{Vec}(n)\) is the type of lists of length \(n\). Such a type is
+a family over \(ℕ\), an object of the fibre over \(ℕ\).
+
+Substituting a term for \(n\) is the functor \(u^{*}\), the type of
+dependent pairs is \(Σ_{u}\), and the type of dependent functions is
+\(Π_{u}\).
+
+A type checker treats substitution as strictly functorial, but pulling
+back is so only up to isomorphism. So a model of type theory needs a
+split fibration. M. Hofmann (``On the interpretation of type theory in
+locally cartesian closed categories'', 1994) solved this with a
+construction of Bénabou, which is \xref{ex-VIII-27.14}{exercise 27.14}.
+
+\begin{mistakes}
+\mistake{Thinking that a fibration comes with functors \(u^{*}\).}{The functors depend on a cleavage, a choice; different cleavages give
+canonically isomorphic functors.}
+\mistake{Forgetting the direction of \(f\) in the Grothendieck construction.}{For a contravariant \(𝔸\), an arrow \((J, B) → (I, A)\) has
+\(f\;{:}\;B → u^{*}(A)\).}
+\mistake{Checking only that \(u^{*}\) has a left adjoint, and concluding that
+there are indexed coproducts.}{The Beck--Chevalley condition is needed too
+(\xref{ex-VIII-27.11}{exercise 27.11} shows how it can fail, for right
+adjoints).}
+\mistake{Confusing ``all fibres are groupoids'' with ``all fibres are discrete''.}{Discrete fibres correspond to presheaves of sets. Fibres that are
+groupoids correspond to pseudo-functors with groupoids as values, such
+as the stacks of groupoids of \xref{sec-VIII-28}{section 28}.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VIII-28}{Section 28} looks at fibrations over a site that
+satisfy a sheaf condition (stacks), and at the small ones, which come
+from internal categories.
+
+Diaconescu's and Giraud's theorems have versions over an arbitrary base
+topos, stated with indexed categories (\emph{Sketches of an Elephant},
+B3). In higher category theory, J. Lurie's \emph{Higher Topos Theory}
+(2009) uses cartesian fibrations throughout, because coherent choices of
+\(u^{*}\) are hard to write down there.
+
+\takeaway{A fibration over \(𝒞\) and a pseudo-functor
+\(𝒞^{\mathrm{op}} → \mathbf{CAT}\) are two descriptions of the same
+thing: categories \(𝒳_{I}\) that vary with \(I\). Presheaves are the
+discrete case. A topos is fibred over itself by \(I ↦ ℰ/I\), with
+coproducts and products along every arrow that satisfy the
+Beck--Chevalley condition.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-27.3}{27.3},
+\xref{ex-\bookid-27.6}{27.6}, \xref{ex-\bookid-27.9}{27.9},
+\xref{ex-\bookid-27.10}{27.10}, \xref{ex-\bookid-27.14}{27.14}.
+
+\exercise{27.1}{}{}{Let \(p\;{:}\;𝒳 → 𝒞\) be any functor. Show that an arrow \(φ\) of \(𝒳\)
+is an isomorphism if and only if \(φ\) is cartesian and \(p(φ)\) is an
+isomorphism.}
+\exercise{27.2}{}{}{Describe the cartesian arrows and the opcartesian arrows of
+\(\mathrm{Fam}(\mathcal{A})\) \(→ \mathbf{Set}\). When is it an
+opfibration?}
+\exercise{27.3}{}{}{Let \(I\) be an object of \(𝒞\). Show that the functor \(𝒞/I → 𝒞\),
+\((u\;{:}\;J → I) ↦ J\), is a discrete fibration, and find the presheaf
+that corresponds to it.}
+\exercise{27.4}{}{}{Let \(p\;{:}\;𝒳 → 𝒞\) and \(r\;{:}\;𝒴 → 𝒳\) be fibrations. Show that
+\(p ∘ r\) is a fibration.}
+\exercise{27.5}{}{}{Let \(p\;{:}\;𝒳 → 𝒞\) be a fibration and \(F\;{:}\;𝒟 → 𝒞\) a functor.
+Let \(F^{*}𝒳\) have as objects the pairs \((D, X)\) with
+\(p(X) = F(D)\), and as arrows the pairs \((d, φ)\) with
+\(p(φ) = F(d)\). Show that \(F^{*}𝒳 → 𝒟\) is a fibration. Which indexed
+category does it correspond to, if \(p\) corresponds to \(𝔸\)?}
+\exercise{27.6}{}{}{Let \(ℰ\) be a topos. Show that the monics of \(ℰ\), as a full
+subcategory of \(ℰ^{→}\), form a fibration over \(ℰ\). What are its
+fibres and its indexed coproducts and products? Which result of
+\xref{sec-VIII-9}{section 9} is the Beck--Chevalley condition?}
+\exercise{27.7}{}{}{In \(\mathbf{Set}\) let \(u\;{:}\;\{1, 2\} → \{∗\}\). Let
+\(X → \{1, 2\}\) have fibres with 2 and 3 elements. Compute the sizes of
+\(Σ_{u}(X)\), \(Π_{u}(X)\), \(u^{*}(Σ_{u}(X))\) and \(u^{*}(Π_{u}(X))\),
+and describe the unit \(X → u^{*}(Σ_{u}(X))\) and the counit
+\(u^{*}(Π_{u}(X)) → X\).}
+\exercise{27.8}{}{}{Let \(P\) be a presheaf on a small category \(𝒞\). Deduce from
+\xref{it-VIII-27.10}{Theorem 27.10} that
+\(\operatorname{PSh}(𝒞)/P ≃ \operatorname{PSh}(∫P)\). (Compare
+\xref{it-V-18.8}{Book V, Proposition 18.8}.)}
+\exercise{27.9}{◆}{}{Let \(p\;{:}\;𝒳 → 𝒞\) be a fibration. Show that all fibres are groupoids
+if and only if every arrow of \(𝒳\) is cartesian. (Such a \(p\) is
+called a \emph{category fibred in groupoids}.)}
+\exercise{27.10}{◆}{}{Let \(p\;{:}\;E → G\) be a homomorphism of groups, regarded as a functor
+between one-object categories. Show that \(p\) is a fibration if and
+only if it is surjective, and that it has a split cleavage if and only
+if there is a homomorphism \(s\;{:}\;G → E\) with \(p ∘ s = 1\). Give a
+fibration without a split cleavage.}
+\exercise{27.11}{◆}{}{For a space \(X\) let \(𝒪(X)\) be the ordered set of open sets, and for
+\(f\;{:}\;Y → X\) let \(f^{*} = f^{-1}\). Show that \(f^{-1}\) has a
+right adjoint \(f_{*}\). Show that the Beck--Chevalley condition for
+these right adjoints fails for the pullback of the inclusions of
+\(ℝ ∖ \{0\}\) and \(\{0\}\) into \(ℝ\).}
+\exercise{27.12}{◆}{}{Let \(f\;{:}\;ℱ → ℰ\) be a geometric morphism. Show that the
+\(ℰ\)-indexed category \(I ↦ ℱ/f^{*}(I)\) has \(ℰ\)-indexed coproducts
+and products.}
+\exercise{27.13}{◆}{}{Consider \(X ↦ \operatorname{Sh}(X)\) on the category of spaces. For an
+open inclusion \(j\;{:}\;U → X\), \(j^{*}\) has the left adjoint
+\(j_{!}\) of \xref{ex-VIII-4.14}{exercise 4.14}. Let \(f\;{:}\;Y → X\)
+be continuous, \(k\;{:}\;f^{-1}(U) → Y\) the inclusion and
+\(h\;{:}\;f^{-1}(U) → U\) the restriction of \(f\). Show that
+\(f^{*} ∘ j_{!} ≅ k_{!} ∘ h^{*}\).}
+\exercise{27.14}{★}{cf. Streicher, §3}{(The fibred Yoneda lemma.) Let \(p\;{:}\;𝒳 → 𝒞\) be a fibration, with
+\(𝒞\) small.
+
+(a) Show that \(G ↦ G(1_{I})\) is an equivalence from the category of
+cartesian functors \(𝒞/I → 𝒳\) over \(𝒞\), with vertical natural
+transformations, to \(𝒳_{I}\).
+
+(b) Deduce that every pseudo-functor \(𝒞^{\mathrm{op}} → \mathbf{CAT}\)
+is equivalent to a strict functor.}
+\exercise{27.15}{★}{cf. Loregian and Riehl}{Let \(p\;{:}\;𝒳 → 𝒞\) be a functor. For \(X\) in \(𝒳\) let
+\(p_{X}\;{:}\;𝒳/X → 𝒞/p(X)\) send \(φ\) to \(p(φ)\). Show that \(p\) is
+a fibration if and only if every \(p_{X}\) has a right adjoint \(R\)
+with \(p_{X} ∘ R = 1\) and the identity as counit.}
+
+\hinthead
+
+\hint{27.9}{For one direction use \xref{it-VIII-27.3}{Proposition 27.3} (c), for the
+other \xref{ex-VIII-27.1}{exercise 27.1}.}
+\hint{27.10}{Every arrow of a group is invertible. A cleavage chooses an element of
+\(p^{-1}(g)\) for each \(g\).}
+\hint{27.11}{\(f_{*}(U)\) is the largest open set \(V\) with \(f^{-1}(V) ⊆ U\). Take
+\(U\) empty.}
+\hint{27.12}{Use \xref{it-VIII-9.2}{Theorem 9.2} in \(ℱ\), and that \(f^{*}\)
+preserves pullbacks.}
+\hint{27.13}{Describe \(j_{!}\) and \(f^{*}\) with étale spaces.}
+\hint{27.14}{Every arrow of \(𝒞/I\) is cartesian over \(𝒞\), and \(u\;{:}\;J → I\) is
+an arrow \(u → 1_{I}\) in \(𝒞/I\). For (b), restrict along the functor
+\(𝒞/J → 𝒞/I\) given by composition.}
+\hint{27.15}{Write out the universal property of \(R(u)\) for \(u\;{:}\;J → p(X)\),
+and compare it with \xref{it-VIII-27.1}{Definition 27.1}.}

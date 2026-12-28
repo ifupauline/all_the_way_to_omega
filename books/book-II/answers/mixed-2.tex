@@ -1,0 +1,89 @@
+\answerhead{special-\bookid-mixed}{}{Bridge to Book III}
+
+\answer{B1}{}{(a) \(V\) is the direct product \(ℤ_{2} × ℤ_{2} × ℤ_{2}\) of abelian
+groups, so it is an abelian group, of order \(2^{3} = 8\), with identity
+\(0 = (0, 0, 0)\). Since \(1 + 1 = 0\) in \(ℤ_{2}\), \(v + v = 0\) for
+every \(v\).
+
+(b) \(0v = 0\) and \(1v = v\). A subgroup contains 0 and \(v\), so it
+contains both scalar multiples. Hence the subgroups of \(V\) are exactly
+the non-empty subsets closed under addition and scalar multiplication,
+which Book III calls \emph{subspaces}.
+
+(c) Let \(H\) be a subgroup of order 4. Each non-zero element has order
+2, so \(H\) contains two different non-zero elements \(u\), \(v\), and
+\(u + v\), which differs from 0, \(u\) and \(v\) (\(u + v = u\) would
+give \(v = 0\), and \(u + v = 0\) would give \(v = u\)). So
+\(H = \{0, u, v, u + v\}\).
+
+Conversely, such a set is closed under addition, because \(u + u = 0\),
+\(u + (u + v) = v\), and so on, and it contains 0 and the inverse of
+each element (itself): it is a subgroup.
+
+Counting: there are \(7 · 6 = 42\) ordered pairs \((u, v)\) of different
+non-zero elements, and each subgroup of order 4 has 3 non-zero elements,
+so it arises from \(3 · 2 = 6\) ordered pairs. There are \(42/6 = 7\)
+subgroups of order 4.
+
+In Book III these are the \emph{planes} through 0 in \(V\), and
+\(\{0, u, v, u + v\}\) is the \emph{span} of \(u\) and \(v\).}
+\answer{B2}{}{(a) \(ℤ^{2}\) contains \((0, 0)\), and sums and negatives of integer
+pairs are integer pairs, so it is a subgroup. But \((1, 0) ∈ ℤ^{2}\) and
+\((1/2)(1, 0) = (1/2, 0) ∉ ℤ^{2}\).
+
+(b) \(0 = 0v ∈ ℝv\); \(sv + tv = (s + t)v\) and \({−}(tv) = ({−}t)v\);
+and $s(tv) = (st)v$. So \(ℝv\) is a subgroup closed under scalars.
+
+(c) These sets are closed under scalars by (b), and \(\{0\}\) and
+\(ℝ^{2}\) obviously are.
+
+Let \(H\) be a subgroup closed under scalars with \(H ≠ \{0\}\), and
+pick \(v ∈ H\) with \(v ≠ 0\). Then \(ℝv ⊆ H\). If \(H = ℝv\), we are
+done. Otherwise, pick \(u ∈ H\) with \(u ∉ ℝv\). Write
+\(u = (u_{1}, u_{2})\) and \(v = (v_{1}, v_{2})\), and let
+\(D = u_{1}v_{2} − u_{2}v_{1}\).
+
+If \(D = 0\), then \(u\) is a multiple of \(v\): since \(v ≠ 0\), say
+\(v_{1} ≠ 0\) (the case \(v_{2} ≠ 0\) is the same),
+\(u = (u_{1}/v_{1})v\), because \(u_{2}v_{1} = u_{1}v_{2}\).
+
+So \(D ≠ 0\). For any \((x, y)\), the equations \(su_{1} + tv_{1} = x\)
+and \(su_{2} + tv_{2} = y\) have the solution
+\(s = (xv_{2} − yv_{1})/D\), \(t = (yu_{1} − xu_{2})/D\), as
+substituting shows. So \((x, y) = su + tv ∈ H\), and \(H = ℝ^{2}\). ∎
+
+So the subgroups of \(ℝ^{2}\) that are closed under scalars, which Book
+III calls the \emph{subspaces} of \(ℝ^{2}\), are the point 0, the lines
+through 0 and the whole plane. Being closed under scalars is a strong
+condition: \(ℝ^{2}\) has many other subgroups, such as \(ℤ^{2}\) or
+\(ℚ^{2}\).}
+\answer{B3}{}{(a) \((x, y) = x(1, 0) + y(0, 1)\), so
+\(f(x, y) = xf(1, 0) + yf(0, 1) =\)
+$x(a, c) + y(b, d) = (ax + by,\, cx + dy)$. ∎
+
+So these maps, the \emph{linear maps} of Book III, are described by four
+numbers.
+
+(b) \(f(x, y) = (0, 0)\) means \(x + 2y = 0\) (the second equation is
+twice the first), so the kernel is the line \(ℝ(2, {−}1)\). The range is
+$\{(s, 2s) : s \in \mathbb{R}\}$, since \(x + 2y\) takes every real
+value \(s\), so it is the line \(ℝ(1, 2)\).
+
+The cosets of the kernel are the lines \(x + 2y = s\) parallel to it,
+one for each \(s\), and \(f\) sends the whole line \(x + 2y = s\) to the
+single point $(s, 2s)$. By the fundamental homomorphism theorem,
+\(ℝ^{2}/\operatorname{ker}f ≅ \operatorname{range}f\): the set of
+parallel lines ``is'' the line \(ℝ(1, 2)\). A line for the kernel and a
+line for the range fill the two dimensions of \(ℝ^{2}\);
+\xref{sec-III-8}{Book III, section 8} proves that this always happens.
+
+(c) By (a) and the hint, \(f\) is injective if and only if the only
+solution of $ax + by = 0$, $cx + dy = 0$ is \((0, 0)\). If
+\(D = ad − bc ≠ 0\), multiply the first equation by \(d\) and the second
+by \(b\) and subtract: \(Dx = 0\), so \(x = 0\); similarly \(Dy = 0\),
+so \(y = 0\). If \(D = 0\), then \((x, y) = (b, {−}a)\) and
+\((x, y) = (d, {−}c)\) are both solutions, since \(ab − ba = 0\),
+\(cb − da = {−}D = 0\), \(ad − bc = D = 0\) and \(cd − dc = 0\); if both
+are \((0, 0)\), then \(a = b = c = d = 0\) and every vector is a
+solution. Either way there is a non-zero solution, and \(f\) is not
+injective. ∎}

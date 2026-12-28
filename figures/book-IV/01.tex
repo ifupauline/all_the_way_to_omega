@@ -1,0 +1,68 @@
+% Section IV.1.  IVo = an open set (its edge does not belong to it, so it is dashed)
+\tikzset{IVo/.style={draw=ac,densely dashed,fill=ac!9,line width=.7pt}, IVl/.style={draw=ac,densely dashed,line width=.7pt}}
+\newcommand{\figIVoneConfirm}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\small}]
+\begin{scope}
+\fill[ac!14] (-.5,0) ellipse (1 and .75) (.5,0) ellipse (1 and .75);
+\draw[IVl] (-.5,0) ellipse (1 and .75); \draw[IVl] (.5,0) ellipse (1 and .75);
+\node[hot,label=left:$x$] at (-.85,.05) {}; \node at (0,-1.25) {one is enough};
+\end{scope}
+\begin{scope}[shift={(4.3,0)}]
+\begin{scope}\clip (-.5,0) ellipse (1 and .75); \fill[ac!14] (.5,0) ellipse (1 and .75);\end{scope}
+\draw[IVl] (-.5,0) ellipse (1 and .75); \draw[IVl] (.5,0) ellipse (1 and .75);
+\node[hot,label=above:$x$] at (0,-.05) {}; \node at (0,-1.25) {both, one after the other};
+\end{scope}
+\begin{scope}[shift={(8.4,0)}]
+\foreach \r in {1,.72,.52,.37,.26,.18} \draw[IVl,line width=.5pt] (0,0) circle (\r);
+\node[hot] at (0,0) {}; \node at (0,-1.25) {never finished};
+\end{scope}
+\end{tikzpicture}}{\lab{Two rules, and the one that fails.} Left: a union of open sets. Middle: an intersection of two. Right: open discs that shrink towards their centre; only the centre lies in all of them, and a single point contains no disc at all. A dashed edge does not belong to the set.}}
+
+\newcommand{\figIVoneFiner}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\n in {0/indiscrete,4.3/Sierpiński,8.6/discrete} {\begin{scope}[shift={(\s,0)}]
+\draw[IVo] (0,0) ellipse (1.45 and .78); \node[font=\small] at (0,-1.15) {\n};\end{scope}}
+\draw[IVl,fill=ac!20] (5,0) circle (.48); \draw[IVl,fill=ac!20] (9.3,0) circle (.48); \draw[IVl,fill=ac!20] (7.9,0) circle (.48);
+\foreach \s in {0,4.3,8.6} {\node[pt] at (\s-.7,.15) {}; \node[pt] at (\s+.7,.15) {}; \node[font=\small] at (\s-.7,-.17) {$0$}; \node[font=\small] at (\s+.7,-.17) {$1$};}
+\node at (2.15,0) {$\subset$}; \node at (6.45,0) {$\subset$};
+\end{tikzpicture}}{\lab{From coarse to fine.} Three topologies on $\{0, 1\}$. Each dashed loop is an open set; $\varnothing$ is open too, but cannot be drawn. A finer topology has more open sets.}}
+
+\newcommand{\figIVoneLocal}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[IVo] plot[smooth cycle,tension=.8] coordinates {(-1.9,0) (-1.1,1.05) (.4,.9) (1.7,1.05) (2,-.1) (.9,-1.05) (-.9,-.9)};
+\foreach \x/\y/\r in {-.9/.15/.6, .6/.05/.5, 1.55/.45/.28, .35/-.72/.17} {\draw[IVl,fill=ac!20] (\x,\y) circle (\r); \node[pt] at (\x,\y) {};}
+\node at (0,-1.5) {open};
+\begin{scope}[shift={(6.2,0)}]
+\draw[draw=none,fill=ac!9] (-1.7,-1) rectangle (1.2,1);
+\draw[IVl] (1.2,1) -- (-1.7,1) -- (-1.7,-1) -- (1.2,-1); \draw[ac,line width=1.1pt] (1.2,-1) -- (1.2,1);
+\draw[IVl,fill=ac!20] (-.6,.1) circle (.55); \node[pt] at (-.6,.1) {};
+\draw[IVl] (1.2,.05) circle (.5); \node[hot] at (1.2,.05) {}; \node[right,font=\small] at (1.75,.05) {always sticks out};
+\node at (-.25,-1.5) {not open};
+\end{scope}
+\end{tikzpicture}}{\lab{Some room around every point.} Left: near the edge the disc must be small, but there is one. Right: the solid edge belongs to the set, and there no disc is small enough.}}
+
+\newcommand{\figIVoneUpset}{\drawing{\begin{tikzpicture}[x=1.15cm,y=1.05cm,every node/.append style={font=\small}]
+\draw[IVo] plot[smooth cycle,tension=.75] coordinates {(.1,-.42) (-.75,-.1) (-1.3,1.15) (-.75,2.35) (.05,2.8) (1,2.35) (1.65,1.35) (.95,.3)};
+\draw[IVl,fill=ac!20,rotate around={-47:(.57,1.75)}] (.57,1.75) ellipse (1.08 and .46);
+\node[hot] (x) at (0,0) {}; \node[pt] (a) at (-.85,1.15) {}; \node[pt] (b) at (.85,1.2) {}; \node[pt] (d) at (.05,2.3) {}; \node[pt] (u) at (2.4,0) {}; \node[pt] (c) at (3.25,1.2) {};
+\node[left] at (x) {$x$}; \node[right=2pt] at (u) {$u$}; \node at (.25,1.2) {$y$}; \node[right] at (c) {$w$};
+\foreach \p/\q in {x/a,x/b,a/d,b/d,u/b,u/c} \draw[act,shorten <=2pt,shorten >=2pt] (\p) -- (\q);
+\node at (-1.65,.4) {$\uparrow\!x$}; \draw[thinline] (.95,2) -- (1.95,2.4) node[right,text=black] {$\uparrow\!y$};
+\end{tikzpicture}}{\lab{Follow the arrows and never leave.} An arrow from $p$ to $q$ means $p \le q$; arrows that follow by transitivity are left out. The up-set ${\uparrow}x$ contains everything that can be reached from $x$, and nothing else.}}
+
+\newcommand{\figIVoneThree}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (2.6 and 1.15);
+\draw[IVl,fill=ac!9] (-.75,0) ellipse (1.35 and .68); \draw[IVl,fill=ac!9,fill opacity=.6] (.75,0) ellipse (1.35 and .68); \draw[IVl] (-.75,0) ellipse (1.35 and .68);
+\draw[IVl,fill=ac!24] (0,0) circle (.47);
+\node[pt,label=left:$a$] at (-1.3,0) {}; \node[pt] at (0,.15) {}; \node[font=\small] at (0,-.17) {$b$}; \node[pt,label=right:$c$] at (1.3,0) {};
+\node at (0,-1.6) {the open sets};
+\begin{scope}[shift={(6.2,-.55)}]
+\node[pt,label=below:$a$] (a) at (-1.1,0) {}; \node[pt,label=above:$b$] (b) at (0,1.2) {}; \node[pt,label=below:$c$] (c) at (1.1,0) {};
+\draw[act,shorten <=2pt,shorten >=2pt] (a) -- (b); \draw[act,shorten <=2pt,shorten >=2pt] (c) -- (b);
+\node at (0,-1.05) {the preorder};
+\end{scope}
+\end{tikzpicture}}{\lab{Two pictures of one space.} Left: the loops are $\{b\}$, $\{a, b\}$, $\{b, c\}$ and $X$. Right: $a \le b$ and $c \le b$. Each picture can be drawn from the other.}}
+
+\newcommand{\figIVoneDigital}{\drawing{\begin{tikzpicture}[x=1.45cm,y=1cm]
+\draw[thinline] (-1.75,0) -- (5.75,0); \node at (-2,0) {$\cdots$}; \node at (6,0) {$\cdots$};
+\foreach \n in {0,2,4} {\draw[IVl] (\n,0) ellipse (1.33 and .62); \node[pt,rectangle,inner sep=1.9pt] at (\n,0) {};}
+\foreach \n in {-1,1,3,5} {\draw[IVl,fill=ac!20] (\n,0) circle (.2); \node[hot] at (\n,0) {};}
+\foreach \n in {-1,...,5} \node[font=\small] at (\n,-.98) {$\n$};
+\end{tikzpicture}}{\lab{The digital line.} The smallest open set around an odd number is the number alone; the smallest open set around an even number also contains its two neighbours.}}

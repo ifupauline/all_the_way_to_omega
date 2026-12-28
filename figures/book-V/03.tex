@@ -1,0 +1,41 @@
+% Section V.3
+\newcommand{\figVthreeIdea}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (2.05 and .8); \draw[blob] (7.4,0) ellipse (3.35 and 1.85);
+\node[above] at (0,.8) {$\mathcal A$}; \node[above] at (7.4,1.85) {$\mathcal B$};
+\node (A) at (-1.4,0) {$A$}; \node (B) at (0,0) {$B$}; \node (C) at (1.4,0) {$C$};
+\draw[go] (A) -- node[above,text=black] {$f$} (B); \draw[go] (B) -- node[above,text=black] {$g$} (C);
+\node (FA) at (5.4,.8) {$F(A)$}; \node (FB) at (7.4,.8) {$F(B)$}; \node (FC) at (9.4,.8) {$F(C)$};
+\node (GA) at (5.4,-.8) {$G(A)$}; \node (GB) at (7.4,-.8) {$G(B)$}; \node (GC) at (9.4,-.8) {$G(C)$};
+\draw[go] (FA) -- node[above,text=black,font=\small] {$F(f)$} (FB); \draw[go] (FB) -- node[above,text=black,font=\small] {$F(g)$} (FC);
+\draw[go] (GA) -- node[below,text=black,font=\small] {$G(f)$} (GB); \draw[go] (GB) -- node[below,text=black,font=\small] {$G(g)$} (GC);
+\draw[act] (FA) -- node[right,text=black,font=\small] {$\alpha_A$} (GA); \draw[act] (FB) -- node[right,text=black,font=\small] {$\alpha_B$} (GB); \draw[act] (FC) -- node[right,text=black,font=\small] {$\alpha_C$} (GC);
+\draw[->,gr,line width=.9pt] (2.2,.3) to[bend left=10] node[above,text=black] {$F$} (4.1,.7);
+\draw[->,gr,line width=.9pt] (2.2,-.3) to[bend right=10] node[below,text=black] {$G$} (4.1,-.7);
+\end{tikzpicture}}{\lab{From one picture to the other.} $F$ and $G$ draw two pictures of $\mathcal A$ inside $\mathcal B$. The maps $\alpha_A,\alpha_B,\alpha_C$ carry the first picture onto the second, and every square commutes.}}
+
+\newcommand{\figVthreeSquare}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4.2em,row sep=2.9em]
+F(A) \arrow[r, "F(f)"] \arrow[d, "\alpha_A"'] \& F(B) \arrow[d, "\alpha_B"] \\ G(A) \arrow[r, "G(f)"'] \& G(B)
+\end{tikzcd}}{\lab{The naturality square} of $\alpha : F \Rightarrow G$ for a map $f : A \to B$: both ways from $F(A)$ to $G(B)$ give the same map.}}
+
+\newcommand{\figVthreeDet}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=6.5em,row sep=2.9em]
+\mathrm{GL}_n(R) \arrow[r, "\text{$\varphi$ on every entry}"] \arrow[d, "\det_R"'] \& \mathrm{GL}_n(S) \arrow[d, "\det_S"] \\ R^\times \arrow[r, "\varphi"'] \& S^\times
+\end{tikzcd}}{\lab{One formula for all rings.} It does not matter whether we change the ring first or take the determinant first.}}
+
+\newcommand{\figVthreeEquivalence}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,cl/.style={draw=gr!60,densely dotted,fill=white,line width=.7pt}]
+\draw[blob] (4.5,2.2) ellipse (5.9 and 1.25); \draw[blob] (4.5,-.5) ellipse (5.9 and .55);
+\node[left] at (-1.45,2.2) {$\mathbf{FDVect}_k$}; \node[left] at (-1.45,-.5) {$\mathbf{Mat}_k$};
+\foreach \n/\x in {0/.4,1/2.9,2/5.4,3/7.9} {
+\draw[cl] (\x,2.2) ellipse (.95 and .8);
+\node[hot] (k\n) at (\x,1.75) {}; \node[pt] (a\n) at (\x-.45,2.5) {}; \node[pt] (b\n) at (\x+.45,2.5) {};
+\draw[<->,gr,line width=.5pt,shorten <=1.5pt,shorten >=1.5pt,>={Stealth[length=1.4mm]}] (k\n) -- (a\n);
+\draw[<->,gr,line width=.5pt,shorten <=1.5pt,shorten >=1.5pt,>={Stealth[length=1.4mm]}] (k\n) -- (b\n);
+\draw[<->,gr,line width=.5pt,shorten <=1.5pt,shorten >=1.5pt,>={Stealth[length=1.4mm]}] (a\n) -- (b\n);
+\node[font=\small,anchor=west] at (\x+.08,1.68) {$k^{\n}$};
+\node (n\n) at (\x,-.5) {$\n$}; \draw[go] (n\n) -- (k\n);}
+\node at (9.45,2.2) {$\cdots$}; \node at (9.45,-.5) {$\cdots$};
+\node[left] at (.35,.55) {$F$};
+\end{tikzpicture}}{\lab{Same category, more copies.} $F$ sends $n$ to $k^n$. In $\mathbf{FDVect}_k$ each dimension has a whole cloud of isomorphic spaces, in $\mathbf{Mat}_k$ a single object. Every space is isomorphic to some $k^n$, so no cloud is missed.}}
+
+\newcommand{\figVthreeLift}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4.6em,row sep=2.7em]
+F(G(B)) \arrow[r, dashed, "F(h)"] \arrow[d, "\varepsilon_B"'] \& F(G(B')) \arrow[d, "\varepsilon_{B'}"] \\ B \arrow[r, "g"'] \& B'
+\end{tikzcd}}}

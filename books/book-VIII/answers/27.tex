@@ -1,0 +1,175 @@
+\answerhead{sec-\bookid-27}{27}{Fibrations and indexed categories}
+
+\answer{27.1}{}{Let \(φ\) be an isomorphism over \(u\). Then \(p(φ^{-1}) = u^{-1}\). For
+\(θ\) over \(u ∘ v\), \(ψ = φ^{-1} ∘ θ\) lies over \(v\) and is the only
+solution of \(φ ∘ ψ = θ\). So \(φ\) is cartesian. Conversely, let
+\(φ\;{:}\;Y → X\) be cartesian over an isomorphism \(u\). Take
+\(θ = 1_{X} = φ ∘ ψ\) with \(ψ\) over \(v = u^{-1}\). Then
+\(φ ∘ (ψ ∘ φ) = φ = φ ∘ 1_{Y}\), and both \(ψ ∘ φ\) and \(1_{Y}\) lie
+over 1. By uniqueness \(ψ ∘ φ = 1_{Y}\). ∎}
+\answer{27.2}{}{An arrow \((u, (f_{j}))\) is cartesian if and only if every
+\(f_{j}\;{:}\;B(j) → A(u(j))\) is an isomorphism: it is the lift (\(u\),
+(1)) up to a vertical isomorphism.
+
+It is opcartesian if and only if, for each \(i\), the arrows \(f_{j}\)
+with \(u(j) = i\) make \(A(i)\) a coproduct of the \(B(j)\). Indeed an
+arrow \((A(i)) → (C(k))\) over \(w\) is then determined, uniquely, by
+its composite with \((u, f)\). For the converse take \(w = 1\), and
+\(C(k) = A(k)\) for all \(k ≠ i\) with identity arrows there: this gives
+the universal property of \(A(i)\).
+
+So it is an opfibration if and only if \(𝒜\) has all small coproducts,
+the empty one (an initial object) included. For ``only if'', lift
+\(J → \{∗\}\). ∎}
+\answer{27.3}{}{Given \(v\;{:}\;K → J\) and \(u\) over \(J\), an arrow of \(𝒞/I\) over
+\(v\) with codomain \(u\) has the domain \(u ∘ v\). So there is exactly
+one. The objects over \(J\) are the arrows \(J → I\), and
+\(u·v = u ∘ v\). So the presheaf is \(y(I)\). ∎}
+\answer{27.4}{}{Let \(u\) be an arrow of \(𝒞\) with codomain \(p(r(Y))\). Take a
+\(p\)-cartesian lift \(φ\) of \(u\) to \(r(Y)\), and an \(r\)-cartesian
+lift \(χ\) of \(φ\) to \(Y\). Then \(χ\) lies over \(u\). Let
+\(θ\;{:}\;Z → Y\) lie over \(u ∘ v\). As \(φ\) is cartesian,
+\(r(θ) = φ ∘ ψ\) for exactly one \(ψ\) over \(v\). As \(χ\) is
+cartesian, \(θ = χ ∘ ψ^{\prime}\) for exactly one \(ψ^{\prime}\) over
+\(ψ\). If \(χ ∘ ψ^{\prime\prime} = θ\) with \(ψ^{\prime\prime}\) over
+\(v\), then \(φ ∘ r(ψ^{\prime\prime}) = r(θ)\), so
+\(r(ψ^{\prime\prime}) = ψ\) and \(ψ^{\prime\prime} = ψ^{\prime}\). So
+\(χ\) is cartesian. ∎}
+\answer{27.5}{}{Let \(d\;{:}\;D^{\prime} → D\) and \((D, X)\) be given. Let
+\(φ\;{:}\;Y → X\) be a cartesian lift of \(F(d)\) in \(𝒳\). Then
+\((d, φ)\;{:}\;(D^{\prime}, Y) → (D, X)\) is cartesian: for an arrow
+\((d ∘ e, θ)\), \(θ\) lies over \(F(d) ∘ F(e)\), so there is exactly one
+\(ψ\) over \(F(e)\) with \(φ ∘ ψ = θ\). The fibre over \(D\) is the
+fibre of \(𝒳\) over \(F(D)\), and the functor of \(d\) is \(F(d)^{*}\).
+So the indexed category is \(𝔸 ∘ F^{\mathrm{op}}\). ∎}
+\answer{27.6}{}{The pullback of a monic is a monic, so cartesian lifts in \(ℰ^{→}\) of
+monics are monics. The fibre over \(I\) is the category of monics into
+\(I\), equivalent to the ordered set \(\operatorname{Sub}(I)\), and
+\(u^{*} = u^{-1}\). The left and right adjoints are \(∃_{u}\) and
+\(∀_{u}\) (\xref{it-VII-27.4}{Book VII, Theorem 27.4}). The
+Beck--Chevalley condition is \xref{it-VIII-9.6}{Proposition 9.6}. ∎}
+\answer{27.7}{}{\(Σ_{u}(X)\) has 5 elements and \(Π_{u}(X)\) has 6. \(u^{*}\) of a set
+\(S\) is the family \((S, S)\). So the sizes are \((5, 5)\) and
+\((6, 6)\). The unit consists of the two injections
+\(X_{1} → X_{1} + X_{2}\) and \(X_{2} → X_{1} + X_{2}\), and the counit
+of the two projections from \(X_{1} × X_{2}\).}
+\answer{27.8}{}{An object of \(\operatorname{PSh}(𝒞)/P\) corresponds to a discrete
+fibration \(𝒳 → 𝒞\) with a functor \(G\;{:}\;𝒳 → ∫P\) over \(𝒞\).
+
+We claim that \(G\) is a discrete fibration. Let \(w\;{:}\;a → G(X)\) be
+an arrow of \(∫P\) over \(u\). Let \(φ\) be the lift of \(u\) with
+codomain \(X\) in \(𝒳\). Then \(G(φ)\) and \(w\) lie over \(u\) and end
+at \(G(X)\), so they are equal; and every lift of \(w\) lies over \(u\),
+so it is \(φ\).
+
+Conversely, a discrete fibration over \(∫P\) is one over \(𝒞\), because
+discrete fibrations compose. So the category is equivalent to that of
+discrete fibrations over \(∫P\), that is, to \(\operatorname{PSh}(∫P)\).
+∎}
+\answer{27.9}{Vertical arrows and cartesian arrows generate everything, so a condition
+on all arrows splits into one on each kind.}{Let all arrows be cartesian. A vertical arrow is cartesian over an
+identity, so it is an isomorphism (\xref{ex-VIII-27.1}{exercise 27.1}).
+Conversely let all fibres be groupoids and \(θ\) an arrow. By
+\xref{it-VIII-27.3}{Proposition 27.3} (c), \(θ = φ ∘ ψ\) with \(φ\)
+cartesian and \(ψ\) vertical. Then \(ψ\) is an isomorphism, so it is
+cartesian, and \(θ\) is a composite of cartesian arrows. ∎}
+\answer{27.10}{Translate ``fibration'' for one-object categories; it says that lifts of
+elements exist, and ``split'' that they can be chosen multiplicatively.
+By \xref{ex-VIII-27.14}{exercise 27.14} the fibration is still
+equivalent to a split one, with more objects.}{Every arrow \(e\) of \(E\) is an isomorphism, hence cartesian
+(\xref{ex-VIII-27.1}{exercise 27.1}). So \(p\) is a fibration if and
+only if each \(g ∈ G\) has some \(e\) with \(p(e) = g\).
+
+A cleavage is a function \(s\;{:}\;G → E\) with \(p ∘ s = 1\). It is
+split if and only if \(s(1) = 1\) and \(s(gh) = s(g)s(h)\). For
+\(p\;{:}\;ℤ/4 → ℤ/2\) a homomorphism \(s\) would send 1 to 1 or 3, of
+order 4, which is impossible because \(1 + 1 = 0\) in \(ℤ/2\). So this
+fibration has no split cleavage. ∎}
+\answer{27.11}{This is the Example of \xref{sec-VIII-26}{section 26}, one level down,
+for subobjects of 1 instead of sheaves.}{Let \(f_{*}(U)\) be the union of all open \(V\) with \(f^{-1}(V) ⊆ U\).
+Then \(f^{-1}(V) ⊆ U\) if and only if \(V ⊆ f_{*}(U)\), since \(f^{-1}\)
+preserves unions.
+
+Let \(j\) and \(i\) be the inclusions of \(ℝ ∖ \{0\}\) and \(\{0\}\)
+into \(ℝ\), and \(P = ∅\) their pullback, with \(q\;{:}\;∅ → \{0\}\) and
+\(p\;{:}\;∅ → ℝ ∖ \{0\}\). For \(U = ∅\), \(j_{*}(∅)\) is the largest
+open \(V\) with \(V ∖ \{0\} = ∅\). No non-empty open set has this
+property, so \(V = ∅\) and \(i^{-1}(j_{*}(∅)) = ∅\).
+
+On the other side, \(q_{*}(p^{-1}(∅)) = q_{*}(∅)\) is the largest
+\(V ⊆ \{0\}\) with \(q^{-1}(V) ⊆ ∅\), which is \(\{0\}\). So the two
+sides are different. ∎}
+\answer{27.12}{The indexed category is the self-indexing of \(ℱ\), changed along
+\(f^{*}\) (\xref{ex-VIII-27.5}{exercise 27.5}), and everything needed is
+stable under that.}{For \(u\;{:}\;J → I\) in \(ℰ\), the functor of the indexed category is
+pulling back along \(f^{*}(u)\). It has adjoints \(Σ\) and \(Π\) along
+\(f^{*}(u)\), by \xref{it-VIII-9.2}{Theorem 9.2} for the topos \(ℱ\). A
+pullback square in \(ℰ\) is sent by \(f^{*}\) to a pullback square in
+\(ℱ\), and the Beck--Chevalley condition for this square holds by
+\xref{it-VIII-27.8}{Proposition 27.8} for \(ℱ\). ∎}
+\answer{27.13}{In terms of étale spaces \(j_{!}\) is composition and \(f^{*}\) is
+pulling back, so this is the Beck--Chevalley condition for \(Σ\).}{Let \(q\;{:}\;E → U\) be the étale space of a sheaf \(F\) on \(U\). The
+sheaf \(j_{!}(F)\) has the étale space \(j ∘ q\;{:}\;E → X\): its
+sections over \(V\) are the continuous \(s\;{:}\;V → E\) with
+\(j ∘ q ∘ s\) the inclusion of \(V\). If \(V ⊆ U\) these are the
+sections of \(E\) over \(V\), and otherwise there are none. This agrees
+with \xref{ex-VIII-4.14}{exercise 4.14}.
+
+The étale space of \(f^{*}(j_{!}(F))\) is the pullback of \(E → U → X\)
+along \(f\). By the pullback lemma it is the pullback of \(E\) along
+\(h\;{:}\;f^{-1}(U) → U\), followed by the inclusion \(k\). This is the
+étale space of \(k_{!}(h^{*}(F))\). ∎}
+\answer{27.14}{Replace an object \(X\) by ``\(X\) with a choice of all its pullbacks''.
+Then pulling back means forgetting some of the choices, and forgetting
+is strictly functorial.}{(a) By \xref{ex-VIII-27.3}{exercise 27.3}, \(𝒞/I → 𝒞\) is a discrete
+fibration, so all its arrows are cartesian, and a cartesian functor
+\(G\) sends every arrow to a cartesian one.
+
+\emph{Full and faithful.} For \(u\;{:}\;J → I\) let
+\(\bar{u}\;{:}\;u → 1_{I}\) be the arrow of \(𝒞/I\) given by \(u\). Let
+\(x\;{:}\;G(1_{I}) → H(1_{I})\) be vertical. A vertical
+\(τ\;{:}\;G ⇒ H\) with \(τ\) at \(1_{I}\) equal to \(x\) must satisfy
+\(H(\bar{u}) ∘ τ_{u} = x ∘ G(\bar{u})\). As \(H(\bar{u})\) is cartesian
+over \(u\), there is exactly one such vertical \(τ_{u}\). These arrows
+are natural: for \(w\;{:}\;u ∘ w → u\), both \(H(w) ∘ τ_{uw}\) and
+\(τ_{u} ∘ G(w)\) lie over \(w\), and after composition with
+\(H(\bar{u})\) both become \(x ∘ G(\bar{u} ∘ w)\).
+
+\emph{Essentially surjective.} Let \(X\) lie over \(I\), and choose a
+cleavage with \(1^{*}(X) = X\). Put \(G(u) = u^{*}(X)\). For
+\(w\;{:}\;u ∘ w → u\), let \(G(w)\) be the unique arrow
+\((u ∘ w)^{*}(X) → u^{*}(X)\) over \(w\) compatible with the lifts to
+\(X\). It is cartesian by \xref{it-VIII-27.3}{Proposition 27.3} (b), and
+\(G\) is a functor by uniqueness. And \(G(1_{I}) = X\).
+
+(b) By \xref{it-VIII-27.9}{Theorem 27.9} we may start with a fibration.
+Let \(S(I)\) be the category of cartesian functors \(𝒞/I → 𝒳\). For
+\(v\;{:}\;J → I\), composition with \(v\) is a functor \(𝒞/J → 𝒞/I\)
+over \(𝒞\), and restriction along it is a functor \(S(I) → S(J)\).
+Composition in \(𝒞\) is strictly associative, so \(S\) is a strict
+functor \(𝒞^{\mathrm{op}} → \mathbf{CAT}\).
+
+The equivalences \(S(I) → 𝒳_{I}\) of (a) are pseudo-natural: restricting
+\(G\) along \(v\) and evaluating at \(1_{J}\) gives \(G(v)\), and
+\(G(v → 1_{I})\) is a cartesian lift of \(v\), so
+\(G(v) ≅ v^{*}(G(1_{I}))\). These isomorphisms are unique, hence
+coherent. ∎}
+\answer{27.15}{A cartesian arrow is defined by ``for every \(θ\) exactly one \(ψ\)'',
+which is a terminal object in a comma category, and this is what a right
+adjoint gives.}{An arrow \(p_{X}(θ) → u\) in \(𝒞/p(X)\), for \(θ\;{:}\;Z → X\), is an
+arrow \(v\;{:}\;p(Z) → J\) with \(u ∘ v = p(θ)\). An object
+\(φ\;{:}\;Y → X\) of \(𝒳/X\) with \(p(φ) = u\) satisfies the universal
+property of a right adjoint at \(u\), with identity counit, if and only
+if for each such \(v\) there is exactly one \(ψ\;{:}\;θ → φ\) in \(𝒳/X\)
+with \(p(ψ) = v\).
+
+This means \(φ ∘ ψ = θ\). So it says that \(φ\) is a cartesian lift of
+\(u\).
+
+If all lifts exist, choosing one for each \(u\) gives, by the universal
+property, a right adjoint \(R\) with \(p_{X} ∘ R = 1\) on objects. On
+arrows too: \(R(w)\) is defined by the condition that the counit, an
+identity, commutes with \(p_{X}(R(w))\) and \(w\), so
+\(p_{X}(R(w)) = w\).
+
+Conversely, if \(R\) exists, \(R(u)\) is a cartesian lift of \(u\). ∎}

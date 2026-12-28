@@ -1,0 +1,229 @@
+\specialpage{after13}{A first look at a topos}
+
+These pages are an outing, not a section. Nothing later depends on them,
+and \xref{sec-VII-3}{Book VII, section 3}, does everything again with
+full proofs. But you now know every word of the definition of a topos
+except one, and it is worth seeing where the road goes before you walk
+on. You need maps, terminal objects, monics and pullbacks
+(\xref{sec-V-12}{section 12}).
+
+\head{The question}
+
+In \(\mathbf{Set}\) a subset \(U ⊆ A\) is the same thing as a function
+\(A → 2\) (\xref{it-V-7.6}{Proposition 7.6}). The function answers the
+question ``is \(a\) in \(U\)?'' with true or false.
+
+What happens to this question in a world where things change?
+
+\head{A world with two moments}
+
+A shop has customer records. Today there are four: \(a_{1}\), \(a_{2}\),
+\(b\) and \(c\). Tonight a program cleans the data. It finds that
+\(a_{1}\) and \(a_{2}\) are the same person and merges them into one
+record $a$. A new customer \(d\) also registers. So there is a set of
+records now, a set of records later, and a function that says what
+becomes of each record:
+
+\nopagebreak
+
+\figVouterRecords
+
+\statement{Definition}{Sets at two moments}{}{An object of \(\mathbf{Set}^{→}\) is a function \(g\;{:}\;C → D\)
+between sets. A map from \(g\;{:}\;C → D\) to
+\(g^{\prime}\;{:}\;C^{\prime} → D^{\prime}\) is a pair \((h, k)\) of
+functions \(h\;{:}\;C → C^{\prime}\) and \(k\;{:}\;D → D^{\prime}\) with
+\(g^{\prime} ∘ h = k ∘ g\).}
+
+The equation says that it does not matter whether you first wait and
+then apply the map, or first apply the map and then wait. Maps are
+composed at each moment separately. So \(\mathbf{Set}^{→}\) is a
+category. It is also the functor category
+\([\mathbf{2}, \mathbf{Set}]\), where \(\mathbf{2}\) has two objects and
+one map between them besides the identities.
+
+The terminal object is the function \(\{⋆\} → \{⋆\}\), with one record
+at each moment. Products and pullbacks are computed at each moment
+separately, too.
+
+\head{What is a part of \(g\)?}
+
+Suppose that some customers have confirmed their address. Let \(U ⊆ C\)
+be the confirmed records of today, and \(V ⊆ D\) those of later. A
+confirmation is never taken back. So if \(x\) is confirmed today, the
+record \(g(x)\) is confirmed later.
+
+\statement{Lemma}{Subobjects in $\mathbf{Set}^{\to}$}{}{A map \((h, k)\) is monic if and only if \(h\) and \(k\) are injective.
+So a subobject of \(g\;{:}\;C → D\) is given by two subsets \(U ⊆ C\)
+and \(V ⊆ D\) such that \(x ∈ U\) implies \(g(x) ∈ V\).}
+
+\emph{Proof.} If \(h\) and \(k\) are injective, then \((h, k)\) can be
+cancelled on the left at each moment, so it is monic. Conversely, let
+\((h, k)\;{:}\;f → g\) be monic, with \(f\;{:}\;A → B\). An element
+\(a ∈ A\) is the same as a map from the object \(\{⋆\} → \{⋆\}\) to
+\(f\), namely \((a, f(a))\). An element \(b ∈ B\) is the same as a map
+from the object \(∅ → \{⋆\}\) to \(f\).
+
+Let \(k(b) = k(b^{\prime})\). Then the two maps \(∅ → \{⋆\}\) to \(f\)
+given by \(b\) and \(b^{\prime}\) have the same composite with
+\((h, k)\), so \(b = b^{\prime}\). Let \(h(a) = h(a^{\prime})\). Then
+\(k(f(a)) = g(h(a)) = g(h(a^{\prime})) = k(f(a^{\prime}))\), so
+\(f(a) = f(a^{\prime})\), as \(k\) is injective. Hence the maps
+\((a, f(a))\) and \((a^{\prime}, f(a^{\prime}))\) have the same
+composite with \((h, k)\), and \(a = a^{\prime}\). ∎
+
+In our shop let \(U = \{a_{1}\}\) and \(V = \{a, b\}\): \(a_{1}\) has
+confirmed today, and \(b\) will do so tonight.
+
+\head{Two answers are not enough}
+
+Ask of each record of today: is it confirmed?
+
+\begin{itemize}
+\tightlist
+\item
+  \(a_{1}\): yes.
+\item
+  \(c\): no, and it will not be confirmed later either.
+\item
+  \(b\): no, but later it will be.
+\item
+  \(a_{2}\): not today. But \(a_{2}\) becomes the record $a$, which is
+  confirmed.
+\end{itemize}
+
+If we may only say yes or no, the answer for \(b\) is ``no'', as for
+\(c\). Then the difference between \(b\) and \(c\) is lost, although the
+subobject \((U, V)\) contains it. So a third answer is needed: \emph{not
+yet, but later}. For a record of later there is no more change, and two
+answers are enough.
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}llll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Record} & \leavevmode{\sffamily\bfseries\color{ac} In \(U\) now?} & \leavevmode{\sffamily\bfseries\color{ac} Its later record in \(V\)?} & \leavevmode{\sffamily\bfseries\color{ac} Answer} \\\midrule
+\(a_{1}\) & yes & yes & 1 \\
+\(a_{2}\) & no & yes & \(\tfrac12\) \\
+\(b\) & no & yes & \(\tfrac12\) \\
+\(c\) & no & no & 0 \\
+\bottomrule\end{tabular}}\par\vspace{8pt}
+
+The case ``yes, and then no'' does not occur, because \(V\) contains
+\(g(x)\) for every \(x ∈ U\).
+
+\head{The object of truth values}
+
+The answers themselves form an object of our world. There are three
+answers now and two later, and time turns ``not yet, but later'' into
+``yes'':
+
+\nopagebreak
+
+\figVouterOmega
+
+\statement{Definition}{\(Ω\) in $\mathbf{Set}^{\to}$}{}{\(Ω\) is the function \(t\;{:}\;\{0, \tfrac12, 1\} → \{0, 1\}\) with
+\(t(1) = 1\), \(t(\tfrac12) = 1\) and \(t(0) = 0\). The map true, from
+the terminal object to \(Ω\), picks 1 at both moments.}
+
+\statement{Theorem}{Parts are maps into \(Ω\)}{}{Let \(g\;{:}\;C → D\) be an object of \(\mathbf{Set}^{→}\), and
+\((U, V)\) a subobject of \(g\). There is exactly one map
+\((φ, χ)\;{:}\;g → Ω\) with \(U = \{x ∈ C\;{:}\;φ(x) = 1\}\) and
+\(V = \{y ∈ D\;{:}\;χ(y) = 1\}\). In other words, \((U, V)\) is the
+pullback of true along exactly one map.}
+
+\head{Proof, step by step: parts are maps into $Ω$}
+
+\begin{steps}
+\step{Later.}{Later there are only the values 0 and 1, and \(χ(y) = 1\) has to mean
+\(y ∈ V\).}{\(χ\) must be the characteristic function of \(V\).}
+\step{Now, inside \(U\).}{This is the condition \(U = \{x\;{:}\;φ(x) = 1\}\).}{For \(x ∈ U\) we must have \(φ(x) = 1\), and for \(x ∉ U\) we must have
+\(φ(x) ≠ 1\).}
+\step{Now, outside \(U\).}{\((φ, χ)\) is a map of \(\mathbf{Set}^{→}\), and \(t(\tfrac12) = 1\),
+\(t(0) = 0\). So there is at most one such map.}{For \(x ∉ U\) the value is \(\tfrac12\) or 0, and time decides which:
+\(t(φ(x)) = χ(g(x))\). So \(φ(x) = \tfrac12\) if \(g(x) ∈ V\), and
+\(φ(x) = 0\) if \(g(x) ∉ V\).}
+\step{It is a map.}{For \(x ∉ U\) this is step 3. For \(x ∈ U\) we have
+\(t(φ(x)) = t(1) = 1\), and \(χ(g(x)) = 1\) because \(g(x) ∈ V\). ∎}{With these values, \(t(φ(x)) = χ(g(x))\) holds for every \(x\).}
+\end{steps}
+
+Compare this with \(\mathbf{Set}\). There \(Ω\) is the set 2, and
+\(χ_{U}\) is the only function with
+\(U = \{a\;{:}\;χ_{U}(a) = \operatorname{true}\}\). Nothing has changed
+except the world: the same sentence, read in \(\mathbf{Set}^{→}\),
+produces a different object \(Ω\).
+
+\head{Its logic is not classical}
+
+A \emph{truth value} is a map from the terminal object to \(Ω\). In
+\(\mathbf{Set}\) there are two. Here there are three,
+\(0 < \tfrac12 < 1\).
+
+What is ``not \(p\)''? It should be the largest truth value that
+contradicts \(p\), that is, the largest \(q\) with
+\(\operatorname{min}(p, q) = 0\). So \(¬0 = 1\) and \(¬1 = 0\). And
+\(¬\tfrac12 = 0\): ``it will never be true'' is false for something that
+comes true later.
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}llll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} \(p\)} & \leavevmode{\sffamily\bfseries\color{ac} \(¬p\)} & \leavevmode{\sffamily\bfseries\color{ac} \(p ∨ ¬p\)} & \leavevmode{\sffamily\bfseries\color{ac} \(¬¬p\)} \\\midrule
+1 & 0 & 1 & 1 \\
+\(\tfrac12\) & 0 & \(\tfrac12\) & 1 \\
+0 & 1 & 1 & 0 \\
+\bottomrule\end{tabular}}\par\vspace{8pt}
+
+Look at the middle row. ``\(p\) or not \(p\)'' has the value
+\(\tfrac12\) and not 1. So excluded middle fails, and \(¬¬p\) is not the
+same as \(p\). Nobody has decided to do logic without excluded middle.
+We have only described the parts of an object that changes once.
+
+In the shop: \(b\) is not confirmed today. But it is also wrong to say
+that \(b\) never will be. A program that knows only the data of today
+can say neither ``confirmed'' nor ``never confirmed''.
+
+\head{The definition}
+
+\statement{Definition}{Topos, first version}{}{A \emph{topos} is a category with finite limits, with an object of maps
+\(B^{A}\) for all objects \(A\) and \(B\) (\xref{sec-V-17}{section 17}
+makes this precise), and with an object \(Ω\) and a map true : \(1 → Ω\)
+such that every subobject is the pullback of true along exactly one map.}
+
+\(\mathbf{Set}\) is a topos with \(Ω = 2\), and \(\mathbf{Set}^{→}\) is
+a topos with the \(Ω\) above. In every topos one can say ``the set of
+all \(x\) such that \(\ldots\)'' and do logic. What changes from topos
+to topos is \(Ω\), and with it the logic.
+
+This is the plan for the rest of the book. The remaining sections of
+this Book complete the language. Book VI studies the logic that survives
+when excluded middle is not assumed. Book VII defines toposes and finds
+the logic inside \(Ω\). The last Parts of Book VII, and Book VIII,
+replace ``now and later'' by the open sets of a space, and ``not yet''
+becomes ``only on a part''.
+
+\begin{mistakes}
+\mistake{Reading \(\tfrac12\) as ``half true'' or as a probability.}{\(\tfrac12\) means ``not now, but later''. It is a statement about when,
+not about how much.}
+\mistake{Thinking that \(\tfrac12\) means ``we do not know''.}{The value of \(b\) is known exactly. It is a third answer, not a missing
+one.}
+\end{mistakes}
+
+\takeaway{A subobject is a map into \(Ω\), the object of truth values. In
+\(\mathbf{Set}\) the values are true and false. In a world with two
+moments there is a third value, ``not yet, but later'', and excluded
+middle fails.}
+
+\exercisehead{Exercises}
+
+\exercise{T1}{}{}{In the shop, let \(U = ∅\) and \(V = \{a, d\}\). Check that this is a
+subobject, and find the answer for each of the four records of today.}
+\exercise{T2}{}{}{Why is \(U = \{c\}\), \(V = \{a, b\}\) not a subobject of \(g\)?}
+\exercise{T3}{}{}{Find all subobjects of the object \(∅ → \{⋆\}\). What are the
+corresponding maps into \(Ω\)?}
+\exercise{T4}{◆}{}{The \emph{complement} of \((U, V)\) is the largest subobject
+\((U^{\prime}, V^{\prime})\) that has nothing in common with \((U, V)\).
+Compute it for \(U = \{a_{1}\}\), \(V = \{a, b\}\). Which records of
+today are in neither? What does this say about excluded middle?}
+\exercise{T5}{◆}{}{Take three moments, \(C → D → E\), with parts that only grow. How many
+answers are there for an element of \(C\)? Describe \(Ω\).}
+
+\hinthead
+
+\hint{T4}{Begin later. A record of today may be in \(U^{\prime}\) only if its
+later record is in \(V^{\prime}\).}
+\hint{T5}{The answer for \(x\) is a moment, or ``never''.}

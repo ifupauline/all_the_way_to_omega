@@ -1,0 +1,74 @@
+% Section IV.3
+\tikzset{IVo/.style={draw=ac,densely dashed,fill=ac!9,line width=.7pt}, IVl/.style={draw=ac,densely dashed,line width=.7pt},
+ IVin/.style={circle,fill=ac,inner sep=1.7pt}, IVout/.style={circle,draw=ac,fill=white,line width=.8pt,inner sep=1.5pt}}
+\newcommand{\figIVthreeTrace}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[IVo] (0,.1) circle (.95);
+\draw[bl,line width=1.3pt] plot[smooth,tension=.8] coordinates {(-2.1,-.75) (-1.1,-.1) (0,.25) (1.1,-.05) (2.1,.75)};
+\begin{scope}\clip (0,.1) circle (.95); \draw[ac,line width=2.6pt] plot[smooth,tension=.8] coordinates {(-2.1,-.75) (-1.1,-.1) (0,.25) (1.1,-.05) (2.1,.75)};\end{scope}
+\node at (2.05,.2) {$Y$}; \node at (.95,1.02) {$U$}; \node[font=\small] at (0,-.2) {$Y \cap U$}; \node at (-2,1) {$X$};
+\begin{scope}[shift={(4.6,-.45)},x=1.75cm]
+\draw[thinline] (-.2,0) -- (3.4,0); \foreach \x/\l in {.2/-1,1.2/0,1.7/{\tfrac12},2.2/1} {\draw[thinline] (\x,-.09) -- (\x,.09); \node[font=\small] at (\x,-.42) {$\l$};}
+\draw[gr,line width=1.6pt] (.2,1.5) -- (1.7,1.5); \node[IVout,draw=gr] at (.2,1.5) {}; \node[IVout,draw=gr] at (1.7,1.5) {}; \node[right,font=\small] at (2.45,1.5) {$U$};
+\draw[bl,line width=1.6pt] (1.2,.95) -- (2.2,.95); \node[IVin,fill=bl] at (1.2,.95) {}; \node[IVin,fill=bl] at (2.2,.95) {}; \node[right,font=\small] at (2.45,.95) {$Y$};
+\draw[ac,line width=2.4pt] (1.2,.4) -- (1.7,.4); \node[IVin] at (1.2,.4) {}; \node[IVout] at (1.7,.4) {}; \node[right,font=\small] at (2.45,.4) {$Y \cap U$};
+\end{scope}
+\end{tikzpicture}}{\lab{What the subspace sees.} Left: $Y$ is a curve in the plane; an open disc $U$ leaves an open piece of the curve. Right: $Y = [0,1]$ and $U = (-1, 1/2)$. The point $0$ belongs to $Y \cap U$, and nothing of $Y$ is on its left.}}
+
+\newcommand{\figIVthreeBox}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) rectangle (5.6,3.1); \node at (5.05,2.72) {$X \times Y$};
+\draw[IVo] plot[smooth cycle,tension=.8] coordinates {(.7,1.3) (1.3,2.55) (2.7,2.5) (4.1,2.35) (4.5,1.2) (3.2,.55) (1.6,.45)};
+\draw[ln,line width=.6pt] (1.75,-.35) -- (1.75,1) (3.15,-.35) -- (3.15,1) (-.35,1) -- (1.75,1) (-.35,2.05) -- (1.75,2.05);
+\draw[IVl,fill=ac!22] (1.75,1) rectangle (3.15,2.05); \node[hot] at (2.5,1.6) {}; \node[font=\small] at (2.45,1.27) {$(x,y)$}; \node at (4.05,1.6) {$W$};
+\draw[thinline] (0,-.35) -- (5.6,-.35); \draw[thinline] (-.35,0) -- (-.35,3.1); \node at (5.9,-.35) {$X$}; \node at (-.35,3.38) {$Y$};
+\draw[bl,line width=2pt] (1.75,-.35) -- (3.15,-.35); \node[IVout,draw=bl] at (1.75,-.35) {}; \node[IVout,draw=bl] at (3.15,-.35) {}; \node[below=3pt] at (2.45,-.35) {$U$};
+\draw[bl,line width=2pt] (-.35,1) -- (-.35,2.05); \node[IVout,draw=bl] at (-.35,1) {}; \node[IVout,draw=bl] at (-.35,2.05) {}; \node[left=3pt] at (-.35,1.52) {$V$};
+\end{tikzpicture}}{\lab{A box around every point.} The set $W$ need not be a box. It is open because each of its points has a box $U \times V$ around it that stays inside $W$.}}
+
+\newcommand{\figIVthreeStrips}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\newcommand{\IVfr}{\draw[blob] (0,0) rectangle (2.8,1.9);}
+\IVfr \fill[bl!14] (.9,0) rectangle (1.8,1.9); \draw[draw=bl,densely dashed,line width=.7pt] (.9,0) -- (.9,1.9) (1.8,0) -- (1.8,1.9); \node[below] at (1.35,-.02) {$U$}; \node at (1.4,-.85) {$\pi_1^{-1}(U)$};
+\begin{scope}[shift={(4.4,0)}]\IVfr \fill[bl!14] (0,.6) rectangle (2.8,1.3); \draw[draw=bl,densely dashed,line width=.7pt] (0,.6) -- (2.8,.6) (0,1.3) -- (2.8,1.3); \node[left] at (0,.95) {$V$}; \node at (1.4,-.85) {$\pi_2^{-1}(V)$};\end{scope}
+\begin{scope}[shift={(8.8,0)}]\IVfr \draw[draw=bl!60,densely dashed,line width=.5pt] (.9,0) -- (.9,1.9) (1.8,0) -- (1.8,1.9) (0,.6) -- (2.8,.6) (0,1.3) -- (2.8,1.3); \draw[IVl,fill=ac!22] (.9,.6) rectangle (1.8,1.3); \node[below] at (1.35,-.02) {$U$}; \node[left] at (0,.95) {$V$}; \node at (1.4,-.85) {$U \times V$};\end{scope}
+\node at (3.5,.95) {$\cap$}; \node at (7.9,.95) {$=$};
+\end{tikzpicture}}{\lab{Two strips make a box.} A strip constrains one coordinate and leaves the other free.}}
+
+\newcommand{\figIVthreeGates}{\drawing{\begin{tikzpicture}[x=.86cm,y=1cm,gate/.style={ac,line width=3pt}]
+\foreach \n in {0,...,5} {\draw[thinline] (\n,-1.2) -- (\n,1.2); \node[font=\small,gr] at (\n,-1.5) {$\n$};} \node at (5.75,0) {$\cdots$};
+\draw[gate] (1,.1) -- (1,.85) (3,-.75) -- (3,.05);
+\draw[bl,line width=.9pt] (0,-.6) -- (1,.6) -- (2,-.9) -- (3,-.15) -- (4,.9) -- (5,-.5); \draw[bl,line width=.9pt,densely dashed] (0,.8) -- (1,.3) -- (2,1) -- (3,-.5) -- (4,-1) -- (5,.7);
+\foreach \x/\y in {1/.1,1/.85,3/-.75,3/.05} \node[IVout] at (\x,\y) {}; \foreach \x/\y in {0/-.6,1/.6,2/-.9,3/-.15,4/.9,5/-.5,0/.8,1/.3,2/1,3/-.5,4/-1,5/.7} \fill[bl] (\x,\y) circle (1.4pt);
+\node[font=\small] at (2.6,-2) {product: finitely many gates};
+\begin{scope}[shift={(7.9,0)}]
+\foreach \n in {0,...,5} {\draw[thinline] (\n,-1.2) -- (\n,1.2); \node[font=\small,gr] at (\n,-1.5) {$\n$}; \pgfmathsetmacro\h{1/(\n+1)} \draw[gate] (\n,-\h) -- (\n,\h); \node[IVout] at (\n,\h) {}; \node[IVout] at (\n,-\h) {};} \node at (5.75,0) {$\cdots$};
+\node[font=\small] at (2.6,-2) {box: a gate at every coordinate};
+\end{scope}
+\end{tikzpicture}}{\lab{A sequence that passes some gates.} A point of $\mathbb R^{\mathbb N}$ is a sequence, drawn as a path. Left: a basic open set of the product topology; both paths belong to it, and away from the two gates they are free. Right: a set that is open in the box topology only.}}
+
+\newcommand{\figIVthreeMaps}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3em,row sep=2.6em]
+\& Y \arrow[d, "i"] \\ A \arrow[ur, "g"] \arrow[r, "i \circ g"'] \& X
+\end{tikzcd}\hspace{4.5em}\begin{tikzcd}[ampersand replacement=\&,column sep=3em,row sep=2.6em]
+\& \prod X_\alpha \arrow[d, "\pi_\beta"] \\ A \arrow[ur, "f"] \arrow[r, "\pi_\beta \circ f"'] \& X_\beta
+\end{tikzcd}}}
+
+\newcommand{\figIVthreeGap}{\drawing{\begin{tikzpicture}[x=2.3cm,y=1cm]
+\foreach \s in {0,-1.35} {\begin{scope}[shift={(0,\s)}]
+\draw[ln,line width=.6pt] (-.25,0) -- (2.7,0); \draw[bl,line width=2pt] (0,0) -- (1,0); \node[IVin,fill=bl] at (0,0) {}; \node[IVout,draw=bl] at (1,0) {}; \node[IVin,fill=bl] at (2,0) {};
+\foreach \x in {0,1,2} \node[font=\small] at (\x,-.36) {$\x$};\end{scope}}
+\draw[IVl,fill=ac,fill opacity=.12] (1.5,-.2) rectangle (2.5,.2);
+\draw[IVl,fill=ac,fill opacity=.12] (.62,-1.55) -- (2.1,-1.55) -- (2.1,-1.15) -- (.62,-1.15) -- cycle; \node[font=\small] at (.62,-1.71) {$a$};
+\node[right,font=\small] at (2.85,0) {subspace: $(\tfrac32, \tfrac52)$ catches $2$ alone};
+\node[right,font=\small] at (2.85,-1.35) {order: $(a, 2]$ catches more};
+\end{tikzpicture}}{\lab{The order does not see the gap.} In $Y = [0,1) \cup \{2\}$ (blue) no point lies between $[0,1)$ and $2$, so for the order alone $2$ comes just after them.}}
+
+\newcommand{\figIVthreeSq}[7]{\begin{scope}[shift={(#1,0)}]#7
+\foreach \x/\y/\f in {0/0/#2,1/0/#3,0/1/#4,1/1/#5} {\node[circle,draw=black,line width=.6pt,fill=\f,inner sep=1.5pt] at (\x,\y) {};}
+\node[font=\small,align=center,anchor=north] at (.5,-.75) {\strut #6};\end{scope}}
+\newcommand{\figIVthreeSquare}{\drawing{\begin{tikzpicture}[x=.82cm,y=.82cm]
+\tikzset{IVlp/.style={IVl,fill=ac!14,rounded corners=5pt}}
+\figIVthreeSq{0}{white}{white}{white}{white}{never}{}
+\figIVthreeSq{2.6}{white}{white}{white}{black}{both}{\draw[IVlp] (.7,.7) rectangle (1.3,1.3);}
+\figIVthreeSq{5.2}{white}{black}{white}{black}{the first}{\draw[IVlp] (.7,-.3) rectangle (1.3,1.3);}
+\figIVthreeSq{7.8}{white}{white}{black}{black}{the second}{\draw[IVlp] (-.3,.7) rectangle (1.3,1.3);}
+\figIVthreeSq{10.4}{white}{black}{black}{black}{at least\\one}{\draw[IVlp] (-.3,.7) -- (-.3,1.3) -- (1.3,1.3) -- (1.3,-.3) -- (.7,-.3) -- (.7,.7) -- cycle;}
+\figIVthreeSq{13}{black}{black}{black}{black}{always}{\draw[IVlp] (-.3,-.3) rectangle (1.3,1.3);}
+\end{tikzpicture}}{\lab{The six open sets of $S \times S$.} The point $(p, q)$ is drawn at horizontal place $p$ and vertical place $q$; the points of the set are black. Whenever $(0,0)$ is in an open set, everything is.}}

@@ -1,0 +1,113 @@
+\answerhead{sec-\bookid-6}{6}{Adjunctions via initial objects}
+
+\answer{6.1}{}{Its objects are the pairs \((V, f)\) with \(f\;{:}\;S → U(V)\); its maps
+\((V, f) → (V^{\prime}, f^{\prime})\) are the linear maps
+\(T\;{:}\;V → V^{\prime}\) with \(T ∘ f = f^{\prime}\). The initial
+object is the free space \(F(S)\) with \(s ↦ δ_{s}\)
+(\xref{sec-V-4}{section 4}, Example).}
+\answer{6.2}{}{An object of \((1 ⇒ U)\) is a group \(G\) with an element \(g\). There
+is exactly one homomorphism \(ℤ → G\) with \(1 ↦ g\), namely
+\(k ↦ g^{k}\). ∎}
+\answer{6.3}{In \(A^{*}\) every element is a quotient of two elements of \(A\), so
+any extension is forced; the work is to check that the forced formula
+makes sense.}{Let \(φ\;{:}\;A → F\) be an injective homomorphism into a field. An
+extension \(ψ\;{:}\;A^{*} → F\) with \(ψ([a, 1]) = φ(a)\) must satisfy
+\(ψ([a, b]) = ψ([a, 1][b, 1]^{-1}) = φ(a)φ(b)^{-1}\), where \(φ(b) ≠ 0\)
+because \(b ≠ 0\) and \(φ\) is injective. So there is at most one.
+
+Conversely, \(ψ([a, b]) = φ(a)φ(b)^{-1}\) is well defined: if
+\(ad = bc\), then \(φ(a)φ(d) = φ(b)φ(c)\), so
+\(φ(a)φ(b)^{-1} = φ(c)φ(d)^{-1}\). It respects sums and products, as
+fractions do: for instance
+\(ψ([a, b] + [c, d]) = ψ([ad + bc, bd]) = (φ(a)φ(d) + φ(b)φ(c))φ(b)^{-1}φ(d)^{-1} = φ(a)φ(b)^{-1} + φ(c)φ(d)^{-1}\).
+
+It sends \([1, 1]\) to 1; as a ring homomorphism between fields it is
+injective. So it is the unique map \(((A^{*}, a ↦ [a, 1]) → (F, φ))\) of
+\((A ⇒ I)\). ∎}
+\answer{6.4}{Copy the free vector space of \xref{sec-V-4}{section 4}, with the
+integers in place of the scalars.}{For a set \(S\), let \(F(S)\) be the group of functions \(S → ℤ\) that
+are non-zero at only finitely many points, under pointwise addition,
+with \(η_{S}(s) = δ_{s}\) (1 at \(s\), 0 elsewhere). Every element of
+\(F(S)\) is, in exactly one way, a finite sum \(Σ\,n_{s}δ_{s}\).
+
+Given a function \(f\;{:}\;S → U(A)\), the map
+\(Σ\,n_{s}δ_{s} ↦ Σ\,n_{s}f(s)\) is a homomorphism \(F(S) → A\) sending
+\(δ_{s}\) to \(f(s)\), and it is the only one, since a homomorphism is
+determined by its values on the \(δ_{s}\). So \((F(S), η_{S})\) is
+initial in \((S ⇒ U)\), and by \xref{it-V-6.2}{Theorem 6.2}, \(U\) has a
+left adjoint. ∎}
+\answer{6.5}{}{An object of \((G ⇒ I)\) is a homomorphism \(φ\) from \(G\) to an
+abelian group. Its kernel contains \(G^{\prime}\)
+(\xref{ex-V-4.11}{exercise 4.11}), so \(φ\) factors through
+\(G → G/G^{\prime}\) in exactly one way. ∎}
+\answer{6.6}{}{It is the ordered set \(\{q ∈ Q\;{:}\;p ≤ g(q)\}\), with the order of
+\(Q\); it has an initial object exactly when this set has a least
+element.}
+\answer{6.7}{}{By \xref{ex-V-6.6}{exercise 6.6}, \((\sqrt{2} ⇒ i)\) is the set of
+rationals \(q\) with \(\sqrt{2} ≤ q\). Since \(\sqrt{2}\) is irrational,
+every such \(q\) satisfies \(\sqrt{2} < q\), and there is a rational
+strictly between \(\sqrt{2}\) and \(q\). So the set has no least
+element, \((\sqrt{2} ⇒ i)\) has no initial object, and by
+\xref{it-V-6.2}{Theorem 6.2} the inclusion has no left adjoint. ∎}
+\answer{6.8}{}{The left adjoint sends \(n\) to the least even number \(≥ n\) (\(n\) if
+\(n\) is even, \(n + 1\) if \(n\) is odd): for even \(m\), this number
+is \(≤ m\) exactly when \(n ≤ m\).}
+\answer{6.9}{}{\((A, 1_{A})\) is initial in \((A ⇒ 1_{𝒜})\): a map to \((B, f)\) is an
+\(h\;{:}\;A → B\) with \(h ∘ 1_{A} = f\), so \(h = f\), and there is
+exactly one. By \xref{it-V-6.2}{Theorem 6.2} the identity functor has a
+left adjoint, which sends \(A\) to \(A\): itself. ∎}
+\answer{6.10}{}{If \(h\;{:}\;(B, f) → (B^{\prime}, f^{\prime})\) is invertible in \(ℬ\),
+then \(G(h^{-1}) ∘ f^{\prime} = G(h^{-1}) ∘ G(h) ∘ f = f\), so
+\(h^{-1}\) is a map \((B^{\prime}, f^{\prime}) → (B, f)\) of the comma
+category, and it is inverse to \(h\) there. Conversely, an inverse in
+the comma category is an inverse in \(ℬ\), since composition is that of
+\(ℬ\). ∎}
+\answer{6.11}{}{There is exactly one function \(∅ → U(G)\), so the objects of
+\((∅ ⇒ U)\) are just groups, and its maps are all homomorphisms: it is
+essentially \(\mathbf{Grp}\), whose initial object is the trivial group.
+So the free group on \(∅\) is trivial.}
+\answer{6.12}{}{The monoid ring \(ℤ[M]\): finite formal sums \(Σ\,n_{m}m\) with
+\(n_{m} ∈ ℤ\), added termwise and multiplied by
+\((Σ\,a_{m}m)(Σ\,b_{m^{\prime}}m^{\prime}) = Σ\,a_{m}b_{m^{\prime}}(mm^{\prime})\),
+with unity \(1 · 1_{M}\). The universal property: every monoid
+homomorphism \(f\;{:}\;M → (R, · )\) into the multiplicative monoid of a
+ring extends uniquely to a ring homomorphism \(ℤ[M] → R\), namely
+\(Σ\,n_{m}m ↦ Σ\,n_{m}f(m)\). So \((ℤ[M], m ↦ m)\) is initial in
+\((M ⇒ U)\), and by \xref{it-V-6.2}{Theorem 6.2}, \(M ↦ ℤ[M]\) is left
+adjoint to \(U\).}
+\answer{6.13}{}{Both \((uv)w\) and \(u(vw)\) are the word \(u\) followed by \(v\)
+followed by \(w\), and putting the empty word before or after a word
+changes nothing. ∎}
+\answer{6.14}{Look for the step ``for each \(A\), choose\(\ldots\)'' in the proof; a
+choice made for every member of an infinite collection is exactly what
+the axiom of choice is about.}{An initial object of \((A ⇒ G)\) must be chosen for each object \(A\) of
+\(𝒜\), and initial objects are only unique up to isomorphism, so in
+general there is no rule that picks one. Making infinitely many such
+choices at once is what the axiom of choice allows
+(\xref{it-V-7.10}{Definition 7.10}). (When the objects of \(𝒜\) do not
+even form a set, one needs a form of choice for such collections;
+\xref{sec-V-8}{section 8} discusses these size questions.) In concrete
+cases, such as free groups, the construction itself picks one, and no
+choice is needed.}
+\answer{6.15}{``Unique up to isomorphism'' almost always comes from
+\xref{it-V-4.3}{Lemma 4.3} applied in a suitable category; here the
+category is \((A ⇒ G)\), and naturality is one more use of uniqueness.}{For each \(A\), \((F(A), η_{A})\) and
+\((F^{\prime}(A), η_{A}^{\prime})\) are initial in \((A ⇒ G)\)
+(\xref{it-V-6.3}{Lemma 6.3}), so there is a unique map
+\(φ_{A}\;{:}\;F(A) → F^{\prime}(A)\) with
+\(G(φ_{A}) ∘ η_{A} = η_{A}^{\prime}\), and it is an isomorphism of the
+comma category (\xref{it-V-4.3}{Lemma 4.3}), hence of \(ℬ\)
+(\xref{ex-V-6.10}{exercise 6.10}).
+
+For \(a\;{:}\;A → A^{\prime}\), both \(F^{\prime}(a) ∘ φ_{A}\) and
+\(φ_{A^{\prime}} ∘ F(a)\) are maps
+\((F(A), η_{A}) → (F^{\prime}(A^{\prime}), η_{A^{\prime}}^{\prime} ∘ a)\)
+in \((A ⇒ G)\): applying \(G\) and using naturality of \(η^{\prime}\)
+and of \(η\),
+\(G(F^{\prime}(a) ∘ φ_{A}) ∘ η_{A} = GF^{\prime}(a) ∘ η_{A}^{\prime} = η_{A^{\prime}}^{\prime} ∘ a\),
+and
+\(G(φ_{A^{\prime}} ∘ F(a)) ∘ η_{A} = G(φ_{A^{\prime}}) ∘ η_{A^{\prime}} ∘ a = η_{A^{\prime}}^{\prime} ∘ a\).
+
+By initiality they are equal, so \(φ\) is natural, and by
+\xref{it-V-3.4}{Lemma 3.4} it is a natural isomorphism
+\(F ≅ F^{\prime}\). ∎}

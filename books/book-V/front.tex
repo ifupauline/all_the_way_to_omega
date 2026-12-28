@@ -1,0 +1,123 @@
+\booktitle{Book V}{Categories}{Functors, adjoints, representables, limits, monads and Kan extensions}{Based on Tom Leinster, Basic Category Theory (Cambridge University Press, 2014), with a Part on monads and Kan extensions after Emily Riehl, Category Theory in Context, chapters 1–6}
+\subhead{About this Book}
+
+This is the fifth Book of \emph{All the Way to \(Ω\)}, and the turning
+point of the whole book. Books I--IV studied particular structures:
+sets, groups, rings, vector spaces, topological spaces. Category theory
+studies what they have in common: objects, the maps between them, and
+the constructions (products, quotients, free objects, duals) that are
+defined by what maps into or out of them. From here on, this is the
+language of the book.
+
+Parts I--VI follow Tom Leinster's \emph{Basic Category Theory}
+(Cambridge University Press, 2014; free on arXiv), one section per
+section of the book (Leinster's 3.2 and 3.3 are merged), in their own
+words and with their own exercises. Part VII covers what toposes need
+and Leinster leaves out: slices and comma categories, locally cartesian
+closed categories, filtered colimits, monads and comonads, and Kan
+extensions; it follows parts of chapters 1--6 of Emily Riehl's
+\emph{Category Theory in Context} (2nd edition; free online). Source
+numbers are given as ``Leinster 4.2.1'' or ``Riehl 5.3.1'', and under
+each section title a grey line says which part of the source it covers.
+
+\ifwhole\else
+\subhead{How each section is built}
+
+Each section goes the same way: \textbf{the question} it answers,
+\textbf{the idea} with a drawing, then the numbered \textbf{definitions
+and results}, each with its example, and one key \textbf{proof, step by
+step}, with the reason (\emph{Why?}) under each step. Then come a worked
+\textbf{example}, the \textbf{common mistakes}, \textbf{looking ahead}
+(where the idea returns, mostly in Books VII--VIII), one sentence to
+\textbf{remember}, and 15 \textbf{exercises} (unmarked \(=\) routine, ◆
+\(=\) needs an idea, ★ \(=\) challenge) with hints after them. Each Part
+ends with \textbf{Prove it from memory}.
+
+The answers are at the end of the Book: click an exercise number to jump
+to its answer, and the number in the answer to jump back. References in
+blue are links too.
+
+\fi
+\subhead{How to use it}
+
+Category theory is abstract, and it is easy to read a page and
+understand nothing. The cure is examples: test every definition on four
+categories you already know well, \(\mathbf{Set}\), \(\mathbf{Grp}\),
+\(\mathbf{Vect}\) (Book III) and \(\mathbf{Top}\) (Book IV), and on two
+small ones you can draw, a preordered set (at most one arrow from any
+object to any other) and a group seen as a category with one object.
+Expect this Book to take longer per page than the earlier ones; that is
+normal.
+
+\subhead{Before each Part, review}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.811\hsize\raggedright\arraybackslash}X>{\hsize=1.189\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Part of this Book} & \leavevmode{\sffamily\bfseries\color{ac} Sections to review in earlier Books} \\\midrule
+I -- Categories, functors, natural transformations (1--3) & Book II, 2, 8, 13; Book III, 7, 11 \\
+II -- Adjoints (4--6) & Book II, 10 (\(ℤ\) is free), 19 (field of quotients); Book III, 7 (the
+linear map lemma) \\
+III -- Interlude on sets (7--8) & Book I, 1, 2, 17, 18 \\
+IV -- Representables (9--11) & Book II, 8 (Cayley's theorem); Book III, 11 (duality) \\
+V -- Limits (12--14) & Book II, 3 (direct products), 13--15 (kernels, quotients); Book III, 10;
+Book IV, 3 and 7 (products and quotients of spaces) \\
+VI -- Adjoints, representables and limits (15--17) & the Looking ahead paragraphs of Books II--IV \\
+VII -- Toward toposes (18--22) & Parts II, V and VI of this Book; Book IV, 4 (closure), 11 and 12 (local
+homeomorphisms) \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\subhead{Notation}
+
+Categories are written \(𝒜\), \(ℬ\), \(𝒞\); \(𝒜(A, B)\) is the set of
+maps \(A → B\) in \(𝒜\), and \(g ∘ f\) or \(gf\) means ``\(f\) first,
+then \(g\)''. \(\mathbf{Set}\), \(\mathbf{Grp}\), \(\mathbf{Ab}\),
+\(\mathbf{Ring}\), \(\mathbf{Vect}_{k}\) and \(\mathbf{Top}\) are the
+categories of sets, groups, abelian groups, rings, vector spaces over a
+field \(k\), and topological spaces. \(𝒜^{\mathrm{op}}\) is the opposite
+category. \([𝒜, ℬ]\) is the category of functors \(𝒜 → ℬ\),
+\(α\;{:}\;F ⇒ G\) a natural transformation, and \(F ⊣ G\) means ``\(F\)
+is left adjoint to \(G\)''. 1 denotes a one-element set and
+\(\mathbf{1}\) the category with one object and one map. As in the whole
+book, \(ℕ = \{0, 1, 2, \ldots\}\), and a presheaf on \(𝒜\) is a functor
+\(𝒜^{\mathrm{op}} → \mathbf{Set}\). Two differences with earlier Books:
+rings here always have a unity (Book II allowed rings without one), and
+the dual of a vector space \(V\) is written \(V^{*}\) as in Leinster
+(Book III wrote \(V^{\prime}\)).
+
+\contentspage
+\tocline{special-V-ready}{}{Am I ready?}
+\tochead{part-V-I}{Part I – Categories, functors and natural transformations}
+\tocline{sec-V-1}{1}{Categories}
+\tocline{sec-V-2}{2}{Functors}
+\tocline{sec-V-3}{3}{Natural transformations}
+\tochead{part-V-II}{Part II – Adjoints}
+\tocline{sec-V-4}{4}{Adjunctions: definition and examples}
+\tocline{sec-V-5}{5}{Units and counits}
+\tocline{sec-V-6}{6}{Adjunctions via initial objects}
+\tochead{part-V-III}{Part III – Interlude on sets}
+\tocline{sec-V-7}{7}{Constructions with sets}
+\tocline{sec-V-8}{8}{Small and large categories}
+\tochead{part-V-IV}{Part IV – Representables}
+\tocline{sec-V-9}{9}{Representable functors}
+\tocline{sec-V-10}{10}{The Yoneda lemma}
+\tocline{sec-V-11}{11}{Consequences of the Yoneda lemma}
+\tochead{part-V-V}{Part V – Limits}
+\tocline{sec-V-12}{12}{Limits: definition and examples}
+\tocline{sec-V-13}{13}{Colimits}
+\tochead{special-V-after13}{A first look at a topos}
+\tocline{sec-V-14}{14}{Interactions between functors and limits}
+\tochead{part-V-VI}{Part VI – Adjoints, representables and limits}
+\tocline{sec-V-15}{15}{Limits in terms of representables and adjoints}
+\tocline{sec-V-16}{16}{Limits and colimits of presheaves}
+\tocline{sec-V-17}{17}{Interactions between adjoint functors and limits}
+\tochead{part-V-VII}{Part VII – Toward toposes}
+\tocline{sec-V-18}{18}{Slices, comma categories and locally cartesian closed categories}
+\tocline{sec-V-19}{19}{Filtered colimits}
+\tocline{sec-V-20}{20}{Monads and their algebras\toclabel{when needed}}
+\tocline{sec-V-21}{21}{Monadic functors, Beck’s theorem and comonads\toclabel{when needed}}
+\tocline{sec-V-22}{22}{Kan extensions}
+\tochead{special-V-mixed}{Mixed problems}
+\tochead{special-V-summary}{Summary sheet}
+\tochead{special-V-next}{From here to topos theory}
+\tochead{answers-V}{Answers}
+\tochead{special-V-refs}{References}
+\clearpage\setlength{\parskip}{7pt plus 2pt}

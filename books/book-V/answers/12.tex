@@ -1,0 +1,120 @@
+\answerhead{sec-\bookid-12}{12}{Limits: definition and examples}
+
+\answer{12.1}{}{Given \(f_{1}\;{:}\;A → X\) and \(f_{2}\;{:}\;A → Y\), the function
+\(\bar{f}(a) = (f_{1}(a), f_{2}(a))\) satisfies
+\(p_{1} ∘ \bar{f} = f_{1}\) and \(p_{2} ∘ \bar{f} = f_{2}\). It is the
+only one, since an element of \(X × Y\) is determined by its two
+coordinates. ∎}
+\answer{12.2}{}{A cone on the pair \(x\), \(y\) with vertex a says \(a ≤ x\) and
+\(a ≤ y\): \(a\) is a lower bound. A product \(p\) is a lower bound such
+that \(a ≤ p\) for every lower bound \(a\), that is, a greatest lower
+bound; uniqueness of the factorisation is automatic, since there is at
+most one map \(a → p\). A terminal object \(t\) has a map \(a → t\) for
+every \(a\), so \(a ≤ t\) for every \(a\): it is a greatest element. ∎}
+\answer{12.3}{}{A cone on the empty diagram with vertex \(A\) is no data at all, and
+every such cone is trivially compatible. So a limit \(L\) is an object
+such that each \(A\) has exactly one map to \(L\): a terminal object. ∎}
+\answer{12.4}{}{Given homomorphisms \(f_{1}\;{:}\;A → G\) and \(f_{2}\;{:}\;A → H\), the
+function \(\bar{f}(a) = (f_{1}(a), f_{2}(a))\) is a homomorphism, since
+\(\bar{f}(ab) = (f_{1}(a)f_{1}(b), f_{2}(a)f_{2}(b)) = \bar{f}(a)\bar{f}(b)\)
+by the coordinatewise multiplication of \(G × H\). It is compatible with
+the projections, and it is the only such function, as in
+\xref{ex-V-12.1}{exercise 12.1}. ∎}
+\answer{12.5}{}{Let \(P =\) \{\((m, n)\;{:}\;m ≡ n\) (mod 2)\}, with its two projections
+\(p_{1}\) and \(p_{2}\) to \(ℤ\). It is a subgroup of \(ℤ × ℤ\), and
+\(θ ∘ p_{1} = θ ∘ p_{2}\). If homomorphisms \(f\), \(g\;{:}\;A → ℤ\)
+satisfy \(θ ∘ f = θ ∘ g\), then \(c ↦ (f(c), g(c))\) is a homomorphism
+\(A → P\), and it is the only one with components \(f\) and \(g\). So
+\(P\) is the pullback.
+
+The map \((a, b) ↦ (a, a + 2b)\) is a homomorphism \(ℤ × ℤ → P\). It is
+injective, and it is surjective because \(n − m\) is even for every
+\((m, n) ∈ P\). So \(P ≅ ℤ × ℤ\). ∎}
+\answer{12.6}{}{For a linear \(h\;{:}\;U → V\), \(f ∘ h = g ∘ h\) if and only if
+\((f − g) ∘ h = 0\), if and only if range
+\(h ⊆ \operatorname{ker}(f − g)\). Then \(h\) factors through the
+inclusion of \(\operatorname{ker}(f − g)\) as a linear map, uniquely
+since the inclusion is injective. ∎}
+\answer{12.7}{}{A commuting square from \(A\) is a pair \(a\;{:}\;A → X\),
+\(b\;{:}\;A → Y\) with \(a(c) = b(c)\) in \(Z\) for every \(c ∈ A\).
+Such a pair is the same as a single function \(A → X ∩ Y\), followed by
+the two inclusions. So \(X ∩ Y\) with its inclusions is a pullback. ∎}
+\answer{12.8}{}{Let \(L\) be the set of compatible families and \(p_{I}(x) = x_{I}\).
+The compatibility condition \(D(u)(x_{I}) = x_{J}\) says exactly that
+\(D(u) ∘ p_{I} = p_{J}\), so \((L, p)\) is a cone. Given a cone
+\((A, f)\), the function \(\bar{f}(a) = (f_{I}(a))\) lands in \(L\),
+because \(D(u)(f_{I}(a)) = f_{J}(a)\), and it satisfies
+\(p_{I} ∘ \bar{f} = f_{I}\). It is unique because an element of \(L\) is
+determined by its components. ∎}
+\answer{12.9}{Every ``unique up to unique isomorphism'' proof has this shape: use the
+universal property four times, twice to get the maps and twice, with the
+identity as the competitor, to see that the composites are identities.}{Since \((L, p)\) is a limit and \((L^{\prime}, p^{\prime})\) a cone,
+there is a unique \(g\;{:}\;L^{\prime} → L\) with
+\(p_{I} ∘ g = p_{I}^{\prime}\) for all \(I\); likewise a unique
+\(h\;{:}\;L → L^{\prime}\) with \(p_{I}^{\prime} ∘ h = p_{I}\). Then
+\(h ∘ g\;{:}\;L^{\prime} → L^{\prime}\) satisfies
+\(p_{I}^{\prime} ∘ h ∘ g = p_{I}^{\prime}\), and so does the identity of
+\(L^{\prime}\); by uniqueness in the universal property of
+\(L^{\prime}\), \(h ∘ g = 1\). Likewise \(g ∘ h = 1\).
+
+So \(h\) is an isomorphism compatible with the projections, and it is
+the only one, since it is the unique map with
+\(p_{I}^{\prime} ∘ h = p_{I}\). ∎}
+\answer{12.10}{}{If \(m\;{:}\;A → B\) is monic and \(m(a) = m(a^{\prime})\), the maps
+\(1 → A\) with values \(a\) and \(a^{\prime}\) have the same composite
+with \(m\), so they are equal and \(a = a^{\prime}\). Conversely, if
+\(m\) is injective and \(m ∘ x = m ∘ y\), then \(m(x(c)) = m(y(c))\)
+gives \(x(c) = y(c)\) for every \(c\), so \(x = y\). ∎}
+\answer{12.11}{In \(\mathbf{Set}\) we tested monics with maps from 1, which pick out
+elements. In \(\mathbf{Grp}\) the object that picks out elements is
+\(ℤ\), because homomorphisms \(ℤ → G\) correspond to elements of \(G\).}{An injective homomorphism is monic, as in \(\mathbf{Set}\):
+\(θ ∘ x = θ ∘ y\) gives \(θ(x(c)) = θ(y(c))\), so \(x(c) = y(c)\) for
+every \(c\). Conversely, let \(θ\;{:}\;G → H\) be monic with
+\(θ(g) = θ(g^{\prime})\). The homomorphisms \(x\), \(y\;{:}\;ℤ → G\)
+with \(x(1) = g\) and \(y(1) = g^{\prime}\) satisfy \(θ ∘ x = θ ∘ y\),
+since both are homomorphisms \(ℤ → H\) sending 1 to the same element. So
+\(x = y\), and \(g = x(1) = y(1) = g^{\prime}\). ∎}
+\answer{12.12}{}{Let \(i ∘ x = i ∘ y = h\) for \(x\), \(y\;{:}\;C → E\). Then
+\(s ∘ h = s ∘ i ∘ x = t ∘ i ∘ x = t ∘ h\), so \(h\) is a fork and
+factors through \(i\) in exactly one way. Both \(x\) and \(y\) are such
+factorisations, so \(x = y\). ∎}
+\answer{12.13}{To prove two maps into a pullback equal, it is enough to prove that
+their composites with both projections agree; one agreement is given,
+and the other must come from the hypothesis on \(t\).}{Let \(x\), \(y\;{:}\;C → P\) with \(p_{1} ∘ x = p_{1} ∘ y\). Then
+\(t ∘ p_{2} ∘ x = s ∘ p_{1} ∘ x = s ∘ p_{1} ∘ y = t ∘ p_{2} ∘ y\), so
+\(p_{2} ∘ x = p_{2} ∘ y\) since \(t\) is monic. Now \(x\) and \(y\) are
+two factorisations through \(P\) of the same commuting square
+\((p_{1} ∘ x, p_{2} ∘ x)\), so \(x = y\) by uniqueness. ∎}
+\answer{12.14}{}{\(m ≤ n\) means that \(m\) divides \(n\). A product of \(m\) and \(n\)
+is a greatest lower bound for divisibility
+(\xref{ex-V-12.2}{exercise 12.2}): a common divisor of \(m\) and \(n\)
+that every common divisor divides. That is \(\operatorname{gcd}(m, n)\).
+(The terminal object is not there: no positive integer is divisible by
+every positive integer.)}
+\answer{12.15}{An equaliser asks that ``\(s(x) = t(x)\)'', which is the condition that
+the pair \((s(x), t(x))\) lies on the diagonal of \(Y × Y\). Being on
+the diagonal is a pullback along \(δ\), exactly as being in a subset is
+a pullback along its inclusion.}{Let 1 be terminal. All maps into 1 are equal, so every square over
+\(X → 1 ← Y\) commutes, and a pullback of \(X → 1 ← Y\) is an object
+with maps to \(X\) and \(Y\) through which every pair of maps factors
+uniquely: a product \(X × Y\).
+
+For \(s\), \(t\;{:}\;X → Y\), let \(⟨s, t⟩\;{:}\;X → Y × Y\) have
+components \(s\) and \(t\), let \(δ\;{:}\;Y → Y × Y\) be the diagonal
+(components \(1_{Y}\) and \(1_{Y}\)), and let \(e\;{:}\;P → X\),
+\(g\;{:}\;P → Y\) be a pullback of \(⟨s, t⟩\) and \(δ\).
+
+A commuting square from \(A\) is a pair \(f\;{:}\;A → X\),
+\(g^{\prime}\;{:}\;A → Y\) with \(⟨s, t⟩ ∘ f = δ ∘ g^{\prime}\), that
+is, \(s ∘ f = g^{\prime} = t ∘ f\); so it is the same as a fork \(f\) on
+\(s\) and \(t\) (with \(g^{\prime} = s ∘ f\) forced). Hence \(e\) is a
+fork, and every fork \(f\) factors through \(e\).
+
+The factorisation is unique: if \(e ∘ h = e ∘ h^{\prime}\), then also
+\(g ∘ h = s ∘ e ∘ h = s ∘ e ∘ h^{\prime} = g ∘ h^{\prime}\), so
+\(h = h^{\prime}\) by the pullback property. So \(e\) is an equaliser of
+\(s\) and \(t\).
+
+Finally, binary products and a terminal object give all finite products
+(by induction on the number of factors; the empty product is 1), so
+\xref{it-V-12.7}{Theorem 12.7} (b) gives all finite limits. ∎}

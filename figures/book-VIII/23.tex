@@ -1,0 +1,50 @@
+% Section VIII.23
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIItwentythreeMove}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,7.4} {\draw[blob] (\s,0) ellipse (1.75 and 1.15); \draw[ac,densely dashed,fill=ac!11,line width=.8pt] (\s-.25,-.2) ellipse (1 and .58);}
+\node at (-.25,-.2) {$f^*M(R)$}; \node at (0,.75) {$f^*M(X)$}; \node at (7.15,-.2) {$M(R)$}; \node at (7.4,.75) {$M(X)$};
+\draw[act] (5.4,0) -- node[above,text=black] {$f^*$} node[below,text=black,font=\small] {moves the model} (2,0);
+\node (F) at (0,-1.85) {$\mathcal{F}$}; \node (E) at (7.4,-1.85) {$\mathcal{E}$}; \draw[go] (F) -- node[above,text=black] {$f$} (E);
+\end{tikzpicture}}{\lab{A model travels against the arrow.} The model $M$ in $\mathcal{E}$ consists of objects, such as $M(X)$, and of subobjects, such as $M(R)$. The functor $f^*$ turns them into objects and subobjects of $\mathcal{F}$. What a geometric formula says about $M$ is still true there.}}
+
+\newcommand{\figVIIItwentythreeQuant}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gr!60,line width=.6pt] (0,.9) rectangle (7.6,3.3); \fill[ac!14] (1,2.1) -- (2.8,3.3) -- (4.4,3.3) -- (6.4,2.2) -- (4.4,.9) -- (2.8,.9) -- cycle; \draw[ac,line width=.8pt] (1,2.1) -- (2.8,3.3) -- (4.4,3.3) -- (6.4,2.2) -- (4.4,.9) -- (2.8,.9) -- cycle;
+\node at (3.6,2.1) {$M(\varphi)$}; \draw[thinline,dashed] (1,2.1) -- (1,.1) (6.4,2.2) -- (6.4,.1) (2.8,.9) -- (2.8,-.1) (4.4,.9) -- (4.4,-.1);
+\draw[line width=.8pt] (0,0) -- (7.6,0); \draw[ac,line width=2.2pt] (1,.14) -- (6.4,.14); \draw[bl,line width=2.2pt] (2.8,-.14) -- (4.4,-.14); \node[right] at (7.7,.35) {$M(\exists y\,\varphi)$: the shadow}; \node[right] at (7.7,-.35) {$M(\forall y\,\varphi)$: full columns}; \draw[thinline] (6.45,.18) -- (7.7,.35); \draw[thinline] (4.45,-.17) -- (7.7,-.35);
+\node[left] at (-.1,2.1) {$M(x)\times M(Y)$}; \node[left] at (-.1,0) {$M(x)$}; \draw[->,line width=.8pt] (-1.2,1.75) -- node[left] {$\pi$} (-1.2,.35);
+\end{tikzpicture}}{\lab{The two quantifiers as shadow and full column.} The red region is the set of pairs $(x,y)$ with $\varphi(x,y)$. Below $\exists y\,\varphi$ (red) there is at least one $y$; over $\forall y\,\varphi$ (blue) the whole column belongs to $\varphi$. In a topos $\exists_\pi$ and $\forall_\pi$ do the same for subobjects.}}
+
+\newcommand{\figVIIItwentythreeEmpty}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=.8pt] (0,0) -- (8,0); \node[left] at (-.05,0) {$1=X$}; \draw[ac,line width=2.2pt] (3,0) -- (6.4,0); \draw[thinline,dashed] (3,0) -- (3,2.1) (6.4,0) -- (6.4,2.1);
+\draw[bl,line width=1.4pt] (3.03,.8) .. controls (4,1.05) and (5.2,.6) .. (6.37,.85); \draw[bl,line width=1.4pt] (3.03,1.55) .. controls (4,1.35) and (5.2,1.8) .. (6.37,1.55);
+\node[left] at (-.05,1.2) {$M(Y)$}; \node[font=\small,gr] at (1.4,1.2) {nothing here}; \node at (4.7,-.4) {$\exists y\,(y=y)$ holds here only};
+\end{tikzpicture}}{\lab{A sort that is empty over a part of the space.} The sort $Y$ is a sheaf on a space $X$. It has elements only over the red open set. So $\exists y\,(y=y)$ is interpreted by the red part of $1$ and not by $1$. With a variable $y$ in the context we never look at the empty part.}}
+
+\newcommand{\figVIIItwentythreeHom}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=2.6em,row sep=2.8em]
+M(X_1)\times\cdots\times M(X_n) \arrow[r, "M(g)"] \arrow[d, "H\times\cdots\times H"'] \& M(Y) \arrow[d, "H_Y"] \\ N(X_1)\times\cdots\times N(X_n) \arrow[r, "N(g)"'] \& N(Y)
+\end{tikzcd}\hspace{1.4em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=1.8em,row sep=2.8em]
+M(R) \arrow[r, hook] \arrow[d, dashed] \& M(X_1)\times\cdots\times M(X_n) \arrow[d, "H\times\cdots\times H"] \\ N(R) \arrow[r, hook] \& N(X_1)\times\cdots\times N(X_n)
+\end{tikzcd}}{\lab{What a homomorphism respects.} A homomorphism commutes with operations (left) and sends related elements to related elements (right).}}
+
+\newcommand{\figVIIItwentythreeSymbols}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[bl!70,fill=bl!7,line width=.7pt] (-.2,-.3) rectangle (12,2.35); \draw[ac!80,fill=bg,line width=.7pt] (0,-.1) rectangle (7.9,1.6);
+\node[font=\large,anchor=base] at (1.9,1) {$=\quad R(t)\quad \top\quad \wedge$}; \node[font=\large,anchor=base] at (6,1) {$\bot\quad \vee\quad \exists$}; \node[font=\large,anchor=base] at (10,1) {$\Rightarrow\quad \neg\quad \forall$};
+\node[font=\small,anchor=base] at (1.9,.3) {finite limits}; \node[font=\small,anchor=base] at (6,.3) {unions and images}; \node[font=\small,anchor=base] at (10,.3) {right adjoints};
+\node[ac,anchor=base] at (3.95,1.85) {geometric: kept by every $f^*$}; \node[bl,anchor=base] at (10,1.85) {kept if $f$ is open};
+\end{tikzpicture}}{\lab{Which symbols survive.} An inverse image is left exact and preserves colimits, so it keeps the symbols of the inner box. An open morphism keeps those of the outer box, that is, all of them.}}
+
+\newcommand{\figVIIItwentythreeForget}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em,row sep=2.6em]
+M(x,y) \arrow[r, "H'"] \arrow[d, "\pi"'] \& N(x,y) \arrow[d, "\pi"] \\ M(x) \arrow[r, "H_x"'] \& N(x)
+\end{tikzcd}}}
+
+\newcommand{\figVIIItwentythreeTransfer}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (-1.9,1.55) rectangle (7.6,2.85); \draw[blob] (-1.9,-.65) rectangle (7.6,.65); \node (B) at (-2.75,2.2) {$\mathrm{Sh}(B)$}; \node (E) at (-2.75,0) {$\mathcal{E}$}; \draw[go,->>] (B) -- node[left,text=black] {$f$} (E);
+\node (fm) at (0,2.2) {model $f^*M$}; \node (ft) at (5.8,2.2) {$\theta$ holds in $f^*M$}; \node (m) at (0,0) {model $M$}; \node (t) at (5.8,0) {$\theta$ holds in $M$};
+\draw[act] (m) -- node[right,text=black,font=\small] {$f^*$} (fm); \draw[act] (fm) -- node[above,text=black,font=\small] {classical proof} (ft); \draw[act] (ft) -- node[right,text=black,font=\small] {$f$ is a surjection} (t); \draw[go,dashed] (m) -- (t);
+\end{tikzpicture}}{\lab{The detour through a Boolean topos.} We want the dashed step. Go up: the axioms are geometric, so $f^*M$ is a model. Upstairs logic is classical, so the proof is valid. Come down: $\theta$ is geometric and $f^*$ reflects the order of subobjects.}}
+
+\newcommand{\figVIIItwentythreeField}{\drawing{\begin{tikzpicture}[x=1cm,y=.8cm]
+\fill[bg] (-1.2,-1.7) rectangle (1.2,1.7); \draw[gr!60,dashed,line width=.5pt] (-1.2,-1.7) -- (-1.2,1.7) (1.2,-1.7) -- (1.2,1.7);
+\draw[line width=.8pt] (-4,0) -- (4,0); \node[right] at (4.05,0) {$\mathbb{R}$}; \draw[bl,line width=1.3pt] (-3.1,-1.55) -- (3.1,1.55); \node[right] at (3.1,1.55) {$a(t)=t$}; \node[hot] at (0,0) {}; \node[below right,inner sep=3pt] at (0,0) {$0$}; \node at (-.85,1.35) {$W$};
+\draw[ac,line width=2pt] (-4,0) -- (-1.23,0) (1.23,0) -- (4,0); \node[font=\small] at (-2.7,.4) {invertible}; \node[font=\small] at (2.7,-.45) {invertible};
+\end{tikzpicture}}{\lab{A function that is neither 0 nor invertible near 0.} On every neighbourhood $W$ of $0$ the function $a$ has a zero, but it is not $0$ on $W$. Away from $0$ it is invertible. So ``$a$ is not invertible'' is not forced on any non-empty open set, although the germ of $a$ at $0$ is not invertible.}}

@@ -1,0 +1,133 @@
+\answerhead{sec-\bookid-4}{4}{Bundles and sheaves}
+
+\answer{4.1}{}{The axiom of choice gives a function \(s\) on \(I\) with
+\(s(i) ∈ A_{i}\) for every \(i\)
+(\xref{it-V-7.10}{Book V, Definition 7.10}, applied to the surjection
+\(p\)). Then \(p(s(i)) = i\), so \(s\) is a section. ∎}
+\answer{4.2}{}{The terminal object is the identity of \(I\), whose stalk over \(i\) is
+\(\{i\}\). For \(I = \{1, 2\}\), let \(A = \{a\}\) with \(p(a) = 1\).
+The stalk over 2 is empty, so there is no section; the bundle is not
+initial, since the initial bundle \(∅ → I\) has no germs and \(p\) has
+one, so they are not isomorphic.}
+\answer{4.3}{}{\(χ(a) = (1, 1)\), \(χ(b) = (0, 1)\), \(χ(c) = (0, 2)\).}
+\answer{4.4}{}{The projections are arrows over \(I\), since \(p(x) = q(y)\) for
+\((x, y) ∈ A ×_{I} B\). Given arrows \(h\) from \(r\;{:}\;X → I\) to
+\(p\) and \(k\) from \(r\) to \(q\), the function \(x ↦ (h(x), k(x))\)
+lands in \(A ×_{I} B\) because \(p(h(x)) = r(x) = q(k(x))\); it is an
+arrow over \(I\) and the only one compatible with the projections. The
+stalk over \(i\) is
+\(\{(x, y)\;{:}\;p(x) = q(y) = i\} = A_{i} × B_{i}\). ∎}
+\answer{4.5}{}{A subobject of \(1_{I}\) is, up to \(≃\), a subset \(U ⊆ I\) with its
+inclusion (a sub-bundle of \(1_{I}\)), and \(U ⊆ V\) as subobjects iff
+\(U ⊆ V\) as sets. By \xref{it-VII-2.7}{Theorem 2.7} these match the
+truth values, and by \xref{it-VII-4.4}{Proposition 4.4} the truth value
+of \(U\) is \(s_{U}\). So the truth values form a poset isomorphic to
+\(𝒫(I)\). ∎}
+\answer{4.6}{}{Every bundle over \(∅\) is the empty function \(∅ → ∅\), so
+\(\mathbf{Bn}(∅)\) has one object and one arrow; it is the topos
+\(\mathbf{1}\), which is degenerate (\xref{ex-VII-3.8}{exercise 3.8}). ∎}
+\answer{4.7}{}{The identity is a local homeomorphism (take the neighbourhood \(I\)
+itself in \xref{it-IV-12.9}{Book IV, Definition 12.9}). For a sheaf
+\(p\;{:}\;A → I\), an arrow \(k\) from \(p\) to \(1_{I}\) must satisfy
+\(1_{I} ∘ k = p\), so \(k = p\), which is continuous. So there is
+exactly one arrow. ∎}
+\answer{4.8}{}{$s_U(i) = (i, [(0, 1)]_i)$. For \(0 < i < 1\) the germ is \([ℝ]_{i}\);
+for \(i < 0\) or \(i > 1\) it is \([∅]_{i}\), by
+\xref{it-VII-4.7}{Lemma 4.7}, since such points have a neighbourhood
+missing \((0, 1)\). At 0 and 1 it is strictly between \([∅]\) and
+\([ℝ]\), since these points are not in \(U\) but every neighbourhood of
+them meets \(U\).}
+\answer{4.9}{A bundle over a two-point set is exactly a pair of sets, one over each
+point; the only work is to see that the arrows match too.}{Let \(F\) send \(p\;{:}\;A → \{1, 2\}\) to \((A_{1}, A_{2})\) and an
+arrow \(k\) to its pair of restrictions (\(k\) restricted to \(A_{1}\),
+\(k\) restricted to \(A_{2}\)). Let \(G\) send \((X, Y)\) to the
+disjoint union \(X + Y\) with the map sending \(X\) to 1 and \(Y\) to 2,
+and a pair of functions to their copairing.
+
+Then \(F ∘ G\) is isomorphic to the identity (the stalks of \(X + Y\)
+are copies of \(X\) and \(Y\)), and \(G ∘ F\) is isomorphic to the
+identity (\(A\) is the disjoint union of its two stalks), by
+isomorphisms natural in the objects. So
+\(\mathbf{Bn}(\{1, 2\}) ≃ \mathbf{Set}^{2}\)
+(\xref{it-V-3.5}{Book V, Definition 3.5}). ∎}
+\answer{4.10}{Everything happens in one stalk at a time, and in one stalk this is
+currying in \(\mathbf{Set}\).}{\(E ×_{I} A\) is the set of pairs \(((i, k), x)\) with \(x ∈ A_{i}\), so
+ev is defined, and \(q(\operatorname{ev}((i, k), x)) = q(k(x)) = i\): ev
+is an arrow over \(I\). Let \(r\;{:}\;X → I\) and let \(g\) be an arrow
+from the product \(r ×_{I} p\) to \(q\): for \(x ∈ X\) with \(r(x) = i\)
+and \(a ∈ A_{i}\), \(g(x, a) ∈ B_{i}\).
+
+Put \(\hat{g}(x) = (i, g(x, {−}))\), where \(g(x, {−})\) is the function
+\(A_{i} → B_{i}\), \(a ↦ g(x, a)\). This is an arrow over \(I\), and
+\(\operatorname{ev}(\hat{g}(x), a) = g(x, a)\). If \(h\) is another
+arrow over \(I\) with \({\operatorname{ev}} ∘ (h ×_{I} 1) = g\), then
+\(h(x) = (i, k)\) for some \(k\;{:}\;A_{i} → B_{i}\), and
+\(k(a) = g(x, a)\) for all \(a ∈ A_{i}\), so \(h = \hat{g}\). ∎}
+\answer{4.11}{}{The identity is a homeomorphism on \(S = ℝ\), so the character at 0 is
+the germ \([ℝ ∖ \{0\}]_{0}\). It is not \([ℝ]_{0}\), since
+\(0 ∉ ℝ ∖ \{0\}\) (\xref{it-VII-4.7}{Lemma 4.7} (b)), and not
+\([∅]_{0}\), since every neighbourhood of 0 meets \(ℝ ∖ \{0\}\)
+(\xref{it-VII-4.7}{Lemma 4.7} (c)). It lies strictly between them, so 0
+is ``on the boundary'' of \(ℝ ∖ \{0\}\), although its complement
+\(\{0\}\) has empty interior.}
+\answer{4.12}{}{Suppose \(U ∩ W_{1} = U^{\prime} ∩ W_{1}\) and
+\(V ∩ W_{2} = V^{\prime} ∩ W_{2}\) with \(i ∈ W = W_{1} ∩ W_{2}\). Then
+\((U ∩ V) ∩ W = (U^{\prime} ∩ V^{\prime}) ∩ W\) and
+\((U ∪ V) ∩ W = (U^{\prime} ∪ V^{\prime}) ∩ W\), so the two germs are
+well defined.
+
+With \(W = I\), \([U ∩ V]_{i} ⊑ [U]_{i}\), \([V]_{i} ⊑ [U ∪ V]_{i}\). If
+\([X]_{i} ⊑ [U]_{i}\) and \([X]_{i} ⊑ [V]_{i}\), witnessed by \(W_{1}\)
+and \(W_{2}\), then \(X ∩ W ⊆ U ∩ V ∩ W\) for \(W = W_{1} ∩ W_{2}\), so
+\([X]_{i} ⊑ [U ∩ V]_{i}\): it is the meet. Dually, if
+\([U]_{i} ⊑ [X]_{i}\) and \([V]_{i} ⊑ [X]_{i}\), then
+\((U ∪ V) ∩ W ⊆ X ∩ W\), so \([U ∪ V]_{i}\) is the join. ∎}
+\answer{4.13}{Germs only care about a neighbourhood, so shrink to the part where both
+choices are valid.}{Let \(S\) and \(S^{\prime}\) be open neighbourhoods of \(x\) on which
+\(q\) is a homeomorphism onto an open set. Then \(S ∩ S^{\prime}\) is
+open in \(S\), so \(W = q(S ∩ S^{\prime})\) is open in \(q(S)\), hence
+open in \(I\), and it contains \(q(x)\).
+
+Since \(q\) is injective on \(S\),
+\(q(A ∩ S) ∩ q(S ∩ S^{\prime}) = q(A ∩ S ∩ S^{\prime})\); since \(q\) is
+injective on \(S^{\prime}\), likewise
+\(q(A ∩ S^{\prime}) ∩ q(S ∩ S^{\prime}) = q(A ∩ S ∩ S^{\prime})\). So
+\(q(A ∩ S) ∩ W = q(A ∩ S^{\prime}) ∩ W\), and the two germs at \(q(x)\)
+are equal. Both sets are open, because \(A ∩ S\) is open in \(S\) and
+\(q\) maps \(S\) homeomorphically onto an open set. ∎}
+\answer{4.14}{}{If \(p\) is a local homeomorphism, each \(x ∈ A\) has an open \(G\)
+mapped homeomorphically onto an open subset of the discrete space \(I\),
+so \(G\) is discrete, \(\{x\}\) is open in \(G\), and hence open in
+\(A\): \(A\) is discrete.
+
+Conversely, if \(A\) is discrete, take \(G = \{x\}\): \(p\) maps it
+homeomorphically onto the open set \(\{p(x)\}\). Every function between
+discrete spaces is continuous, so the objects and arrows of
+\(\mathbf{Top}(I)\) are exactly those of \(\mathbf{Bn}(I)\) (each set
+\(A\) carrying the discrete topology).
+
+At a point \(i\), \(W = \{i\}\) shows that \([U]_{i} = [I]_{i}\) if
+\(i ∈ U\) and \([U]_{i} = [∅]_{i}\) otherwise: there are exactly two
+germs, matching the stalk 2 of \(Ω\) in \(\mathbf{Bn}(I)\). ∎}
+\answer{4.15}{The character is defined locally with a choice of \(S\), and
+\xref{ex-VII-4.13}{exercise 4.13} says the choice does not matter, so
+near \(x\) you may keep using the same \(S\); then \(χ\) is a known
+continuous section composed with \(q\).}{\emph{Over \(I\) and the pullback condition.} \(χ(x) = (q(x), \ldots)\)
+lies over \(q(x)\), so \(χ\) is a map over \(I\). Let \(S\) be as in
+\xref{it-VII-4.10}{Theorem 4.10} for \(x\), and \(U = q(A ∩ S)\), an
+open set (\xref{ex-VII-4.13}{exercise 4.13}). If \(x ∈ A\), then
+\(q(x) ∈ U\), so the germ is \([I]\) at \(q(x)\) by
+\xref{it-VII-4.7}{Lemma 4.7} (b). If \(x ∉ A\), then \(q(x) ∉ U\),
+because \(q\) is injective on \(S\) and \(x ∈ S\); so the germ is not
+\([I]\). Hence \(χ(x) = \operatorname{true}(q(x)) = (q(x), [I])\)
+exactly when \(x ∈ A\).
+
+\emph{Continuity.} For \(x^{\prime} ∈ S\), the same \(S\) is a valid
+choice at \(x^{\prime}\) (it is an open neighbourhood of \(x^{\prime}\)
+on which \(q\) is a homeomorphism onto an open set), so
+\(χ(x^{\prime}) =\) (\(q(x^{\prime})\), \([U]\) at \(q(x^{\prime})\))
+\(= s_{U}(q(x^{\prime}))\), with the same \(U\). So on the open set
+\(S\), \(χ = s_{U} ∘ q\), which is continuous because \(q\) is
+continuous and \(s_{U}\) is continuous
+(\xref{it-VII-4.11}{Theorem 4.11}). Every point of \(B\) has such an
+\(S\), so \(χ\) is continuous. ∎}

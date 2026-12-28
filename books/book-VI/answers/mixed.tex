@@ -1,0 +1,236 @@
+\answerhead{special-\bookid-mixed}{}{Mixed problems}
+
+\answer{M1}{}{(a) Yes. Let \(v\) make \(p → q\), \(q → r\) and \(¬r\) true. Then
+\(v(r) = 0\). As \(v(q → r) = 1\), \(v(q) = 0\). As \(v(p → q) = 1\),
+\(v(p) = 0\). So \(v(¬p) = 1\).
+
+(b) No. The valuation with \(v(p) = 0\), \(v(q) = 1\), \(v(r) = 0\)
+makes \(p ∨ q\) true and \(p → r\) true, since \(p\) is false, but \(r\)
+false. By completeness (\xref{sec-VI-4}{section 4}), (a) also gives a
+derivation of \(¬p\) from the three premises, and by soundness (b) shows
+that no derivation of \(r\) from the two premises exists.}
+\answer{M2}{}{(a) For every \(c ∈ H\): \(c ≤ ¬(a ∨ b)\) iff \(c ∧ (a ∨ b) ≤ ⊥\) iff
+\(a ∨ b ≤ (c ⇒ ⊥)\), by the defining property of \(⇒\) (with \(∧\)
+commutative), iff \(a ≤ (c ⇒ ⊥)\) and \(b ≤ (c ⇒ ⊥)\) iff \(c ∧ a ≤ ⊥\)
+and \(c ∧ b ≤ ⊥\) iff \(c ≤ ¬a\) and \(c ≤ ¬b\) iff \(c ≤ ¬a ∧ ¬b\).
+Taking \(c = ¬(a ∨ b)\) and then \(c = ¬a ∧ ¬b\) gives both
+inequalities, so the two are equal. ∎
+
+(b) The up-sets are \(∅\), \(\{1\}\), \(\{2\}\), \(\{1, 2\}\) and
+\(\{0, 1, 2\}\), with \(∩\) and \(∪\) as meet and join, and \(¬U\) is
+the set of \(x\) such that no \(y ≥ x\) lies in \(U\). For \(a = \{1\}\)
+and \(b = \{2\}\): \(a ∧ b = ∅\), so \(¬(a ∧ b) = \{0, 1, 2\}\). But
+\(¬a = \{2\}\) (the node 0 lies below \(1 ∈ a\)), \(¬b = \{1\}\), and
+\(¬a ∨ ¬b = \{1, 2\} ≠ \{0, 1, 2\}\).
+
+(c) By completeness for Heyting algebras (\xref{sec-VI-11}{section 11}),
+(a) gives \(⊢_{i} ¬(φ ∨ ψ) ↔ (¬φ ∧ ¬ψ)\). By soundness, (b) gives
+\(⊬_{i} ¬(p ∧ q) → (¬p ∨ ¬q)\). The other direction,
+\((¬φ ∨ ¬ψ) → ¬(φ ∧ ψ)\), is intuitionistically derivable. As a Kripke
+model (\xref{sec-VI-10}{section 10}), (b) is the model with root 0 and
+two later nodes, \(p\) true at 1 only and \(q\) true at 2 only: at the
+root \(p ∧ q\) is never reached, but neither \(¬p\) nor \(¬q\) holds
+there.}
+\answer{M3}{}{For a formula \(φ\), let \(a(φ)\) be the number of occurrences of atoms
+and \(⊥\) and \(c(φ)\) the number of occurrences of connectives. We
+prove \(a(φ) = c(φ) + 1\) by induction on \(φ\)
+(\xref{sec-VI-1}{section 1}). For an atom or \(⊥\), \(a = 1\) and
+\(c = 0\). For \(φ = (ψ\,□\,χ)\) with \(□\) one of \(∧\), \(∨\), \(→\):
+\(a(φ) = a(ψ) + a(χ) = (c(ψ) + 1) + (c(χ) + 1) = (c(ψ) + c(χ) + 1) + 1 = c(φ) + 1\).
+∎
+
+With \(¬\) as a unary connective the statement fails: \(¬p\) has one
+atom and one connective. What stays true is that \(a(φ)\) is one more
+than the number of \emph{binary} connectives, since \((¬ψ)\) has the
+same atoms and the same binary connectives as \(ψ\).}
+\answer{M4}{}{Suppose \(Σ\) were such a set. For \(n ≥ 2\), let \(λ_{n}\) be the
+sentence \(∃x_{1}\cdots∃x_{n}\,⋀¬(x_{i} = x_{j})\), the conjunction over
+all \(i < j ≤ n\); it is true in a set exactly when the set has at least
+\(n\) elements. Let \(Σ^{\prime} = Σ ∪ \{λ_{n}\;{:}\;n ≥ 2\}\).
+
+A finite subset of \(Σ^{\prime}\) contains \(λ_{n}\) only for \(n ≤ N\),
+for some \(N ≥ 2\); a set with \(N\) elements is finite and non-empty,
+so it is a model of \(Σ\), and it satisfies \(λ_{2}\), \(\ldots\),
+\(λ_{N}\). So every finite subset of \(Σ^{\prime}\) has a model, and by
+the compactness theorem (\xref{sec-VI-8}{section 8}) \(Σ^{\prime}\) has
+a model. That model satisfies \(Σ\), so it is finite, and it satisfies
+every \(λ_{n}\), so it is infinite: a contradiction. ∎
+
+First-order logic cannot express ``finite''.}
+\answer{M5}{}{Yes, it is intuitionistic: it uses only \({∧}\mathrm{E}\),
+\({→}\mathrm{E}\) and \({→}\mathrm{I}\).
+
+\display{\dfrac{\dfrac{\dfrac{\dfrac{\dfrac{[\varphi \wedge \psi]^1}{\varphi}\,{\wedge}\mathrm{E} \quad [\varphi \to (\psi \to \sigma)]^2}{\psi \to \sigma}\,{\to}\mathrm{E} \qquad \dfrac{[\varphi \wedge \psi]^1}{\psi}\,{\wedge}\mathrm{E}}{\sigma}\,{\to}\mathrm{E}}{(\varphi \wedge \psi) \to \sigma}\,{\to}\mathrm{I}_1}{(\varphi \to (\psi \to \sigma)) \to ((\varphi \wedge \psi) \to \sigma)}\,{\to}\mathrm{I}_2}
+
+The step \({→}\mathrm{I}_{1}\) cancels both copies of the hypothesis
+\(φ ∧ ψ\), and \({→}\mathrm{I}_{2}\) cancels \(φ → (ψ → σ)\). The
+converse, \(((φ ∧ ψ) → σ) → (φ → (ψ → σ))\), is derived in the same way,
+with \({∧}\mathrm{I}\) in place of \({∧}\mathrm{E}\). In the language of
+\xref{sec-V-17}{Book V, section 17}, the two derivations are the
+bijection between maps \(A × B → C\) and maps \(A → C^{B}\) of a
+cartesian closed category.}
+\answer{M6}{}{\(σ_{1}\) is true in \((ℚ, < )\): given \(x < y\), take
+\(z = (x + y)/2\). It is false in \((ℤ, < )\): for \(x = 0\) and
+\(y = 1\) there is no integer strictly between them.
+
+\(σ_{2}\) is true in \((ℤ, < )\): given \(x\), take \(y = x + 1\); no
+integer \(z\) has \(x < z < x + 1\). It is false in \((ℚ, < )\): given
+any \(y > x\), the number \(z = (x + y)/2\) lies strictly between \(x\)
+and \(y\).
+
+Isomorphic structures satisfy the same sentences (proved by induction on
+formulas, \xref{sec-VI-6}{section 6}), so \((ℤ, < )\) and \((ℚ, < )\)
+are not isomorphic. Both orders are total, and both universes are
+countably infinite, so a bijection between the universes exists; what no
+bijection can do is respect the order.}
+\answer{M7}{}{Let \(≤\) be a well-ordering of \(A\) and \(f\;{:}\;A → B\) surjective.
+For \(b ∈ B\), the set \(f^{-1}(\{b\})\) is non-empty, since \(f\) is
+surjective, so it has a least element; call it \(g(b)\). The set \(g =\)
+\{\((b, a) ∈ B × A\;{:}\;f(a) = b\) and \(a ≤ a^{\prime}\) for every
+\(a^{\prime}\) with \(f(a^{\prime}) = b\)\} exists by Separation, and it
+is a function because a least element is unique (antisymmetry). Then
+\(f(g(b)) = b\) for every \(b\), so \(g\) is a section of \(f\). ∎
+
+No choice is used: the well-ordering tells us which element to take.
+This is the step (iv) \(⇒\) (iii) of \xref{it-VI-12.3}{Theorem 12.3},
+done directly.}
+\answer{M8}{}{(a) A derivation in lines. Line 1: the hypothesis \((φ → ψ) → φ\) (label
+3). Line 2: the hypothesis \(¬φ\) (label 2). Line 3: the hypothesis
+\(φ\) (label 1).
+
+Line 4: \(⊥\), by \({→}\mathrm{E}\) from lines 3 and 2. Line 5: \(ψ\),
+from line 4 by ex falso. Line 6: \(φ → ψ\), by \({→}\mathrm{I}\) from
+lines 3--5, cancelling label 1. Line 7: \(φ\), by \({→}\mathrm{E}\) from
+lines 6 and 1. Line 8: \(⊥\), by \({→}\mathrm{E}\) from lines 7 and 2.
+Line 9: \(φ\), by RAA from line 8, cancelling label 2. Line 10:
+\(((φ → ψ) → φ) → φ\), by \({→}\mathrm{I}\), cancelling label 3.
+
+RAA is used only at line 9.
+
+(b) Take two nodes \(k_{0} < k_{1}\), with \(p\) true at \(k_{1}\) only
+and \(q\) true nowhere. No node forces \(p → q\): \(k_{1}\) forces \(p\)
+but not \(q\), and \(k_{0}\) lies below \(k_{1}\). So every node forces
+\((p → q) → p\), vacuously.
+
+But \(k_{0}\) does not force \(p\). Hence \(k_{0}\) does not force
+\(((p → q) → p) → p\): the node \(k_{0}\) itself forces the antecedent
+and not the consequent. By soundness of Kripke semantics
+(\xref{sec-VI-10}{section 10}), Peirce's law is not intuitionistically
+derivable, so RAA cannot be removed from (a).}
+\answer{M9}{The point 0 is on the boundary of \(U\), so neither \(U\) nor \(¬U\)
+contains a neighbourhood of it.}{Give \(p\) the value \(U = (0, ∞)\) in \(𝒪(ℝ)\), where \(¬V\) is the
+interior of \(ℝ ∖ V\) (\xref{it-IV-11.4}{Book IV, Definition 11.4}).
+Then \(¬U\) is the interior of \(({−}∞, 0]\), which is \(({−}∞, 0)\),
+and \(¬¬U\) is the interior of \([0, ∞)\), which is \((0, ∞)\). So
+\(¬U ∨ ¬¬U = ({−}∞, 0) ∪ (0, ∞) = ℝ ∖ \{0\} ≠ ℝ\).
+
+Intuitionistic logic is sound for every Heyting algebra
+(\xref{sec-VI-11}{section 11}): a derivable formula has the value
+\(⊤ = ℝ\) under every valuation. So \(⊬_{i} ¬p ∨ ¬¬p\). Classically it
+is derivable: it is the instance \(ψ ∨ ¬ψ\) of excluded middle with
+\(ψ = ¬p\).}
+\answer{M10}{}{Take one atom \(p(v, i)\) for each \(v ∈ ℕ\) and \(i ∈ \{1, 2, 3\}\);
+there are countably many, so they can be listed as the atoms of
+\xref{sec-VI-1}{section 1}. Let \(Γ\) consist of
+\(p(v, 1) ∨ p(v, 2) ∨ p(v, 3)\) for each \(v\), and
+\(¬(p(v, i) ∧ p(w, i))\) for each edge \(\{v, w\}\) and each \(i\).
+
+Let \(Δ ⊆ Γ\) be finite, and \(F\) the finite set of vertices mentioned
+in \(Δ\). By hypothesis the graph on \(F\) has a colouring \(c\). The
+valuation that makes \(p(u, i)\) true exactly when \(u ∈ F\) and
+\(c(u) = i\) makes every formula of \(Δ\) true: each vertex of \(F\) has
+its colour, and an edge formula in \(Δ\) concerns an edge with both ends
+in \(F\), which have different colours.
+
+By compactness (\xref{sec-VI-4}{section 4}), some valuation \(w\) makes
+all of \(Γ\) true. Colour each vertex \(u\) with the least \(i\) such
+that \(w(p(u, i)) = 1\); such an \(i\) exists by the first kind of
+formula. If \(\{u, u^{\prime}\}\) is an edge and both get colour \(i\),
+then \(w\) makes \(p(u, i) ∧ p(u^{\prime}, i)\) true, against the second
+kind of formula. So the graph is 3-colourable. ∎}
+\answer{M11}{}{(a) Induction on \(φ\). For an atom it is the assumption. If
+\(v(ψ) ≤ w(ψ)\) and \(v(χ) ≤ w(χ)\), then \(v(ψ ∧ χ)\), the smaller of
+\(v(ψ)\) and \(v(χ)\), is at most the smaller of \(w(ψ)\) and \(w(χ)\),
+which is \(w(ψ ∧ χ)\); and likewise with \(∨\) and the larger value. ∎
+
+(b) Let \(v\) make every atom 0 and \(w\) make every atom 1. Then
+\(v(p) ≤ w(p)\) for every atom, so \(v(φ) ≤ w(φ)\) by (a). But
+\(v(¬p) = 1\) and \(w(¬p) = 0\). If \(φ\) were equivalent to \(¬p\),
+then \(1 = v(φ) ≤ w(φ) = 0\), which is impossible. ∎
+
+So \(¬\) cannot be expressed with \(∧\) and \(∨\) alone, and the set
+\(\{∧, ∨ \}\) is not functionally complete (compare
+\xref{sec-VI-2}{section 2}, where \(¬\) and \(∧\) suffice). In fact
+every such \(φ\) is true when all atoms are true, by another short
+induction (\xref{ex-VI-2.10}{exercise 2.10}).}
+\answer{M12}{}{A derivation in lines. Line 1: the hypothesis \(¬(φ ∨ ¬φ)\) (label 2).
+Line 2: the hypothesis \(φ\) (label 1). Line 3: \(φ ∨ ¬φ\), by
+\({∨}\mathrm{I}\) from line 2. Line 4: \(⊥\), by \({→}\mathrm{E}\) from
+lines 3 and 1. Line 5: \(¬φ\), by \({→}\mathrm{I}\) from lines 2--4,
+cancelling label 1. Line 6: \(φ ∨ ¬φ\), by \({∨}\mathrm{I}\) from line
+5. Line 7: \(⊥\), by \({→}\mathrm{E}\) from lines 6 and 1. Line 8:
+\(¬¬(φ ∨ ¬φ)\), by \({→}\mathrm{I}\), cancelling label 2.
+
+No RAA is used, so \(⊢_{i} ¬¬(φ ∨ ¬φ)\). So intuitionistic logic does
+not refute excluded middle: it never proves \(¬(φ ∨ ¬φ)\), unless it is
+inconsistent. It only fails to prove \(φ ∨ ¬φ\). The step from
+\(¬¬(φ ∨ ¬φ)\) to \(φ ∨ ¬φ\) is exactly what RAA adds.}
+\answer{M13}{The classical proof decides ``does everything satisfy \(P\)?'' once and
+for all; a Kripke model in which a new object turns up later makes that
+question undecided at the start.}{(a) Let \(𝔄\) be a structure; its universe is non-empty. If every
+element of \(𝔄\) satisfies \(P\), take any \(a\): \(∀y\,P(y)\) is true
+in \(𝔄\), so \(P(\bar{a}) → ∀y\,P(y)\) is true, and the existential
+statement holds with witness \(a\). Otherwise some \(a\) does not
+satisfy \(P\); then \(P(\bar{a})\) is false, so
+\(P(\bar{a}) → ∀y\,P(y)\) is true, with witness \(a\). ∎
+
+The proof uses excluded middle in the metalanguage, in the case split.
+
+(b) Take two nodes \(k_{0} < k_{1}\), with domain \(\{a\}\) at \(k_{0}\)
+and \(\{a, b\}\) at \(k_{1}\), where \(P(a)\) holds at both nodes and
+\(P(b)\) at neither. At \(k_{0}\) the only possible witness is \(a\).
+For \(k_{0}\) to force \(P(a) → ∀y\,P(y)\), every node above \(k_{0}\)
+forcing \(P(a)\) must force \(∀y\,P(y)\). But \(k_{0}\) forces \(P(a)\)
+and does not force \(∀y\,P(y)\), because the later node \(k_{1}\) has
+the element \(b\) with \(P(b)\) false. So \(k_{0}\) does not force
+\(∃x\,(P(x) → ∀y\,P(y))\), and by soundness of Kripke semantics
+(\xref{sec-VI-10}{section 10}) it is not intuitionistically derivable.}
+\answer{M14}{}{Let \(Δ = \{¬φ\;{:}\;φ ∈ Γ\}\). A valuation making all of \(Δ\) true
+would make every formula of \(Γ\) false, and by hypothesis there is
+none. By the compactness theorem (\xref{sec-VI-4}{section 4}), some
+finite subset \(\{¬φ_{1}, \ldots, ¬φ_{n}\}\) of \(Δ\) is not satisfiable
+either; it is not empty, since the empty set is satisfied by every
+valuation, so \(n ≥ 1\). That means: every valuation makes some
+\(φ_{i}\) true, that is, \(⊨ φ_{1} ∨ \cdots ∨ φ_{n}\). By the
+completeness theorem (\xref{sec-VI-4}{section 4}),
+\(⊢ φ_{1} ∨ \cdots ∨ φ_{n}\). ∎}
+\answer{M15}{}{(a) An up-set containing 0 contains 1 and 2, and one containing 1
+contains 2. So \(H = \{∅, \{2\}, \{1, 2\}, \{0, 1, 2\}\}\), and each is
+contained in the next: a chain of four elements.
+
+(b) In a chain, \(c ∧ a\) is the smaller of \(c\) and \(a\). If
+\(a ≤ b\), then \(c ∧ a ≤ a ≤ b\) for every \(c\), so the largest such
+\(c\) is \(⊤\).
+
+If not \(a ≤ b\), then \(b < a\), and \(c ∧ a ≤ b\) holds exactly when
+\(c ≤ b\): if \(c ≤ b\) then \(c ∧ a ≤ c ≤ b\), and if \(b < c\) then
+\(c ∧ a\) is \(c\) or \(a\), both larger than \(b\). So the largest such
+\(c\) is \(b\). ∎
+
+(c) Let \(a\) and \(b\) be the values of \(φ\) and \(ψ\). In a chain,
+\(a ≤ b\) or \(b ≤ a\). If \(a ≤ b\), then \(a ⇒ b = ⊤\), and its join
+with \(b ⇒ a\) is \(⊤\); if \(b ≤ a\), then \(b ⇒ a = ⊤\). So
+\((φ → ψ) ∨ (ψ → φ)\) always has the value \(⊤\).
+
+Now give \(p\) the value \(u = \{2\}\). By (b), \(¬u = u ⇒ ∅ = ∅\),
+since \(u\) is not \(≤ ∅\); \(¬¬u = ∅ ⇒ ∅ = ⊤\); and \(¬¬p → p\) has the
+value \(⊤ ⇒ u = u ≠ ⊤\).
+
+(d) A Kripke model on a poset gives each formula the set of nodes that
+force it, an up-set, and this is a valuation in the Heyting algebra of
+up-sets (\xref{sec-VI-11}{section 11}).
+
+So (c) says that \((φ → ψ) ∨ (ψ → φ)\) is forced at every node of every
+Kripke model on the chain \(0 < 1 < 2\), while \(¬¬p → p\) is not. To
+refute \((φ → ψ) ∨ (ψ → φ)\) one needs a poset that branches, as in the
+counter-model of \xref{sec-VI-10}{section 10}.}

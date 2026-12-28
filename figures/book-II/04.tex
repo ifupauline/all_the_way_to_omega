@@ -1,0 +1,25 @@
+% Section II.4
+\newcommand{\figIIfourClosed}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[draw=gr!60,fill=white,line width=.6pt] (0,0) ellipse (4.3 and 1.75); \draw[draw=ac,fill=bg,line width=.8pt] (-.5,0) ellipse (2.95 and 1.25);
+\node at (-3.9,1.45) {$G$}; \node[text=ac] at (-2.2,.72) {$H$};
+\node[hot,label=below:$e$] at (-.5,-.55) {};
+\node[pt,label=left:$a$] (a) at (.2,.75) {}; \node[pt,label=left:$b$] (b) at (.2,-.2) {}; \node[hot,label=right:$ab$] (p) at (1.55,.25) {}; \coordinate (m) at (.75,.25);
+\draw[bl,line width=.8pt] (a) -- (m) (b) -- (m); \draw[act] (m) -- (p);
+\node[pt,label=left:$c$] (c) at (-2.5,-.1) {}; \node[hot,label=right:$c^{-1}$] (d) at (-1.35,.35) {}; \draw[act] (c) -- (d);
+\node[pt] at (3.1,.5) {}; \node[pt] at (3.4,-.25) {}; \node[pt] at (2.55,-.95) {};
+\end{tikzpicture}}{\lab{You cannot leave $H$.} Products and inverses of elements of $H$ are again in $H$. So $H$ is a group on its own, inside the larger group $G$.}}
+
+\newcommand{\figIIfourCyclic}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}\foreach \k/\l/\p in {0/e/right,1/r/above,2/{r^2}/left,3/{r^3}/below} \node[pt,label=\p:$\l$] (p\k) at (90*\k:1) {};
+\node[hot] at (0:1) {}; \foreach \a/\b in {0/1,1/2,2/3,3/0} \draw[act] (p\a) to[bend right=32] (p\b); \node[font=\small] at (0,-1.95) {$\langle r\rangle$: four elements};\end{scope}
+\begin{scope}[xshift=4.7cm]\node[pt,label=left:$r^2$] (q) at (-1,0) {}; \node[hot,label=right:$e$] (e) at (1,0) {}; \draw[act] (e) to[bend right=32] (q); \draw[act] (q) to[bend right=32] (e); \node[font=\small] at (0,-1.95) {$\langle r^2\rangle$: two elements};\end{scope}
+\begin{scope}[xshift=9.4cm]\node[pt,label=left:$s$] (q) at (-1,0) {}; \node[hot,label=right:$e$] (e) at (1,0) {}; \draw[act] (e) to[bend right=32] (q); \draw[act] (q) to[bend right=32] (e); \node[font=\small] at (0,-1.95) {$\langle s\rangle$: two elements};\end{scope}
+\end{tikzpicture}}{\lab{Three cyclic subgroups of $D_4$.} Start at $e$ and multiply again and again by the generator. The elements that you meet form the subgroup.}}
+
+\newcommand{\figIIfourLattice}{\drawing{\begin{tikzpicture}[x=2.35cm,y=1.3cm,g/.style={draw=gr!50,fill=white,line width=.5pt,rounded corners=2pt,inner sep=4pt,font=\small},c/.style={g,draw=ac,fill=ac!10}]
+\node[g] (D) at (2,3) {$D_4$};
+\node[g] (V1) at (.6,2) {$\{e, r^2, s, r^2s\}$}; \node[c] (R) at (2,2) {$\langle r\rangle$}; \node[g] (V2) at (3.4,2) {$\{e, r^2, rs, r^3s\}$};
+\node[c] (s) at (0,1) {$\langle s\rangle$}; \node[c] (r2s) at (.95,1) {$\langle r^2s\rangle$}; \node[c] (r2) at (2,1) {$\langle r^2\rangle$}; \node[c] (rs) at (3.05,1) {$\langle rs\rangle$}; \node[c] (r3s) at (4,1) {$\langle r^3s\rangle$};
+\node[c] (e) at (2,0) {$\{e\}$};
+\foreach \a/\b in {D/V1,D/R,D/V2,V1/s,V1/r2s,V1/r2,R/r2,V2/r2,V2/rs,V2/r3s,s/e,r2s/e,r2/e,rs/e,r3s/e} \draw[gr!70,line width=.6pt] (\a) -- (\b);
+\end{tikzpicture}}{\lab{The ten subgroups of the square.} A line means that the lower group is contained in the upper one. The cyclic subgroups are coloured.}}

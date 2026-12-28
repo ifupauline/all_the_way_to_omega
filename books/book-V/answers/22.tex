@@ -1,0 +1,158 @@
+\answerhead{sec-\bookid-22}{22}{Kan extensions}
+
+\answer{22.1}{}{For \(G\) and \(γ\;{:}\;F ⇒ G ∘ 1 = G\), the condition on \(α\) is
+\(α ∘ 1_{F} = γ\), so \(α = γ\): there is exactly one. ∎}
+\answer{22.2}{}{A functor \(G\;{:}\;\mathbf{1} → ℰ\) is an object \(E\), and
+\(G \circ {!}\) is the constant functor with value \(E\); a
+transformation \(F \Rightarrow G \circ {!}\) is a cocone on \(F\) with
+vertex \(E\), and a transformation \(\operatorname{Lan}_{!}F ⇒ G\) is a
+map. So \((\operatorname{Lan}_{!}F, η)\) is a left Kan extension exactly
+when every cocone on \(F\) factors uniquely through the cocone \(η\):
+that is, when it is a colimit of \(F\). ∎}
+\answer{22.3}{}{For \(K\) full and faithful, \((C, 1_{KC})\) is terminal in
+\(K ↓ K(C)\): a map \((C^{\prime}, f) → (C, 1_{KC})\) is an
+\(h\;{:}\;C^{\prime} → C\) with \(K(h) = f\), and there is exactly one.
+The colimit of a diagram over a category with a terminal object \(t\) is
+its value at \(t\), the coprojection at \(t\) being an isomorphism (dual
+of \xref{ex-V-15.14}{exercise 15.14}). So \(η_{C} = c_{KC}(C, 1_{KC})\)
+is an isomorphism, and \(η\), natural by \xref{it-V-22.3}{Theorem 22.3},
+is a natural isomorphism. ∎}
+\answer{22.4}{}{\(K ↓ 0\) has the single object \((0, 1_{0})\), so
+\((\operatorname{Lan}_{K}F)(0) = X_{0}\).
+
+\(K ↓ 1\) has the objects \((0, 0 → 1)\) and \((1, 1_{1})\) and no maps
+between them, so \((\operatorname{Lan}_{K}F)(1) = X_{0} + X_{1}\), and
+the map \(0 → 1\) goes to the inclusion \(X_{0} → X_{0} + X_{1}\).
+
+Dually, \(0 ↓ K\) has the objects \((0, 1_{0})\) and \((1, 0 → 1)\), so
+\((\operatorname{Ran}_{K}F)(0) = X_{0} × X_{1}\), while
+\((\operatorname{Ran}_{K}F)(1) = X_{1}\), and the map \(0 → 1\) goes to
+the projection \(X_{0} × X_{1} → X_{1}\).
+
+Neither extends \(F\) in general:
+\((\operatorname{Lan}_{K}F) ∘ K = (X_{0}, X_{0} + X_{1})\) and
+\((\operatorname{Ran}_{K}F) ∘ K = (X_{0} × X_{1}, X_{1})\).
+\xref{it-V-22.4}{Proposition 22.4} does not apply, because \(K\) is not
+full: there is no map \(0 → 1\) in the discrete category.}
+\answer{22.5}{}{A presheaf on \(\mathbf{1}\) is a set, and \(H_{•}\) sends the object to
+a one-element set. The category of elements of \(S\) is the discrete
+category on \(S\), so \(L_{F}(S)\) is the sum of copies of \(E_{0}\)
+indexed by \(S\), and \(N_{F}(E) = ℰ(E_{0}, E)\). Then
+\(ℰ(L_{F}(S), E) ≅\) the product over \(S\) of
+\(ℰ(E_{0}, E) ≅ \mathbf{Set}(S, ℰ(E_{0}, E))\), naturally: maps out of a
+sum are families of maps. ∎}
+\answer{22.6}{}{\(L_{F}\) is a left adjoint (\xref{it-V-22.6}{Theorem 22.6}), so it
+preserves colimits (\xref{it-V-17.1}{Theorem 17.1}). The terminal
+presheaf has one element \(⋆\) at each \(A\), so \(E(1)\) has objects
+\((A, ⋆)\), one for each \(A\), and every map of \(𝒞\) as a map;
+\(E(1) ≅ 𝒞\), and \(L_{F}(1)\) is the colimit of \(F\). ∎}
+\answer{22.7}{}{\(K ↓ ⋆\) is the discrete category on \(\{0, 1\}\), so
+\((\operatorname{Lan}_{K}F)(⋆) = X_{0} + X_{1} = 1\). Then
+\((\operatorname{Lan}_{K}F) ∘ K = (1, 1)\), which is not isomorphic to
+\((1, ∅)\), since there is no function \(1 → ∅\). ∎}
+\answer{22.8}{}{Restriction along \(f\) sends the family \((X_{b})\) to the family whose
+member at \(a\) is the member of \((X_{b})\) at \(b = f(a)\); this is
+\(f^{*}\) by the formulas of \xref{sec-V-18}{section 18}. The objects of
+\(f ↓ b\) are the pairs \((a, f(a) → b)\), that is the \(a\) with
+\(f(a) = b\) (\(B\) is discrete), and the only maps are identities,
+since \(A\) is discrete: \(f ↓ b\) is the discrete category
+\(f^{-1}(b)\).
+
+So \((\operatorname{Lan}_{f}Y)(b)\) is the sum of the \(Y_{a}\) over
+\(f^{-1}(b)\), which is \(Σ_{f}\), and in the same way
+\((\operatorname{Ran}_{f}Y)(b)\) is the product, which is \(Π_{f}\). So
+\({\operatorname{Lan}_{f}} ⊣ f^{*} ⊣ \operatorname{Ran}_{f}\) is
+\(Σ_{f} ⊣ f^{*} ⊣ Π_{f}\) for sets. ∎}
+\answer{22.9}{The only way from \(R(D)\) to \(H(D)\) built from the data is to go up
+to \(HLR(D)\) with \(γ\) and come back down with \(H(ε_{D})\).}{Let \(H\;{:}\;𝒟 → 𝒞\) and \(γ\;{:}\;1_{𝒞} ⇒ H ∘ L\). Put
+\(α_{D} = H(ε_{D}) ∘ γ_{RD}\;{:}\;R(D) → H(D)\), a natural
+transformation \(R ⇒ H\).
+
+Then
+\(α_{\mathrm{LC}} ∘ η_{C} = H(ε_{\mathrm{LC}}) ∘ γ_{RLC} ∘ η_{C} = H(ε_{\mathrm{LC}}) ∘ HL(η_{C}) ∘ γ_{C} = H(ε_{\mathrm{LC}} ∘ L(η_{C})) ∘ γ_{C} = γ_{C}\),
+by naturality of \(γ\) at \(η_{C}\) and a triangle identity.
+
+If \(α^{\prime}\) also satisfies
+\(α_{\mathrm{LC}}^{\prime} ∘ η_{C} = γ_{C}\), then
+\(α_{D}^{\prime} = α_{D}^{\prime} ∘ R(ε_{D}) ∘ η_{RD}\) (the other
+triangle identity) \(= H(ε_{D}) ∘ α_{LRD}^{\prime} ∘ η_{RD}\)
+(naturality of \(α^{\prime}\) at \(ε_{D}\))
+\(= H(ε_{D}) ∘ γ_{RD} = α_{D}\). ∎}
+\answer{22.10}{In ordered sets, Kan extensions are best bounds:
+\((\operatorname{Lan}_{K}F)(x)\) is the least upper bound of the
+\(F(n)\) with \(K(n) ≤ x\).}{\(K ↓ x\) is the set of integers \(n ≤ x\), which has the largest
+element \(\lfloor x\rfloor\); its colimit in \(ℤ\) is
+\(\lfloor x\rfloor\), so
+\(\operatorname{Lan}_{K}1_{ℤ} = \lfloor {−}\rfloor\). Likewise \(x ↓ K\)
+is the set of integers \(n ≥ x\), whose limit (greatest lower bound) is
+\(\lceil x\rceil\), so
+\(\operatorname{Ran}_{K}1_{ℤ} = \lceil {−}\rceil\).
+
+By \xref{ex-V-4.6}{exercise 4.6},
+\(\lceil {−}\rceil ⊣ K ⊣ \lfloor {−}\rfloor\).
+\xref{it-V-22.5}{Proposition 22.5} (ii) applied to
+\(K ⊣ \lfloor {−}\rfloor\) says that the right adjoint
+\(\lfloor {−}\rfloor\) is the left Kan extension of \(1_{ℤ}\) along
+\(K\), and applied to \(\lceil {−}\rceil ⊣ K\) that the left adjoint
+\(\lceil {−}\rceil\) is the right Kan extension of \(1_{ℤ}\) along
+\(K\): both agree with the computation.}
+\answer{22.11}{}{A map \((G, γ) → (G^{\prime}, γ^{\prime})\) of \((F ⇒ K^{*})\) is an
+\(α\;{:}\;G ⇒ G^{\prime}\) with \(K^{*}(α) ∘ γ = γ^{\prime}\), that is
+\(α_{KC} ∘ γ_{C} = γ_{C}^{\prime}\). \xref{it-V-22.1}{Definition 22.1}
+says exactly that \((\operatorname{Lan}_{K}F, η)\) has exactly one map
+to each \((G, γ)\): it is initial.
+
+If this holds for every \(F\), \xref{it-V-6.2}{Theorem 6.2} (a functor
+has a left adjoint if and only if each such comma category has an
+initial object) gives a left adjoint of \(K^{*}\) with value
+\(\operatorname{Lan}_{K}F\) at \(F\), and with its action on maps fixed
+by initiality. ∎}
+\answer{22.12}{}{\(N_{F}(E, p)(U) = (\mathbf{Top}/X)(U ⊆ X, (E, p))\), the set of
+continuous maps \(s\;{:}\;U → E\) with \(p ∘ s\) equal to the inclusion:
+the continuous sections of \(p\) over \(U\). For \(V ⊆ U\), the
+restriction map restricts sections to \(V\). So \(N_{F}(E, p)\) is the
+presheaf of continuous sections of \(p\), and
+\xref{it-V-22.6}{Theorem 22.6} (\(\mathbf{Top}/X\) has all small
+colimits, built in \(\mathbf{Top}\)) gives it the left adjoint
+\(L_{F}\). ∎}
+\answer{22.13}{The value of a presheaf at \(A\) is the set of maps from \(H_{A}\) into
+it; then use the adjunction once.}{By the Yoneda lemma and the adjunction,
+\(R(E)(A) ≅ [𝒞^{\mathrm{op}}, \mathbf{Set}](H_{A}, R(E)) ≅ ℰ(M(H_{A}), E) = ℰ(F^{\prime}(A), E) = N_{F^{\prime}}(E)(A)\),
+and all these bijections are natural in \(A\) and \(E\). So
+\(R ≅ N_{F^{\prime}}\). ∎}
+\answer{22.14}{Write out \(K ↓ D\) for one-object categories; its objects are group
+elements and its maps come from \(H\).}{In \(i ↓ ⋆\), an object is an element \(g ∈ G\) (a map
+\(i(⋆) = ⋆ → ⋆\)), and a map from \(g_{1}\) to \(g_{2}\) is an \(h ∈ H\)
+with \(g_{2}\,h = g_{1}\). The diagram sends each object to \(X\) and
+the map \(h\) to \(x ↦ h · x\).
+
+By the colimit formula in \(\mathbf{Set}\)
+(\xref{it-V-13.7}{Proposition 13.7}), the colimit is \(G × X\) divided
+by the equivalence relation generated by
+\((g_{2}\,h, x) ∼ (g_{2}, h · x)\). The relation
+``\((g, x) ≈ (g^{\prime}, x^{\prime})\) if \(g = g^{\prime}h\) and
+\(x^{\prime} = h · x\) for some \(h ∈ H\)'' is already an equivalence
+relation (use \(e\), inverses and products in \(H\)), so it is the
+generated one.
+
+By step 1 of the walkthrough, \(k ∈ G\) sends the object \(g\) to
+\(kg\), so \(k \cdot [g, x] = [kg, x]\). The map
+\(η\;{:}\;X → \operatorname{Lan}_{i}X\) is \(x ↦ [e, x]\), and it is an
+\(H\)-map: \(h · [e, x] = [h, x] = [e, h · x]\). ∎}
+\answer{22.15}{A Kan extension is a representation of a functor of \(G\), and
+adjunctions transport representations; the only work is to check which
+transformation plays the role of \(η\).}{Composing with \(M\) and \(R\) gives an adjunction between functor
+categories: a transformation \(β\;{:}\;M ∘ P ⇒ Q\) corresponds to the
+transformation from \(P\) to \(R ∘ Q\) whose components are the
+transposes of those of \(β\), and transposition satisfies
+transpose\((g ∘ M(f)) =\) transpose\((g) ∘ f\).
+
+For \(G\;{:}\;𝒟 → ℱ\) we get bijections
+\([𝒟, ℱ](M ∘ \operatorname{Lan}_{K}F, G) ≅ [𝒟, ℰ](\operatorname{Lan}_{K}F, R ∘ G) ≅ [𝒞, ℰ](F, R ∘ G ∘ K) ≅ [𝒞, ℱ](M ∘ F, G ∘ K)\),
+the middle one by the Kan property.
+
+Following \(α\;{:}\;M ∘ \operatorname{Lan}_{K}F ⇒ G\) through them: it
+becomes \(\bar{\alpha}\), then \(\bar{\alpha}K\) \({}∘ η\), whose
+component at \(C\) transposes back to \(α_{KC} ∘ M(η_{C})\). So every
+\(γ\;{:}\;M ∘ F ⇒ G ∘ K\) is \((αK) ∘ Mη\) for exactly one \(α\), which
+is the claim. ∎}

@@ -1,0 +1,212 @@
+\gdef\seclabel{When needed}\sectionpage{10}{Direct proof and common mistakes}{after Houston, chapters 20--21\par\lab{You need} \xref{sec-I-3}{Sections 3} (writing a proof) and \xref{sec-I-6}{6}
+(implications)\par\lab{When needed:} if you want more practice with direct proofs.}
+
+\head{The question}
+
+How do we prove a statement of the form ``if \(P\), then \(Q\)''?
+
+\head{The idea}
+
+The direct proof is the default method: it follows the natural flow from
+hypothesis to conclusion. Most of the work is translation: turning words
+into formulas, manipulating the formulas, then turning the result back
+into words.
+
+\figItenPath
+
+\head{The method}
+
+To prove \(P ⇒ Q\) \emph{directly}, assume \(P\) and deduce \(Q\)
+through a chain of justified steps.
+
+\display{\text{Suppose } P. \;\; \ldots \;\; \text{Therefore } Q. \;\; \blacksquare}
+
+\nexttarget{it-\bookid-10.1}\statement{Definition 10.1}{Even and odd}{}{An integer \(n\) is \emph{even} if \(n = 2k\) for some integer \(k\),
+and \emph{odd} if \(n = 2k + 1\) for some integer \(k\).}
+
+\head{Example: the product of two odd integers}
+
+\emph{Claim:} the product of two odd integers is odd.
+
+\emph{Proof.} Let \(m\) and \(n\) be odd. Then \(m = 2k + 1\) and
+\(n = 2l + 1\) for some integers \(k\) and \(l\). Hence
+\(mn = 4kl + 2k + 2l + 1 = 2(2kl + k + l) + 1\). Since \(2kl + k + l\)
+is an integer, \(mn\) is odd. ∎
+
+Note the two letters \(k\) and \(l\). Writing \(m = 2k + 1\) and
+\(n = 2k + 1\) would silently assume \(m = n\), and prove only that
+squares of odd numbers are odd.
+
+\head{Working habits}
+
+\begin{itemize}
+\tightlist
+\item
+  Unpack every definition into its formula: ``\(n\) is odd'' becomes
+  ``\(n = 2k + 1\) for some integer \(k\)''.
+\item
+  Go in small steps, \(P ⇒ P_{1} ⇒ P_{2} ⇒ \cdots ⇒ Q\), each one
+  obvious to the reader.
+\item
+  Exploring backwards from \(Q\) is fine on scratch paper. Then write
+  the proof forwards, checking that every step really goes in that
+  direction.
+\item
+  To prove \(x = y\): start from the more complicated side and simplify
+  it until it becomes the other; or show \(x − y = 0\); or show
+  \(x ≤ y\) and \(y ≤ x\); or show both equal a third object \(z\).
+\item
+  To prove \(P ⇔ Q\), prove both directions. When every step of a chain
+  is reversible \((⇔)\), one chain proves both.
+\item
+  Use each hypothesis. If one is unused, check your proof: either it has
+  a gap, or you have proved a stronger theorem.
+\end{itemize}
+
+The other methods of this Part (cases, contrapositive, contradiction,
+induction) all end in direct proofs of smaller claims. So the habits
+above are used everywhere.
+
+\head{Searching backwards, writing forwards}
+
+Finding a proof and writing it are different activities. While
+searching, you may assume the conclusion and see where it leads. The
+written proof must start from what is known and arrive at the
+conclusion. The next theorem shows both.
+
+\nexttarget{it-\bookid-10.2}\statement{Theorem 10.2}{}{Houston, Theorem 20.4}{Let \(m\) and \(n\) be real numbers with \(n > m > 0\). Then
+\((m + 1)/(n + 1) > m/n\).}
+
+\figItenSlope
+
+\head{Proof, step by step: backwards on scratch paper, forwards in the proof (Theorem 10.2)}
+
+\figItenScratch
+
+\begin{steps}
+\step{Scratch work.}{This is exploration. We have shown only that the goal implies \(n > m\),
+which is the wrong direction.}{Assume the goal \((m + 1)/(n + 1) > m/n\) and multiply by \(n(n + 1)\),
+which is positive: \((m + 1)n > m(n + 1)\), so \(mn + n > mn + m\), so
+\(n > m\).}
+\step{Check that each step reverses.}{Only reversible steps let us turn the chain around.}{Adding \(mn\) to both sides and dividing by the positive number
+\(n(n + 1)\) can both be undone.}
+\step{Write it forwards.}{The proof must start from the hypothesis \(n > m\).}{Since \(n > m\), adding \(mn\) gives \(mn + n > mn + m\), that is
+\(n(m + 1) > m(n + 1)\).}
+\step{Divide.}{Dividing by a negative number would reverse the inequality, so we must
+know the sign.}{Since \(n > 0\), also \(n + 1 > 0\) and \(n(n + 1) > 0\). Dividing by it
+keeps the direction: \((m + 1)/(n + 1) > m/n\). ∎}
+\step{Audit the hypotheses.}{An unused hypothesis signals a gap or a stronger theorem. Here it is a
+stronger theorem: the claim holds whenever \(n > m\) and \(n > 0\), for
+instance \(m = {−}1\), \(n = 1\) gives \(0 > {−}1\).}{We used \(n > m\) in step 3 and \(n > 0\) in step 4. The hypothesis
+\(m > 0\) was never used.}
+\end{steps}
+
+\head{Algebra errors to watch for}
+
+\begin{itemize}
+\tightlist
+\item
+  Dividing by a quantity that might be zero. Note that \(1/0\) is not
+  \(∞\), or any other number: since \(0 × x = 0\) for every \(x\) and
+  \(a × (1/a) = 1\), giving \(1/0\) a value would force
+  \(0 = 0 × (1/0) = 1\).
+\item
+  Squaring both sides. It can add solutions, because \(a^{2} = b^{2}\)
+  gives only \(a = ± b\); check every candidate in the original
+  equation. And there is no ``squaring term by term'': \(a + b = c\)
+  does not give \(a^{2} + b^{2} = c^{2}\).
+\item
+  Treating \(√\) as two-valued. \(\sqrt{a}\) is the non-negative number
+  whose square is \(a\), so \(\sqrt{4} = 2\); the solutions of
+  \(x^{2} = 4\) are \(± \sqrt{4}\).
+\item
+  Assuming \({−}x\) is negative (it is positive when \(x < 0\)), or
+  forgetting that multiplying an inequality by a negative number
+  reverses it.
+\end{itemize}
+
+\begin{mistakes}
+\mistake{\emph{Assuming what you want to prove.}
+``\(a^{2} + b^{2} ≥ 2ab ⇒ (a − b)^{2} ≥ 0\), which is true, so
+\(a^{2} + b^{2} ≥ 2\)\(ab\)'' proves nothing: a false statement can
+imply a true one (\({−}1 = 1\) implies \(1 = 1\), by squaring).}{Start from \((a − b)^{2} ≥ 0\) and walk forwards, as in
+\xref{ex-I-10.4}{exercise 10.4}.}
+\mistake{\emph{Checking examples instead of proving.} \(n^{2} − n + 11\) is prime
+for \(n = 0\), 1, \(\ldots\), 10, and not for \(n = 11\)
+(\xref{ex-I-10.7}{exercise 10.7}).}{Work with a general \(n\), introduced by ``let \(n\) be\(\ldots\)''.}
+\mistake{\emph{One letter for two unknowns.} ``\(m\) and \(n\) are even, so
+\(m = 2k\) and \(n = 2k\)'' assumes \(m = n\).}{\(m = 2k\) and \(n = 2l\).}
+\mistake{\emph{Circular arguments.} Proving \(({−}1)({−}1) = 1\) with the rule
+``negative times negative is positive'' uses the conclusion.}{List the facts you use and check that none of them depends on the claim
+(\xref{ex-I-10.13}{exercise 10.13}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\emph{Claim:} a group has only one identity.
+
+\emph{Proof.} Suppose \(e\) and \(e^{\prime}\) are both identities. Then
+\(e = ee^{\prime}\), because \(e^{\prime}\) is an identity, and
+\(ee^{\prime} = e^{\prime}\), because \(e\) is an identity. So
+\(e = e^{\prime}\). ∎
+
+Two lines, each hypothesis used once: this is the typical shape of the
+first proofs about groups in \xref{sec-II-3}{Book II, section 3}.
+
+\takeaway{Assume the hypothesis, unpack the definitions, and walk forward to the
+conclusion. Search backwards if you like, but write forwards.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-10.3}{10.3},
+\xref{ex-\bookid-10.5}{10.5}, \xref{ex-\bookid-10.9}{10.9},
+\xref{ex-\bookid-10.10}{10.10}, \xref{ex-\bookid-10.13}{10.13}.
+
+\exercise{10.1}{}{}{Prove that the sum of two even integers is even.}
+\exercise{10.2}{}{}{Prove that if \(n\) is odd, then \(n^{2} − 1\) is divisible by 4.}
+\exercise{10.3}{}{}{We write \(a \mid b\) if \(b = ak\) for some integer \(k\). Prove that
+if \(a \mid b\) and \(b \mid c\), then \(a \mid c\).}
+\exercise{10.4}{}{}{Prove that \(x^{2} + y^{2} ≥ 2\)\(xy\) for all real \(x\), \(y\).}
+\exercise{10.5}{◆}{}{Prove that \(x/(x^{2} + 1) ≤ 1/2\) for all real \(x > 0\).}
+\exercise{10.6}{}{}{Find the mistake: ``Claim: if \(n^{2}\) is divisible by 4, then \(n\) is
+divisible by 4. Proof: let \(n = 4m\). Then
+\(n^{2} = 16m^{2} = 4(4m^{2})\), so \(n^{2}\) is divisible by 4.'' Is
+the claim true?}
+\exercise{10.7}{}{}{A student checks that \(n^{2} − n + 11\) is prime for \(n = 0\), 1,
+\(\ldots\), 10, and claims that it is prime for all \(n ∈ ℕ\). Show
+that, on the contrary, there are infinitely many \(n ∈ ℕ\) for which
+\(n^{2} − n + 11\) is not prime.}
+\exercise{10.8}{}{}{Find the mistake: ``Solve \(x = \sqrt{x + 2}\). Squaring,
+\(x^{2} = x + 2\), so \(x = 2\) or \(x = {−}1\).''}
+\exercise{10.9}{}{}{Find the mistake: ``\(1/x < 5\), so \(1 < 5x\), so \(x > 1/5\).'' Then
+solve \(1/x < 5\) correctly.}
+\exercise{10.10}{◆}{}{In a group (associative operation, identity \(e\)), suppose
+\(gh = hg = e\) and \(gk = kg = e\). Prove that \(h = k\): inverses are
+unique.}
+\exercise{10.11}{◆}{cf. Houston, ch. 21}{Find the mistake: ``Claim: \({−}2 = 2\). Proof:
+\({−}2 = 2 ⇒ ({−}2)^{2} = 2^{2} ⇒ 4 = 4\), which is true.'' Which
+implication cannot be reversed?}
+\exercise{10.12}{◆}{}{Prove that \((a + b)/2 ≥ \sqrt{ab}\) for all real \(a\), \(b ≥ 0\). Do
+the scratch work backwards from the goal, then write the proof forwards.}
+\exercise{10.13}{◆}{cf. Houston, ch. 20}{Using only the rules \(a + 0 = a\), \(a + ({−}a) = 0\), \(1 · a = a\),
+\(a · 0 = 0\), \(a(b + c) = ab + ac\), and the commutative and
+associative laws, prove that \(({−}1)({−}1) = 1\). Then, using also
+\(({−}1)a = {−}a\), deduce that \(({−}x)({−}y) = xy\) for all real
+\(x\), \(y\).}
+\exercise{10.14}{★}{}{Prove that if \(a\), \(b\), \(c\) are real numbers with
+\(a + b + c = 0\), then \(a^{3} + b^{3} + c^{3} = 3\)\(abc\).}
+\exercise{10.15}{★}{cf. Houston, ch. 20}{Let \(n\) be odd, and let \(x_{1}\), \(x_{2}\), \(\ldots\), \(x_{n}\) be
+the numbers 1, 2, \(\ldots\), \(n\) in some order. Prove that the
+product \((x_{1} − 1)(x_{2} − 2)\cdots(x_{n} − n)\) is even.}
+
+\hinthead
+
+\hint{10.5}{Clear the denominators on scratch paper, or start from
+\((x − 1)^{2} ≥ 0\) as in \xref{ex-I-10.4}{exercise 10.4}.}
+\hint{10.10}{Start from \(h\), and replace the identity \(e\) by \(gk\).}
+\hint{10.11}{Compare \(a^{2} = b^{2}\) with \(a = b\).}
+\hint{10.12}{Assume the inequality on scratch paper, multiply by 2, move everything
+to one side and look for a square.}
+\hint{10.13}{Start from \(({−}1) · 0 = 0\) and write the 0 inside as \(1 + ({−}1)\).}
+\hint{10.14}{The hypothesis lets you remove one letter: \(c = {−}a − b\).}
+\hint{10.15}{A product is hard to control. Look at the sum of the factors instead.}

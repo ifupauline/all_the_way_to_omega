@@ -1,0 +1,45 @@
+% Section V.20 – Monads and their algebras
+\newcommand{\figVtwentyWords}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,
+ let/.style={draw=gr!60,fill=white,line width=.5pt,minimum width=.55cm,minimum height=.55cm,inner sep=0pt},
+ wd/.style={draw=ac,line width=.8pt,rounded corners=2pt}]
+\node[let] (a) at (0,2.1) {$2$}; \node[let] at (.6,2.1) {$3$}; \node[let] (c) at (1.55,2.1) {$5$};
+\draw[wd] (-.36,1.74) rectangle (.96,2.46); \draw[wd] (1.19,1.74) rectangle (1.91,2.46);
+\node[let] at (7.3,2.1) {$5$}; \node[let] at (7.9,2.1) {$5$};
+\node[let] at (.15,0) {$2$}; \node[let] at (.75,0) {$3$}; \node[let] at (1.35,0) {$5$};
+\node[let,draw=ac,fill=bg] at (7.6,0) {$10$};
+\draw[go] (2.15,2.1) -- node[above,text=black] {evaluate the inner words} (6.85,2.1);
+\draw[go] (.75,1.6) -- node[left,text=black] {flatten} (.75,.42);
+\draw[act] (7.6,1.68) -- node[right,text=black] {evaluate} (7.6,.42);
+\draw[act] (1.85,0) -- node[below,text=black] {evaluate} (7.1,0);
+\end{tikzpicture}}{\lab{Two ways to evaluate a word of words.} In the group $\mathbb{Z}$, a word is evaluated by adding its letters. Remove the inner brackets first, or work out what is inside them first: the value is the same.}}
+\newcommand{\figVtwentyMonadLaws}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3em,row sep=2.8em]
+T(T(TA)) \arrow[r, "T(\mu_A)"] \arrow[d, "\mu_{TA}"'] \& T(TA) \arrow[d, "\mu_A"] \\ T(TA) \arrow[r, "\mu_A"'] \& TA
+\end{tikzcd}\hspace{3.5em}\begin{tikzcd}[ampersand replacement=\&,column sep=3em,row sep=2.8em]
+TA \arrow[r, "\eta_{TA}"] \arrow[dr, "1"'] \& T(TA) \arrow[d, "\mu_A"] \& TA \arrow[l, "T(\eta_A)"'] \arrow[dl, "1"] \\ \& TA \&
+\end{tikzcd}}{\lab{The laws of a monad.} Left: with three levels of brackets, it does not matter which are removed first. Right: brackets put around a whole word, or around each letter, disappear again.}}
+\newcommand{\figVtwentyAlgebraLaws}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3em,row sep=2.8em]
+A \arrow[r, "\eta_A"] \arrow[dr, "1"'] \& TA \arrow[d, "a"] \\ \& A
+\end{tikzcd}\hspace{5em}\begin{tikzcd}[ampersand replacement=\&,column sep=3em,row sep=2.8em]
+T(TA) \arrow[r, "T(a)"] \arrow[d, "\mu_A"'] \& TA \arrow[d, "a"] \\ TA \arrow[r, "a"'] \& A
+\end{tikzcd}}{\lab{The laws of an algebra.} Left, the unit law. Right, associativity: it is the square of the first drawing, with $T(a)$ for ``evaluate the inner words'' and $\mu_A$ for ``flatten''.}}
+\newcommand{\figVtwentyKleisli}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4em]
+A \arrow[r, "f"] \arrow[rrr, dashed, bend right=22, "g\,\bullet\, f"'] \& TB \arrow[r, "T(g)"] \& T(TC) \arrow[r, "\mu_C"] \& TC
+\end{tikzcd}}{\lab{Compose, then flatten.} After $f$, the map $g$ is applied inside $T$. This gives two layers of effects, and $\mu_C$ makes one of them.}}
+\newcommand{\figVtwentyExtremes}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=5em,row sep=3.6em]
+Kl(T) \arrow[r, dashed] \arrow[dr, shift right=.6ex] \& \mathcal{D} \arrow[r, dashed] \arrow[d, shift left=.7ex, "G"] \& \mathcal{C}^T \arrow[dl, shift right=.6ex, "U^T"'] \\
+ \& \mathcal{C} \arrow[ul, shift right=.6ex] \arrow[u, shift left=.7ex, "F"] \arrow[ur, shift right=.6ex, "F^T"'] \&
+\end{tikzcd}}{\lab{Three adjunctions, one monad.} Every adjunction $F \dashv G$ whose monad is $T$ lies between the two extreme ones. The dashed functors are the only ones that commute with the left adjoints and with the right adjoints.}}
+\newcommand{\figVtwentyFree}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4.6em,row sep=3em]
+A \arrow[r, "\eta_A"] \arrow[dr, "h"'] \& TA \arrow[d, dashed, "b\,\circ\, T(h)"] \\ \& B
+\end{tikzcd}}{\lab{Decide on the letters, and the rest follows.} For an algebra $(B, b)$, every map $h : A \to B$ of $\mathcal{C}$ is the restriction to $A$ of exactly one map of algebras $(TA, \mu_A) \to (B, b)$.}}
+\newcommand{\figVtwentyPartial}{\drawing{\begin{tikzpicture}[x=1cm,y=.8cm]
+\draw[blob] (0,.1) ellipse (.75 and 1.3); \draw[blob] (3.6,.1) ellipse (.75 and 1.3); \draw[blob] (7.2,.1) ellipse (.75 and 1.3);
+\node[above] at (0,1.4) {$A$}; \node[above] at (3.6,1.4) {$B$}; \node[above] at (7.2,1.4) {$C$};
+\node[pt] (a1) at (0,.85) {}; \node[pt] (a2) at (0,.1) {}; \node[pt] (a3) at (0,-.65) {};
+\node[pt] (b1) at (3.6,.85) {}; \node[pt] (b2) at (3.6,.1) {}; \node[pt] (b3) at (3.6,-.65) {};
+\node[pt] (c1) at (7.2,.85) {}; \node[pt] (c2) at (7.2,.1) {}; \node[pt] (c3) at (7.2,-.65) {};
+\node[hot,label=below:$\bot$] (bb) at (3.6,-1.75) {}; \node[hot,label=below:$\bot$] (cb) at (7.2,-1.75) {};
+\foreach \a/\b in {a1/b1,a2/b2,b1/c2,b3/c3} \draw[act,shorten >=1pt] (\a) -- (\b);
+\draw[go,dashed,shorten >=1pt] (a3) -- (bb); \draw[go,dashed,shorten >=1pt] (b2) -- (cb); \draw[go,dashed,shorten >=1pt] (bb) -- (cb);
+\node[above] at (1.8,.95) {$f$}; \node[above] at (5.4,.95) {$g$};
+\end{tikzpicture}}{\lab{Once undefined, always undefined.} The top point of $A$ reaches $C$, so $g \bullet f$ is defined there. The middle one fails at $g$, the bottom one already at $f$: both end at $\bot$.}}

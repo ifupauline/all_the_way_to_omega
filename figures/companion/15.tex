@@ -1,0 +1,13 @@
+% Companion 15
+\tikzset{Cp/.style={circle,fill=black,inner sep=1.05pt}, Ch/.style={circle,fill=ac,inner sep=1.4pt}, Ca/.style={->,bl,line width=.6pt,>={Stealth[length=1.6mm]}}, Cg/.style={->,ac,line width=.6pt,>={Stealth[length=1.6mm]}}, Cs/.style={draw=ac,fill=ac!14,line width=.7pt}}
+\newcommand{\figCfifteenAtoms}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\n in {0/4,1.75/3,3.5/2} {\draw[Cs] (\s,0) circle (.72); \foreach \k in {1,...,\n} \node[Cp] (o\k) at ({\s+.42*cos(90+360*\k/\n)},{.42*sin(90+360*\k/\n)}) {}; \foreach \k in {1,...,\n} {\pgfmathtruncatemacro{\m}{mod(\k,\n)+1} \draw[Ca,shorten >=1pt] (o\k) to[bend right=25] (o\m);}}
+\node[font=\small] at (1.75,-1.35) {a $G$-set: three atoms};
+\draw[blob] (7.6,.5) ellipse (.95 and .36); \draw[blob] (7.6,-.55) ellipse (.95 and .36); \node[Cp] (u) at (7.6,.5) {}; \draw[Cs] (7.6,-.55) circle (.24); \node[Cp] (v) at (7.6,-.55) {}; \draw[Ca,shorten >=2pt,shorten <=2pt] (u) -- (v);
+\node[font=\small] at (7.6,-1.35) {the object 1 of $\mathbf{Set}^{\to}$};
+\end{tikzpicture}}{\lab{Falling apart, or not.} Left: every orbit is an atom, and the object is the sum of its orbits. Right: the coloured part (nothing at the first stage, one point at the second) is a subobject. What is left over is not a subobject, because its point is sent into the coloured part. So this topos is not atomic.}}
+\newcommand{\figCfifteenBack}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thinline] (-.3,0) -- (8.3,0) (-.3,-1.7) -- (8.3,-1.7); \node[left] at (-.45,0) {$M$}; \node[left] at (-.45,-1.7) {$N$};
+\foreach \x/\u/\n in {1.5/2.4/1,6.4/7/2,4.2/4.4/3} {\node[pt] (a\n) at (\x,0) {}; \node[pt] (b\n) at (\u,-1.7) {}; \node[above,font=\small] at (\x,.05) {$a_{\n}$}; \node[below,font=\small] at (\u,-1.75) {$b_{\n}$};}
+\draw[act,shorten >=3pt,shorten <=3pt] (a1) -- node[left,font=\small,text=black] {step 1} (b1); \draw[go,shorten >=3pt,shorten <=3pt] (b2) -- node[right,font=\small,text=black] {step 2} (a2); \draw[act,shorten >=3pt,shorten <=3pt] (a3) -- node[right,font=\small,text=black] {step 3} (b3);
+\end{tikzpicture}}{\lab{Back and forth between two dense orders.} In the odd steps take the next element of $M$ and look for a partner in $N$; in the even steps go the other way. The partner must have the same place in the order: $a_3$ lies between $a_1$ and $a_2$, so $b_3$ must lie between $b_1$ and $b_2$. In a dense order without end points there is always room.}}

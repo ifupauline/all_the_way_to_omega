@@ -1,0 +1,64 @@
+% Section VII.20
+\newcommand{\figVIItwentyChoose}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,1.4,2.8} {\draw[blob] (\x,1.6) ellipse (.42 and .75); \draw[gr!50,line width=.5pt] (\x,.12) -- (\x,.82);}
+\draw[gr!70,line width=.7pt] (-.4,0) -- (3.2,0); \foreach \x in {0,1.4,2.8} \node[pt] at (\x,0) {};
+\foreach \x/\y in {0/1.98,1.4/1.15,1.4/1.6,2.8/1.95} \node[pt] at (\x,\y) {}; \foreach \x/\y in {0/1.3,1.4/2.05,2.8/1.35} \node[hot] at (\x,\y) {};
+\node[left] at (-.55,1.6) {$a$}; \node[left] at (-.55,0) {$b$}; \node at (1.4,2.7) {ES: every stalk has a point}; \draw[thinline] (4.6,-.3) -- (4.6,2.85);
+\begin{scope}[shift={(6.6,0)}]
+\foreach \x in {0,2.8} {\draw[blob] (\x,1.6) ellipse (.42 and .75); \draw[gr!50,line width=.5pt] (\x,.12) -- (\x,.82);} \draw[gr!60,dashed,line width=.6pt] (1.4,1.6) ellipse (.42 and .75); \draw[gr!50,line width=.5pt] (1.4,.12) -- (1.4,.82);
+\node at (1.4,1.6) {$\emptyset$};
+\draw[gr!70,line width=.7pt] (-.4,0) -- (3.2,0); \foreach \x in {0,1.4,2.8} \node[pt] at (\x,0) {};
+\foreach \x/\y in {0/1.95,2.8/1.75,0/1.3} \node[pt] at (\x,\y) {};
+\node[right] at (3.35,1.6) {$a$}; \node[right] at (3.35,0) {$1$}; \node at (1.4,2.7) {NE fails: no point over all of $1$};
+\end{scope}
+\end{tikzpicture}}{\lab{Two kinds of choosing, for bundles.} Left: no stalk is empty, and a section (red) chooses. Right: the bundle is not empty, but one stalk is, so there is no element $1 \to a$.}}
+
+\newcommand{\figVIItwentyGlue}{\drawing{\begin{tikzpicture}[x=.8cm,y=.75cm]
+\tikzset{ln/.style={line width=1.5pt,line cap=round}}
+\foreach \y in {1,0} {\fill[ac!18,rounded corners=4pt] (-.15,\y-.2) rectangle (1.45,\y+.2); \draw[ln] (0,\y) -- (3.6,\y);}
+\node[left] at (-.2,1) {copy 1}; \node[left] at (-.2,0) {copy 2}; \node at (.65,1.55) {$A$}; \node at (1.8,-.75) {$D + D$};
+\draw[->,gr,line width=.8pt] (4,.5) -- node[above] {$q$} (5,.5);
+\begin{scope}[shift={(5.5,0)}]
+\fill[ac!18,rounded corners=4pt] (-.15,.3) rectangle (1.45,.7); \draw[ln] (0,.5) -- (1.3,.5) .. controls (1.7,.5) and (1.7,1) .. (2.2,1) -- (3.6,1); \draw[ln] (1.3,.5) .. controls (1.7,.5) and (1.7,0) .. (2.2,0) -- (3.6,0);
+\node at (1.8,-.75) {$B$};
+\end{scope}
+\draw[->,gr,line width=.8pt] (9.5,.5) -- node[above] {$s$} (10.5,.5);
+\begin{scope}[shift={(11,0)}]
+\draw[ln,bl,densely dashed] (1.3,.5) .. controls (1.7,.5) and (1.7,0) .. (2.2,0) -- (3.6,0); \draw[ln,ac,line width=2pt] (0,.5) -- (1.3,.5) .. controls (1.7,.5) and (1.7,1) .. (2.2,1) -- (3.6,1);
+\node[right] at (3.6,1) {$V_1$}; \node[right] at (3.6,0) {$V_2$}; \node at (1.8,-.75) {$B$, split by $s$};
+\end{scope}
+\end{tikzpicture}}{\lab{Choice decides membership.} A section $s$ sends each point of $B$ to copy 1 ($V_1$) or to copy 2 ($V_2$). A point outside $A$ has a copy in each part; a point of $A$ has only one.}}
+
+\newcommand{\figVIItwentySupport}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.2em]
+a \arrow[rr, bend left=20, "!_a"] \arrow[r, two heads, "e_a"'] \& \mathrm{sup}(a) \arrow[r, tail] \& 1
+\end{tikzcd}}}
+
+\newcommand{\figVIItwentyInverse}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,.6) ellipse (.95 and 1.5); \draw[blob] (4.6,.6) ellipse (.95 and 1.5);
+\node[above] at (0,2.1) {$a$}; \node[above] at (4.6,2.1) {$b$};
+\node[pt] (x) at (0,1.6) {}; \node[pt] (y) at (0,.95) {}; \node[pt] (z) at (0,0) {}; \node[pt] (p) at (4.6,1.3) {}; \node[pt] (q) at (4.6,.45) {}; \node[circle,draw=black,fill=white,line width=.7pt,inner sep=1.7pt] (r) at (4.6,-.4) {};
+\draw[act,shorten <=3pt,shorten >=3pt] (x) to[bend right=5] (p); \draw[act,shorten <=3pt,shorten >=3pt] (y) -- (p); \draw[act,shorten <=3pt,shorten >=3pt] (z) to[bend left=7] (q);
+\draw[go,shorten <=3pt,shorten >=3pt] (p) to[bend right=22] (x); \draw[go,shorten <=3pt,shorten >=3pt] (q) to[bend left=9] (z); \draw[go,dashed,shorten <=3pt,shorten >=3pt] (r) to[bend left=14] (z);
+\node[bl] at (2.3,.75) {$f$}; \node[ac] at (2.3,2.3) {$g$}; \node[right] at (5.65,-.4) {not in the image of $f$};
+\end{tikzpicture}}{\lab{The principle AC in $\mathbf{Set}$.} The function $g$ (red) goes back: from each value of $f$ to one of its preimages. The open point has no preimage, so $g$ sends it anywhere (dashed). For this, $a$ must not be empty.}}
+
+\newcommand{\figVIItwentyCoequaliser}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4em,row sep=2.6em]
+a \arrow[r, shift left=.7ex, "i_1 \circ m"] \arrow[r, shift right=.7ex, "i_2 \circ m"'] \& d + d \arrow[r, two heads, "q"] \arrow[dr, "{[1_d,\,1_d]}"'] \& B \arrow[d, dashed, "n"] \\ \& \& d
+\end{tikzcd}}}
+
+\newcommand{\figVIItwentyMap}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,st/.style={draw=gr!60,fill=bg,line width=.6pt,rounded corners=4pt,inner sep=5pt,minimum width=2.2cm,minimum height=.68cm}]
+\node[st] (ac) at (3.8,3.2) {AC}; \node[st] (es) at (1.9,1.6) {ES}; \node[st] (ne) at (5.7,1.6) {NE}; \node[st] (bo) at (0,0) {Boolean}; \node[st] (ss) at (3.8,0) {SS}; \node[st] (bi) at (7.6,0) {bivalent};
+\tikzset{im/.style={go,line width=1pt,shorten <=2pt,shorten >=2pt}}
+\draw[im] (ac) -- (es); \draw[im] (ac) -- (ne); \draw[im] (es) -- (bo); \draw[im] (es) -- (ss); \draw[im] (ne) -- (ss); \draw[im] (ne) -- (bi);
+\draw[gr,decorate,decoration={brace,mirror,amplitude=5pt},line width=.6pt] (-1,-.5) -- (4.8,-.5); \node[font=\small] at (1.9,-.98) {together: weakly extensional (20.7)};
+\draw[gr,decorate,decoration={brace,mirror,amplitude=5pt},line width=.6pt] (-1,-1.35) -- (8.6,-1.35); \node[font=\small] at (3.8,-1.83) {together: well-pointed (20.5)};
+\node[font=\small,text=gr,left] at (.75,.95) {Diaconescu}; 
+\end{tikzpicture}}{\lab{How the principles hang together.} Arrows are implications. ES and NE together give back AC, and SS and bivalence together give back NE.}}
+
+\newcommand{\figVIItwentyTable}{\drawing{\begin{tikzpicture}[x=1.55cm,y=.62cm,no/.style={circle,draw=gr!70,fill=white,line width=.6pt,inner sep=1.7pt}]
+\foreach \x/\t in {1/ES,2/SS,3/NE,4/AC,5/Boolean,6/bivalent} \node[anchor=base] at (\x,.85) {\t};
+\draw[thinline] (-1.1,.5) -- (6.6,.5);
+\foreach \y/\t in {0/$\mathbf{Set}$,-1/{$\mathbf{Bn}(I)$, $I$ with two points},-2/$M_2$,-3/$\mathbb{Z}_2$-$\mathbf{Set}$,-4/$\mathbf{Set}^{\to}$} \node[left] at (.6,\y) {\t};
+\foreach \y in {0,...,-4} \foreach \x in {1,...,6} \node[no] at (\x,\y) {};
+\foreach \x/\y in {1/0,2/0,3/0,4/0,5/0,6/0, 1/-1,2/-1,5/-1, 2/-2,3/-2,6/-2, 5/-3,6/-3, 2/-4} \node[hot] at (\x,\y) {};
+\end{tikzpicture}}{\lab{Five toposes, six properties.} A full point means that the property holds. AC is full exactly where ES and NE are, and wherever ES is full, Boolean is full too.}}

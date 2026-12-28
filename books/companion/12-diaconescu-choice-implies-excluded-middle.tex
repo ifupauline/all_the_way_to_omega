@@ -1,0 +1,83 @@
+\sectionpage{12}{Diaconescu: choice implies excluded middle}{}
+
+\head{The paper}
+
+Radu Diaconescu, ``Axiom of choice and complementation'',
+\emph{Proceedings of the American Mathematical Society} 51 (1975),
+176--178. It is free to read on the journal's site (DOI
+10.1090/S0002-9939-1975-0373893-X).
+
+\head{Why this one}
+
+It has three pages, and you have already proved its theorem:
+\xref{it-VII-20.10}{Book VII, Theorem 20.10}. So all your attention can
+go to \emph{how a paper is written}. Its message is that set theory with
+intuitionistic logic and with the axiom of choice is classical after
+all: every subobject gets a complement. (This Diaconescu is also the one
+of flat functors, \xref{it-VIII-17.7}{Book VIII, Theorem 17.7}. That is
+another paper.)
+
+\head{Know first}
+
+\xref{sec-VII-10}{Book VII, sections 10}, \xref{sec-VII-11}{11} and
+\xref{sec-VII-20}{20}. For the version without toposes,
+\xref{ex-VI-12.15}{Book VI, exercise 12.15}.
+
+\head{Dictionary}
+
+Papers of the 1970s call an elementary topos simply a \emph{topos}, and
+many of them write composition in the other order; look at one composite
+before you trust your reading. ``Complemented'' means
+\(A ∪ A^{\prime} = X\) and \(A ∩ A^{\prime} = 0\) for some
+\(A^{\prime}\). ``Epimorphisms split'' is our ES.
+
+\head{Reading plan}
+
+\begin{enumerate}
+\tightlist
+\item
+  Before you open the paper, write down the proof of
+  \xref{it-VII-20.10}{Book VII, Theorem 20.10} in your own words, in ten
+  lines.
+\item
+  Read the paper once and mark each object that it constructs. For each
+  mark, look for a corresponding step of the walkthrough in
+  \xref{sec-VII-20}{Book VII, section 20}; the order or the construction
+  may differ. The steps are: gluing two copies of \(X\) along \(A\),
+  choosing a section, pulling back. The drawing below shows them for
+  sets.
+\item
+  Find the places where the paper is silent. Is the fact missing because
+  it is easy, or because it was known to its readers in 1975? Fill one
+  gap completely.
+\item
+  Compare the details. Our walkthrough has eight steps with reasons.
+  Which of these reasons does the paper leave out?
+\end{enumerate}
+
+\figCtwelveGlue
+
+\head{What came of it}
+
+N. Goodman and J. Myhill published a short version for constructive set
+theory, ``Choice implies excluded middle'' (1978); it is the argument
+with two sets \(\{0, 1\}\) that you know from Book VI. Proof assistants
+use it to derive excluded middle from an axiom of choice
+(\xref{sec-VI-12}{Book VI, section 12}).
+
+\clearpage
+
+\exerciseheadplain{Exercises}
+
+\exercise{12.1}{}{}{Let \(P\) be a proposition, and let \(A =\)
+\{\(x ∈ \{0, 1\}\;{:}\;x = 0\) or \(P\)\} and \(B =\)
+\{\(x ∈ \{0, 1\}\;{:}\;x = 1\) or \(P\)\}. Show, without excluded
+middle, that \(A = B\) if and only if \(P\).}
+\exercise{12.2}{}{}{In \(\mathbf{Set}^{→}\) let \(A ↣ 1\) be the subobject \((∅ → \{∗\})\)
+of \(1 = (\{∗\} → \{∗\})\). Glue two copies of 1 along \(A\). Describe
+the result \(B\) and the arrow \(q\;{:}\;1 + 1 → B\), and show directly
+that \(q\) has no section.}
+\exercise{12.3}{}{}{Where does the argument of \xref{ex-C-12.2}{exercise 12.2} break down if
+you replace \(A\) by 0 or by 1?}
+\exercise{12.4}{}{}{Give a topos in which every subobject has a complement and some epic has
+no section. So the converse of the theorem fails.}

@@ -1,0 +1,27 @@
+% Section 0.2
+\newcommand{\figOtwoDistributive}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[ac!18] (0,0) rectangle (3.2,1.4); \fill[bl!12] (3.2,0) rectangle (5.2,1.4);
+\draw[line width=.7pt] (0,0) rectangle (5.2,1.4) (3.2,0) -- (3.2,1.4);
+\node at (1.6,.7) {$ab$}; \node at (4.2,.7) {$ac$}; \node[left] at (-.05,.7) {$a$};
+\node[above] at (1.6,1.4) {$b$}; \node[above] at (4.2,1.4) {$c$};
+\draw[thinline,<->] (0,-.25) -- (5.2,-.25); \node[below] at (2.6,-.27) {$b + c$};
+\end{tikzpicture}}{\lab{One rectangle, or two.} The whole area is $a(b + c)$. The two parts have the areas $ab$ and $ac$. So $a(b + c) = ab + ac$.}}
+
+\newcommand{\figOtwoSquare}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[ac!18] (0,1.1) rectangle (2.1,3.2); \fill[ac!18] (2.1,0) rectangle (3.2,1.1); \fill[bl!15] (0,0) rectangle (2.1,1.1); \fill[bl!15] (2.1,1.1) rectangle (3.2,3.2);
+\draw[line width=.7pt] (0,0) rectangle (3.2,3.2) (2.1,0) -- (2.1,3.2) (0,1.1) -- (3.2,1.1);
+\node at (1.05,2.15) {$a^2$}; \node at (2.65,.55) {$b^2$}; \node at (1.05,.55) {$ab$}; \node at (2.65,2.15) {$ab$};
+\node[above] at (1.05,3.2) {$a$}; \node[above] at (2.65,3.2) {$b$}; \node[left] at (0,2.15) {$a$}; \node[left] at (0,.55) {$b$};
+\end{tikzpicture}}{\lab{A square of side $a + b$.} It has four parts, not two: the squares $a^2$ and $b^2$, and two rectangles $ab$.}}
+
+\newcommand{\figOtwoDifference}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[ac!18] (0,0) rectangle (3,1.9); \fill[bl!15] (0,1.9) rectangle (1.9,3);
+\draw[line width=.7pt] (0,0) -- (3,0) -- (3,1.9) -- (1.9,1.9) -- (1.9,3) -- (0,3) -- cycle (0,1.9) -- (1.9,1.9);
+\draw[gr,line width=.6pt,densely dashed] (1.9,3) -- (3,3) -- (3,1.9); \node[text=gr] at (2.45,2.45) {$b^2$};
+\node[below] at (1.5,0) {$a$}; \node[left] at (0,.95) {$a - b$}; \node[left] at (0,2.45) {$b$}; \node[above] at (.95,3) {$a - b$};
+\draw[go] (3.7,1.2) -- (4.7,1.2);
+\begin{scope}[shift={(6.3,0)}]
+\fill[ac!18] (0,0) rectangle (3,1.9); \fill[bl!15] (3,0) rectangle (4.1,1.9); \draw[line width=.7pt] (0,0) rectangle (4.1,1.9) (3,0) -- (3,1.9);
+\node[below] at (1.5,0) {$a$}; \node[below] at (3.55,0) {$b$}; \node[left] at (0,.95) {$a - b$};
+\end{scope}
+\end{tikzpicture}}{\lab{Cut a corner, move a strip.} Left: a square of area $a^2$ without a corner of area $b^2$. Turn the upper strip and put it on the right: the same area is now a rectangle with sides $a - b$ and $a + b$.}}

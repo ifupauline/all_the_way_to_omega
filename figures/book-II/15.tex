@@ -1,0 +1,27 @@
+% Section II.15
+\newcommand{\figIIfifteenIdea}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[draw=none,fill=ac!12] (0,2) rectangle (3.4,3); \draw[draw=none,fill=bg] (0,0) rectangle (3.4,2);
+\draw[gr,line width=.7pt,rounded corners=3pt] (0,0) rectangle (3.4,3); \foreach \y in {1,2} \draw[gr,line width=.7pt] (0,\y) -- (3.4,\y);
+\foreach \x in {.5,1.3,2.1,2.9} \foreach \y in {.5,1.5,2.5} \node[pt] at (\x,\y) {};
+\draw[blob] (7,1.5) ellipse (.95 and 1.75); \node at (7,3.55) {$H$}; \node at (1.7,3.35) {$G$};
+\node[hot,label=right:$e$] (e) at (6.8,2.5) {}; \node[pt,label=right:$f(a)$] (a) at (6.65,1.5) {}; \node[pt,label=right:$f(b)$] (b) at (6.65,.5) {};
+\draw[go,shorten >=2pt] (3.55,2.5) -- (e); \draw[act,shorten >=2pt] (3.55,1.5) -- (a); \draw[act,shorten >=2pt] (3.55,.5) -- (b);
+\foreach \y/\l in {2.5/K,1.5/Ka,.5/Kb} \node[left] at (-.05,\y) {$\l$};
+\end{tikzpicture}}{\lab{One slice, one point.} The map $f$ sends each coset of its kernel $K$ to a single point, and different cosets to different points. Here $f$ is onto, so the slices of $G$ match the points of $H$.}}
+
+\newcommand{\figIIfifteenTriangle}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4em,row sep=2.8em]
+G \arrow[r, "f"] \arrow[d, "\pi"'] \& H \\
+G/K \arrow[ur, dashed, "\varphi"', "\cong"{pos=.45}] \&
+\end{tikzcd}}{\lab{Divide by what $f$ forgets.} If $f$ is onto $H$, divide $G$ by the kernel $K$, and what remains is a copy of $H$.}}
+
+\newcommand{\figIIfifteenDiamond}{\drawing{\begin{tikzpicture}[x=1cm,y=.95cm]
+\node (a) at (0,2.4) {$HN$}; \node (h) at (-1.9,1.35) {$H$}; \node (n) at (1.7,1.05) {$N$}; \node (i) at (-.2,0) {$H\cap N$};
+\draw[ac,line width=1.4pt] (a) -- (n); \draw[ac,line width=1.4pt] (h) -- (i); \draw[gr,line width=.6pt] (a) -- (h); \draw[gr,line width=.6pt] (n) -- (i);
+\end{tikzpicture}}{\lab{Opposite sides match.} Each line goes up to a larger subgroup. The two thick sides give isomorphic quotients: $HN/N$ and $H/(H\cap N)$.}}
+
+\newcommand{\figIIfifteenLattice}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\i/\a/\b/\c/\d/\t in {0/u/{\mathbb Z}/{2\mathbb Z}/{3\mathbb Z}/{6\mathbb Z}/{subgroups of $\mathbb Z$ that contain $6\mathbb Z$},6.4/v/{\mathbb Z_6}/{\langle 2\rangle}/{\langle 3\rangle}/{\{0\}}/{subgroups of $\mathbb Z_6$}} {
+ \node (a\i) at (\s,2.2) {$\a$}; \node (b\i) at (\s-1,1.1) {$\b$}; \node (c\i) at (\s+1,1.1) {$\c$}; \node (d\i) at (\s,0) {$\d$};
+ \foreach \p/\q in {a/b,a/c,b/d,c/d} \draw[gr,line width=.7pt] (\p\i) -- (\q\i); \node[font=\small,anchor=base] at (\s,-.75) {\t};}
+\draw[<->,ac,line width=.8pt] (2.2,1.1) -- node[above,text=black,font=\small] {$H\leftrightarrow H/6\mathbb Z$} (4.4,1.1);
+\end{tikzpicture}}{\lab{The same picture twice.} The subgroups between $N$ and $G$ look exactly like the subgroups of $G/N$. Here $G = \mathbb Z$ and $N = 6\mathbb Z$, so $G/N$ is $\mathbb Z_6$. A line means “contained in”.}}

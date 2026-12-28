@@ -1,0 +1,406 @@
+\gdef\seclabel{Core}\sectionpage{18}{Soundness, Kripke models and completeness}{after Goldblatt, §11.5--11.7\par\lab{You need} \xref{sec-VII-15}{Sections 15} and \xref{sec-VII-16}{16}
+(\(\mathbf{Set}^{P}\), its truth arrows, the validity theorem) and
+\xref{sec-VII-17}{17} (models in a topos);
+\xref{sec-VI-10}{Book VI, section 10} (Kripke models)}
+
+\head{The question}
+
+Which first-order formulas hold in \emph{every} model in \emph{every}
+topos? For sentences built from letters, the answer was IL
+(\xref{sec-VII-16}{section 16}). Now there are individuals and
+quantifiers.
+
+\head{The idea}
+
+Toposes are exactly as strong as intuitionistic first-order logic.
+Everything provable without excluded middle holds in every model in
+every topos (\xref{it-VII-18.2}{Theorem 18.2}), and nothing more holds
+in all of them (\xref{it-VII-18.5}{Theorem 18.5}). The toposes
+\(\mathbf{Set}^{P}\) already suffice for completeness, and their models
+are the Kripke models (\xref{it-VII-18.4}{Theorem 18.4}).
+
+Kripke models make the logic concrete. As knowledge grows, new
+individuals may appear (the transition maps need not be onto) and
+individuals that were distinct may be recognised as equal (the maps need
+not be one-to-one).
+
+This is why ``for all'' must look at every later stage and every
+individual there, while ``there exists'' needs a witness \emph{now}: a
+witness found now persists, but an individual that appears later cannot
+be named now.
+
+\figVIIeighteenGrow
+
+\head{Every topos is sound}
+
+We keep the language \(ℒ\) and the models in a topos of
+\xref{sec-VII-17}{section 17}.
+
+\nexttarget{it-\bookid-18.1}\statement{Definition 18.1}{Validity}{Goldblatt, §11.5}{A formula \(φ\) of \(ℒ\) is \emph{valid} in a topos \(ℰ\), written
+\(ℰ ⊨ φ\), if every model of \(ℒ\) in \(ℰ\) satisfies \(φ\).}
+
+\nexttarget{it-\bookid-18.2}\statement{Theorem 18.2}{Soundness}{Goldblatt, §11.5}{If \(⊢_{\mathrm{IL}} φ\), then \(ℰ ⊨ φ\) for every topos \(ℰ\).}
+
+Goldblatt checks the main cases and leaves the rest to the reader; we do
+not give all of them. Here is the shape of the argument.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{The propositional axioms.} For a fixed model and \(m\)
+  appropriate to the formulas involved, \(⟦{−}⟧_{m}\) sends \(∧\),
+  \(∨\), \(⊃\), \(∼\) to the Heyting operations on the arrows from
+  \(a^{m}\) to \(Ω\) (\xref{it-VII-13.4}{Theorem 13.4} (c)), so every
+  instance of the axioms I--XI gets the value
+  \({\operatorname{true}} ∘ {!}_{}\), because those axioms are valid in
+  every Heyting algebra (\xref{it-VII-13.2}{Theorem 13.2}).
+\item
+  \emph{Detachment.} Detachment preserves satisfaction
+  (\xref{it-VII-18.7}{Theorem 18.7}).
+\item
+  \emph{Identity and quantifiers.} The identity axiom \(t ≈ t\) is
+  \xref{ex-VII-18.6}{exercise 18.6}, and the quantifier axioms and rules
+  are checked with the definitions of \(∀_{a}\) and \(∃_{a}\) and the
+  adjointness of exponentials.
+\end{itemize}
+
+\head{Kripke models for \(ℒ\)}
+
+\nexttarget{it-\bookid-18.3}\statement{Definition 18.3}{Kripke models for \(ℒ\)}{Goldblatt, §11.6}{Let \(P\) be a poset. A \emph{Kripke model} \(𝔄\) on \(P\) consists of
+
+\begin{itemize}
+\tightlist
+\item
+  for each stage \(p\), a classical model
+  \(𝔄_{p} = (A_{p}, R_{p}, c_{p})\) of \(ℒ\);
+\item
+  for each \(p ≤ q\), a \emph{transition map}
+  \(A_{pq}\;{:}\;A_{p} → A_{q}\), with \(A_{pp}\) the identity and
+  \(A_{qr} ∘ A_{pq} = A_{\operatorname{pr}}\), which sends \(c_{p}\) to
+  \(c_{q}\) and maps \(R_{p}\) into \(R_{q}\): if \((x, y) ∈ R_{p}\)
+  then \((A_{pq}(x), A_{pq}(y)) ∈ R_{q}\).
+\end{itemize}}
+
+For \(x ∈ A_{p}\) and \(q ≥ p\) write \(x|q = A_{pq}(x)\), read ``\(x\)
+at stage \(q\)'' (for presheaves this is the usual notation for
+restriction); for a valuation \(x = (x_{1}, x_{2}, \ldots)\) in
+\(A_{p}\) write \(x|q\) for \((x_{1}|q, x_{2}|q, \ldots)\).
+
+\head{Truth at a stage}
+
+Truth at a stage, \(𝔄 ⊨_{p} φ[x]\) for a valuation \(x\) in \(A_{p}\),
+is defined by induction:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  atomic formulas are evaluated classically in \(𝔄_{p}\), with \(≈\)
+  read as equality in \(A_{p}\);
+\item
+  \(∧\) and \(∨\) are evaluated at \(p\);
+\item
+  \(𝔄 ⊨_{p} {∼}φ[x]\) if and only if \(𝔄 ⊨_{q} φ[x|q]\) for no
+  \(q ≥ p\);
+\item
+  \(𝔄 ⊨_{p} (φ ⊃ ψ)[x]\) if and only if, for every \(q ≥ p\),
+  \(𝔄 ⊨_{q} φ[x|q]\) implies \(𝔄 ⊨_{q} ψ[x|q]\);
+\item
+  \(𝔄 ⊨_{p} ∃v_{i}\,φ[x]\) if and only if \(𝔄 ⊨_{p} φ[x(i/a)]\) for some
+  \(a ∈ A_{p}\);
+\item
+  \(𝔄 ⊨_{p} ∀v_{i}\,φ[x]\) if and only if \(𝔄 ⊨_{q} φ[x|q(i/a)]\) for
+  every \(q ≥ p\) and every \(a ∈ A_{q}\).
+\end{itemize}
+
+Here \(x(i/a)\) is \(x\) with its \(i\)-th value changed to \(a\).
+Finally \(𝔄 ⊨ φ\) if \(𝔄 ⊨_{p} φ[x]\) for every stage \(p\) and every
+valuation \(x\) in \(A_{p}\).
+
+Truth \emph{persists}: if \(𝔄 ⊨_{p} φ[x]\) and \(p ≤ q\), then
+\(𝔄 ⊨_{q} φ[x|q]\). This is proved by induction on \(φ\) as in
+\xref{it-VI-10.3}{Book VI, Lemma 10.3}; for atomic formulas it holds
+because transition maps preserve equality, \(R\) and \(c\), and the case
+\(∃\) is \xref{ex-VII-18.9}{exercise 18.9}.
+
+These are not quite the Kripke models of
+\xref{it-VI-10.5}{Book VI, Definition 10.5}. There the domains grow by
+inclusion and \(=\) is an ordinary relation symbol. Here the transition
+maps are arbitrary, so two individuals that are different at \(p\) may
+become equal at a later stage, and \(≈\) is real equality at each stage.
+
+\head{Example: individuals that merge}
+
+(Goldblatt, §11.7.) Take the chain \(P = \{0 < 1\}\),
+\(A_{0} = \{b, c\}\) and \(A_{1} = \{c\}\), with \(c_{0} = c_{1} = c\),
+\(R_{0}\) and \(R_{1}\) empty, and the only possible transition map,
+\(b\), \(c ↦ c\).
+
+\figVIIeighteenMerge
+
+Let \(σ\) be the sentence \(∀v_{1}\,(v_{1} ≈ c)\). At stage 1 it is
+true: the only individual is \(c\), and there are no later stages. At
+stage 0 it is false: \(b ∈ A_{0}\) and \(b ≠ c\) in \(A_{0}\).
+
+So \({∼}σ\) is false at 0 as well, since \(σ\) becomes true at
+\(1 ≥ 0\). Hence \(σ ∨ {∼}σ\) fails at stage 0, although \(σ\) is a
+sentence. In words: at stage 0, \(b\) and \(c\) are not yet known to be
+equal, but they will be.
+
+\Needspace{15\baselineskip}
+
+\head{Kripke models are models in \(\mathbf{Set}^{P}\)}
+
+\nexttarget{it-\bookid-18.4}\statement{Theorem 18.4}{Kripke models as topos models}{Goldblatt, Theorems 11.7.1 and 11.7.2}{Let \(𝔄\) be a Kripke model on \(P\). Let \(A\) be the object of
+\(\mathbf{Set}^{P}\) with \(A_{p}\) as its sets and \(A_{pq}\) as its
+transition maps, let \(r\;{:}\;A × A → Ω\) have components
+
+\display{r_p(x, y) = \{\, q \ge p \;:\; (x|q, y|q) \in R_q \,\}}
+
+and let \(c\;{:}\;1 → A\) pick \(c_{p}\) at each stage. Then \(𝔄\)*
+\(= (A, r, c)\) is a model of \(ℒ\) in \(\mathbf{Set}^{P}\) and, for
+every formula \(φ\), every \(m\) appropriate to \(φ\), every stage \(p\)
+and all \(x_{1}\), \(\ldots\), \(x_{m} ∈ A_{p}\), the component at \(p\)
+of \(⟦φ⟧_{m}\) sends \((x_{1}, \ldots, x_{m})\) to
+\(\{q ≥ p\;{:}\;𝔄 ⊨_{q} φ[x_{1}|q, \ldots, x_{m}|q]\}\). Hence \(𝔄 ⊨ φ\)
+if and only if \(𝔄\)* \(⊨ φ\). Every model of \(ℒ\) in
+\(\mathbf{Set}^{P}\) is \(𝔄\)* for exactly one Kripke model \(𝔄\) on
+\(P\).}
+
+\head{Proof of Theorem 18.4}
+
+\begin{steps}
+\step{A Kripke model gives a topos model.}{}{That \(𝔄\)* is a model is \xref{ex-VII-18.10}{exercise 18.10}. The
+diagram shows what must be checked for \(r\): transporting \(x\) and
+\(y\) to a later stage must cut the truth value down to the stages that
+are left.
+
+\figVIIeighteenNatural}
+\step{The formula for \(⟦φ⟧_{m}\).}{}{The formula for \(⟦φ⟧_{m}\) is proved by induction on \(φ\), using
+\xref{it-VII-16.1}{Theorem 16.1} for the connectives and a computation
+of \(∀_{A}\) and \(∃_{A}\) in \(\mathbf{Set}^{P}\) for the quantifiers;
+Goldblatt leaves parts of it as exercises, and we omit it.}
+\step{The two notions of truth agree.}{}{Since \(q ∈ [q)\) for every \(q\), it gives:
+\(⟦φ⟧_{m} = {\operatorname{true}} ∘ {!}_{}\) if and only if
+\(𝔄 ⊨_{p} φ[x]\) for every \(p\) and every \(x\), that is \(𝔄 ⊨ φ\).}
+\step{Every topos model comes from a Kripke model.}{}{For the last statement, let \((A, r, c)\) be a model in
+\(\mathbf{Set}^{P}\) and put
+\(R_{p} = \{(x, y)\;{:}\;r_{p}(x, y) = [p)\}\), and let \(c_{p}\) be the
+element of \(A_{p}\) picked by \(c\).
+
+Naturality of \(r\) gives \(r_{q}(x|q, y|q) = r_{p}(x, y) ∩ [q)\), and
+since \(r_{p}(x, y)\) is hereditary, this equals \([q)\) exactly when
+\(q ∈ r_{p}(x, y)\) (\xref{it-VII-15.3}{Proposition 15.3} (c)). So
+\(r_{p}(x, y) = \{q ≥ p\;{:}\;(x|q, y|q) ∈ R_{q}\}\), and
+\((A, r, c) = 𝔄\)* for the Kripke model with these \(R_{p}\) and
+\(c_{p}\); the transitions preserve \(R\) and \(c\) by the same
+naturality.}
+\step{Only one.}{}{The Kripke model is unique, since \(R_{p}\) and \(c_{p}\) are read off
+from \(r\) and \(c\). ∎}
+\end{steps}
+
+\emph{Back to the example.} By \xref{it-VII-18.4}{Theorem 18.4} this is
+also a model in \(\mathbf{Set}^{→}\), and it gives \(σ\) the truth value
+\(\{1\}\) at stage 0, the middle value \(\tfrac12\) of
+\xref{sec-VII-14}{section 14}. So \(\mathbf{Set}^{→}\) does not validate
+\(σ ∨ {∼}σ\). This agrees with \xref{sec-VII-13}{section 13}:
+\(\operatorname{Sub}(1)\) of \(\mathbf{Set}^{→}\) is a three-element
+chain, which is not a Boolean algebra, and sentences can take its middle
+value.
+
+\head{Completeness}
+
+\nexttarget{it-\bookid-18.5}\statement{Theorem 18.5}{Completeness}{Goldblatt, §11.7}{For every formula \(φ\) of \(ℒ\) the following are equivalent:
+
+\nopagebreak
+
+(i) \(⊢_{\mathrm{IL}} φ\);
+
+(ii) \(φ\) is valid in every topos;
+
+(iii) \(φ\) is valid in every topos \(\mathbf{Set}^{P}\) with \(P\) a
+poset;
+
+(iv) \(𝔄 ⊨ φ\) for every Kripke model \(𝔄\) of \(ℒ\).}
+
+\figVIIeighteenCircle
+
+(i) implies (ii) by \xref{it-VII-18.2}{Theorem 18.2}, (ii) implies (iii)
+trivially, and (iii) is equivalent to (iv) by
+\xref{it-VII-18.4}{Theorem 18.4}.
+
+That (iv) implies (i) is the completeness theorem for Kripke models,
+proved with a canonical Kripke model built from sets of formulas
+(Thomason; Fitting), in the spirit of
+\xref{it-VI-10.12}{Book VI, Lemma 10.12}; we do not prove it.
+
+\head{Excluded middle and Boolean toposes}
+
+\nexttarget{it-\bookid-18.6}\statement{Theorem 18.6}{Excluded middle for formulas forces Booleanness}{Goldblatt, Theorem 11.7.3}{If \(ℰ ⊨ φ ∨ {∼}φ\) for every formula \(φ\) of \(ℒ\), open formulas
+included, then \(ℰ\) is Boolean.}
+
+\head{Proof, step by step: excluded middle for formulas forces Booleanness (Theorem 18.6)}
+
+\begin{steps}
+\step{A model on \(Ω\).}{\xref{it-VII-17.5}{Definition 17.5} only asks for a carrier with an
+element, an arrow \(r\) and an element interpreting \(c\).}{Let \(𝔄 =\) (\(Ω\), \(r\), true), with \(r\;{:}\;Ω × Ω → Ω\) arbitrary
+(say \({\operatorname{true}} ∘ {!}_{}\)). It is a model: \(Ω\) is
+non-empty, since true : \(1 → Ω\) is an element.}
+\step{The formula.}{The clauses of \xref{it-VII-17.5}{Definition 17.5} for \(v_{1}\), for
+\(c\) and for \(≈\).}{Let \(φ = (v_{1} ≈ c)\), with \(m = 1\). Then
+\(⟦φ⟧_{1} = δ_{Ω} ∘ ⟨1_{Ω}, {\operatorname{true}} ∘ {!}_{Ω}⟩ = δ_{Ω} ∘ ⟨1_{Ω}, \operatorname{true}_{Ω}⟩\).}
+\step{It classifies an equaliser.}{\xref{ex-VII-17.11}{Exercise 17.11}.}{\(δ_{Ω} ∘ ⟨1_{Ω}, \operatorname{true}_{Ω}⟩\) is the character of the
+equaliser of \(1_{Ω}\) and \(\operatorname{true}_{Ω}\).}
+\step{That equaliser is true : \(1 ↣ Ω\), so \(⟦φ⟧_{1} = 1_{Ω}\).}{The pullback of true along \(1_{Ω}\) is true itself.}{An arrow \(x\;{:}\;d → Ω\) equalises \(1_{Ω}\) and
+\(\operatorname{true}_{Ω}\) exactly when
+\(x = {\operatorname{true}} ∘ {!}_{Ω} ∘ x = {\operatorname{true}} ∘ {!}_{d}\),
+that is, when \(x\) factors through true, and then uniquely:
+
+\figVIIeighteenEqual
+
+The character of true : \(1 ↣ Ω\) is \(1_{Ω}\).}
+\step{Use the hypothesis.}{\xref{it-VII-17.5}{Definition 17.5} and step 4.}{\(⟦φ ∨ {∼}φ⟧_{1} = {∨} ∘ ⟨1_{Ω}, ¬ ∘ 1_{Ω}⟩ = {∨} ∘ ⟨1_{Ω}, ¬⟩\), and
+\(𝔄 ⊨ φ ∨ {∼}φ\) says that this arrow is \(\operatorname{true}_{Ω}\).}
+\step{Read it in \(\operatorname{Sub}(Ω)\).}{The definitions of \(−\) and \(∪\) through characters
+(\xref{sec-VII-10}{section 10}), then the list of equivalent conditions
+for Booleanness.}{The subobjects \(⊤\) (true : \(1 ↣ Ω\)) and \({−}⊤\) have characters
+\(1_{Ω}\) and \(¬\), so \(⊤ ∪ {−}⊤\) has character
+\({∨} ∘ ⟨1_{Ω}, ¬⟩ = \operatorname{true}_{Ω}\), that is
+\(⊤ ∪ {−}⊤ ≃ 1_{Ω}\). Also \(⊤ ∩ {−}⊤ ≃ 0\)
+(\xref{it-VII-10.10}{Theorem 10.10} (c)). So \(⊤\) has a complement in
+\(\operatorname{Sub}(Ω)\), and \(ℰ\) is Boolean
+(\xref{it-VII-11.4}{Theorem 11.4}). ∎}
+\end{steps}
+
+\xref{it-VII-18.6}{Theorem 18.6} explains the role of open formulas. A
+sentence has a single truth value \(1 → Ω\), so it only tests the
+Heyting algebra \(\operatorname{Sub}(1)\), as in
+\xref{sec-VII-13}{section 13}. An open formula with one free variable
+over the carrier \(Ω\) tests the arrow \({∨} ∘ ⟨1_{Ω}, ¬⟩\), that is,
+the whole of \(\operatorname{Sub}(Ω)\), and \(\operatorname{Sub}(Ω)\)
+decides Booleanness (\xref{sec-VII-11}{section 11}). ``Open formulas
+included'' matters: \(M_{2}\) satisfies \(φ ∨ {∼}φ\) for every
+\emph{sentence} \(φ\) in every model, but it is not Boolean
+(\xref{ex-VII-18.13}{exercise 18.13}).
+
+\figVIIeighteenOpen
+
+\head{Detachment preserves satisfaction}
+
+\nexttarget{it-\bookid-18.7}\statement{Theorem 18.7}{Detachment preserves satisfaction}{}{(Goldblatt, Theorem 11.5.1.) Let \(𝔄\) be a model in a topos \(ℰ\). If
+\(𝔄 ⊨ φ\) and \(𝔄 ⊨ φ ⊃ ψ\), then \(𝔄 ⊨ ψ\). Hence if \(ℰ ⊨ φ\) and
+\(ℰ ⊨ φ ⊃ ψ\), then \(ℰ ⊨ ψ\).}
+
+\emph{Proof.} Choose \(m\) appropriate to \(φ ⊃ ψ\); it is appropriate
+to \(φ\) and to \(ψ\) as well. Let \(f\) and \(g\) be the extensions of
+\(φ\) and \(ψ\) in \(a^{m}\) (with characters \(⟦φ⟧_{m}\) and
+\(⟦ψ⟧_{m}\)). Since satisfaction does not depend on the appropriate
+\(m\) (\xref{it-VII-17.6}{Proposition 17.6}), \(𝔄 ⊨ φ\) gives
+\(⟦φ⟧_{m} = {\operatorname{true}} ∘ {!}_{}\), so \(f\) is the greatest
+subobject of \(a^{m}\) (the identity).
+
+Next,
+\(⟦φ ⊃ ψ⟧_{m} = {⇒} ∘ ⟨⟦φ⟧_{m}, ⟦ψ⟧_{m}⟩ = {\operatorname{true}} ∘ {!}_{}\),
+and by \xref{it-VII-12.3}{Theorem 12.3} (2), this says \(f ⊆ g\). So the
+whole of \(a^{m}\) is contained in \(g\), hence \(g\) is the whole of
+\(a^{m}\) and \(⟦ψ⟧_{m} = {\operatorname{true}} ∘ {!}_{}\): \(𝔄 ⊨ ψ\).
+The second statement follows by applying the first to every model. ∎
+
+\begin{mistakes}
+\mistake{Evaluating \(∀v_{i}\,φ\) at \(p\) only over the individuals of
+\(A_{p}\).}{It ranges over all later stages \(q ≥ p\) and all individuals of
+\(A_{q}\) (\xref{ex-VII-18.12}{exercise 18.12}).}
+\mistake{Assuming that individuals distinct at \(p\) stay distinct.}{Transition maps need not be one-to-one, so \({∼}(v_{1} ≈ v_{2})\) can
+fail for distinct individuals, as in the Example.}
+\mistake{Confusing ``\(ℰ\) satisfies \(φ ∨ {∼}φ\) for every sentence'' with
+``\(ℰ\) is Boolean''.}{The first only says that \(\operatorname{Sub}(1)\) is a Boolean algebra
+(\xref{ex-VII-18.14}{exercise 18.14}); \(M_{2}\) is the counterexample
+(\xref{ex-VII-18.13}{exercise 18.13}). For every open formula as well,
+it is Booleanness (\xref{it-VII-18.6}{Theorem 18.6}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VII-19}{Section 19} drops the assumption that carriers have
+elements, with partial elements and \(Ω\)-sets, and moves on to
+higher-order logic. For sheaf toposes, Kripke--Joyal semantics
+(\xref{sec-VII-25}{section 25}) replaces ``a witness now'' for \(∃\) and
+\(∨\) by ``witnesses locally, on a cover''. Completeness extends to
+many-sorted and geometric logic, where classifying toposes turn theories
+into toposes (\xref{sec-VII-29}{section 29}; Book VIII: Mac Lane and
+Moerdijk, chapter X).
+
+\takeaway{Every topos is sound for intuitionistic first-order logic, the Kripke
+models on \(P\) are exactly the models in \(\mathbf{Set}^{P}\) and
+together these give completeness: a formula is valid in every topos if
+and only if it is an intuitionistic theorem. A topos that satisfies
+excluded middle for all formulas, open ones included, is Boolean.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-18.4}{18.4},
+\xref{ex-\bookid-18.5}{18.5}, \xref{ex-\bookid-18.10}{18.10},
+\xref{ex-\bookid-18.12}{18.12}, \xref{ex-\bookid-18.13}{18.13}.
+
+\exercise{18.1}{}{}{Show that on a one-point poset, truth in a Kripke model is classical
+satisfaction.}
+\exercise{18.2}{}{}{In the Example, let the valuation give \(v_{1}\) the value \(b\). Show
+that \(v_{1} ≈ c\) fails at stage 0 and holds at stage 1 (with the
+transported value), and that \({∼}(v_{1} ≈ c)\) fails at stage 0.}
+\exercise{18.3}{}{}{Deduce from \xref{ex-VII-18.2}{exercise 18.2} that the model of the
+Example does not satisfy the open formula
+\((v_{1} ≈ c) ∨ {∼}(v_{1} ≈ c)\).}
+\exercise{18.4}{}{}{On the chain \(0 < 1\), let \(A_{0} = \{c\}\) and \(A_{1} = \{c, d\}\),
+with the inclusion as transition map, \(c_{0} = c_{1} = c\) and \(R\)
+empty. Show that \({∼}∀v_{1}\,(v_{1} ≈ c) ⊃ ∃v_{1} ∼ (v_{1} ≈ c)\) fails
+at stage 0.}
+\exercise{18.5}{}{}{Derive \(∃v_{1}\,(v_{1} ≈ c)\) in the intuitionistic first-order
+calculus, and conclude that it is valid in every topos. Check it
+directly in Kripke models.}
+\exercise{18.6}{}{}{Show directly that every model in every topos satisfies \(t ≈ t\), for
+every term \(t\).}
+\exercise{18.7}{}{}{Show that a Boolean topos satisfies every instance of \(φ ∨ {∼}φ\), open
+or not.}
+\exercise{18.8}{}{}{Explain why \xref{it-VII-18.5}{Theorem 18.5} implies that a formula is
+valid in every topos if and only if it is true in every Kripke model.}
+\exercise{18.9}{◆}{}{Show that truth persists for \(∃v_{i}\,φ\), assuming that it persists
+for \(φ\).}
+\exercise{18.10}{◆}{}{Show that \(𝔄\)* in \xref{it-VII-18.4}{Theorem 18.4} is a model: \(r\)
+is a natural transformation \(A × A → Ω\) and \(c\) is a natural
+transformation \(1 → A\).}
+\exercise{18.11}{◆}{}{Show that the rule ``from \(φ ⊃ ψ\) infer \(φ ⊃ ∀v_{i}\,ψ\), if
+\(v_{i}\) is not free in \(φ\)'' preserves truth in Kripke models.}
+\exercise{18.12}{◆}{}{Suppose the Kripke clause for \(∀\) were replaced by
+``\(𝔄 ⊨_{p} φ[x(i/a)]\) for every \(a ∈ A_{p}\)''. Give a model in which
+this changes the truth value of a sentence at some stage, and show that
+truth would no longer persist.}
+\exercise{18.13}{◆}{}{Show that every model in \(M_{2}\) satisfies \(φ ∨ {∼}φ\) for every
+sentence \(φ\), but that some model in \(M_{2}\) does not satisfy it for
+some formula \(φ\).}
+\exercise{18.14}{◆}{}{Show that \(\operatorname{Sub}(1)\) of a topos \(ℰ\) is a Boolean
+algebra if and only if every model in \(ℰ\) satisfies \(φ ∨ {∼}φ\) for
+every sentence \(φ\) of \(ℒ\).}
+\exercise{18.15}{★}{}{On \(ω\), let \(A_{n} = \{0, 1, \ldots, n\}\) with inclusions as
+transition maps, \(c_{n} = 0\) and \(R_{n} = \{(k, k)\;{:}\;k < n\}\).
+Show that this is a Kripke model in which
+\(∀v_{1} ∼ {∼}(v_{1}\,R\,v_{1})\) holds at stage 0 but
+\({∼}{∼}∀v_{1}\,(v_{1}\,R\,v_{1})\) does not, and deduce that
+\(∀v_{1} ∼ {∼}(v_{1}\,R\,v_{1}) ⊃ {∼}{∼}∀v_{1}\,(v_{1}\,R\,v_{1})\) is
+not valid in \(\mathbf{Set}^{ω}\) (cf. Book VI, exercise 10.14).}
+
+\hinthead
+
+\hint{18.9}{Transport the witness along the transition map.}
+\hint{18.10}{\(r_{p}(x, y)\) must be a hereditary subset of \([p)\), and naturality
+means \(r_{q}(x|q, y|q) = r_{p}(x, y) ∩ [q)\).}
+\hint{18.11}{Use persistence of \(φ\), and that the value of \(v_{i}\) does not
+matter for \(φ\).}
+\hint{18.12}{Use the model of \xref{ex-VII-18.4}{exercise 18.4} with
+\(φ = (v_{1} ≈ c)\).}
+\hint{18.13}{\(M_{2}\) is bivalent (\xref{sec-VII-8}{section 8}). For open formulas,
+use \xref{it-VII-18.6}{Theorem 18.6}.}
+\hint{18.14}{For ``if'', take the carrier 1 and choose \(r\) so that the sentence
+\(c\,R\,c\) has any given truth value.}
+\hint{18.15}{Every individual eventually satisfies \(v_{1}\,R\,v_{1}\), but at every
+stage some individual does not yet.}

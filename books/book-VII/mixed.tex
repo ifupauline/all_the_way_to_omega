@@ -1,0 +1,348 @@
+\specialpage{mixed}{Mixed problems}
+
+These problems come in no particular order, and none of them says which
+part of the Book it uses. Part of each problem is deciding what kind of
+question it is: a question about one concrete topos (compute \(Ω\), the
+subobjects of 1, or a character), a statement about every topos (use the
+\(Ω\)-axiom, characters and the algebra of subobjects), a question about
+local truth (work on open sets and covers), or a question about functors
+between toposes (use adjointness and left exactness). If you are stuck,
+the hint names the method and the first step.
+
+\exerciseheadplain{Problems}
+
+\exercise{M1}{}{}{For each of the following toposes, give the number of truth values and
+decide whether it is bivalent, Boolean and well-pointed, and whether it
+validates \(α ∨ {∼}α\) for every sentence \(α\):
+
+(a) \(\mathbf{Bn}(\{1, 2, 3\})\);
+
+(b) \(\mathbf{Set}^{P}\), where \(P\) is the poset \(\{0, 1, 2\}\) with
+\(0 < 1\) and \(0 < 2\) only;
+
+(c) \(ℤ_{3}\)-\(\mathbf{Set}\), for the group \(ℤ_{3}\) of order 3;
+
+(d) \(ℕ\)-\(\mathbf{Set}\), for the monoid \((ℕ, + , 0)\).}
+\exercise{M2}{}{}{Let \(Ω\) be the chain \(0 < m < 1\), a complete Heyting algebra, and
+let \(A = \{x, y\}\) be the \(Ω\)-set with \([x ≈ x] = [y ≈ y] = 1\) and
+\([x ≈ y] = [y ≈ x] = m\).
+
+(a) Find all singletons of \(A\), and show that \(A\) is not complete.
+
+(b) Describe the completion \(A^{*}\) and the sheaf on \(Ω\) that it
+gives.
+
+(c) Which object of \(\mathbf{Set}^{→}\) is this?}
+\exercise{M3}{}{}{In a well-pointed topos:
+
+(a) show that an object with exactly two elements is isomorphic to
+\(1 + 1\);
+
+(b) show that an object with exactly one element is isomorphic to 1;
+
+(c) show that (a) can fail in a Boolean topos that is not well-pointed.}
+\exercise{M4}{}{}{Let \(M\) be a monoid. Show that every epic of \(M\)-\(\mathbf{Set}\)
+has a section if and only if \(M\) has only one element. (Assume the
+axiom of choice for sets.) Deduce that the converse of Diaconescu's
+theorem is false.}
+\exercise{M5}{}{}{Let \(I\) be a topological space.
+
+(a) Show that \(\mathbf{Top}(I) ⊨ π ∨ {∼}π\) if and only if every open
+set of \(I\) is closed.
+
+(b) Show that \(\mathbf{Top}(I) ⊨ {∼}π ∨ {∼}{∼}π\) if and only if the
+closure of every open set of \(I\) is open.
+
+(c) Decide both questions for the Sierpiński space, for \(ℝ\), and for
+an infinite set with the cofinite topology (open sets: \(∅\) and the
+sets with finite complement).}
+\exercise{M6}{}{}{Let \(h\;{:}\;c → d\) be an arrow of a topos, and
+\(h^{*}\;{:}\;\operatorname{Sub}(d) → \operatorname{Sub}(c)\) the
+pullback map.
+
+(a) Show that \(h\) is epic if and only if \(h^{*}\) is injective.
+
+(b) Show that if \(h\) is monic, then \(h^{*}\) is surjective.
+
+(c) Show that the converse of (b) fails, with an example in
+\(ℤ_{2}\)-\(\mathbf{Set}\).}
+\exercise{M7}{}{}{In \(\operatorname{Sh}(ℝ)\), let \(C\) be the sheaf of continuous real
+functions, with the constants 0 and 1 and multiplication.
+
+(a) For the element \(t(x) = x\) of \(C(ℝ)\), find the truth values of
+\(t ≈ 0\), of \(∃w\,(t · w ≈ 1)\) and of
+\({∼}(t ≈ 0) ⊃ ∃w\,(t · w ≈ 1)\).
+
+(b) Show that \(ℝ ⊩ ∀v\,({∼}∃w\,(v · w ≈ 1) ⊃ v ≈ 0)\).
+
+(c) The two properties ``what is not zero is invertible'' and ``what is
+not invertible is zero'' are equivalent in classical logic. What do (a)
+and (b) say about \(C\)?}
+\exercise{M8}{}{}{Let \(𝒞\) be the category with two objects \(e\) and \(v\) and, besides
+the identities, two arrows \(s\), \(t\;{:}\;e → v\). A functor
+\(G\;{:}\;𝒞 → \mathbf{Set}\) is a \emph{directed graph}: \(G(e)\) is its
+set of edges, \(G(v)\) its set of vertices, and \(G(s)\), \(G(t)\) send
+an edge to its source and its target. Let \(H\) be a subgraph of \(G\).
+
+(a) Describe \({−}H\) and \({−}{−}H\).
+
+(b) Show that \(H\) has a complement in \(\operatorname{Sub}(G)\) if and
+only if every edge of \(G\) with at least one end in \(H\) is an edge of
+\(H\). Give a graph and a subgraph \(H\) with \({−}{−}H ≠ H\).
+
+(c) Show that \(G\) is a sheaf for the topology \(¬ ∘ ¬\) if and only
+if, for every ordered pair \((x, y)\) of vertices, there is exactly one
+edge from \(x\) to \(y\).}
+\exercise{M9}{}{}{Let \(ℰ\) be a non-degenerate topos and \(π\) a sentence letter. Show
+that \(ℰ\) is bivalent if and only if \(ℰ\) is disjunctive and
+\(ℰ ⊨ π ∨ {∼}π\). Give a topos that satisfies only the first of the two
+conditions on the right, and one that satisfies only the second.}
+\exercise{M10}{}{}{Let \(P\) be the poset with four elements \(p_{1}\), \(p_{2}\),
+\(q_{1}\), \(q_{2}\) in which \(p_{i} < q_{j}\) for all \(i\), \(j\),
+and there are no other strict relations. Let \(F\) be the object of
+\(\mathbf{Set}^{P}\) with \(F(r) = \{0, 1\}\) for every \(r ∈ P\), in
+which the transition maps from \(p_{1}\) to \(q_{1}\), from \(p_{1}\) to
+\(q_{2}\) and from \(p_{2}\) to \(q_{1}\) are the identity, and the one
+from \(p_{2}\) to \(q_{2}\) exchanges 0 and 1.
+
+(a) Show that \(F → 1\) is epic and has no section.
+
+(b) Show that \(F × F ≅ F + F\).
+
+(c) Show that \(F\) is not isomorphic to \(1 + 1\), although
+\(F(r) ≅ (1 + 1)(r)\) for every \(r\).}
+\exercise{M11}{}{}{Let \(T\) be the geometric theory of local rings: commutative rings with
+\(0 ≈ 1 ⇒ ⊥\) and \(⊤ ⇒ ∃w\,(x · w ≈ 1) ∨ ∃w\,((1 − x) · w ≈ 1)\).
+
+(a) Show that the sequent \(x · x ≈ x ⇒ x ≈ 0 ∨ x ≈ 1\) holds in every
+model of \(T\) in every Grothendieck topos.
+
+(b) Let \(Y = ℝ ∖ \{0\}\) and let \(C\) be the sheaf of continuous real
+functions on \(Y\), a ring object of \(\operatorname{Sh}(Y)\). Show that
+\(C\) is a model of \(T\), and find all functions \(f ∈ C(Y)\) with
+\(f · f = f\).
+
+(c) You should have found more than two. Explain why this does not
+contradict (a).}
+\exercise{M12}{}{}{Work in ZF.
+
+(a) Find all transitive sets with at most three elements.
+
+(b) A transitive set object \(r\;{:}\;a → 𝒫(a)\) in \(\mathbf{Set}\) is
+a map such that the relation ``\(x ∈ r(y)\)'' on \(a\) is extensional
+and well-founded. How many are there on \(a = \{0, 1\}\)? On
+\(a = \{0, 1, 2\}\)?}
+\exercise{M13}{}{}{Find all Lawvere--Tierney topologies on the topos \(M_{2}\), and
+describe the sheaves for each of them.}
+\exercise{M14}{}{}{Let \(p\;{:}\;a → b\) be an arrow of a topos \(ℰ\), \(f\) a subobject of
+\(b\) and \(g\) a subobject of \(a\).
+
+(a) Show that \(f ∪ ∀_{p}(g) ⊆ ∀_{p}(p^{-1}(f) ∪ g)\).
+
+(b) Show that the two sides are equal if \(ℰ\) is Boolean.
+
+(c) Show that they can differ in \(\mathbf{Set}^{→}\). Which formula of
+first-order logic is this about?}
+\exercise{M15}{}{}{Let \(a\) be the object \(α\;{:}\;A_{0} → A_{1}\) of
+\(\mathbf{Set}^{→}\).
+
+(a) Show that the function
+\(\tilde{α}\;{:}\;A_{0} + A_{1} + \{∗\} → A_{1} + \{∗\}\) that is \(α\)
+on \(A_{0}\), the identity on \(A_{1}\) and sends \(∗\) to \(∗\), with
+the inclusion \(η\) of \(α\), is a partial arrow classifier for \(a\).
+
+(b) If \(A_{0}\) has \(k\) elements and \(A_{1}\) has \(n\) elements,
+how many partial elements does \(a\) have? List them by extent.
+
+(c) Let \(0_{a}\;{:}\;1 → \tilde{a}\) be the partial element of \(a\)
+with extent false. For which \(a\) is
+\([η, 0_{a}]\;{:}\;a + 1 → \tilde{a}\) an isomorphism?}
+\exercise{M16}{}{}{Let \(j\) be a topology on a topos \(ℰ\), and let \(H\) be the Heyting
+algebra of truth values of \(ℰ\). For \(p ∈ H\) write \(j(p) = j ∘ p\),
+and let \(H_{j} = \{p ∈ H\;{:}\;j(p) = p\}\).
+
+(a) Show that \(∇(α ∨ β) ≡ ∇(∇α ∨ ∇β)\) is valid on \((ℰ, j)\).
+
+(b) Show that if \(q ∈ H_{j}\), then \(p ⇒ q ∈ H_{j}\) for every
+\(p ∈ H\).
+
+(c) Show that \(H_{j}\), with the order of \(H\), is a Heyting algebra,
+and describe its operations.
+
+(d) Show that \(H_{j}\) is a Boolean algebra when \(j = ¬ ∘ ¬\).}
+\exercise{M17}{}{}{Let \(M\) be a monoid and \(U\;{:}\;M\)-\(\mathbf{Set} → \mathbf{Set}\)
+the functor that forgets the action.
+
+(a) Show that \(U\) is the inverse image of a point \(p\) of
+\(M\)-\(\mathbf{Set}\), and that \(p\) is surjective.
+
+(b) Deduce that a geometric sequent holds in a model \(𝔄\) in
+\(M\)-\(\mathbf{Set}\) if and only if it holds in the model \(U𝔄\) in
+\(\mathbf{Set}\).
+
+(c) For \(M = M_{2}\), find an object \(X\), seen as a model of the
+language that has only equality, in which the formula
+\(x ≈ y ∨ {∼}(x ≈ y)\) is not true, although it is true in \(UX\). Which
+part of (b) does it escape?}
+\exercise{M18}{}{}{Let \(f\;{:}\;ℱ → ℰ\) be a geometric morphism and \((N, 0, s)\) a
+natural numbers object of \(ℰ\).
+
+(a) Show that \(f^{*}(N)\), with \(f^{*}(0)\) and \(f^{*}(s)\), is a
+natural numbers object of \(ℱ\).
+
+(b) Deduce that every Grothendieck topos has a natural numbers object, a
+coproduct of \(ℕ\) copies of 1.
+
+(c) Deduce that there is no geometric morphism from \(\mathbf{Finset}\)
+to \(\mathbf{Set}\).}
+
+\hinthead
+
+\hint{M1}{Compute the subobjects of 1 in each case; for the logic, use the
+criterion on \(\operatorname{Sub}(1)\). A well-pointed topos is
+bivalent, and all its non-zero objects have elements.}
+\hint{M2}{Concrete computation: a singleton is a pair \((s(x), s(y))\) of elements
+of the chain; write down what (S1) and (S2) say and go through the nine
+pairs. For (c), a sheaf on this \(Ω\) is determined by one function.}
+\hint{M3}{Elements decide everything in a well-pointed topos: show that the arrow
+\([x, y]\;{:}\;1 + 1 → a\) is injective and surjective. First count the
+elements of \(1 + 1\).}
+\hint{M4}{Choice forces a Boolean topos, and you know when \(M\)-\(\mathbf{Set}\)
+is Boolean. Then look for a fixed point of \(M\) acting on itself.}
+\hint{M5}{Topos validity is validity in the Heyting algebra of truth values, here
+the open sets of \(I\). Write \(¬U\) and \(¬¬U\) with closure and
+interior.}
+\hint{M6}{Characters: \(h^{*}(f)\) has character \(χ_{f} ∘ h\). For the converse
+in (a), apply injectivity to the image of \(h\).}
+\hint{M7}{Forcing over open sets: use the clauses for \(∃\) (a cover), for \(∼\)
+and for \(⊃\) (all smaller open sets). For (b), a continuous function
+that is not 0 at a point is invertible near it.}
+\hint{M8}{\({−}H\) is the largest subobject disjoint from \(H\). For (c), test the
+sheaf condition on one graph: a single edge with its two ends, and the
+dense subgraph of its two ends.}
+\hint{M9}{Take a truth value \(v\) and apply validity to a valuation with
+\(V(π) = v\); then use disjunctivity.}
+\hint{M10}{An element of \(F\) chooses one point at each stage, compatibly; follow
+the choice around the four relations. For (b), split \(F × F\) into the
+diagonal and the rest.}
+\hint{M11}{For (a), \(x · (1 − x) ≈ 0\), and \(x\) or \(1 − x\) is invertible;
+prove it for ordinary rings and transfer it. For (b), use that intervals
+are connected. For (c), recall what forces a disjunction.}
+\hint{M12}{\(∈\)-minimal elements: build a transitive set by adding one element at
+a time, each a subset of what is already there. For (b), every such
+relation comes from exactly one transitive set and exactly one
+bijection.}
+\hint{M13}{A topology is an equivariant map \(j\;{:}\;Ω → Ω\) on the three left
+ideals of \(\{0, 1\}\). First use
+\(j ∘ {\operatorname{true}} = \operatorname{true}\) and equivariance to
+bound the possibilities; for the sheaves, find the dense subobjects.}
+\hint{M14}{Adjunctions: move \(∀_{p}\) to the other side. In a Boolean topos,
+\(A ⊆ B ∪ g\) if and only if \(A ∩ {−}B ⊆ g\). For (c), let a gain a new
+element at stage 1.}
+\hint{M15}{Send an element of \(D_{0}\) where the partial arrow is not yet defined,
+but will be, to the value it will have. Compare with the classifier
+\(Ω\) of \(\mathbf{Set}^{→}\), which is the case \(a = 1\).}
+\hint{M16}{Order algebra: use \(p ≤ j(p)\), \(j(j(p)) = j(p)\),
+\(j(p ∧ q) = j(p) ∧ j(q)\), and that \(j\) is monotone.}
+\hint{M17}{For (a), the right adjoint sends a set \(S\) to the set of functions
+\(M → S\) with a suitable action. For (c), use an action that merges two
+points.}
+\hint{M18}{Use the adjunction: arrows \(f^{*}(N) → a\) are arrows \(N → f_{*}(a)\).
+Translate the two recursion equations.}
+
+\head{Bridge to Book VIII}
+
+These three problems preview Mac Lane and Moerdijk's \emph{Sheaves in
+Geometry and Logic} with the tools of this Book. Their first three
+chapters turn presheaves into sheaves and replace a space by a category
+with a notion of covering; their chapters II and VII study the functors
+that a continuous map induces between sheaf toposes. Here each of these
+is carried out in a case small enough to be written down completely. All
+presheaves are contravariant, as in Book VIII.
+
+\exerciseheadplain{Problems}
+
+\exercise{B1}{}{}{(Sheafification.) Let \(I = \{1, 2\}\) with the discrete topology. A
+presheaf \(F\) on \(I\) consists of four sets \(F(I)\), \(F(\{1\})\),
+\(F(\{2\})\), \(F(∅)\) with restriction maps.
+
+(a) Show that \(F\) is a sheaf if and only if \(F(∅)\) has exactly one
+element and the map \(F(I) → F(\{1\}) × F(\{2\})\),
+\(x ↦ (x|\{1\}, x|\{2\})\), is a bijection.
+
+(b) Let \(\mathbf{a}F\) be the presheaf with
+\(\mathbf{a}F(I) = F(\{1\}) × F(\{2\})\),
+\(\mathbf{a}F(\{1\}) = F(\{1\})\), \(\mathbf{a}F(\{2\}) = F(\{2\})\) and
+\(\mathbf{a}F(∅) = \{∗\}\), with the projections as restrictions. Define
+an arrow \(η\;{:}\;F → \mathbf{a}F\), and show that every arrow from
+\(F\) to a sheaf \(G\) factors through \(η\) in exactly one way.
+
+(c) Show that \(F ↦ \mathbf{a}F\) preserves the terminal object, binary
+products and equalisers. Which geometric morphism have you found?
+
+(d) Compute \(\mathbf{a}F\) for the constant presheaf \(F\) with
+\(F(V) = \{a, b\}\) for every open \(V\). Show by examples that \(η\)
+need be neither injective nor surjective over \(I\).}
+\exercise{B2}{}{}{(Grothendieck topologies.) Let \(𝒞\) be the poset \(0 < 1\), seen as a
+category with one arrow \(u\;{:}\;0 → 1\) besides the identities. A
+\emph{crible} (or sieve) on an object \(c\) is a set \(S\) of arrows
+into \(c\) such that \(f ∈ S\) implies \(f ∘ g ∈ S\). For
+\(h\;{:}\;d → c\), let \(h^{*}(S) = \{g\;{:}\;h ∘ g ∈ S\}\), a crible on
+\(d\). A \emph{Grothendieck topology} \(J\) gives for each object \(c\)
+a set \(J(c)\) of cribles on \(c\), the \emph{covering} cribles, such
+that (i) the crible of all arrows into \(c\) is in \(J(c)\);
+
+(ii) if \(S ∈ J(c)\) and \(h\;{:}\;d → c\), then \(h^{*}(S) ∈ J(d)\);
+
+(iii) if \(S ∈ J(c)\), and \(R\) is a crible on \(c\) such that
+\(h^{*}(R)\) is covering for every \(h ∈ S\), then \(R ∈ J(c)\).
+
+(a) List the cribles on 0 and on 1.
+
+(b) Find all Grothendieck topologies on \(𝒞\).
+
+(c) A presheaf \(F\) is a \emph{sheaf} for \(J\) if, for every
+\(S ∈ J(c)\) and every family of elements
+\(x(f) ∈ F(\operatorname{dom}f)\), \(f ∈ S\), with
+\(F(g)(x(f)) = x(f ∘ g)\) whenever \(f ∘ g\) is defined, there is
+exactly one \(x ∈ F(c)\) with \(F(f)(x) = x(f)\) for every \(f ∈ S\).
+Describe the sheaves for each of the topologies in (b).
+
+(d) Which of them corresponds to the topology \(¬ ∘ ¬\)?}
+\exercise{B3}{}{}{(A continuous map gives a geometric morphism.) Let \(φ\;{:}\;X → Y\) be
+continuous. For a sheaf \(F\) on \(X\) put
+\((φ_{*}\,F)(V) = F(φ^{-1}(V))\) for \(V\) open in \(Y\). For a local
+homeomorphism \(p\;{:}\;E → Y\) let
+\(φ^{*}(E) = \{(x, e) ∈ X × E\;{:}\;φ(x) = p(e)\}\), with its projection
+\(π\) to \(X\); by \xref{ex-VII-28.9}{exercise 28.9}, \(π\) is a local
+homeomorphism.
+
+(a) Show that \(φ_{*}\,F\) is a sheaf on \(Y\).
+
+(b) Let \(G\) be the sheaf of sections of \(p\;{:}\;E → Y\) and \(F\)
+the sheaf of sections of a local homeomorphism \(q\;{:}\;A → X\).
+Construct a bijection between the continuous maps
+\(k\;{:}\;φ^{*}(E) → A\) with \(q ∘ k = π\) and the arrows of sheaves
+\(τ\;{:}\;G → φ_{*}\,F\).
+
+(c) Show that \(φ^{*}\) preserves the terminal object, binary products
+and equalisers, and conclude.
+
+(d) Describe \(φ^{*}\) and \(φ_{*}\) when \(X = \{0, 1\}\) is discrete,
+\(Y\) is the Sierpiński space with open sets \(∅\), \(\{1\}\),
+\(\{0, 1\}\), and \(φ\) is the identity on points. Which theorem of
+\xref{sec-VII-28}{section 28} does this illustrate?}
+
+\hinthead
+
+\hint{B1}{For (a), list the open covers of each of the four open sets; do not
+forget the empty cover of \(∅\). For (b), an arrow into a sheaf \(G\) is
+determined by its components at \(\{1\}\) and \(\{2\}\).}
+\hint{B2}{Decide first whether \(∅ ∈ J(0)\), then what can be in \(J(1)\). In
+(iii), take \(S = ∅\): the condition on \(R\) is then empty. For (c), a
+family on the empty crible is an empty family, and there is exactly one.}
+\hint{B3}{For (b), send \(k\) to \(s ↦ (x ↦ k(x, s(φ(x))))\). For the inverse,
+choose a section of \(p\) through \(e\), and use that two sections that
+agree at a point agree near it
+(\xref{it-IV-12.11}{Book IV, Proposition 12.11}). For (d), a sheaf on
+the Sierpiński space is a function.}

@@ -1,0 +1,68 @@
+\answerhead{sec-\bookid-19}{19}{Integral domains}
+
+\answer{19.1}{}{\(ℚ\): 0. \(ℤ_{7}\): 7. \(ℤ_{6}\): 6. \(ℤ_{2} × ℤ_{4}\): 4, the least
+\(n ≥ 1\) with \(n · (1, 1) = (0, 0)\), that is
+\(\operatorname{lcm}(2, 4)\).}
+\answer{19.2}{}{\(n · a = (n · 1)a\). Since \(a ≠ 0\) and there are no divisors of zero,
+\(n · a = 0 ⟺ n · 1 = 0\). So \(a\) and 1 have the same additive order.
+∎}
+\answer{19.3}{}{The characteristic is not 1, since \(1 · 1 = 1 ≠ 0\). If it were a
+composite number \(mn\) with \(1 < m\), \(n < mn\), then
+\((m · 1)(n · 1) = (mn) · 1 = 0\), so \(m · 1 = 0\) or \(n · 1 = 0\),
+contradicting the minimality of \(mn\). So a positive characteristic is
+a prime. ∎}
+\answer{19.4}{}{In both rings the equation is \((x − 2)(x − 3) = 0\). \(ℤ_{7}\) is an
+integral domain, so \(x = 2\) or \(x = 3\).
+
+In \(ℤ_{12}\), trying the values 0, 1, \(\ldots\), 11 gives the
+solutions 2, 3, 6 and 11: for \(x = 6\) the product is
+\(4 · 3 = 12 = 0\), and for \(x = 11\) it is \(9 · 8 = 72 = 0\). A
+product can be 0 in \(ℤ_{12}\) although neither factor is 0, because
+\(ℤ_{12}\) has divisors of zero.}
+\answer{19.5}{}{\((xy)^{p} = x^{p}y^{p}\) by commutativity, and
+\((x + y)^{p} = x^{p} + y^{p}\) by \xref{it-II-19.5}{Theorem 19.5}. If
+\(x^{p} = 0\), then \(x = 0\) (no divisors of zero), so the kernel is
+\(\{0\}\) and the map is injective (\xref{it-II-17.5}{Theorem 17.5}). An
+injective map from a finite set to itself is surjective. ∎}
+\answer{19.6}{}{For \(a ≠ 0\), \(ax = ay\) gives \(x = y\) by cancellation
+(\xref{it-II-16.5}{Theorem 16.5}), so \(x ↦ ax\) is injective, hence
+surjective on the finite domain; so \(ax = 1\) for some \(x\). ∎}
+\answer{19.7}{}{\(1^{-1} = 1\), \(2^{-1} = 6\), \(3^{-1} = 4\), \(5^{-1} = 9\),
+\(7^{-1} = 8\), \(10^{-1} = 10\), and the pairs are symmetric
+\((6^{-1} = 2, 4^{-1} = 3, 9^{-1} = 5, 8^{-1} = 7)\).}
+\answer{19.8}{}{\(x^{2} = x\) gives \(x(x − 1) = 0\), so \(x = 0\) or \(x = 1\).
+\(x^{2} = 1\) gives \((x − 1)(x + 1) = 0\), so \(x = ± 1\). In
+\(ℤ_{8}\), \(x^{2} = 1\) for \(x = 1\), 3, 5, 7.}
+\answer{19.9}{}{We have $as = br$. Then
+$(ad + bc)sd - bd(rd + sc) = asd^2 + bcsd - brd^2 - bdsc = d^2(as - br) = 0$.
+∎}
+\answer{19.10}{}{\(ℚ(i) = \{p + qi\;{:}\;p, q ∈ ℚ\}\): every quotient
+\((a + bi)/(c + di)\) with integer coefficients has this form (multiply
+above and below by \(c − di\)), and every \(p + qi\) is \((m + ni)/k\)
+for a common denominator \(k\). For a field \(F\), the field of
+quotients is \(F\) itself: \([a, b]\) corresponds to \(ab^{-1}\)
+(\xref{it-II-19.9}{Theorem 19.9}).}
+\answer{19.11}{}{Characteristic 15, the least \(n ≥ 1\) with \(n · (1, 1) = (0, 0)\). It
+is not a domain: \((1, 0)(0, 1) = (0, 0)\).}
+\answer{19.12}{}{Let \(F(x) = x^{p}\). By \xref{it-II-19.5}{Theorem 19.5}, \(F\) is
+additive, so \(F(F(a + b)) = F(F(a) + F(b)) = F(F(a)) + F(F(b))\), that
+is \((a + b)^{p^{2}} = a^{p^{2}} + b^{p^{2}}\). ∎}
+\answer{19.13}{}{It is commutative with the unity \(1 ≠ 0\) of the field, and if
+\(ab = 0\) in the subring, then \(ab = 0\) in the field, so \(a = 0\) or
+\(b = 0\) (\xref{ex-II-16.6}{exercise 16.6}). ∎}
+\answer{19.14}{}{Reflexive: \(ab = ba\). Symmetric: \(ad = bc\) gives \(cb = da\).
+Transitive: let \(ad = bc\) and $cf = de$, with \(b\), \(d\), \(f ≠ 0\).
+Multiplying the first by \(f\), $adf = bcf = bde$, so $d(af - be) = 0$.
+Concluding $af = be$ requires cancelling \(d ≠ 0\), which is where the
+absence of divisors of zero is used. ∎}
+\answer{19.15}{List what a domain forces on its additive group: one common order \(p\)
+for all non-zero elements. Then ask which group orders allow that; 6 has
+two prime factors, and \xref{ex-II-12.12}{exercise 12.12} produces an
+element for each.}{Suppose a domain \(A\) has 6 elements. By Lagrange's theorem
+(\xref{it-II-12.7}{Corollary 12.7}), \(6 · 1 = 0\), so the
+characteristic is positive, hence a prime \(p\)
+(\xref{it-II-19.4}{Theorem 19.4}), and every non-zero element has
+additive order \(p\) (\xref{it-II-19.3}{Theorem 19.3}). But the additive
+group has order 6, so by \xref{ex-II-12.12}{exercise 12.12} it has
+elements of order 2 and of order 3: two different orders. Contradiction.
+∎}

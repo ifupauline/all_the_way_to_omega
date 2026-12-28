@@ -1,0 +1,34 @@
+\specialpage{summary}{Summary sheet}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.641\hsize\raggedright\arraybackslash}X>{\hsize=1.390\hsize\raggedright\arraybackslash}X>{\hsize=0.970\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Section} & \leavevmode{\sffamily\bfseries\color{ac} Key statement} & \leavevmode{\sffamily\bfseries\color{ac} Typical move} \\\midrule
+1 -- \(ℝ^{n}\) and \(ℂ^{n}\) & \(𝐅\) is a field; \(𝐅^{n}\) is lists with coordinatewise operations & Multiply by the conjugate to divide in \(ℂ\) \\
+2 -- Vector spaces & Abelian group plus compatible scalars; \(0v = 0\) & Use the distributive law to link scalars and vectors \\
+3 -- Subspaces & Direct \(⟺ 0\) has only the trivial decomposition
+(\xref{it-III-3.6}{Theorem 3.6}) & For two subspaces, check \(U ∩ W = \{0\}\) \\
+4 -- Span, independence & Independent list \(≤\) spanning list (\xref{it-III-4.8}{Theorem 4.8}) & Linear dependence lemma \\
+5 -- Bases & Unique coordinates; in finite dimensions, bases and complements exist & Prune a spanning list or extend an independent one \\
+6 -- Dimension & \(\operatorname{dim}(U_{1} + U_{2}) = \operatorname{dim}U_{1} + \operatorname{dim}U_{2} − \operatorname{dim}(U_{1} ∩ U_{2})\)
+(\xref{it-III-6.7}{Theorem 6.7}) & A list of the right length needs only one property \\
+7 -- Linear maps & Prescribe freely on a basis (\xref{it-III-7.2}{Lemma 7.2}) & Define a map by its values on a basis \\
+8 -- Null spaces, ranges & \(\operatorname{dim}V = \operatorname{dim}\) null
+\(T + \operatorname{dim}\) range \(T\) (\xref{it-III-8.6}{Theorem 8.6}) & Compare dimensions instead of computing \\
+9 -- Isomorphisms & For finite-dimensional \(V\) and \(W\):
+\(V ≅ W ⟺ \operatorname{dim}V = \operatorname{dim}W\)
+(\xref{it-III-9.7}{Theorem 9.7}); injective \(⟺\) surjective in equal
+finite dimension & Check the null space, get surjectivity free \\
+10 -- Quotients & \(V/\)(null \(T\)) \(≅ \operatorname{range}T\)
+(\xref{it-III-10.14}{Theorem 10.14}) & Check that maps on \(V/U\) do not depend on representatives \\
+11 -- Duality & \(T^{\prime}\) runs backwards; null \(T^{\prime} =\)
+$(\operatorname{range} T)^0$ (\xref{it-III-11.13}{Theorem 11.13});
+\(V ≅ V^{\prime\prime}\) naturally for finite-dimensional \(V\) & Translate statements about \(T\) into statements about \(T^{\prime}\) \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\textbf{The common thread.} Parts I and II build the objects (vector
+spaces, subspaces) and their one invariant, dimension. Parts III and IV
+study the maps between them and find the same pattern as in Book II:
+kernel, image, quotient, and the isomorphism \(V/\)(null \(T\))
+\(≅ \operatorname{range}T\). Duality then adds something new: a
+construction that reverses arrows, and, for finite-dimensional \(V\), an
+isomorphism \(V ≅ V^{\prime\prime}\) that needs no choices. That last
+observation is the starting point of category theory.

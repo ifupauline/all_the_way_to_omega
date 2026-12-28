@@ -1,0 +1,236 @@
+\gdef\seclabel{Core}\sectionpage{7}{The vector space of linear maps}{after Axler, section 3A\par\lab{You need} \xref{sec-III-2}{Sections 2} (vector spaces) and \xref{sec-III-5}{5}
+(bases and coordinates)}
+
+\head{The question}
+
+Which maps between vector spaces respect their structure, and how can we
+describe such a map with only a few vectors?
+
+\head{The idea}
+
+Linear maps are the structure-preserving maps of linear algebra: the
+homomorphisms of vector spaces, just as group homomorphisms preserve the
+group operation (\xref{sec-II-13}{Book II, section 13}).
+
+\xref{it-III-7.2}{Lemma 7.2} is the most useful fact of this Part. To
+define a linear map, choose \emph{any} images for the vectors of a
+basis; linearity forces the rest. Conversely, two linear maps that agree
+on a basis are equal.
+
+\figIIIsevenGrid
+
+\head{Linear maps}
+
+\nexttarget{it-\bookid-7.1}\statement{Definition 7.1}{Linear map}{Axler 3.1}{A \emph{linear map} from \(V\) to \(W\) is a function \(T\;{:}\;V → W\)
+that respects addition and scalar multiplication:
+
+\nopagebreak
+
+\display{T(u + v) = Tu + Tv \qquad T(\lambda v) = \lambda\, Tv \qquad \text{for all } u, v \in V,\ \lambda \in \mathbf{F}}}
+
+We write $Tv$ for \(T(v)\). \(ℒ(V, W)\) is the set of linear maps from
+\(V\) to \(W\), and \(ℒ(V) = ℒ(V, V)\) (Axler 3.2). Examples (Axler
+3.3):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  the zero map 0, the identity \(I\),
+\item
+  differentiation \(D\) on \(𝒫(ℝ)\), integration \(p ↦ ∫_{0}^{1}p\) from
+  \(𝒫(ℝ)\) to \(ℝ\), multiplication by \(x^{2}\) on \(𝒫(ℝ)\),
+\item
+  the backward shift
+  \((x_{1}, x_{2}, x_{3}, \ldots) ↦ (x_{2}, x_{3}, \ldots)\) on
+  \(𝐅^{∞}\),
+\item
+  and every map \(𝐅^{n} → 𝐅^{m}\) whose \(m\) coordinates are linear
+  expressions \(A_{j, 1}x_{1} + \cdots + A_{j, n}x_{n}\)
+  {}\((j = 1, \ldots, m)\) in \(x_{1}\), \(\ldots\), \(x_{n}\).
+\end{itemize}
+
+\head{A linear map is fixed by a basis}
+
+\nexttarget{it-\bookid-7.2}\statement{Lemma 7.2}{Linear map lemma}{Axler 3.4}{Let \(v_{1}\), \(\ldots\), \(v_{n}\) be a basis of \(V\) and let
+\(w_{1}\), \(\ldots\), \(w_{n}\) be any vectors in \(W\). Then there is
+exactly one linear map \(T\;{:}\;V → W\) with \(Tv_{k} = w_{k}\) for
+\(k = 1\), \(\ldots\), \(n\). In words: a linear map can be prescribed
+freely on a basis, and is then fixed.}
+
+\head{Proof, step by step: the linear map lemma (Lemma 7.2)}
+
+\begin{steps}
+\step{Definition of \(T\).}{Uniqueness of the coordinates is what makes \(T\) a well-defined
+function; existence makes it defined on all of \(V\).}{Each \(v ∈ V\) is \(c_{1}v_{1} + \cdots + c_{n}v_{n}\) for exactly one
+list \((c_{1}, \ldots, c_{n})\) of scalars
+(\xref{it-III-5.2}{Theorem 5.2}). Set
+\(Tv = c_{1}w_{1} + \cdots + c_{n}w_{n}\).}
+\step{\(Tv_{k} = w_{k}\).}{\(v_{k} = 0v_{1} + \cdots + 1v_{k} + \cdots + 0v_{n}\), and by
+uniqueness this is its only expression.}{The coordinates of \(v_{k}\) are 1 in place \(k\) and 0 elsewhere.}
+\step{Linearity.}{Coordinates add and scale with the vectors, and \(T\) only rewrites
+coordinates.}{If \(u = Σa_{k}v_{k}\) and \(v = Σc_{k}v_{k}\), then
+\(u + v = Σ(a_{k} + c_{k})v_{k}\) and \(λv = Σ(λc_{k})v_{k}\). So
+\(T(u + v) = Σ(a_{k} + c_{k})w_{k} = Tu + Tv\) and
+\(T(λv) = Σλc_{k}w_{k} =\) $\lambda Tv$.}
+\step{Uniqueness.}{A linear map is determined by its values on a spanning list.}{If \(S\) is linear with \(Sv_{k} = w_{k}\) for all \(k\), then
+\(S(Σc_{k}v_{k}) = Σc_{k}Sv_{k} = Σc_{k}w_{k} = T(Σc_{k}v_{k})\), so
+\(S = T\). ∎}
+\end{steps}
+
+\head{Adding and composing linear maps}
+
+Linear maps can themselves be added and scaled, so they form a vector
+space, and they can be composed.
+
+\nexttarget{it-\bookid-7.3}\statement{Definition 7.3}{Sum and scalar multiple of linear maps}{Axler 3.5}{For \(S\), \(T ∈ ℒ(V, W)\) and \(λ ∈ 𝐅\), the maps \(S + T\) and \(λT\)
+are defined by \((S + T)(v) = Sv + Tv\) and \((λT)(v) = λ(Tv)\).}
+
+\nexttarget{it-\bookid-7.4}\statement{Proposition 7.4}{}{Axler 3.6}{With these operations, \(ℒ(V, W)\) is a vector space. Its zero is the
+zero map.}
+
+\nexttarget{it-\bookid-7.5}\statement{Definition 7.5}{Product of linear maps}{Axler 3.7}{For \(T ∈ ℒ(U, V)\) and \(S ∈ ℒ(V, W)\), the \emph{product} \(ST\) is
+the composite \(S ∘ T\;{:}\;U → W\), so \((ST)(u) = S(Tu)\). It is
+linear (\xref{it-III-7.8}{Proposition 7.8} below). Note the order:
+\(ST\) means ``first \(T\), then \(S\)''.}
+
+\figIIIsevenCompose
+
+\nexttarget{it-\bookid-7.6}\statement{Proposition 7.6}{Algebraic properties of products}{Axler 3.8}{Whenever the products make sense:
+\((T_{1}T_{2})T_{3} = T_{1}(T_{2}T_{3})\); \(TI = IT = T\), with the
+identity of the right space on each side; and
+\((S_{1} + S_{2})T = S_{1}T + S_{2}T\),
+\(S(T_{1} + T_{2}) = ST_{1} + ST_{2}\). Products need not commute:
+\(ST ≠ TS\) is possible even when both are defined (Axler 3.9; see the
+Example).}
+
+\nexttarget{it-\bookid-7.7}\statement{Proposition 7.7}{}{Axler 3.10}{Every linear map sends 0 to 0: \(T(0) = 0\). Indeed
+\(T(0) = T(0 + 0) = T(0) + T(0)\); add \({−}T(0)\) to both sides.}
+
+\head{\(ℒ(V)\) is a ring}
+
+\nexttarget{it-\bookid-7.8}\statement{Proposition 7.8}{Compositions are linear, and \(ℒ(V)\) is a ring}{}{If \(T ∈ ℒ(U, V)\) and \(S ∈ ℒ(V, W)\), then \(ST ∈ ℒ(U, W)\). With
+addition and composition, \(ℒ(V)\) is a ring with unity \(I\).}
+
+\emph{Proof.} \emph{Composites are linear.}
+\(ST(u + v) = S(Tu + Tv) = STu + STv\) and \(ST(λu) = S(λTu) = λSTu\),
+using first that \(T\) and then that \(S\) is linear.
+
+\emph{\(ℒ(V)\) is a ring.} \(ℒ(V)\) is an abelian group under addition
+by \xref{it-III-7.4}{Proposition 7.4}. Composition of functions is
+associative, and \(IT = TI = T\). Distributivity:
+\(S(T_{1} + T_{2})v = S(T_{1}v + T_{2}v) = ST_{1}v + ST_{2}v\) uses that
+\(S\) is linear, and $(S_1 + S_2)Tv = S_1Tv + S_2Tv$ is the definition
+of the sum. ∎
+
+With both operations, \(ℒ(V)\) is a ring with unity, built exactly like
+the ring of endomorphisms in
+\xref{ex-II-16.15}{Book II, exercise 16.15}: it is the subring of the
+homomorphisms of the group \(⟨V, + ⟩\) to itself that also respect
+scalars, and it carries a scalar multiplication besides.
+
+\head{Example: the order matters}
+
+On \(𝒫(ℝ)\), let \(D\) be differentiation and \(M\) multiplication by
+\(x^{2}\) (cf. Axler 3.9). Then
+\((DM)p = (x^{2}p)^{\prime} = 2xp + x^{2}p^{\prime}\), while
+\((MD)p = x^{2}p^{\prime}\). So \(DM − MD\) is multiplication by \(2x\),
+and \(DM ≠ MD\): the ring \(ℒ(𝒫(ℝ))\) is not commutative. For instance,
+\(DM(1) = 2x\) but \(MD(1) = 0\).
+
+\figIIIsevenOrder
+
+\begin{mistakes}
+\mistake{Calling \(x ↦ x + 1\) linear. It sends 0 to 1, so it is not
+(\xref{it-III-7.7}{Proposition 7.7}).}{Maps of the form ``linear plus a constant'' are called \emph{affine};
+they are linear only when the constant is 0.}
+\mistake{Assuming \(ST = TS\).}{Composition is in general not commutative, and \(ST\) means ``\(T\)
+first, then \(S\)''.}
+\mistake{Checking only additivity. Complex conjugation on \(ℂ\) is additive but
+not \(ℂ\)-linear, since
+$\operatorname{conj}(i \cdot 1) = -i \neq i \cdot \operatorname{conj}(1)$.}{Check both conditions of \xref{it-III-7.1}{Definition 7.1}, with scalars
+from the field you are working over.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{it-III-7.2}{Lemma 7.2} is a \emph{universal property}: the basis
+is a set of free generators, and linear maps out of \(V\) correspond
+exactly to functions from the basis to \(W\). So \(V\) is the \emph{free
+vector space} on its basis (\xref{sec-III-2}{section 2} met free vector
+spaces in its Looking ahead), and ``free vector space on a set'' is the
+left adjoint of the forgetful functor from vector spaces to sets
+(\xref{sec-V-4}{Book V, section 4}).
+
+That \(ℒ(V, W)\) is itself a vector space is used at once in
+\xref{sec-III-11}{section 11}, where the dual space is
+\(V^{\prime} = ℒ(V, 𝐅)\). This cannot be taken for granted: the
+homomorphisms from one group to another, multiplied pointwise, do not
+form a group in general, but the linear maps between two vector spaces
+always form a vector space.
+
+\takeaway{A linear map can be prescribed freely on a basis; linear maps form a
+vector space, and composition makes \(ℒ(V)\) a ring, which is in general
+not commutative.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-7.4}{7.4},
+\xref{ex-\bookid-7.9}{7.9}, \xref{ex-\bookid-7.10}{7.10},
+\xref{ex-\bookid-7.13}{7.13}, \xref{ex-\bookid-7.14}{7.14}.
+
+\exercise{7.1}{}{}{Which are linear \(ℝ^{2} → ℝ^{2}\)?
+
+(a) \((x, y) ↦ (x + y, x)\).
+
+(b) \((x, y) ↦ (x + 1, y)\).
+
+(c) \((x, y) ↦ (xy, 0)\).
+
+(d) \((x, y) ↦ (y, x)\).}
+\exercise{7.2}{◆}{cf. Axler, 3A}{Show that complex conjugation \(a + bi ↦ a − bi\) is \(ℝ\)-linear but
+not \(ℂ\)-linear on \(ℂ\).}
+\exercise{7.3}{}{}{Find the linear \(T\;{:}\;ℝ^{2} → ℝ^{3}\) with \(T(1, 0) = (1, 2, 3)\)
+and \(T(0, 1) = (0, 1, 1)\), and compute \(T(2, 5)\).}
+\exercise{7.4}{}{}{Find a formula for the linear \(T\;{:}\;ℝ^{2} → ℝ\) with \(T(1, 1) = 2\)
+and \(T(1, {−}1) = 0\).}
+\exercise{7.5}{}{}{Is there a linear \(T\;{:}\;ℝ^{2} → ℝ\) with \(T(1, 0) = 1\),
+\(T(0, 1) = 1\) and \(T(1, 1) = 3\)?}
+\exercise{7.6}{}{}{Compute \(D^{2}(x^{3})\) and \(D^{4}(x^{3})\), where \(D\) is
+differentiation.}
+\exercise{7.7}{}{}{Prove that \(T({−}v) = {−}Tv\) for every linear \(T\).}
+\exercise{7.8}{}{}{For \(S(x, y) = (y, x)\) and \(T(x, y) = (x, 0)\) on \(𝐅^{2}\), compute
+\(ST\) and \(TS\).}
+\exercise{7.9}{◆}{cf. Axler, 3A}{If \(v_{1}\), \(\ldots\), \(v_{m}\) is linearly dependent and \(T\) is
+linear, prove that \(Tv_{1}\), \(\ldots\), \(Tv_{m}\) is linearly
+dependent. Is the converse true?}
+\exercise{7.10}{◆}{}{Prove that every linear \(T\;{:}\;𝐅 → V\) has the form \(a ↦ av\) for a
+unique \(v ∈ V\).}
+\exercise{7.11}{}{cf. Axler, 3A}{Prove that every linear \(φ\;{:}\;𝐅^{n} → 𝐅\) has the form
+\((x_{1}, \ldots, x_{n}) ↦ c_{1}x_{1} + \cdots + c_{n}x_{n}\) for some
+scalars \(c_{1}\), \(\ldots\), \(c_{n}\).}
+\exercise{7.12}{}{}{For fixed \(v ∈ V\), show that \(T ↦ Tv\) is a linear map from
+\(ℒ(V, W)\) to \(W\).}
+\exercise{7.13}{★}{cf. Axler, 3A}{If \(U\) is a subspace of a finite-dimensional \(V\) and
+\(S ∈ ℒ(U, W)\), prove that some \(T ∈ ℒ(V, W)\) agrees with \(S\) on
+\(U\).}
+\exercise{7.14}{◆}{cf. Axler, 3A}{Show that \(T ∈ ℒ(V, W)\) is determined by its values on a spanning
+list, but that values on a spanning list cannot always be chosen freely.}
+\exercise{7.15}{★}{cf. Axler, 3A}{If \(V\) is finite-dimensional and \(T ∈ ℒ(V)\) commutes with every
+\(S ∈ ℒ(V)\), prove that \(T\) is a scalar multiple of \(I\).}
+
+\hinthead
+
+\hint{7.2}{Compare $\operatorname{conj}(i \cdot 1)$ with
+$i \cdot \operatorname{conj}(1)$.}
+\hint{7.9}{Apply \(T\) to a non-trivial relation. For the converse, think of the
+zero map.}
+\hint{7.10}{Look at \(T(1)\).}
+\hint{7.13}{Extend a basis of \(U\) to a basis of \(V\) and use the linear map
+lemma.}
+\hint{7.14}{In \(ℝ^{2}\), look at the spanning list \((1, 0)\), \((0, 1)\),
+\((1, 1)\).}
+\hint{7.15}{First show that \(Tv ∈ \operatorname{span}(v)\) for each \(v\): if \(v\)
+and $Tv$ were independent, choose \(S\) with \(Sv = v\) and
+\(S(Tv) = 0\). Then show that the scalar does not depend on \(v\).}

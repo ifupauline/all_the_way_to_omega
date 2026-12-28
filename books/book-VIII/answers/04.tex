@@ -1,0 +1,174 @@
+\answerhead{sec-\bookid-4}{4}{$\operatorname{Sh}(X)$ as a topos, and inverse images}
+
+\answer{4.1}{}{In \(\mathbf{Set}\), the arrows are a binary operation, a unary
+operation and an element, and the diagrams commute exactly when the
+group laws hold for all elements. In \(\operatorname{Sh}(X)\), 1 and
+\(A × A\) are computed pointwise, so arrows \(A × A → A\), \(A → A\) and
+\(1 → A\) are families of operations on the sets \(A(U)\), natural in
+\(U\). The diagrams commute if and only if they do at each \(U\), so
+each \(A(U)\) is an abelian group. Naturality of \(+\) says
+\((a + b)|V = a|V + b|V\). ∎}
+\answer{4.2}{}{A family \((a_{i})\) is compatible if and only if \(a_{i}\) and
+\(a_{j}\) agree on \(U_{i} ∩ U_{j}\) for all \(i\), \(j\), that is,
+\(d(a_{i}) = 0\). So ``\(e\) is an equaliser'' means that \(e\) is a
+bijection from \(A(U)\) onto the kernel of \(d\). ∎}
+\answer{4.3}{}{By \xref{it-VIII-4.3}{Proposition 4.3}, \(F + G = a(Q)\) with
+\(Q(U) = F(U) + G(U)\), a disjoint union. Let \(H(U)\) be the set of
+triples. It is a presheaf, by restricting to \(V ∩ U^{\prime}\) and
+\(U^{\prime} ∖ V\). It is a sheaf: a compatible family
+\((V_{i}, s_{i}, t_{i})\) gives \(V = ⋃V_{i}\) with
+\(V ∩ U_{i} = V_{i}\), so \(V\) and \(U ∖ V = ⋃(U_{i} ∖ V_{i})\) are
+open, and the \(s_{i}\) and \(t_{i}\) glue.
+
+Let \(Q → H\) send \(s ∈ F(U)\) to \((U, s, ∗)\) and \(t ∈ G(U)\) to
+\((∅, ∗, t)\). For \(U ≠ ∅\) this is injective, and for \(U = ∅\) all
+elements have image the unique element of \(H(∅)\), and agree on the
+empty cover. Every triple is locally in the image: use the cover
+\(\{V, U ∖ V\}\). By \xref{ex-VIII-3.15}{exercise 3.15}, \(H ≅ a(Q)\).
+
+For \(F = G = 1\), \((1 + 1)(U)\) is the set of subsets of \(U\) that
+are open and closed in \(U\). ∎}
+\answer{4.4}{}{The pullback of \(p\;{:}\;Λ(F) → X\) along \(j\) is \(p^{-1}(U) → U\).
+Its sections over \(V ⊆ U\) are the sections of \(Λ(F)\) over \(V\),
+that is, the elements of \(F(V)\) (\xref{it-VIII-3.6}{Theorem 3.6}). ∎}
+\answer{4.5}{}{The pullback of \(Λ(G) → X\) along \(\hat{x}\) is the fibre over \(x\),
+with the discrete topology. A sheaf on 1 is the set of its global
+sections, here \(G_{x}\). The preimage of \(U\) under \(\hat{x}\) is 1
+if \(x ∈ U\) and \(∅\) otherwise, and a sheaf on 1 has the value \(A\)
+at 1 and one element at \(∅\). ∎}
+\answer{4.6}{}{\(f_{*}F\) has the value \(F(f^{-1}(1)) = F(X)\). The étale space of
+\(S\) over 1 is \(S\) with the discrete topology, and its pullback is
+\(X × S → X\), whose sections are the locally constant functions
+(\xref{ex-VIII-3.4}{exercise 3.4}). For the given \(X\), a locally
+constant function is constant on each of the two intervals: 4 global
+sections. ∎}
+\answer{4.7}{}{By the pullback lemma (\xref{it-VII-1.5}{Book VII, Lemma 1.5}), the
+pullback of \(Λ(H)\) along \(g ∘ f\) is the pullback along \(f\) of the
+pullback along \(g\). By \xref{it-VIII-3.7}{Corollary 3.7}, the latter
+is \(X ×_{Y} Λ(g^{*}H)\). Taking sections gives the isomorphism, natural
+in \(H\). ∎}
+\answer{4.8}{}{``\(h = 0\)'' and ``\(h(x) > 0\) for all \(x ∈ U\)'' hold on \(U\) as
+soon as they hold on the members of a cover, so both are subsheaves
+(\xref{it-VIII-2.2}{Proposition 2.2}). By
+\xref{it-VIII-4.2}{Theorem 4.2} the truth value is the largest open set
+where the property holds. For \(h = \operatorname{max}(x, 0)\): ``\(h\)
+is in 0'' has the value \(({−}∞, 0)\), the interior of
+\(\{x\;{:}\;h(x) = 0\} = ({−}∞, 0]\). ``\(h\) is in \(C^{+}\)'' has the
+value \((0, ∞)\).}
+\answer{4.9}{In a category with zero object the axiom says ``every subobject is a
+kernel of an arrow into \(Ω\)'', so \(Ω\) must contain a copy of
+everything; then a size argument finishes.}{The constant sheaf 0 is terminal (and initial) in this category. Suppose
+true : \(0 → Ω\) were a subobject classifier, and let \(φ\;{:}\;A → Ω\)
+be the character of the subobject \(0 → A\). The pullback of true along
+\(φ\) is the kernel of \(φ\), \(U ↦ \{a ∈ A(U)\;{:}\;φ_{U}(a) = 0\}\).
+So \(φ\) has kernel 0, and \(φ_{X}\;{:}\;A(X) → Ω(X)\) is injective.
+This holds for every sheaf of abelian groups \(A\).
+
+Let \(S\) be the set \(Ω(X)\), and let \(K\) be the set of subsets of
+\(S\), an abelian group under symmetric difference
+\((A ∖ B) ∪ (B ∖ A)\), with \(∅\) as zero and each element its own
+inverse. Let \(A\) be the sheaf of locally constant functions into
+\(K\). Since \(X ≠ ∅\), the constant functions embed \(K\) into
+\(A(X)\), and hence into \(S\). But there is no injection from the set
+of subsets of \(S\) into \(S\) (\xref{it-V-8.3}{Book V, Theorem 8.3}).
+Contradiction. ∎}
+\answer{4.10}{\(f_{*}\) evaluates on large open sets, where local solutions need not
+glue.}{The stalk of \(f^{*}h\) at \(x\) is the stalk of \(h\) at \(f(x)\), up
+to the bijections of \xref{it-VIII-4.5}{Definition 4.5}. So if \(h\) is
+surjective, or injective, on all stalks, so is \(f^{*}h\). By
+\xref{it-VIII-3.9}{Theorem 3.9}, \(f^{*}\) preserves epic and monic
+arrows.
+
+\(f_{*}\) is a right adjoint, so it preserves pullbacks and hence monic
+arrows (\xref{ex-V-14.5}{Book V, exercise 14.5}). For \(X = S^{1}\),
+\(f\;{:}\;X → 1\) and the epic arrow \(h\) of
+\xref{ex-VIII-3.10}{exercise 3.10}, \(f_{*}h\) is \(h\) at
+\(U = S^{1}\), which is not surjective. ∎}
+\answer{4.11}{On all bundles, composing is left adjoint to pulling back; you only have
+to check that étale spaces are preserved.}{If \(q\;{:}\;E → X\) is étale, so is \(f ∘ q\), since a composite of
+local homeomorphisms is one: shrink a neighbourhood on which \(q\) is a
+homeomorphism until \(f\) is one on its image. So \(Σ(q) = f ∘ q\)
+defines a functor \(\mathbf{Et}(X) → \mathbf{Et}(Y)\). For
+\(p\;{:}\;D → Y\) étale, a map from \(f ∘ q\) to \(p\) over \(Y\) is a
+continuous \(g\;{:}\;E → D\) with \(p ∘ g = f ∘ q\). By the universal
+property of the pullback, these correspond to continuous maps
+\(E → X ×_{Y} D\) over \(X\). So \(Σ ⊣ f^{*}\) (this is
+\xref{it-V-18.5}{Book V, Theorem 18.5}, restricted to étale spaces). ∎}
+\answer{4.12}{A stalk is a filtered colimit, which commutes with finite limits only;
+look for infinitely many conditions whose neighbourhoods shrink.}{Let \(I_{n} = ({−}1/n, 1/n)\) for \(n ≥ 1\) and \(S_{n}\) the subsheaf
+of 1 given by \(I_{n}\) (\xref{it-VIII-2.8}{Proposition 2.8}). The
+product of the \(S_{n}\) is pointwise
+(\xref{it-VIII-2.6}{Proposition 2.6}). It has an element over \(U\) if
+and only if \(U ⊆ I_{n}\) for all \(n\), that is \(U ⊆ \{0\}\), so
+\(U = ∅\). So its stalk at 0 is empty. But each \(S_{n}\) has a
+one-element stalk at 0, and the product of these stalks has one element.
+A functor with a left adjoint preserves all limits
+(\xref{it-V-17.1}{Book V, Theorem 17.1}), so the stalk functor has no
+left adjoint. ∎}
+\answer{4.13}{The place where \(x\) is in \(S\) is open; if its complement is open
+too, every element splits into a part in \(S\) and a part disjoint from
+\(S\).}{\emph{Only if.} If \(\operatorname{Sh}(X)\) is Boolean,
+\(\operatorname{Sub}(1) ≅ 𝒪(X)\) is a Boolean algebra
+(\xref{it-VIII-2.8}{Proposition 2.8}). So for \(W\) open, the union of
+\(W\) and \(¬W\), the interior of \(X ∖ W\), is \(X\). So \(¬W = X ∖ W\)
+is open, and \(W\) is closed.
+
+\emph{If.} Let \(S ⊆ F\) be a subsheaf with character \(χ\), and
+\(T(U) = \{x ∈ F(U)\;{:}\;χ_{U}(x) = ∅\}\). \(T\) is a subsheaf, because
+it is the subobject with character \(¬ ∘ χ\); or directly, because
+\(x|U_{i} ∈ T(U_{i})\) means \(χ_{U}(x) ∩ U_{i} = ∅\). If
+\(x ∈ S(U) ∩ T(U)\), then \(U = χ_{U}(x) = ∅\). So \(S ∩ T\) is the
+least subsheaf.
+
+Let \(x ∈ F(U)\) and \(W = χ_{U}(x)\). By hypothesis \(W\) is closed in
+\(X\), so \(U ∖ W\) is open. Then \(x|W ∈ S(W)\). For the second piece,
+\(χ\) at \(x|U ∖ W\) is \(W ∩ (U ∖ W) = ∅\), so \(x|U ∖ W ∈ T(U ∖ W)\).
+So \(x\) is locally in \(S\) or \(T\), and the join of \(S\) and \(T\)
+is \(F\) (\xref{ex-VIII-2.13}{exercise 2.13}). So \(T\) is a complement
+of \(S\), and every \(\operatorname{Sub}(F)\) is a Boolean algebra. ∎}
+\answer{4.14}{A left adjoint must add as little as possible; over sets not contained
+in \(U\) that is nothing.}{\emph{Sheaf.} If \(V ⊆ U\), a cover of \(V\) consists of subsets of
+\(U\), and \(F\) is a sheaf. If \(V\) is not contained in \(U\), then in
+every cover of \(V\) some member \(V_{i}\) is not contained in \(U\),
+and \((j_{!}F)(V_{i}) = ∅\). So there is no compatible family, and
+\((j_{!}F)(V) = ∅\) is the right value.
+
+\emph{Adjunction.} An arrow \(j_{!}F → G\) has components
+\(F(V) → G(V)\) for \(V ⊆ U\), compatible with restriction, and the
+empty function for other \(V\). So it is the same as an arrow
+\(F → G|U = j^{*}G\), naturally in \(F\) and \(G\). ∎}
+\answer{4.15}{The formula approximates \(f(U)\), which is not open, by open sets from
+outside; for a sheaf statement it is enough to get the stalks right.}{\emph{Presheaf.} For \(U^{\prime} ⊆ U\), every \(V ⊇ f(U)\) contains
+\(f(U^{\prime})\), which gives maps \(P(U) → P(U^{\prime})\). Write
+\([s]\) for the class of \(s ∈ G(V)\) in \(P(U)\). The colimit is
+filtered, since \(V ∩ V^{\prime} ⊇ f(U)\) when \(V\),
+\(V^{\prime} ⊇ f(U)\).
+
+\emph{The arrow.} For \(s ∈ G(V)\) with \(f(U) ⊆ V\), \(U ⊆ f^{-1}(V)\),
+and we put \(h_{U}([s]) = t_{s}|U ∈ (f^{*}G)(U)\). If \(r\) is another
+element with the same class, \(s\) and \(r\) agree on some
+\(V^{\prime} ⊇ f(U)\), so \(t_{s}\) and \(t_{r}\) agree on
+\(f^{-1}(V^{\prime}) ⊇ U\). So \(h\;{:}\;P → f^{*}G\) is well defined,
+and it is natural.
+
+\emph{Stalks.} A germ of \(P\) at \(x\) is given by some \(s ∈ G(V)\)
+and \(U ∋ x\) with \(f(U) ⊆ V\). Let \([s] ∈ P(U)\) and
+\([r] ∈ P(U^{\prime})\) have the same germ at \(x\). Then \(s\) and
+\(r\) agree on some open set containing \(f(W)\), for some open
+\(W ∋ x\), so they have the same germ at \(f(x)\). Conversely, let \(s\)
+and \(r\) agree on an open \(V^{\prime} ∋ f(x)\). Put
+\(W = U ∩ U^{\prime} ∩ f^{-1}(V^{\prime}) ∋ x\). Then
+\(f(W) ⊆ V^{\prime}\), so \([s]\) and \([r]\) have the same image in
+\(P(W)\).
+
+And every germ of \(G\) at \(f(x)\) occurs: for \(s ∈ G(V)\) take
+\(U = f^{-1}(V)\). So \(P_{x}\) is in bijection with the stalk of \(G\)
+at \(f(x)\), and \(h_{x}\) is the bijection of
+\xref{it-VIII-4.5}{Definition 4.5}. By \xref{it-VIII-3.8}{Theorem 3.8},
+\(h\) factors as \(σ ∘ η_{P}\) with \(σ\;{:}\;a(P) → f^{*}G\) bijective
+on stalks, so \(σ\) is an isomorphism.
+
+\emph{Example.} Let \(X = \{0, 1\}\) be discrete, \(Y = 1\) and
+\(G = \{a, b\}\) with \(a ≠ b\). Then \(P(U) = \{a, b\}\) for \(U ≠ ∅\),
+and \(P(∅) = G(∅)\) has one element. This is the constant presheaf,
+which is not a sheaf (\xref{sec-VII-23}{Book VII, section 23}). ∎}

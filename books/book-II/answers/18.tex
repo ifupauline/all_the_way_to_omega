@@ -1,0 +1,80 @@
+\answerhead{sec-\bookid-18}{18}{Quotient rings}
+
+\answer{18.1}{}{\(ℤ/⟨5⟩ = ℤ_{5}\), a field. \(ℤ/⟨6⟩ = ℤ_{6}\), which has the divisors of
+zero 2, 3, 4.}
+\answer{18.2}{}{\(x ↦ x\) mod 4 is well defined on \(ℤ_{12}\) because \(4 \mid 12\), and
+it respects sums and products (both are computed modulo 12, hence modulo
+4). It is onto \(ℤ_{4}\), with kernel \(\{0, 4, 8\} = ⟨4⟩\). By
+\xref{it-II-18.3}{Theorem 18.3}, \(ℤ_{12}/⟨4⟩ ≅ ℤ_{4}\). ∎}
+\answer{18.3}{}{\(⟨n⟩\) is prime exactly for \(n = 0\) and \(n\) prime: for \(n = 0\)
+because \(ℤ\) is a domain, for \(n\) prime by Euclid's lemma
+(\xref{it-I-15.6}{Book I, Corollary 15.6}); for composite \(n = ab\)
+with \(1 < a\), \(b < n\), \(ab ∈ ⟨n⟩\) but \(a\), \(b ∉ ⟨n⟩\); and
+\(⟨1⟩ = ℤ\) is not proper.
+
+It is maximal exactly for \(n\) prime: \(ℤ/⟨p⟩ = ℤ_{p}\) is a field
+(\xref{it-I-16.5}{Book I, Theorem 16.5}: every \(a ≢ 0\) is invertible
+modulo \(p\)), while \(⟨0⟩ ⊊ ⟨2⟩ ⊊ ℤ\), and the other ideals are not
+prime.}
+\answer{18.4}{}{\(\{0\}\) is proper exactly when \(1 ≠ 0\). And ``\(ab ∈ \{0\}\) implies
+\(a ∈ \{0\}\) or \(b ∈ \{0\}\)'' says that \(A\) has no divisors of
+zero. Together these are the conditions of
+\xref{it-II-16.4}{Definition 16.4}. ∎}
+\answer{18.5}{}{\(A/J\) is commutative with unity \(J + 1\)
+(\xref{it-II-18.2}{Theorem 18.2}), and \(J + 1 ≠ J\) exactly when
+\(1 ∉ J\), that is when \(J\) is proper. \((J + a)(J + b) = J\) means
+\(ab ∈ J\), and \(J + a = J\) means \(a ∈ J\). So ``no divisors of zero
+in \(A/J\)'' says exactly that \(ab ∈ J\) implies \(a ∈ J\) or
+\(b ∈ J\). ∎}
+\answer{18.6}{}{\(J\) is proper, because \(J + 1 ≠ J\) in the field \(A/J\). Let
+\(K ⊋ J\) be an ideal and \(a ∈ K ∖ J\). Then \(J + a ≠ J\) has an
+inverse \(J + x\), so \(1 − xa ∈ J ⊆ K\). Since \(xa ∈ K\), \(1 ∈ K\),
+so \(K = A\). Thus \(J\) is maximal. ∎}
+\answer{18.7}{}{\((a, b) ↦ b\) is a homomorphism onto \(ℤ\) with kernel \(J\), so
+\((ℤ × ℤ)/J ≅ ℤ\): a domain, not a field. By
+\xref{it-II-18.5}{Theorem 18.5}, \(J\) is prime but not maximal. Indeed
+\(J ⊊ ℤ × 2ℤ ⊊ ℤ × ℤ\). ∎}
+\answer{18.8}{}{The kernel is an ideal of a field, so it is \(\{0\}\) (\(f\) is
+injective) or the whole field \((f = 0)\), by
+\xref{it-II-17.6}{Theorem 17.6}. ∎}
+\answer{18.9}{}{\((J + a)(J + b) = J + ab\), and \(J + ab = J + ba\) because
+\(ab − ba ∈ J\). ∎}
+\answer{18.10}{}{If \(J\) is maximal, \(A/J\) is a field, hence an integral domain
+(\xref{ex-II-16.6}{exercise 16.6}), so \(J\) is prime by
+\xref{it-II-18.5}{Theorem 18.5}. In \(ℤ\), \(⟨0⟩\) is prime but not
+maximal. ∎}
+\answer{18.11}{}{For \(d = 1\), 2, 3, 4, 6, 12, the map \(x ↦ x\) mod \(d\) is well
+defined on \(ℤ_{12}\) (since \(d \mid 12\)), is a homomorphism onto
+\(ℤ_{d}\), and has kernel \(⟨d⟩\). So \(ℤ_{12}/⟨d⟩ ≅ ℤ_{d}\):
+\(ℤ_{12}/⟨1⟩\) is trivial, \(ℤ_{12}/⟨0⟩ ≅ ℤ_{12}\), and so on. The
+quotient is a field exactly for \(d = 2\) and \(d = 3\), so the maximal
+ideals are \(⟨2⟩\) and \(⟨3⟩\).}
+\answer{18.12}{}{\((a, b) ↦ a\) mod 2 is a homomorphism onto \(ℤ_{2}\) with kernel
+\(2ℤ × ℤ\), so \((ℤ × ℤ)/(2ℤ × ℤ) ≅ ℤ_{2}\), a field: the ideal is
+maximal. For \(2ℤ × 2ℤ\): \((2, 1)(1, 2) = (2, 2)\) lies in it, but
+neither factor does, so it is not prime. ∎}
+\answer{18.13}{}{\(f ↦ (f(0), f(1))\) respects sums and products, and it is onto
+\(ℝ × ℝ\): given \((a, b)\), take \(f(x) = a + (b − a)x\). Its kernel is
+\(J\), so \(F(ℝ)/J ≅ ℝ × ℝ\) by \xref{it-II-18.3}{Theorem 18.3}.
+\(ℝ × ℝ\) has divisors of zero, \((1, 0)(0, 1) = (0, 0)\), so it is not
+a domain, and \(J\) is not prime. ∎}
+\answer{18.14}{}{If \(J\) is prime, \(A/J\) is an integral domain
+(\xref{it-II-18.5}{Theorem 18.5}), and it is finite, so it is a field
+(\xref{it-II-19.6}{Theorem 19.6}). Hence \(J\) is maximal. ∎}
+\answer{18.15}{List the ideals of a small case, \(ℤ_{12}\), together with their
+inclusions (\xref{ex-II-18.11}{exercise 18.11}): the maximal ones are
+\(⟨2⟩\) and \(⟨3⟩\), the primes dividing 12. The correspondence theorem
+turns this observation into a proof.}{By \xref{it-II-18.6}{Theorem 18.6}, the ideals of \(ℤ_{n} = ℤ/⟨n⟩\)
+correspond, preserving inclusion, to the ideals of \(ℤ\) containing
+\(⟨n⟩\), which are the \(⟨d⟩\) with \(d\) a positive divisor of \(n\).
+(Every ideal of \(ℤ\) is an additive subgroup, hence some \(⟨d⟩\) with
+\(d ∈ ℕ\) by \xref{it-II-10.4}{Corollary 10.4}, and \(⟨n⟩ ⊆ ⟨d⟩\)
+exactly when \(d \mid n\).)
+
+Every ideal containing \(⟨d⟩\) also contains \(⟨n⟩\), so \(⟨d⟩\) is
+maximal among them exactly when it is maximal in \(ℤ\), that is, when
+\(d\) is prime (\xref{ex-II-18.3}{exercise 18.3}). So the maximal ideals
+of \(ℤ_{n}\) are the \(⟨p⟩/⟨n⟩\), one for each prime \(p\) dividing
+\(n\). ∎
+
+(For \(n = 1\), both numbers are 0.)}

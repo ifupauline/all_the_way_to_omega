@@ -1,0 +1,551 @@
+\gdef\seclabel{Core}\sectionpage{1}{Categories without elements}{after Goldblatt, chapters 1--3 and §4.1\par\lab{You need} \xref{sec-V-4}{Book V, sections 4} (initial and terminal objects,
+currying), \xref{sec-V-12}{12} (limits, monic maps), \xref{sec-V-13}{13}
+(colimits, epic maps) and \xref{sec-V-17}{17} (cartesian closed
+categories)}
+
+\head{The question}
+
+Goldblatt's chapter 1 starts from the usual view that all of mathematics
+can be written in set theory, where everything is a set and the one
+basic relation is membership, \(∈\) (``epsilon''). Chapters 2 and 3
+replace sets by categories, and the question of the whole book is:
+\emph{which properties, stated only with objects, arrows and
+composition, make a category behave like} \(\mathbf{Set}\)?
+
+The answer to the question, from chapter 4 on, is the notion of a topos
+(\xref{sec-VII-3}{section 3}).
+
+\head{The idea}
+
+A category does not let us look inside its objects: everything has to be
+said with arrows. Goldblatt's plan is to take each set-theoretic notion,
+find a definition of it by arrows that is correct in \(\mathbf{Set}\),
+and then use that definition in other categories.
+
+\figVIIoneInside
+
+The translations in the table below are exact in \(\mathbf{Set}\);
+elsewhere they can behave differently, and those differences are the
+subject of the Book.
+
+\head{From \(∈\) to arrows: the dictionary}
+
+Goldblatt's chapter 3 is called ``Arrows instead of epsilon'': each
+notion that \(\mathbf{Set}\) defines with \(∈\) gets a version defined
+with arrows alone. Most of chapters 1--3 is in Book V. The table lists
+the translations and where they are defined.
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.910\hsize\raggedright\arraybackslash}X>{\hsize=1.250\hsize\raggedright\arraybackslash}X>{\hsize=0.840\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} In \(\mathbf{Set}\)} & \leavevmode{\sffamily\bfseries\color{ac} Arrow version} & \leavevmode{\sffamily\bfseries\color{ac} Where} \\\midrule
+bijection & iso & \xref{it-V-1.2}{Book V, Definition 1.2} \\
+injective function & monic arrow, \(f\;{:}\;a ↣ b\) & \xref{it-V-12.8}{Book V, Definition 12.8} \\
+surjective function & epic arrow & \xref{it-V-13.5}{Book V, Definition 13.5} \\
+empty set \(∅\) & initial object 0 & \xref{it-V-4.2}{Book V, Definition 4.2} \\
+one-element set & terminal object 1, with the unique arrows \({!}\;{:}\;a → 1\) & \xref{it-V-4.2}{Book V, Definition 4.2} \\
+element \(x ∈ A\) & arrow \(x\;{:}\;1 → a\) & \xref{it-VII-1.1}{Definition 1.1} \\
+cartesian product \(A × B\) & product \(a × b\) & \xref{it-V-12.1}{Book V, Definition 12.1} \\
+disjoint union & coproduct \(a + b\) & \xref{it-V-13.2}{Book V, Definition 13.2} \\
+\(\{x\;{:}\;f(x) = g(x)\}\) & equaliser & \xref{it-V-12.2}{Book V, Definition 12.2} \\
+inverse image, intersection & pullback & \xref{it-V-12.3}{Book V, Definition 12.3} \\
+function set \(B^{A}\) & exponential \(b^{a}\) & \xref{it-VII-1.2}{Definition 1.2} \\
+subset & subobject & \xref{sec-VII-2}{section 2} \\
+characteristic function & character & \xref{sec-VII-2}{section 2} \\
+power set \(𝒫(A)\) & power object & \xref{sec-VII-6}{section 6} \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\head{Vocabulary}
+
+\begin{itemize}
+\tightlist
+\item
+  Goldblatt says \emph{arrow} where Book V says \emph{map}, and writes
+  \(1_{a}\) for the identity of \(a\). He spells \emph{equaliser}, as we
+  do.
+\item
+  He says \emph{coproduct} (Book V: \emph{sum}), with injections
+  \(i_{a}\), \(i_{b}\) and the \emph{copairing}
+  \([f, g]\;{:}\;a + b → c\).
+\item
+  For \(f\;{:}\;c → a\) and \(g\;{:}\;c → b\) he writes
+  \(⟨f, g⟩\;{:}\;c → a × b\) for the arrow with components \(f\) and
+  \(g\), with projections \(\operatorname{pr}_{a}\),
+  \(\operatorname{pr}_{b}\); and for \(f\;{:}\;a → c\),
+  \(g\;{:}\;b → d\),
+  \(f × g = ⟨f ∘ \operatorname{pr}_{a}, g ∘ \operatorname{pr}_{b}⟩\;{:}\;a × b → c × d\).
+\item
+  \(\mathbf{Finset}\) is the category of finite sets,
+  \(\mathbf{Finord}\) its full subcategory of finite ordinals \(0 = ∅\),
+  \(n = \{0, 1, \ldots, n − 1\}\), and \(\mathbf{Mon}\) the category of
+  monoids.
+\item
+  For an object \(a\), \(𝒞↓a\) is the category of \emph{objects over
+  \(a\)}: Book V's slice \(𝒞/a\)
+  (\xref{it-V-18.2}{Book V, Definition 18.2}).
+\item
+  Goldblatt writes ``topoi''; we write ``toposes''. His
+  \(\mathbf{Set}^{𝒞}\) is the category of \emph{covariant} functors
+  \(𝒞 → \mathbf{Set}\), which is the category of presheaves on
+  \(𝒞^{\mathrm{op}}\) (\xref{it-V-2.4}{Book V, Definition 2.4});
+  \xref{sec-VII-14}{section 14} says why he prefers it.
+\end{itemize}
+
+\head{Recalled from Book V}
+
+Every notion has a dual, obtained in the opposite category
+(\xref{it-V-1.4}{Book V, Definition 1.4}): monic and epic, initial and
+terminal, product and coproduct, equaliser and coequaliser, pullback and
+pushout. Initial objects, terminal objects and all limits are unique up
+to a unique isomorphism (\xref{it-V-4.3}{Book V, Lemma 4.3} and
+\xref{it-V-15.4}{Corollary 15.4}).
+
+A category with a terminal object and pullbacks has all finite limits
+(Goldblatt, Theorem 3.15.1; \xref{ex-V-12.15}{Book V, exercise 12.15}):
+products are pullbacks over 1, and the equaliser of \(f\),
+\(g\;{:}\;a → b\) is the pullback of the diagonal \(⟨1_{b}, 1_{b}⟩\)
+along \(⟨f, g⟩\). An arrow \(m\) is monic if and only if the square with
+sides 1, 1, \(m\), \(m\) is a pullback
+(\xref{it-V-12.9}{Book V, Lemma 12.9}).
+
+\figVIIoneSquares
+
+\head{Elements}
+
+\nexttarget{it-\bookid-1.1}\statement{Definition 1.1}{Element}{Goldblatt, §4.1}{Let \(𝒞\) have a terminal object 1. An \emph{element} of an object \(a\)
+is an arrow \(x\;{:}\;1 → a\). For \(f\;{:}\;a → b\), the composite
+\(f ∘ x\;{:}\;1 → b\) is ``\(f\) applied to \(x\)''.}
+
+In \(\mathbf{Set}\) the elements of \(A\) are its elements in the
+ordinary sense (\xref{it-V-7.1}{Book V, Proposition 7.1}). Book V calls
+an arrow \(s → a\) a \emph{generalised element of shape \(s\)}
+(\xref{it-V-9.6}{Book V, Definition 9.6}); Goldblatt's elements are
+those of shape 1.
+
+Elements show well how a translation can behave differently. Elements
+show the point well. In \(\mathbf{Set}\) a function is determined by
+what it does to elements, and a set with no elements is empty. In other
+categories both statements fail. In \(\mathbf{Set}^{2}\), the object
+\((∅, \{0\})\) has no elements, since an element would need a function
+\(\{0\} → ∅\); yet it is not initial. In \(\mathbf{Set}^{→}\) there are
+distinct arrows that do the same thing to all elements (see the
+Example).
+
+\note{\textbf{In short.} An object of \(\mathbf{Set}^{2}\) is a pair of sets,
+and an object of \(\mathbf{Set}^{→}\) is a function. Both categories are
+described below, before the proof that initial objects are strict.}
+
+So ``arrows from 1'' are only one way of probing an object; generalised
+elements of other shapes may be needed. \xref{sec-VII-8}{Section 8}
+studies the toposes where elements suffice.
+
+\head{Function sets as objects}
+
+Exponentials turn an arrow of two variables, \(c × a → b\), into an
+arrow of one variable, \(c → b^{a}\), by fixing the first argument; in
+\(\mathbf{Set}\) this is currying
+(\xref{it-V-4.4}{Book V, Proposition 4.4}).
+
+\nexttarget{it-\bookid-1.2}\statement{Definition 1.2}{Exponentiation; cartesian closed}{Goldblatt, §3.16}{A category \(𝒞\) with binary products \emph{has exponentiation} if for
+any objects \(a\) and \(b\) there are an object \(b^{a}\) and an arrow
+ev : \(b^{a} × a → b\), the \emph{evaluation}, such that for every arrow
+\(g\;{:}\;c × a → b\) there is exactly one arrow
+\(\hat{g}\;{:}\;c → b^{a}\) with
+
+\display{\mathrm{ev} \circ (\hat g \times 1_a) = g}
+
+The arrow \(\hat{g}\) is the \emph{exponential adjoint} of \(g\). A
+category is \emph{cartesian closed} (in Goldblatt's sense) if it is
+finitely complete and has exponentiation.}
+
+\figVIIoneExponential
+
+This is \xref{it-V-17.4}{Book V, Definition 17.4} in another form:
+\(g ↦ \hat{g}\) is the bijection \(𝒞(c × a, b) ≅ 𝒞(c, b^{a})\) of the
+adjunction \({−} × a ⊣ ({−})^{a}\), and ev is its counit at \(b\)
+(\xref{it-V-5.1}{Book V, Definition 5.1}).
+
+Book V asks only for finite products; Goldblatt also asks for finite
+limits. Every category in this Book that we call cartesian closed has
+them, so the difference never matters, but keep it in mind when reading
+Goldblatt.
+
+Names turn an arrow \(a → b\) into an element of \(b^{a}\).
+
+\nexttarget{it-\bookid-1.3}\statement{Definition 1.3}{Name}{Goldblatt, §4.1}{In a cartesian closed category, the \emph{name} of an arrow
+\(f\;{:}\;a → b\) is the arrow \(⌜f⌝\;{:}\;1 → b^{a}\) that is the
+exponential adjoint of \(f ∘ \operatorname{pr}_{a}\;{:}\;1 × a → b\).}
+
+\nexttarget{it-\bookid-1.4}\statement{Proposition 1.4}{Names}{cf. Goldblatt, §4.1}{In a cartesian closed category:
+
+\nopagebreak
+
+(a) \(f ↦ ⌜f⌝\) is a bijection from the arrows \(a → b\) to the elements
+of \(b^{a}\);
+
+(b) \({\operatorname{ev}} ∘ ⟨⌜f⌝, x⟩ = f ∘ x\) for every
+\(f\;{:}\;a → b\) and every element \(x\;{:}\;1 → a\).}
+
+So the name of \(f\), ``evaluated at \(x\)'', gives \(f(x)\), as for an
+element of the function set \(B^{A}\) in \(\mathbf{Set}\).
+
+\emph{Proof.} (a) \(\operatorname{pr}_{a}\;{:}\;1 × a → a\) is an iso,
+with inverse \(⟨{!}_{a}, 1_{a}⟩\) (any two arrows into 1 are equal). So
+\(f ↦ f ∘ \operatorname{pr}_{a}\) is a bijection from \(𝒞(a, b)\) to
+\(𝒞(1 × a, b)\), and \(g ↦ \hat{g}\) is a bijection from there to
+\(𝒞(1, b^{a})\).
+
+(b) \(⟨⌜f⌝, x⟩ = (⌜f⌝ × 1_{a}) ∘ ⟨1_{1}, x⟩\), since both have
+components \(⌜f⌝\) and \(x\). Hence
+\({\operatorname{ev}} ∘ ⟨⌜f⌝, x⟩ = {\operatorname{ev}} ∘ (⌜f⌝ × 1_{a}) ∘ ⟨1_{1}, x⟩ = f ∘ {\operatorname{pr}_{a}} ∘ ⟨1_{1}, x⟩ = f ∘ x\).
+∎
+
+\head{Two pullback squares side by side}
+
+\nexttarget{it-\bookid-1.5}\statement{Lemma 1.5}{Pullback lemma, PBL}{Goldblatt, §3.13, Example 8}{Consider a commuting diagram of two squares side by side: a top row
+\(a → b → c\) with arrows \(f\), \(g\), a bottom row \(d → e → k\) with
+arrows \(h\), \(j\), and vertical arrows \(u\;{:}\;a → d\),
+\(v\;{:}\;b → e\), \(w\;{:}\;c → k\), so that \(v ∘ f = h ∘ u\) and
+\(w ∘ g = j ∘ v\).
+
+\figVIIoneTwoSquares
+
+Suppose the right square \((b, c, e, k)\) is a pullback. Then the left
+square \((a, b, d, e)\) is a pullback if and only if the outer
+rectangle, with top \(g ∘ f\), bottom \(j ∘ h\) and sides \(u\), \(w\),
+is a pullback.}
+
+\head{Proof, step by step: the pullback lemma (Lemma 1.5)}
+
+Keep the names of \xref{it-VII-1.5}{Lemma 1.5}, and assume throughout
+that the right square is a pullback.
+
+\figVIIoneLemmaProof
+
+\begin{steps}
+\step{Left square a pullback \(⇒\) rectangle a pullback: an arrow into \(b\).}{The right square is a pullback.}{Let \(s\;{:}\;z → c\) and \(t\;{:}\;z → d\) satisfy
+\(w ∘ s = j ∘ h ∘ t\). Then \(s\) and \(h ∘ t\) form a commuting square
+over the right square, so there is \(r\;{:}\;z → b\) with \(g ∘ r = s\)
+and \(v ∘ r = h ∘ t\).}
+\step{From \(b\) to \(a\): existence.}{The left square is a pullback.}{Now \(r\) and \(t\) satisfy \(v ∘ r = h ∘ t\), so there is
+\(q\;{:}\;z → a\) with \(f ∘ q = r\) and \(u ∘ q = t\). Then
+\(g ∘ f ∘ q = g ∘ r = s\): \(q\) factors \((s, t)\) through the
+rectangle.}
+\step{Uniqueness.}{Two arrows into a pullback are equal when their composites with both
+legs agree.}{Let \(q^{\prime}\;{:}\;z → a\) satisfy \(g ∘ f ∘ q^{\prime} = s\) and
+\(u ∘ q^{\prime} = t\). Then \(f ∘ q^{\prime}\) satisfies
+\(g ∘ (f ∘ q^{\prime}) = s\) and
+\(v ∘ f ∘ q^{\prime} = h ∘ u ∘ q^{\prime} = h ∘ t\), so
+\(f ∘ q^{\prime} = r\) by uniqueness in step 1. Then \(q^{\prime}\) has
+the two properties that define \(q\) in step 2, so \(q^{\prime} = q\).}
+\step{Rectangle a pullback \(⇒\) left square a pullback.}{The rectangle is a pullback.}{Let \(r\;{:}\;z → b\) and \(t\;{:}\;z → d\) satisfy \(v ∘ r = h ∘ t\).
+Then \(g ∘ r\) and \(t\) form a commuting square for the rectangle,
+since \(w ∘ g ∘ r = j ∘ v ∘ r = j ∘ h ∘ t\); so there is a unique
+\(q\;{:}\;z → a\) with \(g ∘ f ∘ q = g ∘ r\) and \(u ∘ q = t\).}
+\step{The arrow \(q\) also fits the left square.}{Again, arrows into a pullback are determined by their two legs.}{It remains to see \(f ∘ q = r\). Both \(f ∘ q\) and \(r\) have the same
+composite with \(g\), and \(v ∘ f ∘ q = h ∘ u ∘ q = h ∘ t = v ∘ r\). So
+they are two factorisations of the same commuting square through the
+right pullback, and they are equal. Uniqueness of \(q\) among arrows
+with \(f ∘ q = r\) and \(u ∘ q = t\) follows from its uniqueness for the
+rectangle. ∎}
+\end{steps}
+
+\head{Small facts about monics and isos}
+
+\nexttarget{it-\bookid-1.6}\statement{Proposition 1.6}{Small facts}{}{In any category:
+
+\nopagebreak
+
+(a) an iso is monic and epic;
+
+(b) every equaliser is monic (Goldblatt, Theorem 3.10.1;
+\xref{ex-V-12.12}{Book V, exercise 12.12});
+
+(c) an equaliser that is epic is an iso (Goldblatt, Theorem 3.10.2);
+
+(d) in a pullback square, the side opposite a monic is monic: the
+pullback of a monic is monic
+(\xref{ex-V-12.13}{Book V, exercise 12.13});
+
+(e) if 1 is terminal, every element \(x\;{:}\;1 → a\) is monic.}
+
+The converse of (a) fails: in a preorder every arrow is monic and epic
+(\xref{ex-VII-1.8}{exercise 1.8}), and in \(\mathbf{Mon}\) the inclusion
+of \((ℕ, + , 0)\) in \((ℤ, + , 0)\) is monic and epic but not an iso
+(\xref{ex-VII-1.13}{exercise 1.13}).
+
+\emph{Proof.} (a) Let \(f\) have inverse \(f^{-1}\). If
+\(f ∘ x = f ∘ y\), then \(x = f^{-1} ∘ f ∘ x = f^{-1} ∘ f ∘ y = y\). The
+proof that \(f\) is epic is dual.
+
+(c) Let \(i\;{:}\;e → a\) equalise \(f\), \(g\;{:}\;a → b\) and be epic.
+From \(f ∘ i = g ∘ i\) we get \(f = g\). Then \(f ∘ 1_{a} = g ∘ 1_{a}\),
+so \(1_{a} = i ∘ k\) for a unique \(k\;{:}\;a → e\). Now
+\(i ∘ k ∘ i = i = i ∘ 1_{e}\), and \(i\) is monic by (b), so
+\(k ∘ i = 1_{e}\). So \(k\) is an inverse of \(i\).
+
+(e) If \(x ∘ y = x ∘ z\) for \(y\), \(z\;{:}\;c → 1\), then \(y = z\),
+since there is only one arrow \(c → 1\). The proofs of (b) and (d) are
+in the answers of Book V. ∎
+
+\Needspace{14\baselineskip}
+
+\head{The example categories}
+
+These categories return throughout the Book, mostly as counterexamples.
+
+\begin{itemize}
+\tightlist
+\item
+  \(\mathbf{Set}^{2} = \mathbf{Set} × \mathbf{Set}\)
+  (\xref{it-V-1.5}{Book V, Definition 1.5}): objects are pairs
+  \((A, B)\) of sets, arrows pairs of functions. Limits and colimits are
+  computed in each component (\xref{it-V-16.3}{Book V, Theorem 16.3},
+  since \(\mathbf{Set}^{2}\) is the category of functors from the
+  discrete category with two objects to \(\mathbf{Set}\)), and so are
+  exponentials: \((C, D)\) to the power \((A, B)\) is
+  \((C^{A}, D^{B})\), with \({\operatorname{ev}} =\) (ev, ev).
+\item
+  \(\mathbf{Set}^{→}\), the category of functions: an object is a
+  function \(f\;{:}\;A → B\), and an arrow from \(f\) to
+  \(g\;{:}\;C → D\) is a pair \((h, k)\) of functions \(h\;{:}\;A → C\),
+  \(k\;{:}\;B → D\) with \(g ∘ h = k ∘ f\). Composition is
+  componentwise. Limits are computed componentwise
+  (\xref{it-V-16.3}{Book V, Theorem 16.3}: \(\mathbf{Set}^{→}\) is the
+  category of functors \(\mathbf{2} → \mathbf{Set}\)). The Example below
+  studies it.
+\item
+  \(\mathbf{Set}↓I\): an object is a function \(p\;{:}\;A → I\), an
+  arrow from \(p\) to \(q\;{:}\;B → I\) is a function \(k\;{:}\;A → B\)
+  with \(q ∘ k = p\). Goldblatt calls these objects \emph{bundles over
+  \(I\)} and writes \(\mathbf{Bn}(I)\) for this category;
+  \xref{sec-VII-4}{section 4} studies it. Its products are the pullbacks
+  over \(I\) (\xref{ex-V-18.4}{Book V, exercise 18.4}).
+\item
+  Preorders and posets (\xref{sec-V-1}{Book V, section 1}): there is at
+  most one arrow between two objects, so every square commutes and every
+  diagram of arrows commutes. Products and pullbacks are greatest lower
+  bounds, coproducts least upper bounds. The power set \(𝒫(D)\), ordered
+  by \(⊆\), is cartesian closed with \(B^{A} = (D ∖ A) ∪ B\)
+  (\xref{ex-VII-1.6}{exercise 1.6}); a chain with a greatest element
+  \(⊤\) is cartesian closed with \(q^{p} = ⊤\) if \(p ≤ q\) and
+  \(q^{p} = q\) otherwise (\xref{ex-VII-1.7}{exercise 1.7}).
+\item
+  Monoids: a monoid \(M\) is a category with one object
+  (\xref{sec-V-1}{Book V, section 1}). The topos of \(M\)-sets, the
+  functors from this category to \(\mathbf{Set}\), is
+  \xref{sec-VII-5}{section 5}.
+\end{itemize}
+
+\head{In a cartesian closed category, 0 behaves like \(∅\)}
+
+\xref{it-VII-1.7}{Theorem 1.7} below shows that in a cartesian closed
+category the initial object behaves like the empty set. These facts are
+used without comment from \xref{sec-VII-3}{section 3} on.
+
+\nexttarget{it-\bookid-1.7}\statement{Theorem 1.7}{Initial objects in a cartesian closed category}{Goldblatt, Theorem 3.16.1}{Let \(𝒞\) be cartesian closed with an initial object 0. Call \(𝒞\)
+\emph{degenerate} if all its objects are isomorphic. Then:
+
+\nopagebreak
+
+(a) \(0 × a ≅ 0\) for every object \(a\);
+
+(b) if there is an arrow \(a → 0\), then \(a ≅ 0\);
+
+(c) if \(0 ≅ 1\), then \(𝒞\) is degenerate;
+
+(d) every arrow \(0 → a\) is monic;
+
+(e) \(a^{1} ≅ a\), \(a^{0} ≅ 1\) and \(1^{a} ≅ 1\) for every object
+\(a\).}
+
+Part (b) says that the initial object is \emph{strict}: nothing maps
+into it except objects isomorphic to it, as in \(\mathbf{Set}\), where
+only \(∅\) maps to \(∅\). Part (c) is a quick test: \(\mathbf{Grp}\),
+\(\mathbf{Mon}\) and \(\mathbf{Vect}_{k}\) have an object that is both
+initial and terminal and are not degenerate, so they are not cartesian
+closed (\xref{ex-VII-1.14}{exercise 1.14}; Book V shows this for
+\(\mathbf{Vect}_{k}\) after \xref{it-VII-17.5}{Theorem 17.5}).
+
+\emph{Proof.} (a) For every object \(b\), the arrows \(0 × a → b\)
+correspond to the arrows \(0 → b^{a}\) by exponential adjointness, and
+there is exactly one of those. So \(0 × a\) is initial, and
+\(0 × a ≅ 0\).
+
+(b) Let \(f\;{:}\;a → 0\). Then
+\({\operatorname{pr}_{a}} ∘ ⟨f, 1_{a}⟩ = 1_{a}\), and
+\(⟨f, 1_{a}⟩ ∘ \operatorname{pr}_{a}\) is an arrow from \(0 × a\) to
+itself, so it is the identity, since \(0 × a\) is initial by (a). Hence
+\(a ≅ 0 × a ≅ 0\).
+
+(c) Every object \(a\) has an arrow \(a → 1 ≅ 0\), so \(a ≅ 0\) by (b).
+
+(d) Let \(f\;{:}\;0 → a\) and \(g\), \(h\;{:}\;c → 0\) with
+\(f ∘ g = f ∘ h\). By (b), \(c ≅ 0\), so \(c\) is initial and \(g = h\).
+
+(e) The arrows \(c → 1^{a}\) correspond to the arrows \(c × a → 1\), of
+which there is exactly one; so \(1^{a}\) is terminal. The arrows
+\(c → a^{0}\) correspond to the arrows \(c × 0 → a\), and
+\(c × 0 ≅ 0 × c ≅ 0\) by (a), so there is exactly one; so \(a^{0}\) is
+terminal.
+
+Finally, the arrows \(c → a^{1}\) correspond to the arrows
+\(c × 1 → a\), and composing with the iso
+\(⟨1_{c}, {!}_{c}⟩\;{:}\;c → c × 1\) turns these into the arrows
+\(c → a\). Both bijections are natural in \(c\) (exponential adjointness
+is natural in \(c\), \xref{it-V-4.1}{Book V, Definition 4.1}), so
+\(𝒞({−}, a^{1}) ≅ 𝒞({−}, a)\), and \(a^{1} ≅ a\) by
+\xref{it-V-11.5}{Book V, Corollary 11.5}. ∎
+
+\head{Example: the category of functions}
+
+We work in \(\mathbf{Set}^{→}\). Think of an object \(f\;{:}\;A → B\) as
+a set observed at two stages: \(A\) is ``now'', \(B\) is ``later'', and
+\(f\) says where each present thing goes later. Elements are things
+present now; \(B\) may contain things that appear only later.
+
+\figVIIoneStages
+
+\emph{Terminal and initial objects.} The identity of a one-element set
+\(\{0\}\) is terminal; we call it 1. An arrow from \(f\;{:}\;A → B\) to
+1 is a pair of constant functions, and there is exactly one. The empty
+function \(∅ → ∅\) is initial.
+
+\emph{Products and pullbacks.} The product of \(f\;{:}\;A → B\) and
+\(f^{\prime}\;{:}\;A^{\prime} → B^{\prime}\) is
+\(f × f^{\prime}\;{:}\;A × A^{\prime} → B × B^{\prime}\), with the
+projections \((\operatorname{pr}_{A}, \operatorname{pr}_{B})\) and
+\((\operatorname{pr}_{A^{\prime}}, \operatorname{pr}_{B^{\prime}})\);
+pullbacks are computed the same way, in each of the two components
+(\xref{ex-VII-1.2}{exercise 1.2}).
+
+\emph{Elements.} An element of \(f\;{:}\;A → B\) is an arrow \((h, k)\)
+from 1 to \(f\): \(h\) picks a point \(x\) of \(A\), \(k\) picks a point
+\(y\) of \(B\), and the square commutes exactly when \(y = f(x)\). So
+the elements of \(f\) correspond to the elements of \(A\); the points of
+\(B\) outside \(f(A)\) are invisible to them.
+
+\emph{Arrows are not determined by elements.} Let \(f\) be the function
+\(∅ → \{0\}\) and \(g\) the identity of \(\{0, 1\}\). An arrow from
+\(f\) to \(g\) is a pair \((∅ → \{0, 1\}, k)\) with
+\(k\;{:}\;\{0\} → \{0, 1\}\) arbitrary, since the square commutes
+trivially. So there are two different arrows from \(f\) to \(g\).
+
+\figVIIoneInvisible
+
+The object \(f\) has no elements at all, so the two arrows agree on all
+elements of \(f\), yet they differ. And \(f\) is not initial, since
+there are two arrows out of it.
+
+\emph{Where this returns.} The reading ``now and later'' returns in
+\xref{sec-VII-3}{section 3}, where \(\mathbf{Set}^{→}\) is a topos with
+three truth values, and in \xref{sec-VII-14}{section 14}, where it is
+the category of functors from \(\mathbf{2}\) to \(\mathbf{Set}\).
+
+\begin{mistakes}
+\mistake{An object with no elements is initial.}{This holds in \(\mathbf{Set}\), but \((∅, \{0\})\) in
+\(\mathbf{Set}^{2}\) and \(∅ → \{0\}\) in \(\mathbf{Set}^{→}\) have no
+elements and are not initial.}
+\mistake{An arrow that is monic and epic is an iso.}{Only the converse is true in general (\xref{it-VII-1.6}{Proposition 1.6}
+(a)); in a poset the arrow \(p → q\) with \(p < q\) is monic and epic,
+but not an iso. In a topos the statement is true
+(\xref{sec-VII-7}{section 7}).}
+\mistake{Getting the exponent wrong.}{\(g\;{:}\;c × a → b\) corresponds to \(\hat{g}\;{:}\;c → b^{a}\); the
+factor \(a\), which stays as an input, becomes the exponent.}
+\mistake{Using the pullback lemma the wrong way round.}{The \emph{right} square must be a pullback in both directions; if only
+the left square and the rectangle are pullbacks, the right square need
+not be one.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VII-2}{Section 2} translates ``subset'' and ``characteristic
+function'' into arrows: subobjects and the subobject classifier.
+\xref{sec-VII-3}{Section 3} defines a topos and shows that
+\(\mathbf{Set}^{2}\), \(\mathbf{Set}^{→}\) and
+(\xref{sec-VII-4}{section 4}) \(\mathbf{Set}↓I\) are toposes;
+\xref{sec-VII-5}{section 5} does the same for monoid actions.
+
+\xref{sec-VII-7}{Section 7} proves that in a topos the converse of
+\xref{it-VII-1.6}{Proposition 1.6} (a) holds: monic and epic together
+imply iso, using \xref{it-VII-1.6}{Proposition 1.6} (c).
+\xref{sec-VII-8}{Section 8} studies the toposes in which elements
+determine arrows. The pullback lemma is used in many proofs of
+\xref{sec-VII-2}{sections 2}--\xref{sec-VII-12}{12}. In Mac Lane and
+Moerdijk, chapter IV, section 7, the categories \(𝒞↓a\) of a topos are
+shown to be toposes again.
+
+\takeaway{Goldblatt rebuilds set theory with arrows instead of \(∈\): elements
+become arrows \(1 → a\), function sets become exponentials, and the
+pullback lemma lets us stack pullback squares. In a cartesian closed
+category the initial object is strict, like the empty set, but elements
+need not determine arrows.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-1.3}{1.3},
+\xref{ex-\bookid-1.6}{1.6}, \xref{ex-\bookid-1.11}{1.11},
+\xref{ex-\bookid-1.12}{1.12}, \xref{ex-\bookid-1.15}{1.15}.
+
+\exercise{1.1}{}{}{In \(\mathbf{Set}^{2}\), describe the elements of an object \((A, B)\),
+and show that \((∅, \{0\})\) has no elements but is not initial. Check
+that the product of \((A, B)\) and \((C, D)\) is \((A × C, B × D)\).}
+\exercise{1.2}{}{}{In \(\mathbf{Set}^{→}\), show that the product of \(f\;{:}\;A → B\) and
+\(f^{\prime}\;{:}\;A^{\prime} → B^{\prime}\) is
+\(f × f^{\prime}\;{:}\;A × A^{\prime} → B × B^{\prime}\), with the pairs
+of projections as projections.}
+\exercise{1.3}{}{}{Find the initial and terminal objects, if any, of the poset
+\(n = \{0 < 1 < \cdots < n − 1\}\) for \(n ≥ 1\), of the poset \(𝒫(D)\)
+ordered by \(⊆\), and of \(\mathbf{Mon}\).}
+\exercise{1.4}{}{}{Show that the category \(\mathbf{Set}↓\{0\}\) is isomorphic to
+\(\mathbf{Set}\).}
+\exercise{1.5}{}{}{In the poset \(𝒫(D)\), describe products, coproducts, pullbacks and
+equalisers.}
+\exercise{1.6}{}{cf. Goldblatt, §3.16}{Show that \(𝒫(D)\) is cartesian closed, with \(B^{A} = (D ∖ A) ∪ B\).
+What is ev?}
+\exercise{1.7}{}{cf. Goldblatt, §3.16, Example 2}{Let \(P\) be a chain (a totally ordered set) with a greatest element
+\(⊤\). Show that \(P\) is cartesian closed with \(q^{p} = ⊤\) if
+\(p ≤ q\) and \(q^{p} = q\) otherwise. In the chain
+\(\mathbf{3} = \{0 < 1 < 2\}\), compute \(0^{p}\) for \(p = 0\), 1, 2.}
+\exercise{1.8}{}{}{Show that in a preorder every arrow is monic and epic, and that in a
+poset the only isos are the identities. Deduce that in
+\(\mathbf{2} = \{0 < 1\}\) the arrow \(0 → 1\) is monic and epic but not
+an iso.}
+\exercise{1.9}{◆}{}{Let \(f\;{:}\;a → b\) and \(g\;{:}\;b → c\), and let \(m^{\prime}\) be a
+pullback of a monic \(m\;{:}\;x ↣ c\) along \(g\), and
+\(m^{\prime\prime}\) a pullback of \(m^{\prime}\) along \(f\). Show that
+\(m^{\prime\prime}\) is a pullback of \(m\) along \(g ∘ f\).}
+\exercise{1.10}{◆}{}{Describe the arrow category of \(\mathbf{2}\) (objects: the arrows of
+\(\mathbf{2}\); arrows: commuting squares, as in \(\mathbf{Set}^{→}\)).
+Show that it is isomorphic to the chain \(\mathbf{3}\).}
+\exercise{1.11}{◆}{}{Show that in \(\mathbf{Grp}\) every group has exactly one element in the
+sense of \xref{it-VII-1.1}{Definition 1.1}. Give two different
+homomorphisms \(ℤ → ℤ\) that agree on all elements of \(ℤ\).}
+\exercise{1.12}{◆}{}{Show that an arrow \((h, k)\) of \(\mathbf{Set}^{→}\) is monic if and
+only if \(h\) and \(k\) are both injective.}
+\exercise{1.13}{◆}{cf. Goldblatt, §3.2}{Show that the inclusion of \((ℕ, + , 0)\) in \((ℤ, + , 0)\) is monic and
+epic in \(\mathbf{Mon}\), but not an iso.}
+\exercise{1.14}{◆}{}{Show that \(\mathbf{Mon}\) is not cartesian closed. Show also that if a
+cartesian closed category with an initial object 0 is not degenerate,
+then 0 has no elements.}
+\exercise{1.15}{★}{cf. Goldblatt, §4.4, Example 5}{Let \(f\;{:}\;A → B\) and \(g\;{:}\;C → D\) be objects of
+\(\mathbf{Set}^{→}\). Let \(E\) be the set of arrows from \(f\) to \(g\)
+in \(\mathbf{Set}^{→}\), let \(π\;{:}\;E → D^{B}\) send \((h, k)\) to
+\(k\), and let ev be the pair of functions \(((h, k), a) ↦ h(a)\) from
+\(E × A\) to \(C\) and \((k, b) ↦ k(b)\) from \(D^{B} × B\) to \(D\).
+Show that ev is an arrow from \(π × f\) to \(g\), and that \(π\) with ev
+is an exponential \(g^{f}\) in \(\mathbf{Set}^{→}\).}
+
+\hinthead
+
+\hint{1.9}{Put the two pullback squares side by side and apply the pullback lemma.}
+\hint{1.10}{In a preorder every square commutes, so an arrow from \(u\) to
+\(u^{\prime}\) exists exactly when the domains and the codomains are in
+order.}
+\hint{1.11}{The trivial group is terminal.}
+\hint{1.12}{Test monicity with arrows out of the terminal object (the identity of
+\(\{0\}\)) and out of the object \(∅ → \{0\}\).}
+\hint{1.13}{If two homomorphisms \(g\), \(h\) agree on \(n ≥ 0\), compare
+\(g({−}n)\) and \(h({−}n)\) as inverses of the same element.}
+\hint{1.14}{Use \xref{it-VII-1.7}{Theorem 1.7} (b) and (c).}
+\hint{1.15}{Given an object \(e\;{:}\;X → Y\) and an arrow \((u, v)\) from \(e × f\)
+to \(g\), define the adjoint on \(X\) by
+\(x ↦ (u(x, {−}), v(e(x), {−}))\) and on \(Y\) by \(y ↦ v(y, {−})\).}

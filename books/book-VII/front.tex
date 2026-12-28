@@ -1,0 +1,189 @@
+\booktitle{Book VII}{Toposes and Logic}{Subobject classifiers, the logic of a topos, variable sets, sheaves and geometric morphisms}{Based on Robert Goldblatt, Topoi: The Categorial Analysis of Logic, revised ed. (North-Holland, 1984; Dover, 2006), chapters 3–12 and 14–16}
+\subhead{About this Book}
+
+This is the seventh Book of \emph{All the Way to \(Ω\)}, and the one in
+which \(Ω\) itself appears. Book V gave a language for objects and maps,
+Book IV read open sets as truth values, and Book VI studied logic with
+more than two truth values. Here the three meet. A \emph{topos} is a
+category in which one can do most of what one does with sets: form
+products, function sets and subsets, and ask whether an element belongs
+to a subset. The answer to that question is a truth value, and the truth
+values live in an object \(Ω\) of the topos. In \(\mathbf{Set}\) there
+are two of them; in other toposes there can be more, and they form a
+Heyting algebra, not always a Boolean one. The Book builds this idea
+from the definition, shows that the logic common to all toposes is
+intuitionistic logic, and ends with sheaves, geometric morphisms and
+classifying toposes, the subjects of Book VIII.
+
+The Book follows chapters 3--12 and 14--16 of Robert Goldblatt's
+\emph{Topoi: The Categorial Analysis of Logic} (revised edition,
+North-Holland, 1984; Dover, 2006), in its own words. It leaves out what
+Books IV--VI already teach: \xref{sec-VII-1}{section 1} recalls
+Goldblatt's opening chapters in a few pages, and the basics of topology,
+classical logic, Kripke models and Heyting algebras are cited, not
+repeated. It also leaves out chapter 13, on arithmetic in a topos,
+except for the principle of induction (\xref{sec-VII-21}{section 21}).
+From chapter 11 on, Goldblatt describes more than he proves; where a
+theorem is stated without proof, or a proof is only sketched, the text
+says so. Goldblatt's numbers are given as ``Goldblatt, Theorem 5.4.6'',
+which means Theorem 6 of his §5.4, and under each section title a grey
+line says which of his sections it covers. Goldblatt writes the plural
+``topoi''; this book writes ``toposes''.
+
+\ifwhole\else
+\subhead{How each section is built}
+
+Each section goes the same way: \textbf{the question} it answers,
+\textbf{the idea} with a drawing, then the numbered \textbf{definitions
+and results}, each with its example, and the key \textbf{proof, step by
+step}, with the reason (\emph{Why?}) under each step. Then come a worked
+\textbf{example}, now and then a real use \textbf{in practice}, the
+\textbf{common mistakes}, \textbf{looking ahead} (where the idea
+returns), one sentence to \textbf{remember}, and 15 \textbf{exercises}
+(unmarked \(=\) routine, ◆ \(=\) needs an idea, ★ \(=\) challenge) with
+hints after them. Each Part ends with \textbf{Prove it from memory}.
+
+The answers are at the end of the Book: click an exercise number to jump
+to its answer, and the number in the answer to jump back. References in
+blue are links too.
+
+\fi
+\subhead{How to use it}
+
+Keep four toposes at hand and test every definition on them:
+\(\mathbf{Set}\); \(\mathbf{Set}^{2}\), where everything happens twice;
+\(\mathbf{Set}^{→}\), the category of functions, which has three truth
+values; and \(M_{2}\), the sets with an action of the monoid
+\(\{0, 1\}\), which has two truth values and is still not classical.
+Most false guesses about toposes fail in one of these four. When a
+statement about arrows looks opaque, first read it in \(\mathbf{Set}\),
+then ask which step of the proof used elements: that step is what the
+topos proof has to replace. Characters do most of the work: to show that
+two subobjects are equal, show that their characters are equal. Parts
+I--III are the core and should be read in order;
+\xref{sec-VII-14}{sections 14}--\xref{sec-VII-16}{16} make the logic
+concrete, and it helps to read them soon after
+\xref{sec-VII-13}{section 13}. If your time is short,
+\xref{sec-VII-19}{sections 19}, \xref{sec-VII-22}{22} and
+\xref{sec-VII-26}{26} can wait until a later section or Book VIII sends
+you back to them.
+
+\subhead{Before each Part, review}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.756\hsize\raggedright\arraybackslash}X>{\hsize=1.244\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Part of this Book} & \leavevmode{\sffamily\bfseries\color{ac} Sections to review in earlier Books} \\\midrule
+\(I\) -- Introducing toposes (1--6) & Book V, 7 (constructions with sets), 12 and 13 (limits, colimits), 17
+(exponentials); Book IV, 11 and 12 (for \xref{sec-VII-4}{section 4}) \\
+II -- Topos structure (7--8) & Book V, 12 and 13 (monics, epics, equalisers, pushouts) \\
+III -- Logic in a topos (9--13) & Book VI, 1--4 (propositional logic), 9 (intuitionistic logic), 10
+(Kripke semantics), 11 (Heyting algebras) \\
+IV -- Variable sets (14--16) & Book V, 3 (natural transformations), 9 and 10 (representables, Yoneda),
+16 (limits of presheaves); Book VI, 10 and 11 \\
+\(V\) -- Elementary truth (17--19) & Book VI, 5--8 (predicate logic), 10 (Kripke models with domains) \\
+VI -- Categorial set theory (20--22) & Book V, 7 (natural numbers, choice); Book VI, 12 (ZFC and choice) \\
+VII -- Local truth (23--26) & Book IV, 11 (open sets as truth values), 12 (local homeomorphisms,
+sections); Book V, 10 and 16; Book VI, 11 \\
+VIII -- Adjoints and logical geometry (27--29) & Book V, 4--6 (adjunctions), 15 and 17 (adjoints and limits), 18
+(slices), 19 (filtered colimits); Book IV, 12 (points of a frame) \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\subhead{Notation}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Categories.} \(𝒞\), \(𝒟\) are categories and \(ℰ\), \(ℱ\)
+  toposes, with objects \(a\), \(b\), \(c\), \(d\). Goldblatt says
+  \emph{arrow} where Book V says \emph{map}. \(g ∘ f\) means ``\(f\)
+  first, then \(g\)'', \(1_{a}\) is the identity of \(a\), 0 and 1 are
+  the initial and the terminal object, \({!}_{a}\;{:}\;a → 1\) is the
+  unique arrow, and \(a ↣ b\) marks a monic. \(⟨f, g⟩\) is an arrow into
+  a product and \([f, g]\) an arrow out of a coproduct.
+\item
+  \emph{Subobjects.} \(Ω\) is the subobject classifier, with true :
+  \(1 → Ω\). The \emph{character} of a monic \(f\;{:}\;a ↣ d\) is
+  \(χ_{f}\;{:}\;d → Ω\), and \(\operatorname{true}_{d}\) is
+  \({\operatorname{true}} ∘ {!}_{d}\). \(\operatorname{Sub}(d)\) is the
+  ordered set of subobjects of \(d\), with operations \(∩\), \(∪\),
+  \(−\) (complement) and \(⇛\) (implication); \(f ≃ g\) means that \(f\)
+  and \(g\) are the same subobject.
+\item
+  \emph{Two kinds of connective.} Sentences are written as Goldblatt
+  writes them, with \(∼\), \(∧\), \(∨\) and \(⊃\), and \(≈\) for
+  equality in first-order formulas; Book VI wrote \(¬\) and \(→\) for
+  the first and the last of the four. The signs \(¬\) and \(⇒\) are kept
+  for the truth arrows \(¬\;{:}\;Ω → Ω\) and \(⇒ \;{:}\;Ω × Ω → Ω\) and
+  for the operations of a Heyting algebra. The signs \(∧\) and \(∨\)
+  serve for both. \(ℰ ⊨ α\) means that the sentence \(α\) is valid in
+  \(ℰ\).
+\item
+  \emph{Functor categories.} \(\mathbf{Set}^{𝒞}\) is the category of
+  \emph{covariant} functors \(𝒞 → \mathbf{Set}\), as in Goldblatt. The
+  rest of this book uses contravariant presheaves
+  \(𝒞^{\mathrm{op}} → \mathbf{Set}\); \xref{sec-VII-14}{section 14}
+  explains how the two match. For a poset \(P\) and \(p ∈ P\),
+  \([p) = \{q\;{:}\;p ≤ q\}\), and \(P^{+}\) is the set of hereditary
+  (upward closed) subsets of \(P\).
+\item
+  \emph{Inverse and direct images.} For an arrow \(f\), \(f^{*}\) is
+  pulling back along \(f\); on subobjects it is also written \(f^{-1}\),
+  and \(∃_{f}\) and \(∀_{f}\) are its left and right adjoints. For a
+  geometric morphism \(f\), \(f^{*}\) is the inverse image functor and
+  \(f_{*}\) the direct image functor.
+\item
+  \emph{Particular toposes.} \(\mathbf{Bn}(I)\) is the topos of bundles
+  over a set \(I\), \(\mathbf{Top}(I)\) and \(\operatorname{Sh}(I)\) are
+  two equivalent descriptions of the sheaves over a space \(I\),
+  \(M\)-\(\mathbf{Set}\) is the topos of sets with an action of a monoid
+  \(M\), and \(M_{2}\) is both the monoid \(\{0, 1\}\) under
+  multiplication and its topos.
+\item
+  \emph{Numbers.} As in the whole book, \(ℕ = \{0, 1, 2, \ldots\}\). As
+  an ordered set of stages it is written \(ω\).
+\end{itemize}
+
+\contentspage
+\tocline{special-VII-ready}{}{Am I ready?}
+\tochead{part-VII-I}{Part I – Introducing toposes}
+\tocline{sec-VII-1}{1}{Categories without elements}
+\tocline{sec-VII-2}{2}{Subobjects and the subobject classifier}
+\tocline{sec-VII-3}{3}{Toposes and first examples}
+\tocline{sec-VII-4}{4}{Bundles and sheaves}
+\tocline{sec-VII-5}{5}{Monoid actions}
+\tocline{sec-VII-6}{6}{Power objects and comprehension\toclabel{when needed}}
+\tochead{part-VII-II}{Part II – Topos structure}
+\tocline{sec-VII-7}{7}{Monics equalise, and images}
+\tocline{sec-VII-8}{8}{Extensionality and bivalence}
+\tochead{part-VII-III}{Part III – Logic in a topos}
+\tocline{sec-VII-9}{9}{Truth arrows and topos semantics}
+\tocline{sec-VII-10}{10}{$\operatorname{Sub}(d)$ as a lattice}
+\tocline{sec-VII-11}{11}{Boolean toposes, internal and external}
+\tocline{sec-VII-12}{12}{Implication and extensionality}
+\tocline{sec-VII-13}{13}{Intuitionistic logic and Kripke frames in a topos}
+\tochead{part-VII-IV}{Part IV – Variable sets}
+\tocline{sec-VII-14}{14}{Functor categories as toposes}
+\tocline{sec-VII-15}{15}{Set concepts and Heyting algebras in a poset}
+\tocline{sec-VII-16}{16}{Truth arrows and the validity theorem}
+\tochead{part-VII-V}{Part V – Elementary truth}
+\tocline{sec-VII-17}{17}{First-order languages and models in a topos}
+\tocline{sec-VII-18}{18}{Soundness, Kripke models and completeness}
+\tocline{sec-VII-19}{19}{Partial elements, $Ω$-sets and higher-order logic\toclabel{when needed}}
+\tochead{part-VII-VI}{Part VI – Categorial set theory}
+\tocline{sec-VII-20}{20}{Axioms of choice}
+\tocline{sec-VII-21}{21}{Natural numbers objects}
+\tocline{sec-VII-22}{22}{Formal set theory and toposes\toclabel{optional}}
+\tochead{part-VII-VII}{Part VII – Local truth}
+\tocline{sec-VII-23}{23}{Presheaves and sheaves on a space}
+\tocline{sec-VII-24}{24}{Grothendieck toposes and Lawvere–Tierney topologies}
+\tocline{sec-VII-25}{25}{Geometric modality and Kripke–Joyal semantics}
+\tocline{sec-VII-26}{26}{Sheaves as complete $Ω$-sets\toclabel{optional}}
+\tochead{part-VII-VIII}{Part VIII – Adjoints and logical geometry}
+\tocline{sec-VII-27}{27}{Adjunctions and quantifiers}
+\tocline{sec-VII-28}{28}{Geometric morphisms and points}
+\tocline{sec-VII-29}{29}{Internal logic, geometric logic and classifying toposes}
+\tochead{special-VII-mixed}{Mixed problems}
+\tochead{special-VII-summary}{Summary sheet}
+\tochead{special-VII-next}{From here to Mac Lane and Moerdijk}
+\tochead{answers-VII}{Answers}
+\tochead{special-VII-refs}{References}
+\clearpage\setlength{\parskip}{7pt plus 2pt}

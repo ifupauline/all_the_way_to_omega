@@ -1,0 +1,14 @@
+% Companion 13
+\newcommand{\figCthirteenBundle}{\drawing{\begin{tikzpicture}[x=1.05cm,y=1cm]
+\foreach \s/\k in {0/0,6.4/1} {
+\coordinate (a) at (\s,0); \coordinate (b) at (\s+1.5,-.55); \coordinate (c) at (\s+3.9,0); \coordinate (d) at (\s+2.4,.55);
+\draw[line width=.8pt] (a) -- (b) -- (c) -- (d) -- cycle; \foreach \p in {a,b,c,d} \fill (\p) circle (1.6pt);
+\node[left,font=\small] at (a) {$a$}; \node[below,font=\small] at (b) {$b$}; \node[right,font=\small] at (c) {$a'$}; \node[above right,font=\small,inner sep=1.5pt] at (d) {$b'$};
+\foreach \p in {a,b,c,d} {\coordinate (\p0) at ($(\p)+(0,1.75)$); \coordinate (\p1) at ($(\p)+(0,3.05)$); \draw[gr!60,line width=.5pt,densely dotted] (\p) -- (\p1);}
+\draw[bl,line width=.9pt] (d0) -- (a0) (d1) -- (a1); 
+\ifnum\k=0 \draw[bl,line width=.9pt] (c0) -- (d0) (c1) -- (d1); \else \draw[ac,line width=1.2pt] (c0) -- (d1) (c1) -- (d0); \fi
+\draw[bl,line width=.9pt] (a0) -- (b0) -- (c0) (a1) -- (b1) -- (c1);
+\foreach \p in {a,b,c,d} {\fill (\p0) circle (1.6pt); \fill (\p1) circle (1.6pt);}
+\node[left,font=\small] at (a0) {$0$}; \node[left,font=\small] at (a1) {$1$}; \node[right,font=\small] at (c0) {$0$}; \node[right,font=\small] at (c1) {$1$};}
+\node[font=\small] at (1.95,-1.35) {four times the first row}; \node[font=\small] at (8.35,-1.35) {the PR box};
+\end{tikzpicture}}{\lab{A table as a covering.} The corners of the square are the four measurements, and its sides are the four rows of a table. Above each corner are the results 0 and 1. An edge above a side joins two results that are possible together. Left, for comparison: a table with four rows like the first one. Right: the PR box, where the row $a', b'$ is different. Start at a result and follow the edges once around.}}

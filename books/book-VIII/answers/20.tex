@@ -1,0 +1,154 @@
+\answerhead{sec-\bookid-20}{20}{Locales, points and sober spaces}
+
+\answer{20.1}{}{(a) \(f^{-1}(0) = ∅\) and \(f^{-1}(1) = S\). So \(f_{*}(U) = 1\) if
+\(U = S\), and \(f_{*}(U) = 0\) otherwise.
+
+(b) \(f^{-1}(V) = 1\) if \(x ∈ V\), and 0 otherwise. So
+\(f_{*}(1) = S\), and \(f_{*}(0)\) is the union of the open sets that do
+not contain \(x\), which is \(S ∖ \bar{x}\), where \(\bar{x}\) is the
+closure of \(\{x\}\). It is not \(S\). If \(U ∩ V ⊆ S ∖ \bar{x}\), then
+\(x\) is not in both \(U\) and \(V\), so \(U ⊆ S ∖ \bar{x}\) or
+\(V ⊆ S ∖ \bar{x}\). So it is prime. ∎}
+\answer{20.2}{}{Let \(U = ℝ ∖ \{0\}\) and \(V_{n} = ({−}1/n, 1/n)\) for \(n ≥ 1\). The
+intersection of the \(V_{n}\) is \(\{0\}\), with empty interior. So
+\(U ∨ ⋀V_{n} = U\). But \(U ∪ V_{n} = ℝ\) for every \(n\), so
+\(⋀(U ∨ V_{n}) = ℝ ≠ U\). ∎}
+\answer{20.3}{}{For open \(V ⊆ T\): \(g^{-1}(V) ⊆ U\) iff no point of \(S ∖ U\) is sent
+into \(V\), iff \(V ∩ g(S ∖ U) = ∅\), iff \(V\) misses the closure of
+\(g(S ∖ U)\), since \(V\) is open. The largest such \(V\) is the
+complement of this closure. ∎}
+\answer{20.4}{}{\(p^{-1}(⊤) = 1\) for every \(p\), so
+\(\operatorname{pt}(⊤) = \operatorname{pt}(X)\). \(p^{-1}(U ∧ V) = 1\)
+iff \(p^{-1}(U) = 1\) and \(p^{-1}(V) = 1\), so
+\(\operatorname{pt}(U ∧ V) = \operatorname{pt}(U) ∩ \operatorname{pt}(V)\).
+\(p^{-1}(⋁U_{i}) = 1\) iff \(p^{-1}(U_{i}) = 1\) for some \(i\), so
+\(\operatorname{pt}(⋁U_{i}) = ⋃\operatorname{pt}(U_{i})\). Finally
+\(\operatorname{pt}(f)(q) ∈ \operatorname{pt}(U)\) iff
+\((f ∘ q)^{-1}(U) = q^{-1}(f^{-1}(U)) = 1\) iff
+\(q ∈ \operatorname{pt}(f^{-1}(U))\). ∎}
+\answer{20.5}{}{A frame map \(\{0, 1\} → 𝒪(X)\) must send 0 to \(⊥\) and 1 to \(⊤\), and
+this is a frame map. So there is exactly one map \(X → 1\). The initial
+locale has the frame with one element, in which \(⊥ = ⊤\): every frame
+has exactly one map to it, and this map preserves everything. It is the
+locale of the empty space. ∎}
+\answer{20.6}{}{\(W ≤ U ∨ W\); \(U ∨ (U ∨ W) = U ∨ W\); and
+\(U ∨ (W ∧ W^{\prime}) = (U ∨ W) ∧ (U ∨ W^{\prime})\), since a Heyting
+algebra is distributive (\xref{it-VI-11.2}{Book VI, Proposition 11.2}).
+\(W\) is fixed iff \(U ≤ W\). ∎}
+\answer{20.7}{}{\(W ∧ U ≤ W\) gives \(W ≤ (U ⇒ W)\). For every \(V\):
+\(V ≤ (U ⇒ (U ⇒ W))\) iff \(V ∧ U ∧ U ≤ W\) iff \(V ≤ (U ⇒ W)\), so
+\(j ∘ j = j\). And \(V ≤ (U ⇒ (W ∧ W^{\prime}))\) iff \(V ∧ U ≤ W\) and
+\(V ∧ U ≤ W^{\prime}\), so \(j\) preserves binary meets.
+
+\emph{Isomorphism.} \(U ∧ (U ⇒ W) = U ∧ W\): ``\(≤\)'' is the property
+of \(⇒\), and ``\(≥\)'' holds since \(W ≤ (U ⇒ W)\). So for \(V ≤ U\),
+\(U ∧ (U ⇒ V) = V\). And for \(W\) fixed, \(U ⇒ (U ∧ W) = U ⇒ W = W\):
+for every \(V\), \(V ∧ U ≤ U ∧ W\) iff \(V ∧ U ≤ W\). So \(W ↦ U ∧ W\)
+and \(V ↦ (U ⇒ V)\) are inverse, and both preserve the order. ∎}
+\answer{20.8}{}{\(W ≤ ¬¬W\), \(¬¬¬¬W = ¬¬W\) and
+\(¬¬(W ∧ W^{\prime}) = ¬¬W ∧ ¬¬W^{\prime}\)
+(\xref{it-VI-11.2}{Book VI, Propositions 11.2} and
+\xref{it-VI-11.13}{11.13}). So \(¬¬\) is a nucleus, and by
+\xref{it-VIII-20.9}{Proposition 20.9} its fixed elements form a frame,
+which has all joins, hence all meets. They form a Boolean algebra by
+\xref{it-VI-11.13}{Book VI, Proposition 11.13}. ∎}
+\answer{20.9}{Cancel an injective map on the left or an onto map on the right.}{\emph{Surjection.} If \(f^{-1}\) is injective,
+\(f^{-1} ∘ f_{*} ∘ f^{-1} = f^{-1}\) gives \(f_{*} ∘ f^{-1} = 1\). Then
+\(f_{*}\) is onto. If \(f_{*}\) is onto,
+\(f_{*} ∘ f^{-1} ∘ f_{*} = f_{*}\) gives \(f_{*} ∘ f^{-1} = 1\), so
+\(f^{-1}\) is injective.
+
+\emph{Embedding.} If \(f^{-1}\) is onto, the first equation gives
+\(f^{-1} ∘ f_{*} = 1\), and then \(f_{*}\) is injective. If \(f_{*}\) is
+injective, the second equation gives \(f^{-1} ∘ f_{*} = 1\), so
+\(f^{-1}\) is onto. ∎}
+\answer{20.10}{Sobriety fails for \(S\) because \(S\) itself is irreducible without a
+generic point; pt adds exactly this point.}{The open sets are \(∅\) and the sets with finite complement. \(P = ∅\)
+is prime: two non-empty open sets have a non-empty intersection, since
+\(S\) is infinite. Let \(P = S ∖ A\) with \(A\) finite and non-empty. If
+\(A\) has two different elements \(a\), \(b\), let \(U = S ∖ \{a\}\) and
+\(V = S ∖ (A ∖ \{a\})\). Then \(U ∩ V = P\), but \(U ⊄ P\), since
+\(b ∈ U\), and \(V ⊄ P\), since \(a ∈ V\). So \(P\) is not prime.
+
+If \(A = \{a\}\), then \(P\) is prime
+(\xref{ex-VIII-20.1}{exercise 20.1}). So
+\(\operatorname{pt}(\operatorname{Loc}(S)) = S ∪ \{ω\}\), where \(ω\) is
+the point with prime element \(∅\): it lies in \(\operatorname{pt}(U)\)
+for every \(U ≠ ∅\). The open sets are \(∅\) and \(U ∪ \{ω\}\) for
+\(U ≠ ∅\) open in \(S\). The map \(η\) is the inclusion of \(S\). It is
+not onto, so \(S\) is not sober. The closure of \(\{ω\}\) is the whole
+space: \(ω\) is the missing generic point. ∎}
+\answer{20.11}{A point is a largest ``false'' element \(P\); in a Boolean algebra its
+complement is a smallest ``true'' one.}{Let \(p\) be a point with prime element \(P\), and \(a = ¬P\). Then
+\(a ∨ P = ⊤\) and \(p^{-1}(P) = 0\), so \(p^{-1}(a) = 1\) and \(a ≠ ⊥\).
+Let \(⊥ ≠ b ≤ a\). Then \(b\) is not \(≤ P\), since otherwise
+\(b ≤ P ∧ ¬P = ⊥\). So \(p^{-1}(b) = 1\), hence \(p^{-1}(¬b) = 0\) and
+\(¬b ≤ P\), that is \(a = ¬P ≤ b\). So \(b = a\), and \(a\) is an atom.
+Moreover \(p^{-1}(b) = 0\) iff \(b ≤ P\) iff \(a ∧ b = ⊥\).
+
+Conversely, let \(a\) be an atom and \(P = ¬a ≠ ⊤\). If \(b ∧ c ≤ ¬a\),
+then \(a ∧ b ∧ c = ⊥\). If \(a ∧ b ≠ ⊥\) and \(a ∧ c ≠ ⊥\), both are
+equal to \(a\), and \(a ∧ b ∧ c = a\), which is false. So \(b ≤ ¬a\) or
+\(c ≤ ¬a\): \(P\) is prime. Since \(¬¬a = a\), the two constructions are
+inverse. ∎}
+\answer{20.12}{The law for meets has two variables; with \(⇒\) we can move one of them
+to the other side and treat them one at a time.}{\emph{Only if.} Let \(F\) be the set of fixed elements of \(j\). If all
+\(W_{i}\) are fixed, \(j(⋀W_{i}) ≤ j(W_{i}) = W_{i}\) for all \(i\), so
+\(⋀W_{i}\) is fixed. If \(W\) is fixed, then
+\(j(U ⇒ W) ∧ U ≤ j(U ⇒ W) ∧ j(U) = j((U ⇒ W) ∧ U) ≤ j(W) = W\), so
+\(j(U ⇒ W) ≤ (U ⇒ W)\).
+
+\emph{If.} Let \(j(V) = ⋀\{W ∈ F\;{:}\;V ≤ W\}\). Since \(F\) is closed
+under meets, \(j(V) ∈ F\), it is the least element of \(F\) above \(V\),
+and \(F\) is the set of fixed elements. So \(V ≤ j(V)\),
+\(j(j(V)) = j(V)\), and \(j\) preserves the order.
+
+It remains to show \(j(U) ∧ j(V) ≤ j(U ∧ V)\). Let \(W = j(U ∧ V) ∈ F\).
+Then \(U ≤ (V ⇒ W) ∈ F\), so \(j(U) ≤ (V ⇒ W)\), that is
+\(V ≤ (j(U) ⇒ W) ∈ F\). So \(j(V) ≤ (j(U) ⇒ W)\), that is
+\(j(U) ∧ j(V) ≤ W\). ∎}
+\answer{20.13}{A point \(t\) is seen by the open set that misses only \(t\); in a
+\(T_{1}\) space there is one.}{The nucleus of the subspace \(R\) is \(j_{R}(U) =\) the largest open
+\(V\) with \(V ∩ R ⊆ U ∩ R\). Let \(R ≠ R^{\prime}\), say
+\(t ∈ R ∖ R^{\prime}\), and let \(U = T ∖ \{t\}\), an open set.
+\(T ∩ R^{\prime} = R^{\prime} ⊆ U\), so \(j_{R^{\prime}}(U) = T\). If
+\(V ∩ R ⊆ U\), then \(t ∉ V\), so \(j_{R}(U) = U ≠ T\). So the nuclei
+are different. ∎
+
+If \(T\) has two points and only the open sets \(∅\) and \(T\), each
+one-point subspace \(R\) has the same traces, \(∅\) and \(R\), so both
+give the identity nucleus, as does \(T\) itself.}
+\answer{20.14}{``Dense'' bounds \(j\) at \(⊥\) only; the law for meets carries the
+bound to every \(U\), using that \(U\) and \(¬U\) are disjoint.}{\(¬¬⊥ = ¬⊤ = ⊥\), so \(X_{¬¬}\) is dense. Let \(j(⊥) = ⊥\). For every
+\(U\), \(j(U) ∧ ¬U ≤ j(U) ∧ j(¬U) = j(U ∧ ¬U) = j(⊥) = ⊥\), so
+\(j(U) ≤ ¬¬U\). By \xref{it-VIII-20.10}{Theorem 20.10} and the remark
+after it, \(X_{¬¬}\) is contained in \(X_{j}\).
+
+\emph{Application.} For a subspace \(R\) of \(T\), \(j_{R}(∅)\) is the
+largest open set disjoint from \(R\). It is empty iff \(R\) is dense in
+\(T\). Both \(ℚ\) and \(ℝ ∖ ℚ\) are dense in \(ℝ\), so both sublocales
+contain \(ℝ_{¬¬}\). It is not trivial, by
+\xref{it-VIII-20.11}{Theorem 20.11}. ∎
+
+So two disjoint subsets of \(ℝ\), seen as sublocales, still overlap, in
+a part without points.}
+\answer{20.15}{The adjunction says that every map from a space into \(X\) passes
+through \(\operatorname{pt}(X)\); so the spatial part of \(X\) can only
+be the image of \(ε\).}{\(ε^{-1}(U) = \operatorname{pt}(U)\), and every open set of
+\(\operatorname{pt}(X)\) has this form. So \(ε^{-1}\) is onto and \(ε\)
+is an embedding. Its nucleus is
+\(j(U) = ε_{*}(\operatorname{pt}(U)) = ⋁\{V\;{:}\;\operatorname{pt}(V) ⊆ \operatorname{pt}(U)\}\).
+By \xref{it-VIII-20.4}{Lemma 20.4},
+\(\operatorname{pt}(V) ⊆ \operatorname{pt}(U)\) says: every prime \(P\)
+with \(U ≤ P\) has \(V ≤ P\). This holds iff \(V ≤ ⋀\)\{\(P\;{:}\;P\)
+prime, \(U ≤ P\)\}. So \(j(U)\) is this meet. By
+\xref{it-VIII-20.10}{Theorem 20.10},
+\(X_{j} ≅ \operatorname{Loc}(\operatorname{pt}(X))\), which has enough
+points (\xref{it-VIII-20.7}{Proposition 20.7}).
+
+Let \(h\;{:}\;Z → X\) be an embedding, where \(Z\) has enough points.
+Then \(Z ≅ \operatorname{Loc}(S)\), and by
+\xref{it-VIII-20.5}{Theorem 20.5} the map \(h\) factors as
+\(\operatorname{Loc}(S) → \operatorname{Loc}(\operatorname{pt}(X)) → X\),
+the first map being Loc of the transpose. So \(h\) factors through
+\(ε\), and \(Z\) is contained in \(X_{j}\). ∎}

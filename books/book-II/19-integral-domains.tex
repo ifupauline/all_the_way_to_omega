@@ -1,0 +1,230 @@
+\gdef\seclabel{When needed}\sectionpage{19}{Integral domains}{after Pinter, chapter 20\par\lab{You need} \xref{sec-II-11}{Sections 11} (equivalence classes),
+\xref{sec-II-12}{12} (Lagrange) and \xref{sec-II-16}{16} (rings,
+divisors of zero)\par\lab{When needed:} for fields of fractions, before
+\xref{sec-VIII-19}{Book VIII, section 19}.}
+
+\head{The question}
+
+What does the absence of divisors of zero tell us about a ring, and can
+such a ring always be put inside a field?
+
+\head{The idea}
+
+The characteristic records how the integers sit inside a ring \(A\) with
+unity: in \(ℚ\), adding 1 to itself never gives 0; in \(ℤ_{7}\) it does
+after 7 steps.
+
+\figIInineteenCircle
+
+The field of quotients repeats the construction of \(ℚ\) from \(ℤ\) for
+any domain, and it is a direct application of equivalence classes
+(\xref{sec-II-11}{section 11}).
+
+\head{The characteristic}
+
+\nexttarget{it-\bookid-19.1}\statement{Definition 19.1}{Multiples and additive order}{}{For an element $a$ of a ring and an integer \(n ≥ 1\),
+\(n · a = a + \cdots + a\) (\(n\) terms); also \(0 · a = 0\) and
+\(({−}n) · a = {−}(n · a)\). These are the laws of exponents
+(\xref{sec-II-9}{section 9}) in additive notation: for all integers
+\(m\), \(n\),
+
+\display{(m + n) \cdot a = m \cdot a + n \cdot a \qquad m \cdot (n \cdot a) = (mn) \cdot a \qquad (m \cdot a)(n \cdot b) = (mn) \cdot (ab)}
+
+In a ring with unity, \(n · a = (n · 1)a\). The \emph{additive order} of
+$a$ is its order in the group \(⟨A, + ⟩\).}
+
+\nexttarget{it-\bookid-19.2}\statement{Definition 19.2}{Characteristic}{}{A ring with unity has \emph{characteristic} \(n\) if \(n\) is the least
+integer \(n ≥ 1\) with \(n · 1 = 0\). If there is no such \(n\), it has
+\emph{characteristic 0}.}
+
+\nexttarget{it-\bookid-19.3}\statement{Theorem 19.3}{}{Pinter, ch. 20, Theorem 1}{In an integral domain, every non-zero element has the same additive
+order as 1. The proof is \xref{ex-II-19.2}{exercise 19.2}.}
+
+\nexttarget{it-\bookid-19.4}\statement{Theorem 19.4}{}{Pinter, ch. 20, Theorem 2}{The characteristic of an integral domain is 0 or a prime. The proof is
+\xref{ex-II-19.3}{exercise 19.3}.}
+
+Since \(n · a = (n · 1)a\), a domain forces every non-zero element to
+have the same additive order, and a composite characteristic \(mn\)
+would make \((m · 1)(n · 1) = 0\), a product of non-zero elements.
+
+\head{Powers in characteristic \(p\)}
+
+\nexttarget{it-\bookid-19.5}\statement{Theorem 19.5}{Freshman's dream}{Pinter, ch. 20, Theorem 3}{In an integral domain of characteristic \(p\),
+
+\display{(a + b)^p = a^p + b^p \quad \text{for all } a, b}}
+
+The identity \((a + b)^{p} = a^{p} + b^{p}\), the ``freshman's dream'',
+is true in characteristic \(p\) because every middle binomial
+coefficient is a multiple of \(p\).
+
+\figIInineteenPascal
+
+\emph{Proof.} The binomial theorem holds in every commutative ring
+(Pinter, ch. 17, exercise L). For \(0 < k < p\), the binomial
+coefficient \(p!/(k!(p − k)!)\) is a multiple of \(p\): \(p\) divides
+the numerator, and not the denominator, whose factors are all less than
+\(p\) (Euclid's lemma, \xref{it-I-15.6}{Book I, Corollary 15.6}). Since
+\(p · x = (p · 1)x = 0\) for every \(x\), all middle terms vanish. ∎
+
+\emph{Example.} \(ℤ_{5}\) has characteristic 5, and \(x ↦ x^{5}\) is the
+identity on \(ℤ_{5}\): \(2^{5} = 32 = 2\), \(3^{5} = 243 = 3\),
+\(4^{5} = 1024 = 4\). So \((a + b)^{5} = a + b = a^{5} + b^{5}\), as
+\xref{it-II-19.5}{Theorem 19.5} predicts.
+
+\head{Finite domains are fields}
+
+\nexttarget{it-\bookid-19.6}\statement{Theorem 19.6}{}{Pinter, ch. 20, Theorem 4}{Every finite integral domain is a field. The proof is
+\xref{ex-II-19.6}{exercise 19.6}.}
+
+The reason is a count. In a finite domain, multiplication by \(a ≠ 0\)
+is injective, hence surjective, so it reaches 1: finiteness turns
+cancellation into division.
+
+\head{The field of quotients}
+
+\nexttarget{it-\bookid-19.7}\statement{Definition 19.7}{Field of quotients}{}{Let \(A\) be an integral domain, and \(S\) the set of pairs \((a, b)\)
+of elements of \(A\) with \(b ≠ 0\). Put \((a, b) ∼ (c, d)\) if
+\(ad = bc\); this is an equivalence relation
+(\xref{ex-II-19.14}{exercise 19.14}). Write \([a, b]\) for the class of
+\((a, b)\), and \(A^{*}\) for the set of classes, with
+
+\display{[a, b] + [c, d] = [ad + bc,\ bd] \qquad [a, b]\,[c, d] = [ac,\ bd]}}
+
+Think of \([a, b]\) as the fraction \(a/b\); the relation \(∼\) says
+when two fractions are equal. The field of quotients of \(ℤ\) is \(ℚ\),
+where the pairs \((1, 2)\), \((2, 4)\) and \(({−}3, {−}6)\) lie in one
+class, the number \(1/2\).
+
+\figIInineteenFractions
+
+\nexttarget{it-\bookid-19.8}\statement{Theorem 19.8}{}{}{\(A^{*}\) is a field, and \(a ↦ [a, 1]\) is an injective homomorphism
+from \(A\) into \(A^{*}\). So \(A^{*}\) contains a copy of \(A\); it is
+the \emph{field of quotients} of \(A\).}
+
+\head{Proof, step by step: the field of quotients (Theorem 19.8)}
+
+\begin{steps}
+\step{The operations stay inside \(S\).}{This is the first place the domain hypothesis is used; transitivity of
+\(∼\) is the second (\xref{ex-II-19.14}{exercise 19.14}).}{\(bd ≠ 0\) because \(b\), \(d ≠ 0\) and \(A\) has no divisors of zero.}
+\step{Well defined.}{The operations are defined on representatives, so we must check that the
+class of the result does not depend on them.}{If \([a, b] = [r, s]\), that is $as = br$, then for multiplication
+$(ac)(sd) = (as)(cd) = (br)(cd) = (bd)(rc)$, so \([ac, bd] = [rc, sd]\).
+Addition is \xref{ex-II-19.9}{exercise 19.9}. Changing the second pair
+is symmetric.}
+\step{Ring axioms.}{\([1, 1] = [0, 1]\) would mean \(1 = 0\), which a domain excludes.}{Each axiom reduces to an identity in \(A\), as for fractions. The zero
+is \([0, 1]\), the unity is \([1, 1] ≠ [0, 1]\), and
+\({−}[a, b] = [{−}a, b]\).}
+\step{Inverses.}{\([x, y] = [0, 1]\) exactly when \(x = 0\).}{If \([a, b] ≠ [0, 1]\), then \(a ≠ 0\), so \([b, a]\) is defined, and
+\([a, b][b, a] = [ab, ab] = [1, 1]\).}
+\step{$A$ inside \(A^{*}\).}{This identifies $a$ with the fraction \(a/1\).}{\(a ↦ [a, 1]\) respects sums and products, by the formulas with
+\(b = d = 1\), and it is injective because \([a, 1] = [c, 1]\) means
+\(a = c\). ∎}
+\end{steps}
+
+\head{The smallest field containing \(A\)}
+
+\nexttarget{it-\bookid-19.9}\statement{Theorem 19.9}{The smallest field containing \(A\)}{}{If \(A\) is a subring of a field \(F\), with the same unity, then
+\(\{ab^{-1}\;{:}\;a, b ∈ A, b ≠ 0\}\) is a subfield of \(F\) isomorphic
+to \(A^{*}\). So \(A^{*}\) is, up to isomorphism, the smallest field
+containing \(A\).}
+
+\emph{Proof.} \([a, b] ↦ ab^{-1}\) is well defined ($as = br$ gives
+\(ab^{-1} = rs^{-1}\)), respects the operations (as fractions do), and
+is injective because \(ab^{-1} = 0\) forces \(a = 0\). Every field
+containing \(A\) contains all the \(ab^{-1}\). ∎
+
+\begin{mistakes}
+\mistake{Calling \(ℤ_{6}\) a domain of characteristic 6.}{\(ℤ_{6}\) has characteristic 6, but it is not a domain at all; that is
+exactly why a composite characteristic is possible there.}
+\mistake{Using \((a + b)^{p} = a^{p} + b^{p}\) outside characteristic \(p\).}{In \(ℚ\), \((1 + 1)^{2} = 4 ≠ 2\); the identity needs \(p · 1 = 0\).}
+\mistake{Forgetting the condition \(b ≠ 0\) in the pairs \((a, b)\), or the role
+of ``no divisors of zero''.}{Both are needed, to keep \(bd ≠ 0\) and to make \(∼\) transitive.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+The field of quotients has a universal property: any injective
+homomorphism from \(A\) into a field \(F\) extends uniquely to a
+homomorphism \(A^{*} → F\).
+
+\figIInineteenTriangle
+
+So \(A^{*}\) is characterised up to isomorphism by maps rather than by
+its construction. This is the general pattern of \emph{localization} in
+commutative algebra, and of the universal constructions of
+\xref{sec-V-4}{Book V, sections 4}--\xref{sec-V-6}{6} (adjunctions and
+initial objects).
+
+\takeaway{An integral domain has characteristic 0 or a prime; finite domains are
+fields, and every domain embeds in its field of quotients.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-19.3}{19.3},
+\xref{ex-\bookid-19.5}{19.5}, \xref{ex-\bookid-19.8}{19.8},
+\xref{ex-\bookid-19.10}{19.10}, \xref{ex-\bookid-19.14}{19.14}.
+
+\exercise{19.1}{}{}{Find the characteristic of \(ℚ\), \(ℤ_{7}\), \(ℤ_{6}\) and
+\(ℤ_{2} × ℤ_{4}\).}
+\exercise{19.2}{◆}{}{Prove that in an integral domain, every non-zero element has the same
+additive order as 1.}
+\exercise{19.3}{◆}{}{Prove that the characteristic of an integral domain is 0 or a prime.}
+\exercise{19.4}{}{}{Find all the solutions of \(x^{2} − 5x + 6 = 0\) in \(ℤ_{7}\), and all
+its solutions in \(ℤ_{12}\). Why can the second equation have more than
+two?}
+\exercise{19.5}{◆}{cf. Pinter, ch. 20}{In an integral domain of characteristic \(p\), show that \(x ↦ x^{p}\)
+is an injective ring homomorphism, and that it is an isomorphism if the
+domain is finite.}
+\exercise{19.6}{◆}{}{Prove that every finite integral domain is a field.}
+\exercise{19.7}{}{}{Find the inverse of every non-zero element of \(ℤ_{11}\).}
+\exercise{19.8}{}{cf. Pinter, ch. 17}{In an integral domain, show that \(x^{2} = x\) only for \(x = 0\), 1,
+and \(x^{2} = 1\) only for \(x = ± 1\). Find a ring with more solutions
+of \(x^{2} = 1\).}
+\exercise{19.9}{}{cf. Pinter, ch. 20}{In the field of quotients, show that addition is well defined: if
+\((a, b) ∼ (r, s)\), then $(ad + bc,\, bd) \sim (rd + sc,\, sd)$.}
+\exercise{19.10}{}{}{What is the field of quotients of \(ℤ[i] = \{a + bi\;{:}\;a, b ∈ ℤ\}\)?
+Of a field \(F\)?}
+\exercise{19.11}{}{}{What is the characteristic of \(ℤ_{3} × ℤ_{5}\)? Is it an integral
+domain?}
+\exercise{19.12}{}{cf. Pinter, ch. 20}{In a domain of characteristic \(p\), prove that
+\((a + b)^{p^{2}} = a^{p^{2}} + b^{p^{2}}\).}
+\exercise{19.13}{}{cf. Pinter, ch. 18}{Prove that a subring of a field that contains the unity of the field is
+an integral domain.}
+\exercise{19.14}{◆}{cf. Pinter, ch. 20}{Prove that \((a, b) ∼ (c, d) ⟺ ad = bc\) is an equivalence relation on
+\(S\). Where exactly is ``no divisors of zero'' used?}
+\exercise{19.15}{★}{cf. Pinter, ch. 20}{Prove that there is no integral domain with exactly 6 elements.}
+
+\hinthead
+
+\hint{19.2}{\(n · a = (n · 1)a\).}
+\hint{19.3}{If the characteristic were \(mn\) with \(1 < m\), \(n\), look at
+\((m · 1)(n · 1)\). Can the characteristic be 1?}
+\hint{19.5}{\(x ↦ x^{p}\) preserves products by commutativity, and sums by
+\xref{it-II-19.5}{Theorem 19.5}.}
+\hint{19.6}{For \(a ≠ 0\), the map \(x ↦ ax\) is injective.}
+\hint{19.14}{For transitivity, you will need to cancel a non-zero element.}
+\hint{19.15}{All non-zero elements have the same additive order, a prime \(p\). Then
+apply \xref{ex-II-12.12}{exercise 12.12} to the additive group.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  The kernel of a ring homomorphism is an ideal
+  (\xref{it-II-17.5}{Theorem 17.5}), and a field has no ideals but
+  \(\{0\}\) and itself (\xref{it-II-17.6}{Theorem 17.6}).
+\item
+  If \(J\) is a maximal ideal of a commutative ring with unity \(A\),
+  then \(A/J\) is a field (\xref{it-II-18.5}{Theorem 18.5}).
+\item
+  A finite integral domain is a field (\xref{it-II-19.6}{Theorem 19.6}),
+  and the characteristic of an integral domain is 0 or a prime
+  (\xref{it-II-19.4}{Theorem 19.4}).
+\item
+  A ring has the cancellation property if and only if it has no divisors
+  of zero (\xref{it-II-16.5}{Theorem 16.5}).
+\item
+  The field of quotients of an integral domain is a field containing a
+  copy of the domain (\xref{it-II-19.8}{Theorem 19.8}).
+\end{enumerate}}

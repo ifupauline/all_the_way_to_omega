@@ -1,0 +1,128 @@
+\answerhead{sec-\bookid-6}{6}{Power objects and comprehension}
+
+\answer{6.1}{}{The inverse sends \(g\;{:}\;B → 𝒫(A)\) to
+\(R_{g} = \{(x, y)\;{:}\;y ∈ g(x)\}\). The function associated with
+\(R_{g}\) sends \(x\) to
+\(\{y\;{:}\;(x, y) ∈ R_{g}\} = \{y\;{:}\;y ∈ g(x)\} = g(x)\), so it is
+\(g\); and \(R_{g}\) for \(g = f_{R}\) is \(R\). ∎}
+\answer{6.2}{}{$(g × 1_A)^{-1}({∈_A}) = \{(x, y) : y ∈ g(x)\}$. This equals \(R\) iff,
+for every \(x\), \(g(x) = \{y\;{:}\;(x, y) ∈ R\} = f_{R}(x)\), iff
+\(g = f_{R}\). ∎}
+\answer{6.3}{}{By \xref{it-VII-6.2}{Theorem 6.2}, \(𝒫(1) = Ω^{1}\), and \(Ω^{1} ≅ Ω\)
+by \xref{it-VII-1.7}{Theorem 1.7} (e). (Power objects are unique up to
+iso, \xref{ex-VII-6.14}{exercise 6.14}, so any choice of \(𝒫(1)\)
+works.) ∎}
+\answer{6.4}{}{${∈_A} ≅ \{(χ, y) ∈ 2^A × A : χ(y) = 1\}$, the pullback of true along
+\(\operatorname{ev}(χ, y) = χ(y)\).}
+\answer{6.5}{}{Componentwise: the power object of \((A, B)\) is \((𝒫(A), 𝒫(B))\), with
+membership $({∈_A}, {∈_B})$. Indeed the exponential of \(Ω = (2, 2)\) by
+\((A, B)\) is \((2^{A}, 2^{B})\) (\xref{sec-VII-1}{section 1}), and ev
+is computed in each component.}
+\answer{6.6}{}{\(\{x\;{:}\;\operatorname{true}_{b}\}\) is the pullback of true along
+\(\operatorname{true}_{b}\), which is \(1_{b}\)
+(\xref{ex-VII-2.6}{exercise 2.6}): the whole of \(b\).
+\(\{x\;{:}\;χ_{f}\}\) is a pullback of true along \(χ_{f}\), which is
+\(f\) by the \(Ω\)-axiom. In \(\mathbf{Set}\), \(\{x\;{:}\;φ\}\) is the
+set of prime numbers with its inclusion into \(ℕ\). ∎}
+\answer{6.7}{}{\(f_{Δ}(x) = \{y\;{:}\;(x, y) ∈ Δ\} = \{y\;{:}\;y = x\} = \{x\}\). ∎}
+\answer{6.8}{}{\(\operatorname{Sub}(b × a) ≅ ℰ(b × a, Ω) ≅ ℰ(b, Ω^{a})\), by
+\xref{it-VII-2.7}{Theorem 2.7} and exponential adjointness.
+Equivalently, by \xref{it-VII-6.2}{Theorem 6.2}, \(r ↦ f_{r}\). ∎}
+\answer{6.9}{}{Let 1 denote the identity of \(𝒫(a)\); then \(1 × 1_{a}\) is the
+identity of \(𝒫(a) × a\). The square with \({∈_{a}}\) on two opposite
+sides and identities on the other two is a pullback (every square with
+two parallel identities and the same monic on both sides is). So
+\({∈_{a}}\) is a pullback of \({∈_{a}}\) along \(1 × 1_{a}\), and by
+uniqueness in \xref{it-VII-6.1}{Definition 6.1} the arrow corresponding
+to \({∈_{a}}\) is the identity of \(𝒫(a)\). ∎}
+\answer{6.10}{}{By \xref{it-VII-6.2}{Theorem 6.2}, \(𝒫(p) = Ω^{p}\). By
+\xref{it-VII-4.2}{Proposition 4.2}, the stalk of \(Ω^{p}\) over \(i\) is
+the set of functions from \(A_{i}\) to the stalk of \(Ω\) over \(i\),
+which is \(\{0, 1\}\); and a function \(A_{i} → \{0, 1\}\) is a subset
+of \(A_{i}\). So the stalk over \(i\) is \(𝒫(A_{i})\).
+
+Evaluation sends \(((i, U), x)\), with \(x ∈ A_{i}\), to \((1, i)\) if
+\(x ∈ U\) and \((0, i)\) otherwise, so \({∈_{p}}\), the pullback of true
+along ev, is the bundle of triples \((i, U, x)\) with \(U ⊆ A_{i}\) and
+\(x ∈ U\), stalk by stalk the membership relation of \(\mathbf{Set}\). ∎}
+\answer{6.11}{}{By \xref{it-VII-6.2}{Theorem 6.2} and \xref{it-VII-5.3}{Theorem 5.3},
+\(𝒫(X) = Ω^{X}\) is the set of equivariant maps
+\(f\;{:}\;M × X → L_{M}\), with \((m·f)(n, x) = f(n \ast m, x)\). By
+\xref{it-VII-2.7}{Theorem 2.7} (in \(M\)-\(\mathbf{Set}\)),
+\(f ↦ S_{f} = \{(n, x)\;{:}\;f(n, x) = M\}\) is a bijection from these
+maps to the sub-\(M\)-sets of \(M × X\). Transporting the action,
+\(m·f\) corresponds to
+\(\{(n, x)\;{:}\;f(n \ast m, x) = M\} = \{(n, x)\;{:}\;(n \ast m, x) ∈ S_{f}\}\).
+
+Finally \({∈_{X}}\) is the pullback of true along
+\(\operatorname{ev}(f, x) = f(e, x)\), that is the pairs with
+\(f(e, x) = M\), which means \((e, x) ∈ S_{f}\). ∎
+
+For \(X = 1\) this gives the sub-\(M\)-sets of \(M\), the left ideals
+(\xref{ex-VII-5.12}{exercise 5.12}): \(𝒫(1) ≅ Ω\), as it should.}
+\answer{6.12}{}{By \xref{it-VII-6.2}{Theorem 6.2}, \(𝒫(f) = t^{f}\), and by
+\xref{ex-VII-1.15}{exercise 1.15} this is \(π\;{:}\;E → 2^{B}\), where
+\(E\) is the set of arrows \((h, k)\) from \(f\) to \(t\) and
+\(π(h, k) = k\). By \xref{it-VII-2.7}{Theorem 2.7} and
+\xref{it-VII-3.5}{Lemma 3.5}, the arrows \(f → t\) are the characters of
+the subobjects \((A^{\prime}, B^{\prime})\) of \(f\), that is of the
+pairs with \(f(A^{\prime}) ⊆ B^{\prime}\), and the second component of
+the character of \((A^{\prime}, B^{\prime})\) is the characteristic
+function of \(B^{\prime}\) (\xref{it-VII-3.6}{Theorem 3.6}). Identifying
+\(2^{B}\) with \(𝒫(B)\), \(π\) becomes
+\((A^{\prime}, B^{\prime}) ↦ B^{\prime}\). ∎
+
+The membership relation consists of the pairs
+\(((A^{\prime}, B^{\prime}), a)\) with \(a ∈ A^{\prime}\) in the first
+component and \((B^{\prime}, b)\) with \(b ∈ B^{\prime}\) in the second,
+since ev evaluates the first component of the character at \(a\), which
+is 1 exactly when \(a ∈ A^{\prime}\).}
+\answer{6.13}{``Everything is a member of every subset'' can only happen if there is
+nothing to be a member.}{If \(a ≅ 0\), then \(𝒫(a) × a ≅ 0\) by \xref{it-VII-1.7}{Theorem 1.7}
+(a), and \(\operatorname{Sub}(0)\) has only one element
+(\xref{ex-VII-3.14}{exercise 3.14}), so \({∈_{a}}\) is the whole.
+Conversely, suppose \({∈_{a}}\) is an iso. Every relation
+\(r\;{:}\;R ↣ b × a\) is a pullback of \({∈_{a}}\), and a pullback of an
+iso is an iso, so every relation is an iso. Take \(b = 1\) and
+\(r\;{:}\;0 → 1 × a\), which is monic by \xref{it-VII-1.7}{Theorem 1.7}
+(d). It is an iso, so \(1 × a ≅ 0\), and \(a ≅ 1 × a ≅ 0\). ∎}
+\answer{6.14}{Every ``unique up to isomorphism'' proof for an object defined by a
+universal pullback property goes this way; compare
+\xref{it-VII-2.5}{Proposition 2.5}.}{\({∈^{\prime}}\) is a relation between \(P^{\prime}\) and \(a\), so
+there is a unique \(u\;{:}\;P^{\prime} → P\) with ${\in'}$ a pullback of
+\(∈\) along \(u × 1_{a}\); likewise a unique
+\(u^{\prime}\;{:}\;P → P^{\prime}\) with ${\in}$ a pullback of
+\({∈^{\prime}}\) along \(u^{\prime} × 1_{a}\). Placing the two squares
+side by side, the pullback lemma shows that \(∈\) is a pullback of \(∈\)
+along \((u × 1_{a}) ∘ (u^{\prime} × 1_{a}) = (u ∘ u^{\prime}) × 1_{a}\).
+But \(∈\) is also a pullback of itself along \(1_{P} × 1_{a}\)
+(\xref{ex-VII-6.9}{exercise 6.9}). By uniqueness,
+\(u ∘ u^{\prime} = 1_{P}\); in the same way
+\(u^{\prime} ∘ u = 1_{P^{\prime}}\). ∎}
+\answer{6.15}{In \(\mathbf{Set}\), \(\{x\} = \{y\}\) forces \(x = y\) because \(x\) is
+the only member of \(\{x\}\); the arrow version of ``the members of
+\(\{x(c)\}\)'' is the pullback of membership along \(s ∘ x\), which is
+the graph of \(x\).}{\emph{The graph.} The square with top \(x\;{:}\;c → a\), left side
+\(⟨1_{c}, x⟩\), right side \(⟨1_{a}, 1_{a}⟩\) and bottom \(x × 1_{a}\)
+commutes: \((x × 1_{a}) ∘ ⟨1_{c}, x⟩ = ⟨x, x⟩ = ⟨1_{a}, 1_{a}⟩ ∘ x\).
+
+It is a pullback: if \((x × 1_{a}) ∘ s = ⟨1_{a}, 1_{a}⟩ ∘ t\) for
+\(s\;{:}\;z → c × a\) and \(t\;{:}\;z → a\), then
+\(x ∘ {\operatorname{pr}_{c}} ∘ s = t = {\operatorname{pr}_{a}} ∘ s\),
+so
+\(s = ⟨{\operatorname{pr}_{c}} ∘ s, x ∘ {\operatorname{pr}_{c}} ∘ s⟩ = ⟨1_{c}, x⟩ ∘ ({\operatorname{pr}_{c}} ∘ s)\)
+and \(t = x ∘ ({\operatorname{pr}_{c}} ∘ s)\); the factorisation
+\({\operatorname{pr}_{c}} ∘ s\) is unique, since
+\({\operatorname{pr}_{c}} ∘ ⟨1_{c}, x⟩ = 1_{c}\) makes \(⟨1_{c}, x⟩\)
+monic.
+
+\emph{\(s\) is monic.} By definition the diagonal is a pullback of
+\({∈_{a}}\) along \(s × 1_{a}\). Let \(x\), \(y\;{:}\;c → a\) with
+\(s ∘ x = s ∘ y\). Since
+\((s ∘ x) × 1_{a} = (s × 1_{a}) ∘ (x × 1_{a})\),
+\xref{ex-VII-1.9}{exercise 1.9} shows that the pullback of \({∈_{a}}\)
+along \((s ∘ x) × 1_{a}\) is the pullback of the diagonal along
+\(x × 1_{a}\), the graph \(⟨1_{c}, x⟩\); likewise for \(y\). Equal
+arrows give \(≃\) pullbacks, so \(⟨1_{c}, x⟩ = ⟨1_{c}, y⟩ ∘ h\) for an
+iso \(h\). Comparing first components, \(1_{c} = h\), and then
+\(x = y\). ∎}

@@ -1,0 +1,163 @@
+\answerhead{sec-\bookid-16}{16}{Truth arrows and the validity theorem}
+
+\answer{16.1}{}{By \xref{it-VII-15.6}{Theorem 15.6},
+\(\operatorname{false}_{p}(0) = \{q ≥ p\;{:}\;1_{pq}(0) ∈ 0_{q}\}\),
+where 1 and 0 are the terminal and initial objects. Since \(0_{q} = ∅\),
+no \(q\) qualifies, and \(\operatorname{false}_{p}(0) = ∅\). ∎}
+\answer{16.2}{}{Assume the claim for \(β\) and \(γ\). By
+\xref{it-VII-16.1}{Theorem 16.1},
+\(V^{\prime}(β ∧ γ)_{p} = V^{\prime}(β)_{p} ∩ V^{\prime}(γ)_{p} = M(β)_{p} ∩ M(γ)_{p}\),
+which is \((M(β) ∩ M(γ))_{p}\) by \xref{it-VII-15.5}{Theorem 15.5} (A),
+and \(M(β) ∩ M(γ) = M(β ∧ γ)\). Likewise
+\(V^{\prime}(β ∨ γ)_{p} = M(β)_{p} ∪ M(γ)_{p} = (M(β) ∪ M(γ))_{p} = M(β ∨ γ)_{p}\)
+by \xref{it-VII-15.5}{Theorem 15.5} (B). ∎}
+\answer{16.3}{}{\(\mathbf{Set}^{→}\) is \(\mathbf{Set}^{P}\) for \(P = \{0 < 1\}\). In
+the model \(V(π) = \{1\}\), \(M({∼}{∼}π ⊃ π) = \{1\} ≠ P\)
+(\xref{ex-VII-13.6}{exercise 13.6}), so \(P ⊭ {∼}{∼}π ⊃ π\), and by
+\xref{it-VII-16.3}{Theorem 16.3}, \(\mathbf{Set}^{→}\) does not validate
+it. ∎}
+\answer{16.4}{Stop the clock at stage \(n − 1\). The map \(h\) does this, and \((∗)\)
+says that the future of \(h(k)\) in \(P\) looks the same as the future
+of \(k\) in \(ω\).}{By the Validity Theorem (\xref{it-VII-16.3}{Theorem 16.3}), it is enough
+to show that \(ω ⊨ α\) implies \(P ⊨ α\). Let \(h\;{:}\;ω → P\),
+\(h(k) = \operatorname{min}(k, n − 1)\). It is surjective and preserves
+the order. It has one more property: \((∗)\) the elements above \(h(k)\)
+in \(P\) are exactly the \(h(l)\) with \(l ≥ k\). Indeed, let
+\(j ≥ h(k)\). If \(j = h(k)\), take \(l = k\). If \(j > h(k)\), then
+\(h(k) < n − 1\), so \(h(k) = k\), and \(l = j\) works. Conversely,
+\(l ≥ k\) gives \(h(l) ≥ h(k)\).
+
+Let \(V\) be a valuation on \(P\), and let
+\(V^{\prime}(π) = h^{-1}(V(π))\), which is a hereditary subset of \(ω\).
+Write \(M\) and \(M^{\prime}\) for the two models. We show
+\(M^{\prime}(α) = h^{-1}(M(α))\) by induction on \(α\). For \(∧\) and
+\(∨\) this holds because inverse images preserve \(∩\) and \(∪\). For
+\(⊃\): \(k ∈ M^{\prime}(α ⊃ β)\) means that for all \(l ≥ k\), if
+\(h(l) ∈ M(α)\) then \(h(l) ∈ M(β)\). By \((∗)\), this means that for
+all \(j ≥ h(k)\), if \(j ∈ M(α)\) then \(j ∈ M(β)\), that is,
+\(h(k) ∈ M(α ⊃ β)\). The case \(∼\) is similar.
+
+If \(ω ⊨ α\), then \(M^{\prime}(α) = ω\), so \(h(k) ∈ M(α)\) for every
+\(k\). Since \(h\) is surjective, \(M(α) = P\). So \(P ⊨ α\). ∎}
+\answer{16.5}{}{The fork is not weakly linear: \(0 ≤ 1\) and \(0 ≤ 2\), and 1, 2 are
+incomparable. By \xref{it-VII-13.12}{Theorem 13.12} (b),
+\(P ⊭ (π_{1} ⊃ π_{2}) ∨ (π_{2} ⊃ π_{1})\) (take \(V(π_{1}) = \{1\}\),
+\(V(π_{2}) = \{2\}\)), and by \xref{it-VII-16.3}{Theorem 16.3} neither
+does \(\mathbf{Set}^{P}\) for the fork. ∎}
+\answer{16.6}{}{By \xref{it-VII-16.3}{Theorem 16.3},
+\(\mathbf{Set}^{P} ⊨ {∼}π ∨ {∼}{∼}π\) iff \(P ⊨ {∼}π ∨ {∼}{∼}π\), which
+holds iff \(P\) is directed by \xref{it-VII-13.11}{Proposition 13.11}
+(\xref{ex-VII-13.12}{exercises 13.12} and \xref{ex-VII-13.15}{13.15}). ∎}
+\answer{16.7}{}{For discrete \(P\) every subset is hereditary, so \(P^{+} = 𝒫(P)\), a
+Boolean algebra with \(∅ ≠ P\) because \(P\) is non-empty. By
+\xref{it-VII-15.7}{Theorem 15.7} (a), \(\operatorname{Sub}(1) ≅ 𝒫(P)\),
+so by \xref{it-VII-13.5}{Theorem 13.5} and \xref{sec-VII-9}{section 9},
+\(\mathbf{Set}^{P} ⊨ α\) iff \(α\) is a tautology. ∎}
+\answer{16.8}{}{By \xref{it-VII-16.1}{Theorem 16.1}, \(¬_{m}\) is the pseudo-complement
+of \([m)^{+}\): \(q ∈ ¬_{m}(S)\) iff no \(r ≥ q\) lies in \(S\). For
+\(S = [n)\), every \(q ≥ m\) has \(r = \operatorname{max}(q, n) ≥ q\) in
+\(S\), so \(¬_{m}(n) = ∅\), labelled \(∞\). For \(S = ∅\), every \(q\)
+qualifies, so \(¬_{m}(∞) = [m)\), labelled \(m\).}
+\answer{16.9}{Follow the definition of \(⇒\) in \xref{sec-VII-9}{section 9}, computing
+each ingredient at a stage.}{The equaliser \(e\) of \(∧\) and \(\operatorname{pr}_{1}\) is computed
+pointwise:
+\(e_{q} = \{(S, T) ∈ Ω_{q} × Ω_{q}\;{:}\;S ∩ T = S\} = \{(S, T)\;{:}\;S ⊆ T\}\),
+by \xref{it-VII-16.1}{Theorem 16.1} for \(∧\). By
+\xref{it-VII-15.6}{Theorem 15.6},
+\(⇒_{p} (S, T) = \{q ≥ p\;{:}\;(S ∩ [q), T ∩ [q)) ∈ e_{q}\} = \{q ≥ p\;{:}\;S ∩ [q) ⊆ T ∩ [q)\} =\)
+\{\(q ≥ p\) : every \(r ≥ q\) in \(S\) lies in \(T\)\}. By
+\xref{it-VI-11.3}{Book VI, Proposition 11.3} for the poset \([p)\), this
+is \(S ⇒_{p} T\). ∎}
+\answer{16.10}{As for \(∧\) in \xref{it-VII-16.1}{Theorem 16.1}; the only new
+ingredient is that images, like limits, are pointwise.}{For \(τ\;{:}\;F → G\) in \(\mathbf{Set}^{P}\) the sets \(τ_{q}(F_{q})\)
+form a subfunctor of \(G\), through which \(τ\) factors by a
+componentwise surjective arrow; that arrow is epic
+(\xref{ex-VII-14.11}{exercise 14.11}), so this subfunctor is the image
+of \(τ\) (the monic part of its epi--monic factorisation;
+\xref{sec-VII-7}{section 7}).
+
+Here, at stage \(q\), \(\operatorname{true}_{Ω}\) picks \([q)\), so the
+image of
+\([⟨\operatorname{true}_{Ω}, 1_{Ω}⟩, ⟨1_{Ω}, \operatorname{true}_{Ω}⟩]\)
+at \(q\) is \{\((S, T) ∈ Ω_{q} × Ω_{q}\;{:}\;S = [q)\) or \(T = [q)\)\}.
+
+By \xref{it-VII-15.6}{Theorem 15.6}, \({}∨_{p} (S, T) =\)
+\{\(q ≥ p\;{:}\;S ∩ [q) = [q)\) or \(T ∩ [q) = [q)\)\} \(=\)
+\{\(q ≥ p\;{:}\;q ∈ S\) or \(q ∈ T\)\} \(= S ∪ T\), using
+\xref{it-VII-15.3}{Proposition 15.3} (c). ∎}
+\answer{16.11}{``True'' is the whole of \(P\), and a least stage is a single point that
+every true statement must reach.}{By \xref{it-VII-15.7}{Theorem 15.7} and \xref{it-VII-13.4}{Theorem 13.4}
+(c), the truth values form a Heyting algebra isomorphic to \(P^{+}\),
+with \(∨\) corresponding to \(∪\) and true to \(P\). Let \(⊥\) be the
+least element of \(P\). If \(S ∪ T = P\) for hereditary \(S\), \(T\),
+then \(⊥ ∈ S\) or \(⊥ ∈ T\), and a hereditary set containing \(⊥\)
+contains every stage, so \(S = P\) or \(T = P\). So
+\(y ∨ z = \operatorname{true}\) implies \(y = \operatorname{true}\) or
+\(z = \operatorname{true}\): \(\mathbf{Set}^{P}\) is disjunctive.
+
+For \(P = \{a, b\}\) discrete, \(\{a\} ∪ \{b\} = P\), but neither
+\(\{a\}\) nor \(\{b\}\) is \(P\), so \(\mathbf{Set}^{P}\) is not
+disjunctive. ∎}
+\answer{16.12}{The sentence says ``\(π_{1}\) already holds, or else \(π_{2}\) will be
+decided by the time \(π_{1}\) holds''; a frame with only one step after
+the start makes the second part automatic, a longer chain does not.}{\emph{On \(P = \{0 < 1\}\).} Let \(M\) be any model. At stage 1, the top
+stage, \({∼}π_{2}\) holds iff \(π_{2}\) fails at 1, so
+\(π_{2} ∨ {∼}π_{2}\) holds at 1, and so does the sentence. At stage 0:
+if \(π_{1}\) holds at 0, done. Otherwise \(π_{1} ⊃ (π_{2} ∨ {∼}π_{2})\)
+holds at 0, because the only stages \(≥ 0\) at which \(π_{1}\) can hold
+are 1, where \(π_{2} ∨ {∼}π_{2}\) holds. So the sentence is valid on
+\(P\), hence in \(\mathbf{Set}^{→}\) (\xref{it-VII-16.3}{Theorem 16.3}).
+
+\emph{On \(ω\).} Take \(V(π_{1}) = [1)\) and \(V(π_{2}) = [2)\). At
+stage 0, \(π_{1}\) fails. At stage 1, \(π_{1}\) holds, \(π_{2}\) fails,
+and \({∼}π_{2}\) fails because \(π_{2}\) holds at 2. So
+\(π_{1} ⊃ (π_{2} ∨ {∼}π_{2})\) fails at 0, and so does the sentence; by
+\xref{it-VII-16.3}{Theorem 16.3} it is not valid in \(\mathbf{Set}^{ω}\)
+either. ∎}
+\answer{16.13}{Translate the labels back into sets \([n)\) and use
+\(\operatorname{max}(q, n)\) to describe \([q) ∩ [n)\).}{In \([m)^{+}\), by \xref{it-VI-11.3}{Book VI, Proposition 11.3},
+\([n) ⇒ [k) =\) \{\(q ≥ m\) : every \(r ≥ q\) in \([n)\) lies in
+\([k)\)\} \(=\) \{\(q ≥ m\) : {[}\(\operatorname{max}(q, n)\))
+\(⊆ [k)\)\} \(= \{q ≥ m\;{:}\;\operatorname{max}(q, n) ≥ k\}\). If
+\(n ≥ k\), every \(q\) qualifies: the result is \([m)\), labelled \(m\).
+If \(n < k\) (\(k\) finite), the condition is \(q ≥ k\): the result is
+\([k)\), labelled \(k\). With \(∅ = ∞\): \(∞ ⇒ k = m\) (\(∅ ⇒ T\) is the
+top), and \(n ⇒ ∞ = ∅ = ∞\) for finite \(n\), as the formula says.
+
+Now for any labels \(n\), \(k\), either \(n ≥ k\) or \(k ≥ n\), so one
+of \(n ⇒ k\), \(k ⇒ n\) is \(m\), the top of \(Ω_{m}\), and their join
+(the minimum) is \(m\). So every valuation gives \((α ⊃ β) ∨ (β ⊃ α)\)
+the top value at every stage. ∎}
+\answer{16.14}{}{Let \(P\) have one element and \(Q\) be discrete with two elements. By
+\xref{ex-VII-16.7}{exercise 16.7}, both \(\mathbf{Set}^{P}\) and
+\(\mathbf{Set}^{Q}\) validate exactly the tautologies. But by
+\xref{it-VII-15.7}{Theorem 15.7} their truth values correspond to
+\(P^{+}\) and \(Q^{+}\), which have 2 and 4 elements. So topos validity
+does not determine the Heyting algebra of truth values, only the
+sentences it validates. (\(\mathbf{Set}^{P}\) is \(\mathbf{Set}\), and
+\(\mathbf{Set}^{Q}\) is \(\mathbf{Set}^{2}\).)}
+\answer{16.15}{To make \({∼}{∼}π\) true but \(π\) false at \(p\), \(π\) must hold
+``everywhere except at \(p\) and below''; the largest hereditary set not
+containing \(p\) is \(\{r\;{:}\;r ≰ p\}\), and it works as soon as \(p\)
+has something strictly above it.}{\emph{If \(P\) is discrete,} the only stage \(q ≥ p\) is \(p\), so
+\({∼}{∼}π\) holds at \(p\) iff \({∼}π\) fails at \(p\) iff \(π\) holds
+at \(p\): \(P ⊨ {∼}{∼}π ⊃ π\), and \xref{it-VII-16.3}{Theorem 16.3}
+applies.
+
+\emph{If \(P\) is not discrete,} take \(p < q\), and put
+\(V(π) = \{r\;{:}\;r ≰ p\}\). It is hereditary: if \(r ≰ p\) and
+\(r ≤ s\), then \(s ≤ p\) would give \(r ≤ p\). Since \(p ≤ p\), \(π\)
+fails at \(p\).
+
+Now let \(r ≥ p\). If \(r ≠ p\), then \(r ≰ p\) (else \(r = p\) by
+antisymmetry), so \(π\) holds at \(r\) itself. If \(r = p\), then \(π\)
+holds at \(q ≥ p\), because \(q ≤ p\) would give \(q = p\). So every
+\(r ≥ p\) has a stage above it where \(π\) holds, and \({∼}{∼}π\) holds
+at \(p\) (\xref{it-VI-10.4}{Book VI, Proposition 10.4} (b)).
+
+Hence \({∼}{∼}π ⊃ π\) fails at \(p\), \(P ⊭ {∼}{∼}π ⊃ π\), and
+\(\mathbf{Set}^{P}\) does not validate it
+(\xref{it-VII-16.3}{Theorem 16.3}). ∎
+
+Together with \xref{ex-VII-15.15}{exercise 15.15}: \(\mathbf{Set}^{P}\)
+validates \({∼}{∼}π ⊃ π\) if and only if it is Boolean.}

@@ -1,0 +1,93 @@
+\specialpage{summary}{Summary sheet}
+
+\subhead{Part I -- Propositional logic}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.672\hsize\raggedright\arraybackslash}X>{\hsize=1.218\hsize\raggedright\arraybackslash}X>{\hsize=1.110\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Section} & \leavevmode{\sffamily\bfseries\color{ac} Key statement} & \leavevmode{\sffamily\bfseries\color{ac} Typical move} \\\midrule
+1 -- Propositions and induction on formulas & Every formula can be read in only one way
+(\xref{it-VI-1.6}{Theorem 1.6}), so properties of formulas are proved by
+induction (\xref{it-VI-1.4}{Theorem 1.4}) and functions on them defined
+by recursion (\xref{it-VI-1.7}{Theorem 1.7}) & Check atoms and \(⊥\), then show that the property passes from \(φ\) and
+\(ψ\) to \((φ\,□\,ψ)\) \\
+2 -- Semantics: valuations, tautologies, consequence & A valuation is fixed by its values on the atoms
+(\xref{it-VI-2.2}{Theorem 2.2}); every truth table is the table of a
+formula in DNF, so \(\{∧, ∨ , ¬\}\) is functionally complete
+(\xref{it-VI-2.10}{Theorem 2.10}) & To refute \(Γ ⊨ φ\), look for one valuation that makes \(Γ\) true and
+\(φ\) false \\
+3 -- Natural deduction & Derivations are trees of introduction and elimination rules
+(\xref{it-VI-3.1}{Definition 3.1}); with RAA, \(φ ∨ ¬φ\) is derivable
+(\xref{it-VI-3.5}{Theorem 3.5}) & Work upwards from the goal with introduction rules and downwards from
+the hypotheses with elimination rules; if stuck, assume \(¬φ\) and aim
+for \(⊥\) \\
+4 -- Soundness and completeness & \(Γ ⊢ φ\) if and only if \(Γ ⊨ φ\) (\xref{it-VI-4.1}{Theorems 4.1} and
+\xref{it-VI-4.9}{4.9}); compactness follows
+(\xref{it-VI-4.10}{Corollary 4.10}) & Extend a consistent set to a maximally consistent one
+(\xref{it-VI-4.6}{Lemma 4.6}) and read a valuation off it
+(\xref{it-VI-4.7}{Lemma 4.7}) \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\subhead{Part II -- Predicate logic}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.640\hsize\raggedright\arraybackslash}X>{\hsize=1.217\hsize\raggedright\arraybackslash}X>{\hsize=1.143\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Section} & \leavevmode{\sffamily\bfseries\color{ac} Key statement} & \leavevmode{\sffamily\bfseries\color{ac} Typical move} \\\midrule
+5 -- Structures and first-order languages & Terms and formulas obey induction and recursion
+(\xref{it-VI-5.6}{Theorem 5.6}); \(φ[t/x]\) replaces free occurrences
+only, and is safe when \(t\) is free for \(x\) in \(φ\)
+(\xref{it-VI-5.9}{Definition 5.9}) & Rename bound variables before substituting, so that no variable of \(t\)
+is captured \\
+6 -- Semantics of predicate logic & Truth of a sentence is defined by recursion, with names \(\bar{a}\) for
+the elements (\xref{it-VI-6.2}{Definition 6.2}); closed terms may be
+replaced by their values (\xref{it-VI-6.4}{Lemma 6.4}) & Refute a consequence by a small structure in which the premises hold and
+the conclusion fails \\
+7 -- Natural deduction for predicate logic & The quantifier and identity rules (\xref{it-VI-7.1}{Definitions 7.1} and
+\xref{it-VI-7.2}{7.2}) are sound (\xref{it-VI-7.5}{Theorem 7.5}) & Strip quantifiers with \({∀}\mathrm{E}\) and \({∃}\mathrm{E}\) (fresh
+witness), reason propositionally, and put them back with
+\({∀}\mathrm{I}\) and \({∃}\mathrm{I}\), checking the side conditions \\
+8 -- Completeness and compactness & Gödel: \(Γ ⊢ φ\) if and only if \(Γ ⊨ φ\)
+(\xref{it-VI-8.7}{Theorem 8.7}); compactness and Löwenheim--Skolem
+(\xref{it-VI-8.8}{Theorems 8.8} and \xref{it-VI-8.9}{8.9}) & Add infinitely many sentences (new constants, ``at least \(n\)
+elements''), check that every finite part has a model, and apply
+compactness \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\subhead{Parts III and IV -- Intuitionistic logic; Foundations}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.646\hsize\raggedright\arraybackslash}X>{\hsize=1.448\hsize\raggedright\arraybackslash}X>{\hsize=0.905\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Section} & \leavevmode{\sffamily\bfseries\color{ac} Key statement} & \leavevmode{\sffamily\bfseries\color{ac} Typical move} \\\midrule
+9 -- Constructive reasoning and intuitionistic logic & Without RAA, the additions RAA, excluded middle and \(¬¬φ → φ\) are
+equivalent (\xref{it-VI-9.8}{Proposition 9.8}); classical logic embeds
+by the double negation translation (\xref{it-VI-9.6}{Theorem 9.6}) & Read each formula by BHK: a proof of \(φ ∨ ψ\) or \(∃x\,φ\) must say
+which disjunct or which witness \\
+10 -- Kripke semantics & Forcing persists (\xref{it-VI-10.3}{Lemma 10.3}); intuitionistic logic
+is sound and complete for Kripke models
+(\xref{it-VI-10.7}{Theorems 10.7} and \xref{it-VI-10.11}{10.11};
+completeness for countable languages without function symbols) & To show \(⊬_{i} φ\), build a model with two or three nodes and a node
+that does not force \(φ\) \\
+11 -- Heyting algebras and algebraic semantics & Intuitionistic propositional logic is sound and complete for Heyting
+algebras (\xref{it-VI-11.8}{Theorems 11.8} and
+\xref{it-VI-11.12}{11.12}); Kripke models are valuations in Up\((K)\)
+(\xref{it-VI-11.7}{Theorem 11.7}) & Prove \(x = y\) by showing that \(c ≤ x\) iff \(c ≤ y\) for every \(c\),
+translating with the adjunction \\
+12 -- ZFC, choice and forcing & Over ZF, AC is equivalent to ``every surjection has a section''
+(\xref{it-VI-12.3}{Theorem 12.3}); if ZF is consistent, AC is
+independent of ZF and CH of ZFC (\xref{it-VI-12.6}{Theorem 12.6}, not
+proved); countably many dense sets are met by a filter
+(\xref{it-VI-12.10}{Lemma 12.10}), which adds a new real
+(\xref{it-VI-12.11}{Proposition 12.11}) & Meet countably many requirements one after another, each by a finite
+extension of the condition so far \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\textbf{The common thread.} Logic has two sides, proofs and truth, and
+this Book is about how they meet. Formulas and derivations are built by
+induction, so both can be studied by induction. Truth is defined by
+recursion: in a valuation, in a structure, at a node of a Kripke model,
+or in a Heyting algebra. Soundness says that the rules respect truth,
+completeness that truth is captured by the rules, and the idea of the
+proof is the same each time: build a model out of the formulas
+themselves. Classical logic matches two truth values and arbitrary
+structures; intuitionistic logic, without RAA, matches Kripke models and
+Heyting algebras, where truth grows with information. Forcing in set
+theory is truth at the nodes of such a model, read through double
+negation. Books VII and VIII take the last step: the truth values of a
+topos form a Heyting algebra, and its internal logic is the
+intuitionistic logic of this Book.

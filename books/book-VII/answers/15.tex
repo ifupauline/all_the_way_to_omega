@@ -1,0 +1,110 @@
+\answerhead{sec-\bookid-15}{15}{Set concepts and Heyting algebras in a poset}
+
+\answer{15.1}{}{\([0) = \{0, 1, 2\}\), and its hereditary subsets are \(∅\), \(\{1\}\),
+\(\{2\}\), \(\{1, 2\}\) and \(\{0, 1, 2\}\). \([1) = \{1\}\), so
+\([1)^{+} = \{∅, \{1\}\}\); likewise \([2)^{+} = \{∅, \{2\}\}\).}
+\answer{15.2}{}{\(S_{1} = S ∩ \{1\}\). The hereditary sets \(∅\) and \(\{2\}\) both give
+\(∅\), so the map is not injective.}
+\answer{15.3}{}{\(S ∩ [q) ⊆ [q)\). If \(s ∈ S ∩ [q)\) and \(s ≤ t\), then \(t ∈ S\)
+because \(S\) is hereditary in \([p)\) (and \(t ≥ s ≥ p\)), and
+\(t ∈ [q)\). ∎}
+\answer{15.4}{}{\(Ω_{pp}(S) = S ∩ [p) = S\) for \(S ⊆ [p)\). For \(p ≤ q ≤ r\),
+\(Ω_{qr}(Ω_{pq}(S)) = S ∩ [q) ∩ [r) =\) $S \cap [r) = \Omega_{pr}(S)$,
+because \([r) ⊆ [q)\) (\xref{it-VII-15.3}{Proposition 15.3} (b)). ∎}
+\answer{15.5}{}{\(Ω_{0} = [0)^{+} = \{∅, \{1\}, \{0, 1\}\}\) and
+\(Ω_{1} = [1)^{+} = \{∅, \{1\}\}\). The transition \(S ↦ S ∩ \{1\}\)
+sends \(\{0, 1\}\) and \(\{1\}\) to \(\{1\}\), and \(∅\) to \(∅\).
+Naming \(\{0, 1\}\), \(\{1\}\), \(∅\) as 1, \(\tfrac12\), 0 at stage 0,
+and \(\{1\}\), \(∅\) as 1, 0 at stage 1, this is \(t\). It agrees with
+the Example of \xref{sec-VII-14}{section 14}, since
+\(\mathbf{Set}^{→} = \mathbf{Set}^{P}\) for this \(P\).}
+\answer{15.6}{}{The transition sends \(m\) and \(m + 1\) to \(m + 2\), every
+\(n ≥ m + 2\) to itself, and \(∞\) to \(∞\), since
+$[n) \cap [m+2) = [\max(n, m+2))$.}
+\answer{15.7}{}{$a$ enters \(F\) at stage 3, so \(χ_{0}(a) = [3)\), labelled 3. \(b\)
+never enters \(F\), so \(χ_{0}(b) = ∅\), labelled \(∞\). At stage 5,
+\(a ∈ F_{5}\) already, so \(χ_{5}(a) = [5)\), labelled 5.}
+\answer{15.8}{}{If the extension can only grow, \(p ≤ q\) gives an inclusion
+\(φ_{p} ⊆ φ_{q}\). The inclusion of a set into itself is the identity,
+and the composite of the inclusions \(φ_{p} ⊆ φ_{q} ⊆ φ_{r}\) is the
+inclusion \(φ_{p} ⊆ φ_{r}\). So these inclusions satisfy
+\xref{it-VII-15.1}{Definition 15.1}.}
+\answer{15.9}{}{If \(q ∈ χ_{p}(x)\) and \(r ≥ q\), then
+$G_{pr}(x) = G_{qr}(G_{pq}(x)) \in F_r$, because \(G_{qr}\) maps
+\(F_{q}\) into \(F_{r}\); so \(χ_{p}(x)\) is hereditary, and it is
+contained in \([p)\). For naturality, let \(p ≤ q\):
+\(χ_{q}(G_{pq}(x)) = \{r ≥ q\;{:}\;G_{qr}(G_{pq}(x)) ∈ F_{r}\}\)
+${} = \{\,r \ge q : G_{pr}(x) \in F_r\,\}$
+\(= χ_{p}(x) ∩ [q) = Ω_{pq}(χ_{p}(x))\). ∎}
+\answer{15.10}{Bivalence means \(P^{+} = \{∅, P\}\), so every non-empty hereditary set
+must be \(P\); principal sets \([q)\) are the obvious candidates to
+break this.}{By \xref{it-VII-15.7}{Theorem 15.7} the truth values correspond to
+\(P^{+}\), with \({\operatorname{true}} ↦ P\) and
+\({\operatorname{false}} ↦ ∅\). If \(P = ∅\), \(P^{+} = \{∅\}\) and
+\({\operatorname{true}} = \operatorname{false}\). If \(P = \{p\}\),
+\(P^{+} = \{∅, P\}\): exactly two truth values,
+\({\operatorname{true}} ≠ \operatorname{false}\). If \(P\) has two
+elements \(p ≠ q\), then not both \([p) = P\) and \([q) = P\), since
+that would give \(q ≥ p\) and \(p ≥ q\), so \(p = q\). Say \([q) ≠ P\);
+then \(∅\), \([q)\) and \(P\) are three different hereditary sets, and
+there are at least three truth values. ∎}
+\answer{15.11}{In \(ω\) any two futures meet, so a statement that will become true at
+some stage can never be refuted: its double negation holds now.}{By \xref{it-VI-11.3}{Book VI, Proposition 11.3} for the poset \([p)\),
+\(q ∈ ¬_{p}U\) iff no \(r ≥ q\) lies in \(U\). So \(q ∈ ¬_{p}¬_{p}S\)
+iff no \(r ≥ q\) lies in \(¬_{p}S\), iff every \(r ≥ q\) has some
+\(s ≥ r\) in \(S\).
+
+In \(\mathbf{Set}^{ω}\) two non-empty hereditary subsets \([n)\) and
+\([k)\) of \([m)\) meet in {[}\(\operatorname{max}(n, k)\)), so
+\(¬_{m}[n) = ∅\) for every finite \(n\), and \(¬_{m}∅ = [m)\). Hence
+\(¬¬n = m\) for every finite \(n ≥ m\), and \(¬¬∞ = ∞\). For \(n > m\),
+\(¬¬n = m ≠ n\), so \(¬ ∘ ¬ ≠ 1_{Ω}\), and \(\mathbf{Set}^{ω}\) is not
+Boolean by \xref{it-VII-13.7}{Theorem 13.7}. ∎}
+\answer{15.12}{\xref{ex-VII-13.11}{exercise 13.11} reduces the question to the shape of
+\(\operatorname{Sub}(1)\), and \xref{it-VII-15.7}{Theorem 15.7}
+identifies \(\operatorname{Sub}(1)\).}{If \(P\) is a chain, any two hereditary sets \(S\), \(T\) are
+comparable: if \(q ∈ S ∖ T\) and \(r ∈ T\), then \(r ≤ q\) is impossible
+(it would give \(q ∈ T\)), so \(q ≤ r\) and \(r ∈ S\); hence \(T ⊆ S\).
+So \(P^{+}\) is a chain. By \xref{it-VII-15.7}{Theorem 15.7} (a),
+\(\operatorname{Sub}(1) ≅ P^{+}\) is a chain, and
+\xref{ex-VII-13.11}{exercise 13.11} gives
+\(\mathbf{Set}^{P} ⊨ (α ⊃ β) ∨ (β ⊃ α)\). ∎}
+\answer{15.13}{Reread the proof and ask which hypothesis on \([p)\) each step really
+needs.}{The walkthrough of \xref{it-VII-15.5}{Theorem 15.5} used only one
+property of \([p)\): if \(q ∈ [p)\) and \(r ≥ q\), then \(r ∈ [p)\).
+Every hereditary set \(A\) has this property. So the same computations
+give \((S ∩ T) ∩ A = (S ∩ A) ∩ (T ∩ A)\),
+\((S ∪ T) ∩ A = (S ∩ A) ∪ (T ∩ A)\), \((¬S) ∩ A = ¬_{A}(S ∩ A)\) and
+\((S ⇒ T) ∩ A = (S ∩ A) ⇒_{A} (T ∩ A)\), where \(¬_{A}\) and \(⇒_{A}\)
+are computed in \(A^{+}\); also \(S ∩ A\) is hereditary in \(A\),
+\(∅ ∩ A = ∅\) and \(P ∩ A = A\). ∎}
+\answer{15.14}{A common final stage means that a statement known at some stage is known
+at the end, so it can never be refuted.}{Let \(⊤\) be the greatest element. A non-empty hereditary \(S\) contains
+some \(q\), and \(⊤ ≥ q\), so \(⊤ ∈ S\). For every stage \(r\),
+\(⊤ ≥ r\) and \(⊤ ∈ S\), so \(r ∉ ¬S\): \(¬S = ∅\). Hence in the Heyting
+algebra \(P^{+}\), \(¬S ∨ ¬¬S = ∅ ∪ ¬∅ = P\) for \(S ≠ ∅\), and
+\(¬∅ ∨ ¬¬∅ = P ∪ ∅ = P\). So every valuation in \(P^{+}\) gives
+\({∼}π ∨ {∼}{∼}π\) the value \(P\), and \(P^{+} ⊨ {∼}π ∨ {∼}{∼}π\). By
+\xref{it-VII-15.7}{Theorem 15.7} (a) and
+\xref{it-VII-13.5}{Theorem 13.5}, \(\mathbf{Set}^{P} ⊨ {∼}π ∨ {∼}{∼}π\).
+∎
+
+(A poset with a greatest element is directed, so this also follows from
+\xref{it-VII-13.11}{Proposition 13.11} and
+\xref{sec-VII-16}{section 16}.)}
+\answer{15.15}{A Boolean topos has ``two truth values at each stage''; any strict
+inequality \(p < q\) produces a third value at \(p\), ``true from \(q\)
+on''.}{If \(P\) is discrete, \(\mathbf{Set}^{P}\) is \(\mathbf{Set}^{I}\) for
+the discrete category \(I = P\), which is Boolean
+(\xref{ex-VII-14.6}{exercise 14.6}). If \(P\) is not discrete, take
+\(p < q\). Then \(∅\), \([q)\) and \([p)\) are three different elements
+of \(Ω_{p} = [p)^{+}\): \([q) ≠ ∅\) since \(q ∈ [q)\), and \([q) ≠ [p)\)
+since \(p ∉ [q)\) (\(q ≤ p\) would give \(p = q\)).
+
+If \(\mathbf{Set}^{P}\) were Boolean, it would be classical
+(\xref{it-VII-11.4}{Theorem 11.4}): {[}true, false{]} : \(1 + 1 → Ω\)
+would be an isomorphism. Coproducts are pointwise, so \((1 + 1)_{p}\)
+has two elements, and an isomorphism of functors is a bijection at each
+stage (\xref{it-V-3.4}{Book V, Lemma 3.4}). This contradicts
+\(| Ω_{p}| ≥ 3\). So \(\mathbf{Set}^{P}\) is Boolean if and only if
+\(P\) is discrete. ∎}

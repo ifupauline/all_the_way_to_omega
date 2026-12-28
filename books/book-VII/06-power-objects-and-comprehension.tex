@@ -1,0 +1,353 @@
+\gdef\seclabel{When needed}\sectionpage{6}{Power objects and comprehension}{after Goldblatt, §4.7--4.8\par\lab{You need} \xref{sec-VII-1}{Sections 1} (exponentials, the pullback lemma),
+\xref{sec-VII-2}{2} (the \(Ω\)-axiom, characters, membership) and
+\xref{sec-VII-5}{5} (the topos \(M_{2}\));
+\xref{sec-VI-12}{Book VI, section 12} (the separation scheme)\par\lab{When needed:} for power objects, before \xref{sec-VII-17}{section 17} (which uses only
+the definition) and \xref{sec-VIII-8}{Book VIII, section 8}.}
+
+\head{The question}
+
+In \(\mathbf{Set}\), the subsets of a set \(A\) form a set again, the
+power set \(𝒫(A)\), and a property \(φ\) of the elements of \(A\) cuts
+out a subset \(\{x\;{:}\;φ(x)\}\). Does every topos have such a ``set of
+all subsets'', and what does \(\{x\;{:}\;φ\}\) mean in it?
+
+\head{The idea}
+
+The exponential \(Ω^{a}\) is the ``object of all subobjects of \(a\)'',
+the internal power set. In \(\mathbf{Set}\), \(Ω^{A} = 2^{A}\), and a
+function \(A → 2\) is a subset of \(A\).
+
+A relation between \(b\) and \(a\) is then the same as a way of
+assigning to each ``element'' of \(b\) a ``subset'' of \(a\), and
+membership is evaluation: \(y ∈ U\) exactly when the characteristic
+function of \(U\) gives 1 at \(y\).
+
+\figVIIsixIdea
+
+Comprehension is Lawvere's reading of the \(Ω\)-axiom. An arrow
+\(φ\;{:}\;b → Ω\) is a \emph{property} of the elements of \(b\), and
+\(\{x\;{:}\;φ\}\) is the subobject of the elements that have it, as in
+the separation scheme of set theory
+(\xref{sec-VI-12}{Book VI, section 12}), which forms
+\(\{x ∈ B\;{:}\;φ(x)\}\) from a set \(B\) and a property \(φ\).
+
+\head{Relations in Set}
+
+In \(\mathbf{Set}\), a relation \(R ⊆ B × A\) is the same as a function
+\(f_{R}\;{:}\;B → 𝒫(A)\), namely
+\(f_{R}(x) = \{y ∈ A\;{:}\;(x, y) ∈ R\}\), sending each \(x\) to the set
+of things it is related to.
+
+Let ${∈_A} = \{(U, y) : y ∈ U\} ⊆ 𝒫(A) × A$ be the \emph{membership
+relation}. Then \((x, y) ∈ R\) if and only if \(y ∈ f_{R}(x)\), that is
+
+\display{R = (f_R \times 1_A)^{-1}({\in_A})}
+
+so \(R\) is the pullback of \({∈_{A}}\) along \(f_{R} × 1_{A}\), and
+\(f_{R}\) is the only function with this property
+(\xref{ex-VII-6.1}{exercises 6.1} and \xref{ex-VII-6.2}{6.2}). Goldblatt
+turns this into a definition.
+
+\head{Power objects}
+
+\nexttarget{it-\bookid-6.1}\statement{Definition 6.1}{Power object}{Goldblatt, §4.7}{A category \(𝒞\) with finite products \emph{has power objects} if for
+each object $a$ there are an object \(𝒫(a)\) and a monic
+${∈_a} : E_a ↣ 𝒫(a) × a$ with the following property: for every object
+\(b\) and every monic \(r\;{:}\;R ↣ b × a\) (a \emph{relation} between
+\(b\) and \(a\)) there is exactly one arrow \(f_{r}\;{:}\;b → 𝒫(a)\)
+such that \(r\) is a pullback of \({∈_{a}}\) along \(f_{r} × 1_{a}\).}
+
+\figVIIsixPower
+
+Power objects are unique up to isomorphism
+(\xref{ex-VII-6.14}{exercise 6.14}).
+
+\nexttarget{it-\bookid-6.2}\statement{Theorem 6.2}{}{Goldblatt, Theorem 4.7.1}{Every topos has power objects. One can take \(𝒫(a) = Ω^{a}\), with
+\({∈_{a}}\) the subobject of \(Ω^{a} × a\) whose character is ev :
+\(Ω^{a} × a → Ω\).}
+
+\head{Proof, step by step: every topos has power objects (Theorem 6.2)}
+
+Let \(𝒫(a) = Ω^{a}\), and let ${∈_a} : E_a ↣ Ω^a × a$ be the subobject
+with character ev. Let \(r\;{:}\;R ↣ b × a\) be a relation.
+
+\begin{steps}
+\step{From the relation to an arrow.}{\xref{it-VII-1.2}{Definition 1.2}.}{Let \(χ_{r}\;{:}\;b × a → Ω\) be the character of \(r\), and
+\(f_{r}\;{:}\;b → Ω^{a}\) its exponential adjoint, so
+\({\operatorname{ev}} ∘ (f_{r} × 1_{a}) = χ_{r}\).}
+\step{Two squares side by side.}{\xref{it-VII-2.4}{Definition 2.4} for \(r\).}{The square we want (an arrow \(R → E_{a}\) on top, \(f_{r} × 1_{a}\)
+below, \(r\) and \({∈_{a}}\) as sides) sits to the left of the pullback
+square of \({∈_{a}}\) (\(E_{a} → 1\) on top, ev below).
+
+\figVIIsixPaste
+
+Whatever its top arrow, the outer rectangle has top \({!}_{R}\), sides
+\(r\) and true, and bottom
+\({\operatorname{ev}} ∘ (f_{r} × 1_{a}) = χ_{r}\): it is the square of
+the character of \(r\), which is a pullback.}
+\step{Existence of the top arrow.}{The universal property of the pullback square of \({∈_{a}}\).}{The arrows \(r\;{:}\;R → b × a\) and \((f_{r} × 1_{a}) ∘ r\) satisfy
+\({\operatorname{ev}} ∘ (f_{r} × 1_{a}) ∘ r = χ_{r} ∘ r = {\operatorname{true}} ∘ {!}_{R}\).
+Since the square of \({∈_{a}}\) is a pullback, \((f_{r} × 1_{a}) ∘ r\)
+factors through \({∈_{a}}\), giving an arrow \(R → E_{a}\) that makes
+the left square commute.}
+\step{The left square is a pullback.}{\xref{it-VII-1.5}{Lemma 1.5}, the direction ``rectangle \(⇒\) left
+square''.}{The right square (that of \({∈_{a}}\)) is a pullback and the outer
+rectangle is a pullback (step 2), so by the pullback lemma the left
+square is a pullback: \(r\) is a pullback of \({∈_{a}}\) along
+\(f_{r} × 1_{a}\).}
+\step{Uniqueness.}{The two uniqueness clauses, of the \(Ω\)-axiom and of exponentials,
+combine.}{Let \(f\;{:}\;b → Ω^{a}\) be such that \(r\) is a pullback of
+\({∈_{a}}\) along \(f × 1_{a}\). Then by the pullback lemma, the other
+direction, the rectangle with bottom
+\({\operatorname{ev}} ∘ (f × 1_{a})\) is a pullback: \(r\) is a pullback
+of true along \({\operatorname{ev}} ∘ (f × 1_{a})\). By uniqueness in
+the \(Ω\)-axiom, \({\operatorname{ev}} ∘ (f × 1_{a}) = χ_{r}\), so \(f\)
+is the exponential adjoint of \(χ_{r}\): \(f = f_{r}\). ∎}
+\end{steps}
+
+\head{Inside and outside: \(Ω^{a}\) and \(\operatorname{Sub}(a)\)}
+
+Two things are easy to confuse. \(Ω^{a}\) is an object of the topos,
+with its own elements, subobjects and internal logic;
+\(\operatorname{Sub}(a)\) is an ordered set outside the topos. The
+elements \(1 → Ω^{a}\) correspond to the elements of
+\(\operatorname{Sub}(a)\) (\xref{ex-VII-6.8}{exercise 6.8} with
+\(b = 1\)), but \(Ω^{a}\) can carry more information than its elements
+show, as \(Ω\) does in \(M_{2}\) (\xref{sec-VII-5}{section 5}).
+
+\head{Toposes from power objects}
+
+\nexttarget{it-\bookid-6.3}\statement{Theorem 6.3}{Kock and Mikkelsen}{Goldblatt, §4.7}{A category is a topos if and only if it is finitely complete and has
+power objects.}
+
+``Only if'' is \xref{it-VII-6.2}{Theorem 6.2}. We do not prove ``if'',
+which builds exponentials and finite colimits from power objects (Mac
+Lane and Moerdijk, chapter IV). One piece is easy and is
+\xref{it-VII-6.6}{Theorem 6.6} below: the subobject classifier is
+\(𝒫(1)\), with true given by \({∈_{1}}\).
+
+\head{Comprehension}
+
+\nexttarget{it-\bookid-6.4}\statement{Definition 6.4}{Comprehension}{Goldblatt, §4.8}{Let \(ℰ\) be a topos and \(φ\;{:}\;b → Ω\) an arrow. The subobject
+\(\{x\;{:}\;φ\} ↣ b\) is a pullback of true along \(φ\).}
+
+\figVIIsixComprehension
+
+By \xref{it-VII-2.7}{Theorem 2.7}, \(φ\) is the character of
+\(\{x\;{:}\;φ\}\); \(\{x\;{:}\;φ\} ≃ \{x\;{:}\;ψ\}\) if and only if
+\(φ = ψ\); and \(\{x\;{:}\;χ_{f}\} ≃ f\) for every subobject \(f\). In
+other words, \emph{every} subobject of \(b\) is \(\{x\;{:}\;φ\}\) for
+exactly one \(φ\;{:}\;b → Ω\).
+
+\nexttarget{it-\bookid-6.5}\statement{Proposition 6.5}{}{Goldblatt, §4.8}{For \(φ\;{:}\;b → Ω\) and an element \(y\;{:}\;1 → b\),
+\(y ∈ \{x\;{:}\;φ\}\) if and only if \(φ ∘ y = \operatorname{true}\).}
+
+\emph{Proof.} \(φ\) is the character of \(\{x\;{:}\;φ\}\), so this is
+\xref{ex-VII-2.10}{exercise 2.10}. ∎
+
+\xref{it-VII-6.5}{Proposition 6.5} is the expected rule ``\(y\) has the
+property exactly when \(φ(y)\) is true''. The \(Ω\)-axiom says more:
+every subobject arises in this way, from exactly one property.
+
+\head{\(Ω\) is the power object of 1}
+
+\nexttarget{it-\bookid-6.6}\statement{Theorem 6.6}{\(Ω\) is the power object of 1}{cf. Goldblatt, §4.7}{Let \(𝒞\) be finitely complete with power objects. Let
+\(m\;{:}\;E_{1} ↣ 𝒫(1)\) be ${∈_1} : E_1 ↣ 𝒫(1) × 1$ followed by the
+projection \(𝒫(1) × 1 → 𝒫(1)\). Then \(E_{1}\) is a terminal object, and
+\(𝒫(1)\) with \(m\) (an element of \(𝒫(1)\)) is a subobject classifier.}
+
+\head{Proof of Theorem 6.6}
+
+\begin{steps}
+\step{A relation between \(d\) and 1 is a monic into \(d\).}{}{The projection \(d × 1 → d\) is an iso for every \(d\) (any two arrows
+into 1 are equal), and it turns \(f × 1_{1}\) into \(f\). So a relation
+\(R ↣ d × 1\) is the same as a monic \(R ↣ d\), and the power-object
+property for \(a = 1\) says:
+
+\((∗)\) for every monic \(g\;{:}\;R ↣ d\) there is exactly one
+\(f\;{:}\;d → 𝒫(1)\) such that \(g\) is a pullback of \(m\) along \(f\).
+
+Note that \(m\) is monic, as a monic followed by an iso.}
+\step{\(E_{1}\) is terminal: there is an arrow from every \(d\).}{}{Let \(d\) be any object. Apply \((∗)\) to \(g = 1_{d}\): there is
+\(f\;{:}\;d → 𝒫(1)\) such that \(1_{d}\) is a pullback of \(m\) along
+\(f\), which includes an arrow \(u\;{:}\;d → E_{1}\) with \(m ∘ u = f\).
+So \(d\) has at least one arrow to \(E_{1}\).}
+\step{\(E_{1}\) is terminal: there is only one.}{``Exactly one \(f\)'' in \((∗)\) is what forces two arrows into
+\(E_{1}\) to agree.}{Let \(u\), \(v\;{:}\;d → E_{1}\) be any two. The square with sides
+\(1_{d}\), \(u\), \(m\) and \(m ∘ u\) is a pullback: if
+\(m ∘ u ∘ s = m ∘ t\) for \(s\;{:}\;z → d\) and \(t\;{:}\;z → E_{1}\),
+then \(t = u ∘ s\) because \(m\) is monic, so \((s, t)\) factors through
+\(d\) by \(s\), uniquely.
+
+\figVIIsixTerminal
+
+Hence \(1_{d}\) is a pullback of \(m\) along \(m ∘ u\), and likewise
+along \(m ∘ v\). By the uniqueness in \((∗)\), \(m ∘ u = m ∘ v\), so
+\(u = v\). So \(E_{1}\) is terminal.}
+\step{The \(Ω\)-axiom.}{}{Identify \(E_{1}\) with 1. For a monic \(g\;{:}\;R ↣ d\), the top side
+of the pullback square in \((∗)\) is an arrow \(R → 1\), hence
+\({!}_{R}\). So \((∗)\) says exactly that \(g\) is a pullback of \(m\)
+along a unique \(f\): this is the \(Ω\)-axiom for \((𝒫(1), m)\). ∎}
+\end{steps}
+
+In a topos this gives \(Ω ≅ 𝒫(1) = Ω^{1}\) again
+(\xref{it-VII-1.7}{Theorem 1.7} (e) and
+\xref{it-VII-2.5}{Proposition 2.5}), and it shows that power objects
+alone determine \(Ω\).
+
+\head{Example: a relation in Set}
+
+Take the relation ``divides'' on \(A = B = \{1, 2, 3, 4\}\): \(R =\)
+\{\((x, y)\;{:}\;x\) divides \(y\)\}, the relation of the first drawing.
+Then
+
+\begin{itemize}
+\tightlist
+\item
+  \(f_{R}(1) = \{1, 2, 3, 4\}\), \(f_{R}(2) = \{2, 4\}\),
+  \(f_{R}(3) = \{3\}\), \(f_{R}(4) = \{4\}\);
+\item
+  \((x, y) ∈ R\) if and only if $(f_R(x), y) ∈ {∈_A}$, that is
+  \(y ∈ f_{R}(x)\).
+\end{itemize}
+
+With \(𝒫(A) = 2^{A}\), the subset \(f_{R}(2) = \{2, 4\}\) is the
+function \(A → 2\) sending 2 and 4 to 1 and 1 and 3 to 0, and
+\({∈_{A}}\) is the set of pairs \((χ, y)\) with \(χ(y) = 1\): the
+pullback of true along ev, as \xref{it-VII-6.2}{Theorem 6.2} says.
+
+Comprehension with \(φ\;{:}\;A → 2\) the characteristic function of the
+even numbers gives \(\{x\;{:}\;φ\} = \{2, 4\}\), and
+\(y ∈ \{x\;{:}\;φ\}\) exactly when \(φ(y) = 1\).
+
+\begin{mistakes}
+\mistake{Confusing \(Ω^{a}\) with \(\operatorname{Sub}(a)\).}{\(Ω^{a}\) is an object of the topos; \(\operatorname{Sub}(a)\) is an
+ordered set outside it, which corresponds only to the \emph{elements}
+\(1 → Ω^{a}\).}
+\mistake{Forgetting ``exactly one'' in the definition of power objects.}{Without uniqueness, \(𝒫(a)\) would not be determined up to isomorphism
+and \xref{it-VII-6.6}{Theorem 6.6} would fail.}
+\mistake{Writing \(y ∈ \{x\;{:}\;φ\}\) when \(φ ∘ y\) is just \emph{some} truth
+value.}{Membership means \(φ ∘ y = \operatorname{true}\); in
+\(\mathbf{Set}^{→}\) an element can have the value ``true later'', and
+it is then not a member.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Power objects make a topos a model of intuitionistic higher-order logic,
+a set theory with types: one can form ``the set of all subsets''
+internally. \xref{sec-VII-11}{Section 11} explains why some toposes,
+such as \(M_{2}\), look classical from outside
+(\(\operatorname{Sub}(1)\) is a Boolean algebra) without being so
+inside, using the difference between the truth values \(1 → Ω\) and
+\(Ω\) itself.
+
+\xref{sec-VII-19}{Section 19} builds higher-order logic on \(Ω^{a}\),
+and \xref{sec-VII-22}{section 22} compares toposes with models of set
+theory. \xref{it-V-21.8}{Book V, Theorem 21.8}
+(\xref{sec-V-21}{section 21}) shows that for \(\mathbf{Set}\) the
+power-set functor is monadic; Mac Lane and Moerdijk (chapter IV) prove
+the same for every topos and deduce finite colimits, completing
+\xref{it-VII-6.3}{Theorem 6.3}.
+
+\takeaway{In a topos, \(Ω^{a}\) is the power object of \(a\): relations from \(b\)
+to $a$ correspond to arrows \(b → Ω^{a}\), with membership given by
+evaluation. An arrow \(φ\;{:}\;b → Ω\) is a property, and
+\(\{x\;{:}\;φ\}\) is the subobject of elements that have it; every
+subobject arises in this way from exactly one property.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-6.2}{6.2},
+\xref{ex-\bookid-6.8}{6.8}, \xref{ex-\bookid-6.9}{6.9},
+\xref{ex-\bookid-6.12}{6.12}, \xref{ex-\bookid-6.15}{6.15}.
+
+\exercise{6.1}{}{cf. Goldblatt, §4.7}{In \(\mathbf{Set}\), show that \(R ↦ f_{R}\) is a bijection from the
+relations \(R ⊆ B × A\) to the functions \(B → 𝒫(A)\).}
+\exercise{6.2}{}{}{In \(\mathbf{Set}\), show that \(f_{R}\) is the only function
+\(g\;{:}\;B → 𝒫(A)\) with $R = (g × 1_A)^{-1}({∈_A})$.}
+\exercise{6.3}{}{}{Show that \(𝒫(1) ≅ Ω\) in every topos, using
+\xref{it-VII-6.2}{Theorem 6.2}.}
+\exercise{6.4}{}{}{In \(\mathbf{Set}\), describe ${∈_A} ⊆ 2^A × A$ using characteristic
+functions.}
+\exercise{6.5}{}{}{Describe the power objects and membership relations of
+\(\mathbf{Set}^{2}\).}
+\exercise{6.6}{}{}{In a topos, show that \(\{x\;{:}\;\operatorname{true}_{b}\}\) is the
+whole of \(b\), and that \(\{x\;{:}\;χ_{f}\} ≃ f\). In \(\mathbf{Set}\),
+what is \(\{x\;{:}\;φ\}\) for \(φ\;{:}\;ℕ → 2\) the characteristic
+function of the primes?}
+\exercise{6.7}{}{}{In \(\mathbf{Set}\), show that the singleton function \(A → 𝒫(A)\),
+\(x ↦ \{x\}\), is \(f_{Δ}\) for the diagonal relation
+\(Δ = \{(x, x)\;{:}\;x ∈ A\}\).}
+\exercise{6.8}{}{}{In a topos, show that the subobjects of \(b × a\) correspond to the
+arrows \(b → Ω^{a}\).}
+\exercise{6.9}{◆}{cf. Goldblatt, §4.7}{Show that the arrow \(𝒫(a) → 𝒫(a)\) corresponding to the relation
+\({∈_{a}}\) itself is the identity.}
+\exercise{6.10}{◆}{}{In \(\mathbf{Bn}(I)\), show that the power object of a bundle
+\(p\;{:}\;A → I\) can be taken with stalk \(𝒫(A_{i})\) over \(i\), and
+describe its membership relation.}
+\exercise{6.11}{◆}{}{In \(M\)-\(\mathbf{Set}\), show that \(𝒫(X)\) can be taken to be the set
+of sub-\(M\)-sets \(S\) of \(M × X\) (with \(M\) acting on \(M × X\) as
+in \xref{it-VII-5.3}{Theorem 5.3}), with the action
+\(m·S = \{(n, x)\;{:}\;(n \ast m, x) ∈ S\}\), and that \({∈_{X}}\)
+consists of the pairs \((S, x)\) with \((e, x) ∈ S\).}
+\exercise{6.12}{◆}{cf. Goldblatt, §4.7}{In \(\mathbf{Set}^{→}\), let \(f\;{:}\;A → B\). Show that \(𝒫(f)\) can
+be taken to be the function \((A^{\prime}, B^{\prime}) ↦ B^{\prime}\)
+from the set of pairs of subsets \(A^{\prime} ⊆ A\), \(B^{\prime} ⊆ B\)
+with \(f(A^{\prime}) ⊆ B^{\prime}\) to \(𝒫(B)\).}
+\exercise{6.13}{◆}{}{In a topos, show that \({∈_{a}}\) is the whole of \(𝒫(a) × a\) (that is,
+\(≃\) to its identity) if and only if \(a ≅ 0\).}
+\exercise{6.14}{◆}{}{Show that power objects are unique up to isomorphism: if \((P, ∈ )\) and
+\((P^{\prime}, ∈^{\prime} )\) both satisfy
+\xref{it-VII-6.1}{Definition 6.1} for the object \(a\), there is an iso
+\(u\;{:}\;P^{\prime} → P\) such that \({∈^{\prime}}\) is a pullback of
+\(∈\) along \(u × 1_{a}\).}
+\exercise{6.15}{★}{}{In a topos, let \(s\;{:}\;a → Ω^{a}\) be the arrow corresponding to the
+diagonal relation \(⟨1_{a}, 1_{a}⟩\;{:}\;a ↣ a × a\) (the
+\emph{singleton arrow}). Show that for any arrow \(x\;{:}\;c → a\), the
+pullback of the diagonal along \(x × 1_{a}\) is the graph
+\(⟨1_{c}, x⟩\;{:}\;c ↣ c × a\), and deduce that \(s\) is monic.}
+
+\hinthead
+
+\hint{6.9}{The identity of \(𝒫(a) × a\) makes ${\in_a}$ a pullback of itself.}
+\hint{6.10}{Use \xref{it-VII-6.2}{Theorem 6.2} and the stalkwise exponential of
+\xref{it-VII-4.2}{Proposition 4.2}: functions \(A_{i} → 2\) are subsets
+of \(A_{i}\).}
+\hint{6.11}{By \xref{it-VII-5.3}{Theorem 5.3}, \(Ω^{X}\) is a set of equivariant
+maps \(M × X → Ω\); by \xref{it-VII-2.7}{Theorem 2.7} such a map is a
+sub-\(M\)-set of \(M × X\).}
+\hint{6.12}{Use \xref{ex-VII-1.15}{exercise 1.15} with \(g = t\), then
+\xref{it-VII-2.7}{Theorem 2.7} and \xref{it-VII-3.5}{Lemma 3.5} to read
+an arrow \(f → t\) as a pair \((A^{\prime}, B^{\prime})\).}
+\hint{6.13}{For ``if'', use \xref{it-VII-1.7}{Theorem 1.7} (a) and
+\xref{ex-VII-3.14}{exercise 3.14}. For ``only if'', a pullback of an iso
+is an iso; apply this to the relation \(0 ↣ 1 × a\).}
+\hint{6.14}{Imitate the proof of \xref{it-VII-2.5}{Proposition 2.5}.}
+\hint{6.15}{For the graph, check the pullback property directly. Then compute the
+pullback of \({∈_{a}}\) along \((s ∘ x) × 1_{a}\) in two steps, using
+\xref{ex-VII-1.9}{exercise 1.9}.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  The pullback lemma (\xref{it-VII-1.5}{Lemma 1.5}).
+\item
+  Parts (a)--(d) of \xref{it-VII-1.7}{Theorem 1.7}: in a cartesian
+  closed category the initial object is strict, \(0 ≅ 1\) forces
+  degeneracy, and arrows out of 0 are monic.
+\item
+  \(\operatorname{Sub}(d) ≅ 𝒞(d, Ω)\) in a category with pullbacks and a
+  subobject classifier (\xref{it-VII-2.7}{Theorem 2.7}).
+\item
+  The subobject classifier of \(\mathbf{Set}^{→}\)
+  (\xref{it-VII-3.6}{Theorem 3.6}).
+\item
+  The \(Ω\)-axiom in \(M\)-\(\mathbf{Set}\), and \(M\) is a group if and
+  only if its only left ideals are \(∅\) and \(M\)
+  (\xref{it-VII-5.3}{Theorems 5.3} and \xref{it-VII-5.6}{5.6}).
+\item
+  Every topos has power objects (\xref{it-VII-6.2}{Theorem 6.2}).
+\end{enumerate}}

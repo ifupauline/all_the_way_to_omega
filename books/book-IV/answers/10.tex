@@ -1,0 +1,181 @@
+\answerhead{sec-\bookid-10}{10}{Well-ordering and Zorn's lemma}
+
+\answer{10.1}{}{(a) No: \(ℤ\) itself has no least element.
+
+(b) No: the set itself has no least element, since 1\(/(n + 1) < 1/n\).
+
+(c) Yes: \({−}1/n\) increases with \(n\), so a non-empty subset
+\(\{{−}1/n\;{:}\;n ∈ N\}\) with \(N ⊆ ℤ_{+}\) has least element
+\({−}1/m\), where \(m\) is the least element of \(N\).
+
+(d) No: \((0, 1]\) has no least element.
+
+(e) Yes: in a non-empty subset \(T\), if some \((0, n) ∈ T\), the least
+such \(n\) gives the least element; otherwise \(T ⊆ \{1\} × ℕ\), and the
+least \(n\) with \((1, n) ∈ T\) gives it.}
+\answer{10.2}{}{If \(a\) is not the largest element, the set \(\{x ∈ W\;{:}\;x > a\}\)
+is non-empty; its least element \(b\) satisfies \(b > a\), and an
+element strictly between \(a\) and \(b\) would be a smaller element of
+the set. In \(ℕ × ℕ\), the element \((1, 0)\) has no immediate
+predecessor: every element below it is some \((0, n)\), and
+\((0, n + 1)\) lies strictly between \((0, n)\) and \((1, 0)\).}
+\answer{10.3}{}{\(P\) consists of \(\{1\}\), \(\{2\}\), \(\{3\}\), \(\{1, 2\}\),
+\(\{1, 3\}\), \(\{2, 3\}\). The maximal elements are the three
+two-element sets; none of them contains the others, so there is no
+greatest element. The maximal chains are the six pairs
+\(\{i\} ⊆ \{i, j\}\) with \(i ≠ j\): a chain contains at most one set of
+each size, since two different sets of the same size are incomparable.}
+\answer{10.4}{}{The set \(\{a, b\}\) with \(a ≤ a\) and \(b ≤ b\) only: both \(a\) and
+\(b\) are maximal, and neither is greatest. \(ℕ\) with its usual order
+has no maximal element, since \(n < n + 1\).}
+\answer{10.5}{}{Let $A_i$ \((i ∈ I)\) be non-empty sets. Choose a well-ordering of
+\(⋃A_{i}\), and let \(c(i)\) be the least element of \(A_{i}\). Then
+\(c(i) ∈ A_{i}\), so \(c\) is a choice function. ∎}
+\answer{10.6}{A right inverse of \(f\) chooses, for each \(b\), one point of the fibre
+over \(b\); so surjections are families of non-empty sets in disguise,
+and it remains to turn any family into a surjection.}{Assume the axiom of choice, and let \(f\;{:}\;A → B\) be surjective. The
+sets \(f^{-1}(\{b\})\), \(b ∈ B\), are non-empty; a choice function
+\(g\) picks \(g(b) ∈ f^{-1}(\{b\})\), that is \(f(g(b)) = b\).
+
+Conversely, let $A_i$ \((i ∈ I)\) be non-empty sets. Let \(E\) be the
+set of pairs \((i, a)\) with \(i ∈ I\) and \(a ∈ A_{i}\), and
+\(f\;{:}\;E → I\), \(f(i, a) = i\). Since every \(A_{i}\) is non-empty,
+\(f\) is surjective, so it has a right inverse \(g\). Then
+\(g(i) = (i, a_{i})\) for some \(a_{i} ∈ A_{i}\), and \(c(i) = a_{i}\)
+is a choice function. ∎}
+\answer{10.7}{The maximal principle asks for a maximal element of the set of chains,
+so apply Zorn's lemma to that set.}{Let \(P\) be a partially ordered set and \(𝒦\) the set of chains of
+\(P\), ordered by \(⊆\). \(𝒦\) is non-empty, since \(∅\) is a chain. Let
+\(𝔐\) be a non-empty chain in \(𝒦\) (a nested family of chains) and
+\(D\) its union. Any \(x\), \(y ∈ D\) lie in chains \(C_{1}\),
+\(C_{2} ∈ 𝔐\), one of which contains the other, so \(x\) and \(y\) lie
+in a common chain and are comparable. So \(D\) is a chain, and it is an
+upper bound of \(𝔐\) in \(𝒦\). By Zorn's lemma, \(𝒦\) has a maximal
+element: a chain contained in no larger chain, that is, a maximal chain
+of \(P\). ∎}
+\answer{10.8}{}{Let \(F\) be a filter on \(X\) and \(S\) the intersection of all members
+of \(F\). There are finitely many members, so \(S ∈ F\) by (b), and
+\(S ≠ ∅\) because \(∅ ∉ F\). If \(A ∈ F\), then \(S ⊆ A\); if \(S ⊆ A\),
+then \(A ∈ F\) by (c). So \(F = \{A\;{:}\;S ⊆ A\}\). Conversely, for
+every non-empty \(S\) this set is a filter.
+
+On a three-element set there are 7 non-empty subsets \(S\), hence 7
+filters. Since \(\{A\;{:}\;S ⊆ A\} ⊆ \{A\;{:}\;S^{\prime} ⊆ A\}\)
+exactly when \(S^{\prime} ⊆ S\), the maximal filters come from the
+minimal non-empty \(S\), the one-point sets: the 3 ultrafilters are the
+principal ones. ∎}
+\answer{10.9}{}{Write \(𝒩\) for this set. \(X ∈ 𝒩\) because \(X\) is an open set
+containing \(x\); \(∅ ∉ 𝒩\) since every member contains \(x\). If
+\(A ⊇ U ∋ x\) and \(B ⊇ V ∋ x\) with \(U\), \(V\) open, then
+\(A ∩ B ⊇ U ∩ V\), an open set containing \(x\). And supersets of
+members are members. So \(𝒩\) is a filter.
+
+If \(\{x\}\) is open, then \(𝒩\) is the principal ultrafilter at \(x\),
+since every \(A ∋ x\) contains the open set \(\{x\}\). Conversely, if
+\(𝒩\) is an ultrafilter, then by \xref{it-IV-10.6}{Proposition 10.6}
+either \(\{x\} ∈ 𝒩\) or \(X ∖ \{x\} ∈ 𝒩\). The second is impossible, as
+every member of \(𝒩\) contains \(x\). So \(\{x\}\) contains an open set
+containing \(x\), which must be \(\{x\}\) itself: \(\{x\}\) is open. ∎}
+\answer{10.10}{}{Suppose \(A ∪ B ∈ U\), \(A ∉ U\) and \(B ∉ U\). By
+\xref{it-IV-10.6}{Proposition 10.6}, \(X ∖ A\) and \(X ∖ B\) are in
+\(U\), hence so is their intersection \(X ∖ (A ∪ B)\), and then
+\(∅ = (A ∪ B) ∩ (X ∖ (A ∪ B)) ∈ U\), which is impossible. For
+\(A_{1} ∪ \cdots ∪ A_{n} ∈ U\), apply this to
+\(A_{1} ∪ \cdots ∪ A_{n-1}\) and \(A_{n}\), and use induction on \(n\).
+∎}
+\answer{10.11}{A finite set in \(U\) can be split into its points, and an ultrafilter
+must keep one of the pieces; a single point in \(U\) pins the
+ultrafilter down completely.}{The principal ultrafilter at \(x\) contains the finite set \(\{x\}\).
+Conversely, let \(A = \{a_{1}, \ldots, a_{n}\}\) be a finite set in
+\(U\) (\(n ≥ 1\), since \(∅ ∉ U\)). By
+\xref{ex-IV-10.10}{exercise 10.10}, some \(\{a_{i}\} ∈ U\). Then \(U\)
+contains every superset of \(\{a_{i}\}\), so \(U\) contains the
+principal ultrafilter at \(a_{i}\). That is an ultrafilter
+(\xref{it-IV-10.6}{Proposition 10.6}), so the two are equal: \(U\) is
+principal.
+
+Finally, if \(U\) contains no finite set and \(X ∖ C\) is finite, then
+\(X ∖ C ∉ U\), so \(C ∈ U\) by \xref{it-IV-10.6}{Proposition 10.6}. ∎}
+\answer{10.12}{}{The principal ideal $\langle a\rangle=\{\,xa : x\in A\,\}$ contains 1
+exactly when \(xa = 1\) for some \(x\), that is, when \(a\) is
+invertible. So if \(a\) is not invertible, \(⟨a⟩\) is a proper ideal,
+and by \xref{it-IV-10.9}{Theorem 10.9} it lies in a maximal ideal \(M\),
+which contains \(a\). If \(1 ≠ 0\), then 0 is not invertible
+\((x · 0 = 0 ≠ 1)\), so a maximal ideal \(M\) exists, and \(A/M\) is a
+field by \xref{it-II-18.5}{Book II, Theorem 18.5}. ∎}
+\answer{10.13}{In Zorn's lemma the order and the set \(P\) are yours to choose; to
+extend \(S\), only allow sets containing \(S\), and to shrink \(T\),
+only allow sets inside \(T\).}{(a) Let \(P\) be the set of independent sets containing \(S\), ordered
+by \(⊆\). \(S ∈ P\), and the union of a non-empty chain in \(P\) is
+independent (as in the proof of \xref{it-IV-10.8}{Theorem 10.8}) and
+contains \(S\). Zorn's lemma gives a maximal element \(B\), and the last
+step of the proof of \xref{it-IV-10.8}{Theorem 10.8} shows that \(B\)
+spans \(V\).
+
+(b) Let \(P\) be the set of independent subsets of \(T\); \(∅ ∈ P\), and
+the union of a non-empty chain in \(P\) is again an independent subset
+of \(T\). Let \(B\) be maximal. Each \(t ∈ T\) is a linear combination
+of vectors of \(B\): otherwise \(B ∪ \{t\}\) would be an independent
+subset of \(T\), by the argument in the proof of
+\xref{it-IV-10.8}{Theorem 10.8}. Every vector of \(V\) is a combination
+of vectors of \(T\), and each of those is a combination of vectors of
+\(B\), so \(B\) spans \(V\). ∎}
+\answer{10.14}{An ultrafilter that converges nowhere has, at every point, an open set
+it calls ``small''; compactness reduces these to finitely many, and
+their complements are ``large'' sets with empty intersection. For the
+converse, a cover with no finite subcover says exactly that complements
+of finite unions are never empty, which is what a filter needs.}{\emph{Compact implies convergence.} Let \(X\) be compact and \(U\) an
+ultrafilter that converges to no point. Then each \(x ∈ X\) has an open
+set \(V_{x} ∋ x\) with \(V_{x} ∉ U\), so \(X ∖ V_{x} ∈ U\)
+(\xref{it-IV-10.6}{Proposition 10.6}). The sets \(V_{x}\) cover \(X\),
+so finitely many of them do, say for \(x = x_{1}\), \(\ldots\),
+\(x_{n}\). The intersection of the corresponding sets \(X ∖ V_{x}\) is
+the complement of the union of these \(V_{x}\), which is \(∅\); but it
+lies in \(U\), a contradiction.
+
+\emph{Convergence implies compact.} Suppose \(X\) is not compact, and
+let \(𝒜\) be an open cover with no finite subcover. Then \(X ≠ ∅\) (the
+empty space is compact), so \(𝒜\) is non-empty. Let \(ℬ\) be the family
+of sets \(X ∖ (A_{1} ∪ \cdots ∪ A_{n})\) with \(n ≥ 1\) and
+\(A_{i} ∈ 𝒜\). Each is non-empty, since no finite subfamily covers
+\(X\), and the intersection of two of them is again one of them. So the
+sets containing some member of \(ℬ\) form a filter \(F\).
+
+Extend \(F\) to an ultrafilter \(U\) (\xref{it-IV-10.7}{Theorem 10.7});
+by hypothesis \(U\) converges to some \(x\). Now \(x ∈ A\) for some
+\(A ∈ 𝒜\), and \(A\) is open, so \(A ∈ U\). But \(X ∖ A ∈ ℬ ⊆ U\), so
+\(∅ = A ∩ (X ∖ A) ∈ U\), a contradiction. ∎}
+\answer{10.15}{A well-ordering of \(X\) is a ``list'' of \(X\), and partial lists can
+be lengthened by adding elements at the end. The order ``extends at the
+top'' is what makes the union of a chain of lists a list again; with
+plain inclusion of sets the union could fail to be well-ordered.}{Let \(X\) be a set. Let \(P\) be the set of pairs \((A, ≤_{A} )\) where
+\(A ⊆ X\) and \(≤_{A}\) is a well-ordering of \(A\). Put
+\((A, ≤_{A} ) ≼ (B, ≤_{B} )\) when \(A ⊆ B\), the order \(≤_{B}\) agrees
+with \(≤_{A}\) on \(A\), and \(a ≤_{B} b\) for all \(a ∈ A\) and
+\(b ∈ B ∖ A\) (``\(B\) extends \(A\) at the top'').
+
+This is a partial order: reflexivity and antisymmetry are clear; for
+transitivity, if \(A ≼ B ≼ C\) and \(a ∈ A\), \(c ∈ C ∖ A\), then either
+\(c ∈ C ∖ B\), and \(a ≤_{C} c\) because \(a ∈ B\), or \(c ∈ B ∖ A\),
+and \(a ≤_{B} c\), so \(a ≤_{C} c\). \(P\) contains \((∅, ∅)\).
+
+Let \(𝒦\) be a non-empty chain and \(D\) the union of its sets, ordered
+by \(x ≤ y\) when \(x ≤_{A} y\) for some member \((A, ≤_{A} )\)
+containing \(x\) and \(y\). Any two members are comparable, so any two
+points of \(D\) lie in a common member, and the orders of the members
+agree where they overlap; so \(≤\) is a total order on \(D\).
+
+It is a well-ordering: let \(T ⊆ D\) be non-empty, pick \(t ∈ T\) in
+some member \(A\), and let \(m\) be the least element of \(T ∩ A\). For
+\(t^{\prime} ∈ T\), either \(t^{\prime} ∈ A\), and \(m ≤ t^{\prime}\),
+or \(t^{\prime}\) lies in a member \(B\) with \(A ≼ B\) and
+\(t^{\prime} ∈ B ∖ A\), and then \(m ≤_{B} t^{\prime}\). So \(m\) is the
+least element of \(T\). The same comparison shows that every member of
+\(𝒦\) is \(≼ (D, ≤ )\), so \((D, ≤ )\) is an upper bound.
+
+By Zorn's lemma there is a maximal \((M, ≤_{M} )\). If \(M ≠ X\), take
+\(x ∉ M\) and extend \(≤_{M}\) to \(M ∪ \{x\}\) by making \(x\) the
+largest element. This is a well-ordering (a non-empty subset has as
+least element its least element in \(M\), or \(x\) if it meets \(M\) in
+nothing), and it extends \(M\) at the top, contradicting maximality. So
+\(M = X\), and \(≤_{M}\) is a well-ordering of \(X\). ∎}

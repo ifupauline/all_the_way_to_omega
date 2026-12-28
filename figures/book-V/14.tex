@@ -1,0 +1,29 @@
+% Section V.14
+\newcommand{\figVfourteenTwoRoads}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=6.5em,row sep=3em]
+D \arrow[r, "\text{take the limit}"] \arrow[d, "\text{apply }F"'] \& \lim D \arrow[d, "\text{apply }F"] \\
+F \circ D \arrow[r, "\text{take the limit}"'{yshift=-2pt}] \& \lim (F \circ D) \;\cong\; F(\lim D)
+\end{tikzcd}}{\lab{Two roads, one answer.} Above, we work in $\mathcal{A}$; below, in $\mathcal{B}$. $F$ preserves the limit when the two roads end at the same place, projections included.}}
+% a cone with vertex #1, colour of its arrows #2, line style #3
+\newcommand{\figVfourteenCone}[3]{\node[inner sep=2pt] (v) at (0,.8) {$#1$}; \node[pt] (l) at (-.6,-.35) {}; \node[pt] (r) at (.6,-.35) {}; \draw[->,#2,line width=.8pt,#3] (v) -- (l); \draw[->,#2,line width=.8pt,#3] (v) -- (r); \draw[thinline,->,shorten <=2pt,shorten >=2pt] (l) -- (r);}
+\newcommand{\figVfourteenThreeWords}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\t in {0/preserves,4.4/reflects,8.8/creates} {\draw[blob,rounded corners=8pt] (\x-1.55,1.55) rectangle (\x+1.55,3.95); \draw[blob,rounded corners=8pt] (\x-1.55,-1.55) rectangle (\x+1.55,.85);
+\draw[act] (\x,1.5) -- node[right,text=black] {$F$} (\x,.9); \node[font=\itshape] at (\x,4.35) {\t};}
+\node at (-2.05,2.75) {$\mathcal{A}$}; \node at (-2.05,-.35) {$\mathcal{B}$};
+\begin{scope}[shift={(0,2.8)}]\figVfourteenCone{L}{black}{solid}\node[font=\small] at (0,-.85) {limit};\end{scope}
+\begin{scope}[shift={(0,-.3)}]\figVfourteenCone{F(L)}{black}{solid}\node[font=\small\bfseries,text=ac] at (0,-.85) {so: limit};\end{scope}
+\begin{scope}[shift={(4.4,2.8)}]\figVfourteenCone{A}{black}{solid}\node[font=\small\bfseries,text=ac] at (0,-.85) {so: limit};\end{scope}
+\begin{scope}[shift={(4.4,-.3)}]\figVfourteenCone{F(A)}{black}{solid}\node[font=\small] at (0,-.85) {limit};\end{scope}
+\begin{scope}[shift={(8.8,2.8)}]\figVfourteenCone{L}{ac}{dashed}\node[font=\small\bfseries,text=ac] at (0,-.85) {so: one, a limit};\end{scope}
+\begin{scope}[shift={(8.8,-.3)}]\figVfourteenCone{M}{black}{solid}\node[font=\small] at (0,-.85) {limit};\end{scope}
+\end{tikzpicture}}{\lab{Three words, three directions.} In black what is given, in terracotta what follows. Only ``creates'' makes a new cone in $\mathcal{A}$ (dashed): exactly one lies over the given limit cone.}}
+\newcommand{\figVfourteenLift}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.6em]
+U(A) \arrow[d, dashed, "\exists!\;\bar f"'] \arrow[dr, "f_i"] \& \\ P \arrow[r, "p_i"'] \& U(G_i)
+\end{tikzcd}}}
+\newcommand{\figVfourteenTop}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[draw=gr!60,fill=bg,rounded corners=6pt,inner sep=6pt,align=center] (d) at (-2.6,2) {$\mathbb{R}\times\mathbb{R}$\\\small discrete topology};
+\node[draw=ac,line width=.9pt,fill=bg,rounded corners=6pt,inner sep=6pt,align=center] (p) at (2.6,2) {$\mathbb{R}\times\mathbb{R}$\\\small product topology};
+\node[draw=gr!60,fill=bg,rounded corners=6pt,inner sep=6pt,align=center] (s) at (0,0) {$\mathbb{R}\times\mathbb{R}$\\\small the set of pairs};
+\draw[act] (d) -- node[left=4pt,text=black] {$U$} (s); \draw[act] (p) -- node[right=4pt,text=black] {$U$} (s);
+\draw[go] (d) -- node[above,text=black,font=\small] {identity} (p);
+\node at (-5,2) {$\mathbf{Top}$}; \node at (-5,0) {$\mathbf{Set}$};
+\end{tikzpicture}}{\lab{Two lifts of one product.} Both spaces have continuous projections, and both lie over the same set. Only the right-hand one is a product in $\mathbf{Top}$; the identity is continuous in one direction only.}}

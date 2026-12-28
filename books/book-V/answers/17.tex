@@ -1,0 +1,121 @@
+\answerhead{sec-\bookid-17}{17}{Interactions between adjoint functors and limits}
+
+\answer{17.1}{}{\(U\) has a left adjoint, the free group functor
+(\xref{sec-V-4}{section 4}), so it preserves limits by
+\xref{it-V-17.1}{Theorem 17.1}. ∎}
+\answer{17.2}{}{\(F(1 × 1) = F(1) = ℤ\), while \(F(1) × F(1) = ℤ × ℤ\), which is not
+cyclic, so not isomorphic to \(ℤ\). So \(F\) does not send the product
+\(1 × 1\) to a product of \(F(1)\) and \(F(1)\). ∎}
+\answer{17.3}{}{A map \(X → A × A\) is a pair of maps \(X → A\), that is, one map
+\(X + X → A\). This correspondence is natural in \(X\) and \(A\), so
+\(X ↦ X + X\) is a left adjoint of \(S\).
+
+If \(S\) had a right adjoint, \(S\) would be a left adjoint, and it
+would preserve sums (\xref{it-V-17.1}{Theorem 17.1}). But for
+\(A = B = 1\), \(S(1 + 1)\) has \(2 · 2 = 4\) elements, while
+\(S(1) + S(1)\) has 2. So \(S\) has no right adjoint. ∎}
+\answer{17.4}{To compare two objects defined by maps into them, compare the maps into
+them from an arbitrary \(X\).}{The functor \(({−})^{C}\) is a right adjoint, so it preserves products
+(\xref{it-V-17.1}{Theorem 17.1}). This is the first isomorphism.
+
+For the second, let \(X\) be any object. The following sets are in
+bijection, naturally in \(X\): maps \(X → A^{B + C}\); maps
+\(X × (B + C) → A\); maps \((X × B) + (X × C) → A\), because \(X × −\)
+is a left adjoint and so preserves sums; pairs of a map \(X × B → A\)
+and a map \(X × C → A\); pairs of a map \(X → A^{B}\) and a map
+\(X → A^{C}\); maps \(X → A^{B} × A^{C}\). So the two objects represent
+the same presheaf, and they are isomorphic
+(\xref{it-V-11.5}{Corollary 11.5}).
+
+For finite sets, counting elements gives \((ab)^{c} = a^{c}b^{c}\) and
+\(a^{b + c} = a^{b}a^{c}\). ∎}
+\answer{17.5}{}{\(A × {−} ≅ {−} × A\) (swap the factors), and \({−} × A\) has a right
+adjoint, so \(A × −\) is a left adjoint and preserves colimits, in
+particular the colimit of the empty diagram. So \(A × 0\) is initial,
+and \(0 × A ≅ A × 0 ≅ 0\). ∎}
+\answer{17.6}{}{\(\mathbf{Set}\) has finite products. The map \(f ↦ (a ↦ f(a, {−}))\) is
+a bijection \(\mathbf{Set}(A × B, C) → \mathbf{Set}(A, C^{B})\), with
+inverse \(g ↦ ((a, b) ↦ g(a)(b))\), natural in \(A\) and \(C\). The
+counit is evaluation \(C^{B} × B → C\), \((g, b) ↦ g(b)\). ∎}
+\answer{17.7}{This is currying, one level up; fixing the first variable turns a
+function of two variables into a function-valued function of one.}{A functor \(F\;{:}\;𝒜 × ℬ → 𝒞\) gives, for each \(A\), the functor
+\(F(A, {−})\;{:}\;ℬ → 𝒞\), and for each \(a\;{:}\;A → A^{\prime}\) the
+natural transformation
+\(F(a, {−})\;{:}\;F(A, {−}) ⇒ F(A^{\prime}, {−})\).
+
+Conversely, \(G\;{:}\;𝒜 → [ℬ, 𝒞]\) gives \((A, B) ↦ G(A)(B)\), and a map
+\((a, b)\;{:}\;(A, B) → (A^{\prime}, B^{\prime})\) is sent to
+\(G(A^{\prime})(b) ∘ G(a)_{B}\), which equals
+\(G(a)_{B^{\prime}} ∘ G(A)(b)\) by naturality of \(G(a)\). This is a
+functor because of that naturality, and the two constructions are
+inverse to each other. ∎}
+\answer{17.8}{An order-preserving map on a complete ordered set that preserves all
+meets and all joins has adjoints on both sides; the adjunction condition
+then says what they must be.}{Power sets, ordered by \(⊆\), are complete, and \(f^{-1}\) is
+order-preserving. It preserves all intersections, so it has a left
+adjoint by \xref{it-V-17.6}{Proposition 17.6}. It also preserves all
+unions, so by the dual statement it has a right adjoint.
+
+For the projection, let \(S ⊆ A × B\). The left adjoint \(L\) satisfies
+\(L(S) ⊆ T ⟺ S ⊆ f^{-1}(T)\), that is, whenever \((a, b) ∈ S\), then
+\(b ∈ T\). The least such \(T\) is \(L(S) =\) \{\(b\;{:}\;(a, b) ∈ S\)
+for some \(a\)\}.
+
+The right adjoint \(R\) satisfies \(T ⊆ R(S) ⟺ f^{-1}(T) ⊆ S\), that is,
+if \(b ∈ T\), then \((a, b) ∈ S\) for every \(a\). The greatest such
+\(T\) is \(R(S) =\) \{\(b\;{:}\;(a, b) ∈ S\) for all \(a\)\}. ∎
+
+So ``there is'' is a left adjoint and ``for all'' is a right adjoint of
+the same functor; \xref{sec-VII-27}{Book VII, section 27} does this in
+every topos.}
+\answer{17.9}{}{\(U ∩ V ⊆ W\) says that every \(u ∈ U\) that lies in \(V\) lies in
+\(W\), that is, every \(u ∈ U\) is outside \(V\) or in \(W\):
+\(U ⊆ (A ∖ V) ∪ W\). ∎
+
+In the category \(𝒫(A)\), products are intersections
+(\xref{ex-V-12.2}{exercise 12.2}) and \(A\) is terminal, so this says
+that \(V ⇒ W = (A ∖ V) ∪ W\) is an exponential \(W^{V}\), and \(𝒫(A)\)
+is cartesian closed.}
+\answer{17.10}{}{\(U ∩ V ⊆ W ⟺ U ⊆ (ℝ ∖ V) ∪ W\), by \xref{ex-V-17.9}{exercise 17.9} with
+\(A = ℝ\). Since \(U\) is open, this holds if and only if \(U\) is
+contained in the interior of \((ℝ ∖ V) ∪ W\), its largest open subset,
+which is \(V ⇒ W\). ∎
+
+This is \xref{it-IV-11.5}{Book IV, Theorem 11.5} for the space \(ℝ\).}
+\answer{17.11}{}{\(¬V\) is the interior of \(ℝ ∖ V = ({−}∞, 0]\), that is \(({−}∞, 0)\).
+So \(V ∪ ¬V = ℝ ∖ \{0\} ≠ ℝ\): excluded middle fails in this Heyting
+algebra (compare \xref{it-IV-11.7}{Book IV, Proposition 11.7}).}
+\answer{17.12}{}{A functor with a left adjoint is a right adjoint, so it preserves limits
+(\xref{it-V-17.1}{Theorem 17.1}), and a terminal object is a limit of
+the empty diagram (\xref{ex-V-12.3}{exercise 12.3}). But \(A ↦ A + 1\)
+sends 1 to \(1 + 1\), which has two elements and so is not terminal in
+\(\mathbf{Set}\). So it has no left adjoint. ∎}
+\answer{17.13}{A map into \(G\) only ``uses'' the part of \(G\) that the image
+generates, and the size of that part is bounded by \(S\) alone; so one
+bound on the size, and the set-many group structures on subsets of one
+set of that size, are enough.}{Let \(S\) be a set and \(κ = \operatorname{max}(|S|, | ℕ|)\). For a
+function \(f\;{:}\;S → U(G)\), let \(H\) be the subgroup of \(G\)
+generated by \(f(S)\). Its elements are finite products of elements of
+the set \(f(S) ∪ f(S)^{-1}\), which has at most \(κ\) elements, and
+there are at most \(κ\) finite words in a set of size at most \(κ\)
+(\(κ\) is infinite); so \(| H| ≤ κ\).
+
+Fix a set \(K\) of cardinality \(κ\). Every group of cardinality at most
+\(κ\) is isomorphic to a group whose underlying set is a subset of
+\(K\), and the pairs \((H^{\prime}, f^{\prime})\) with \(H^{\prime}\)
+such a group (a subset of \(K\) with a group structure) and
+\(f^{\prime}\;{:}\;S → U(H^{\prime})\) form a set.
+
+This set is weakly initial in \((S ⇒ U)\): given \((G, f)\), the map
+\(f\) factors through the subgroup \(H\) generated by \(f(S)\); choose
+an isomorphism \(φ\) from \(H\) to some \(H^{\prime}\) on a subset of
+\(K\), and put \(f^{\prime} = φ ∘ f\); then the composite of \(φ^{-1}\)
+with the inclusion \(H → G\) is a map
+\((H^{\prime}, f^{\prime}) → (G, f)\) of \((S ⇒ U)\). ∎}
+\answer{17.14}{}{For \(𝒜 = \mathbf{1}\), presheaves are sets and \(H_{⋆} = 1\), so the
+value of \(Y^{X}\) is the set of maps \(1 × X → Y\), which is in
+bijection with \(\mathbf{Set}(X, Y) = Y^{X}\). ∎}
+\answer{17.15}{}{By the Yoneda lemma, \((Y^{X})(A)\) is in bijection with the set of
+natural transformations \(H_{A} ⇒ Y^{X}\), and by the exponential
+adjunction (\xref{it-V-17.4}{Definition 17.4}, with \({−} × X\)) these
+are in bijection with the natural transformations \(H_{A} × X ⇒ Y\). ∎}

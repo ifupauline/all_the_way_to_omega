@@ -1,0 +1,78 @@
+% Section VIII.26
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIItwentysixIdea}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (X) at (0,0) {$X$}; \node (Y) at (3.6,0) {$Y$}; \node (Z) at (7.2,0) {$Z$}; \draw[go] (X) -- node[below,text=black] {$f$} (Y); \draw[go] (Y) -- node[below,text=black] {$g$} (Z);
+\node (A) at (0,1.7) {$f^{*}g^{*}E$}; \node (B) at (3.6,1.7) {$g^{*}E$}; \node (C) at (7.2,1.7) {$E$}; \draw[act] (C) -- node[below,text=black] {$g^{*}$} (B); \draw[act] (B) -- node[below,text=black] {$f^{*}$} (A);
+\node (D) at (0,3.1) {$(g\circ f)^{*}E$}; \draw[act] (C) to[out=115,in=0] node[above right,text=black] {$(g\circ f)^{*}$} (D); \draw[line width=.8pt,densely dashed,<->] (A) -- node[left] {$\cong$} (D);
+\end{tikzpicture}}{\lab{Two ways back.} A sheaf $E$ on $Z$ can be pulled back in two steps or in one. The two results on $X$ are not equal, but one fixed isomorphism (dashed) connects them.}}
+
+\newcommand{\figVIIItwentysixInterchange}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4.6em,row sep=3em]
+h\circ f \arrow[r, "\gamma f"] \arrow[d, "h\alpha"'] \arrow[dr, "\gamma*\alpha" description] \& k\circ f \arrow[d, "k\alpha"] \\ h\circ g \arrow[r, "\gamma g"'] \& k\circ g
+\end{tikzcd}}{\lab{Interchange.} A square in the category $\mathcal{K}(A,C)$. Horizontal arrows change $h$ into $k$, vertical arrows change $f$ into $g$. Both ways round are the diagonal.}}
+
+\newcommand{\figVIIItwentysixTopos}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=6em]
+\mathcal{F} \arrow[r, bend left=32, "f", ""{name=U,below}] \arrow[r, bend right=32, "g"', ""{name=D,above}] \& \mathcal{E} \arrow[Rightarrow, bl, from=U, to=D, "\alpha"]
+\end{tikzcd}\hspace{4.5em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=6em]
+\mathcal{E} \arrow[r, bend left=32, "f^{*}", ""{name=U,below}] \arrow[r, bend right=32, "g^{*}"', ""{name=D,above}] \& \mathcal{F} \arrow[Rightarrow, bl, from=U, to=D, "\alpha"]
+\end{tikzcd}}{\lab{The same $\alpha$ seen twice.} On the left it is a 2-cell between geometric morphisms, on the right a natural transformation between inverse images. The horizontal arrows are reversed, the 2-cell is not.}}
+
+\newcommand{\figVIIItwentysixTriangles}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.6em,row sep=2.8em]
+l \arrow[r, "l\eta"] \arrow[dr, equal] \& l\circ r\circ l \arrow[d, "\varepsilon l"] \\ \& l
+\end{tikzcd}\hspace{4.5em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.6em,row sep=2.8em]
+r \arrow[r, "\eta r"] \arrow[dr, equal] \& r\circ l\circ r \arrow[d, "r\varepsilon"] \\ \& r
+\end{tikzcd}}{\lab{The triangle identities.} The arrows are 2-cells. Creating $r\circ l$ with $\eta$ and removing $l\circ r$ with $\varepsilon$ changes nothing.}}
+
+\newcommand{\figVIIItwentysixMates}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.4em,row sep=3em]
+A \arrow[r, "l"] \arrow[d, "a"'] \& B \arrow[d, "b"] \\ A' \arrow[r, "l'"'] \arrow[ur, Rightarrow, bl, shorten=3mm, "\lambda"] \& B'
+\end{tikzcd}\hspace{4.5em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.4em,row sep=3em]
+B \arrow[r, "r"] \arrow[d, "b"'] \& A \arrow[d, "a"] \arrow[dl, Rightarrow, bl, shorten=3mm, "\rho"'] \\ B' \arrow[r, "r'"'] \& A'
+\end{tikzcd}}{\lab{The 2-cell $\lambda$ and its mate $\rho$.} The vertical arrows stay. The horizontal arrows are replaced by their right adjoints, and the 2-cell changes its direction.}}
+
+% wires: a 2-cell is a box, read from top to bottom; 1-cells are wires, the first one applied is on the right
+\newcommand{\VIIIlambdabox}[2]{\node[draw=ac,fill=ac!12,line width=.8pt,minimum width=1.5cm,minimum height=.62cm,inner sep=0pt] at (#1,#2) {$\lambda$};}
+\newcommand{\figVIIItwentysixWires}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,line width=.9pt]
+\draw[bl] (-.45,1.6) -- (-.45,0); \draw (.45,1.6) -- (.45,0); \draw (-.45,0) -- (-.45,-1.6); \draw[bl] (.45,0) -- (.45,-1.6); \VIIIlambdabox{0}{0}
+\node[above] at (-.45,1.6) {$l'$}; \node[above] at (.45,1.6) {$a$}; \node[below] at (-.45,-1.6) {$b$}; \node[below] at (.45,-1.6) {$l$};
+\begin{scope}[shift={(5.6,0)}]
+\draw[bl] (-.45,0) -- (-.45,.6) to[out=90,in=90,looseness=1.7] (-1.45,.6) -- (-1.45,-1.6); \draw (.45,1.6) -- (.45,0); \draw (-.45,0) -- (-.45,-1.6); \draw[bl] (.45,0) -- (.45,-.6) to[out=-90,in=-90,looseness=1.7] (1.45,-.6) -- (1.45,1.6); \VIIIlambdabox{0}{0}
+\node[above] at (.45,1.6) {$a$}; \node[above] at (1.45,1.6) {$r$}; \node[below] at (-1.45,-1.6) {$r'$}; \node[below] at (-.45,-1.6) {$b$}; \node[above] at (-.95,1.12) {$\eta'$}; \node[below] at (.95,-1.12) {$\varepsilon$};
+\end{scope}
+\end{tikzpicture}}{\lab{A mate is made by bending wires.} Read from top to bottom. A wire is a 1-cell, a box is a 2-cell; $\eta'$ is a bend at the top, $\varepsilon$ a bend at the bottom. On the left $\lambda$, from $l'\circ a$ to $b\circ l$. On the right its mate $\rho$, from $a\circ r$ to $r'\circ b$: the blue wires are bent.}}
+
+\newcommand{\figVIIItwentysixSnake}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,line width=.9pt]
+\draw[bl] (-.45,0) -- (-.45,.5) to[out=90,in=90,looseness=1.7] (-1.35,.5) -- (-1.35,-.5) to[out=-90,in=-90,looseness=1.7] (-2.25,-.5) -- (-2.25,1.7);
+\draw[bl] (.45,0) -- (.45,-.5) to[out=-90,in=-90,looseness=1.7] (1.35,-.5) -- (1.35,.5) to[out=90,in=90,looseness=1.7] (2.25,.5) -- (2.25,-1.7);
+\draw (.45,1.7) -- (.45,0); \draw (-.45,0) -- (-.45,-1.7); \VIIIlambdabox{0}{0}
+\node[above] at (-2.25,1.7) {$l'$}; \node[above] at (.45,1.7) {$a$}; \node[below] at (-.45,-1.7) {$b$}; \node[below] at (2.25,-1.7) {$l$};
+\node[above] at (-.9,.98) {$\eta'$}; \node[below] at (-1.8,-.98) {$\varepsilon'$}; \node[below] at (.9,-.98) {$\varepsilon$}; \node[above] at (1.8,.98) {$\eta$};
+\node[font=\large] at (3.6,0) {$=$};
+\begin{scope}[shift={(5.4,0)}]
+\draw[bl] (-.45,1.7) -- (-.45,0); \draw (.45,1.7) -- (.45,0); \draw (-.45,0) -- (-.45,-1.7); \draw[bl] (.45,0) -- (.45,-1.7); \VIIIlambdabox{0}{0}
+\node[above] at (-.45,1.7) {$l'$}; \node[above] at (.45,1.7) {$a$}; \node[below] at (-.45,-1.7) {$b$}; \node[below] at (.45,-1.7) {$l$};
+\end{scope}
+\end{tikzpicture}}{\lab{The proof as a picture.} On the left $\Psi(\Phi(\lambda))$. The triangle identity for $l'\dashv r'$ straightens the wire on the left (step 4), the one for $l\dashv r$ the wire on the right (step 6).}}
+
+\newcommand{\figVIIItwentysixPunctured}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\a/\b/\ca/\cb in {2.1/0/0/bl/bl,1.4/0/1/bl/ac,.7/1/0/ac/bl,0/1/1/ac/ac} {\draw[\ca,line width=2.4pt] (-2.4,\y) -- (-.1,\y); \draw[\cb,line width=2.4pt] (.1,\y) -- (2.4,\y); \node[left] at (-2.5,\y) {$\a$}; \node[right] at (2.5,\y) {$\b$};}
+\draw[line width=.7pt] (-2.4,-.75) -- (2.4,-.75); \node[circle,draw,fill=white,inner sep=1.4pt] at (0,-.75) {}; \node[below] at (0,-.85) {$0$}; \node[right] at (2.5,-.75) {$V\smallsetminus\{0\}$};
+\draw[go] (4.6,1.05) -- (6.5,1.05); \node[hot] at (7.2,1.05) {}; \node[below] at (7.2,-.45) {over $\varnothing$}; \node at (0,2.7) {4 sections}; \node at (7.2,2.7) {1 section};
+\end{tikzpicture}}{\lab{What the base change map forgets.} Without the point $0$, the interval falls apart into two halves, and a locally constant function chooses $0$ or $1$ on each half. Over the empty space there is nothing to choose.}}
+
+\newcommand{\figVIIItwentysixCoherence}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=5.4em,row sep=3.2em]
+F(h)\circ F(g)\circ F(f) \arrow[r, "{F(h)\,\varphi_{g,f}}"] \arrow[d, "{\varphi_{h,g}\,F(f)}"'] \& F(h)\circ F(g\circ f) \arrow[d, "{\varphi_{h,gf}}"] \\ F(h\circ g)\circ F(f) \arrow[r, "{\varphi_{hg,f}}"'] \& F(h\circ g\circ f)
+\end{tikzcd}}{\lab{Coherence for three arrows.} All corners are isomorphic. The first equation says that the two ways to combine three functors into one give the same isomorphism.}}
+
+\newcommand{\figVIIItwentysixPseudonatural}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em,row sep=3.2em]
+F(A) \arrow[r, "t_A"] \arrow[d, "F(f)"'] \& G(A) \arrow[d, "G(f)"] \arrow[dl, Rightarrow, bl, shorten=4mm, "t_f"', "\cong"] \\ F(B) \arrow[r, "t_B"'] \& G(B)
+\end{tikzcd}}{\lab{Naturality up to a 2-cell.} For a natural transformation this square commutes. For a pseudo-natural one it is filled by an invertible 2-cell, which is part of the data.}}
+
+\newcommand{\figVIIItwentysixSpan}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=2.2em,row sep=2em]
+\& \& S\times_B T \arrow[dl, dashed] \arrow[dr, dashed] \arrow[dd, phantom, start anchor=center, end anchor=center, "{\color{gr}\rotatebox[origin=c]{45}{\vrule width .55pt height 6pt depth 0pt\vrule width 5.5pt height .55pt depth 0pt}}"{pos=.27,inner sep=0pt}] \& \& \\ \& S \arrow[dl] \arrow[dr] \& \& T \arrow[dl] \arrow[dr] \& \\ A \& \& B \& \& C
+\end{tikzcd}}{\lab{Composing two spans.} The composite of $A\leftarrow S\to B$ and $B\leftarrow T\to C$ has the pullback at the top. A pullback is determined only up to isomorphism, so composition is associative only up to isomorphism.}}
+
+\newcommand{\figVIIItwentysixRepresent}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.9 and 1.3); \draw[blob] (6.6,0) ellipse (1.9 and 1.3); \node[above] at (0,1.35) {$\mathcal{K}(A,B)$}; \node[above] at (6.6,1.35) {$F(A)$};
+\node[pt,label=left:$f$] (f) at (-.1,.55) {}; \node[pt,label=left:$g$] (g) at (-.1,-.55) {}; \draw[act] (f) -- node[left,text=black] {$\alpha$} (g);
+\node[pt,label=right:$F(f)(u)$] (p) at (6.2,.55) {}; \node[pt,label=right:$F(g)(u)$] (q) at (6.2,-.55) {}; \draw[act] (p) -- (q);
+\draw[go] (2.1,0) -- node[above,text=black] {$t^{u}$} (4.5,0); \draw[thinline,dashed,->] (f) to[bend left=12] (p); \draw[thinline,dashed,->] (g) to[bend right=12] (q);
+\end{tikzpicture}}{\lab{One object $u$ gives everything.} An arrow $f:A\to B$ is sent to the copy of $u$ that $F(f)$ produces in $F(A)$. For classifying toposes: a geometric morphism $f$ is sent to the model $f^{*}(U)$, the pullback of the universal model.}}

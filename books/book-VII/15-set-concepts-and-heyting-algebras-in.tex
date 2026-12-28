@@ -1,0 +1,363 @@
+\gdef\seclabel{Core}\sectionpage{15}{Set concepts and Heyting algebras in a poset}{after Goldblatt, §10.1--10.3\par\lab{You need} \xref{sec-VII-13}{Sections 13} (frames, hereditary sets) and
+\xref{sec-VII-14}{14} (functor categories, sieves);
+\xref{sec-VI-11}{Book VI, section 11} (the Heyting algebra of up-sets)}
+
+\head{The question}
+
+\xref{sec-VII-14}{Section 14} found the truth values of variable sets:
+they are sieves. What do they look like when the stages form a poset,
+for example the moments of time?
+
+\head{The idea}
+
+An object of \(\mathbf{Set}^{P}\) is a set that develops through stages,
+and \xref{it-VII-15.6}{Theorem 15.6} says what a truth value is at stage
+\(p\): a hereditary set of later stages, namely the stages from which a
+statement is known. The character of \(F ⊆ G\) sends an element \(x\) of
+\(G\) at stage \(p\) to the set of future stages at which (the
+descendant of) \(x\) has entered \(F\).
+
+Write \([p)\) for the set of all stages from \(p\) on
+(\xref{sec-VII-13}{section 13}). Moving from \(p\) to a later stage
+\(q\) intersects with \([q)\): the stages of \([p)\) that are not in
+\([q)\) are no longer possible futures, so they are forgotten.
+
+\figVIIfifteenFuture
+
+\head{Sets that develop}
+
+Throughout, \(P\) is a poset, seen as a category with exactly one arrow
+\(p → q\) when \(p ≤ q\) and none otherwise. A functor
+\(P → \mathbf{Set}\) is then described as follows.
+
+\nexttarget{it-\bookid-15.1}\statement{Definition 15.1}{Variable sets over a poset}{Goldblatt, §10.1}{An object \(F\) of \(\mathbf{Set}^{P}\) is a family of sets \(F_{p}\),
+one for each \(p ∈ P\), with a \emph{transition map}
+\(F_{pq}\;{:}\;F_{p} → F_{q}\) for each pair \(p ≤ q\), such that
+\(F_{pp}\) is the identity and $F_{qr} \circ F_{pq} = F_{pr}$ whenever
+\(p ≤ q ≤ r\). An arrow \(τ\;{:}\;F → G\) is a family of maps
+\(τ_{p}\;{:}\;F_{p} → G_{p}\) with \(τ_{q} ∘ F_{pq} = G_{pq} ∘ τ_{p}\)
+whenever \(p ≤ q\).}
+
+\figVIIfifteenStages
+
+\emph{Set concepts.} Goldblatt motivates this with Lawvere's ``sets that
+internally develop''. Read \(P\) as stages of knowledge, as for the
+frames of \xref{sec-VII-13}{section 13}. A property \(φ\) of objects
+has, at each stage \(p\), an \emph{extension} \(φ_{p}\): the objects
+known at \(p\) to have \(φ\). Knowledge persists, so \(p ≤ q\) implies
+\(φ_{p} ⊆ φ_{q}\), and the inclusions are transition maps: \(φ\) is an
+object of \(\mathbf{Set}^{P}\) (a \emph{variable set}).
+
+In general the transition maps need not be inclusions: two elements of
+\(F_{p}\) may become equal at a later stage, as when two names turn out
+to denote the same object.
+
+\head{The future of a stage}
+
+\nexttarget{it-\bookid-15.2}\statement{Definition 15.2}{Relativisation}{Goldblatt, §10.2}{As in \xref{it-VII-13.8}{Definition 13.8},
+\([p) = \{q ∈ P\;{:}\;p ≤ q\}\) and \(P^{+}\) is the set of hereditary
+subsets of \(P\); they are Book VI's \({↑}p\) and Up\((P)\). The set
+\([p)\), with the order of \(P\), is itself a poset, and \([p)^{+}\) is
+the set of its hereditary subsets. For \(S ⊆ P\), the
+\emph{relativisation} of \(S\) to \(p\) is \(S_{p} = S ∩ [p)\).}
+
+\nexttarget{it-\bookid-15.3}\statement{Proposition 15.3}{}{Goldblatt, §10.2, Exercises 1--3}{For \(p\), \(q ∈ P\) and \(S ⊆ P\):
+
+\nopagebreak
+
+(a) \([p)\) is hereditary;
+
+(b) \(p ≤ q\) if and only if \([q) ⊆ [p)\);
+
+(c) \(S\) is hereditary if and only if, for every \(p\),
+\(p ∈ S ⟺ [p) ⊆ S\).}
+
+\emph{Proof.} (a) If \(p ≤ q\) and \(q ≤ r\), then \(p ≤ r\).
+
+(b) If \(p ≤ q\) and \(r ≥ q\), then \(r ≥ p\), so \([q) ⊆ [p)\). If
+\([q) ⊆ [p)\), then \(q ∈ [q) ⊆ [p)\), so \(p ≤ q\).
+
+(c) \([p) ⊆ S\) always implies \(p ∈ S\), as \(p ∈ [p)\). If \(S\) is
+hereditary and \(p ∈ S\), then \([p) ⊆ S\) by definition. Conversely, if
+the condition holds, \(p ∈ S\) and \(p ≤ q\), then \([q) ⊆ [p) ⊆ S\) by
+(b), so \(q ∈ S\). ∎
+
+\nexttarget{it-\bookid-15.4}\statement{Theorem 15.4}{}{Goldblatt, Theorem 10.2.1}{Let \(p ∈ P\).
+
+(A) For \(S ⊆ [p)\): \(S ∈ [p)^{+}\) if and only if \(S ∈ P^{+}\).
+
+(B) If \(S ∈ P^{+}\), then \(S_{p} ∈ [p)^{+}\).
+
+(C) \([p)^{+} = \{S_{p}\;{:}\;S ∈ P^{+}\}\).
+
+(D) Every \(S ∈ P^{+}\) is the union of the sets \(S_{q}\), \(q ∈ P\).}
+
+\emph{Proof.} (A) Let \(S ⊆ [p)\), \(q ∈ S\) and \(q ≤ r\). Then
+\(p ≤ q ≤ r\), so \(r ∈ [p)\) anyway. So ``\(r ∈ S\) for all such \(q\),
+\(r\)'' means the same whether we regard \(S\) as a subset of \([p)\) or
+of \(P\).
+
+(B) \(S_{p}\) is the intersection of two hereditary sets
+(\xref{it-VII-15.3}{Proposition 15.3} (a)), so it is hereditary, and
+\(S_{p} ⊆ [p)\); apply (A).
+
+(C) By (B) every \(S_{p}\) lies in \([p)^{+}\). Conversely,
+\(S ∈ [p)^{+}\) lies in \(P^{+}\) by (A), and \(S = S ∩ [p) = S_{p}\).
+
+(D) Each \(S_{q} ⊆ S\), and each \(q ∈ S\) lies in \(S_{q}\). ∎
+
+\head{Forgetting the rest preserves the logic}
+
+\nexttarget{it-\bookid-15.5}\statement{Theorem 15.5}{}{Goldblatt, Theorem 10.2.2}{Let \(p ∈ P\), and write \(¬_{p}\) and \(⇒_{p}\) for the
+pseudo-complement and the relative pseudo-complement of the Heyting
+algebra \([p)^{+}\). For all \(S\), \(T ∈ P^{+}\):
+
+\nopagebreak
+
+(A) \((S ∩ T)_{p} = S_{p} ∩ T_{p}\);
+
+(B) \((S ∪ T)_{p} = S_{p} ∪ T_{p}\);
+
+(C) \((¬S)_{p} = ¬_{p}(S_{p})\);
+
+(D) \((S ⇒ T)_{p} = S_{p} ⇒_{p} T_{p}\).}
+
+The walkthrough below proves it. So \(S ↦ S_{p}\) is a surjective
+homomorphism of Heyting algebras from \(P^{+}\) onto \([p)^{+}\).
+
+\xref{it-VII-15.5}{Theorem 15.5} is the algebra behind this forgetting.
+Relativising to \(p\) preserves all the Heyting operations, because
+every operation of \(P^{+}\) evaluated at a stage \(q\) only looks at
+stages \(r ≥ q\), and when \(q ≥ p\) those stages lie in \([p)\) anyway.
+
+\head{Proof, step by step: relativisation is a Heyting homomorphism (Theorem 15.5)}
+
+Fix \(p ∈ P\) and \(S\), \(T ∈ P^{+}\).
+
+\begin{steps}
+\step{(A).}{Intersection is associative, commutative and idempotent.}{\((S ∩ T) ∩ [p) = (S ∩ [p)) ∩ (T ∩ [p))\).}
+\step{(B).}{\(∩\) distributes over \(∪\) for sets.}{\((S ∪ T) ∩ [p) = (S ∩ [p)) ∪ (T ∩ [p))\).}
+\step{The key observation.}{\([q) ⊆ [p)\) by \xref{it-VII-15.3}{Proposition 15.3} (b).}{If \(q ≥ p\), then every \(r ≥ q\) lies in \([p)\); so for \(r ≥ q\),
+\(r ∈ S_{p}\) if and only if \(r ∈ S\).}
+\step{(C).}{The condition defining \(¬\) at \(q\) only involves stages \(r ≥ q\).}{The pseudo-complement in \([p)^{+}\) is given by the formula of
+\xref{it-VI-11.3}{Book VI, Proposition 11.3} for the poset \([p)\), so
+\(¬_{p}(S_{p}) =\) \{\(q ∈ [p)\) : no \(r ≥ q\) lies in \(S_{p}\)\}. By
+step 3 this is \{\(q ∈ [p)\) : no \(r ≥ q\) lies in \(S\)\}
+\(= ¬S ∩ [p) = (¬S)_{p}\).}
+\step{(D).}{Step 3, applied to \(S\) and to \(T\).}{In the same way, \(S_{p} ⇒_{p} T_{p} =\) \{\(q ∈ [p)\) : every \(r ≥ q\)
+in \(S_{p}\) lies in \(T_{p}\)\} \(=\) \{\(q ∈ [p)\) : every \(r ≥ q\)
+in \(S\) lies in \(T\)\} \(= (S ⇒ T)_{p}\).}
+\step{Homomorphism.}{A homomorphism of Heyting algebras must preserve the four operations and
+the two bounds, and steps 1--6 check each one.}{Also \(∅_{p} = ∅\) and \(P_{p} = [p)\), the least and greatest elements
+of \([p)^{+}\), and the map is onto by \xref{it-VII-15.4}{Theorem 15.4}
+(C). ∎}
+\end{steps}
+
+So \([p)^{+}\) is the Heyting algebra of the Kripke frame ``the future
+of \(p\)'', and the truth values at \(p\) behave exactly like the truth
+values of a Kripke model started at \(p\).
+
+\head{The truth values at a stage}
+
+\nexttarget{it-\bookid-15.6}\statement{Theorem 15.6}{The subobject classifier over a poset}{Goldblatt, §10.3}{In the topos \(\mathbf{Set}^{P}\) we have the following.
+
+\begin{itemize}
+\tightlist
+\item
+  \(Ω_{p} = [p)^{+}\), and for \(p ≤ q\) the transition
+  \(Ω_{pq}\;{:}\;[p)^{+} → [q)^{+}\) sends \(S\) to \(S ∩ [q)\);
+\item
+  \(\operatorname{true}_{p}(0) = [p)\), the greatest element of
+  \([p)^{+}\);
+\item
+  for a subfunctor \(F ⊆ G\), that is \(F_{p} ⊆ G_{p}\) for all \(p\)
+  with \(G_{pq}\) mapping \(F_{p}\) into \(F_{q}\), the character
+  \(χ\;{:}\;G → Ω\) has components
+\end{itemize}
+
+\display{\chi_p(x) = \{\, q \ge p \;:\; G_{pq}(x) \in F_q \,\} \qquad (x \in G_p)}}
+
+\emph{Proof.} This is \xref{it-VII-14.4}{Theorem 14.4} for the category
+\(P\). An arrow with domain \(p\) is \(p → q\) for a unique \(q ≥ p\);
+identify it with \(q\). Composing \(p → q\) on the left with \(q → r\)
+gives \(p → r\), that is \(r\). So a sieve on \(p\) is a set \(S ⊆ [p)\)
+with \(q ∈ S\) and \(q ≤ r\) implying \(r ∈ S\): an element of
+\([p)^{+}\) (\xref{it-VII-15.4}{Theorem 15.4} (A)). The maximal sieve is
+\([p)\).
+
+For \(p ≤ q\), \(Ω_{pq}(S)\) is the set of arrows \(q → r\) whose
+composite with \(p → q\) lies in \(S\), that is
+\(\{r ≥ q\;{:}\;r ∈ S\} = S ∩ [q)\). The formula for \(χ\) is that of
+\xref{it-VII-14.4}{Theorem 14.4}. ∎
+
+Each \(Ω_{p}\) is a Heyting algebra
+(\xref{it-VI-11.3}{Book VI, Proposition 11.3}), and each transition
+\(Ω_{pq}\) is a homomorphism of Heyting algebras: it is the
+relativisation of \xref{it-VII-15.5}{Theorem 15.5}, applied to the poset
+\([p)\) and its element \(q\), because \([q)\) is the same set whether
+computed in \(P\) or in \([p)\).
+
+\head{The truth values of the whole topos}
+
+The whole of \(P^{+}\) appears too: the truth values \(1 → Ω\) of
+\(\mathbf{Set}^{P}\) and its subobjects of 1 form the Heyting algebra
+\(P^{+}\) (\xref{it-VII-15.7}{Theorem 15.7}). This is the link that
+\xref{sec-VII-16}{section 16} turns into the Validity Theorem.
+
+\nexttarget{it-\bookid-15.7}\statement{Theorem 15.7}{Truth values over a poset}{cf. Goldblatt, §10.5}{In the topos \(\mathbf{Set}^{P}\) we have the following.
+
+(a) \(\operatorname{Sub}(1)\) is isomorphic to the Heyting algebra
+\(P^{+}\);
+
+(b) the truth values \(τ\;{:}\;1 → Ω\) correspond bijectively to the
+hereditary sets \(S ∈ P^{+}\), by \(τ ↦\) the union of the sets
+\(τ_{p}(0)\), with inverse \(S ↦\) (the truth value with
+\(τ_{p}(0) = S_{p}\)).}
+
+\emph{Proof.} (a) By \xref{ex-VII-14.14}{exercise 14.14},
+\(\operatorname{Sub}(1)\) is isomorphic to the set of sets \(U\) of
+objects closed upward along arrows, ordered by inclusion. In \(P\) an
+arrow \(p → q\) means \(p ≤ q\), so these are the hereditary sets. An
+order isomorphism between Heyting algebras preserves the operations
+(\xref{it-VI-11.2}{Book VI, Proposition 11.2} (a)).
+
+(b) Let \(τ\) be a truth value. Each \(τ_{p}(0)\) lies in \([p)^{+}\),
+hence in \(P^{+}\) (\xref{it-VII-15.4}{Theorem 15.4} (A)), and
+naturality says \(τ_{q}(0) = Ω_{pq}(τ_{p}(0)) = τ_{p}(0) ∩ [q)\)
+whenever \(p ≤ q\). Let \(S\) be the union of all \(τ_{p}(0)\); it is
+hereditary, as a union of hereditary sets.
+
+We claim \(S_{p} = τ_{p}(0)\) for every \(p\). Clearly
+\(τ_{p}(0) ⊆ S ∩ [p)\). Conversely, let \(r ∈ S ∩ [p)\), say
+\(r ∈ τ_{q}(0)\). Then \(q ≤ r\), so \(τ_{r}(0) = τ_{q}(0) ∩ [r)\)
+contains \(r\); and \(p ≤ r\), so \(τ_{r}(0) = τ_{p}(0) ∩ [r)\). Hence
+\(r ∈ τ_{p}(0)\). So \(τ\) is determined by \(S\).
+
+Conversely, let \(S ∈ P^{+}\) and put \(τ_{p}(0) = S_{p}\), an element
+of \([p)^{+}\) by \xref{it-VII-15.4}{Theorem 15.4} (B). For \(p ≤ q\),
+\(S_{p} ∩ [q) = S ∩ [q) = S_{q}\) because \([q) ⊆ [p)\), so \(τ\) is
+natural. The union of the \(S_{p}\) is \(S\)
+(\xref{it-VII-15.4}{Theorem 15.4} (D)). The two maps are therefore
+inverse to each other. ∎
+
+\head{Example: sets through time}
+
+(Goldblatt, §10.3.) Let \(ω = \{0, 1, 2, \ldots\}\) with its usual
+order. A non-empty hereditary subset of \([m)\) has a least element
+\(n ≥ m\), and then it is \([n)\). So \(Ω_{m}\) consists of the sets
+\([n)\), \(n ≥ m\), and \(∅\). Label \([n)\) by \(n\) and \(∅\) by
+\(∞\):
+
+\nopagebreak
+
+\display{\Omega_m \cong \{\, m,\ m+1,\ m+2,\ \dots,\ \infty \,\}}
+
+The transition map of \(Ω\) from stage \(m\) to stage \(m + 1\) sends
+\(n\) to \(n\) for \(n ≥ m + 1\), sends \(m\) to \(m + 1\) (since
+$[m) \cap [m+1) = [m+1)$), and sends \(∞\) to \(∞\).
+
+\figVIIfifteenOmega
+
+For a subfunctor \(F ⊆ G\) and \(x ∈ G_{m}\), the set
+\(χ_{m}(x) = \{n ≥ m\;{:}\;G_{mn}(x) ∈ F_{n}\}\) is hereditary, so it is
+\([n)\) for the \emph{first} stage \(n\) at which \(x\) lands in \(F\),
+or \(∅\) if it never does. So \(χ_{m}(x)\) is that first stage, or
+\(∞\): Mac Lane's ``time till truth''. Truth is no longer yes or no, but
+``true from stage \(n\) on''.
+
+\figVIIfifteenTime
+
+The truth values of \(\mathbf{Set}^{ω}\) are, by
+\xref{it-VII-15.7}{Theorem 15.7}, the hereditary subsets of \(ω\): \(∅\)
+and the sets \([n)\). They form the chain
+\([0) ⊃ [1) ⊃ [2) ⊃ \cdots ⊃ ∅\), so by
+\xref{ex-VII-13.11}{exercise 13.11}, \(\mathbf{Set}^{ω}\) validates
+\((α ⊃ β) ∨ (β ⊃ α)\).
+
+\begin{mistakes}
+\mistake{Taking \(Ω_{p}\) to be \(P^{+}\), or the set of all subsets of \([p)\).}{\(Ω_{p} = [p)^{+}\), the \emph{hereditary} subsets of \([p)\).}
+\mistake{Moving a truth value \(S\) from stage \(p\) to stage \(q ≥ p\) without
+change.}{\(Ω_{pq}(S) = S ∩ [q)\); the stages that are not \(≥ q\) are dropped.}
+\mistake{Assuming that all transition maps are inclusions, as for set concepts.}{They are arbitrary maps with \(F_{pp} = 1\) and
+$F_{qr} \circ F_{pq} = F_{pr}$; they may identify elements.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VII-16}{Section 16} computes the truth arrows of
+\(\mathbf{Set}^{P}\) stage by stage, finds the Kripke clauses of
+\xref{sec-VII-13}{section 13}, and proves the Validity Theorem.
+\xref{sec-VII-18}{Section 18} uses the transition maps for Kripke models
+of first-order logic, where individuals can be identified at later
+stages. Replacing \(P\) by a poset of forcing conditions, and then
+passing to sheaves for the double negation topology
+(\xref{sec-VII-24}{section 24}), gives Cohen's independence proof for
+the continuum hypothesis as the construction of a topos (Book VIII: Mac
+Lane and Moerdijk, chapter VI); \xref{sec-VI-12}{Book VI, section 12}
+met forcing in its set-theoretic form.
+
+\takeaway{In \(\mathbf{Set}^{P}\) the truth values at stage \(p\) are the
+hereditary subsets of \([p)\), moved forward by intersecting with
+\([q)\); the character of a subfunctor records the stages at which an
+element enters it, and the global truth values form the Heyting algebra
+\(P^{+}\).}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-15.1}{15.1},
+\xref{ex-\bookid-15.7}{15.7}, \xref{ex-\bookid-15.10}{15.10},
+\xref{ex-\bookid-15.11}{15.11}, \xref{ex-\bookid-15.15}{15.15}.
+
+\exercise{15.1}{}{}{Let \(P\) be the fork \(0 < 1\), \(0 < 2\) (with 1, 2 incomparable).
+List the elements of \([0)^{+}\), \([1)^{+}\) and \([2)^{+}\).}
+\exercise{15.2}{}{}{On the fork of \xref{ex-VII-15.1}{exercise 15.1}, show that
+\(S ↦ S_{1}\) from \(P^{+}\) to \([1)^{+}\) is not injective.}
+\exercise{15.3}{}{}{Let \(p ≤ q\) and \(S ∈ [p)^{+}\). Show directly that
+\(S ∩ [q) ∈ [q)^{+}\).}
+\exercise{15.4}{}{}{Show that \(Ω_{pp}\) is the identity and
+$\Omega_{qr} \circ \Omega_{pq} = \Omega_{pr}$ for \(p ≤ q ≤ r\).}
+\exercise{15.5}{}{}{For \(P = \{0 < 1\}\), identify \(Ω\) with the subobject classifier
+\(t\;{:}\;\{0, \tfrac12, 1\} → \{0, 1\}\) of the topos
+\(\mathbf{Set}^{→}\) of \xref{sec-VII-3}{section 3}.}
+\exercise{15.6}{}{}{In \(\mathbf{Set}^{ω}\) compute the transition map of \(Ω\) from stage
+\(m\) to stage \(m + 2\), in the labels \(\{m, m + 1, \ldots, ∞\}\).}
+\exercise{15.7}{}{}{In \(\mathbf{Set}^{ω}\) let \(G\) be the constant functor with value
+\(\{a, b\}\) (identity transitions), and \(F\) the subfunctor with
+\(F_{n} = ∅\) for \(n < 3\) and \(F_{n} = \{a\}\) for \(n ≥ 3\). Compute
+\(χ_{0}(a)\), \(χ_{0}(b)\) and \(χ_{5}(a)\).}
+\exercise{15.8}{}{}{Explain why a property whose extension can only grow with time defines
+an object of \(\mathbf{Set}^{P}\) for a poset \(P\) of stages.}
+\exercise{15.9}{}{}{Using only the formula of \xref{it-VII-15.6}{Theorem 15.6}, show that
+\(χ_{p}(x)\) is hereditary and that \(χ\) is natural.}
+\exercise{15.10}{◆}{}{Show that \(\mathbf{Set}^{P}\) is bivalent if and only if \(P\) has
+exactly one element.}
+\exercise{15.11}{◆}{}{Show that in \([p)^{+}\), \(¬_{p}¬_{p}S =\) \{\(q ≥ p\) : for every
+\(r ≥ q\) there is \(s ≥ r\) in \(S\)\}. In \(\mathbf{Set}^{ω}\) compute
+\(¬¬\) on \(Ω_{m}\) in the labels of the Example, and deduce that
+\(\mathbf{Set}^{ω}\) is not Boolean.}
+\exercise{15.12}{◆}{}{Show that if \(P\) is a chain, then
+\(\mathbf{Set}^{P} ⊨ (α ⊃ β) ∨ (β ⊃ α)\).}
+\exercise{15.13}{◆}{}{Let \(A\) be any hereditary subset of \(P\). Show that \(S ↦ S ∩ A\) is
+a homomorphism of Heyting algebras from \(P^{+}\) to \(A^{+}\).}
+\exercise{15.14}{◆}{}{Suppose \(P\) has a greatest element. Show that \(¬S = ∅\) for every
+non-empty \(S ∈ P^{+}\), and deduce that
+\(\mathbf{Set}^{P} ⊨ {∼}π ∨ {∼}{∼}π\).}
+\exercise{15.15}{★}{}{Show that \(\mathbf{Set}^{P}\) is Boolean if and only if \(P\) is
+discrete.}
+
+\hinthead
+
+\hint{15.10}{Use \xref{it-VII-15.7}{Theorem 15.7}, and recall that bivalent means
+exactly two truth values,
+\({\operatorname{true}} ≠ \operatorname{false}\).}
+\hint{15.11}{Apply the formula for \(¬_{p}\) twice. In \(\mathbf{Set}^{ω}\) any two
+non-empty hereditary subsets of \([m)\) meet.}
+\hint{15.12}{Combine \xref{it-VII-15.7}{Theorem 15.7} with
+\xref{ex-VII-13.11}{exercise 13.11}.}
+\hint{15.13}{Look at which property of \([p)\) the walkthrough of
+\xref{it-VII-15.5}{Theorem 15.5} used.}
+\hint{15.14}{A non-empty hereditary set contains the greatest element. Then use
+\xref{it-VII-15.7}{Theorem 15.7} and \xref{it-VII-13.5}{Theorem 13.5}.}
+\hint{15.15}{A Boolean topos is classical: {[}true, false{]} : \(1 + 1 → Ω\) is an
+isomorphism (\xref{sec-VII-11}{section 11}). Count the elements of
+\(Ω_{p}\).}

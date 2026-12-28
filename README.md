@@ -18,6 +18,8 @@ In every topos there is an object called **Ω**, the object of truth values. For
 - 15 exercises in most sections, with hints and with all the answers
 - one route through all the Books, in thirteen stages; every section is marked *core*, *when needed* or *optional*
 
+**[Read the PDF](All_the_Way_to_Omega.pdf)** (10 MB). Download it to use the links and the bookmarks.
+
 You do not have to start at the beginning. Every Book after Book 0 opens with a short self-test, "Am I ready?".
 
 ## The books it is based on
@@ -45,6 +47,47 @@ The **Companion** has the map of the Books, the ideas that return in several of 
 
 These books and papers are the real references. This book does not replace them: please read them, and buy them if you can. Their authors and publishers have no part in this project and have not approved it.
 
+## Build
+
+You need TeX Live 2023 or later with XeLaTeX. The text fonts are in `fonts/`.
+
+```sh
+latexmk main.tex      # the whole book, some minutes
+latexmk book-V.tex    # one volume alone
+```
+
+Without latexmk, run `xelatex main.tex` three times.
+
+## Files
+
+| Path | Content |
+| --- | --- |
+| `main.tex` | the whole book |
+| `book-0.tex` … `book-VIII.tex`, `companion.tex` | one volume each |
+| `books/book-V.tex` | the list of the files of Book V, in order |
+| `books/book-V/10-the-yoneda-lemma.tex` | one section, with its exercises and hints |
+| `books/book-V/answers/10.tex` | its answers |
+| `figures/book-V/10.tex` | its drawings (TikZ) |
+| `preamble.tex` | design, colours, and all commands |
+| `front/`, `back/` | opening pages, contents, lists, index |
+
+The contents, the list of theorems and the index are ordinary files. If you add a section or change a number, change them too.
+
+<details>
+<summary>LaTeX commands used in the text</summary>
+
+| Command | Meaning |
+| --- | --- |
+| `\sectionpage{number}{title}{notes}` | begins a section |
+| `\nexttarget{label}\statement{Theorem 10.1}{name}{source}{text}` | a definition or a theorem |
+| `\step{title}{why}{text}` inside `steps` | one step of a proof |
+| `\mistake{wrong}{right}` inside `mistakes` | a common mistake |
+| `\exercise{10.3}{◆}{source}{text}`, `\hint{10.3}{text}`, `\answer{10.3}{how to find it}{text}` | practice |
+| `\drawing{picture}{caption}` | a drawing |
+| `\xref{it-V-10.1}{Book V, Theorem 10.1}` | a link: `it-` for statements, `sec-` for sections, `ex-` for exercises |
+
+</details>
+
 ## How it was made
 
 ifupauline had the idea, chose the goal, the sources, the design and what to keep, and directed the work. Claude wrote the text, the drawings, the exercises and the LaTeX.
@@ -55,4 +98,4 @@ ifupauline had the idea, chose the goal, the sources, the design and what to kee
 
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): you may share and adapt this book if you name the authors and say what you changed, make no commercial use of it, and publish your version under the same licence. The full text is in [`LICENSE`](LICENSE).
 
-The licence covers only what is ours in this book. It gives no rights in the published books it is based on: these belong to their authors and publishers.
+The licence covers only what is ours in this book. It gives no rights in the published books it is based on: these belong to their authors and publishers. The fonts (XCharter, Fira Sans, DejaVu Sans) have their own free licences: see `fonts/`.

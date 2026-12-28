@@ -1,0 +1,524 @@
+\gdef\seclabel{Core}\sectionpage{12}{Implication and extensionality}{after Goldblatt, §7.5--7.7\par\lab{You need} \xref{sec-VII-7}{Sections 7} (images), \xref{sec-VII-8}{8} (well-pointed
+and bivalent toposes), \xref{sec-VII-10}{10} (the operations on
+subobjects) and \xref{sec-VII-11}{11} (Boolean toposes);
+\xref{sec-VI-11}{Book VI, section 11} (Heyting algebras)}
+
+\head{The question}
+
+What does ``\(f\) implies \(g\)'' mean for two subobjects of \(d\)? And
+how much of the algebra of subobjects can be seen by looking at elements
+only?
+
+\head{The idea}
+
+Implication of subobjects is defined by the truth arrow \(⇒\), and
+\xref{it-VII-12.3}{Theorem 12.3} says what it really is: \(f ⇛ g\) is
+the \emph{largest} subobject whose intersection with \(f\) lies inside
+\(g\). In \(𝒫(D)\), that largest subset is \((D ∖ A) ∪ B\), the
+classical ``not \(A\), or \(B\)'' (\xref{ex-VII-12.1}{exercise 12.1}).
+
+\figVIItwelveLargest
+
+In a general topos the largest such subobject still exists, but it need
+not be \({−}f ∪ g\), and \xref{it-VII-12.5}{Theorem 12.5} says that it
+is \({−}f ∪ g\) for all \(f\) and \(g\) exactly in the Boolean toposes.
+
+The last part of the section asks how well elements see subobjects.
+
+\head{Implication of subobjects}
+
+Let \(ℰ\) be a topos. \xref{sec-VII-10}{Section 10} defined \(−\), \(∩\)
+and \(∪\) on \(\operatorname{Sub}(d)\) through the truth arrows \(¬\),
+\(∧\) and \(∨\). The fourth truth arrow, \(⇒\), gives implication.
+
+\nexttarget{it-\bookid-12.1}\statement{Definition 12.1}{Implication of subobjects}{Goldblatt, §7.5}{For subobjects \(f\) and \(g\) of \(d\), \(f ⇛ g\) is the subobject of
+\(d\) with character \({⇒} ∘ ⟨χ_{f}, χ_{g}⟩\).}
+
+\nexttarget{it-\bookid-12.2}\statement{Lemma 12.2}{}{Goldblatt, §7.5}{Let \(f\), \(g\) and \(h\;{:}\;c ↣ d\) be subobjects of \(d\). Then
+\(f ∩ h ≃ g ∩ h\) if and only if \(χ_{f} ∘ h = χ_{g} ∘ h\).}
+
+\emph{Proof.} \(χ_{f} ∘ h\) is the character of
+\(h^{*}(f) ∈ \operatorname{Sub}(c)\) (\xref{sec-VII-10}{section 10}),
+and \(h ∘ h^{*}(f) ≃ f ∩ h\) by \xref{it-VII-10.2}{Theorem 10.2};
+likewise for \(g\). If \(χ_{f} ∘ h = χ_{g} ∘ h\), then
+\(h^{*}(f) ≃ h^{*}(g)\), so \(f ∩ h ≃ g ∩ h\).
+
+Conversely, suppose \(h ∘ h^{*}(f) ≃ h ∘ h^{*}(g)\). Since \(h\) is
+monic, it can be cancelled from a factorisation \(h ∘ u = h ∘ v ∘ k\),
+so \(h^{*}(f) ≃ h^{*}(g)\), and their characters \(χ_{f} ∘ h\) and
+\(χ_{g} ∘ h\) are equal. ∎
+
+\nexttarget{it-\bookid-12.3}\statement{Theorem 12.3}{}{Goldblatt, Theorem 7.5.1}{For subobjects \(f\), \(g\), \(h\) of \(d\):
+
+\nopagebreak
+
+(1) \(h ⊆ (f ⇛ g)\) if and only if \(f ∩ h ⊆ g\);
+
+(2) \(f ⊆ g\) if and only if \(f ⇛ g ≃ 1_{d}\);
+
+(3) \(f ⊆ g\) if and only if
+\({⇒} ∘ ⟨χ_{f}, χ_{g}⟩ = \operatorname{true}_{d}\).}
+
+The walkthrough below proves (1); (2) and (3) follow from it
+(\xref{ex-VII-12.2}{exercise 12.2}).
+
+\head{Proof, step by step: implication is right adjoint to intersection (Theorem 12.3, part 1)}
+
+Let \(e\) be the equaliser of \(∧\) and \(\operatorname{pr}_{1}\), a
+monic into \(Ω × Ω\) whose character is \(⇒\)
+(\xref{it-VII-9.7}{Definition 9.7}), and let
+\(k = ⟨χ_{f}, χ_{g}⟩\;{:}\;d → Ω × Ω\). The dashed arrow in the diagram
+is what we look for.
+
+\vspace{4pt}\figVIItwelveAdjoint
+
+\begin{steps}
+\step{\(f ⇛ g\) is the pullback of \(e\) along \(k\).}{\(e\) is the pullback of true along \(⇒\), and by the pullback lemma the
+pullback of \(e\) along \(k\) is the pullback of true along \({⇒} ∘ k\),
+which is \(f ⇛ g\) by \xref{it-VII-12.1}{Definition 12.1}.}{}
+\step{So \(h ⊆ (f ⇛ g)\) if and only if \(k ∘ h\) factors through \(e\).}{If \(k ∘ h = e ∘ u\), then \(h\) and \(u\) form a commuting square over
+\(k\) and \(e\), so \(h\) factors through the pullback; conversely, if
+\(h\) factors through the pullback, composing with \(k\) gives a
+factorisation of \(k ∘ h\) through \(e\).}{}
+\step{By the equaliser property, this holds if and only if
+\({∧} ∘ k ∘ h = {\operatorname{pr}_{1}} ∘ k ∘ h\).}{An arrow factors through an equaliser exactly when it is a fork.}{Now \({∧} ∘ k = {∧} ∘ ⟨χ_{f}, χ_{g}⟩\) is the character of \(f ∩ g\)
+(\xref{it-VII-10.1}{Definition 10.1}), and
+\({\operatorname{pr}_{1}} ∘ k = χ_{f}\). So the condition says: the
+character of \(f ∩ g\), composed with \(h\), equals \(χ_{f} ∘ h\).}
+\step{By \xref{it-VII-12.2}{Lemma 12.2}, this holds if and only if
+\((f ∩ g) ∩ h ≃ f ∩ h\).}{The lemma turns an equation between characters, restricted to \(h\),
+into an equation between subobjects.}{Since \((f ∩ g) ∩ h ≃ (f ∩ h) ∩ g\), this says \((f ∩ h) ∩ g ≃ f ∩ h\),
+which in any lattice means \(f ∩ h ⊆ g\)
+(\xref{ex-VII-10.7}{exercise 10.7}). ∎}
+\end{steps}
+
+\head{The logic of subobjects is intuitionistic}
+
+\xref{it-VII-12.3}{Theorem 12.3} (1) is an adjunction,
+\(({−}) ∩ f ⊣ f ⇛ ({−})\), and so \(\operatorname{Sub}(d)\) is a Heyting
+algebra: the logic of subobjects is intuitionistic, as
+\xref{sec-VII-13}{section 13} develops.
+
+\nexttarget{it-\bookid-12.4}\statement{Corollary 12.4}{\(\operatorname{Sub}(d)\) is a Heyting algebra}{cf. Goldblatt, §8.3}{\((\operatorname{Sub}(d), ⊆ )\), with \(∩\), \(∪\), \(0_{d}\), \(1_{d}\)
+and \(⇛\), is a Heyting algebra in the sense of
+\xref{it-VI-11.1}{Book VI, Definition 11.1}, and its negation
+\(f ⇛ 0_{d}\) is \({−}f\). In particular \(\operatorname{Sub}(d)\) is
+distributive (\xref{it-VI-11.2}{Book VI, Proposition 11.2} (e)), which
+gives a second proof of \xref{it-VII-10.7}{Theorem 10.7}.}
+
+\emph{Proof.} \(\operatorname{Sub}(d)\) is a bounded lattice
+(\xref{it-VII-10.4}{Theorems 10.4} and \xref{it-VII-10.5}{10.5}), and
+\xref{it-VII-12.3}{Theorem 12.3} (1), read as ``\(h ∩ f ⊆ g\) if and
+only if \(h ⊆ f ⇛ g\)'', is the defining condition of \(⇒\) in
+\xref{it-VI-11.1}{Book VI, Definition 11.1}.
+
+For the negation: \(h ⊆ f ⇛ 0_{d}\) if and only if \(f ∩ h ≃ 0_{d}\), if
+and only if \(h ⊆ {−}f\) (\xref{it-VII-10.10}{Theorem 10.10} (b)); two
+subobjects with the same subobjects below them are equal, so
+\(f ⇛ 0_{d} ≃ {−}f\). ∎
+
+\nexttarget{it-\bookid-12.5}\statement{Theorem 12.5}{}{Goldblatt, Theorem 7.5.2}{The following are equivalent:
+
+\nopagebreak
+
+(a) \(ℰ\) is Boolean;
+
+(b) \(f ⇛ g ≃ {−}f ∪ g\) for all subobjects \(f\), \(g\) of every object
+\(d\);
+
+(c) \(f ⇛ g ≃ {−}f ∪ g\) for all \(f\), \(g\) in
+\(\operatorname{Sub}(Ω)\);
+
+(d) \(⊤ ⇛ ⊤ ≃ {−}⊤ ∪ ⊤\) in \(\operatorname{Sub}(Ω)\).}
+
+\emph{Proof.} We prove a cycle of implications.
+
+(a) $\Rightarrow$ (b): in a Boolean topos, \({−}f\) is the complement of
+\(f\) (\xref{it-VII-11.2}{Proposition 11.2}), so by
+\xref{it-VII-9.4}{Proposition 9.4} (b) the largest \(h\) with
+\(f ∩ h ⊆ g\) is \({−}f ∪ g\); by \xref{it-VII-12.4}{Corollary 12.4} it
+is also \(f ⇛ g\).
+
+(b) $\Rightarrow$ (c) $\Rightarrow$ (d) are special cases.
+
+(d) $\Rightarrow$ (a): \(⊤ ⊆ ⊤\), so \(⊤ ⇛ ⊤ ≃ 1_{Ω}\) by
+\xref{it-VII-12.3}{Theorem 12.3} (2). So \({−}⊤ ∪ ⊤ ≃ 1_{Ω}\), that is,
+\(⊥ ∪ ⊤ ≃ 1_{Ω}\) (\xref{it-VII-10.8}{Theorem 10.8}), and \(ℰ\) is
+Boolean by \xref{it-VII-11.4}{Theorem 11.4}, (5) \(⇒\) (1). ∎
+
+\head{The first gap: truth tables and classical validity}
+
+Goldblatt's §7.6 fills two gaps left open earlier. The first is the rest
+of \xref{it-VII-9.9}{Theorem 9.9}.
+
+\nexttarget{it-\bookid-12.6}\statement{Theorem 12.6}{The truth tables on true and false}{Goldblatt, §7.6}{For \(x\), \(y ∈\) \{true, false\}, the values \(¬x\), \(x ∧ y\),
+\(x ∨ y\) and \(x ⇒ y\) are given by the classical truth tables, as
+stated in \xref{it-VII-9.9}{Theorem 9.9}.}
+
+\emph{Proof.} true is the character of \(1_{1}\) (the character of
+\(1_{d}\) is \(\operatorname{true}_{d}\)) and false is the character of
+\(0_{1}\). Let \(f\) and \(g\) be the subobjects of 1 classified by
+\(x\) and \(y\), so \(f\), \(g ∈ \{0_{1}, 1_{1}\}\). By
+\xref{it-VII-10.1}{Definitions 10.1} and \xref{it-VII-12.1}{12.1},
+\(¬x\), \(x ∧ y\), \(x ∨ y\) and \(x ⇒ y\) are the characters of
+\({−}f\), \(f ∩ g\), \(f ∪ g\) and \(f ⇛ g\).
+
+In \(\operatorname{Sub}(1)\), with \(0_{1} ⊆ 1_{1}\):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(1_{1} ∩ 1_{1} ≃ 1_{1}\), and any intersection involving \(0_{1}\) is
+  \(0_{1}\);
+\item
+  \(0_{1} ∪ 0_{1} ≃ 0_{1}\), and any union involving \(1_{1}\) is
+  \(1_{1}\);
+\item
+  \(f ⇛ g ≃ 1_{1}\) whenever \(f ⊆ g\) (\xref{it-VII-12.3}{Theorem 12.3}
+  (2)), which covers every case except \(f = 1_{1}\), \(g = 0_{1}\);
+\item
+  and \(h ⊆ 1_{1} ⇛ 0_{1}\) if and only if \(h ≃ 1_{1} ∩ h ⊆ 0_{1}\), so
+  \(1_{1} ⇛ 0_{1} ≃ 0_{1}\).
+\end{itemize}
+
+Finally \({−}f ≃ f ⇛ 0_{1}\) (\xref{it-VII-12.4}{Corollary 12.4}), so
+\({−}1_{1} ≃ 0_{1}\) and \({−}0_{1} ≃ 1_{1}\). Reading off the
+characters gives the classical tables. ∎
+
+This proof and the results it cites (\xref{it-VII-12.3}{Theorem 12.3}
+and \xref{it-VII-12.4}{Corollary 12.4}) use only
+\xref{sec-VII-2}{sections 2}, \xref{sec-VII-7}{7}, \xref{sec-VII-8}{8}
+and \xref{sec-VII-10}{10} and the definitions of
+\xref{sec-VII-9}{section 9}, so it completes the proof of
+\xref{it-VII-9.9}{Theorem 9.9} without circularity. The same
+identification of truth values with subobjects of 1 proves the missing
+implication of \xref{it-VII-11.5}{Theorem 11.5}.
+
+\nexttarget{it-\bookid-12.7}\statement{Theorem 12.7}{\xref{it-VII-11.5}{Theorem 11.5}, (3) \(⇒\) (1)}{cf. Goldblatt, §7.4 and §8.3}{Let \(ℰ\) be non-degenerate, and suppose that \(\operatorname{Sub}(1)\)
+is a Boolean algebra. Then \(ℰ ⊨ α\) if and only if
+\(⊢_{\mathrm{CL}} α\).}
+
+\emph{Proof.} Send each truth value \(x\;{:}\;1 → Ω\) to the subobject
+of 1 it classifies; this is a bijection
+\(ℰ(1, Ω) ≅ \operatorname{Sub}(1)\) (\xref{sec-VII-2}{section 2}), under
+which true corresponds to \(1_{1}\). By
+\xref{it-VII-10.1}{Definitions 10.1} and \xref{it-VII-12.1}{12.1},
+\(¬\), \(∧\), \(∨\) and \(⇒\) correspond to \(−\), \(∩\), \(∪\) and
+\(⇛\).
+
+Let \(B = \operatorname{Sub}(1)\), a Boolean algebra by hypothesis. In
+\(B\), \({−}f\) is the complement \(f^{\prime}\)
+(\xref{it-VII-11.2}{Proposition 11.2}), and \(f ⇛ g ≃ f^{\prime} ∪ g\)
+(\xref{it-VII-9.4}{Proposition 9.4} (b) and
+\xref{it-VII-12.4}{Corollary 12.4}). So an \(ℰ\)-valuation \(V\),
+followed by the bijection, is a \(B\)-valuation in the sense of
+\xref{it-VII-9.5}{Definition 9.5}, and every \(B\)-valuation arises in
+this way. Hence \(ℰ ⊨ α\) if and only if \(α\) is \(B\)-valid.
+
+Since \(ℰ\) is non-degenerate, \(0_{1} ≄ 1_{1}\)
+(\xref{it-VII-8.2}{Proposition 8.2}), so \(0 ≠ 1\) in \(B\). By
+\xref{it-VII-9.6}{Theorems 9.6} and \xref{it-VII-9.2}{9.2}, \(α\) is
+\(B\)-valid if and only if \(⊢_{\mathrm{CL}} α\). ∎
+
+\head{What elements can see}
+
+(Goldblatt, §7.7.) Recall (\xref{sec-VII-2}{section 2}) that for an
+element \(x\;{:}\;1 → d\) and a subobject \(f\) of \(d\), \(x ∈ f\)
+means that \(x\) factors through \(f\); by \xref{it-VII-7.1}{Lemma 7.1},
+\(x ∈ f\) if and only if \(χ_{f} ∘ x = \operatorname{true}\). The rest
+of the section asks how well elements reflect the algebra of subobjects.
+
+\begin{itemize}
+\tightlist
+\item
+  Intersections always behave (\xref{it-VII-12.9}{Proposition 12.9}).
+\item
+  Complements behave exactly in the bivalent toposes
+  (\xref{it-VII-12.14}{Theorem 12.14}),
+\item
+  and unions exactly in the disjunctive ones
+  (\xref{it-VII-12.12}{Theorem 12.12}).
+\item
+  Among non-degenerate toposes, subobjects are \emph{determined} by
+  their elements exactly in the well-pointed ones
+  (\xref{it-VII-12.10}{Theorem 12.10}).
+\end{itemize}
+
+So the hierarchy of \xref{sec-VII-8}{section 8} reappears: well-pointed
+is the case where elements tell the whole story, and bivalent and
+disjunctive are partial versions of it.
+
+\nexttarget{it-\bookid-12.8}\statement{Definition 12.8}{Extensional}{Goldblatt, §7.7}{\(ℰ\) is \emph{extensional} if, for every object \(d\) and all \(f\),
+\(g ∈ \operatorname{Sub}(d)\): whenever every element of \(d\) that lies
+in \(f\) also lies in \(g\), then \(f ⊆ g\).}
+
+\nexttarget{it-\bookid-12.9}\statement{Proposition 12.9}{}{Goldblatt, Theorem 7.7.1}{For every element \(x\) of \(d\) and all \(f\),
+\(g ∈ \operatorname{Sub}(d)\): \(x ∈ f ∩ g\) if and only if \(x ∈ f\)
+and \(x ∈ g\).}
+
+\emph{Proof.} By the proof of \xref{it-VII-10.2}{Theorem 10.2}, an arrow
+into \(d\) factors through \(f ∩ g\) if and only if it factors through
+\(f\) and through \(g\). ∎
+
+\nexttarget{it-\bookid-12.10}\statement{Theorem 12.10}{}{Goldblatt, Theorem 7.7.2}{A non-degenerate topos is extensional if and only if it is well-pointed.}
+
+\emph{Proof.} \emph{Well-pointed implies extensional.} Suppose every
+element of \(d\) in \(f\) is in \(g\). Since \(f ⊆ g\) if and only if
+\(f ∩ g ≃ f\) (\xref{ex-VII-10.7}{exercise 10.7}), it suffices to show
+that \(f ∩ g\) and \(f\) have the same character, and by extensionality
+for arrows it suffices to compare the two characters on each element
+\(x\) of \(d\).
+
+A well-pointed topos is bivalent (\xref{it-VII-8.7}{Theorem 8.7}), so
+each value is true or false. If \(χ_{f} ∘ x = \operatorname{true}\),
+then \(x ∈ f\), so \(x ∈ g\), so \(x ∈ f ∩ g\)
+(\xref{it-VII-12.9}{Proposition 12.9}), and both values are true.
+Otherwise \(x ∉ f\), so \(x ∉ f ∩ g\) (since \(f ∩ g ⊆ f\)), and neither
+value is true; by bivalence both are false.
+
+\emph{Extensional implies well-pointed.} Let \(f\), \(g\;{:}\;a → b\)
+agree on all elements, and let \(h\;{:}\;c ↣ a\) be their equaliser.
+Every element \(x\) of \(a\) satisfies \(f ∘ x = g ∘ x\), so \(x ∈ h\);
+and of course \(x ∈ 1_{a}\). By extensionality \(1_{a} ⊆ h\), so
+\(1_{a} = h ∘ k\) for some \(k\). Then
+\(f = f ∘ h ∘ k = g ∘ h ∘ k = g\). ∎
+
+\head{Complements and unions}
+
+For complement and union, the analogues of
+\xref{it-VII-12.9}{Proposition 12.9} are
+
+(a) \(x ∈ {−}f\) if and only if not \(x ∈ f\);
+
+(b) \(x ∈ f ∪ g\) if and only if \(x ∈ f\) or \(x ∈ g\).
+
+They can fail. The ``if'' half of (b) always holds, since \(f ⊆ f ∪ g\).
+
+\nexttarget{it-\bookid-12.11}\statement{Definition 12.11}{Disjunctive}{Goldblatt, §7.7}{\(ℰ\) is \emph{disjunctive} if, for all truth values \(y\),
+\(z\;{:}\;1 → Ω\), \(y ∨ z = \operatorname{true}\) if and only if
+\(y = \operatorname{true}\) or \(z = \operatorname{true}\).}
+
+\nexttarget{it-\bookid-12.12}\statement{Theorem 12.12}{}{Goldblatt, Theorem 7.7.4}{(b) holds for every object \(d\), all \(f\),
+\(g ∈ \operatorname{Sub}(d)\) and every element \(x\) of \(d\) if and
+only if \(ℰ\) is disjunctive.}
+
+\emph{Proof.} Suppose \(ℰ\) is disjunctive. Then \(x ∈ f ∪ g\) if and
+only if \({∨} ∘ ⟨χ_{f}, χ_{g}⟩ ∘ x = \operatorname{true}\), that is,
+\((χ_{f} ∘ x) ∨ (χ_{g} ∘ x) = \operatorname{true}\), if and only if
+\(χ_{f} ∘ x = \operatorname{true}\) or
+\(χ_{g} ∘ x = \operatorname{true}\), that is, \(x ∈ f\) or \(x ∈ g\).
+
+Conversely, suppose (b) holds, and let \(y\), \(z\) be truth values,
+classifying \(f\), \(g ∈ \operatorname{Sub}(1)\). The only element of 1
+is \(1_{1}\), and \(1_{1} ∈ f\) if and only if
+\(χ_{f} = \operatorname{true}\). So \(y ∨ z = \operatorname{true}\) if
+and only if \(1_{1} ∈ f ∪ g\), if and only if \(1_{1} ∈ f\) or
+\(1_{1} ∈ g\), if and only if \(y = \operatorname{true}\) or
+\(z = \operatorname{true}\). ∎
+
+\nexttarget{it-\bookid-12.13}\statement{Theorem 12.13}{}{Goldblatt, Theorem 7.7.5}{Every bivalent topos is disjunctive. A non-degenerate Boolean topos is
+disjunctive if and only if it is bivalent.}
+
+\emph{Proof.} In a bivalent topos every truth value is true or false,
+and by the table of \(∨\) (\xref{it-VII-9.9}{Theorem 9.9}),
+\(y ∨ z = \operatorname{true}\) exactly when \(y\) or \(z\) is true.
+
+Now let \(ℰ\) be non-degenerate, Boolean and disjunctive, and let \(x\)
+be a truth value, an element of \(Ω\). Since \(ℰ\) is Boolean,
+\(⊤ ∪ {−}⊤ ≃ 1_{Ω}\) (\xref{it-VII-11.2}{Proposition 11.2}), so
+\(x ∈ ⊤ ∪ {−}⊤\), and by \xref{it-VII-12.12}{Theorem 12.12}, \(x ∈ ⊤\)
+or \(x ∈ {−}⊤ ≃ ⊥\) (\xref{it-VII-10.8}{Theorem 10.8}). \(x ∈ ⊤\) means
+\(x = {\operatorname{true}} ∘ u\) for some \(u\;{:}\;1 → 1\), so
+\(x = \operatorname{true}\); likewise \(x ∈ ⊥\) means
+\(x = \operatorname{false}\). So \(ℰ\) is bivalent. ∎
+
+\nexttarget{it-\bookid-12.14}\statement{Theorem 12.14}{Bivalence and complements by elements}{Goldblatt, Theorem 7.7.3}{\(ℰ\) is bivalent if and only if (a) holds for every object \(d\), every
+\(f ∈ \operatorname{Sub}(d)\) and every element \(x\) of \(d\).}
+
+\emph{Proof.} Suppose \(ℰ\) is not bivalent. If \(ℰ\) is degenerate,
+then \({\operatorname{true}} = \operatorname{false}\), so the element
+\(x = \operatorname{true}\) of \(Ω\) lies in \(⊤\) and in \(⊥ ≃ {−}⊤\)
+(\xref{it-VII-10.8}{Theorem 10.8}), and (a) fails for \(f = ⊤\).
+Otherwise there is a truth value \(x\;{:}\;1 → Ω\) different from true
+and false. Then \(x ∉ ⊤\), since \(x ∈ ⊤\) would mean
+\(x = \operatorname{true}\); and \(x ∉ {−}⊤ ≃ ⊥\), since
+\(x ≠ \operatorname{false}\). So (a) fails for \(f = ⊤\).
+
+Conversely, suppose \(ℰ\) is bivalent. For \(f ∈ \operatorname{Sub}(d)\)
+and an element \(x\) of \(d\), the truth value \(χ_{f} ∘ x\) is true or
+false, and \(¬\) exchanges them (\xref{it-VII-9.9}{Theorem 9.9}). So
+\(x ∈ {−}f\) if and only if \(¬ ∘ χ_{f} ∘ x = \operatorname{true}\), if
+and only if \(χ_{f} ∘ x = \operatorname{false}\), if and only if
+\(χ_{f} ∘ x ≠ \operatorname{true}\)
+(\({\operatorname{true}} ≠ \operatorname{false}\) by non-degeneracy), if
+and only if \(x ∉ f\). ∎
+
+\figVIItwelveNested
+
+\head{The second gap: classical with enough elements}
+
+The second gap filled in Goldblatt's §7.6 is the ``if'' part of Theorem
+8.12.
+
+\nexttarget{it-\bookid-12.15}\statement{Theorem 12.15}{Classical with enough elements is well-pointed}{}{Let \(ℰ\) be a non-degenerate classical topos in which every non-zero
+object is non-empty. Then \(ℰ\) is well-pointed. (Goldblatt, Theorem
+5.4.5, ``if'' part, proved in §7.6.)}
+
+\emph{Proof.} Let \(f ≠ g\;{:}\;a → b\), let \(h\;{:}\;c ↣ a\) be their
+equaliser, and let \({−}h\;{:}\;c^{\prime} ↣ a\) be its complement in
+\(\operatorname{Sub}(a)\); since \(ℰ\) is classical, it is Boolean
+(\xref{it-VII-11.4}{Theorem 11.4}), so \(h ∪ {−}h ≃ 1_{a}\)
+(\xref{it-VII-11.2}{Proposition 11.2}).
+
+\figVIItwelveHole
+
+If \(c^{\prime} ≅ 0\), then \({−}h ≃ 0_{a}\), so
+\(h ≃ h ∪ 0_{a} ≃ h ∪ {−}h ≃ 1_{a}\); then \(h\) is an isomorphism
+(\xref{ex-VII-10.8}{exercise 10.8}), and \(f ∘ h = g ∘ h\) gives
+\(f = g\), a contradiction. So \(c^{\prime}\) is non-zero, and by
+hypothesis it has an element \(y\).
+
+Let \(x = {−}h ∘ y\), an element of \(a\) with \(x ∈ {−}h\). If
+\(f ∘ x = g ∘ x\), then \(x\) factors through the equaliser \(h\), so
+\(x ∈ h\), and by \xref{it-VII-12.9}{Proposition 12.9},
+\(x ∈ h ∩ {−}h ≃ 0_{a}\). Then \(x\) factors through 0, giving an arrow
+\(1 → 0\), which is impossible in a non-degenerate topos
+(\xref{it-VII-8.2}{Proposition 8.2}). So \(f ∘ x ≠ g ∘ x\), and \(ℰ\) is
+well-pointed. ∎
+
+\head{Example: elements in \(\mathbf{Set}^{2}\)}
+
+\(\mathbf{Set}^{2}\) is Boolean but not bivalent. Let \(x =\) (true,
+false), a truth value different from true and false. Then \(x ∉ ⊤\) and
+\(x ∉ {−}⊤ ≃ ⊥\), so (a) fails. And since \(\mathbf{Set}^{2}\) is
+Boolean, \(⊤ ∪ {−}⊤ ≃ 1_{Ω}\), so \(x ∈ ⊤ ∪ {−}⊤\) although \(x\) lies
+in neither: (b) fails too, and \(\mathbf{Set}^{2}\) is not disjunctive.
+
+\figVIItwelvePair
+
+Indeed (true, false) \(∨\) (false, true) \(=\) (true, true)
+\(= \operatorname{true}\), computed in each coordinate, although neither
+disjunct is true. This agrees with \xref{it-VII-12.13}{Theorem 12.13}: a
+non-degenerate Boolean topos that is not bivalent cannot be disjunctive.
+
+\head{Example: elements in \(\mathbf{Set}^{→}\)}
+
+\(\mathbf{Set}^{→}\) is disjunctive but not bivalent. Its truth values
+correspond to the subobjects \(0 < s < 1\) of 1, a chain, and \(∨\)
+corresponds to their union, the larger of the two; the larger of two
+elements of a chain is the top only if one of them is
+(\xref{ex-VII-12.8}{exercise 12.8}). It is not bivalent: the element
+\(1_{1}\) of 1 lies neither in \(s\) nor in \({−}s = 0\)
+(\xref{ex-VII-12.12}{exercise 12.12}). This does not contradict
+\xref{it-VII-12.13}{Theorem 12.13}, because \(\mathbf{Set}^{→}\) is not
+Boolean.
+
+Implication is not \({−}f ∪ g\) there: \(s ⇛ s ≃ 1\)
+(\xref{it-VII-12.3}{Theorem 12.3} (2)), while \({−}s ∪ s ≃ 0 ∪ s ≃ s\).
+
+\figVIItwelveChain
+
+\begin{mistakes}
+\mistake{Defining \(f ⇛ g\) as \({−}f ∪ g\) in every topos.}{\(f ⇛ g\) is the largest \(h\) with \(f ∩ h ⊆ g\); it equals
+\({−}f ∪ g\) for all \(f\), \(g\) exactly in Boolean toposes
+(\xref{it-VII-12.5}{Theorem 12.5}); in \(\mathbf{Set}^{→}\),
+\(s ⇛ s ≃ 1\) but \({−}s ∪ s ≃ s\).}
+\mistake{Thinking that \(x ∈ f ∪ g\) means \(x ∈ f\) or \(x ∈ g\) in every topos.}{This is disjunctivity (\xref{it-VII-12.12}{Theorem 12.12}); it fails in
+\(\mathbf{Set}^{2}\), which is even Boolean.}
+\mistake{Confusing \(⇛\) on subobjects with \(⇒\) on \(Ω\).}{\(⇒\) is an arrow \(Ω × Ω → Ω\), and \(f ⇛ g\) is the subobject of \(d\)
+whose character is \({⇒} ∘ ⟨χ_{f}, χ_{g}⟩\).}
+\mistake{Thinking that ``bivalent'' makes elements see everything.}{\(M_{2}\) is bivalent but not extensional; two different subobjects of
+its \(Ω\) have the same elements (\xref{ex-VII-12.7}{exercise 12.7}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{it-VII-12.4}{Corollary 12.4} is the starting point of
+\xref{sec-VII-13}{section 13}: \(\operatorname{Sub}(d)\) is a Heyting
+algebra, the truth arrows make the arrows \(d → Ω\) a Heyting algebra
+isomorphic to it, every topos validates Goldblatt's system IL, and
+\(ℰ\)-validity is validity in the Heyting algebra
+\(\operatorname{Sub}(1)\). The adjunction of
+\xref{it-VII-12.3}{Theorem 12.3} (1) is the propositional half of
+Lawvere's ``logic is adjunction''; the quantifiers are the adjoints of
+pulling back (\xref{sec-VII-27}{section 27}). Extensionality and
+well-pointedness lead to the categorical set theory of
+\xref{sec-VII-20}{sections 20}--\xref{sec-VII-22}{22}, where the axiom
+of choice also enters; Book VIII treats implication and the quantifiers
+in the same adjoint way (Mac Lane and Moerdijk, chapter IV).
+
+\takeaway{\(f ⇛ g\) is the largest subobject whose intersection with \(f\) lies in
+\(g\), so \(\operatorname{Sub}(d)\) is a Heyting algebra; \(f ⇛ g\)
+equals \({−}f ∪ g\) for all \(f\) and \(g\) only in Boolean toposes.
+Elements always detect intersections, but they detect complements only
+in bivalent toposes, unions only in disjunctive ones, and inclusions (in
+a non-degenerate topos) only in well-pointed ones.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-12.2}{12.2},
+\xref{ex-\bookid-12.7}{12.7}, \xref{ex-\bookid-12.10}{12.10},
+\xref{ex-\bookid-12.13}{12.13}, \xref{ex-\bookid-12.15}{12.15}.
+
+\exercise{12.1}{}{}{In \(𝒫(D)\), show that \(C ⊆ (D ∖ A) ∪ B\) if and only if \(A ∩ C ⊆ B\).}
+\exercise{12.2}{}{}{Deduce parts (2) and (3) of \xref{it-VII-12.3}{Theorem 12.3} from part
+(1).}
+\exercise{12.3}{}{}{Show that \(1_{d} ⇛ 0_{d} ≃ 0_{d}\), \(0_{d} ⇛ f ≃ 1_{d}\) and
+\(f ⇛ 1_{d} ≃ 1_{d}\) for every subobject \(f\) of \(d\).}
+\exercise{12.4}{}{}{In a lattice, fix \(a\) and \(b\). Show that at most one element \(m\)
+satisfies ``\(x ≤ m\) if and only if \(a ∧ x ≤ b\)'' for all \(x\).}
+\exercise{12.5}{}{}{In \(\mathbf{Set}^{2}\), let \(d = (D_{1}, D_{2})\) with \(D_{1}\) and
+\(D_{2}\) non-empty, and let \(f\) be the subobject \((A_{1}, A_{2})\)
+of \(d\). Which elements of \(d\) are in \(f\), which are in \({−}f\),
+and which are in \(f ∪ {−}f\)? For which \(f\) is every element of
+\(f ∪ {−}f\) in \(f\) or in \({−}f\)?}
+\exercise{12.6}{}{}{In a well-pointed topos, show that two subobjects of \(d\) with the same
+elements are equal.}
+\exercise{12.7}{}{}{In \(M_{2}\), find two different subobjects of \(Ω\) with the same
+elements. Why does this not contradict
+\xref{it-VII-12.10}{Theorem 12.10}?}
+\exercise{12.8}{}{}{Show that \(\mathbf{Set}^{→}\) is disjunctive.}
+\exercise{12.9}{◆}{}{In \(M_{2}\), show that \(⊤ ⇛ ⊤ ≃ 1_{Ω}\) in \(\operatorname{Sub}(Ω)\),
+but that \({−}⊤ ∪ ⊤\) is not \(1_{Ω}\). What does
+\xref{it-VII-12.5}{Theorem 12.5} conclude?}
+\exercise{12.10}{◆}{}{Give a second proof of the distributive law
+\(f ∩ (g ∪ k) ≃ (f ∩ g) ∪ (f ∩ k)\), using only
+\xref{it-VII-12.3}{Theorem 12.3} (1) and the fact that \(∪\) is the
+join.}
+\exercise{12.11}{◆}{}{Show that \({⇒} ∘ ⟨1_{Ω}, \operatorname{false}_{Ω}⟩ = ¬\), where
+\({\operatorname{false}_{Ω}} = {\operatorname{false}} ∘ {!}_{Ω}\).}
+\exercise{12.12}{◆}{}{In \(\mathbf{Set}^{→}\), find a subobject \(f\) of 1 such that the
+element \(1_{1}\) lies neither in \(f\) nor in \({−}f\). Explain why
+\(\mathbf{Set}^{→}\) is disjunctive but not bivalent, and why this
+agrees with \xref{it-VII-12.13}{Theorem 12.13}.}
+\exercise{12.13}{◆}{}{Let \(I\) have at least two points. Show directly that
+\(\mathbf{Bn}(I)\) is not disjunctive, and find \(f\),
+\(g ∈ \operatorname{Sub}(1)\) and an element \(x\) of 1 with
+\(x ∈ f ∪ g\) but \(x ∉ f\) and \(x ∉ g\).}
+\exercise{12.14}{◆}{cf. Goldblatt, §7.7}{In a well-pointed topos, let \(f\;{:}\;a → b\) be injective. Let \(r\)
+be the equaliser of \(f ∘ \operatorname{pr}_{1}\) and
+\(f ∘ \operatorname{pr}_{2}\;{:}\;a × a → b\), and
+\(δ = ⟨1_{a}, 1_{a}⟩\;{:}\;a ↣ a × a\) the diagonal. Show that \(r\) and
+\(δ\) have the same elements, and deduce from
+\xref{it-VII-12.10}{Theorem 12.10} that \(f\) is monic.}
+\exercise{12.15}{★}{}{Show that a topos is Boolean if and only if \(¬ ∘ ¬ = 1_{Ω}\).}
+
+\hinthead
+
+\hint{12.9}{Use \xref{it-VII-12.3}{Theorem 12.3} (2) and the Example of
+\xref{sec-VII-10}{section 10}.}
+\hint{12.10}{Show that both sides have the same upper bounds \(m\), translating
+``\(f ∩ x ⊆ m\)'' into ``\(x ⊆ f ⇛ m\)''.}
+\hint{12.11}{\xref{it-VII-12.4}{Corollary 12.4} says that \(f ⇛ 0_{d} ≃ {−}f\); apply
+it to the subobject \(⊤\) of \(Ω\).}
+\hint{12.12}{Use the chain \(0 < s < 1\) and \xref{ex-VII-10.11}{exercise 10.11}.}
+\hint{12.13}{The truth values of \(\mathbf{Bn}(I)\) correspond to the subsets of
+\(I\) (\xref{sec-VII-4}{section 4}), and \(∨\) to their union.}
+\hint{12.14}{An element of \(a × a\) is \(⟨x, x^{\prime}⟩\) for elements \(x\),
+\(x^{\prime}\) of \(a\). For the last step, apply the inclusion
+\(r ⊆ δ\) to \(⟨u, v⟩\) when \(f ∘ u = f ∘ v\).}
+\hint{12.15}{One direction is \xref{ex-VII-11.10}{exercise 11.10}. For the other,
+compute the character of \({−}{−}f\) for any subobject \(f\), and recall
+\xref{it-VI-11.4}{Book VI, Definition 11.4}.}

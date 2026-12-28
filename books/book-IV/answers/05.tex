@@ -1,0 +1,159 @@
+\answerhead{sec-\bookid-5}{5}{Continuous maps and homeomorphisms}
+
+\answer{5.1}{}{Four. The open sets of \(S\) are \(∅\), \(\{1\}\) and \(S\), with
+preimages \(∅\) and \(X\) for the first and last. So \(f\) is continuous
+exactly when \(f^{-1}(\{1\})\) is open in \(X\), that is, one of \(∅\),
+\(\{a\}\), \(\{a, b\}\), \(X\). The four continuous maps send to 1
+exactly the points of: none (the constant map 0), \(a\) only, \(a\) and
+\(b\), or all three (the constant map 1).}
+\answer{5.2}{}{Every subset of \(ℝ_{d}\) is open, so every preimage under \(ℝ_{d} → ℝ\)
+is open. Back: \(\{0\}\) is open in \(ℝ_{d}\), and its preimage under
+the identity \(ℝ → ℝ_{d}\) is \(\{0\}\), which is not open in \(ℝ\): it
+contains no interval around 0.}
+\answer{5.3}{}{The identity \(i\;{:}\;(X, 𝒯^{\prime}) → (X, 𝒯)\) has \(i^{-1}(U) = U\).
+So it is continuous iff every \(U ∈ 𝒯\) lies in \(𝒯^{\prime}\), that is,
+\(𝒯 ⊆ 𝒯^{\prime}\). Its inverse is the identity
+\((X, 𝒯) → (X, 𝒯^{\prime})\), continuous iff \(𝒯^{\prime} ⊆ 𝒯\). So
+\(i\) is a homeomorphism iff \(𝒯 = 𝒯^{\prime}\). ∎}
+\answer{5.4}{}{\(f\) is a bijection with inverse \(g(y) = (y − b)/a\). The preimage of
+an open interval \((s, t)\) under \(f\) is \(((s − b)/a, (t − b)/a)\)
+when \(a > 0\), and \(((t − b)/a, (s − b)/a)\) when \(a < 0\): an open
+interval in both cases. Open intervals form a basis of \(ℝ\), so \(f\)
+is continuous by \xref{it-IV-5.2}{Proposition 5.2}. The inverse
+\(g(y) = (1/a)y − b/a\) has the same form, so it is continuous too. ∎}
+\answer{5.5}{}{In a discrete space every subset is open, so every preimage is open. An
+indiscrete space \(Y\) has only the open sets \(∅\) and \(Y\), whose
+preimages are \(∅\) and \(X\), both open. ∎}
+\answer{5.6}{}{\(h(x) = a + (b − a)x\) is a homeomorphism \(ℝ → ℝ\) by
+\xref{ex-IV-5.4}{exercise 5.4}, and it maps \((0, 1)\) onto \((a, b)\)
+and \([0, 1]\) onto \([a, b]\). By \xref{it-IV-5.8}{Theorem 5.8} (d) and
+(e), its restriction is a continuous bijection \((0, 1) → (a, b)\),
+whose inverse is the restriction of the continuous map
+\(y ↦ (y − a)/(b − a)\), so it is continuous too. The same argument
+works for the closed intervals. ∎}
+\answer{5.7}{}{(a) \(A = ({−}∞, 0]\) and \(B = [0, ∞)\) are closed and cover \(ℝ\). On
+\(A\) take \(x ↦ {−}x\), on \(B\) the identity; both are continuous
+(\xref{ex-IV-5.4}{exercise 5.4} and \xref{it-IV-5.8}{Theorem 5.8}), and
+both give 0 at the only common point 0. By the pasting lemma, \(| x|\)
+is continuous.
+
+(b) The preimage of the open interval \((1/2, 3/2)\) is \([0, ∞)\),
+which is not open: it contains 0 but no interval \(({−}δ, δ)\). The
+pasting lemma needs both pieces closed (or both open), and \(({−}∞, 0)\)
+is not closed. Making it closed, \(({−}∞, 0]\), would make the two
+pieces overlap at 0, where the values 0 and 1 disagree.}
+\answer{5.8}{}{Let \(i(x) = (x, y_{0})\). Its components are the identity of \(X\) and
+the constant map \(y_{0}\), both continuous, so \(i\) is continuous by
+\xref{it-IV-5.10}{Theorem 5.10}. It is injective, with image
+\(X × \{y_{0}\}\). The inverse \(X × \{y_{0}\} → X\) is the restriction
+of the projection \(π_{1}\), continuous by
+\xref{it-IV-5.10}{Theorem 5.10} (a) and \xref{it-IV-5.8}{Theorem 5.8}
+(d). So \(i\;{:}\;X → X × \{y_{0}\}\) is a homeomorphism, and \(i\) is
+an embedding. ∎}
+\answer{5.9}{}{The components of \(f × g\) are \(f ∘ π_{1}\) and \(g ∘ π_{2}\),
+composites of continuous maps (\xref{it-IV-5.10}{Theorem 5.10} (a) and
+\xref{it-IV-5.8}{Theorem 5.8} (c)). By \xref{it-IV-5.10}{Theorem 5.10}
+(b), \(f × g\) is continuous. ∎}
+\answer{5.10}{List the open sets of the target and see which of them actually
+constrain \(f\).}{(a) The preimages of \(∅\) and \(S\) are \(∅\) and \(X\), always open.
+So the only condition in \xref{it-IV-5.1}{Definition 5.1} is that
+\(f^{-1}(\{1\})\) be open. ∎
+
+(b) The identity and the two constant maps are continuous. The swap
+\(σ\), with \(σ(0) = 1\) and \(σ(1) = 0\), is not:
+\(σ^{-1}(\{1\}) = \{0\}\), which is not open in \(S\). The only
+bijections \(S → S\) are the identity and \(σ\), so the identity is the
+only homeomorphism.
+
+By (a), continuous maps \(X → S\) correspond exactly to open sets of
+\(X\), via \(f ↦ f^{-1}(\{1\})\); \xref{sec-IV-11}{section 11} builds on
+this.}
+\answer{5.11}{}{The first: yes, this is condition (2) of \xref{it-IV-5.4}{Theorem 5.4}.
+The second: no. Let \(f\;{:}\;ℝ → ℝ\) be the constant map 0,
+\(A = (0, 1)\) and \(x = 0\). Then 0 is a limit point of \(A\), but
+\(f(A) = \{0\}\), and 0 is not a limit point of \(\{0\}\), since the
+neighbourhood \(ℝ\) of 0 contains no point of \(\{0\}\) other than 0. A
+continuous map may collapse the points of \(A\) near \(x\) onto \(f(x)\)
+itself.}
+\answer{5.12}{An increasing bijection between intervals sends intervals to intervals,
+so it behaves well on the basis.}{\emph{Open sets of \(I\).} The intersection of two open intervals is an
+open interval or empty, so the open sets of the subspace \(I\) are the
+unions of open intervals contained in \(I\). The same holds for \(J\).
+
+\emph{\(f\) is continuous.} Let \((s, t) ⊆ J\) be an open interval and
+\(x ∈ f^{-1}((s, t))\). Choose \(s^{\prime}\) and \(t^{\prime}\) with
+\(s < s^{\prime} < f(x) < t^{\prime} < t\); they lie in \((s, t) ⊆ J\).
+Let \(u = f^{-1}(s^{\prime})\) and \(v = f^{-1}(t^{\prime})\). Since
+\(f\) is increasing, \(u < x < v\), and every \(y ∈ (u, v)\) has
+\(s^{\prime} < f(y) < t^{\prime}\). So \((u, v)\) is an open interval of
+\(I\) with \(x ∈ (u, v) ⊆ f^{-1}((s, t))\). Hence \(f^{-1}((s, t))\) is
+open, and so is the preimage of every union of such intervals.
+
+\emph{\(f^{-1}\) is continuous.} \(f^{-1}\) is again a strictly
+increasing bijection: if \(u < v\) in \(J\) but
+\(f^{-1}(u) ≥ f^{-1}(v)\), then applying the increasing \(f\) gives
+\(u ≥ v\), a contradiction. So the same argument applies to it. ∎
+
+\emph{The example.} For \(0 ≤ x < 1\), \(x/(1 − x) = {−}1 + 1/(1 − x)\)
+is strictly increasing with values in \([0, ∞)\); for \({−}1 < x ≤ 0\),
+\(x/(1 + x) = 1 − 1/(1 + x)\) is strictly increasing with values in
+\(({−}∞, 0]\). So \(x ↦ x/(1 − | x|)\) is strictly increasing on
+\(({−}1, 1)\).
+
+It is a bijection onto \(ℝ\), with inverse \(y ↦ y/(1 + | y|)\): for
+\(y ≥ 0\), \(x = y/(1 + y)\) lies in \([0, 1)\) and \(x/(1 − x) = y\);
+for \(y < 0\), \(x = y/(1 − y)\) lies in \(({−}1, 0)\) and
+\(x/(1 + x) = y\). So \(({−}1, 1) ≅ ℝ\).}
+\answer{5.13}{In a finite space, the open sets are the up-sets, so continuity, a
+statement about open sets, must become a statement about the preorder.}{(a) Let \(x ≤ x^{\prime}\) and let \(V\) be a neighbourhood of \(f(x)\).
+Then \(f^{-1}(V)\) is open and contains \(x\), so it contains
+\(x^{\prime}\), by the definition of \(x ≤ x^{\prime}\). So
+\(f(x^{\prime}) ∈ V\). As \(V\) was arbitrary, \(f(x) ≤ f(x^{\prime})\).
+∎
+
+(b) Every open set \(V\) of \(Y\) is an up-set: if \(y ∈ V\) and
+\(y ≤ y^{\prime}\), then \(y^{\prime} ∈ V\) by the definition of
+\(y ≤ y^{\prime}\). Let \(V\) be open in \(Y\), \(x ∈ f^{-1}(V)\) and
+\(x ≤ x^{\prime}\). Then \(f(x) ≤ f(x^{\prime})\) and \(f(x) ∈ V\), so
+\(f(x^{\prime}) ∈ V\). So \(f^{-1}(V)\) is an up-set of \(X\), and since
+\(X\) is finite it is open by \xref{it-IV-1.10}{Theorem 1.10} (b). ∎
+
+With (a), the continuous maps between finite spaces are the monotone
+maps, just as \xref{it-IV-1.10}{Theorem 1.10} identifies their
+topologies with preorders.}
+\answer{5.14}{``Closed'' is hard to check directly; its complement, ``\(f\) and \(g\)
+differ'', is a property that persists near a point once Hausdorff
+separates the two values.}{Let \(x\) be a point with \(f(x) ≠ g(x)\). Since \(Y\) is Hausdorff,
+there are disjoint open sets \(U ∋ f(x)\) and \(V ∋ g(x)\). Then
+\(W = f^{-1}(U) ∩ g^{-1}(V)\) is open and contains \(x\), and for
+\(w ∈ W\), \(f(w) ∈ U\) and \(g(w) ∈ V\), so \(f(w) ≠ g(w)\). Hence the
+complement of \(\{f = g\}\) is open, and \(\{f = g\}\) is closed. ∎
+
+If \(f = g\) on \(A\), then \(\{f = g\}\) is a closed set containing
+\(A\), so it contains \(\overline{A} = X\). ∎}
+\answer{5.15}{The finite case is the pasting lemma again; local finiteness is exactly
+what lets you reduce to it near each point, and
+\xref{it-IV-5.8}{Theorem 5.8} (f) glues the local results.}{\emph{Finitely many pieces.} If \(X = A_{1} ∪ \cdots ∪ A_{n}\) with each
+\(A_{i}\) closed and each \(f|A_{i}\) continuous, then for \(C\) closed
+in \(Y\), \(f^{-1}(C) = ⋃(f|A_{i})^{-1}(C)\). Each \((f|A_{i})^{-1}(C)\)
+is closed in \(A_{i}\), hence closed in \(X\)
+(\xref{ex-IV-4.5}{exercise 4.5}), and a finite union of closed sets is
+closed. So \(f\) is continuous.
+
+\emph{Locally finite.} For \(x ∈ X\), choose an open \(W_{x}\)
+containing \(x\) that meets only the \(A_{i}\) with \(i\) in a finite
+set \(F_{x}\). The sets \(W_{x} ∩ A_{i}\), \(i ∈ F_{x}\), are closed in
+the subspace \(W_{x}\) and cover it: a point of \(W_{x}\) lies in some
+\(A_{i}\), and then this \(A_{i}\) meets \(W_{x}\), so \(i ∈ F_{x}\).
+
+Each restriction \(f|(W_{x} ∩ A_{i})\) is a restriction of the
+continuous \(f|A_{i}\), so it is continuous. By the finite case, applied
+to the space \(W_{x}\), \(f|W_{x}\) is continuous. The open sets
+\(W_{x}\) cover \(X\), so \(f\) is continuous by
+\xref{it-IV-5.8}{Theorem 5.8} (f). ∎
+
+\emph{Counterexample.} \(ℝ\) is the union of the closed sets \(\{x\}\),
+\(x ∈ ℝ\), and every function on a one-point space is continuous; but
+the function \(H\) of \xref{ex-IV-5.7}{exercise 5.7} is not continuous.
+This family is not locally finite: every non-empty open set meets
+infinitely many of the sets \(\{x\}\).}

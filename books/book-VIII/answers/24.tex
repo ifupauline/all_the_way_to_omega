@@ -1,0 +1,177 @@
+\answerhead{sec-\bookid-24}{24}{The classifying topos of a geometric theory}
+
+\answer{24.1}{}{The product is the pullback over the terminal object {[} .~\(⊤\){]}. The
+arrows to {[} .~\(⊤\){]} are given by \(φ\) and by \(ψ\). By
+\xref{it-VIII-24.2}{Proposition 24.2} (b), with empty \(z\), the
+pullback is {[}\(x\), \(y\).~\(φ ∧ ψ\){]}. The projections are
+\(φ ∧ ψ ∧ x = x^{\prime}\) and \(φ ∧ ψ ∧ y = y^{\prime}\). ∎}
+\answer{24.2}{}{It is the subobject {[}\(x\).~\(∃y\,(θ ∧ τ)\){]} of {[}\(x\).~\(φ\){]}.
+An arrow \([σ]\) : {[}\(z\).~\(χ\){]} \(→\) {[}\(x\).~\(φ\){]} equalises
+\([θ]\) and \([τ]\) iff \(∃x\,(σ ∧ θ)\) and \(∃x\,(σ ∧ τ)\) are
+equivalent. As \(θ\) and \(τ\) are functional, this holds iff
+\(σ ⊢ ∃y\,(θ ∧ τ)\) is \(T\)-provable, iff \([σ]\) factors through
+{[}\(x\).~\(∃y\,(θ ∧ τ)\){]}. The factorisation is unique because the
+inclusion is monic. ∎}
+\answer{24.3}{}{\(1 = y\)({[} .~\(⊤\){]}) and \(U_{T}(X) = y\)({[}\(x\).~\(⊤\){]}). As
+\(y\) is full and faithful, arrows \(1 → U_{T}(X)\) are arrows {[}
+.~\(⊤\){]} \(→\) {[}\(x\).~\(⊤\){]} in \(𝒞_{T}\). By
+\xref{it-VIII-24.1}{Definition 24.1} these are classes of formulas \(θ\)
+in context \(x\) with \(θ ⊢ ⊤\), \(⊤ ⊢ ∃x\,θ\) and
+\(θ ∧ θ[x^{\prime}/x] ⊢ x = x^{\prime}\). The first is always provable.
+∎}
+\answer{24.4}{}{Let \(θ\) be \(φ ∧ x = x^{\prime} ∧ x = y^{\prime}\), in context
+\((x, x^{\prime}, y^{\prime})\). It is an arrow {[}\(x\).~\(φ\){]} \(→\)
+{[}\(x^{\prime}\),
+\(y^{\prime}\).~\(φ[x^{\prime}/x] ∧ x^{\prime} = y^{\prime}\){]}: the
+three sequents are immediate. The same formula read backwards, in
+context \((x^{\prime}, y^{\prime}, x)\), is an arrow in the other
+direction, because \(x\) is determined by \(x^{\prime}\). The composites
+are given by \(φ ∧ x = x^{\prime\prime}\) and by the formula for the
+identity of the second object. So both are isomorphisms inverse to each
+other. ∎}
+\answer{24.5}{}{Let \(U\) and \(U^{\prime}\) be the models in \(ℬ\) and \(ℬ^{\prime}\)
+that correspond to the identities. By naturality the equivalences are
+\(f ↦ f^{*}(U)\) and \(f ↦ f^{*}(U^{\prime})\). Choose
+\(f\;{:}\;ℬ^{\prime} → ℬ\) with \(f^{*}(U) ≅ U^{\prime}\) and
+\(g\;{:}\;ℬ → ℬ^{\prime}\) with \(g^{*}(U^{\prime}) ≅ U\). Then
+\((f ∘ g)^{*}(U) ≅ g^{*}(U^{\prime}) ≅ U\), which is also the inverse
+image of \(U\) under the identity of \(ℬ\). So \(f ∘ g\) is isomorphic
+to the identity. In the same way \(g ∘ f\) is. ∎}
+\answer{24.6}{}{Up to equivalence the formulas are \(⊥\), \(P\), \(Q\) and \(⊤\), with
+\(P ∧ Q\) equivalent to \(⊥\) and \(P ∨ Q\) to \(⊤\). The
+\(\mathbf{Set}\)-models \(P = 1\), \(Q = 0\) and \(P = 0\), \(Q = 1\)
+show that they are different. As in the Example, \(𝒞_{T}\) is equivalent
+to this ordered set, with \(⊥ < P\), \(Q < ⊤\). The families covering
+\(⊤\) are those containing \(⊤\) or both \(P\) and \(Q\); \(P\) and
+\(Q\) are covered only by families containing them; \(⊥\) is covered by
+the empty family. A sheaf has \(F(⊥) = 1\) and \(F(⊤) ≅ F(P) × F(Q)\),
+as the matching condition on \(P ∧ Q\) is empty. So \(F\) is a pair of
+sets \((F(P), F(Q))\), and \(ℬ(T) ≃ \mathbf{Set} × \mathbf{Set}\). ∎}
+\answer{24.7}{}{The statement is the geometric sequent
+\(∃z\,((a_{1} + \cdots + a_{n})z = 1) ⊢ ∃z\,(a_{1}z = 1) ∨ \cdots ∨ ∃z\,(a_{n}z = 1)\),
+and the theory of local rings is geometric. In a local ring in
+\(\mathbf{Set}\) the non-invertible elements form an ideal. So if no
+\(a_{i}\) were invertible, the sum would not be either. (For \(n = 0\)
+the sum is 0, not invertible as \(0 ≠ 1\).) So the sequent holds in all
+\(\mathbf{Set}\)-models. By \xref{it-VIII-24.8}{Theorem 24.8} it holds
+in every model in every topos. ∎}
+\answer{24.8}{}{In a commutative ring in \(\mathbf{Set}\) with \(xy = 1\) and
+\(x^{2} = 0\) we get \(1 = (xy)^{2} = x^{2}y^{2} = 0\). So the sequent
+holds in all \(\mathbf{Set}\)-models, and
+\xref{it-VIII-24.8}{Theorem 24.8} applies. \emph{Directly:} the ring
+axioms give \(⊤ ⊢ (xy)(xy) = (xx)(yy)\). The equality rules replace
+\(xy\) by 1 and \(xx\) by 0. So \(xy = 1 ∧ x^{2} = 0 ⊢ 1·1 = 0·(yy)\),
+and the ring axioms give \(0 = 1\). ∎}
+\answer{24.9}{You need a function that is 0 on one side of a point and not on the
+other. At that point neither alternative holds on a neighbourhood.}{In \(\mathbf{Set}\) excluded middle holds. In \(\operatorname{Sh}(ℝ)\),
+let \(a(t) = \operatorname{max}(t, 0)\). Let \(W\) be an open set
+containing 0. Then \(a\) is not 0 on \(W\), as \(a(t) = t\) for
+\(t > 0\). And \(W\) does not force \(¬(a = 0)\), since \(a = 0\) on the
+non-empty open set \(W ∩ ({−}∞, 0)\). So no open \(W ∋ 0\) forces
+\(a = 0\) or forces \(¬(a = 0)\), and the disjunction is not forced on
+\(ℝ\). The sequent contains \(¬\) inside a formula, so it is not
+geometric, and \xref{it-VIII-24.8}{Theorem 24.8} does not speak about
+it. ∎}
+\answer{24.10}{A slice over \(A\) adds a generic element of \(A\). An element of
+\(M(φ)\) is a tuple satisfying \(φ\).}{By \xref{ex-VIII-18.14}{exercise 18.14}, geometric morphisms
+\(ℰ → ℬ(T)/A\) correspond to pairs \((f, s)\) with \(f\;{:}\;ℰ → ℬ(T)\)
+and \(s\;{:}\;1 → f^{*}(A)\). By \xref{it-VIII-24.6}{Theorem 24.6},
+\(f\) corresponds to the model \(M = f^{*}(U_{T})\), and
+\(f^{*}(A) = f^{*}(U_{T}(φ)) = M(φ)\) by
+\xref{it-VIII-23.4}{Theorem 23.4}. An arrow \(s\;{:}\;1 → M(φ)\) is an
+arrow \(c\;{:}\;1 → M(x)\) that factors through \(M(φ)\), that is, an
+interpretation of the constants \(c_{1}\), \(\ldots\), \(c_{n}\) for
+which \(⊤ ⊢ φ[c/x]\) holds. So these pairs are the models of the
+extended theory.
+
+\emph{Arrows.} Let \(h\) and \(h^{\prime}\) correspond to \((f, s)\) and
+\((f^{\prime}, s^{\prime})\). By the answer to
+\xref{ex-VIII-18.14}{exercise 18.14}, \(h^{*}(E, p)\) is the pullback of
+\(f^{*}(p)\) along \(s\), and similarly for \(h^{\prime}\). So a natural
+transformation \(h^{*} → h^{\prime *}\) is the same thing as a natural
+transformation \(ν\;{:}\;f^{*} → f^{\prime *}\) with
+\(ν_{A} ∘ s = s^{\prime}\). Such a \(ν\) is a homomorphism of models of
+\(T\) that respects the constants, that is, a homomorphism for the
+extended language. All this is natural in \(ℰ\). ∎}
+\answer{24.11}{``Infinite'' is not one sentence but a list, ``more than \(n\)
+elements'' for each \(n\). With \(D\) each member of the list is
+geometric.}{All the sequents use only \(D\), \(=\), \(∧\), \(∨\), \(∃\), \(⊤\) and
+\(⊥\), so the theory is geometric. A model in \(\mathbf{Set}\) is a set
+\(X\) with \(D\) the relation ``different''
+(\xref{ex-VIII-23.11}{exercise 23.11}). The new axioms say that \(X\) is
+non-empty, and that for any \(x_{1}\), \(\ldots\), \(x_{n}\) there is an
+element different from all of them. This means that \(X\) is infinite.
+The homomorphisms are the injective functions, by
+\xref{ex-VIII-23.11}{exercise 23.11}. ∎}
+\answer{24.12}{Read \(R_{u}\) as ``the unknown sequence begins with \(u\)''. The axioms
+are the facts that everybody knows about beginnings.}{(a) Let \(F\) be the set of \(u\) with \(R_{u}\) true. It contains \(∅\)
+and is closed under initial segments. If \(u ∈ F\), then \(u0\) or
+\(u1\) is in \(F\). Two members of \(F\) are always comparable. So \(F\)
+contains exactly one sequence of each length, and each extends the
+previous one. They are the initial segments of one infinite sequence
+\(α\). Conversely, for every \(α\) the set of its finite initial
+segments satisfies all axioms.
+
+(b) Suppose \(v\) is not an initial segment of \(u\). Choose an infinite
+\(α\) that begins with \(u\) and does not begin with \(v\). This is
+possible: if \(v\) is incompatible with \(u\), any \(α\) beginning with
+\(u\) works. Otherwise \(v\) properly extends \(u\), and we let \(α\)
+leave \(v\) at the first place after \(u\). In the model of \(α\),
+\(R_{u}\) is true and \(R_{v}\) is false. By soundness \(R_{u} ⊢ R_{v}\)
+is not \(T\)-provable. ∎}
+\answer{24.13}{Write each statement as one inequality between subobjects of 1.}{In the empty context \(U_{T}(⊤) = 1\) and \(U_{T}(⊥) = 0\). By
+\xref{it-VIII-24.7}{Theorem 24.7}, \(⊤ ⊢ ⊥\) is \(T\)-provable iff
+\(1 ≤ 0\) in \(\operatorname{Sub}(1)\), iff \(0 ≅ 1\) in \(ℬ(T)\), iff
+\(ℬ(T)\) is degenerate. If \(⊤ ⊢ ⊥\) is \(T\)-provable, it holds in
+every \(\mathbf{Set}\)-model; but it fails in every
+\(\mathbf{Set}\)-model, so there is none. If there is no
+\(\mathbf{Set}\)-model, then \(⊤ ⊢ ⊥\) holds in all of them, and it is
+\(T\)-provable by \xref{it-VIII-24.8}{Theorem 24.8}. ∎}
+\answer{24.14}{Provability is finite by nature. Completeness carries this to models.}{Suppose \(T\) has no model in \(\mathbf{Set}\). By
+\xref{ex-VIII-24.13}{exercise 24.13}, \(⊤ ⊢ ⊥\) is \(T\)-provable. A
+derivation is finite, so it uses only a finite set \(T_{0}\) of axioms.
+Then \(⊤ ⊢ ⊥\) is \(T_{0}\)-provable, and by
+\xref{ex-VIII-24.13}{exercise 24.13} the theory \(T_{0}\) has no model
+in \(\mathbf{Set}\). ∎}
+\answer{24.15}{A point that separates \(A\) from \(y\)({[}\(x\).~\(φ\){]}) is a model
+with a special element. Write down the axioms this element must satisfy;
+compactness produces it.}{\emph{Reduction.} As in \xref{ex-VIII-22.15}{exercise 22.15}, it is
+enough to find, for each object {[}\(x\).~\(φ\){]} and each proper
+subsheaf \(A\) of \(y\)({[}\(x\).~\(φ\){]}), a point \(p\) with
+\(p^{*}(A) ≠ p^{*}\)(\(y\)({[}\(x\).~\(φ\){]})). Indeed, let \(h\) be an
+arrow of \(ℬ(T)\) that every \(p^{*}\) sends to an iso. If its kernel
+pair were larger than the diagonal, or its image smaller than its
+codomain, there would be a proper subobject \(A^{\prime} → E\) sent to
+an iso by all \(p^{*}\). Pulling back along a suitable arrow
+\(y\)({[}\(x\).~\(φ\){]}) \(→ E\) gives a proper subobject of
+\(y\)({[}\(x\).~\(φ\){]}) with the same property.
+
+\emph{The subobject \(A\).} Let \(Ψ\) be the set of \(ψ\) with
+\(ψ ⊢_{x} φ\) provable and \(y\)({[}\(x\).~\(ψ\){]}) \(⊆ A\). We claim
+that \(A\) is the union of these \(y\)({[}\(x\).~\(ψ\){]}). An element
+of \(A\) at {[}\(y\).~\(χ\){]} is an arrow \([θ]\) : {[}\(y\).~\(χ\){]}
+\(→\) {[}\(x\).~\(φ\){]} whose Yoneda arrow lands in \(A\). The object
+{[}\(y\).~\(χ\){]} covers {[}\(x\).~\(∃y\,θ\){]}, and \(A\) is a sheaf,
+so \(y\)({[}\(x\).~\(∃y\,θ\){]}) \(⊆ A\). Hence \(∃y\,θ\) is in \(Ψ\),
+and \([θ]\) lies in \(y\)({[}\(x\).~\(∃y\,θ\){]}).
+
+\emph{No finite part of \(Ψ\) is enough.} Let \(ψ_{1}\), \(\ldots\),
+\(ψ_{k} ∈ Ψ\). If \(φ ⊢_{x} ψ_{1} ∨ \cdots ∨ ψ_{k}\) were
+\(T\)-provable, the {[}\(x\).~\(ψ_{i}\){]} would cover
+{[}\(x\).~\(φ\){]}, and \(A\) would be everything. So it is not
+\(T\)-provable. By \xref{it-VIII-24.8}{Theorem 24.8} some
+\(\mathbf{Set}\)-model \(M\) has an element of \(M(φ)\) in none of the
+\(M(ψ_{i})\).
+
+\emph{All of \(Ψ\) at once.} Let \(T^{\prime}\) be \(T\) with new
+constants \(c\), the axiom \(⊤ ⊢ φ[c/x]\), and the axioms \(ψ[c/x] ⊢ ⊥\)
+for \(ψ ∈ Ψ\). Every finite part of \(T^{\prime}\) has a
+\(\mathbf{Set}\)-model, by the previous step. By
+\xref{ex-VIII-24.14}{exercise 24.14}, \(T^{\prime}\) has one. It is a
+model \(M\) of \(T\) with an element \(c ∈ M(φ)\) that is in no
+\(M(ψ)\), \(ψ ∈ Ψ\).
+
+\emph{Conclusion.} Let \(p\) be the point given by \(M\). As \(p^{*}\)
+preserves unions, \(p^{*}(A)\) is the union of the sets \(M(ψ)\),
+\(ψ ∈ Ψ\). It does not contain \(c\), so
+\(p^{*}(A) ≠ M(φ) = p^{*}\)(\(y\)({[}\(x\).~\(φ\){]})). ∎}

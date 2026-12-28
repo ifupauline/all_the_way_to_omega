@@ -1,0 +1,217 @@
+\gdef\seclabel{Core}\sectionpage{5}{Units and counits}{after Leinster, section 2.2\par\lab{You need} \xref{sec-V-3}{Sections 3} (natural transformations) and
+\xref{sec-V-4}{4} (adjunctions, transposes, currying)}
+
+\head{The question}
+
+An adjunction gives one bijection for every pair of objects \(A\) and
+\(B\). That is a great deal of data. Can it all be recovered from
+something smaller?
+
+\head{The idea}
+
+An adjunction is a bijection between hom-sets, but it is entirely
+encoded in two families of maps.
+
+\begin{itemize}
+\tightlist
+\item
+  The unit \(η_{A}\;{:}\;A → G(F(A))\) says how \(A\) maps into the free
+  object on it: for vector spaces, how a set \(S\) sits inside the space
+  with basis \(S\).
+\item
+  The counit \(ε_{B}\;{:}\;F(G(B)) → B\) says how the free object on the
+  underlying data of \(B\) maps back onto \(B\): a formal linear
+  combination of vectors of \(V\) is evaluated in \(V\).
+\end{itemize}
+
+\figVfiveIdea
+
+\Needspace{12\baselineskip}
+
+\head{The two families of maps}
+
+\nexttarget{it-\bookid-5.1}\statement{Definition 5.1}{Unit and counit}{Leinster, section 2.2}{Let \(F ⊣ G\). The \emph{unit} and the \emph{counit} are the transposes
+of identities:
+
+\nopagebreak
+
+\display{\eta_A = \overline{1_{F(A)}} : A \to G(F(A)) \qquad \varepsilon_B = \overline{1_{G(B)}} : F(G(B)) \to B}}
+
+They are natural transformations \(η\;{:}\;1_{𝒜} ⇒ G ∘ F\) and
+\(ε\;{:}\;F ∘ G ⇒ 1_{ℬ}\). Indeed, for \(a\;{:}\;A → A^{\prime}\), the
+two naturality equations of \xref{it-V-4.1}{Definition 4.1}, applied to
+\(F(a)\) written as \(F(a) ∘ 1_{FA}\) and as \(1_{FA^{\prime}} ∘ F(a)\),
+show that \(GF(a) ∘ η_{A}\) and \(η_{A^{\prime}} ∘ a\) are both the
+transpose of \(F(a)\); dually for \(ε\).
+
+\figVfiveNatural
+
+\head{Every transpose comes from the unit or the counit}
+
+\nexttarget{it-\bookid-5.2}\statement{Lemma 5.2}{}{Leinster 2.2.4}{Every transpose is obtained from the unit and the counit:
+
+\nopagebreak
+
+\display{\bar g = G(g) \circ \eta_A \quad (g : F(A) \to B) \qquad \bar f = \varepsilon_B \circ F(f) \quad (f : A \to G(B))}}
+
+\figVfiveTranspose
+
+\head{The triangle identities}
+
+\nexttarget{it-\bookid-5.3}\statement{Lemma 5.3}{Triangle identities}{Leinster 2.2.2}{For all objects \(A\) of \(𝒜\) and \(B\) of \(ℬ\),
+
+\display{\varepsilon_{F(A)} \circ F(\eta_A) = 1_{F(A)} \qquad G(\varepsilon_B) \circ \eta_{G(B)} = 1_{G(B)}}}
+
+\figVfiveTriangles
+
+The triangle identities say that the unit and the counit are compatible:
+inserting the generators and then evaluating gives back what you started
+with. They are often easier to check than the naturality of a bijection.
+
+For a Galois connection \(f ⊣ g\) between ordered sets, the unit says
+\(p ≤ gf(p)\), the counit says \(fg(q) ≤ q\), and the triangle
+identities say nothing, since any two maps with the same ends are equal
+(Leinster 2.2.7).
+
+\head{Proof, step by step: transposes from the unit (Lemma 5.2) and the triangle identities (Lemma 5.3)}
+
+\begin{steps}
+\step{The transpose of \(g\), from \(η\).}{Naturality lets a map on the outside pass through the transpose.}{Let \(g\;{:}\;F(A) → B\). Write \(g = g ∘ 1_{FA}\) and use the first
+naturality equation, with \(b = g\): the transpose of \(g\) is \(G(g)\)
+composed with the transpose of \(1_{FA}\), that is \(G(g) ∘ η_{A}\).}
+\step{The transpose of \(f\), from \(ε\).}{The same argument with the second naturality equation.}{Dually, \(\bar{f} = ε_{B} ∘ F(f)\) for \(f\;{:}\;A → G(B)\)
+(\xref{ex-V-5.7}{exercise 5.7}).}
+\step{First triangle: transpose the unit.}{The definition of \(η\), and the fact that transposition is its own
+inverse.}{Apply step 2 to \(f = η_{A}\;{:}\;A → G(F(A))\), with \(B = F(A)\): the
+transpose of \(η_{A}\) is \(ε_{FA} ∘ F(η_{A})\). But \(η_{A}\) is the
+transpose of \(1_{FA}\), and transposing twice gives back the original
+map, so this composite is \(1_{FA}\): the first triangle identity.}
+\step{Second triangle: transpose the counit.}{The same reasoning, with the roles of \(η\) and \(ε\) exchanged.}{Dually, apply step 1 to \(g = ε_{B}\;{:}\;F(G(B)) → B\): the transpose
+of \(ε_{B}\) is \(G(ε_{B}) ∘ η_{GB}\), and it is \(1_{GB}\), since
+\(ε_{B}\) is the transpose of \(1_{GB}\). This is the second triangle
+identity. ∎}
+\end{steps}
+
+\head{Example: currying}
+
+Currying, \(({−}) × B ⊣ ({−})^{B}\) on \(\mathbf{Set}\). The unit
+\(η_{A}\;{:}\;A → (A × B)^{B}\) sends \(a\) to the function
+\(b ↦ (a, b)\). The counit \(ε_{C}\;{:}\;C^{B} × B → C\) is
+\emph{evaluation}, \((h, b) ↦ h(b)\).
+
+First triangle identity: the composite
+\(A × B → (A × B)^{B} × B → A × B\) sends \((a, b)\) to
+\((b^{\prime} ↦ (a, b^{\prime}), b)\), and then to \((a, b)\). It is the
+identity.
+
+\figVfiveCurry
+
+\Needspace{7\baselineskip}
+
+\head{The converse: unit and counit are enough}
+
+\xref{it-V-5.4}{Theorem 5.4} below proves the converse: two natural
+transformations satisfying the triangle identities determine an
+adjunction. So an adjunction is the same thing as \(F\), \(G\), \(η\)
+and \(ε\) satisfying the triangle identities.
+
+\nexttarget{it-\bookid-5.4}\statement{Theorem 5.4}{Adjunctions from units and counits}{}{Let \(F\;{:}\;𝒜 → ℬ\) and \(G\;{:}\;ℬ → 𝒜\) be functors, and
+\(η\;{:}\;1_{𝒜} ⇒ G ∘ F\) and \(ε\;{:}\;F ∘ G ⇒ 1_{ℬ}\) natural
+transformations satisfying the triangle identities. Then there is
+exactly one adjunction \(F ⊣ G\) with unit \(η\) and counit \(ε\). So
+\(F ⊣ G\) if and only if such \(η\) and \(ε\) exist (Leinster 2.2.5,
+2.2.6).}
+
+\head{Proof of Theorem 5.4}
+
+\begin{steps}
+\step{At most one.}{}{By \xref{it-V-5.2}{Lemma 5.2} an adjunction with unit \(η\) and counit
+\(ε\) must be given by \(\bar{g} = G(g) ∘ η_{A}\) and
+\(\bar{f} = ε_{B} ∘ F(f)\), so there is at most one. We check that these
+formulas give an adjunction.}
+\step{From \(g\) and back.}{\(F(G(g) ∘ η_{A}) = FG(g) ∘ F(η_{A})\), since \(F\) is a functor.}{For \(g\;{:}\;F(A) → B\), transposing twice gives
+\(ε_{B} ∘ FG(g) ∘ F(η_{A}) = g ∘ ε_{FA} ∘ F(η_{A}) = g\), by naturality
+of \(ε\) and the first triangle identity.}
+\step{From \(f\) and back.}{}{For \(f\;{:}\;A → G(B)\), transposing twice gives
+\(G(ε_{B}) ∘ GF(f) ∘ η_{A} = G(ε_{B}) ∘ η_{GB} ∘ f = f\), by naturality
+of \(η\) and the second triangle identity. So the two formulas are
+inverse bijections.}
+\step{Naturality.}{These are the two equations of \xref{it-V-4.1}{Definition 4.1}, for
+\(b\;{:}\;B → B^{\prime}\) and \(a\;{:}\;A^{\prime} → A\).}{Here \(G(b ∘ g) ∘ η_{A} = G(b) ∘ \bar{g}\), and
+\(G(g ∘ F(a)) ∘ η_{A^{\prime}} = G(g) ∘ GF(a) ∘ η_{A^{\prime}} = G(g) ∘ η_{A} ∘ a = \bar{g} ∘ a\),
+by naturality of \(η\).}
+\step{The unit and the counit are the right ones.}{}{Finally the unit of this adjunction is \(G(1) ∘ η_{A} = η_{A}\), and
+likewise its counit is \(ε\). ∎}
+\end{steps}
+
+\begin{mistakes}
+\mistake{Getting the directions wrong.}{The unit goes \(A → G(F(A))\) in \(𝒜\), and the counit \(F(G(B)) → B\)
+in \(ℬ\).}
+\mistake{Assuming the unit or the counit is an isomorphism.}{In general neither is; for free groups, \(η_{S}\;{:}\;S → U(F(S))\) is
+far from surjective.}
+\mistake{Writing the triangle identities with \(F\) and \(G\) in the wrong
+places.}{Check the domain and codomain of every map; \(ε_{FA} ∘ F(η_{A})\) goes
+\(F(A) → F(G(F(A))) → F(A)\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Evaluation \(C^{B} × B → C\) is the counit of currying. In any cartesian
+closed category (\xref{sec-V-17}{section 17}), and so in any topos (Book
+VII), it is how functions become objects, and in logic it is the rule
+``from \(B ⇒ C\) and \(B\), deduce \(C\)''.
+
+Units and counits also build monads: \(G ∘ F\), with the unit \(η\) and
+the maps \(G(ε_{FA})\), is the monad of the adjunction, and
+\xref{sec-V-20}{section 20} shows that every monad arises in this way.
+The closure operator \(gf\) of \xref{ex-V-5.5}{exercise 5.5} is the
+simplest example.
+
+\takeaway{An adjunction is the same as a unit \(η\;{:}\;1 ⇒ GF\) and a counit
+\(ε\;{:}\;FG ⇒ 1\) satisfying the two triangle identities.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-5.1}{5.1},
+\xref{ex-\bookid-5.4}{5.4}, \xref{ex-\bookid-5.10}{5.10},
+\xref{ex-\bookid-5.12}{5.12}, \xref{ex-\bookid-5.15}{5.15}.
+
+\exercise{5.1}{}{}{Describe \(η\) and \(ε\) for the free--forgetful adjunction between
+\(\mathbf{Set}\) and \(\mathbf{Grp}\).}
+\exercise{5.2}{}{}{Describe \(η\) and \(ε\) for \(({−}) × B ⊣ ({−})^{B}\), and check the
+second triangle identity.}
+\exercise{5.3}{}{}{For \(D ⊣ U\) (discrete topology), describe \(η\) and \(ε\).}
+\exercise{5.4}{◆}{cf. Leinster, 2.2}{For a Galois connection \(f ⊣ g\) between ordered sets, show that
+\(p ≤ gf(p)\) and \(fg(q) ≤ q\), and that \(fgf = f\) and \(gfg = g\).}
+\exercise{5.5}{}{}{Show that \(gf\) is a \emph{closure operator}: it is order-preserving,
+\(p ≤ gf(p)\), and \(gf(gf(p)) = gf(p)\).}
+\exercise{5.6}{◆}{}{For free vector spaces, show that every \(ε_{V}\) is surjective and
+every \(η_{S}\) injective.}
+\exercise{5.7}{◆}{}{Prove the second formula of \xref{it-V-5.2}{Lemma 5.2}:
+\(\bar{f} = ε_{B} ∘ F(f)\).}
+\exercise{5.8}{}{}{For abelianisation \(⊣\) inclusion, describe the unit and the counit.}
+\exercise{5.9}{}{}{If \(η\) and \(ε\) are both natural isomorphisms, show that \(F\) is an
+equivalence.}
+\exercise{5.10}{}{}{For \(Δ ⊣ ×\) on \(\mathbf{Set}\) (\xref{ex-V-4.9}{exercise 4.9}),
+describe the unit and the counit.}
+\exercise{5.11}{}{}{For \(⊔ ⊣ Δ\), describe the unit and the counit.}
+\exercise{5.12}{◆}{}{Show that adjunctions compose: if \(F ⊣ G\) with \(F\;{:}\;𝒜 → ℬ\), and
+\(F^{\prime} ⊣ G^{\prime}\) with \(F^{\prime}\;{:}\;ℬ → 𝒞\), then
+\(F^{\prime}F ⊣ GG^{\prime}\).}
+\exercise{5.13}{◆}{}{For the adjunction of \xref{ex-V-4.13}{exercise 4.13}, what do the unit,
+the counit and the equations of \xref{ex-V-5.4}{exercise 5.4} say?}
+\exercise{5.14}{}{}{Check the first triangle identity for free vector spaces.}
+\exercise{5.15}{★}{cf. Leinster, 2.2}{If \(G\) is full and faithful, prove that every \(ε_{B}\) is an
+isomorphism.}
+
+\hinthead
+
+\hint{5.4}{Apply \(f\) to the unit inequality, then use the counit at \(f(p)\).}
+\hint{5.6}{\(ε_{V}\) evaluates formal combinations; \(η_{S}\) sends \(s\) to a
+basis vector.}
+\hint{5.7}{Dualise the proof of the first formula.}
+\hint{5.12}{Compose the two hom-set bijections.}
+\hint{5.13}{The unit and the counit are inclusions; keep track of which side is
+ordered by \(⊇\).}
+\hint{5.15}{Show that \(g ↦ g ∘ ε_{B}\) is a bijection
+\(ℬ(B, B^{\prime}) → ℬ(F(G(B)), B^{\prime})\), then use it twice.}

@@ -1,0 +1,46 @@
+% Section VI.2
+\tikzset{VIcon/.style={circle,draw=gr!60,fill=bg,line width=.6pt,inner sep=0pt,minimum size=18pt}, VIroot/.style={circle,draw=ac,fill=ac!12,line width=.9pt,inner sep=0pt,minimum size=18pt}, VIleaf/.style={inner sep=2.5pt}, VIbr/.style={gr,line width=.6pt}, VIval/.style={font=\bfseries\small,text=ac,inner sep=1.5pt}}
+\newcommand{\figVItwoClimb}{\drawing{\begin{tikzpicture}[x=1.15cm,y=1.05cm]
+\node[VIroot] (r) at (0,0) {$\to$}; \node[VIcon] (a) at (-1.6,-1) {$\wedge$}; \node[VIcon] (i) at (1.6,-1) {$\to$};
+\node[VIleaf] (p) at (-2.4,-2) {$p_0$}; \node[VIleaf] (q) at (-.8,-2) {$p_1$}; \node[VIleaf] (s) at (.8,-2) {$p_0$}; \node[VIleaf] (b) at (2.4,-2) {$\bot$};
+\foreach \a/\b in {p/a,q/a,s/i,b/i,a/r,i/r} \draw[->,gr,line width=.7pt] (\a) -- (\b);
+\node[VIval,right=2pt] at (r.east) {1}; \node[VIval,left=2pt] at (a.west) {0}; \node[VIval,right=2pt] at (i.east) {0};
+\foreach \x/\v in {-2.4/1,-.8/0,.8/1,2.4/0} \node[VIval] at (\x,-2.42) {\v};
+\node[right,font=\small] at (3.5,-2.15) {chosen by $v$ ($\bot$ is always $0$)}; \node[right,font=\small] at (3.5,-1) {forced: $1 \wedge 0$ and $1 \to 0$}; \node[right,font=\small] at (3.5,0) {forced: $0 \to 0$};
+\end{tikzpicture}}{\lab{Truth climbs the tree.} The formula $(p_0 \wedge p_1) \to \neg p_0$ in the world where $p_0$ is true and $p_1$ is false. Values are chosen at the leaves only; each node then gets its value from the two nodes below it.}}
+
+\def\VIphi{(-.38,0) circle (.68)}\def\VIpsi{(.38,0) circle (.68)}
+\newcommand\VIframe[1]{\draw[gr,line width=.6pt] (-1.45,-1) rectangle (1.45,1); \draw[gr,line width=.6pt] \VIphi \VIpsi; \node[font=\small] at (-.72,0) {$\varphi$}; \node[font=\small] at (.72,0) {$\psi$}; \node at (0,-1.35) {$#1$};}
+\newcommand{\figVItwoRegions}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope} \clip \VIphi; \fill[ac!28] \VIpsi; \end{scope} \VIframe{\varphi \wedge \psi}
+\begin{scope}[shift={(3.4,0)}] \fill[ac!28] \VIphi \VIpsi; \VIframe{\varphi \vee \psi}\end{scope}
+\begin{scope}[shift={(6.8,0)}] \fill[ac!28] (-1.45,-1) rectangle (1.45,1); \fill[white] \VIphi; \fill[ac!28] \VIpsi; \VIframe{\varphi \to \psi}\end{scope}
+\begin{scope}[shift={(10.2,0)}] \fill[ac!28] (-1.45,-1) rectangle (1.45,1); \fill[white] \VIphi \VIpsi; \begin{scope} \clip \VIphi; \fill[ac!28] \VIpsi; \end{scope} \VIframe{\varphi \leftrightarrow \psi}\end{scope}
+\end{tikzpicture}}{\lab{Truth values as regions.} Each rectangle contains all valuations; in the left circle $\varphi$ is true, in the right one $\psi$. The compound formula is true exactly in the shaded part. For $\varphi \to \psi$ only one piece is missing: $\varphi$ true and $\psi$ false.}}
+
+\newcommand{\figVItwoConsequence}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gr,line width=.6pt] (-2.3,-1.45) rectangle (2.3,1.45); \draw[blob,fill=bg] (.05,0) ellipse (1.85 and 1.15); \draw[draw=ac,fill=ac!25,line width=.8pt] (-.55,-.05) ellipse (.85 and .65);
+\node at (-.55,-.05) {$\Gamma$}; \node at (1.1,.1) {$\varphi$}; \node at (0,-1.85) {$\Gamma \vDash \varphi$};
+\begin{scope}[shift={(6,0)}]
+\draw[gr,line width=.6pt] (-2.3,-1.45) rectangle (2.3,1.45); \draw[blob,fill=bg] (.6,0) ellipse (1.45 and 1.15); \draw[draw=ac,fill=ac!25,fill opacity=.75,line width=.8pt] (-.75,-.05) ellipse (1.05 and .65); \draw[blob,fill=none] (.6,0) ellipse (1.45 and 1.15);
+\node at (-.3,-.05) {$\Gamma$}; \node at (1.3,.1) {$\varphi$}; \node[hot,label={[font=\small,label distance=-1pt]below:$v$}] at (-1.35,.1) {}; \node at (0,-1.85) {$\Gamma \nvDash \varphi$};
+\end{scope}
+\end{tikzpicture}}{\lab{Consequence is inclusion.} Each rectangle contains all valuations. On the left, every valuation that makes $\Gamma$ true lies in the region where $\varphi$ is true. On the right, the valuation $v$ is a counterexample: it makes $\Gamma$ true and $\varphi$ false.}}
+
+\newcommand{\figVItwoRows}{\drawing{\begin{tikzpicture}[x=1cm,y=.62cm]
+\fill[ac!14] (-.5,-1.45) rectangle (3,-.55); \fill[ac!14] (-.5,-4.45) rectangle (3,-3.55);
+\node at (0,0) {$q_1$}; \node at (1,0) {$q_2$}; \node at (2.4,0) {$f$}; \draw[thinline] (-.5,-.45) -- (3,-.45) (1.7,.4) -- (1.7,-4.5);
+\foreach \y/\a/\b/\c in {1/0/0/1,2/0/1/0,3/1/0/0,4/1/1/1} {\node at (0,-\y) {$\a$}; \node at (1,-\y) {$\b$}; \node at (2.4,-\y) {$\c$};}
+\draw[go] (3.15,-1) -- (4.3,-1); \draw[go] (3.15,-4) -- (4.3,-4);
+\node[right] (k) at (4.35,-1) {$\neg q_1 \wedge \neg q_2$}; \node[right] (l) at (4.35,-4) {$q_1 \wedge q_2$};
+\node[VIroot] (v) at (7.5,-2.5) {$\vee$}; \draw[VIbr] (k.east) -- (v); \draw[VIbr] (l.east) -- (v); \draw[act] (v) -- (8.4,-2.5); \node[right] at (8.45,-2.5) {$(\neg q_1 \wedge \neg q_2) \vee (q_1 \wedge q_2)$};
+\end{tikzpicture}}{\lab{Reading a formula off a table.} Each row where $f$ is $1$ gives one conjunction, true in that row and in no other. Their disjunction is true in exactly these rows.}}
+
+\newcommand{\figVItwoPeirce}{\drawing{\begin{tikzpicture}[x=1.15cm,y=1.05cm]
+\node[VIroot] (r) at (0,0) {$\to$}; \node[VIcon] (a) at (-1.4,-1) {$\to$}; \node[VIleaf] (p) at (1.4,-1) {$p_0$};
+\node[VIcon] (b) at (-2.6,-2) {$\to$}; \node[VIleaf] (q) at (-.2,-2) {$p_0$}; \node[VIleaf] (s) at (-3.4,-3) {$p_0$}; \node[VIleaf] (t) at (-1.8,-3) {$p_1$};
+\foreach \a/\b in {r/a,r/p,a/b,a/q,b/s,b/t} \draw[VIbr] (\a) -- (\b);
+\node[VIval,right=2pt] at (r.east) {0 (assumed)}; \node[VIval,anchor=south east] at (-1.72,-.98) {1 and 0: impossible}; \node[VIval,right=1pt] at (p.east) {0}; \node[VIval,right=1pt] at (q.east) {0}; \node[VIval,left=1pt] at (s.west) {0}; \node[VIval,left=2pt] at (b.west) {1};
+\draw[act] (.25,-.42) -- (1.05,-.98); \draw[act] (-.25,-.42) -- (-.95,-.92);
+\draw[act] (-3.4,-2.68) -- (-3.02,-2.2); \draw[act] (-2.34,-1.6) -- (-1.84,-1.18);
+\end{tikzpicture}}{\lab{The shortcut on Peirce’s law.} Give the root the value $0$. Going down, the left side must be $1$ and $p_0$ must be $0$. But this value of $p_0$ makes the same left side $1 \to 0$, which is $0$.}}

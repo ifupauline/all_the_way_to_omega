@@ -1,0 +1,65 @@
+% Section VI.11
+\newcommand{\figVIelevenGap}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y in {1.5,.75,0} \draw[thinline] (-4,\y) -- (4,\y);
+\draw[ac,line width=2.6pt] (.09,1.5) -- (4,1.5); \draw[bl,line width=2.6pt] (-4,.75) -- (-.09,.75);
+\draw[ac,line width=2.6pt] (.09,0) -- (4,0); \draw[bl,line width=2.6pt] (-4,0) -- (-.09,0);
+\foreach \y in {1.5,.75,0} \draw[fill=white,line width=.7pt] (0,\y) circle (2.2pt);
+\node[left] at (-4.3,1.5) {$a$}; \node[left] at (-4.3,.75) {$\neg a$}; \node[left] at (-4.3,0) {$a\vee\neg a$};
+\draw[gr,line width=.5pt,dashed] (0,-.45) -- (0,-.1) (0,.1) -- (0,.65) (0,.85) -- (0,1.4); \node[below] at (0,-.42) {$0$};
+\end{tikzpicture}}{\lab{The gap between $a$ and $\neg a$.} The truth values are the open sets of $\mathbb R$, and $a=(0,\infty)$. The largest open set that misses $a$ is $\neg a=(-\infty,0)$. Together they leave out one point.}}
+
+\newcommand{\figVIelevenImplies}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\def\A{(-.75,0) circle (1.05)} \def\B{(.65,0) circle (1.05)}
+\fill[ac!17] (-3.4,-1.5) rectangle (3.4,1.5);
+\begin{scope}\clip \A; \begin{scope}[even odd rule]\clip \B (-4,-2) rectangle (4,2); \fill[white] (-4,-2) rectangle (4,2);\end{scope}\end{scope}
+\draw[gr!80,line width=.6pt] (-3.4,-1.5) rectangle (3.4,1.5); \draw[line width=.7pt] \A \B;
+\node at (-1.25,.1) {$a$}; \node at (1.2,.1) {$b$};
+\draw[bl,dashed,line width=1pt] (-.05,-.35) .. controls (.05,.45) and (.7,1.35) .. (1.6,1.2) .. controls (3,1) and (2.9,-1.1) .. (1.8,-1.2) .. controls (.9,-1.3) and (-.1,-1) .. (-.05,-.35);
+\node[bl] at (2.2,.3) {$c$}; \node[right] at (3.6,1.05) {shaded: $a\Rightarrow b$}; \node[right,bl,align=left] at (3.6,.05) {$c\wedge a\le b$, so $c$ lies\\in the shaded part};
+\end{tikzpicture}}{\lab{The largest partner of $a$.} In an algebra of subsets, $a\Rightarrow b$ is everything except the part of $a$ outside $b$. In an algebra of open sets it is the interior of this shaded part.}}
+
+\newcommand{\figVIelevenUpsets}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[pt,label=left:$k_0$] (a) at (0,.5) {}; \node[pt,label=left:$k_1$] (b) at (0,1.6) {}; \draw[act,shorten <=2pt,shorten >=2pt] (a) -- (b);
+\node[font=\small,gr] at (0,-.7) {$K$};
+\node (e) at (2.3,0) {$\varnothing$}; \node (u) at (2.3,1.05) {$\{k_1\}$}; \node (t) at (2.3,2.1) {$K$};
+\draw[thinline] (e) -- (u) -- (t); \node[font=\small,gr] at (2.3,-.7) {$\mathrm{Up}(K)$};
+\draw[go] (u.east) to[bend left=55] node[right,text=black] {$\neg$} (e.east); \draw[<->,ac,line width=.8pt] (e.west) to[bend left=50] node[left,text=black,pos=.7] {$\neg$} (t.west);
+\draw[thinline] (4.6,-.9) -- (4.6,2.3);
+\begin{scope}[shift={(5.9,0)}]
+\node[pt,label=below:$x$] at (0,1.1) {}; \node[pt,label=below:$y$] at (.9,1.1) {}; \node[font=\small,gr] at (.45,-.7) {$K$};
+\node (e) at (3.6,0) {$\varnothing$}; \node (l) at (2.7,1.05) {$\{x\}$}; \node (r) at (4.5,1.05) {$\{y\}$}; \node (t) at (3.6,2.1) {$K$};
+\draw[thinline] (e) -- (l) -- (t) -- (r) -- (e); \draw[<->,ac,line width=.8pt] (l) -- node[above,text=black] {$\neg$} (r);
+\node[font=\small,gr] at (3.6,-.7) {$\mathrm{Up}(K)$};
+\end{scope}
+\end{tikzpicture}}{\lab{Two posets and their truth values.} In the diagrams of $\mathrm{Up}(K)$ larger is higher, and red arrows show $\neg$. On the left $\neg\{k_1\}=\varnothing$, so $\neg\neg\{k_1\}=K$: one truth value is not its own double negation. On the right $\neg$ swaps $\{x\}$ and $\{y\}$ (and $\varnothing$ and $K$).}}
+
+\newcommand{\figVIelevenTruthSet}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ac!60,fill=ac!12,line width=.7pt] (-2.1,.65) .. controls (-3.6,1.3) and (-3.6,2.75) .. (-2.1,2.75) .. controls (-.6,2.75) and (-.7,1.3) .. (-2.1,.65);
+\draw[bl!60,fill=bl!10,line width=.7pt] (2.45,1.6) .. controls (1.5,1.8) and (1.6,2.8) .. (2.45,2.8) .. controls (3.3,2.8) and (3.4,1.8) .. (2.45,1.6);
+\node[pt] (o) at (0,0) {}; \node[hot] (a) at (-2.1,1.1) {}; \node[hot] (b) at (-2.8,2.15) {}; \node[hot] (c) at (-1.5,2.15) {}; \node[pt] (d) at (1.5,1.1) {}; \node[hot,fill=bl] (e) at (2.45,2.15) {}; \node[hot] (f) at (.55,2.15) {};
+\draw[ac!60,line width=.7pt] (f) circle (.42); \fill[ac!12] (f) circle (.41); \node[hot] (f) at (.55,2.15) {};
+\foreach \x/\y in {o/a,a/b,a/c,o/d,d/e,d/f} \draw[act,shorten <=2pt,shorten >=2pt] (\x) -- (\y);
+\node[left] at (-3.35,1.6) {$[\![p]\!]$}; \node[right] at (3.2,2.15) {$[\![\neg p]\!]$}; \node[below] at (0,-.05) {$k_0$};
+\node[right] at (1.65,1) {$l$}; \node[ac] at (.55,2.8) {also in $[\![p]\!]$};
+\end{tikzpicture}}{\lab{Truth sets grow upwards.} The atom $p$ is forced at the red nodes; $\neg p$ is forced at the blue one, which has no red node above it. The black nodes $k_0$ and $l$ lie in neither set, so they do not force $p\vee\neg p$.}}
+
+\newcommand{\figVIelevenRegular}{\drawing{\begin{tikzpicture}[x=1.7cm,y=1cm]
+\foreach \y in {1.6,.8,0} \draw[thinline] (-1.2,\y) -- (3.2,\y);
+\draw[ac,line width=2.6pt] (0,1.6) -- (2,1.6) (0,0) -- (2,0); \draw[bl,line width=2.6pt] (-1.2,.8) -- (0,.8) (2,.8) -- (3.2,.8);
+\foreach \x/\y in {0/1.6,1/1.6,2/1.6,0/.8,2/.8,0/0,2/0} \draw[fill=white,line width=.7pt] (\x,\y) circle (2.2pt);
+\node[left] at (-1.4,1.6) {$U$}; \node[left] at (-1.4,.8) {$\neg U$}; \node[left] at (-1.4,0) {$\neg\neg U$};
+\foreach \x in {0,1,2} \node[below] at (\x,-.12) {$\x$};
+\draw[go,dashed] (1,1.42) -- (1,.12);
+\end{tikzpicture}}{\lab{Double negation fills the crack.} In the open sets of $\mathbb R$, let $U=(0,1)\cup(1,2)$. The point $1$ is not in $U$, and not in the open set $\neg U$ either. So it comes back in $\neg\neg U=(0,2)$.}}
+
+\newcommand{\figVIelevenVee}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[pt,label=below:$k_0$] (a) at (0,.9) {}; \node[hot,label=above:{$k_1$}] (b) at (-.9,2.1) {}; \node[hot,fill=bl,label=above:{$k_2$}] (c) at (.9,2.1) {};
+\draw[act,shorten <=2pt,shorten >=2pt] (a) -- (b); \draw[act,shorten <=2pt,shorten >=2pt] (a) -- (c);
+\node at (-1.35,2.1) {$p$}; \node at (1.35,2.1) {$q$}; \node[font=\small,gr] at (0,-.7) {the poset $K$};
+\begin{scope}[shift={(5.4,0)}]
+\node (e) at (0,0) {$\varnothing$}; \node (l) at (-1.4,1) {$\{k_1\}$}; \node (r) at (1.4,1) {$\{k_2\}$}; \node (m) at (0,2) {$\{k_1,k_2\}$}; \node (t) at (0,3) {$K$};
+\draw[thinline] (e) -- (l) -- (m) -- (r) -- (e); \draw[thinline] (m) -- (t);
+\draw[<->,ac,line width=.8pt] (l) -- node[above,text=black] {$\neg$} (r); \draw[act,dashed] (m.east) to[bend right=55] node[right,text=black] {$\neg\neg$} (t.east);
+\node[font=\small,gr] at (0,-.7) {its five truth values, $\mathrm{Up}(K)$};
+\end{scope}
+\end{tikzpicture}}{\lab{The algebra of the ``V''.} The value of $p$ is $\{k_1\}$, and its negation is $\{k_2\}$. Their join $\{k_1,k_2\}$ is not the top: the root $k_0$ is missing. It is the only value that is moved by $\neg\neg$.}}

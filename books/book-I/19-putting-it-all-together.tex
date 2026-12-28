@@ -1,0 +1,351 @@
+\gdef\seclabel{Optional}\sectionpage{19}{Putting it all together}{after Houston, chapters 32--35\par\lab{You need} \xref{sec-I-4}{Sections 4} (solving problems) and 5--18: every tool of
+this Book\par\lab{What you miss:} training on proofs that mix all methods.}
+
+\head{The question}
+
+Here is a statement to prove, and nobody tells us which method to use.
+Where do we start?
+
+\head{The idea}
+
+The earlier sections each taught one tool. The real skill is choosing
+among them, and the table below gives a starting point, not a rule: many
+statements yield to several methods, and comparing two proofs of the
+same fact is itself instructive.
+
+The working cycle is the one from \xref{sec-I-4}{section 4}: explore
+with examples, conjecture, prove, then look back by generalising and
+specialising.
+
+\figInineteenCycle
+
+\head{Choosing a method}
+
+Choosing a proof method from the shape of the statement:
+
+\nopagebreak
+
+\subhead{Equalities and inclusions}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.752\hsize\raggedright\arraybackslash}X>{\hsize=1.248\hsize\raggedright\arraybackslash}Xl@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} To prove that\(\ldots\)} & \leavevmode{\sffamily\bfseries\color{ac} First method to try} & \leavevmode{\sffamily\bfseries\color{ac} Section} \\\midrule
+\(A ⊆ B\), or \(A = B\) for sets & Element chase; double inclusion & 1 \\
+Two numbers are equal & Simplify one side into the other; or \(x − y = 0\); or \(x ≤ y\) and
+\(y ≤ x\) & 10 \\
+Two functions are equal & Same domain and codomain, and \(f(x) = g(x)\) for every \(x\) & 2 \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\subhead{Implications, existence and counterexamples}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=1.129\hsize\raggedright\arraybackslash}X>{\hsize=0.871\hsize\raggedright\arraybackslash}Xl@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} To prove that\(\ldots\)} & \leavevmode{\sffamily\bfseries\color{ac} First method to try} & \leavevmode{\sffamily\bfseries\color{ac} Section} \\\midrule
+\(P ⇒ Q\) & Direct proof & 10 \\
+\(P ⇒ Q\), where \(¬Q\) is easier to use than \(P\) & Contrapositive & 12 \\
+\(P ⇔ Q\) & Two implications, one per direction & 6 \\
+Something does not exist, is irrational, or there are infinitely many & Contradiction & 12 \\
+Something exists & Construct it; failing that, contradiction & 7 \\
+Something is unique & Assume two, show they are equal & 7 \\
+A universal claim you suspect is false & Counterexample & 8 \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\subhead{Integers}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.968\hsize\raggedright\arraybackslash}X>{\hsize=1.032\hsize\raggedright\arraybackslash}Xl@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} To prove that\(\ldots\)} & \leavevmode{\sffamily\bfseries\color{ac} First method to try} & \leavevmode{\sffamily\bfseries\color{ac} Section} \\\midrule
+A claim for all integers, with parity or remainders & Cases & 11 \\
+A claim for all \(n ≥ n_{0}\) & Induction, starting at \(n_{0}\) & 13 \\
+A claim for all \(n ∈ ℤ\) & Prove it for \(n ≥ 0\), then deduce the case \(n < 0\) from \({−}n > 0\) & 14 \\
+\(a\) divides \(b\) & Write \(b = ak\) and find \(k\) & 14 \\
+A claim about \(\operatorname{gcd}(a, b)\) or about \(ax + by\) & Euclidean algorithm; Bézout & 15 \\
+A congruence, or a remainder of a large number & Reduce modulo \(n\) at every step & 16 \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\subhead{Functions, sizes and relations}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.922\hsize\raggedright\arraybackslash}X>{\hsize=1.078\hsize\raggedright\arraybackslash}Xl@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} To prove that\(\ldots\)} & \leavevmode{\sffamily\bfseries\color{ac} First method to try} & \leavevmode{\sffamily\bfseries\color{ac} Section} \\\midrule
+\(f\) is injective / surjective / bijective & Assume \(f(a) = f(a^{\prime})\); solve \(f(x) = y\); both & 17 \\
+Two sets have the same size; a set is infinite & A bijection; a bijection with a proper subset, or contradiction & 17 \\
+A relation is an equivalence relation & Check reflexive, symmetric, transitive & 18 \\
+A rule on classes is well defined & Equivalent representatives give the same output & 18 \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\head{When you have no idea}
+
+\emph{Getting started} when you have no idea:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  play with examples, even ones that seem pointless;
+\item
+  take small bites (prove \(A ⇒ B\) before \(B ⇒ A\), one inclusion
+  before the other);
+\item
+  change the problem, for instance by proving the case of the natural
+  numbers before the integers.
+\end{itemize}
+
+\subhead{Going further:}
+
+\begin{itemize}
+\tightlist
+\item
+  reverse routine questions to build your own examples;
+\item
+  ask ``what happens if\(\ldots\)'' a hypothesis is dropped, or if a
+  property is tested on \(A × B\);
+\item
+  and after each topic, place it in the web of ideas you already know.
+\end{itemize}
+
+\head{Generalising and specialising}
+
+\nexttarget{it-\bookid-19.1}\statement{Definition 19.1}{Generalisation and specialisation}{}{A statement \(Q\) is a \emph{generalisation} of a statement \(P\) when
+\(P\) can be deduced from \(Q\) and \(Q\) has weaker hypotheses, so that
+it applies to more objects. \(P\) is then a \emph{specialisation} of
+\(Q\). In plain words: a generalisation says more with less, and a
+specialisation is a special case.}
+
+\figInineteenWider
+
+Generalising weakens the hypotheses. Sometimes the statement survives
+(``even naturals'' to ``even integers''); sometimes it dies (drop
+``even''), and sometimes it survives only with a changed conclusion, as
+Pythagoras' theorem becomes the cosine rule
+\(c^2 = a^2 + b^2 - 2ab\cos C\).
+
+\figInineteenTriangles
+
+Even false generalisations can be fruitful: asking about
+\(x^{n} + y^{n} = z^{n}\) instead of \(x^{2} + y^{2} = z^{2}\) led to
+Fermat's last theorem.
+
+Specialising strengthens the hypotheses, which can rescue a false
+statement: ``if \(a < b\) then \(a^{2} < b^{2}\)'' becomes true for
+\(a\), \(b > 0\). ``Without loss of generality'' marks a step that looks
+like a specialisation but is not, because the other cases follow by
+relabelling.
+
+\head{Example: from 3 to every prime}
+
+\xref{ex-I-11.4}{Exercise 11.4} showed that 3 divides \(n^{3} − n\) for
+every integer \(n\).
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Try a neighbouring case:} does 2 divide \(n^{2} − n\)? Yes:
+  \(n^{2} − n = (n − 1)n\) is a product of two consecutive integers, the
+  \(n^{2} + n\) result of \xref{sec-I-11}{section 11} in disguise.
+\item
+  \emph{Generalise:} does a prime \(p\) always divide \(n^{p} − n\)?
+  Yes: this is Fermat's little theorem in its strong form, valid even
+  when \(p\) divides \(n\) (\xref{sec-I-16}{section 16}). The cases
+  \(p = 2\), 3 and 5 (\xref{it-I-19.2}{Proposition 19.2}) are
+  specialisations of it.
+\item
+  \emph{Test the hypothesis:} can we drop ``prime''? No:
+  \(2^{4} − 2 = 14\) is not divisible by 4.
+\end{itemize}
+
+A proof by cases for \(p = 3\) has become an instance of a general
+theorem, which follows in a few lines from Lagrange's theorem
+(\xref{sec-II-12}{Book II, section 12}).
+
+\head{A complete example: choosing, proving, looking back}
+
+\nexttarget{it-\bookid-19.2}\statement{Proposition 19.2}{}{}{For every integer \(n\), 5 divides \(n^{5} − n\).}
+
+This is the case \(p = 5\) of Fermat's little theorem in its strong form
+(\xref{sec-I-16}{section 16}). We prove it directly below, as a lesson
+in choosing methods.
+
+\head{Proof, step by step: choosing a method (Proposition 19.2)}
+
+\begin{steps}
+\step{Read the shape.}{The table gives three hints at once: divisibility means writing
+\(n^{5} − n = 5k\); a claim for all \(n ∈ ℤ\) can be proved for
+\(n ≥ 0\) first; and a claim for all \(n ≥ 0\) suggests induction or
+cases.}{The claim is ``for every integer \(n\), 5 divides something''.}
+\step{Choose.}{Both methods are valid; pick the one with less work, and keep the other
+as a check.}{Cases modulo 5 work (\xref{ex-I-11.15}{exercise 11.15}), but need five
+computations. Induction on \(n ≥ 0\) needs one.}
+\step{Base case, \(n = 0\).}{Every integer divides 0.}{\(0^{5} − 0 = 0 = 5 · 0\).}
+\step{Inductive step.}{To use the inductive hypothesis, make \(k^{5} − k\) appear; the rest has
+coefficients 5, 10, 10, 5, all multiples of 5.}{Assume 5 divides \(k^{5} − k\) for some \(k ≥ 0\). Expanding
+\((k + 1)^{5} = k^{5} + 5k^{4} + 10k^{3} + 10k^{2} + 5k + 1\) gives
+
+\display{(k + 1)^5 - (k + 1) = (k^5 - k) + 5(k^4 + 2k^3 + 2k^2 + k).}}
+\step{Conclude for \(n ≥ 0\).}{The step works for every \(k ≥ 0\), and the base case starts the chain.}{Both terms are multiples of 5, so their sum is
+(\xref{ex-I-14.4}{exercise 14.4}). By induction, 5 divides \(n^{5} − n\)
+for every \(n ≥ 0\).}
+\step{Negative \(n\).}{This is the \(ℕ\)-to-\(ℤ\) trick of the table; it works because odd
+powers change sign with \(n\).}{If \(n < 0\), put \(m = {−}n > 0\). Then
+\(n^{5} − n = {−}m^{5} + m = {−}(m^{5} − m)\), which is 5 times an
+integer by step 5. ∎}
+\step{Look back.}{The step breaks exactly where primality matters, and indeed
+\(2^{4} − 2 = 14\) is not divisible by 4.}{The same claim holds for 2 \((n^{2} − n)\) and 3
+(\xref{ex-I-11.4}{exercise 11.4}). Try the induction for 4: the extra
+terms are \(4k^{3} + 6k^{2} + 4k\), and 6 is not a multiple of 4.}
+\end{steps}
+
+\head{Signs of real understanding}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{A definition:} you can state it precisely and in your own words,
+  give trivial, typical and extreme examples and non-examples, recognise
+  it in unfamiliar settings, and say why it is made this way.
+\item
+  \emph{A theorem:} you can state it with all its hypotheses, apply it
+  to new situations, give a counterexample when a hypothesis is dropped,
+  state its converse and inverse, and sum it up in one sentence.
+\item
+  \emph{A proof:} you know its structure, its methods and where each
+  hypothesis is used; you can fill every gap; each step looks simple
+  rather than miraculous, and you can reuse its ideas.
+\item
+  \emph{A whole topic:} you can explain it without notes, name its key
+  definition and theorem, give one example that shows most of its
+  features, and connect it to other topics.
+\end{itemize}
+
+Houston sums up his advice in two lines: write mathematics correctly,
+and create your own examples. Writing exposes what you do not
+understand; creating examples builds what you do. Behind both lies an
+attitude: insist on understanding rather than on finishing the exercise,
+look beyond what you are given, and then simply get on with it.
+
+\begin{mistakes}
+\mistake{\emph{Choosing a method by keyword.} ``There is no largest natural
+number'' invites contradiction, but the direct argument is shorter: for
+every \(n\), the number \(n + 1\) is larger.}{List two or three methods that fit the shape, and pick the one with the
+least work.}
+\mistake{\emph{Generalising without testing.} Dropping a hypothesis and assuming
+the conclusion survives: ``\(a^{n-1} ≡ 1\) (mod \(n\)) whenever \(n\)
+does not divide \(a\)'' fails for \(n = 4\), \(a = 3\).}{Test a generalisation at once on the smallest case where the dropped
+hypothesis fails.}
+\mistake{\emph{A misused ``without loss of generality''.} In a statement such as
+``\(x\) divides \(y\)'', the two letters play different roles, so you
+cannot assume \(x ≤ y\).}{Use the phrase only when swapping the names turns one case into the
+other, and say which swap you mean.}
+\mistake{\emph{Forgetting part of the domain.} Proving a claim about \(ℤ\) only
+for \(n ≥ 1\), and forgetting \(n = 0\) or the negative integers.}{After the main case, check \(n = 0\) and use the \({−}n\) trick, as in
+\xref{it-I-19.2}{Proposition 19.2}.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Book II is one long act of generalisation. Clock arithmetic
+(\xref{sec-I-16}{section 16}), the symmetries of a square
+(\xref{ex-I-19.10}{exercise 19.10}) and permutations all share one
+structure, the group (\xref{sec-II-2}{Book II, section 2}), and every
+theorem proved for groups applies to all of them at once.
+
+Lagrange's theorem (\xref{sec-II-12}{Book II, section 12}) is the
+generalisation behind Fermat's little theorem, and the integers of Part
+V return in Book II as the first example of a ring
+(\xref{sec-II-16}{Book II, section 16}) and through the ideals of \(ℤ\)
+(\xref{sec-II-17}{Book II, section 17}). The tools of this Book are what
+you will use to prove those theorems.
+
+\takeaway{Choose the method from the shape of the statement, then look back by
+generalising and specialising. Above all, write mathematics correctly
+and create your own examples.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-19.5}{19.5},
+\xref{ex-\bookid-19.7}{19.7}, \xref{ex-\bookid-19.9}{19.9},
+\xref{ex-\bookid-19.10}{19.10}, \xref{ex-\bookid-19.12}{19.12}.
+
+Choose your method for each one.
+
+\exercise{19.1}{}{}{Prove that \(n^{2} − 2\) is never divisible by 4, for any integer \(n\).}
+\exercise{19.2}{}{}{Prove that there is no rational number \(x\) with \(x^{3} = 2\).}
+\exercise{19.3}{}{}{Prove that \(n(n + 1)(2n + 1)\) is divisible by 6 for every \(n ∈ ℕ\).}
+\exercise{19.4}{◆}{}{Prove that \(f\;{:}\;ℤ → ℤ\), \(f(n) = n + ({−}1)^{n}\), is a bijection.}
+\exercise{19.5}{}{}{Disprove: ``if \(A × B = A × C\), then \(B = C\)''. Then add a
+hypothesis that makes it true, and prove the corrected statement.}
+\exercise{19.6}{}{}{On \(ℤ\), let \(a\) \textasciitilde{} \(b\) when \(5 \mid (a + 4b)\). Is
+\textasciitilde{} an equivalence relation?}
+\exercise{19.7}{◆}{cf. Houston, ch. 32}{A friend claims that \(F_{1} + F_{2} + \cdots + F_{n} = F_{n+2}\) for
+the Fibonacci numbers
+\((F_{1} = F_{2} = 1, F_{n+1} = F_{n} + F_{n-1})\). Test the claim,
+repair it if needed, and prove your version for all \(n ≥ 1\).}
+\exercise{19.8}{}{}{Fermat's little theorem requires \(p\) to be prime. Test \(a^{n-1} ≡ 1\)
+(mod \(n\)) for \(n = 6\) and \(a = 5\).}
+\exercise{19.9}{}{}{Prove that the composition of two bijections is a bijection, with
+\((g ∘ f)^{-1} = f^{-1} ∘ g^{-1}\).}
+\exercise{19.10}{}{}{Place a square with corners \((1, 1)\), \(({−}1, 1)\), \(({−}1, {−}1)\),
+\((1, {−}1)\). Let \(r(x, y) = ({−}y, x)\), the rotation by 90°, and
+\(s(x, y) = ({−}x, y)\), the reflection in the vertical axis.
+
+(a) List the 8 symmetries using \(r\) and \(s\).
+
+(b) Compute \(r ∘ s\) and \(s ∘ r\).
+
+(c) What does this show?}
+\exercise{19.11}{◆}{}{\xref{ex-I-11.5}{Exercise 11.5} says that 8 divides \(n^{2} − 1\) for
+every odd \(n\).
+
+(a) Strengthen the conclusion carelessly: does 16 divide \(n^{2} − 1\)
+for every odd \(n\)?
+
+(b) Specialise: prove that 24 divides \(n^{2} − 1\) for every \(n\) that
+is divisible by neither 2 nor 3.}
+\exercise{19.12}{◆}{}{Generalise \xref{ex-I-19.6}{exercise 19.6}. Fix integers \(n ≥ 2\) and
+\(k\), and on \(ℤ\) let \(a\) \textasciitilde{} \(b\) when
+\(n \mid (a + kb)\). For which \(k\) is \textasciitilde{} an equivalence
+relation?}
+\exercise{19.13}{◆}{cf. Houston, ch. 33}{With 3-cent and 5-cent stamps, which amounts of postage (in whole cents,
+at least 1) cannot be made? Prove that every amount of 8 cents or more
+can be made. Then show that with 4-cent and 6-cent stamps, infinitely
+many amounts cannot be made.}
+\exercise{19.14}{★}{cf. Houston, ch. 33}{Prove that for \(n ∈ ℕ\), if \(\sqrt{n}\) is rational, then \(n\) is a
+perfect square. Deduce exactly which \(\sqrt{n}\) are irrational.}
+\exercise{19.15}{★}{}{Prove that 30 divides \(n^{5} − n\) for every integer \(n\).}
+
+\hinthead
+
+\hint{19.4}{Compute \(f(f(n))\), separating \(n\) even and \(n\) odd.}
+\hint{19.7}{Compute both sides for \(n = 1\) to 5 and compare them; then prove your
+corrected formula by induction.}
+\hint{19.11}{(a) Try small odd \(n\). (b) Prove separately that 8 and 3 divide
+\(n^{2} − 1\), then combine the two with
+\xref{ex-I-15.8}{exercise 15.8}.}
+\hint{19.12}{Test reflexivity on a single element, \(a = 1\). What does it force on
+\(k\)?}
+\hint{19.13}{List the amounts from 1 to 12 and mark which can be made. Three
+consecutive amounts that work are enough for strong induction. For 4 and
+6, look at parity.}
+\hint{19.14}{Copy the proof that \(\sqrt{2}\) is irrational, with \(\sqrt{n} = p/q\)
+in lowest terms, but replace ``2 divides'' by ``a prime divisor \(r\) of
+\(q\) divides''.}
+\hint{19.15}{Factor \(n^{5} − n\), show that 2, 3 and 5 each divide it, then combine
+them with \xref{ex-I-15.8}{exercise 15.8}.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  \xref{it-I-19.2}{Proposition 19.2}: 5 divides \(n^{5} − n\) for every
+  integer \(n\).
+\item
+  There is no rational number \(x\) with \(x^{3} = 2\)
+  (\xref{ex-I-19.2}{exercise 19.2}).
+\item
+  The composition of two bijections is a bijection, with
+  \((g ∘ f)^{-1} = f^{-1} ∘ g^{-1}\) (\xref{ex-I-19.9}{exercise 19.9}).
+\item
+  \(F_{1} + F_{2} + \cdots + F_{n} = F_{n+2} − 1\) for all \(n ≥ 1\)
+  (\xref{ex-I-19.7}{exercise 19.7}).
+\item
+  If \(n ∈ ℕ\) and \(\sqrt{n}\) is rational, then \(n\) is a perfect
+  square (\xref{ex-I-19.14}{exercise 19.14}).
+\end{enumerate}}

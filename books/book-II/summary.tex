@@ -1,0 +1,47 @@
+\specialpage{summary}{Summary sheet}
+
+\subhead{Groups (Parts I--III)}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.879\hsize\raggedright\arraybackslash}X>{\hsize=1.165\hsize\raggedright\arraybackslash}X>{\hsize=0.956\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Section} & \leavevmode{\sffamily\bfseries\color{ac} Key statement} & \leavevmode{\sffamily\bfseries\color{ac} Typical move} \\\midrule
+1 -- Operations & An operation is defined, unique and closed & Test the laws on small cases \\
+2 -- Groups & Associative, identity, inverses & Check closure and the three axioms \\
+3 -- Properties of groups & Cancellation; \((ab)^{-1} = b^{-1}a^{-1}\) & Multiply both sides by an inverse \\
+4 -- Subgroups & Non-empty and \(ab^{-1} ∈ H\) & Use the one-step test \\
+5 -- Functions & Bijective \(⇔\) invertible & Solve \(f(x) = y\) \\
+6 -- Groups of permutations & Bijections of \(A\) form a group \(S_{A}\) & Compose right to left \\
+7 -- Permutations of a finite set & Disjoint cycles; parity is well defined & Follow each element around \\
+8 -- Isomorphism & Bijection with \(f(ab) = f(a)f(b)\) & Compare invariants (orders, abelian) \\
+9 -- Order of elements & If \(\operatorname{ord}(a)\) is finite:
+\(a^{k} = e ⇔ \operatorname{ord}(a)\) divides \(k\) & Reduce exponents modulo the order \\
+10 -- Cyclic groups & Subgroups of cyclic groups are cyclic & \(\operatorname{ord}(a^{k}) = n/\operatorname{gcd}(n, k)\) \\
+11 -- Equivalence relations & Relations \(↔\) partitions & Describe the classes \\
+12 -- Cosets & Lagrange: if \(G\) is finite, the order of \(H\) divides that of \(G\) & Count cosets \\
+13 -- Homomorphisms & Kernels are normal subgroups & Compute the kernel \\
+14 -- Quotient groups & \(G/N\) is a group when \(N\) is normal & Compute with representatives \\
+15 -- FHT for groups & \(G/\operatorname{ker}f ≅\) image & Find a surjection with the right kernel \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\newpage
+
+\subhead{Rings (Part IV)}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.782\hsize\raggedright\arraybackslash}X>{\hsize=1.385\hsize\raggedright\arraybackslash}X>{\hsize=0.833\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Section} & \leavevmode{\sffamily\bfseries\color{ac} Key statement} & \leavevmode{\sffamily\bfseries\color{ac} Typical move} \\\midrule
+16 -- Rings & Signs are forced by distributivity & Look for divisors of zero \\
+17 -- Ideals & Ideals are the kernels of ring homomorphisms & Check absorption \\
+18 -- Quotient rings & A commutative with unity: \(J\) prime \(⇔ A/J\) domain; \(J\) maximal
+\(⇔ A/J\) field & Identify \(A/J\) with the FHT \\
+19 -- Integral domains & Characteristic 0 or prime; finite \(⇒\) field & Use \(n · a = (n · 1)a\) \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\textbf{The common thread.} One pattern runs through the whole book: a
+structure, its substructures, the maps that preserve it, their kernels,
+the quotients, and the fundamental homomorphism theorem that ties them
+together. It appears for groups (Parts I--III) and again for rings (Part
+IV), down to the correspondence theorems
+(\xref{it-II-15.6}{Theorems 15.6} and \xref{it-II-18.6}{18.6}): the
+subgroups (or ideals) of a quotient correspond to those that contain the
+kernel. Seeing the same pattern in different settings, and studying the
+maps between settings, is exactly the point of view of category theory
+(Book V).

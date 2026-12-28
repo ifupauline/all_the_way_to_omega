@@ -1,0 +1,33 @@
+% Section II.13
+\newcommand{\figIIthirteenParity}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob,fill=ac!10,rounded corners=6pt] (-2.1,-.4) rectangle (2.1,.4); \draw[blob,rounded corners=6pt] (2.8,-.4) rectangle (7,.4);
+\foreach \x/\l in {-1.75/\cdots,-1.05/{-2},-.35/0,.35/2,1.05/4,1.75/\cdots,3.15/\cdots,3.85/{-1},4.55/1,5.25/3,5.95/5,6.65/\cdots} \node at (\x,0) {$\l$};
+\node[hot] (a) at (0,-2) {}; \node[pt] (b) at (4.9,-2) {}; \node[anchor=base,font=\small] at (0,-2.5) {even}; \node[anchor=base,font=\small] at (4.9,-2.5) {odd};
+\foreach \x in {-1.05,-.35,.35,1.05} \draw[go,shorten >=3pt] (\x,-.5) -- (a); \foreach \x in {3.85,4.55,5.25,5.95} \draw[act,shorten >=3pt] (\x,-.5) -- (b);
+\node at (-2.55,0) {$\mathbb Z$};
+\end{tikzpicture}}{\lab{A homomorphism forgets.} The parity map sends infinitely many integers to each of two points. The even numbers become invisible: they all go to the identity. They are the kernel.}}
+
+\newcommand{\figIIthirteenConjugate}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,5.6} {\draw[blob] (\s,0) ellipse (2.2 and 1.35); \draw[gr,fill=ac!12,line width=.6pt] (\s-.55,-.1) ellipse (1.2 and .8); \node at (\s+1.65,1.3) {$G$}; \node[pt,label=left:$a$] at (\s-1,-.1) {};}
+\node at (-.6,.45) {$N$}; \node at (5,.45) {$B$};
+\node[pt] at (0,-.35) {}; \draw[go,shorten >=2.5pt] (-1,-.1) to[bend right=30] (0,-.35); \node[font=\small] at (1.35,-.35) {$xax^{-1}$}; \draw[thinline] (.1,-.35) -- (.85,-.35);
+\node[pt] at (6.75,-.35) {}; \draw[act,shorten >=2.5pt] (4.6,-.1) to[bend right=30] (6.75,-.35); \node[font=\small] at (6.95,0) {$xax^{-1}$};
+\node[font=\small] at (0,-1.7) {normal: for every $x$}; \node[font=\small] at (5.6,-1.7) {not normal: for some $x$};
+\end{tikzpicture}}{\lab{Conjugating cannot leave.} A normal subgroup $N$ keeps all the conjugates of its elements. A subgroup $B$ is not normal when one conjugate escapes.}}
+
+\newcommand{\figIIthirteenKernel}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.75 and 1.45); \draw[gr,fill=ac!12,line width=.6pt] (-.1,.45) ellipse (.95 and .6);
+\draw[blob] (6,0) ellipse (1.75 and 1.45); \draw[gr,densely dashed,fill=white,line width=.6pt] (5.85,0) ellipse (1.2 and 1.05);
+\node at (0,1.8) {$G$}; \node at (6,1.8) {$H$}; \node[left,font=\small] at (-1.75,.65) {$\ker f$}; \draw[thinline] (-1.75,.65) -- (-1,.6); \node[right,font=\small] at (7.75,-.6) {$\operatorname{ran} f$}; \draw[thinline] (7.75,-.6) -- (6.95,-.35);
+\node[hot,label={[label distance=-1pt]left:$e$}] (e) at (0,.75) {}; \node[pt] (k) at (-.55,.42) {}; \node[pt] (l) at (0,.08) {}; \node[pt] (p) at (-.1,-.55) {}; \node[pt] (q) at (.3,-.9) {};
+\node[hot,label={right:$e$}] (E) at (5.8,.5) {}; \node[pt] (P) at (5.7,-.5) {};
+\draw[go,shorten >=2pt] (e) -- (E); \draw[go,shorten >=2pt] (k) -- (E); \draw[go,shorten >=2pt] (l) -- (E); \draw[act,shorten >=2pt] (p) -- (P); \draw[act,shorten >=2pt] (q) -- (P);
+\end{tikzpicture}}{\lab{Two subgroups of one map.} The kernel lies in $G$: it is everything that goes to $e$. The range lies in $H$: it is everything that is reached.}}
+
+\newcommand{\figIIthirteenSquare}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob,fill=ac!10,rounded corners=5pt] (-.6,-1) rectangle (4,.62); \draw[blob,rounded corners=5pt] (4.7,-1) rectangle (9.3,.62);
+\IIsq{0}{0}{E}{e}\IIsq{1.12}{0}{RR}{r^2}\IIsq{2.27}{0}{RS}{rs}\IIsq{3.4}{0}{RRRS}{r^3s}\IIsq{5.3}{0}{R}{r}\IIsq{6.42}{0}{RRR}{r^3}\IIsq{7.55}{0}{S}{s}\IIsq{8.7}{0}{RRS}{r^2s}
+\node[hot] (a) at (1.7,-2) {}; \node[pt] (b) at (7,-2) {}; \draw[go,shorten >=2pt] (1.7,-1.1) -- (a); \draw[act,shorten >=2pt] (7,-1.1) -- (b);
+\node[anchor=base,font=\small] at (1.7,-2.5) {keep each diagonal}; \node[anchor=base,font=\small] at (7,-2.5) {swap the diagonals};
+\node at (-1,-.2) {$D_4$}; \node at (-1,-2) {$S_2$}; \draw[->,ac,line width=.8pt] (-1,-.55) -- node[left,text=black] {$f$} (-1,-1.65);
+\end{tikzpicture}}{\lab{Eight symmetries, two effects.} The map $f$ keeps only what happens to the two diagonals. The box on the left is its kernel.}}

@@ -1,0 +1,111 @@
+\answerhead{sec-\bookid-29}{29}{Internal logic, geometric logic and classifying toposes}
+
+\answer{29.1}{}{\(x ≈ y ∧ ∃z\,R(x, z)\) and \(R(x) ∨ ⊥\) are positive-existential.
+\({∼}R(x)\), \(∀y\,R(x, y)\) and \(∃z\,(R(x, z) ⊃ R(z, x))\) are not:
+they contain \(∼\), \(∀\) or \(⊃\).}
+\answer{29.2}{}{\(x < x ⇒ ⊥\); \(x < y ∧ y < z ⇒ x < z\); \(⊤ ⇒ x < y ∨ x ≈ y ∨ y < x\).}
+\answer{29.3}{}{In the first, \(⊤\) and \(x ≈ 0 ∨ ∃y\,(x · y ≈ 1)\) are
+positive-existential. The second has \(∼\) in its antecedent, which a
+positive-existential formula may not contain. Classically, \({∼}A ⊃ B\)
+is equivalent to \(A ∨ B\), so \(∀x\,({∼}(x ≈ 0) ⊃ ∃y\,(x · y ≈ 1))\)
+and \(∀x\,(x ≈ 0 ∨ ∃y\,(x · y ≈ 1))\) are equivalent.}
+\answer{29.4}{}{\(𝔄({∼}φ) = ¬𝔄(φ)\), the largest subobject whose intersection with
+\(𝔄(φ)\) is 0. So \(∀v ∼ φ\) is true iff \(¬𝔄(φ)\) is all of \(𝔄(v)\),
+iff \(𝔄(φ) ∩ 𝔄(v) = 𝔄(φ)\) is 0, iff \(𝔄(φ) ⊆ 𝔄(⊥)\). ∎}
+\answer{29.5}{}{Each axiom of \(T\) is geometric and holds in \(𝔄\), so it holds in
+\(f^{*}𝔄\) by \xref{it-VII-29.4}{Theorem 29.4} (B). ∎}
+\answer{29.6}{}{If the union of the images is \(B\) and \(u ∘ g_{k} = v ∘ g_{k}\) for
+all \(k\), then \(u\) and \(v\) agree on every image, hence on \(B\).
+Conversely, if some \(b\) is in no image, let \(u\),
+\(v\;{:}\;B → \{0, 1\}\) agree except at \(b\); then
+\(u ∘ g_{k} = v ∘ g_{k}\) for all \(k\) but \(u ≠ v\). For a
+\(\mathbf{Set}\)-model \(𝔄\), $\mathrm{cov}(C)$ says that every element
+of \(𝔄(a)\) is \(𝔄(f_{k})(x)\) for some \(k\) and some \(x ∈ 𝔄(a_{k})\):
+the family \(\{𝔄(f_{k})\}\) is jointly surjective. ∎}
+\answer{29.7}{}{The sequent \(⊤ ⇒ x · y ≈ y · x\) is geometric. The points \(\hat{y}\)
+of \(\operatorname{Sh}(Y)\) are sufficient
+(\xref{sec-VII-28}{section 28}), and \((\hat{y})^{*}(G)\) is the group
+\(G_{y}\). By \xref{it-VII-29.5}{Corollary 29.5}, \(G\) satisfies the
+sequent iff every \(G_{y}\) does, that is iff every stalk is abelian. ∎}
+\answer{29.8}{}{\emph{Directly.} Writing \(x^{-1}\) for the inverse and using
+associativity,
+\(y · x = (y · x) · (y · y^{-1}) = y · (x · y) · y^{-1} = y · e · y^{-1} = e\)
+on the subobject where \(x · y ≈ e\). Each step is an equation between
+composites of the group operations restricted to that subobject, so it
+holds in any topos.
+
+\emph{Via \xref{it-VII-29.7}{Theorem 29.7}.} The group axioms and the
+sequent are geometric, and the sequent holds in every group in
+\(\mathbf{Set}\), hence in every model in a Boolean topos, as it is
+derivable classically (by the computation above, or by the classical
+completeness theorem). \xref{it-VII-29.7}{Theorem 29.7} then gives it in
+every Grothendieck topos. ∎}
+\answer{29.9}{Write the union as a colimit followed by an image; \(f^{*}\) preserves
+both ingredients.}{The union of \(m\;{:}\;a ↣ d\) and \(n\;{:}\;b ↣ d\) is the image of
+\([m, n]\;{:}\;a + b → d\). As a left adjoint \(f^{*}\) preserves
+coproducts and epics, and as a left exact functor it preserves monics,
+so it sends the image factorisation of \([m, n]\) to an epic followed by
+a monic, which is the image factorisation of \([f^{*}(m), f^{*}(n)]\)
+(\xref{sec-VII-7}{section 7}). So
+\(f^{*}(m ∪ n) = f^{*}(m) ∪ f^{*}(n)\). ∎}
+\answer{29.10}{}{If \(g = m ∘ e\) with \(e\) epic and \(m\) monic, then
+\(f^{*}(g) = f^{*}(m) ∘ f^{*}(e)\), with \(f^{*}(e)\) epic (left
+adjoint) and \(f^{*}(m)\) monic (left exact), so this is the image
+factorisation of \(f^{*}(g)\). The interpretation of \(∃w\,φ\) is the
+image of \(𝔄(φ)\) under a projection, and \(f^{*}\) sends products and
+their projections to products and projections. So \(f^{*}(𝔄(∃w\,φ))\) is
+the image of \(f^{*}(𝔄(φ))\) under the projection, which is
+\((f^{*}𝔄)(∃w\,φ)\) once \(f^{*}(𝔄(φ)) = (f^{*}𝔄)(φ)\) is known. ∎}
+\answer{29.11}{Negation asks for an open set ``away from \(U\)'', and the point 0 lies
+on the boundary, where neither \(U\) nor its negation holds on any
+neighbourhood.}{\((\hat{0})^{*}\) takes stalks at 0. \(U\) has sections only over open
+sets contained in \((0, ∞)\), and no neighbourhood of 0 lies there, so
+\((\hat{0})^{*}(U) = ∅\). In \(\operatorname{Sh}(ℝ)\), \(¬U\) is the
+subsheaf given by the interior of the complement, \(({−}∞, 0)\)
+(\xref{it-IV-11.4}{Book IV, Definition 11.4}), and for the same reason
+\((\hat{0})^{*}(¬U) = ∅\).
+
+But in \(\mathbf{Set}\), \(¬(\hat{0})^{*}(U) = ¬∅ = 1\). So
+\((\hat{0})^{*}(¬U) ≠ ¬(\hat{0})^{*}(U)\). Since \(¬U\) is \(U ⇒ 0\) and
+\((\hat{0})^{*}\) preserves 0, the inverse image does not preserve \(⇒\)
+either. ∎}
+\answer{29.12}{}{Let \(m\;{:}\;a ↣ d\) and \(n\;{:}\;b ↣ d\) with \(F(m) ⊆ F(n)\), and
+let \(q\;{:}\;P ↣ a\) be the pullback of \(n\) along \(m\), so
+\(m ∩ n = m ∘ q\). \(F\) preserves this pullback, so \(F(q)\) is the
+pullback of \(F(n)\) along \(F(m)\), which is an iso because \(F(m)\)
+factors through \(F(n)\). A faithful functor reflects epics
+(\xref{it-VII-28.2}{Proposition 28.2} (b)), so \(q\) is epic; it is
+monic as a pullback of a monic. In a topos \(q\) is then an iso, so
+\(m ∩ n = m\), that is \(m ⊆ n\). ∎}
+\answer{29.13}{Translate each sequent into a statement about a single arrow, as in the
+proof of \xref{it-VII-29.2}{Theorem 29.2}.}{\(⊤ ⇒ ∃v\,(v ≈ v)\) says that the image of \(𝔄(t) → 1\) is all of 1,
+that is, \(𝔄(t) → 1\) is epic. \(⊤ ⇒ v ≈ v^{\prime}\) says that the
+equaliser of the two projections \(𝔄(t) × 𝔄(t) → 𝔄(t)\) is everything,
+so the projections are equal, which means that any two arrows into
+\(𝔄(t)\) are equal: \(𝔄(t) → 1\) is monic.
+
+In a topos an arrow that is monic and epic is an iso
+(\xref{sec-VII-7}{section 7}), so \(𝔄(t)\) is terminal. Conversely, if
+\(𝔄(t)\) is terminal, both sequents clearly hold. ∎}
+\answer{29.14}{``Local ring'' is a geometric notion, and
+\xref{it-VII-29.5}{Corollary 29.5} is made for exactly this.}{The local-ring sequents are geometric
+(\xref{it-VII-29.3}{Definition 29.3}), and \((\hat{y})^{*}(𝒪)\) is the
+stalk \(𝒪_{y}\) with the induced ring operations
+(\xref{it-VII-29.4}{Theorem 29.4}). The points \(\hat{y}\) of
+\(\operatorname{Sh}(Y)\) are sufficient (\xref{sec-VII-28}{section 28}),
+so by \xref{it-VII-29.5}{Corollary 29.5}, \(𝒪\) satisfies the local-ring
+sequents iff every \(𝒪_{y}\) does, that is iff every stalk is a local
+ring. ∎}
+\answer{29.15}{The generic model fails exactly the unprovable sequents, so the only
+missing step is to pass from the generic model to a
+\(\mathbf{Set}\)-model; points do that, and Deligne's theorem supplies
+enough of them.}{Suppose \(θ\) is not provable from \(T\) in geometric logic. By
+\xref{it-VII-29.6}{Theorem 29.6} (a), \(𝔄_{T} ⊭ θ\). The site
+\((𝒞_{T}, \operatorname{Cov}_{T})\) is finitary and \(𝒞_{T}\) has finite
+limits, so \(\mathbf{Set}[T]\) is a coherent topos and has enough points
+(\xref{it-VII-28.8}{Theorem 28.8}). By
+\xref{it-VII-29.5}{Corollary 29.5} there is a point \(p\) with
+\(p^{*}𝔄_{T} ⊭ θ\). But \(p^{*}𝔄_{T}\) is a model of \(T\) in
+\(\mathbf{Set}\), by \xref{it-VII-29.4}{Theorem 29.4} (B) (or by
+\xref{it-VII-29.6}{Theorem 29.6} (b)). So some \(\mathbf{Set}\)-model of
+\(T\) does not satisfy \(θ\), which proves the contrapositive. ∎}

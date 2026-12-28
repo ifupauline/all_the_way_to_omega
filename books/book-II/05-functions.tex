@@ -1,0 +1,215 @@
+\gdef\seclabel{When needed}\sectionpage{5}{Functions}{after Pinter, chapter 6\par\lab{You need} \xref{sec-I-2}{Book I, sections 2} (functions) and \xref{sec-I-17}{17}
+(injective, surjective, bijective), and \xref{sec-II-2}{section 2} of
+this Book (groups)\par\lab{When needed:} if \xref{sec-I-17}{Book I, section 17}, is not fresh; it says the same
+with examples from groups.}
+
+\head{The question}
+
+When can the effect of a function be undone?
+
+\head{The idea}
+
+This section is the toolbox for the rest of the Book: isomorphisms,
+permutations and homomorphisms are all functions with extra properties.
+The key fact is \xref{it-II-5.4}{Theorem 5.4}: a function can be undone
+exactly when it is injective and surjective.
+
+A function that is not injective sends two points to one, and no
+function could send that one point back to both. A function that is not
+surjective misses some \(y\), and then there is no point of \(A\) to
+which \(y\) could be sent back.
+
+\figIIfiveObstacles
+
+\head{Functions and images}
+
+\nexttarget{it-\bookid-5.1}\statement{Definition 5.1}{Function; image; inverse image}{}{A \emph{function} \(f\;{:}\;A → B\) assigns to each \(x ∈ A\) exactly
+one element \(f(x) ∈ B\). \(A\) is the \emph{domain}, \(B\) the
+\emph{codomain}, and \(f(A) = \{f(x)\;{:}\;x ∈ A\}\) is the
+\emph{range}.
+
+For \(S ⊆ A\), the \emph{image} of \(S\) is
+\(f(S) = \{f(x)\;{:}\;x ∈ S\}\); for \(T ⊆ B\), the \emph{inverse image}
+of \(T\) is \(f^{-1}(T) = \{x ∈ A\;{:}\;f(x) ∈ T\}\).}
+
+\figIIfiveImages
+
+\nexttarget{it-\bookid-5.2}\statement{Definition 5.2}{Three properties of a function}{}{\(f\;{:}\;A → B\) is \emph{injective} if \(f(x_{1}) = f(x_{2})\) implies
+\(x_{1} = x_{2}\); \emph{surjective} if every \(y ∈ B\) equals \(f(x)\)
+for some \(x ∈ A\); and \emph{bijective} if it is both. (These are the
+notions of \xref{sec-I-17}{Book I, section 17}.)
+
+\display{\text{injective: } f(x_1) = f(x_2) \Rightarrow x_1 = x_2}
+
+\display{\text{surjective: every } y \in B \text{ is some } f(x) \qquad \text{bijective: both}}}
+
+\head{Composites and inverses}
+
+\nexttarget{it-\bookid-5.3}\statement{Definition 5.3}{Composite; identity; inverse}{}{For \(f\;{:}\;A → B\) and \(g\;{:}\;B → C\), the \emph{composite}
+\(g ∘ f\;{:}\;A → C\) is given by \((g ∘ f)(x) = g(f(x))\): first \(f\),
+then \(g\). The \emph{identity function}
+\(\operatorname{id}_{A}\;{:}\;A → A\) is
+\(\operatorname{id}_{A}(x) = x\).
+
+A function \(g\;{:}\;B → A\) is an \emph{inverse} of \(f\) if
+\(g ∘ f = \operatorname{id}_{A}\) and \(f ∘ g = \operatorname{id}_{B}\).
+There is at most one (\xref{ex-II-5.12}{exercise 5.12}), and it is
+written \(f^{-1}\).}
+
+\nexttarget{it-\bookid-5.4}\statement{Theorem 5.4}{Inverses}{}{A function \(f\;{:}\;A → B\) has an inverse if and only if it is
+bijective.
+
+\display{(g \circ f)(x) = g(f(x)) \qquad f \text{ has an inverse } f^{-1} \iff f \text{ is bijective}}}
+
+\head{Proof, step by step: invertible means bijective (Theorem 5.4)}
+
+\begin{steps}
+\step{An inverse makes \(f\) injective.}{\(g ∘ f = \operatorname{id}_{A}\) undoes \(f\), so \(f\) cannot send two
+points to one.}{Suppose \(g\) is an inverse of \(f\). If \(f(x_{1}) = f(x_{2})\), apply
+\(g\): \(x_{1} = g(f(x_{1})) = g(f(x_{2})) = x_{2}\). So \(f\) is
+injective.}
+\step{An inverse makes \(f\) surjective.}{\(f ∘ g = \operatorname{id}_{B}\) produces a point that \(f\) sends to
+\(y\).}{Given \(y ∈ B\), put \(x = g(y)\). Then \(f(x) = f(g(y)) = y\). So \(f\)
+is surjective.}
+\step{Build the inverse.}{Both halves of ``bijective'' are needed: one for \(g(y)\) to exist, the
+other for it to be a single element.}{Conversely, let \(f\) be bijective. For \(y ∈ B\) there is some \(x\)
+with \(f(x) = y\), because \(f\) is surjective, and only one, because
+\(f\) is injective. Define \(g(y)\) to be this \(x\).}
+\step{Check both equations.}{Both equations must be checked; one alone is not enough
+(\xref{ex-II-5.6}{exercise 5.6}).}{By construction, \(f(g(y)) = y\) for all \(y ∈ B\). For \(x ∈ A\),
+\(g(f(x))\) is the unique element that \(f\) sends to \(f(x)\), and that
+is \(x\) itself. So \(g ∘ f = \operatorname{id}_{A}\) and
+\(f ∘ g = \operatorname{id}_{B}\). ∎}
+\end{steps}
+
+\nexttarget{it-\bookid-5.5}\statement{Proposition 5.5}{}{}{Composition is associative: \(h ∘ (g ∘ f) = (h ∘ g) ∘ f\). Also
+\({\operatorname{id}_{B}} ∘ f = f = f ∘ \operatorname{id}_{A}\).
+Composites of injective (surjective, bijective) functions are injective
+(surjective, bijective).}
+
+\emph{Proof.} Both \(h ∘ (g ∘ f)\) and \((h ∘ g) ∘ f\) send \(x\) to
+\(h(g(f(x)))\). If \(f\) and \(g\) are injective and
+\(g(f(x)) = g(f(x^{\prime}))\), then \(f(x) = f(x^{\prime})\), so
+\(x = x^{\prime}\).
+
+If \(f\) and \(g\) are surjective and \(z ∈ C\), pick \(y ∈ B\) with
+\(g(y) = z\) and then \(x ∈ A\) with \(f(x) = y\); then \(g(f(x)) = z\).
+∎
+
+\head{Left and right inverses}
+
+\nexttarget{it-\bookid-5.6}\statement{Theorem 5.6}{Left and right inverses}{}{Let \(f\;{:}\;A → B\) with \(A\) non-empty. Then \(f\) is injective if
+and only if it has a \emph{left inverse} \(g\;{:}\;B → A\)
+{}\((g ∘ f = \operatorname{id}_{A})\), and surjective if and only if it
+has a \emph{right inverse} \(h\;{:}\;B → A\)
+{}\((f ∘ h = \operatorname{id}_{B})\).}
+
+\figIIfiveOneSided
+
+\emph{Proof.} \emph{Injective.} If \(f\) is injective, fix \(a_{0} ∈ A\)
+and let \(g(y)\) be the unique \(x\) with \(f(x) = y\) when \(y\) is in
+the range of \(f\), and \(a_{0}\) otherwise; then \(g(f(x)) = x\).
+Conversely, if \(g ∘ f = \operatorname{id}_{A}\), step 1 of the
+walkthrough shows that \(f\) is injective.
+
+\emph{Surjective.} If \(f\) is surjective, choose for each \(y\) some
+\(h(y)\) with \(f(h(y)) = y\). (For infinite \(B\) this choice uses the
+axiom of choice.) Conversely, if \(f ∘ h = \operatorname{id}_{B}\), step
+2 of the walkthrough shows that \(f\) is surjective. ∎
+
+A left inverse makes \(f\) cancellable on the left, and a right inverse
+on the right (see Looking ahead).
+
+\head{Example: two bijections of a group}
+
+Two group-theoretic bijections appear constantly. For a fixed element
+\(a\) of a group \(G\), \emph{left multiplication} \(x ↦ ax\) is a
+bijection of \(G\), with inverse \(x ↦ a^{-1}x\). And \emph{inversion}
+\(x ↦ x^{-1}\) is a bijection of \(G\), which is its own inverse.
+
+On the square, fix the rotation \(r\) and look at the map \(x ↦ rx\) on
+\(D_{4}\). It sends \(e ↦ r\), \(r ↦ r^{2}\), \(r^{2} ↦ r^{3}\),
+\(r^{3} ↦ e\), and each reflection \(r^{k}s\) to \(r^{k+1}s\). Every
+element is hit exactly once, so it is a bijection: it permutes the 8
+elements of \(D_{4}\). This is the whole idea behind Cayley's theorem in
+\xref{sec-II-8}{section 8}.
+
+\figIIfiveLeftMult
+
+\begin{mistakes}
+\mistake{Proving surjectivity by starting from \(x\) and computing \(f(x)\).}{That only shows \(f\) is a function. Start from an arbitrary \(y\) in
+the codomain and find an \(x\) with \(f(x) = y\).}
+\mistake{Confusing the codomain with the range.}{\(x ↦ x^{2}\) from \(ℝ\) to \(ℝ\) is not surjective. Surjectivity
+depends on the codomain; \(x ↦ x^{2}\) is a surjection from \(ℝ\) onto
+\([0, ∞)\).}
+\mistake{Reading \(f^{-1}(T)\) as ``the inverse function applied to \(T\)''.}{The inverse image \(f^{-1}(T) = \{x\;{:}\;f(x) ∈ T\}\) exists for every
+function; the inverse function only for bijections.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+In the category of sets, injective functions are exactly the maps \(f\)
+that can be cancelled on the left (\(f ∘ u = f ∘ v\) implies \(u = v\)),
+and surjective ones exactly those that can be cancelled on the right
+(\(u ∘ f = v ∘ f\) implies \(u = v\)).
+
+Category theory turns these properties into definitions,
+\emph{monomorphisms} and \emph{epimorphisms}, which make sense for any
+kind of object (\xref{sec-V-12}{Book V, sections 12} and
+\xref{sec-V-13}{13}). Bijections are the isomorphisms of sets
+(\xref{sec-V-1}{Book V, section 1}). In this Book, the same three words
+return for homomorphisms in \xref{sec-II-13}{section 13}.
+
+\takeaway{Injective means no collisions, surjective means nothing missed; a
+function is invertible exactly when it is both.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-5.3}{5.3},
+\xref{ex-\bookid-5.8}{5.8}, \xref{ex-\bookid-5.11}{5.11},
+\xref{ex-\bookid-5.12}{5.12}, \xref{ex-\bookid-5.14}{5.14}.
+
+\exercise{5.1}{}{cf. Pinter, ch. 6}{For \(f\;{:}\;ℝ → ℝ\), decide whether each is injective, surjective:
+\(x ↦ 2x + 1\), \(x ↦ x^{2}\), \(x ↦ e^{x}\), \(x ↦ x^{3} − x\).}
+\exercise{5.2}{}{}{Let \(a\) be a fixed element of a group \(G\), and let
+\(f(x) = ax^{-1}\) for \(x ∈ G\). Show that \(f\) is a bijection from
+\(G\) to itself, and compute \(f ∘ f\). For which \(a\) is \(f\) its own
+inverse?}
+\exercise{5.3}{}{}{For a fixed element \(a\) of a group \(G\), show that \(x ↦ axa^{-1}\)
+is a bijection of \(G\).}
+\exercise{5.4}{◆}{cf. Pinter, ch. 6}{Prove that if \(g ∘ f\) is injective, then \(f\) is injective, and if
+\(g ∘ f\) is surjective, then \(g\) is surjective.}
+\exercise{5.5}{}{cf. Pinter, ch. 6}{How many bijections are there from \(\{1, \ldots, n\}\) to itself? How
+many injections from a 3-element set into a 4-element set?}
+\exercise{5.6}{}{}{Find functions \(f\), \(g\;{:}\;ℕ → ℕ\) with
+\(g ∘ f = \operatorname{id}\) but \(f ∘ g ≠ \operatorname{id}\).}
+\exercise{5.7}{◆}{cf. Pinter, ch. 6}{Prove that a function from a finite set \(A\) to itself is injective if
+and only if it is surjective.}
+\exercise{5.8}{}{}{In additive notation, ``squaring'' becomes \(x ↦ 2x\). Is \(x ↦ 2x\) a
+bijection of \(ℤ_{5}\)? Of \(ℤ_{6}\)?}
+\exercise{5.9}{◆}{cf. Pinter, ch. 6}{Let \(f\;{:}\;A → B\) and \(g\;{:}\;B → A\) be functions such that
+\(y = f(x)\) if and only if \(x = g(y)\), for all \(x ∈ A\) and
+\(y ∈ B\). Prove that \(f\) is bijective and \(g = f^{-1}\).}
+\exercise{5.10}{}{}{On \(ℝ ∖ \{1\}\), let \(f(x) = (x + 1)/(x − 1)\). Show that
+\(f ∘ f = \operatorname{id}\), and deduce that \(f\) is a bijection.
+What is \(f^{-1}\)?}
+\exercise{5.11}{}{}{Find a left inverse of \(f\;{:}\;ℕ → ℕ\), \(f(n) = 2n\). Is it unique?}
+\exercise{5.12}{◆}{}{Prove that if \(f\) has a left inverse \(g\) and a right inverse \(h\),
+then \(g = h\), and \(f\) is bijective.}
+\exercise{5.13}{}{}{If \(A\) and \(B\) are finite with \(| A| > | B|\), prove that no
+function \(A → B\) is injective.}
+\exercise{5.14}{◆}{cf. Pinter, ch. 6}{If \(g ∘ f\) is bijective, what can you say about \(f\) and about \(g\)?
+Give an example where \(f\) is not surjective.}
+\exercise{5.15}{★}{}{Prove that no function \(f\;{:}\;A → 𝒫(A)\) is surjective (Cantor).}
+
+\hinthead
+
+\hint{5.4}{Apply \(g\) to \(f(x) = f(y)\). For the second part, use that every
+\(z\) equals \(g(f(x))\) for some \(x\).}
+\hint{5.7}{Count the elements of the image.}
+\hint{5.9}{Put \(y = f(x)\) in the hypothesis to compute \(g(f(x))\); put
+\(x = g(y)\) to compute \(f(g(y))\).}
+\hint{5.12}{\(g = g ∘ {\operatorname{id}} = g ∘ (f ∘ h)\). Regroup.}
+\hint{5.14}{Use \xref{ex-II-5.4}{exercise 5.4}.}
+\hint{5.15}{Consider the set \(D = \{x ∈ A\;{:}\;x ∉ f(x)\}\). Could \(D = f(d)\)
+for some \(d\)?}

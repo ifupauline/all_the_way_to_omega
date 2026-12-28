@@ -1,0 +1,110 @@
+\answerhead{special-\bookid-mixed}{}{Bridge to Book II}
+
+\answer{B1}{}{(a) Both. Commutative: \(a + b + ab = b + a + ba\). Associative:
+\((a \star b) \star c = (a + b + ab) + c + (a + b + ab)c\)
+\(= a + b + c + ab + ac + bc + abc\), and
+\(a \star (b \star c) = a + (b + c + bc) + a(b + c + bc)\) is the same
+expression.
+
+(b) \(e = 0\): \(0 \star a = 0 + a + 0 = a\), and \(a \star 0 = a\) by
+commutativity.
+
+(c) Exactly the \(a ≠ {−}1\). The equation \(a + b + ab = 0\) means
+\(b(1 + a) = {−}a\). If \(a = {−}1\), it reads \(0 = 1\), so there is no
+\(b\). If \(a ≠ {−}1\), then \(b = {−}a/(1 + a)\) is a rational number
+that works, on both sides by commutativity.
+
+(d) \((1 + a)(1 + b) = 1 + a + b + ab = 1 + (a \star b)\). So the
+bijection \(φ\;{:}\;ℚ → ℚ\), \(φ(a) = 1 + a\), turns \(⋆\) into ordinary
+multiplication: \(\varphi(a \star b) = \varphi(a)\varphi(b)\).
+
+Multiplication is commutative and associative, so \(⋆\) is too. The
+identity 0 corresponds to 1, since \(φ(0) = 1\). And \({−}1\)
+corresponds to 0, the one rational number with no multiplicative
+inverse.
+
+On \(ℚ ∖ \{{−}1\}\) the operation stays inside the set, since
+\((1 + a)(1 + b) ≠ 0\) there, and it satisfies all the group axioms of
+\xref{sec-II-2}{Book II, section 2}. Then \(φ\) is an isomorphism from
+\((ℚ ∖ \{{−}1\}, ⋆)\) to the non-zero rationals under multiplication
+(\xref{sec-II-8}{Book II, section 8}): the ``new'' operation is an old
+one with the elements renamed.}
+\answer{B2}{}{(a) As maps of the corners: \(e = (1 ↦ 1, 2 ↦ 2, 3 ↦ 3)\);
+\(r = (1 ↦ 2, 2 ↦ 3, 3 ↦ 1)\); \(r^{2} = (1 ↦ 3, 2 ↦ 1, 3 ↦ 2)\);
+\(s = (1 ↦ 1, 2 ↦ 3, 3 ↦ 2)\); \(rs = (1 ↦ 2, 2 ↦ 1, 3 ↦ 3)\), the
+reflection fixing corner 3; \(r^{2}s = (1 ↦ 3, 2 ↦ 2, 3 ↦ 1)\), the
+reflection fixing corner 2. These six maps are all different, and they
+are all the bijections of \(\{1, 2, 3\}\), of which there are
+\(3 × 2 × 1 = 6\).
+
+(b) Row \(g\), column \(f\), entry \(g ∘ f\):
+
+\par\vspace{2pt}{\small\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}c|cccccc@{}}
+{\boldmath\color{ac}\bfseries $\circ$} & {\boldmath\color{ac}\bfseries $e$} & {\boldmath\color{ac}\bfseries $r$} & {\boldmath\color{ac}\bfseries $r^2$} & {\boldmath\color{ac}\bfseries $s$} & {\boldmath\color{ac}\bfseries $rs$} & {\boldmath\color{ac}\bfseries $r^2s$} \\ \hline
+{\boldmath\color{ac}\bfseries $e$} & $e$ & $r$ & $r^2$ & $s$ & $rs$ & $r^2s$ \\
+{\boldmath\color{ac}\bfseries $r$} & $r$ & $r^2$ & $e$ & $rs$ & $r^2s$ & $s$ \\
+{\boldmath\color{ac}\bfseries $r^2$} & $r^2$ & $e$ & $r$ & $r^2s$ & $s$ & $rs$ \\
+{\boldmath\color{ac}\bfseries $s$} & $s$ & $r^2s$ & $rs$ & $e$ & $r^2$ & $r$ \\
+{\boldmath\color{ac}\bfseries $rs$} & $rs$ & $s$ & $r^2s$ & $r$ & $e$ & $r^2$ \\
+{\boldmath\color{ac}\bfseries $r^2s$} & $r^2s$ & $rs$ & $s$ & $r^2$ & $r$ & $e$
+\end{tabular}}\par\vspace{2pt}
+
+For example, \(s ∘ r\) sends \(1 ↦ 2 ↦ 3\), \(2 ↦ 3 ↦ 2\) and
+\(3 ↦ 1 ↦ 1\), which is \(r^{2}s\).
+
+(c) No: \(r ∘ s = rs\), but \(s ∘ r = r^{2}s\).
+
+(d) \(e\) and the three reflections \(s\), \(rs\) and \(r^{2}s\): each
+gives \(e\) on the diagonal. The rotations \(r\) and \(r^{2}\) are
+inverse to each other.
+
+(e) In row \(g\), if \(g ∘ f = g ∘ f^{\prime}\), then composing with
+\(g^{-1}\) gives \(f = f^{\prime}\). So the six entries of a row are all
+different, and since there are only six symmetries, each appears exactly
+once.
+
+The same argument with \(f ∘ g\) works for columns. This is the
+injectivity argument of \xref{sec-I-17}{section 17}, and it holds in
+every group (\xref{sec-II-3}{Book II, section 3}).}
+\answer{B3}{}{(a) The table:
+
+\par\vspace{2pt}{\small\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}c|cccc@{}}
+{\boldmath\color{ac}\bfseries $+$} & {\boldmath\color{ac}\bfseries 0} & {\boldmath\color{ac}\bfseries 1} & {\boldmath\color{ac}\bfseries 2} & {\boldmath\color{ac}\bfseries 3} \\ \hline
+{\boldmath\color{ac}\bfseries 0} & 0 & 1 & 2 & 3 \\
+{\boldmath\color{ac}\bfseries 1} & 1 & 2 & 3 & 0 \\
+{\boldmath\color{ac}\bfseries 2} & 2 & 3 & 0 & 1 \\
+{\boldmath\color{ac}\bfseries 3} & 3 & 0 & 1 & 2
+\end{tabular}}\par\vspace{2pt}
+
+The identity is 0. The inverses are 0 for 0, 3 for 1, 2 for 2 and 1 for
+3.
+
+(b) Using \(9 ≡ 1\), \(15 ≡ 7\), \(21 ≡ 5\), \(25 ≡ 1\), \(35 ≡ 3\) and
+\(49 ≡ 1\) (mod 8):
+
+\par\vspace{2pt}{\small\renewcommand{\arraystretch}{1.08}\begin{tabular}{@{}c|cccc@{}}
+{\boldmath\color{ac}\bfseries $\times$} & {\boldmath\color{ac}\bfseries 1} & {\boldmath\color{ac}\bfseries 3} & {\boldmath\color{ac}\bfseries 5} & {\boldmath\color{ac}\bfseries 7} \\ \hline
+{\boldmath\color{ac}\bfseries 1} & 1 & 3 & 5 & 7 \\
+{\boldmath\color{ac}\bfseries 3} & 3 & 1 & 7 & 5 \\
+{\boldmath\color{ac}\bfseries 5} & 5 & 7 & 1 & 3 \\
+{\boldmath\color{ac}\bfseries 7} & 7 & 5 & 3 & 1
+\end{tabular}}\par\vspace{2pt}
+
+\looseness=-1Every entry is in \(\{1, 3, 5, 7\}\). The identity is 1,
+and every element is its own inverse.
+
+(c) Exactly 1, 3, 5 and 7, \looseness=-1the \(a\) with
+\(\operatorname{gcd}(a, 8) = 1\) (\xref{sec-I-16}{section 16}).
+Directly: if \(a\) is even, then \(ab − 8k\) is even for all integers
+\(b\) and \(k\), so \(ab ≡ 1\) (mod 8) is impossible.
+
+(d) No. A renaming that turns one table into the other must send the
+identity to the identity, since the identity is the element whose row
+repeats the top row.
+
+\looseness=-1It must also send an element \(x\) with \(x\) combined with
+\(x\) equal to the identity to an element with the same property. In
+\(ℤ_{4}\) only two elements have it: \(0 + 0 = 0\) and \(2 + 2 = 0\). In
+\(\{1, 3, 5, 7\}\) all four do. So no renaming works. Book II calls the
+two groups non-isomorphic (\xref{sec-II-8}{Book II, section 8}): having
+the same size does not make two groups the same.}

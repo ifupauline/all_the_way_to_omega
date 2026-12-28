@@ -1,0 +1,130 @@
+\answerhead{sec-\bookid-3}{3}{Toposes and first examples}
+
+\answer{3.1}{}{Finite limits and colimits of finite sets are finite, \(B^{A}\) is
+finite for finite \(A\) and \(B\), and 2 is finite. \(\mathbf{Finset}\)
+is a full subcategory of \(\mathbf{Set}\), so all the universal
+properties, which hold in \(\mathbf{Set}\), hold in \(\mathbf{Finset}\)
+too: the arrows they quantify over are the same functions. ∎}
+\answer{3.2}{}{An arrow \((2, 2) → (2, 2)\) is a pair of functions \(2 → 2\), so there
+are \(4 · 4 = 16\). It is an iso exactly when both components are
+bijections: \(2 · 2 = 4\) of them.}
+\answer{3.3}{}{\(g(\{1\}) = \{a\}\), so \((\{1\}, \{a\})\) is a subobject. \(φ(1) = 1\)
+since \(1 ∈ A\); \(φ(2) = \tfrac12\) since \(2 ∉ A\) and
+\(g(2) = a ∈ B\); \(φ(3) = 0\) since \(g(3) = b ∉ B\). The second
+component is \(χ_{B}\;{:}\;a ↦ 1\), \(b ↦ 0\).}
+\answer{3.4}{}{By \xref{it-VII-3.5}{Lemma 3.5} the subobjects of the identity of
+\(\{0\}\) are \((∅, ∅) ⊆ (∅, \{0\}) ⊆\) (\(\{0\}\), \(\{0\}\)), a chain
+of three elements. Their characters pick \((0, 0)\), \((\tfrac12, 1)\)
+and \((1, 1)\) in \(t\), by the formula for \(φ\) and \(χ_{B}\) with
+\(C = D = \{0\}\).}
+\answer{3.5}{}{By \xref{it-VII-3.5}{Lemma 3.5}, a subobject of \(e\) is a pair
+\((A, B)\) of subsets of \(\{0, 1\}\) with \(A ⊆ B\). Each point is in
+neither, in \(B\) only, or in both: \(3 · 3 = 9\) pairs. An arrow
+\((φ, ψ)\) from \(e\) to \(t\) satisfies \(t ∘ φ = ψ\), so \(ψ\) is
+determined by \(φ\), and \(φ\;{:}\;\{0, 1\} → \{0, \tfrac12, 1\}\) is
+arbitrary: 9 arrows. This matches \xref{it-VII-2.7}{Theorem 2.7}.}
+\answer{3.6}{}{An arrow is \((φ, ψ)\) with
+\(φ\;{:}\;\{0, \tfrac12, 1\} → \{0, \tfrac12, 1\}\),
+\(ψ\;{:}\;\{0, 1\} → \{0, 1\}\) and \(t ∘ φ = ψ ∘ t\). Go through the
+four \(ψ\). \(ψ =\) identity: \(φ(0) = 0\) and \(φ\) maps \(\tfrac12\),
+1 into \(\{\tfrac12, 1\}\): 4 arrows. \(ψ\) constant 1: \(φ\) maps all
+three points into \(\{\tfrac12, 1\}\): 8. \(ψ\) constant 0: \(φ\) is
+constant 0: 1. \(ψ\) the swap: \(φ(0) ∈ \{\tfrac12, 1\}\) and
+\(φ(\tfrac12) = φ(1) = 0\): 2. Total 15.}
+\answer{3.7}{}{It has no terminal object. A terminal \(T\) would receive exactly one
+injection from every set. If \(T\) has at most one element, a
+two-element set has no injection into \(T\); if \(T\) has two or more
+elements, there are at least two injections \(\{0\} → T\). ∎}
+\answer{3.8}{}{\(\mathbf{1}\) has one object and one arrow. Every diagram has the one
+object as limit and colimit, and the object with the identity as
+evaluation is an exponential, since every equation between arrows holds.
+The only arrow is a subobject classifier: every square is a pullback and
+every character is unique. All objects (there is one) are isomorphic, so
+\(\mathbf{1}\) is degenerate. ∎}
+\answer{3.9}{}{\(𝒫(D)\) is cartesian closed by \xref{ex-VII-1.6}{exercise 1.6}. It is a
+poset with a greatest element \(D\), and it has more than one element
+since \(D ≠ ∅\); by \xref{ex-VII-2.13}{exercise 2.13} it has no
+subobject classifier. So it is not a topos. ∎}
+\answer{3.10}{A topos is defined by universal properties, and these only see objects
+up to isomorphism.}{Every finite set is isomorphic to a finite ordinal, and
+\(\mathbf{Finord}\) is a full subcategory of \(\mathbf{Finset}\). Given
+a finite diagram in \(\mathbf{Finord}\), take its limit \(L\) in
+\(\mathbf{Finset}\) (\xref{ex-VII-3.1}{exercise 3.1}) and an ordinal
+\(n\) with a bijection \(u\;{:}\;n → L\); then \(n\) with the
+projections composed with \(u\) is a limit in \(\mathbf{Finord}\), since
+an iso does not change the universal property, and the arrows into \(n\)
+from ordinals are the same as in \(\mathbf{Finset}\) (fullness).
+
+The same works for colimits and for exponentials (replace \(B^{A}\) by
+an isomorphic ordinal, with ev and the adjoints composed with the
+bijection). \(Ω = 2 = \{0, 1\}\) is already a finite ordinal, and
+\(1 = \{0\}\) too. ∎}
+\answer{3.11}{}{Limits, colimits and exponentials in \(ℰ_{1} × ℰ_{2}\) are computed
+componentwise, as in \(\mathbf{Set}^{2}\); for example
+\({\operatorname{ev}} = (\operatorname{ev}_{1}, \operatorname{ev}_{2})\),
+and the adjoint of \((g_{1}, g_{2})\) is \((\hat{g}_{1}, \hat{g}_{2})\),
+unique because each component is. An arrow \((f_{1}, f_{2})\) is monic
+if and only if both components are: the square with sides 1, 1,
+\((f_{1}, f_{2})\), \((f_{1}, f_{2})\) is a pullback exactly when both
+component squares are (\xref{it-V-12.9}{Book V, Lemma 12.9}).
+
+So \(Ω = (Ω_{1}, Ω_{2})\) with
+\({\operatorname{true}} = (\operatorname{true}_{1}, \operatorname{true}_{2})\)
+is a subobject classifier: the character of \((f_{1}, f_{2})\) is
+\((χ_{f_{1}}, χ_{f_{2}})\), its square is a pullback in each component,
+and each component is unique. ∎}
+\answer{3.12}{The empty set is missing, so look for the property that \(∅\) provides:
+being initial.}{It has no initial object. An initial object \(X\) would have exactly one
+function into \(\{0, 1\}\); but \(X\) is non-empty, so the two constant
+functions \(X → \{0, 1\}\) are different. So condition (2) of
+\xref{it-VII-3.1}{Definition 3.1} fails. ∎}
+\answer{3.13}{}{By \xref{ex-VII-3.4}{exercise 3.4}, \(\operatorname{Sub}(1)\) is the
+chain \(0 < m < 1\), writing 0 and 1 for its least and greatest
+elements. In a chain, meet and join are minimum and maximum. If
+\(\operatorname{min}(m, x) = 0\), then \(x = 0\), since \(m ≠ 0\); but
+then \(\operatorname{max}(m, x) = m ≠ 1\). So \(m\) has no complement. ∎}
+\answer{3.14}{}{The arrow \(0 → a\) is monic (\xref{it-VII-1.7}{Theorem 1.7} (d)). For
+any monic \(f\;{:}\;b ↣ a\), the arrow \(0 → a\) equals \(f ∘ (0 → b)\),
+since both are arrows out of 0; so \(0 → a ⊆ f\). Every monic \(f\)
+satisfies \(f = 1_{a} ∘ f\), so \(f ⊆ 1_{a}\).
+
+If the two are equal in \(\operatorname{Sub}(a)\), then
+\(0 → a = 1_{a} ∘ h\) with \(h\) an iso (\xref{it-VII-2.2}{Lemma 2.2}),
+so \(0 → a\) is an iso and \(a ≅ 0\). Conversely, if \(a ≅ 0\), the
+arrow \(0 → a\) is an arrow between initial objects, hence an iso, so
+\(0 → a ≃ 1_{a}\). ∎}
+\answer{3.15}{In \(\mathbf{Set}^{→}\) the value \(\tfrac12\) meant ``true one stage
+later''. With three stages a point can become true now, after one step,
+after two steps, or never; the value records the time till truth.}{Write the arrow condition as: for \(x ∈ A_{0}\), the value at \(f(x)\)
+is \(\operatorname{max}\)(value at \(x\), 1), and for \(y ∈ A_{1}\), the
+value at \(g(y)\) is \(\operatorname{max}\)(value at \(y\), 2).
+
+\emph{\(χ\) is an arrow.} Let \(χ_{i}\) be the stated character at stage
+\(i\). Since \(f(B_{0}) ⊆ B_{1}\) and \(g(B_{1}) ⊆ B_{2}\), once the
+image of a point lies in some \(B_{j}\), its later images lie in the
+later B's. So for \(x ∈ A_{0}\), the first stage \(j ≥ 1\) at which the
+image of \(f(x)\) lies in \(B_{j}\) is
+\(\operatorname{max}(χ_{0}(x), 1)\): if \(χ_{0}(x) ∈ \{0, 1\}\), then
+\(f(x) ∈ B_{1}\); otherwise the stage is the same as for \(x\).
+Similarly at stage 1.
+
+\emph{Pullback.} Limits are computed at each stage, so the pullback of
+true along \(χ\) is the triple \(χ_{i}^{-1}(i)\). A point of \(A_{i}\)
+has value \(i\) exactly when it lies in \(B_{i}\) itself. So the
+pullback is \((B_{0}, B_{1}, B_{2})\).
+
+\emph{Uniqueness.} Let \(ψ\) be an arrow along which true pulls back to
+\((B_{0}, B_{1}, B_{2})\). Then \(ψ_{2} = χ_{2}\), as in
+\(\mathbf{Set}\). For \(y ∈ A_{1}\): \(ψ_{1}(y) = 1\) iff \(y ∈ B_{1}\);
+if \(y ∉ B_{1}\), then \(ψ_{1}(y) ∈ \{2, ∞\}\) and
+\(ψ_{1}(y) = \operatorname{max}(ψ_{1}(y), 2) = ψ_{2}(g(y)) = χ_{2}(g(y))\);
+so \(ψ_{1} = χ_{1}\). For \(x ∈ A_{0}\): \(ψ_{0}(x) = 0\) iff
+\(x ∈ B_{0}\); otherwise \(ψ_{0}(x) ∈ \{1, 2, ∞\}\) and
+\(ψ_{0}(x) = \operatorname{max}(ψ_{0}(x), 1) = ψ_{1}(f(x)) = χ_{1}(f(x))\);
+so \(ψ_{0} = χ_{0}\).
+
+\emph{Truth values.} An arrow from the terminal object (three one-point
+sets) to \(Ω\) is fixed by its value \(n ∈ Ω_{0}\) at stage 0; so there
+are 4 truth values, ``true from stage 0'', ``from stage 1'', ``from
+stage 2'' and ``never''. They match the four subobjects
+\(B_{0} ⊆ B_{1} ⊆ B_{2}\) of the terminal object. ∎}

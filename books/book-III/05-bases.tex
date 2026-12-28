@@ -1,0 +1,226 @@
+\gdef\seclabel{Core}\sectionpage{5}{Bases}{after Axler, section 2B\par\lab{You need} \xref{sec-III-3}{Sections 3} (direct sums) and \xref{sec-III-4}{4}
+(span, independence, the linear dependence lemma)}
+
+\head{The question}
+
+How can we give every vector of a space coordinates, as in \(𝐅^{n}\),
+and how do we find lists of vectors that allow it?
+
+\head{The idea}
+
+A basis is a coordinate system: each vector has exactly one list of
+coordinates (\xref{it-III-5.2}{Theorem 5.2}).
+
+\figIIIfiveGrid
+
+There are two ways to find one. Start from a spanning list and throw out
+redundant vectors (\xref{it-III-5.3}{Theorem 5.3}), or start from an
+independent list and add missing ones (\xref{it-III-5.5}{Theorem 5.5}).
+Both are the linear dependence lemma at work.
+
+\figIIIfiveTwoWays
+
+\head{What a basis is}
+
+\nexttarget{it-\bookid-5.1}\statement{Definition 5.1}{Basis}{Axler 2.26}{A \emph{basis} of \(V\) is a list of vectors in \(V\) that is linearly
+independent and spans \(V\). For example, the \emph{standard basis} (1,
+0, \(\ldots\), 0), (0, 1, 0, \(\ldots\), 0), \(\ldots\), (0, \(\ldots\),
+0, 1) of \(𝐅^{n}\), and 1, \(z\), \(\ldots\), \(z^{m}\) of \(𝒫_{m}(𝐅)\)
+(Axler 2.27). The empty list is a basis of \(\{0\}\).}
+
+A basis is not unique: \(𝐅^{2}\) has infinitely many.
+
+\nexttarget{it-\bookid-5.2}\statement{Theorem 5.2}{Criterion for a basis}{Axler 2.28}{A list \(v_{1}\), \(\ldots\), \(v_{n}\) in \(V\) is a basis of \(V\) if
+and only if every \(v ∈ V\) can be written in exactly one way as a
+linear combination of it:
+
+\nopagebreak
+
+\display{v = a_1 v_1 + \cdots + a_n v_n \quad \text{for exactly one list } (a_1, \ldots, a_n) \in \mathbf{F}^n}}
+
+The scalars \(a_{1}\), \(\ldots\), \(a_{n}\) are the \emph{coordinates}
+of \(v\) in this basis.
+
+\emph{Proof.} Spanning says that every \(v\) can be written in at least
+one way. If \(v = Σa_{k}v_{k} = Σc_{k}v_{k}\), then
+\(Σ(a_{k} − c_{k})v_{k} = 0\), so independence gives \(a_{k} = c_{k}\).
+Conversely, uniqueness for \(v = 0\), which is
+\(0v_{1} + \cdots + 0v_{n}\), is exactly independence. ∎
+
+\head{Shrinking a spanning list}
+
+\nexttarget{it-\bookid-5.3}\statement{Theorem 5.3}{Every spanning list contains a basis}{Axler 2.30}{Every list that spans \(V\) can be reduced to a basis of \(V\) by
+removing some of its vectors.}
+
+\head{Proof, step by step: pruning a spanning list (Theorem 5.3)}
+
+\begin{steps}
+\step{Go through the list in order.}{The order lets us use \xref{it-III-4.7}{Lemma 4.7}, which is about the
+vectors before a given one.}{Start with a list \(v_{1}\), \(\ldots\), \(v_{m}\) that spans \(V\), and
+go through it in order.}
+\step{Keep or delete.}{A deleted vector is a combination of kept ones, so deleting it does not
+change the span (as in \xref{it-III-4.7}{Lemma 4.7}).}{At step \(k\), if \(v_{k}\) lies in the span of the vectors kept so far,
+delete it; otherwise keep it.}
+\step{What is left spans \(V\).}{The span never changed, and it was \(V\) at the start.}{At the end the list of kept vectors still spans \(V\), by step 2.}
+\step{What is left is independent.}{When a vector was examined, the kept vectors before it were exactly the
+ones it was tested against.}{It is also independent. If not, \xref{it-III-4.7}{Lemma 4.7} would give
+a kept vector in the span of the kept vectors before it, and that is
+exactly the kind of vector step 2 deletes. So the kept vectors form a
+basis. ∎}
+\end{steps}
+
+\nexttarget{it-\bookid-5.4}\statement{Corollary 5.4}{}{Axler 2.31}{Every finite-dimensional vector space has a basis.}
+
+\head{Growing an independent list}
+
+\nexttarget{it-\bookid-5.5}\statement{Theorem 5.5}{Every independent list extends to a basis}{Axler 2.32}{If \(V\) is finite-dimensional, every linearly independent list in \(V\)
+can be extended to a basis of \(V\) by adding some vectors.}
+
+\emph{Proof.} Let \(u_{1}\), \(\ldots\), \(u_{m}\) be independent and
+\(w_{1}\), \(\ldots\), \(w_{n}\) span \(V\). The list \(u_{1}\),
+\(\ldots\), \(u_{m}\), \(w_{1}\), \(\ldots\), \(w_{n}\) spans \(V\);
+reduce it to a basis by the procedure in the proof of
+\xref{it-III-5.3}{Theorem 5.3} above. That procedure removes a vector
+only if it lies in the span of the vectors kept before it, and no
+\(u_{k}\) does, since \(u_{1}\), \(\ldots\), \(u_{k}\) is independent.
+So the basis contains all the $u$'s. ∎
+
+The main consequence, \xref{it-III-5.6}{Theorem 5.6} below, is that
+every subspace of a finite-dimensional space has a \emph{complement}.
+
+\head{Complements exist}
+
+\nexttarget{it-\bookid-5.6}\statement{Theorem 5.6}{Complements exist}{}{If \(V\) is finite-dimensional and \(U\) is a subspace of \(V\), there
+is a subspace \(W\) of \(V\) with
+
+\display{V = U \oplus W}
+
+Such a \(W\) is called a \emph{complement} of \(U\). This is Axler 2.33.}
+
+\emph{Proof.} \(U\) is finite-dimensional
+(\xref{it-III-4.9}{Theorem 4.9}), so it has a basis \(u_{1}\),
+\(\ldots\), \(u_{m}\) (\xref{it-III-5.4}{Corollary 5.4}). Extend it to a
+basis \(u_{1}\), \(\ldots\), \(u_{m}\), \(w_{1}\), \(\ldots\), \(w_{n}\)
+of \(V\) (\xref{it-III-5.5}{Theorem 5.5}), and let
+\(W = \operatorname{span}(w_{1}, \ldots, w_{n})\).
+
+\emph{The sum is \(V\).} Every \(v ∈ V\) is a combination of all these
+vectors, so \(v = u + w\) with \(u ∈ U\) and \(w ∈ W\): \(V = U + W\).
+
+\emph{The sum is direct.} If \(v ∈ U ∩ W\), then
+\(v = a_{1}u_{1} + \cdots + a_{m}u_{m} = b_{1}w_{1} + \cdots + b_{n}w_{n}\),
+and subtracting gives a combination of the basis equal to 0. So all
+coefficients are 0 and \(v = 0\). By the direct-sum test for two
+subspaces (\xref{it-III-3.7}{Theorem 3.7}), \(V = U ⊕ W\). ∎
+
+A complement is not unique either: in \(ℝ^{2}\), every line through the
+origin other than \(U\) itself is a complement of a line \(U\)
+(\xref{ex-III-5.7}{exercise 5.7}).
+
+\figIIIfiveComplements
+
+This flexibility is what makes linear algebra much simpler than group
+theory. There, a subgroup often has no complement at all: in \(ℤ\),
+every non-zero subgroup \(nℤ\) meets \(2ℤ\) in a subgroup containing
+\(2n ≠ 0\), and \(\{0\} + 2ℤ ≠ ℤ\), so \(2ℤ\) has no complement.
+
+\head{Example: a basis of a plane, extended to \(𝐅^{3}\)}
+
+Let \(U = \{(x, y, z) ∈ 𝐅^{3}\;{:}\;x + y + z = 0\}\). Each element is
+\((x, y, {−}x − y) = x(1, {−}1, 0) + (x + y)(0, 1, {−}1)\), so
+\((1, {−}1, 0)\), \((0, 1, {−}1)\) spans \(U\). It is independent, since
+neither vector is a multiple of the other. So it is a basis of \(U\).
+
+Now add \((0, 0, 1)\), which is not in \(U\) {}\((0 + 0 + 1 ≠ 0)\): the
+longer list is independent (\xref{ex-III-4.4}{exercise 4.4}), and it
+spans \(𝐅^{3}\), because \((0, 0, 1)\), then
+\((0, 1, 0) = (0, 1, {−}1) + (0, 0, 1)\), then
+\((1, 0, 0) = (1, {−}1, 0) + (0, 1, 0)\) are in its span. So it is a
+basis of \(𝐅^{3}\), and \(\operatorname{span}((0, 0, 1))\), the
+\(z\)-axis, is a complement of \(U\).
+
+\begin{mistakes}
+\mistake{Speaking of ``the'' basis.}{A non-zero space has many bases (\xref{ex-III-5.2}{exercise 5.2}); say
+``a basis'', and check that anything defined with a basis does not
+depend on the choice.}
+\mistake{Assuming a basis of a subspace can be taken from a given basis of \(V\).
+\(U = \operatorname{span}((1, 1))\) in \(ℝ^{2}\) contains no vector of
+the standard basis.}{Go the other way, and extend a basis of \(U\) to a basis of \(V\)
+(\xref{it-III-5.5}{Theorem 5.5}).}
+\mistake{Confusing the complement of \(U\) with the set \(V ∖ U\), or assuming it
+is unique.}{\(V ∖ U\) is not a subspace (it does not contain 0); a complement is a
+subspace \(W\) with \(V = U ⊕ W\), and there are usually many
+(\xref{ex-III-5.7}{exercises 5.7} and \xref{ex-III-5.15}{5.15}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+``Every vector has unique coordinates'' says that the map \(𝐅^{n} → V\)
+of \xref{sec-III-4}{section 4} is a bijection
+(\xref{ex-III-5.13}{exercise 5.13}), and in fact an isomorphism
+(\xref{sec-III-9}{section 9}). \xref{sec-III-7}{Section 7} shows that a
+linear map can be defined by choosing \emph{arbitrary} images of the
+basis vectors (the linear map lemma).
+
+So a basis is a set of \emph{free generators}, and \(V\) is the
+\emph{free} vector space on it, as in the free--forgetful adjunction of
+\xref{sec-V-4}{Book V, section 4}.
+
+Complements say that the inclusion \(U → V\) has a left inverse, the
+projection of \(V = U ⊕ W\) onto \(U\). This \emph{splitting} fails for
+groups: no homomorphism \(r\;{:}\;ℤ → 2ℤ\) has \(r(2) = 2\), since that
+would need \(2r(1) = 2\), that is \(r(1) = 1 ∉ 2ℤ\).
+
+\xref{sec-III-10}{Section 10} shows that every complement of \(U\) is a
+copy of the quotient \(V/U\) (\xref{ex-III-10.8}{exercise 10.8}).
+
+\takeaway{A basis gives unique coordinates; spanning lists shrink to bases,
+independent lists grow into bases, and every subspace has a complement.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-5.1}{5.1},
+\xref{ex-\bookid-5.5}{5.5}, \xref{ex-\bookid-5.6}{5.6},
+\xref{ex-\bookid-5.9}{5.9}, \xref{ex-\bookid-5.13}{5.13}.
+
+\exercise{5.1}{}{cf. Axler, 2B}{Find a basis of \(\{(x, y, z, w) ∈ 𝐅^{4}\;{:}\;x = 3y, z = 7w\}\).}
+\exercise{5.2}{◆}{cf. Axler, 2B}{Which vector spaces have exactly one basis?}
+\exercise{5.3}{}{}{Show that 1, \(z − 1\), \((z − 1)^{2}\) is a basis of \(𝒫_{2}(𝐅)\).}
+\exercise{5.4}{}{cf. Axler, 2B}{If \(v_{1}\), \(v_{2}\), \(v_{3}\), \(v_{4}\) is a basis of \(V\), prove
+that \(v_{1} + v_{2}\), \(v_{2} + v_{3}\), \(v_{3} + v_{4}\), \(v_{4}\)
+is a basis.}
+\exercise{5.5}{◆}{cf. Axler, 2B}{Is there a basis of \(𝒫_{3}(𝐅)\) containing no polynomial of degree 2?}
+\exercise{5.6}{◆}{cf. Axler, 2B}{If \(V = U ⊕ W\), prove that a basis of \(U\) followed by a basis of
+\(W\) is a basis of \(V\).}
+\exercise{5.7}{}{}{Find two different complements of \(U = \{(x, 2x)\;{:}\;x ∈ ℝ\}\) in
+\(ℝ^{2}\).}
+\exercise{5.8}{}{}{Show that \((1, 0, 0)\), \((1, 1, 0)\), \((1, 1, 1)\) is a basis of
+\(𝐅^{3}\) and find the coordinates of \((a, b, c)\).}
+\exercise{5.9}{◆}{cf. Axler, 2B}{Let \(v_{1}\), \(v_{2}\), \(v_{3}\), \(v_{4}\) be a basis of \(V\) and
+\(U\) a subspace containing \(v_{1}\) and \(v_{2}\) but not \(v_{3}\) or
+\(v_{4}\). Must \(v_{1}\), \(v_{2}\) be a basis of \(U\)?}
+\exercise{5.10}{}{}{Show that \(𝐅^{∞}\) has no finite basis.}
+\exercise{5.11}{◆}{cf. Axler, 2C}{Show that \(U = \{p ∈ 𝒫_{3}(𝐅)\;{:}\;p(1) = 0\}\) is a subspace with
+basis \(z − 1\), \(z^{2} − 1\), \(z^{3} − 1\).}
+\exercise{5.12}{}{cf. Axler, 2C}{Find a complement of the subspace \(U\) of
+\xref{ex-III-5.11}{exercise 5.11}.}
+\exercise{5.13}{◆}{}{Prove that \(v_{1}\), \(\ldots\), \(v_{n}\) is a basis of \(V\) if and
+only if \((a_{1}, \ldots, a_{n}) ↦ a_{1}v_{1} + \cdots + a_{n}v_{n}\) is
+a bijection from \(𝐅^{n}\) to \(V\).}
+\exercise{5.14}{}{}{Find a basis of \(ℂ^{2}\) as a real vector space.}
+\exercise{5.15}{★}{}{If \(V\) is finite-dimensional and \(U\) is a subspace with
+\(\{0\} ≠ U ≠ V\), prove that \(U\) has infinitely many complements.}
+
+\hinthead
+
+\hint{5.2}{If \(v_{1}\), \(\ldots\), \(v_{n}\) is a basis with \(n ≥ 1\), try
+\(2v_{1}\), \(v_{2}\), \(\ldots\), \(v_{n}\).}
+\hint{5.5}{Combine \(z^{2}\) with \(z^{3}\).}
+\hint{5.6}{Use uniqueness in the direct sum.}
+\hint{5.9}{Look at \(\operatorname{span}(v_{1}, v_{2}, v_{3} + v_{4})\).}
+\hint{5.11}{Write a polynomial with \(p(1) = 0\) as
+\(a_{0} + a_{1}z + a_{2}z^{2} + a_{3}z^{3}\) with
+\(a_{0} = {−}(a_{1} + a_{2} + a_{3})\).}
+\hint{5.13}{Injective means independent; surjective means spanning.}
+\hint{5.15}{Tilt a basis vector of one complement by adding a multiple of a non-zero
+vector of \(U\).}

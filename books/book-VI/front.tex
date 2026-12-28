@@ -1,0 +1,88 @@
+\booktitle{Book VI}{Logic}{Propositional and predicate logic, completeness, and the intuitionistic logic of toposes}{Based on Dirk van Dalen, Logic and Structure, 5th ed. (Springer, 2013), chapters 2–4 and 6, with sections on Heyting algebras and on ZFC and forcing}
+\subhead{About this Book}
+
+This is the sixth Book of \emph{All the Way to \(Ω\)}. Book I used logic
+as a tool; this Book makes logic itself the object of study. A formula
+becomes a string of symbols built by fixed rules, a proof becomes a tree
+built by fixed rules, and ``true'' becomes ``true in a structure''. The
+central result, the completeness theorem, says that the two notions
+meet: a formula can be proved exactly when it is true in every
+structure. Then the Book drops one rule, proof by contradiction, and
+with it the law of excluded middle, and studies what remains:
+intuitionistic logic, with its Kripke models and its Heyting algebras.
+That is the logic that lives inside every topos, and Books VII--VIII
+depend on it.
+
+\xref{sec-VI-1}{Sections 1}--\xref{sec-VI-10}{10} follow chapters 2, 3,
+4 and 6 of Dirk van Dalen's \emph{Logic and Structure} (5th edition,
+Springer, 2013), in their own words and with their own exercises,
+leaving out what this book does not use (most of model theory, Skolem
+functions, ultraproducts, second-order logic, normalisation, Gödel's
+incompleteness theorems). \xref{sec-VI-11}{Section 11} (Heyting
+algebras) and \xref{sec-VI-12}{section 12} (\(\mathrm{ZFC}\), choice and
+forcing) are written for this book. Van Dalen's numbers are given as
+``van Dalen, Theorem 2.5.11'', and under each section title a grey line
+says which sections of van Dalen it covers.
+
+\ifwhole\else
+\subhead{How each section is built}
+
+Each section goes the same way: \textbf{the question} it answers,
+\textbf{the idea} with a drawing, then the numbered \textbf{definitions
+and results}, each with its example, and the key \textbf{proof, step by
+step}, with the reason (\emph{Why?}) under each step. Then come a worked
+\textbf{example}, now and then a real use \textbf{in practice}, the
+\textbf{common mistakes}, \textbf{looking ahead} (where the idea
+returns), one sentence to \textbf{remember}, and 15 \textbf{exercises}
+(unmarked \(=\) routine, ◆ \(=\) needs an idea, ★ \(=\) challenge) with
+hints after them. Each Part ends with \textbf{Prove it from memory}.
+
+The answers are at the end of the Book: click an exercise number to jump
+to its answer, and the number in the answer to jump back. References in
+blue are links too.
+
+\fi
+\subhead{How to use it}
+
+Keep two levels apart from the first page: the \emph{object language}
+(the formulas being studied, such as \(φ ∧ ψ\)) and the
+\emph{metalanguage} (ordinary mathematical English in which we prove
+things about them, such as ``if \(φ\) and \(ψ\) are tautologies, so is
+\(φ ∧ ψ\)''). Most confusions in logic come from mixing the two. Write
+natural deduction proofs out by hand: the rules feel arbitrary until you
+have used each of them a few times.
+
+\subhead{Notation}
+
+Formulas are written with \(∧\), \(∨\), \(→\), \(¬\), \(↔\), \(⊥\)
+(falsum), \(∀\) and \(∃\); Book I wrote \(⇒\) for implication between
+statements, and here \(→\) is a symbol inside formulas. \(Γ ⊢ φ\) means
+``\(φ\) can be derived from the hypotheses \(Γ\)'', and \(Γ ⊨ φ\) means
+``\(φ\) is true in every structure (or under every valuation) in which
+all of \(Γ\) is true''. \(⊢_{i}\) is derivability in intuitionistic
+logic. \(𝔄\), \(𝔅\) are structures with universes \(| 𝔄|\), \(| 𝔅|\). As
+in the whole book, \(ℕ = \{0, 1, 2, \ldots\}\).
+
+\contentspage
+\tocline{special-VI-ready}{}{Am I ready?}
+\tochead{part-VI-I}{Part I – Propositional logic}
+\tocline{sec-VI-1}{1}{Propositions and induction on formulas}
+\tocline{sec-VI-2}{2}{Semantics: valuations, tautologies, consequence}
+\tocline{sec-VI-3}{3}{Natural deduction}
+\tocline{sec-VI-4}{4}{Soundness and completeness}
+\tochead{part-VI-II}{Part II – Predicate logic}
+\tocline{sec-VI-5}{5}{Structures and first-order languages}
+\tocline{sec-VI-6}{6}{Semantics of predicate logic}
+\tocline{sec-VI-7}{7}{Natural deduction for predicate logic}
+\tocline{sec-VI-8}{8}{Completeness and compactness\toclabel{when needed}}
+\tochead{part-VI-III}{Part III – Intuitionistic logic}
+\tocline{sec-VI-9}{9}{Constructive reasoning and intuitionistic logic}
+\tocline{sec-VI-10}{10}{Kripke semantics}
+\tocline{sec-VI-11}{11}{Heyting algebras and algebraic semantics}
+\tochead{part-VI-IV}{Part IV – Foundations}
+\tocline{sec-VI-12}{12}{ZFC, choice and forcing\toclabel{when needed}}
+\tochead{special-VI-mixed}{Mixed problems}
+\tochead{special-VI-summary}{Summary sheet}
+\tochead{answers-VI}{Answers}
+\tochead{special-VI-refs}{References}
+\clearpage\setlength{\parskip}{7pt plus 2pt}

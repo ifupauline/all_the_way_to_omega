@@ -1,0 +1,65 @@
+\sectionpage{10}{Toposes side by side}{}
+
+\emph{Truth values} counts the subobjects of 1. \emph{Boolean} asks for
+\(A ∪ ¬A = X\) for all subobjects \(A\) of all objects \(X\).
+\emph{Points} are geometric morphisms from \(\mathbf{Set}\), up to
+isomorphism.
+
+\nopagebreak
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=1.264\hsize\raggedright\arraybackslash}X>{\hsize=0.730\hsize\raggedright\arraybackslash}X>{\hsize=0.973\hsize\raggedright\arraybackslash}X>{\hsize=1.032\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} Topos} & \leavevmode{\sffamily\bfseries\color{ac} Truth values} & \leavevmode{\sffamily\bfseries\color{ac} Boolean} & \leavevmode{\sffamily\bfseries\color{ac} Points} \\\midrule
+\(\mathbf{Set}\) & 2 & yes & one \\
+\(\mathbf{Set}^{2}\) & 4 & yes & two \\
+\(\mathbf{Bn}(I)\), sets over \(I\) & the subsets of \(I\) & yes & the elements of \(I\) \\
+\(\mathbf{Set}^{→}\) & 3 & no & two: the two sets of a function \\
+\(G\)-sets & 2 & yes & one, with automorphism group \(G\) \\
+\(M_{2}\)-sets & 2 & no & two: \(X\), and the fixed part \(0 · X\) \\
+\(\mathbf{Set}^{ω}\), sets through time & 0, 1, 2, \(\ldots\) and \(∞\) & no & the times \(n\), and ``in the long run'' \\
+\(\operatorname{Sh}(X)\), \(X\) a sober space & the open sets of \(X\) & only if every open set is closed & the points of \(X\) \\
+\(\operatorname{Sh}(B)\), \(B\) a complete Boolean algebra without
+atoms, \(0 ≠ 1\) & the elements of \(B\) & yes & none \\
+Schanuel topos & 2 & yes & the infinite sets \\
+\(𝒮[U]\), the object classifier & 3 & no & all sets \\
+Zariski topos & very many & no & the local rings \\
+Cohen's topos & very many & yes & none \\
+Freyd's topos & 2 & yes & not discussed in the Books \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+For the column on choice see \xref{sec-C-8}{section 8}.
+
+\head{How to read the table}
+
+\textbf{Number of truth values and Boolean are independent.} All four
+combinations occur: exactly two truth values or more than two, Boolean
+or not. The reason is that the first column looks only at subobjects of
+1, and the second at subobjects of everything.
+
+\figCtenGrid
+
+\textbf{The truth values do not determine the topos.} \(\mathbf{Set}\),
+the \(G\)-sets and the \(M_{2}\)-sets all have two. For the topos of
+sheaves on a sober space the truth values do determine everything.
+
+\textbf{Points can be few or many.} The table contains toposes with no
+points at all, and others, such as \(𝒮[U]\), with so many that they do
+not form a set. A point is a model of a theory in \(\mathbf{Set}\)
+(\xref{sec-C-6}{section 6}), so a topos without points is a consistent
+theory without models in \(\mathbf{Set}\). By Deligne's theorem
+(\xref{it-VIII-22.9}{Book VIII, Theorem 22.9}) this needs infinite
+disjunctions.
+
+\head{Which one should I try first?}
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.863\hsize\raggedright\arraybackslash}X>{\hsize=1.137\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} The statement is about} & \leavevmode{\sffamily\bfseries\color{ac} Try} \\\midrule
+truth values, negation & \(\mathbf{Set}^{→}\), then \(𝒪(ℝ)\) \\
+elements \(1 → A\) & \(\mathbf{Set}^{2}\); \(G\) acting on itself \\
+Boolean or not & \(M_{2}\)-sets and \(G\)-sets \\
+local and global & the circle; \(ℂ ∖ \{0\}\) \\
+presheaf or sheaf & constant presheaves on a two-point space \\
+time, persistence & \(\mathbf{Set}^{ω}\) \\
+points & \(\operatorname{Sh}(B)\) without atoms, \(BG\) \\
+choice & \(G → 1\); the Schanuel topos \\
+\(∀\), \(⇒\) and inverse images & a stalk of the continuous functions on \(ℝ\) \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}

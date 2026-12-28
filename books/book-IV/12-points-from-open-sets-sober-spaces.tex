@@ -1,0 +1,578 @@
+\gdef\seclabel{Core}\sectionpage{12}{Points from open sets: sober spaces and local homeomorphisms}{after Johnstone, Stone Spaces, ch. II; Mac Lane and Moerdijk, ch. II and IX\par\lab{You need} \xref{sec-IV-11}{Sections 11} (frames, frame maps, \(T_{0}\) spaces),
+\xref{sec-IV-4}{4} (closure, Hausdorff spaces) and \xref{sec-IV-5}{5}
+(continuous maps); \xref{sec-IV-8}{section 8} (connected spaces, for the
+exercises)}
+
+\head{The question}
+
+\xref{sec-IV-11}{Section 11} turned a space \(X\) into a frame \(𝒪(X)\).
+This section asks two questions. Can \(X\) be recovered from \(𝒪(X)\)?
+And how do spaces that ``lie over'' \(X\) describe data that can be
+glued?
+
+\head{The idea}
+
+Let \(1 = \{∗\}\) be a one-point space. Its open sets are \(∅\) and 1,
+so \(𝒪(1) = \{∅, 1\}\) is a chain with two elements: ``false'' and
+``true''.
+
+A point of \(X\) is recorded in \(𝒪(X)\) by the open sets that contain
+it. Abstractly, a frame map \(p\;{:}\;𝒪(X) → 𝒪(1)\) answers every ``open
+question'' \(U\) with true or false, consistently: \(X\) is true,
+``\(U\) and \(V\)'' is true exactly when both are, and a union is true
+exactly when one of its members is. Every point \(x\) gives such an
+answer, \(ε_{x}\).
+
+\figIVtwelvePoint
+
+A space is sober when every consistent answer comes from exactly one
+point. This can fail in two ways: two points may give the same answers
+(the space is not \(T_{0}\)), or an answer may come from no point at all
+(a ``missing point'', like the generic point of the cofinite topology in
+\xref{ex-IV-12.11}{exercise 12.11}).
+
+\Needspace{14\baselineskip}
+
+\head{Irreducible closed sets and sober spaces}
+
+We use the specialisation preorder and the notation \(\bar{x}\) for the
+closure of \(\{x\}\) from \xref{sec-IV-11}{section 11}.
+
+\nexttarget{it-\bookid-12.1}\statement{Definition 12.1}{Irreducible closed set}{}{A closed set \(F\) of \(X\) is \emph{irreducible} if \(F ≠ ∅\) and,
+whenever \(F ⊆ F_{1} ∪ F_{2}\) with \(F_{1}\), \(F_{2}\) closed,
+\(F ⊆ F_{1}\) or \(F ⊆ F_{2}\). Equivalently
+(\xref{ex-IV-12.4}{exercise 12.4}): \(F ≠ ∅\), and any two open sets
+that both meet \(F\) have an intersection that meets \(F\).}
+
+\nexttarget{it-\bookid-12.2}\statement{Lemma 12.2}{}{}{For every point \(x\) of \(X\), \(\bar{x}\) is irreducible.}
+
+\emph{Proof.} \(\bar{x}\) contains \(x\), so it is not empty. If
+\(\bar{x} ⊆ F_{1} ∪ F_{2}\) with \(F_{1}\), \(F_{2}\) closed, then \(x\)
+lies in \(F_{1}\) or in \(F_{2}\), say \(F_{1}\). Then \(F_{1}\) is a
+closed set containing \(x\), so \(\bar{x} ⊆ F_{1}\). ∎
+
+\nexttarget{it-\bookid-12.3}\statement{Definition 12.3}{Sober space}{}{A space \(X\) is \emph{sober} if every irreducible closed set \(F\) is
+the closure of exactly one point: there is exactly one \(x ∈ X\) with
+\(F = \bar{x}\). This \(x\) is the \emph{generic point} of \(F\).}
+
+\nexttarget{it-\bookid-12.4}\statement{Proposition 12.4}{}{}{Every sober space is \(T_{0}\).}
+
+\emph{Proof.} If \(x ≤ y\) and \(y ≤ x\), then \(x ∈ \bar{y}\) gives
+\(\bar{x} ⊆ \bar{y}\), and likewise \(\bar{y} ⊆ \bar{x}\). So \(x\) and
+\(y\) are both generic points of the irreducible closed set \(\bar{x}\)
+(\xref{it-IV-12.2}{Lemma 12.2}), and \(x = y\) because the generic point
+is unique. So \(≤\) is antisymmetric, and \(X\) is \(T_{0}\) by
+\xref{it-IV-11.11}{Proposition 11.11}. ∎
+
+The Sierpiński space is sober (\xref{ex-IV-12.1}{exercise 12.1}). Every
+Hausdorff space is sober (\xref{it-IV-12.13}{Theorem 12.13} below). A
+two-point space with only \(∅\) and itself open is not \(T_{0}\), hence
+not sober, and an infinite set with the cofinite topology is \(T_{1}\)
+(every one-point set is closed) but not sober
+(\xref{ex-IV-12.2}{exercises 12.2} and \xref{ex-IV-12.11}{12.11}).
+
+\head{The points of a frame}
+
+\nexttarget{it-\bookid-12.5}\statement{Definition 12.5}{Points of a frame}{}{A \emph{point} of the frame \(𝒪(X)\) is a frame map
+\(p\;{:}\;𝒪(X) → 𝒪(1)\). Each point \(x ∈ X\) gives one, \(ε_{x}\), with
+\(ε_{x}(U) = 1\) if \(x ∈ U\) and \(ε_{x}(U) = ∅\) otherwise. In fact
+\(ε_{x}\) is the frame map \(\hat{x}^{-1}\) of the continuous map
+\(\hat{x}\;{:}\;1 → X\), \(∗ ↦ x\) (\xref{it-IV-11.8}{Theorem 11.8}).}
+
+Since its values are \(∅\) and 1, a point \(p\) is fixed by the set
+\(P = \{U\;{:}\;p(U) = 1\}\). The sets of open sets that arise in this
+way are the \emph{completely prime filters}
+(\xref{ex-IV-12.3}{exercise 12.3}): sets \(P\) of open sets with
+
+(a) \(X ∈ P\);
+
+(b) \(U\), \(V ∈ P\) implies \(U ∩ V ∈ P\);
+
+(c) \(U ∈ P\) and \(U ⊆ V\) imply \(V ∈ P\);
+
+(d) if a union \(⋃_{i}U_{i}\) is in \(P\), then some \(U_{i}\) is in
+\(P\) (for the empty family: \(∅ ∉ P\)).
+
+They are like the filters of \xref{it-IV-10.5}{Definition 10.5}, but
+made of open sets, and \(∅ ∉ P\) follows from (d). For \(ε_{x}\), \(P\)
+is the set of open sets containing \(x\).
+
+\nexttarget{it-\bookid-12.6}\statement{Theorem 12.6}{Points from open sets}{}{Let \(X\) be a space.
+
+\begin{itemize}
+\tightlist
+\item
+  Let \(p\) be a point of \(𝒪(X)\). Let \(W_{p}\) be the union of all
+  open sets \(U\) with \(p(U) = ∅\), and \(F_{p} = X ∖ W_{p}\). Then
+  \(F_{p}\) is an irreducible closed set, and for every open \(U\),
+  \(p(U) = 1\) if and only if \(U\) meets \(F_{p}\).
+\item
+  Let \(F\) be an irreducible closed set. Then \(p_{F}(U) = 1\) if \(U\)
+  meets \(F\), and \(p_{F}(U) = ∅\) otherwise, defines a point \(p_{F}\)
+  of \(𝒪(X)\).
+\item
+  The maps \(p ↦ F_{p}\) and \(F ↦ p_{F}\) are inverse bijections
+  between the points of \(𝒪(X)\) and the irreducible closed sets of
+  \(X\). Under them, \(ε_{x}\) corresponds to \(\bar{x}\).
+\end{itemize}}
+
+\figIVtwelveMeets
+
+\head{Proof, step by step: points from open sets (Theorem 12.6)}
+
+\begin{steps}
+\step{\(W_{p}\) is the largest open set sent to \(∅\).}{A frame map preserves joins, including the empty one, so the ``false''
+open sets have a largest member.}{\(p\) preserves all joins, so \(p(W_{p})\) is the union of the sets
+\(p(U) = ∅\), which is \(∅\). Every open \(U\) with \(p(U) = ∅\) lies
+inside \(W_{p}\) by definition.}
+\step{\(F_{p}\) is a non-empty closed set, and \(p(U) = 1\) iff \(U\) meets
+\(F_{p}\).}{Frame maps preserve order (\xref{it-IV-11.3}{Definition 11.3}), and
+\(U\) misses \(X ∖ W_{p}\) exactly when \(U ⊆ W_{p}\).}{\(F_{p}\) is closed as the complement of an open set. If \(p(U) = ∅\),
+then \(U ⊆ W_{p}\), so \(U\) misses \(F_{p}\). If \(U\) misses
+\(F_{p}\), then \(U ⊆ W_{p}\), so \(p(U) ⊆ p(W_{p}) = ∅\). In particular
+\(p(X) = 1\) forces \(X\) to meet \(F_{p}\): \(F_{p} ≠ ∅\).}
+\step{\(F_{p}\) is irreducible.}{This is the open-set form of irreducibility
+(\xref{it-IV-12.1}{Definition 12.1}), and \(p\) preserves binary meets.}{If \(U\) and \(V\) are open and both meet \(F_{p}\), then
+\(p(U) = p(V) = 1\), so \(p(U ∩ V) = p(U) ∩ p(V) = 1\), and \(U ∩ V\)
+meets \(F_{p}\) by step 2.}
+\step{\(p_{F}\) is a point.}{Each frame law for \(p_{F}\) is one property of \(F\).}{\(p_{F}(X) = 1\) because \(F ≠ ∅\). A union \(⋃_{i}U_{i}\) meets \(F\)
+iff some \(U_{i}\) does, so \(p_{F}\) preserves all joins (for the empty
+family, \(∅\) does not meet \(F\)). If \(U ∩ V\) meets \(F\), so do
+\(U\) and \(V\); conversely, if \(U\) and \(V\) both meet \(F\), so does
+\(U ∩ V\), because \(F\) is irreducible.}
+\step{The two constructions are inverse.}{A point of \(𝒪(X)\) and an irreducible closed set are two descriptions
+of the same thing: which open sets are ``true''.}{Starting from \(p\), step 2 says \(p_{F}\) for \(F = F_{p}\) takes the
+value 1 exactly where \(p\) does, so it is \(p\). Starting from \(F\),
+the open sets missing \(F\) are the open subsets of \(X ∖ F\), and
+\(X ∖ F\) is itself open, so their union is \(X ∖ F\) and the closed set
+we get back is \(F\).
+
+Finally \(ε_{x}(U) = 1\) iff \(x ∈ U\) iff \(U\) meets \(\bar{x}\) (if
+\(U\) meets \(\bar{x}\) at \(z\), then \(U\) is an open set containing
+\(z ∈ \bar{x}\), so it meets \(\{x\}\), by
+\xref{it-IV-4.6}{Theorem 4.6}). So \(ε_{x} = p_{F}\) for
+\(F = \bar{x}\). ∎}
+\end{steps}
+
+\nexttarget{it-\bookid-12.7}\statement{Corollary 12.7}{}{}{\(X\) is sober if and only if \(x ↦ ε_{x}\) is a bijection from \(X\) to
+the set of points of \(𝒪(X)\).}
+
+\emph{Proof.} By \xref{it-IV-12.6}{Theorem 12.6}, \(x ↦ ε_{x}\) is the
+map \(x ↦ \bar{x}\), into the irreducible closed sets
+(\xref{it-IV-12.2}{Lemma 12.2}), followed by a bijection. So it is a
+bijection iff every irreducible closed set is \(\bar{x}\) for exactly
+one \(x\), which is the definition of sober. ∎
+
+So the points of a sober space can be read off from its frame of open
+sets alone. The same holds for continuous maps.
+
+\head{Continuous maps from frame maps}
+
+\nexttarget{it-\bookid-12.8}\statement{Theorem 12.8}{Continuous maps from frame maps}{}{Let \(X\) be a space and \(Y\) a sober space. Then \(f ↦ f^{-1}\) is a
+bijection from the continuous maps \(X → Y\) to the frame maps
+\(𝒪(Y) → 𝒪(X)\). More precisely:
+
+\nopagebreak
+
+(i) If \(Y\) is \(T_{0}\), two continuous maps \(f\), \(g\;{:}\;X → Y\)
+with \(f^{-1} = g^{-1}\) are equal.
+
+(ii) If \(Y\) is sober, every frame map \(φ\;{:}\;𝒪(Y) → 𝒪(X)\) is
+\(f^{-1}\) for some continuous \(f\;{:}\;X → Y\).}
+
+A sober space is \(T_{0}\) (\xref{it-IV-12.4}{Proposition 12.4}), so (i)
+gives injectivity and (ii) surjectivity. We prove (i) here. Part (ii) is
+only stated in the text; it follows from
+\xref{it-IV-12.7}{Corollary 12.7}, and the answer to
+\xref{ex-IV-12.15}{exercise 12.15} (★) proves it.
+
+\emph{Proof of (i).} Let \(x ∈ X\). For every open \(V\) of \(Y\),
+\(f(x) ∈ V\) iff \(x ∈ f^{-1}(V) = g^{-1}(V)\) iff \(g(x) ∈ V\).
+
+So \(f(x)\) and \(g(x)\) lie in exactly the same open sets. Since \(Y\)
+is \(T_{0}\), \(f(x) = g(x)\). ∎
+
+Both hypotheses are needed. If \(Y\) has two points and only the open
+sets \(∅\) and \(Y\), the two maps \(1 → Y\) have the same frame map, so
+(i) fails. If \(Y\) is an infinite set with the cofinite topology, some
+frame map \(𝒪(Y) → 𝒪(1)\) comes from no point, so (ii) fails for
+\(X = 1\) (\xref{ex-IV-12.11}{exercise 12.11}).
+
+Hausdorff spaces are sober, so the spaces of analysis lose nothing when
+they are replaced by their frames of open sets: their points are the
+points of the frame (\xref{it-IV-12.7}{Corollary 12.7}), and their
+continuous maps are the frame maps in the other direction
+(\xref{it-IV-12.8}{Theorem 12.8}). This is the starting point of
+\emph{pointless topology}: a frame can be treated as a space even when
+it has few or no points.
+
+\Needspace{20\baselineskip}
+
+\head{Spaces lying over \(X\)}
+
+Now spaces lying over \(X\). A local homeomorphism \(p\;{:}\;E → X\) is
+a space laid over \(X\) in sheets: near each of its points, \(E\) looks
+exactly like a piece of \(X\). The map \(ℝ → S^{1}\) winds the line
+around the circle like a helix seen from above.
+
+\figIVtwelveHelix
+
+\nexttarget{it-\bookid-12.9}\statement{Definition 12.9}{Local homeomorphism}{}{A continuous map \(p\;{:}\;E → X\) is a \emph{local homeomorphism} (or
+\emph{étale map}) if every \(e ∈ E\) has an open neighbourhood \(V\)
+such that \(p(V)\) is open in \(X\) and \(p\) restricted to \(V\) is a
+homeomorphism \(V → p(V)\), both with the subspace topology. The
+\emph{fibre} over \(x ∈ X\) is \(p^{-1}(\{x\})\).}
+
+\nexttarget{it-\bookid-12.10}\statement{Definition 12.10}{Section}{}{Let \(p\;{:}\;E → X\) be continuous and \(U ⊆ X\) open. A \emph{section}
+of \(p\) over \(U\) is a continuous map \(s\;{:}\;U → E\) with
+\(p(s(x)) = x\) for every \(x ∈ U\). We write \(Γ(U)\) for the set of
+sections over \(U\). If \(V ⊆ U\) is open, the \emph{restriction}
+\(s|V\) is in \(Γ(V)\).}
+
+A section over \(U\) chooses one sheet above each point of \(U\),
+continuously.
+
+\figIVtwelveSection
+
+\nexttarget{it-\bookid-12.11}\statement{Proposition 12.11}{}{}{Let \(p\;{:}\;E → X\) be a local homeomorphism.
+
+(1) \(p\) is an open map (\xref{it-IV-7.4}{Definition 7.4}): \(p(W)\) is
+open in \(X\) for every open \(W ⊆ E\).
+
+(2) Every fibre \(p^{-1}(\{x\})\) is discrete as a subspace of \(E\).
+
+(3) If \(s\) and \(t\) are sections of \(p\) over an open set \(U\), the
+set \(\{x ∈ U\;{:}\;s(x) = t(x)\}\) is open in \(X\).}
+
+\emph{Proof.} (1) Let \(e ∈ W\), and take \(V\) as in
+\xref{it-IV-12.9}{Definition 12.9}. \(W ∩ V\) is open in \(V\), and
+\(p\) restricted to \(V\) is a homeomorphism onto \(p(V)\), so
+\(p(W ∩ V)\) is open in \(p(V)\). As \(p(V)\) is open in \(X\),
+\(p(W ∩ V)\) is open in \(X\) (\xref{it-IV-3.3}{Lemma 3.3}). So \(p(W)\)
+is a union of open sets, one for each \(e ∈ W\).
+
+(2) If \(e\) is in the fibre over \(x\) and \(V\) is as in
+\xref{it-IV-12.9}{Definition 12.9}, \(p\) is injective on \(V\), so
+\(V ∩ p^{-1}(\{x\}) = \{e\}\). So \(\{e\}\) is open in the fibre.
+
+(3) Let \(s(x) = t(x) = e\), and take \(V\) as in
+\xref{it-IV-12.9}{Definition 12.9}. Then \(N = s^{-1}(V) ∩ t^{-1}(V)\)
+is open in \(U\), hence in \(X\), and contains \(x\). For
+\(x^{\prime} ∈ N\), \(s(x^{\prime})\) and \(t(x^{\prime})\) lie in \(V\)
+and have the same image \(x^{\prime}\) under \(p\), which is injective
+on \(V\); so \(s(x^{\prime}) = t(x^{\prime})\). ∎
+
+\head{The line over the circle}
+
+\nexttarget{it-\bookid-12.12}\statement{Proposition 12.12}{The circle}{}{Let \(S^{1} = \{(x, y) ∈ ℝ^{2}\;{:}\;x^{2} + y^{2} = 1\}\), with the
+subspace topology, and \(p\;{:}\;ℝ → S^{1}\), \(p(t) =\) (cos \(2πt\),
+sin \(2πt\)). Then \(p\) is a local homeomorphism. For the open upper
+half-circle \(H = \{(x, y) ∈ S^{1}\;{:}\;y > 0\}\), \(p^{-1}(H)\) is the
+union of the disjoint intervals \((n, n + 1/2)\), \(n ∈ ℤ\), and \(p\)
+maps each of them homeomorphically onto \(H\).}
+
+\head{Proof: the line over the circle (Proposition 12.12)}
+
+\begin{steps}
+\step{What lies over \(H\).}{}{\(p\) is continuous, since its components are
+(\xref{it-IV-5.10}{Theorem 5.10} and \xref{it-IV-5.8}{Theorem 5.8} (e)).
+\(p(t) ∈ H\) iff sin \(2πt > 0\) iff \(t ∈ (n, n + 1/2)\) for some
+\(n ∈ ℤ\).}
+\step{A map back.}{}{Fix \(n\) and let \(I = (n, n + 1/2)\). On \(H\) we have
+\({−}1 < x < 1\), so $q(x,y)=n+\arccos(x)/(2\pi)$ is a continuous map
+\(H → I\) (its values lie in \(I\) because $\arccos x\in(0,\pi)$).}
+\step{It is the inverse.}{}{It is inverse to \(p\) on \(I\): for \(t ∈ I\), the angle \(2π(t − n)\)
+lies in \((0, π)\), where $\arccos(\cos\theta)=\theta$, so
+\(q(p(t)) = t\); and for \((x, y) ∈ H\) with
+$\theta=\arccos x\in(0,\pi)$, $p(q(x,y))=(\cos\theta,\ \sin\theta)$
+\(= (x, \sqrt{1 − x^{2}}) = (x, y)\), because \(y > 0\). So \(p\) maps
+\(I\) homeomorphically onto \(H\), which is open in \(S^{1}\).}
+\step{The other half-circles.}{}{The lower half-circle \((y < 0)\) and the right and left half-circles
+\((x > 0, x < 0)\) work the same way, with the inverses given in
+\xref{ex-IV-12.9}{exercise 12.9}. Every point of \(S^{1}\) lies in one
+of these four open half-circles, so every \(t ∈ ℝ\) lies in an open
+interval mapped homeomorphically onto an open half-circle. ∎}
+\end{steps}
+
+Each point of \(S^{1}\) has infinitely many preimages, one in each
+interval \([n, n + 1)\), \(n ∈ ℤ\): \(p\) is a local homeomorphism, not
+a homeomorphism. It is the standard example of a \emph{covering map}:
+every point of \(S^{1}\) has an open neighbourhood whose preimage is a
+disjoint union of open sets, each mapped homeomorphically onto it.
+
+Over \(H\) there are sections, one for each \(n\), namely the maps \(q\)
+above: choices of a continuous angle. Over all of \(S^{1}\) there is
+none (\xref{ex-IV-12.13}{exercise 12.13}).
+
+\head{Back to points: Hausdorff spaces are sober}
+
+\nexttarget{it-\bookid-12.13}\statement{Theorem 12.13}{Hausdorff spaces are sober}{}{Every Hausdorff space is sober.}
+
+\figIVtwelveSplit
+
+\emph{Proof.} Let \(X\) be Hausdorff and \(F\) an irreducible closed
+set. \(F\) is not empty; let \(x ∈ F\). Suppose \(F\) contains a point
+\(y ≠ x\). Choose disjoint open sets \(U ∋ x\) and \(V ∋ y\). Since
+\(U ∩ V = ∅\), the closed sets \(X ∖ U\) and \(X ∖ V\) cover \(X\), so
+\(F ⊆ (X ∖ U) ∪ (X ∖ V)\). By irreducibility \(F ⊆ X ∖ U\) or
+\(F ⊆ X ∖ V\). But \(x ∈ F ∩ U\) and \(y ∈ F ∩ V\), a contradiction. So
+\(F = \{x\}\).
+
+One-point sets are closed in a Hausdorff space
+(\xref{it-IV-4.14}{Theorem 4.14}), so \(F = \bar{x}\). The point is
+unique: if \(F = \bar{y}\), then \(\bar{y} = \{y\}\), so \(y = x\). ∎
+
+The converse is false: the Sierpiński space is sober but not Hausdorff
+(\xref{ex-IV-12.1}{exercise 12.1}).
+
+\head{Sections restrict and glue}
+
+Let \(p\;{:}\;E → X\) be a local homeomorphism. Near a point of the
+image \(p(E)\), sections over small sets are easy to find; whether they
+fit together over a bigger set is the question.
+\xref{it-IV-12.14}{Theorem 12.14} says that they always fit when they
+agree where they overlap, and \xref{ex-IV-12.13}{exercise 12.13} shows
+that this agreement can fail: the local angles of the circle cannot be
+fitted into one continuous angle.
+
+\figIVtwelveGlue
+
+\nexttarget{it-\bookid-12.14}\statement{Theorem 12.14}{Sections restrict and glue}{}{Let \(p\;{:}\;E → X\) be any continuous map, and \(Γ(U)\) the set of
+sections of \(p\) over the open set \(U\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(s ∈ Γ(U)\) and \(W ⊆ V ⊆ U\) are open, then \(s|V ∈ Γ(V)\) and
+  \((s|V)|W = s|W\).
+\item
+  Let \(U = ⋃_{i}U_{i}\) with each \(U_{i}\) open, and let
+  \(s_{i} ∈ Γ(U_{i})\) be sections that agree on overlaps:
+  \(s_{i}(x) = s_{j}(x)\) for all \(i\), \(j\) and all
+  \(x ∈ U_{i} ∩ U_{j}\). Then there is exactly one \(s ∈ Γ(U)\) with
+  \(s|U_{i} = s_{i}\) for every \(i\).
+\end{itemize}}
+
+\head{Proof: sections restrict and glue (Theorem 12.14)}
+
+\begin{steps}
+\step{Restriction.}{}{The restriction of a continuous map to a subspace is continuous
+(\xref{it-IV-5.8}{Theorem 5.8} (d)), and \(p(s(x)) = x\) still holds;
+restricting in two steps or in one gives the same function.}
+\step{The glued function.}{}{For gluing, define \(s(x) = s_{i}(x)\) for any \(i\) with \(x ∈ U_{i}\).
+Some \(i\) exists since the \(U_{i}\) cover \(U\), and the value does
+not depend on \(i\), because the \(s_{i}\) agree on overlaps.}
+\step{It is a section.}{}{Then \(p(s(x)) = p(s_{i}(x)) = x\), and \(s|U_{i} = s_{i}\) is
+continuous for each \(i\). The \(U_{i}\) are open sets covering \(U\),
+so \(s\) is continuous by the local formulation of continuity
+(\xref{it-IV-5.8}{Theorem 5.8} (f)).}
+\step{It is the only one.}{}{If \(s^{\prime} ∈ Γ(U)\) also satisfies \(s^{\prime}|U_{i} = s_{i}\) for
+all \(i\), then \(s^{\prime}(x) = s_{i}(x) = s(x)\) for every \(x\), so
+\(s^{\prime} = s\). ∎}
+\end{steps}
+
+\nexttarget{it-\bookid-12.15}\statement{Corollary 12.15}{Continuous functions restrict and glue}{}{For open \(U ⊆ X\), let \(C(U)\) be the set of continuous functions
+\(U → ℝ\). If \(f ∈ C(U)\) and \(V ⊆ U\) is open, then \(f|V ∈ C(V)\).
+If \(U = ⋃_{i}U_{i}\) with \(U_{i}\) open, and \(f_{i} ∈ C(U_{i})\)
+agree on overlaps, then there is exactly one \(f ∈ C(U)\) with
+\(f|U_{i} = f_{i}\) for every \(i\).}
+
+\emph{Proof.} Apply \xref{it-IV-12.14}{Theorem 12.14} to the projection
+\(π\;{:}\;X × ℝ → X\). A section of \(π\) over \(U\) has the form
+\(s(x) = (x, f(x))\) for a function \(f\;{:}\;U → ℝ\), and \(s\) is
+continuous iff \(f\) is, since the first component, the inclusion of
+\(U\), is continuous (\xref{it-IV-5.10}{Theorem 5.10}). So \(s ↦ f\) is
+a bijection from the sections of \(π\) over \(U\) to \(C(U)\), and it
+turns restriction of sections into restriction of functions. ∎
+
+That ``restrict and glue'' property, for sections and in particular for
+continuous real functions (\xref{it-IV-12.15}{Corollary 12.15}), is the
+\emph{sheaf condition}; \xref{sec-VII-23}{Book VII, section 23}, defines
+sheaves, and Book VIII studies them. A sheaf on \(X\) is a system of
+sets \(Γ(U)\), one for each open \(U\), with restrictions, in which
+compatible local pieces glue in exactly one way.
+
+So \(U ↦ C(U)\) is a sheaf. Note that \(π\;{:}\;X × ℝ → X\) is not a
+local homeomorphism if \(X ≠ ∅\) (its fibres are copies of \(ℝ\), which
+is not discrete); \xref{it-IV-12.14}{Theorem 12.14} does not need one.
+What local homeomorphisms add is a converse: Book VIII shows that every
+sheaf on \(X\) is the sheaf of sections of a local homeomorphism over
+\(X\). We only state this here.
+
+\head{Example: recovering the points of a three-point space}
+
+Take again \(X = \{a, b, c\}\) with open sets \(∅\), \(\{a\}\),
+\(\{b\}\), \(\{a, b\}\) and \(X\) (\xref{sec-IV-11}{section 11}).
+
+\emph{Closed sets and closures.} The closed sets are the complements
+\(X\), \(\{b, c\}\), \(\{a, c\}\), \(\{c\}\) and \(∅\). The closure of a
+point is the smallest closed set containing it: \(\bar{a} = \{a, c\}\),
+\(\bar{b} = \{b, c\}\) and \(\bar{c} = \{c\}\).
+
+\emph{Irreducible closed sets.} By \xref{it-IV-12.2}{Lemma 12.2},
+\(\bar{c} = \{c\}\), \(\bar{a} = \{a, c\}\) and \(\bar{b} = \{b, c\}\)
+are irreducible. \(X\) is not: \(X ⊆ \{a, c\} ∪ \{b, c\}\), but \(X\)
+lies in neither. And \(∅\) is never irreducible. So the irreducible
+closed sets are \(\{c\}\), \(\{a, c\}\) and \(\{b, c\}\), the closures
+of \(c\), \(a\) and \(b\), each of exactly one point. \(X\) is sober.
+
+\emph{Points of the frame, directly.} A frame map
+\(p\;{:}\;𝒪(X) → 𝒪(1)\) has \(p(∅) = ∅\) and \(p(X) = 1\). Since
+\(\{a\} ∩ \{b\} = ∅\), \(p(\{a\})\) and \(p(\{b\})\) cannot both be 1,
+and \(p(\{a, b\}) = p(\{a\}) ∪ p(\{b\})\). That leaves three
+possibilities, and each is one of the \(ε_{x}\):
+
+\nopagebreak
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}lllll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} point \(p\)} & \leavevmode{\sffamily\bfseries\color{ac} \(p(\{a\})\)} & \leavevmode{\sffamily\bfseries\color{ac} \(p(\{b\})\)} & \leavevmode{\sffamily\bfseries\color{ac} \(p(\{a, b\})\)} & \leavevmode{\sffamily\bfseries\color{ac} \(F_{p}\)} \\\midrule
+\(ε_{a}\) & 1 & \(∅\) & 1 & \(\{a, c\}\) \\
+\(ε_{b}\) & \(∅\) & 1 & 1 & \(\{b, c\}\) \\
+\(ε_{c}\) & \(∅\) & \(∅\) & \(∅\) & \(\{c\}\) \\
+\bottomrule\end{tabular}}\par\vspace{8pt}
+
+Each of these is a frame map, as one checks on the five open sets. So
+\(𝒪(X)\) has exactly three points, one for each element of \(X\), as
+\xref{it-IV-12.7}{Corollary 12.7} predicts. For the third,
+\(W_{p} = \{a, b\}\) is the largest open set sent to \(∅\), and
+\(F_{p} = \{c\} = \bar{c}\), as in \xref{it-IV-12.6}{Theorem 12.6}.
+
+\emph{A contrast.} On \(Z = \{u, v\}\) with open sets \(∅\) and \(Z\)
+only, a frame map must send \(∅\) to \(∅\) and \(Z\) to 1: there is
+exactly one, and \(ε_{u} = ε_{v}\). The frame cannot tell \(u\) from
+\(v\). \(Z\) is not \(T_{0}\), hence not sober.
+
+\begin{mistakes}
+\mistake{Thinking that sober means \(T_{1}\) or Hausdorff.}{Hausdorff implies sober, and sober implies \(T_{0}\), but the Sierpiński
+space is sober and not \(T_{1}\), and the cofinite topology on an
+infinite set is \(T_{1}\) and not sober.}
+\mistake{Thinking a local homeomorphism is injective, or a homeomorphism onto its
+image.}{Only small pieces of \(E\) map homeomorphically; \(ℝ → S^{1}\) is onto
+and every fibre is infinite.}
+\mistake{Expecting local sections to glue whenever they exist.}{They glue when they agree on the overlaps; \(ℝ → S^{1}\) has sections
+over each open half-circle but none over \(S^{1}\).}
+\mistake{Getting the direction wrong.}{A continuous map \(X → Y\) gives a frame map \(𝒪(Y) → 𝒪(X)\), and a
+point of \(X\), seen as a map \(1 → X\), gives a frame map
+\(𝒪(X) → 𝒪(1)\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Book VIII studies \emph{locales}, which are frames treated as spaces,
+and proves that sober spaces are exactly the spaces that can be
+recovered from their locales; \xref{it-IV-12.8}{Theorem 12.8} is the
+core of that result.
+
+The sets \(Γ(U)\), with their restriction maps, form a functor
+\(𝒪(X)^{\mathrm{op}} → \mathbf{Set}\), a presheaf on \(𝒪(X)\)
+(\xref{sec-V-2}{Book V, section 2}), and
+\xref{it-IV-12.14}{Theorem 12.14} says that it is a sheaf; Book VIII
+shows that sheaves on \(X\) and local homeomorphisms over \(X\) are the
+same thing. For the inclusion of an open set \(U ⊆ X\), \(Γ(W)\) has one
+element if \(W ⊆ U\) and none otherwise
+(\xref{ex-IV-12.6}{exercise 12.6}): an open set, seen as a sheaf, is a
+truth value again, as in \xref{sec-IV-11}{section 11}.
+
+Book VII calls a map \(1 → X\) an element of \(X\); for spaces, the
+points of \(X\) are the maps \(1 → X\), and if \(X\) is sober,
+\xref{it-IV-12.7}{Corollary 12.7} recovers them from the open sets
+alone.
+
+\takeaway{A sober space, for instance any Hausdorff space, can be rebuilt from its
+frame of open sets: its points are the frame maps \(𝒪(X) → 𝒪(1)\), and
+its continuous maps are the frame maps going the other way. Sections of
+a continuous map, in particular continuous real functions, restrict and
+glue: this is the sheaf condition.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-12.5}{12.5},
+\xref{ex-\bookid-12.7}{12.7}, \xref{ex-\bookid-12.8}{12.8},
+\xref{ex-\bookid-12.11}{12.11}, \xref{ex-\bookid-12.13}{12.13}.
+
+\exercise{12.1}{}{}{For the Sierpiński space \(S\), find the closed sets, \(\bar{0}\) and
+\(\bar{1}\), and the irreducible closed sets. Show that \(S\) is sober
+but that \(\{1\}\) is not closed. List the points of \(𝒪(S)\) and match
+them with \(ε_{0}\) and \(ε_{1}\).}
+\exercise{12.2}{}{}{Let \(Z = \{u, v\}\) with open sets \(∅\) and \(Z\). Show that \(Z\) is
+not \(T_{0}\), find its irreducible closed sets, show that it is not
+sober, and count the points of \(𝒪(Z)\).}
+\exercise{12.3}{}{}{Show that \(p ↦ \{U\;{:}\;p(U) = 1\}\) is a bijection from the points of
+\(𝒪(X)\) to the completely prime filters of open sets of \(X\)
+(\xref{it-IV-12.5}{Definition 12.5}).}
+\exercise{12.4}{}{}{Prove that a closed set \(F\) is irreducible if and only if \(F ≠ ∅\)
+and any two open sets that both meet \(F\) have an intersection that
+meets \(F\).}
+\exercise{12.5}{}{}{For the space \(X = \{a, b, c\}\) with open sets \(∅\), \(\{a\}\),
+\(\{a, b\}\) and \(X\) (\xref{ex-IV-11.4}{exercise 11.4}), find the
+closures of the points and the irreducible closed sets. Is \(X\) sober?}
+\exercise{12.6}{}{}{Let \(U\) be an open subset of \(X\) and \(i\;{:}\;U → X\) the
+inclusion. Show that \(i\) is a local homeomorphism, and that for open
+\(W ⊆ X\), \(Γ(W)\) has exactly one element if \(W ⊆ U\) and is empty
+otherwise.}
+\exercise{12.7}{}{}{Let \(D\) be a discrete space. Show that the projection \(X × D → X\) is
+a local homeomorphism, and that its sections over \(U\) correspond to
+the continuous maps \(U → D\), which are the functions that are constant
+near each point.}
+\exercise{12.8}{}{}{For \(n ≥ 1\), let \(f_{n}\) be the identity map of \(({−}n, n)\), a
+bounded continuous function. Show that the \(f_{n}\) agree on overlaps,
+and conclude that bounded continuous functions do not satisfy the gluing
+part of \xref{it-IV-12.15}{Corollary 12.15}.}
+\exercise{12.9}{}{}{In \xref{it-IV-12.12}{Proposition 12.12}, show that \(p\) maps
+\((n − 1/2, n)\) homeomorphically onto the lower half-circle
+\(\{y < 0\}\), with inverse $(x,y)\mapsto n-\arccos(x)/(2\pi)$. State
+the analogous inverses for the right half-circle on
+\((n − 1/4, n + 1/4)\) and the left half-circle on
+\((n + 1/4, n + 3/4)\).}
+\exercise{12.10}{◆}{}{Prove that a composite of two local homeomorphisms is a local
+homeomorphism.}
+\exercise{12.11}{◆}{}{Let \(X\) be an infinite set with the cofinite topology (the open sets
+are \(∅\) and the complements of finite sets). Show that \(X\) is
+\(T_{1}\) and that \(X\) itself is an irreducible closed set, and deduce
+that \(X\) is not sober. Show that \(p(U) = 1\) for \(U ≠ ∅\) and
+\(p(∅) = ∅\) defines a point of \(𝒪(X)\) that is not \(ε_{x}\) for any
+\(x\).}
+\exercise{12.12}{◆}{}{Prove that every finite \(T_{0}\) space is sober.}
+\exercise{12.13}{◆}{}{Prove that the map \(p\;{:}\;ℝ → S^{1}\) of
+\xref{it-IV-12.12}{Proposition 12.12} has no section over \(S^{1}\).}
+\exercise{12.14}{◆}{}{Show that \(q\;{:}\;ℝ ∖ \{0\} → (0, ∞)\), \(q(x) = x^{2}\), is a local
+homeomorphism but not a homeomorphism, and that it has exactly two
+sections over \((0, ∞)\).}
+\exercise{12.15}{★}{}{Prove part (ii) of \xref{it-IV-12.8}{Theorem 12.8}: if \(Y\) is sober,
+every frame map \(φ\;{:}\;𝒪(Y) → 𝒪(X)\) is \(f^{-1}\) for a continuous
+\(f\;{:}\;X → Y\).}
+
+\hinthead
+
+\hint{12.10}{Shrink the neighbourhood of \(e\) so that its image lies in a
+neighbourhood where the second map is a homeomorphism.}
+\hint{12.11}{Two non-empty open sets in an infinite cofinite space always meet.}
+\hint{12.12}{An irreducible closed set \(F\) is the finite union of the closures of
+its points.}
+\hint{12.13}{If \(s\) were a section, \(t ↦ s(p(t)) − t\) would be a continuous map
+from \(ℝ\) into \(ℤ\).}
+\hint{12.14}{Two sections over \((0, ∞)\) are \(± √\); use
+\xref{it-IV-12.11}{Proposition 12.11} (3) and the connectedness of
+\((0, ∞)\).}
+\hint{12.15}{For \(x ∈ X\), compose \(φ\) with \(ε_{x}\), and use
+\xref{it-IV-12.7}{Corollary 12.7} to find the point \(f(x)\).}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  \(U ⇒ V = ((X ∖ U) ∪ V)\)° is the largest open set \(W\) with
+  \(W ∩ U ⊆ V\) (\xref{it-IV-11.5}{Theorem 11.5}).
+\item
+  Continuous maps \(X → S\) correspond exactly to the open sets of \(X\)
+  (\xref{it-IV-11.9}{Theorem 11.9}).
+\item
+  Points of \(𝒪(X)\) correspond to the irreducible closed sets of \(X\)
+  (\xref{it-IV-12.6}{Theorem 12.6}).
+\item
+  Every Hausdorff space is sober (\xref{it-IV-12.13}{Theorem 12.13}).
+\item
+  Sections of a continuous map restrict and glue
+  (\xref{it-IV-12.14}{Theorem 12.14}).
+\end{enumerate}}

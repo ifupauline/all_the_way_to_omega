@@ -1,0 +1,217 @@
+\gdef\seclabel{Core}\sectionpage{11}{Partitions and equivalence relations}{after Pinter, chapter 12\par\lab{You need} \xref{sec-II-4}{Sections 4} (subgroups) and \xref{sec-II-7}{7}
+(conjugate permutations), and \xref{sec-I-18}{Book I, section 18}
+(relations)}
+
+\head{The question}
+
+When does a rule such as ``these two elements count as the same'' sort a
+set into separate piles?
+
+\head{The idea}
+
+Sorting coins into piles and declaring two coins equivalent when they
+have the same value are the same act seen from two sides. A partition is
+the result of sorting; an equivalence relation is the rule. Each
+determines the other.
+
+\figIIelevenCoins
+
+\head{The piles: partitions}
+
+\nexttarget{it-\bookid-11.1}\statement{Definition 11.1}{Partition}{}{A \emph{partition} of a set \(A\) is a family of non-empty subsets of
+\(A\), called its \emph{blocks} or \emph{classes}, that are pairwise
+disjoint and whose union is \(A\). Equivalently: (i) two blocks with a
+common element are equal, and (ii) every element of \(A\) lies in some
+block.}
+
+\head{The rule: equivalence relations}
+
+\nexttarget{it-\bookid-11.2}\statement{Definition 11.2}{Equivalence relation}{Pinter, ch. 12}{A relation \(∼\) on \(A\) (\xref{sec-I-18}{Book I, section 18}) is an
+\emph{equivalence relation} if it is
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{reflexive} (\(x ∼ x\) for every \(x ∈ A\)),
+\item
+  \emph{symmetric} (\(x ∼ y\) implies \(y ∼ x\)) and
+\item
+  \emph{transitive} (\(x ∼ y\) and \(y ∼ z\) imply \(x ∼ z\)).
+\end{itemize}
+
+The \emph{equivalence class} of \(x\) is
+
+\display{[x] = \{y \in A : y \sim x\}}}
+
+\head{From the rule to the piles}
+
+\nexttarget{it-\bookid-11.3}\statement{Lemma 11.3}{}{Pinter, ch. 12, Lemma}{If \(x ∼ y\), then \([x] = [y]\).}
+
+\nexttarget{it-\bookid-11.4}\statement{Theorem 11.4}{}{Pinter, ch. 12, Theorem}{If \(∼\) is an equivalence relation on \(A\), the family of its classes
+\(\{[x]\;{:}\;x ∈ A\}\) is a partition of \(A\).}
+
+\head{Proof, step by step: classes form a partition (Theorem 11.4)}
+
+\begin{steps}
+\step{Non-empty, and they cover \(A\).}{\(x ∼ x\) by reflexivity.}{\(x ∈ [x]\), so each class is non-empty and every element lies in some
+class.}
+\step{Key lemma (\xref{it-II-11.3}{Lemma 11.3}): \(x ∼ y\) implies
+\([x] = [y]\).}{To prove two sets equal, prove two inclusions
+(\xref{sec-I-1}{Book I, section 1}).}{If \(z ∈ [x]\), then \(z ∼ x\) and \(x ∼ y\), so \(z ∼ y\) by
+transitivity: \(z ∈ [y]\). By symmetry \(y ∼ x\), and the same argument
+gives \([y] ⊆ [x]\).}
+\step{Two classes are disjoint or equal.}{This is condition (i) of \xref{it-II-11.1}{Definition 11.1}; step 1 gave
+condition (ii).}{Suppose the classes of \(x\) and \(y\) share an element \(z\):
+
+\figIIelevenOverlap
+
+If \(z ∈ [x] ∩ [y]\), then \(z ∼ x\) and \(z ∼ y\), so \(x ∼ z\)
+(symmetry) and \(x ∼ y\) (transitivity). By step 2, \([x] = [y]\). ∎}
+\end{steps}
+
+Each of the three axioms is used, and none is wasted: a good sign that
+the definition is exactly what the theorem needs.
+
+\xref{it-II-11.7}{Proposition 11.7} below goes the other way. Together
+they say:
+
+\nopagebreak
+
+\display{\text{partitions of } A \ \leftrightarrow\ \text{equivalence relations on } A}
+
+\head{Two relations on a group}
+
+Two relations on a group \(G\) are central in what follows.
+
+\nexttarget{it-\bookid-11.5}\statement{Definition 11.5}{Congruence modulo a subgroup}{}{Let \(H\) be a subgroup of \(G\). For \(a\), \(b ∈ G\), put \(a ∼ b\)
+when \(ab^{-1} ∈ H\). This is an equivalence relation, and the class of
+\(a\) is the set $Ha = \{ha : h \in H\}$
+(\xref{ex-II-11.4}{exercise 11.4}). \xref{sec-II-12}{Section 12} calls
+these sets \emph{cosets}.}
+
+\nexttarget{it-\bookid-11.6}\statement{Definition 11.6}{Conjugacy}{}{For \(a\), \(b ∈ G\), put \(a ∼ b\) when \(b = xax^{-1}\) for some
+\(x ∈ G\). This is an equivalence relation
+(\xref{ex-II-11.5}{exercise 11.5}); its classes are the \emph{conjugacy
+classes} of \(G\).}
+
+In group theory these two relations are the engine of the next three
+sections. Congruence modulo a subgroup cuts \(G\) into cosets of equal
+size (Lagrange, \xref{sec-II-12}{section 12}). Conjugacy groups together
+elements that ``do the same thing in different coordinates'': in
+\(S_{n}\), conjugate permutations have the same cycle type
+(\xref{sec-II-7}{section 7}).
+
+\head{Example: the conjugacy classes of the square}
+
+We use \(sr = r^{3}s\), that is, \(srs^{-1} = r^{3}\): so \(r\) and
+\(r^{3}\) are conjugate. \(r^{2}\) commutes with everything, so it is
+alone. Conjugating \(s\) by \(r\) gives \(rsr^{-1} = r^{2}s\), so the
+reflections in the two axes, \(s\) and \(r^{2}s\), are conjugate;
+likewise the two diagonal reflections \(rs\) and \(r^{3}s\).
+
+The five classes are \(\{e\}\), \(\{r^{2}\}\), \(\{r, r^{3}\}\),
+\(\{s, r^{2}s\}\) and \(\{rs, r^{3}s\}\)
+(\xref{ex-II-11.6}{exercise 11.6} checks that there are no more).
+
+\figIIelevenSquare
+
+Geometrically: conjugate symmetries are the same motion seen after the
+picture itself is moved by a symmetry. (For \(r\) and \(r^{3}\) this
+must be a reflection: seen in a mirror, a quarter turn goes the other
+way.)
+
+\head{From the piles back to the rule}
+
+\nexttarget{it-\bookid-11.7}\statement{Proposition 11.7}{From partitions back to relations}{}{Let \(\{A_{i}\}\) be a partition of \(A\), and put \(x ∼ y\) when \(x\)
+and \(y\) lie in the same block. Then \(∼\) is an equivalence relation
+whose classes are exactly the blocks.
+
+Moreover, the two passages are inverse to each other: if we start from
+an equivalence relation, take its classes, and form ``same class'', we
+get the relation we started with.}
+
+\emph{Proof.} \emph{An equivalence relation.} Every \(x\) lies in
+exactly one block, so \(x ∼ x\); ``same block'' is symmetric; if \(x\),
+\(y\) share a block and \(y\), \(z\) share a block, it is the same block
+(blocks with a common element are equal), so \(x ∼ z\).
+
+\emph{Its classes.} The class of \(x\) is the block containing \(x\).
+
+\emph{Back to the start.} For the last claim, \(x\) and \(y\) lie in a
+common class \([z]\) exactly when \(x ∼ z\) and \(y ∼ z\), which by
+symmetry and transitivity holds exactly when \(x ∼ y\). ∎
+
+\begin{mistakes}
+\mistake{Checking reflexivity on a few elements.}{\(x ∼ x\) must hold for \emph{every} \(x ∈ A\).}
+\mistake{Arguing ``symmetric and transitive give reflexive'' via \(x ∼ y ∼ x\).
+That needs some \(y\) with \(x ∼ y\), which may not exist.}{Check reflexivity on its own. The empty relation on a non-empty set is
+symmetric and transitive, but not reflexive.}
+\mistake{Defining a function on classes by a formula in a representative.}{First check that other representatives of the same class give the same
+answer. This is the well-definedness problem that
+\xref{sec-II-14}{section 14} solves for cosets.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+An equivalence relation on \(A\) is the same information as a surjection
+\(A → A/{∼}\) onto the set of classes, up to renaming the classes
+(\xref{ex-II-11.13}{exercises 11.13} and \xref{ex-II-11.14}{11.14}).
+
+\xref{sec-II-14}{Section 14} builds quotient groups from congruence
+modulo a normal subgroup, and \xref{sec-II-19}{section 19} builds
+fractions from the relation of \xref{ex-II-11.11}{exercise 11.11}. In
+category theory, quotients are defined by a universal property, the
+\emph{coequaliser} (\xref{sec-V-13}{Book V, section 13}), and the
+passage from relations to quotient maps is the model for it.
+
+\takeaway{An equivalence relation and a partition are two descriptions of one
+sorting; in a group, cosets and conjugacy classes are the sortings that
+matter.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-11.4}{11.4},
+\xref{ex-\bookid-11.8}{11.8}, \xref{ex-\bookid-11.10}{11.10},
+\xref{ex-\bookid-11.13}{11.13}, \xref{ex-\bookid-11.14}{11.14}.
+
+\exercise{11.1}{}{cf. Pinter, ch. 12}{On \(ℤ\), let \(a ∼ b\) when 5 divides \(a − b\). Describe the classes.
+How many are there?}
+\exercise{11.2}{}{cf. Pinter, ch. 12}{On \(ℝ\), let \(a ∼ b\) when \(| a| = | b|\). Is this an equivalence
+relation? Describe the classes.}
+\exercise{11.3}{}{}{On \(ℝ^{*}\), let \(a ∼ b\) when \(ab > 0\). Show that this is an
+equivalence relation and describe the classes.}
+\exercise{11.4}{◆}{cf. Pinter, ch. 12}{For a subgroup \(H\) of \(G\), prove that \(a ∼ b ⟺ ab^{-1} ∈ H\) is an
+equivalence relation whose class of \(a\) is $Ha$.}
+\exercise{11.5}{}{cf. Pinter, ch. 12}{Prove that conjugacy is an equivalence relation on any group.}
+\exercise{11.6}{}{}{Verify the conjugacy classes of \(D_{4}\) given in the example by
+computing \(xrx^{-1}\) and \(xsx^{-1}\) for every \(x\).}
+\exercise{11.7}{}{}{Prove that in an abelian group every conjugacy class has a single
+element.}
+\exercise{11.8}{}{}{Find the conjugacy classes of \(S_{3}\).}
+\exercise{11.9}{◆}{}{How many equivalence relations are there on a set with 4 elements?}
+\exercise{11.10}{◆}{cf. Pinter, ch. 12}{On \(ℝ^{2}\), let \((a, b) ∼ (c, d)\) when \(a − c\) and \(b − d\) are
+both integers. Describe the classes and a set of representatives. What
+shape is the set of classes?}
+\exercise{11.11}{◆}{cf. Pinter, ch. 12}{On pairs \((a, b)\) of integers with \(b ≠ 0\), let \((a, b) ∼ (c, d)\)
+when \(ad = bc\). Prove transitivity, and say what the classes are.}
+\exercise{11.12}{}{}{List the conjugacy classes of \(D_{4}\) with their sizes, and check that
+the sizes add up to 8.}
+\exercise{11.13}{◆}{cf. Pinter, ch. 12}{For \(f\;{:}\;A → B\), show that \(x ∼ y ⟺ f(x) = f(y)\) is an
+equivalence relation whose classes are the non-empty sets
+\(f^{-1}(\{b\})\).}
+\exercise{11.14}{◆}{}{Show that every equivalence relation arises as in
+\xref{ex-II-11.13}{exercise 11.13} from a suitable function.}
+\exercise{11.15}{★}{}{How many equivalence relations are there on a set with 5 elements?}
+
+\hinthead
+
+\hint{11.4}{Each property of \(∼\) comes from one subgroup property.}
+\hint{11.9}{Count partitions instead, sorted by the sizes of their blocks.}
+\hint{11.10}{Each class has one representative in \([0, 1) × [0, 1)\).}
+\hint{11.11}{From \(ad = bc\) and $cf = de$, multiply to eliminate \(c\), then cancel
+\(d ≠ 0\).}
+\hint{11.13}{Equality is an equivalence relation; pull it back along \(f\).}
+\hint{11.14}{Take \(B =\) the set of classes and \(f(x) = [x]\).}
+\hint{11.15}{Use the recurrence \(B_{n+1} = Σ\,C(n, k)\,B_{k}\): choose which \(k\)
+of the other \(n\) elements are \emph{not} in the block of the new
+element.}

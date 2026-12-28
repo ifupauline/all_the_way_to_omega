@@ -1,0 +1,136 @@
+\answerhead{sec-\bookid-20}{20}{Monads and their algebras}
+
+\answer{20.1}{}{Unit laws: \(μ_{A} ∘ η_{TA}\) and \(μ_{A} ∘ T(η_{A})\) are the identity
+on \(A\) and send \(⊥\) to \(⊥\) (\(η_{TA}\) adds the point
+\(⊥^{\prime}\), which \(μ_{A}\) does not meet on this image;
+\(T(η_{A})\) sends \(⊥\) to \(⊥^{\prime}\), which \(μ_{A}\) sends to
+\(⊥\)). Associativity: \(T(T(TA))\) is \(A\) with three new points, and
+both \(μ_{A} ∘ T(μ_{A})\) and \(μ_{A} ∘ μ_{TA}\) are the identity on
+\(A\) and send the three new points to \(⊥\). ∎}
+\answer{20.2}{Write every map in terms of \(η\) and \(ε\), then look for a triangle
+identity or a naturality square.}{Unit laws: \(μ_{A} ∘ η_{TA} = G(ε_{FA}) ∘ η_{GFA} = 1\), the triangle
+identity \(G(ε_{B}) ∘ η_{GB} = 1\) with \(B = F(A)\); and
+\(μ_{A} ∘ T(η_{A}) = G(ε_{FA}) ∘ GF(η_{A}) = G(ε_{FA} ∘ F(η_{A})) = G(1) = 1\),
+the other triangle identity.
+
+Associativity:
+\(μ_{A} ∘ T(μ_{A}) = G(ε_{FA}) ∘ GFG(ε_{FA}) = G(ε_{FA} ∘ FG(ε_{FA}))\)
+and \(μ_{A} ∘ μ_{TA} = G(ε_{FA} ∘ ε_{FGFA})\), and
+\(ε_{FA} ∘ FG(ε_{FA}) = ε_{FA} ∘ ε_{FGFA}\) is the naturality square of
+\(ε\) at the map \(ε_{FA}\;{:}\;FGF(A) → F(A)\).
+
+Naturality of \(μ\) follows from that of \(ε\). ∎}
+\answer{20.3}{}{The free monoid on \(A\) is the set of lists with concatenation and the
+empty list as identity, with \(η_{A}(a) = (a)\): a function
+\(f\;{:}\;A → M\) into a monoid extends uniquely to the homomorphism
+\((a_{1}, \ldots, a_{n}) ↦ f(a_{1})\cdots f(a_{n})\). The counit at a
+monoid \(M\) evaluates a list of elements of \(M\) to their product. At
+the free monoid on \(A\), a list of lists is evaluated by multiplying in
+that monoid, that is by concatenating. So \(G(ε_{FA}) = μ_{A}\). ∎}
+\answer{20.4}{}{Naturality of \(η\): \(f(\{a\}) = \{f(a)\}\). Naturality of \(μ\):
+\(f(⋃𝒮) = ⋃\{f(S)\;{:}\;S ∈ 𝒮\}\), since direct images preserve unions.
+Unit laws: \(⋃\{U\} = U\) and \(⋃\{\{u\}\;{:}\;u ∈ U\} = U\).
+Associativity: for a set \(𝒰\) of sets of subsets,
+\(μ_{A}(μ_{TA}(𝒰)) = ⋃(⋃𝒰)\) and
+\(μ_{A}(T(μ_{A})(𝒰)) = ⋃\{⋃𝒮\;{:}\;𝒮 ∈ 𝒰\}\); both are the set of \(x\)
+that lie in some \(S\) belonging to some \(𝒮 ∈ 𝒰\). ∎}
+\answer{20.5}{}{In an ordered set all diagrams commute, so a monad is a functor, that is
+a monotone map \(T\), with maps \(x → T(x)\) and \(T(T(x)) → T(x)\):
+\(x ≤ T(x)\) and \(T(T(x)) ≤ T(x)\). Applying the first to \(T(x)\)
+gives \(T(x) ≤ T(T(x))\), so \(T(T(x)) = T(x)\). An algebra is an \(x\)
+with \(T(x) ≤ x\), which together with \(x ≤ T(x)\) means \(T(x) = x\),
+the laws being automatic. For the closure monad on \(𝒫(X)\), the
+algebras are the subsets equal to their closure: the closed sets. ∎}
+\answer{20.6}{}{\(μ_{A} ∘ η_{TA} = 1_{TA}\) and \(μ_{A} ∘ T(μ_{A}) = μ_{A} ∘ μ_{TA}\)
+are monad laws, and \(T(f) ∘ μ_{A} = μ_{B} ∘ T(T(f))\) is naturality of
+\(μ\). ∎}
+\answer{20.7}{}{The condition is \(a ∘ μ_{A} = a ∘ T(a)\), the associativity law of
+\(a\). ∎}
+\answer{20.8}{}{For \(f\;{:}\;A → TB\):
+\(f\,•\,η_{A} = μ_{B} ∘ T(f) ∘ η_{A} = μ_{B} ∘ η_{TB} ∘ f = f\), by
+naturality of \(η\) and a unit law; and
+\(η_{B}\,•\,f = μ_{B} ∘ T(η_{B}) ∘ f = f\).
+
+For \(g\;{:}\;B → \mathrm{TC}\) and \(h\;{:}\;C → TD\):
+\(h\,•\,(g\,•\,f) = μ_{D} ∘ T(h) ∘ μ_{C} ∘ T(g) ∘ f\), and
+\((h\,•\,g)\,•\,f = μ_{D} ∘ T(μ_{D}) ∘ T(T(h)) ∘ T(g) ∘ f\). These
+agree, because \(T(h) ∘ μ_{C} = μ_{TD} ∘ T(T(h))\) by naturality of
+\(μ\), and \(μ_{D} ∘ μ_{TD} = μ_{D} ∘ T(μ_{D})\) by associativity. ∎}
+\answer{20.9}{An algebra structure is an \(n\)-ary operation for every \(n\); the
+associativity law says that all of them are built from the operations
+with \(n = 0\) and \(n = 2\).}{Let \((A, a)\) be an algebra and put \(e = a\)(()) and
+\(x · y = a((x, y))\). The laws say \(a((x)) = x\) and that \(a\) of a
+concatenated list equals \(a\) of the list of values of \(a\) on the
+pieces.
+
+So \((x · y) · z = a((a((x, y)), a((z)))) = a((x, y, z)) =\)
+\(a((a((x)), a((y, z)))) = x \cdot (y \cdot z)\), and
+\(e \cdot x = a((a(()), a((x)))) = a((x)) = x\), and likewise
+\(x · e = x\): \(A\) is a monoid. By induction,
+\(a((x_{1}, \ldots, x_{n+1})) = a((a((x_{1}, \ldots, x_{n})), a((x_{n+1})))) = x_{1}\cdots x_{n} · x_{n+1}\),
+so \(a\) is determined by the monoid.
+
+Conversely, a monoid gives
+\(a(x_{1}, \ldots, x_{n}) = x_{1}\cdots x_{n}\), and the laws are
+general associativity.
+
+Finally \(f ∘ a = b ∘ T(f)\) says
+\(f(x_{1}\cdots x_{n}) = f(x_{1})\cdots f(x_{n})\) for all \(n\); for
+\(n = 0\) and \(n = 2\) this is the definition of a homomorphism, and
+every homomorphism satisfies it for all \(n\). ∎}
+\answer{20.10}{}{A map \(A → 𝒫(B)\) is the same as a relation \(R ⊆ A × B\), with
+\(a\,R\,b\) when \(b ∈ f(a)\). The identity \(η_{A}\) is the equality
+relation, and the composite of \(f\;{:}\;A → 𝒫(B)\) and
+\(g\;{:}\;B → 𝒫(C)\) sends \(a\) to \(⋃\{g(b)\;{:}\;b ∈ f(a)\}\), that
+is \(a\) is related to \(c\) when \(a\,R\,b\) and \(b\,S\,c\) for some
+\(b\). So the Kleisli category is the category of sets and relations,
+with the usual composition of relations.}
+\answer{20.11}{}{Unit laws: \(μ(e, (m, a)) = (m, a)\) and \(μ(m, (e, a)) = (m, a)\);
+associativity is \((mn)p = m(np)\). An algebra \(α\;{:}\;M × A → A\),
+written \((m, a) ↦ m · a\), satisfies \(e · a = a\) by the unit law, and
+\(m · (n · a) = (mn) · a\) by associativity, since \(α ∘ T(α)\) sends
+\((m, (n, a))\) to \(m · (n · a)\) and \(α ∘ μ_{A}\) sends it to
+\((mn) · a\): a left \(M\)-set. Algebra maps \(f\) satisfy
+\(f(m · a) = m · f(a)\): the \(M\)-equivariant maps. ∎}
+\answer{20.12}{}{Maps of pointed sets \((A + \{⊥\}, ⊥) → (B, b_{0})\) are the same as
+functions \(A → B\), by restriction to \(A\), so \(A ↦ (A + \{⊥\}, ⊥)\)
+is left adjoint to the forgetful functor, with the inclusion as unit.
+The counit at \((B, b_{0})\) is \(B + \{⊥\} → B\), the identity on \(B\)
+and \(⊥ ↦ b_{0}\). At \((A + \{⊥\}, ⊥)\) it is the map
+\(A + \{⊥\} + \{⊥^{\prime}\} → A + \{⊥\}\) that is the identity on
+\(A + \{⊥\}\) and sends \(⊥^{\prime}\) to \(⊥\): this is \(μ_{A}\). ∎}
+\answer{20.13}{}{The free algebra is \((𝒫(A), ⋃)\), and its order is
+\(U ≤ V ⟺ U ∪ V = V ⟺ U ⊆ V\). In the chain \(0 < 1 < 2\) every subset
+has a least upper bound (its largest element, and 0 for the empty set),
+so it is an algebra by \xref{it-V-20.7}{Proposition 20.7}. An
+isomorphism of algebras is in particular a bijection, and \(𝒫(A)\) has
+\(2^{n}\) elements if \(A\) has \(n\) elements and infinitely many if
+\(A\) is infinite; 3 is not a power of 2, so the chain is not free. ∎}
+\answer{20.14}{An algebra structure is always a left inverse of \(η_{A}\); with \(μ\)
+invertible, the two unit laws make \(ηT\) and \(Tη\) equal, and that is
+what turns the left inverse into a two-sided one.}{Since \(μ\) is invertible and \(μ ∘ ηT = 1 = μ ∘ Tη\), both \(η_{TA}\)
+and \(T(η_{A})\) are equal to \(μ_{A}^{-1}\), so \(η_{TA} = T(η_{A})\).
+If \((A, a)\) is an algebra, then \(a ∘ η_{A} = 1\), and by naturality
+of \(η\) at \(a\),
+\(η_{A} ∘ a = T(a) ∘ η_{TA} = T(a) ∘ T(η_{A}) = T(a ∘ η_{A}) = 1\). So
+\(η_{A}\) is an isomorphism with inverse \(a\).
+
+Conversely, if \(η_{A}\) is invertible, put \(a = η_{A}^{-1}\). The unit
+law holds, and \(T(a) = T(η_{A})^{-1} = (μ_{A}^{-1})^{-1} = μ_{A}\), so
+\(a ∘ T(a) = a ∘ μ_{A}\). ∎}
+\answer{20.15}{The bijection is already there in \xref{it-V-20.8}{Proposition 20.8};
+only the compatibility with composition needs checking, and it is the
+same computation as in \xref{ex-V-20.8}{exercise 20.8}.}{By \xref{it-V-20.8}{Proposition 20.8} with \((B, b) = (TB, μ_{B})\),
+algebra maps \((TA, μ_{A}) → (TB, μ_{B})\) correspond to maps
+\(g\;{:}\;A → TB\), via \(g ↦ μ_{B} ∘ T(g)\), with inverse
+\(h ↦ h ∘ η_{A}\).
+
+The identity \(η_{A}\) goes to \(μ_{A} ∘ T(η_{A}) = 1_{TA}\). For
+\(f\;{:}\;A → TB\) and \(g\;{:}\;B → \mathrm{TC}\), the image of
+\(g\,•\,f\) is
+\(μ_{C} ∘ T(μ_{C}) ∘ T(T(g)) ∘ T(f) = μ_{C} ∘ μ_{\mathrm{TC}} ∘ T(T(g)) ∘ T(f) = μ_{C} ∘ T(g) ∘ μ_{B} ∘ T(f)\),
+by associativity and then naturality of \(μ\) at \(g\); this is the
+composite of the images of \(g\) and \(f\).
+
+So \(Kl(T) → 𝒞^{T}\) is a functor, bijective on each set of maps, and
+its image consists of the free algebras. ∎}

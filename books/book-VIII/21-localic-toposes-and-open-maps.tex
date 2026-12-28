@@ -1,0 +1,578 @@
+\gdef\seclabel{When needed}\sectionpage{21}{Localic toposes and open maps}{after Mac Lane and Moerdijk, §IX.5--8\par\lab{You need} \xref{sec-VIII-16}{Sections 16} (surjections, embeddings),
+\xref{sec-VIII-17}{17} (geometric morphisms into sheaves on a site) and
+\xref{sec-VIII-20}{20} (locales, sublocales, nuclei);
+\xref{sec-VII-26}{Book VII, sections 26} (sheaves on a Heyting algebra)
+and \xref{sec-VII-27}{27} (quantifiers as adjoints);
+\xref{sec-V-17}{Book V, section 17} (adjoints between ordered sets)\par\lab{When needed:} for localic toposes, when a paper speaks of locales;
+\xref{sec-VIII-23}{section 23} uses only
+\xref{it-VIII-21.9}{Theorem 21.9}.}
+
+\head{The question}
+
+\xref{sec-VIII-20}{Section 20} replaced spaces by locales. This section
+puts locales inside the world of toposes. First we find out which
+toposes come from a locale. Then we single out the geometric morphisms
+that behave like open maps. Their inverse images preserve \(∀\), and
+over a cocomplete topos this property characterises them.
+
+\head{The idea}
+
+The subterminal objects of a topos, those with a monic arrow to 1, are
+its ``open sets''. In \(\operatorname{Sh}(X)\) they are exactly the
+opens of \(X\). In \(BG\), for a group \(G\), there are only two of
+them, and they say nothing about \(G\). A localic topos is one that is
+completely described by its open sets.
+
+\figVIIItwentyoneOpens
+
+All toposes have small hom-sets. \emph{Cocomplete} means ``with all
+small colimits''.
+
+\head{Localic toposes}
+
+\nexttarget{it-\bookid-21.1}\statement{Definition 21.1}{Localic topos}{Mac Lane and Moerdijk, §IX.5}{For a locale \(X\), \(\operatorname{Sh}(X)\) is the topos of sheaves on
+the poset \(𝒪(X)\), where a family \(\{U_{i} → U\}\) covers \(U\) if
+\(⋁_{i}U_{i} = U\). (This is the site of
+\xref{it-VII-26.7}{Book VII, Definition 26.7}
+(\xref{sec-VII-26}{section 26}), for the complete Heyting algebra
+\(𝒪(X)\).) A topos is \emph{localic} if it is equivalent to
+\(\operatorname{Sh}(X)\) for some locale \(X\).}
+
+Each \(y(U)\) is a sheaf on \(X\), and \(U ↦ y(U)\) is an isomorphism of
+posets from \(𝒪(X)\) to \(\operatorname{Sub}(1)\) in
+\(\operatorname{Sh}(X)\) (\xref{ex-VIII-21.1}{exercise 21.1}). So \(X\)
+can be recovered from \(\operatorname{Sh}(X)\). Objects \(U\) with
+\(U → 1\) monic are called \emph{subterminal}.
+
+\head{Recognising a localic topos}
+
+\nexttarget{it-\bookid-21.2}\statement{Theorem 21.2}{Subterminals generate}{Mac Lane and Moerdijk, Theorem IX.5.1}{For a Grothendieck topos \(ℰ\), the following are equivalent:
+
+\nopagebreak
+
+(i) \(ℰ\) is localic;
+
+(ii) \(ℰ ≃ \operatorname{Sh}(P, J)\) for a small site whose category
+\(P\) is a poset;
+
+(iii) the subterminal objects generate \(ℰ\): for every object \(E\),
+the arrows \(U → E\) with \(U\) subterminal are jointly epic.}
+
+\figVIIItwentyoneGenerate
+
+\emph{Proof.} (i) \(⇒\) (ii): \(𝒪(X)\) is a poset.
+
+(ii) \(⇒\) (iii): in a poset, \(y(p)(q)\) has at most one element, so
+\(y(p) → 1\) is monic. The functor $a$ is left exact, so \(ay(p)\) is
+subterminal. The objects \(ay(p)\) generate \(\operatorname{Sh}(P, J)\)
+(\xref{it-VIII-6.10}{Corollary 6.10}).
+
+(iii) \(⇒\) (i): \(\operatorname{Sub}(1)\) is a complete Heyting
+algebra, so it is \(𝒪(X)\) for a locale \(X\). There is at most one
+arrow between two subterminal objects, so the poset
+\(\operatorname{Sub}(1)\) is a small full subcategory of \(ℰ\), and it
+generates \(ℰ\).
+
+By a consequence of Giraud's theorem, proved in
+\xref{sec-VIII-25}{section 25} without using this one
+(\xref{it-VIII-25.6}{Corollary 25.6} (a)), \(ℰ\) is the topos of sheaves
+on this subcategory, where the covers are the epimorphic families. A
+family \(\{U_{i} → U\}\) of subterminals is epimorphic exactly when
+\(⋁_{i}U_{i} = U\). So \(ℰ ≃ \operatorname{Sh}(X)\). ∎
+
+\head{The best localic approximation}
+
+Every cocomplete topos \(ℰ\) has a best localic approximation, Loc
+\(ℰ\). A geometric morphism from \(ℰ\) to a localic topos sees only the
+subterminals of \(ℰ\). So \xref{it-VIII-21.3}{Theorem 21.3} reads: to
+map \(ℰ\) into \(\operatorname{Sh}(Y)\), map its opens. This is the
+topos form of the slogan ``continuous maps are frame maps read
+backwards''.
+
+For locales \(X\) and \(Y\), let Maps\((X, Y)\) be the set of locale
+maps \(X → Y\), ordered by \(f ≤ g\) if \(f^{-1}(V) ≤ g^{-1}(V)\) for
+all \(V ∈ 𝒪(Y)\). We regard it as a category.
+
+\nexttarget{it-\bookid-21.3}\statement{Theorem 21.3}{Localic reflection}{Mac Lane and Moerdijk, Proposition IX.5.3}{Let \(ℰ\) be a cocomplete topos. Let Loc \(ℰ\) be the locale with
+\(𝒪\)(Loc \(ℰ\)) \(= \operatorname{Sub}(1)\), the subobjects of 1 in
+\(ℰ\). For every locale \(Y\) there is an equivalence of categories,
+natural in \(Y\),
+
+\display{\mathrm{Hom}(\mathcal{E}, \mathrm{Sh}(Y)) \;\simeq\; \mathrm{Maps}(\mathrm{Loc}\,\mathcal{E}, Y).}}
+
+\figVIIItwentyoneLoc
+
+\head{Proof, step by step: the localic reflection (Theorem 21.3)}
+
+Let \(ℰ\) be a cocomplete topos and \(Y\) a locale.
+
+\begin{steps}
+\step{\(\operatorname{Sub}(1)\) is a frame.}{It is a Heyting algebra (\xref{it-VII-12.4}{Book VII, Corollary 12.4}
+(\xref{sec-VII-12}{section 12})). It has all joins: the join of a family
+of subobjects is the image of their coproduct. A complete Heyting
+algebra is a frame (\xref{sec-VIII-20}{section 20}).}{}
+\step{Pass to functors.}{The poset \(𝒪(Y)\) has finite limits, namely the top element and binary
+meets, so \xref{it-VIII-17.7}{Theorem 17.7} applies.}{\(\operatorname{Hom}(ℰ, \operatorname{Sh}(Y))\) is equivalent to the
+category of continuous left exact functors \(A\;{:}\;𝒪(Y) → ℰ\).}
+\step{\(A\) takes values in \(\operatorname{Sub}(1)\).}{\(V → 1\) is monic in \(𝒪(Y)\), and \(A\) preserves monics and the
+terminal object. So \(A(V) → 1\) is monic.}{}
+\step{Left exact means ``preserves finite meets''.}{The pullback of two subterminals over a third is their meet, and
+parallel arrows between subterminals are equal, so equalisers are
+trivial.}{}
+\step{Continuous means ``preserves joins''.}{\(A\) sends a cover \(\{V_{i} → V\}\) to an epimorphic family exactly
+when the union of the subobjects \(A(V_{i})\) is \(A(V)\). The empty
+cover of the least element gives \(A(0) = 0\).}{}
+\step{Conclusion for objects.}{}{Such functors \(A\) are, up to isomorphism, the frame maps
+\(𝒪(Y) → \operatorname{Sub}(1) = 𝒪\)(Loc \(ℰ\)), that is, the locale
+maps Loc \(ℰ → Y\).}
+\step{Arrows.}{There is at most one arrow between subterminals.}{There is a natural transformation \(A ⇒ B\) exactly when \(A(V) ≤ B(V)\)
+for all \(V\), and then only one. So both sides are the same poset, up
+to equivalence. ∎}
+\end{steps}
+
+\nexttarget{it-\bookid-21.4}\statement{Corollary 21.4}{Maps between localic toposes}{Mac Lane and Moerdijk, Proposition IX.5.2}{For locales \(X\) and \(Y\),
+\(\operatorname{Hom}(\operatorname{Sh}(X), \operatorname{Sh}(Y)) ≃\)
+Maps\((X, Y)\). So a locale map \(f\;{:}\;X → Y\) induces a geometric
+morphism
+\(\operatorname{Sh}(f)\;{:}\;\operatorname{Sh}(X) → \operatorname{Sh}(Y)\),
+and up to isomorphism every geometric morphism between these toposes has
+this form.}
+
+\xref{it-VIII-21.4}{Corollary 21.4} is the case
+\(ℰ = \operatorname{Sh}(X)\), where \(\operatorname{Sub}(1) ≅ 𝒪(X)\)
+(\xref{ex-VIII-21.5}{exercise 21.5}).
+
+On subterminal objects, \(\operatorname{Sh}(f)^{*}\) is the frame map
+\(f^{-1}\), and \(\operatorname{Sh}(f)_{*}\) is its right adjoint
+\(f_{*}\).
+
+\head{Subtoposes are sublocales}
+
+We now compare the surjections and embeddings of
+\xref{sec-VIII-16}{section 16} with those of
+\xref{sec-VIII-20}{section 20}.
+
+\nexttarget{it-\bookid-21.5}\statement{Proposition 21.5}{Surjections and embeddings}{Mac Lane and Moerdijk, Lemma IX.5.4, Proposition IX.5.5, Corollary IX.5.6}{The following hold.
+
+(a) If \(ℰ → \operatorname{Sh}(Y)\) is an embedding of toposes, then
+\(ℰ\) is localic.
+
+(b) A locale map \(f\) is a surjection (an embedding) if and only if
+\(\operatorname{Sh}(f)\) is.
+
+(c) So the subtoposes of \(\operatorname{Sh}(Y)\) correspond to the
+sublocales of \(Y\), and the Lawvere--Tierney topologies on
+\(\operatorname{Sh}(Y)\) to the nuclei on \(𝒪(Y)\).}
+
+\head{Proof of Proposition 21.5, step by step}
+
+\begin{steps}
+\step{(a): choose a test arrow.}{}{Let \(h\;{:}\;ℰ → \operatorname{Sh}(Y)\) be the embedding. Up to
+equivalence \(ℰ\) is \(\operatorname{Sh}_{j}\) of
+\(\operatorname{Sh}(Y)\), hence a Grothendieck topos
+(\xref{sec-VIII-10}{sections 10} and \xref{sec-VIII-16}{16}). Let
+\(u ≠ v\;{:}\;E → E^{\prime}\) in \(ℰ\). Since \(h_{*}\) is faithful,
+\(h_{*}(u) ≠ h_{*}(v)\). By \xref{it-VIII-21.2}{Theorem 21.2} some
+\(w\;{:}\;U → h_{*}(E)\), with \(U\) subterminal, satisfies
+\(h_{*}(u) ∘ w ≠ h_{*}(v) ∘ w\).}
+\step{(a): bring it back to \(ℰ\).}{}{Transpose \(w\) to \(\hat{w}\;{:}\;h^{*}(U) → E\). Then
+\(u ∘ \hat{w} ≠ v ∘ \hat{w}\). As \(h^{*}\) is left exact, \(h^{*}(U)\)
+is subterminal. So subterminals generate \(ℰ\), and \(ℰ\) is localic by
+\xref{it-VIII-21.2}{Theorem 21.2}.}
+\step{(b): from toposes to locales.}{}{If \(\operatorname{Sh}(f)^{*}\) is faithful, it is injective on
+subobjects (\xref{sec-VIII-16}{section 16}), so \(f^{-1}\) is injective:
+\(f\) is a surjection. If \(\operatorname{Sh}(f)_{*}\) is full and
+faithful, the counit is an isomorphism, so \(f^{-1}(f_{*}(V)) = V\) for
+all \(V\), and \(f^{-1}\) is onto: \(f\) is an embedding.}
+\step{(b): factor.}{}{Conversely, factor \(\operatorname{Sh}(f)\) as a surjection followed by
+an embedding. By (a) the middle topos is \(\operatorname{Sh}(Z)\) for a
+locale \(Z\), and by \xref{it-VIII-21.4}{Corollary 21.4} the factors
+come from locale maps:
+
+\figVIIItwentyoneFactor
+
+By the first half, \(g\) is a surjection and \(u\) an embedding of
+locales.}
+\step{(b): from locales to toposes.}{}{If \(f\) is a surjection, then \(f^{-1} = g^{-1} ∘ u^{-1}\) is
+injective. So \(u^{-1}\) is injective; it is also onto, hence an
+isomorphism. Then \(\operatorname{Sh}(u)\) is an equivalence and
+\(\operatorname{Sh}(f)\) is a surjection because
+\(\operatorname{Sh}(g)\) is. If \(f\) is an embedding, then \(g^{-1}\)
+is onto as well as injective, so \(\operatorname{Sh}(g)\) is an
+equivalence and \(\operatorname{Sh}(f)\) is an embedding.}
+\step{(c): put the two halves together.}{}{By (a) and (b), subtoposes of \(\operatorname{Sh}(Y)\) are embeddings of
+locales into \(Y\), up to isomorphism. The rest is the description of
+subtoposes by topologies (\xref{sec-VIII-16}{section 16}) and of
+sublocales by nuclei (\xref{sec-VIII-20}{section 20}). ∎}
+\end{steps}
+
+\head{Open maps: pushing ``there exists'' forward}
+
+Open maps are the ones along which ``there exists'' can be pushed
+forward. For a space, \(y ∈ f(V)\) means ``some point of \(V\) lies over
+\(y\)''. The map \(∃_{f}\) defined next does the same for subobjects of
+any object. The naturality condition says that this existential
+quantifier commutes with substitution, as it must in logic.
+
+\nexttarget{it-\bookid-21.6}\statement{Definition 21.6}{Open geometric morphism}{Mac Lane and Moerdijk, Definition IX.6.2}{Let \(f\;{:}\;ℱ → ℰ\) be a geometric morphism. For each object \(E\) of
+\(ℰ\), \(f^{*}\) gives an order-preserving map
+\(f^{*}\;{:}\;\operatorname{Sub}(E) → \operatorname{Sub}(f^{*}E)\). The
+morphism \(f\) is \emph{open} if each of these maps has a left adjoint
+\(∃_{f}\;{:}\;\operatorname{Sub}(f^{*}E) → \operatorname{Sub}(E)\), and
+the \(∃_{f}\) are \emph{natural in \(E\)}: for every arrow
+\(α\;{:}\;E^{\prime} → E\) of \(ℰ\), with \(β = f^{*}(α)\), the square
+
+\drawing{\begin{tikzcd}[ampersand replacement=\&]
+\mathrm{Sub}(f^{*}E) \arrow[r, "\exists_f"] \arrow[d, "\beta^{-1}"'] \& \mathrm{Sub}(E) \arrow[d, "\alpha^{-1}"] \\
+\mathrm{Sub}(f^{*}E') \arrow[r, "\exists_f"'] \& \mathrm{Sub}(E')
+\end{tikzcd}}{Naturality (Beck–Chevalley) for the left adjoints of an open morphism.}
+
+commutes. (Mac Lane and Moerdijk write \(f_{!}\) with an index \(E\) for
+our \(∃_{f}\).)}
+
+\nexttarget{it-\bookid-21.7}\statement{Definition 21.7}{Open map of locales}{Mac Lane and Moerdijk, Definition IX.7.1}{A locale map \(f\;{:}\;Y → X\) is \emph{open} if
+\(f^{-1}\;{:}\;𝒪(X) → 𝒪(Y)\) has a left adjoint \(f_{!}\) that satisfies
+the \emph{Frobenius identity}
+
+\display{f_!(V \wedge f^{-1}(U)) = f_!(V) \wedge U \qquad (U \in \mathcal{O}(X),\ V \in \mathcal{O}(Y)).}}
+
+\figVIIItwentyoneShadow
+
+\head{Three meanings of ``open''}
+
+\nexttarget{it-\bookid-21.8}\statement{Proposition 21.8}{Three meanings of ``open''}{Mac Lane and Moerdijk, Propositions IX.7.2, IX.7.3 and IX.7.5}{Let \(f\;{:}\;Y → X\) be a map of locales.
+
+(a) \(f\) is open if and only if \(\operatorname{Sh}(f)\) is an open
+geometric morphism.
+
+(b) \(f\) is open if and only if the image of each open sublocale of
+\(Y\) is an open sublocale of \(X\)
+(\xref{ex-VIII-21.12}{exercise 21.12}).
+
+(c) An open continuous map of spaces is an open map of locales, with
+\(f_{!}\) the direct image. The converse holds if the codomain is a
+\(T_{1}\) space (points are closed).}
+
+\head{Proof of Proposition 21.8 (a) and (c), step by step}
+
+Write \(ℰ = \operatorname{Sh}(X)\), \(ℱ = \operatorname{Sh}(Y)\), and
+\(f^{*}\), \(f_{*}\) for the functors of \(\operatorname{Sh}(f)\).
+
+\begin{steps}
+\step{(a): subobjects are arrows into \(Ω\).}{}{In \(ℰ\) we have \(Ω(U) = {↓}U\), and
+\((f_{*}Ω_{ℱ})(U) = {↓}f^{-1}(U)\). Subobjects of \(E\) are arrows
+\(E → Ω_{ℰ}\). Subobjects of \(f^{*}E\) are arrows \(f^{*}E → Ω_{ℱ}\),
+that is, arrows \(E → f_{*}Ω_{ℱ}\).}
+\step{(a): \(f^{*}\) on subobjects is one arrow \(λ\).}{}{The map
+\(f^{*}\;{:}\;\operatorname{Sub}(E) → \operatorname{Sub}(f^{*}E)\) is
+natural in \(E\), because \(f^{*}\) preserves pullbacks. By the Yoneda
+lemma it is composition with one arrow \(λ\;{:}\;Ω_{ℰ} → f_{*}Ω_{ℱ}\).
+Taking \(E = y(U)\) gives \(λ_{U}(W) = f^{-1}(W)\).
+
+\figVIIItwentyoneOmega}
+\step{(a): if \(\operatorname{Sh}(f)\) is open, then \(f\) is.}{}{Suppose \(\operatorname{Sh}(f)\) is open. The maps \(∃_{f}\) are natural
+in \(E\), so they too are composition with one arrow
+\(μ\;{:}\;f_{*}Ω_{ℱ} → Ω_{ℰ}\). Its component
+\(μ_{U}\;{:}\;{↓}f^{-1}(U) → {↓}U\) is left adjoint to \(λ_{U}\). Put
+\(f_{!} = μ_{U}\) for \(U\) the top element. For \(V ≤ f^{-1}(U)\), both
+\(μ_{U}(V)\) and \(f_{!}(V)\) are the least \(W\) with
+\(V ≤ f^{-1}(W)\), so they agree. That \(μ\) commutes with restriction
+to \(U\) now says \(f_{!}(V ∧ f^{-1}(U)) = f_{!}(V) ∧ U\).}
+\step{(a): if \(f\) is open, then \(\operatorname{Sh}(f)\) is.}{}{Conversely, let \(f\) be open. By the Frobenius identity,
+\(V ↦ f_{!}(V)\) defines an arrow \(μ\;{:}\;f_{*}Ω_{ℱ} → Ω_{ℰ}\). At
+each stage \(μ_{U}\) is left adjoint to \(λ_{U}\). So composition with
+\(μ\) is left adjoint to composition with \(λ\), for every \(E\), and it
+is natural in \(E\). Hence \(\operatorname{Sh}(f)\) is open.}
+\step{(c): an open continuous map gives an open locale map.}{}{Let \(f\) be an open continuous map. Then \(f(V) ⊆ U\) iff
+\(V ⊆ f^{-1}(U)\), so the direct image is left adjoint to \(f^{-1}\). It
+satisfies the Frobenius identity (\xref{ex-VIII-21.2}{exercise 21.2}).}
+\step{(c): the converse for a \(T_{1}\) codomain.}{}{Conversely, let \(X\) be \(T_{1}\) and let the locale map be open. Let
+\(V\) be open and \(A = f_{!}(V)\). Then \(V ⊆ f^{-1}(A)\), so
+\(f(V) ⊆ A\). If some \(a ∈ A\) were not in \(f(V)\), then \(X ∖ \{a\}\)
+would be open with \(V ⊆ f^{-1}(X ∖ \{a\})\), so
+\(A = f_{!}(V) ⊆ X ∖ \{a\}\), a contradiction. So \(f(V) = A\) is open.
+∎}
+\end{steps}
+
+\head{Open means that \(f^{*}\) preserves \(∀\)}
+
+The reward is \xref{it-VIII-21.9}{Theorem 21.9}. Every inverse image
+preserves \(∧\), \(∨\) and \(∃\). Inverse images of open morphisms also
+preserve \(∀\), and with it \(⇒\) and \(¬\). So open morphisms preserve
+all of first-order logic (\xref{sec-VIII-23}{section 23}).
+
+\nexttarget{it-\bookid-21.9}\statement{Theorem 21.9}{Open means that the inverse image preserves the universal quantifier}{Mac Lane and Moerdijk, Theorem IX.6.3}{Let \(f\;{:}\;ℱ → ℰ\) be a geometric morphism. If \(f\) is open, then
+for every \(α\;{:}\;E^{\prime} → E\) in \(ℰ\) and every
+\(A ∈ \operatorname{Sub}(E^{\prime})\),
+
+\display{f^*(\forall_\alpha A) = \forall_{f^*(\alpha)}(f^*A).}
+
+Conversely, if \(ℰ\) is cocomplete and \(f^{*}\) preserves \(∀\) in this
+sense, then \(f\) is open.}
+
+The proof uses one fact, twice: left adjoints of equal maps are equal,
+and so are right adjoints.
+
+\figVIIItwentyoneMates
+
+\head{Proof of Theorem 21.9, step by step}
+
+Write \(β = f^{*}(α)\).
+
+\begin{steps}
+\step{Open implies \(∀\) is preserved.}{}{Adjoints compose. Since \(α^{-1} ⊣ ∀_{α}\) and \(∃_{f} ⊣ f^{*}\), the
+map \(f^{*} ∘ ∀_{α}\) has the left adjoint \(α^{-1} ∘ ∃_{f}\). In the
+same way \(∀_{β} ∘ f^{*}\) has the left adjoint \(∃_{f} ∘ β^{-1}\). By
+naturality of \(∃_{f}\) these two left adjoints are equal. So their
+right adjoints are equal.}
+\step{The converse: meets are instances of \(∀\).}{}{We first show that
+\(f^{*}\;{:}\;\operatorname{Sub}(E) → \operatorname{Sub}(f^{*}E)\)
+preserves all meets. Let \((A_{i})\) be a family in
+\(\operatorname{Sub}(E)\). Let \(α\;{:}\;∐_{i}E → E\) be the arrow that
+is \(1_{E}\) on each summand, and let \(A = ∐_{i}A_{i}\), a subobject of
+\(∐_{i}E\). Pulling back preserves coproducts, so \(α^{-1}(B) = ∐_{i}B\)
+for \(B ∈ \operatorname{Sub}(E)\). Hence
+
+\display{B \le \forall_\alpha A \iff \textstyle\coprod_i B \le \coprod_i A_i \iff B \le A_i \text{ for all } i,}
+
+that is, \(∀_{α}(A) = ⋀_{i}A_{i}\). (The last step uses that coproducts
+are disjoint: pulling back \(∐_{i}A_{i}\) along the \(i\)-th injection
+gives \(A_{i}\).)}
+\step{The converse: \(f^{*}\) preserves meets.}{}{The functor \(f^{*}\) preserves coproducts and finite limits, so
+\(f^{*}(α)\) is the corresponding arrow for \(f^{*}E\), and the same
+formula holds in \(ℱ\). If \(f^{*}\) preserves \(∀\), then
+\(f^{*}(⋀_{i}A_{i}) = ⋀_{i}f^{*}(A_{i})\).}
+\step{The converse: the left adjoint exists.}{}{The poset \(\operatorname{Sub}(E)\) is complete because \(ℰ\) is
+cocomplete. So \(f^{*}\) has a left adjoint \(∃_{f}\) by the adjoint
+functor theorem for ordered sets
+(\xref{it-V-17.6}{Book V, Proposition 17.6}
+(\xref{sec-V-17}{section 17})).}
+\step{The converse: it is natural.}{}{Finally, \(f^{*} ∘ ∀_{α} = ∀_{β} ∘ f^{*}\) by hypothesis. Left adjoints
+of equal maps are equal, so \(α^{-1} ∘ ∃_{f} = ∃_{f} ∘ β^{-1}\). This is
+naturality. ∎}
+\end{steps}
+
+\head{Open morphisms from functors between sites}
+
+The next theorem produces open morphisms from a functor between sites.
+It has three conditions, and each of them asks for something upstairs,
+in \(𝒟\), or downstairs, in \(𝒞\).
+
+\figVIIItwentyoneSites
+
+\nexttarget{it-\bookid-21.10}\statement{Theorem 21.10}{Open morphisms from functors between sites}{Mac Lane and Moerdijk, Proposition IX.8.1 and Remark IX.8.3}{Let \((𝒟, K)\) and \((𝒞, J)\) be small sites and \(π\;{:}\;𝒟 → 𝒞\) a
+functor such that:
+
+\nopagebreak
+
+(1) \(π\) has the \emph{covering lifting property}: if \(S\) covers
+\(π(D)\), there is a cover \(R\) of \(D\) with \(π(g) ∈ S\) for all
+\(g ∈ R\);
+
+(2) \(π\) \emph{preserves covers}: if \(R\) covers \(D\), the arrows
+\(π(g)\), \(g ∈ R\), generate a cover of \(π(D)\);
+
+(3) for every \(D\), every arrow \(C → π(D)\) of \(𝒞\) is \(π(w)\) for
+some \(w\;{:}\;D^{\prime} → D\) (so \(π(D^{\prime}) = C\)).
+
+Then the geometric morphism
+\(f\;{:}\;\operatorname{Sh}(𝒟, K) → \operatorname{Sh}(𝒞, J)\) with
+\(f^{*}(E) = a(E ∘ π)\) is open. If \(π\) is also surjective on objects,
+\(f\) is an open surjection.}
+
+\head{Proof of Theorem 21.10, step by step}
+
+By (1), \(f\) exists (\xref{it-VIII-17.9}{Theorem 17.9} (b)). Fix a
+\(J\)-sheaf \(E\). We use two facts about a subpresheaf \(A\) of a
+presheaf \(P\). It is \emph{closed} if every \(x\) whose sieve
+\(\{g\;{:}\;x·g ∈ A\}\) covers is itself in \(A\).
+
+\begin{itemize}
+\tightlist
+\item
+  A subpresheaf of a sheaf is a sheaf iff it is closed
+  (\xref{sec-VIII-7}{section 7}).
+\item
+  And \(\operatorname{Sub}(aP)\) is isomorphic to the poset of closed
+  subpresheaves of \(P\) (Mac Lane and Moerdijk, Corollary V.3.8;
+  compare \xref{it-VIII-10.6}{Lemma 10.6}).
+\end{itemize}
+
+So \(\operatorname{Sub}(f^{*}E)\) is the poset of closed subpresheaves
+of \(E ∘ π\).
+
+\begin{steps}
+\step{\(f^{*}\) sends a subsheaf \(B\) of \(E\) to \(B ∘ π\).}{}{We must see that \(B ∘ π\) is closed. Let \(x ∈ E(π(D))\), and suppose
+\(R = \{g\;{:}\;x·π(g) ∈ B\}\) covers \(D\). By (2) the arrows \(π(g)\),
+\(g ∈ R\), generate a cover of \(π(D)\). It is contained in
+\(\{h\;{:}\;x·h ∈ B\}\), which is therefore a cover. As \(B\) is a
+sheaf, \(x ∈ B(π(D))\).}
+\step{The left adjoint: a sieve \(T(e)\) for each element \(e\).}{}{Let \(Q\) be a closed subpresheaf of \(E ∘ π\). For \(e ∈ E(C)\), let
+\(T(e)\) be the sieve on \(C\) generated by the arrows
+\(h\;{:}\;π(D) → C\) with \(e·h ∈ Q(D)\), for all objects \(D\) of
+\(𝒟\). For \(u\;{:}\;C^{\prime} → C\) we claim
+
+\display{T(e \cdot u) = u^{*}(T(e)).}
+
+If \(h\) is a generator of the left side, then \((e·u)·h ∈ Q(D)\), so
+\(u ∘ h\) is a generator of \(T(e)\). Conversely let
+\(k ∈ u^{*}(T(e))\). Then \(u ∘ k = h ∘ v\) with \(h\;{:}\;π(D) → C\),
+\(e·h ∈ Q(D)\) and \(v\;{:}\;C^{\prime\prime} → π(D)\). By (3),
+\(v = π(w)\) for some \(w\;{:}\;D^{\prime} → D\). So
+\((e·u)·k = (e·h)·π(w) ∈ Q(D^{\prime})\), and
+\(k\;{:}\;π(D^{\prime}) → C^{\prime}\) is a generator of the left side.}
+\step{The left adjoint: \(∃(Q)\).}{Read \(T(e)\) as the places where \(e\) has a witness in \(Q\). Then
+\(e\) is in \(∃(Q)\) when these places cover, that is, when ``there
+exists'' holds locally.}{Put \(∃(Q)(C) =\) \{\(e ∈ E(C)\;{:}\;T(e)\) covers \(C\)\}. By the claim
+and stability, \(∃(Q)\) is a subpresheaf of \(E\). It is closed: if
+\(T(e·u) = u^{*}(T(e))\) covers for all \(u\) in a cover of \(C\), then
+\(T(e)\) covers \(C\) by transitivity. So \(∃(Q)\) is a subsheaf of
+\(E\).}
+\step{The adjunction.}{}{We show \(∃(Q) ⊆ B\) iff \(Q ⊆ B ∘ π\). Let \(Q ⊆ B ∘ π\) and
+\(e ∈ ∃(Q)(C)\). Then \(e·g ∈ B\) for all \(g ∈ T(e)\), and \(T(e)\)
+covers, so \(e ∈ B(C)\). Conversely let \(∃(Q) ⊆ B\) and \(q ∈ Q(D)\), a
+subset of \(E(π(D))\). The identity of \(π(D)\) is a generator of
+\(T(q)\), so \(T(q)\) is maximal and \(q ∈ ∃(Q)(π(D)) ⊆ B(π(D))\).}
+\step{Naturality.}{}{Let \(α\;{:}\;E^{\prime} → E\) be an arrow of sheaves and
+\(e^{\prime} ∈ E^{\prime}(C)\). The sieve of \(e^{\prime}\) for
+\(α^{-1}(Q)\) is generated by the \(h\) with
+\(α(e^{\prime}·h) = α(e^{\prime})·h ∈ Q\). So it is the sieve \(T(e)\)
+for \(Q\) and \(e = α(e^{\prime})\). Hence
+\(α^{-1}(∃(Q)) = ∃(α^{-1}(Q))\), and \(f\) is open.}
+\step{Surjectivity.}{}{If \(π\) is surjective on objects, \(B ↦ B ∘ π\) is injective, so
+\(f^{*}\) is injective on subobjects. Let
+\(a ≠ b\;{:}\;E → E^{\prime}\). Their equaliser is a proper subobject of
+\(E\), so its image under \(f^{*}\) is a proper subobject of \(f^{*}E\).
+That image is the equaliser of \(f^{*}(a)\) and \(f^{*}(b)\), so these
+differ. So \(f^{*}\) is faithful. ∎}
+\end{steps}
+
+\head{Example: two maps, one open and one not}
+
+\emph{Every map \(X → 1\) is open.} Here \(𝒪(1) = \{0, 1\}\), and
+\(f^{-1}\) sends 0 to 0 and 1 to the top element. Put \(f_{!}(V) = 0\)
+if \(V = 0\), and \(f_{!}(V) = 1\) otherwise. Then \(f_{!}(V) ≤ 0\) iff
+\(V = 0\) iff \(V ≤ f^{-1}(0)\), and \(f_{!}(V) ≤ 1\) always, so
+\(f_{!} ⊣ f^{-1}\). For the Frobenius identity, both sides are 0 when
+\(U = 0\), and both are \(f_{!}(V)\) when \(U = 1\). So
+\(\operatorname{Sh}(X) → \mathbf{Set}\) is open for every locale \(X\).
+(We argued by cases, so this uses classical logic in \(\mathbf{Set}\).)
+
+\emph{The point \(\{0\} → ℝ\) is not open.} Its inverse image is the
+stalk functor at 0. We exhibit a \(∀\) that it does not preserve. In
+\(\operatorname{Sh}(ℝ)\) let \(U_{n} = ({−}1/n, 1/n)\) for \(n ≥ 1\), a
+subobject of 1. Let \(α\) be the arrow from the coproduct of countably
+many copies of 1 to 1, and let \(A\) be the coproduct of the \(U_{n}\).
+By the formula in the proof of \xref{it-VIII-21.9}{Theorem 21.9},
+
+\display{\forall_\alpha A = \bigwedge_n U_n = \mathrm{int} \bigcap_n \left(-\tfrac{1}{n}, \tfrac{1}{n}\right) = \mathrm{int}\{0\} = \varnothing .}
+
+\figVIIItwentyoneShrink
+
+So the stalk of \(∀_{α}(A)\) at 0 is empty. But each \(U_{n}\) contains
+0, so its stalk at 0 is 1, and the meet of these stalks in
+\(\mathbf{Set}\) is 1. Taking the stalk did not commute with \(∀\). This
+agrees with \xref{it-VIII-21.8}{Proposition 21.8} (c): the subset
+\(\{0\}\) is not open in \(ℝ\).
+
+\begin{mistakes}
+\mistake{Dropping the Frobenius identity.}{A left adjoint of \(f^{-1}\) alone is not enough. Let \(S\) be the
+Sierpiński space with opens \(∅\), \(\{1\}\), \(S\), and let \(p\) be
+its closed point 0. Then \(p^{-1}\) has the left adjoint
+\(p_{!}(0) = ∅\), \(p_{!}(1) = S\). But
+\(p_{!}(1 ∧ p^{-1}(\{1\})) = ∅\), while \(p_{!}(1) ∧ \{1\} = \{1\}\). So
+\(p\) is not open.}
+\mistake{Thinking every topos is localic.}{\(BG\) is localic only for the trivial group
+(\xref{ex-VIII-21.10}{exercise 21.10}).}
+\mistake{Expecting a localic topos to have points.}{\(\operatorname{Sh}(B)\), for an atomless complete Boolean algebra \(B\)
+with \(0 ≠ 1\), is localic and has none
+(\xref{it-VII-28.10}{Book VII, Theorem 28.10}
+(\xref{sec-VII-28}{section 28})).}
+\mistake{Testing openness of a continuous map through its locale map without a
+hypothesis.}{A \(T_{1}\) codomain is enough, and without any hypothesis the test can
+fail (\xref{ex-VIII-21.13}{exercise 21.13}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{it-VIII-21.10}{Theorem 21.10} is the tool for
+\xref{sec-VIII-22}{section 22}. There a site made of strings of arrows
+gives every Grothendieck topos an open surjection from a localic one.
+\xref{sec-VIII-23}{Section 23} uses \xref{it-VIII-21.9}{Theorem 21.9} to
+show that open morphisms preserve first-order logic. Joyal and Tierney
+(\emph{An Extension of the Galois Theory of Grothendieck}, 1984) start
+from the same open surjections and prove that every Grothendieck topos
+consists of equivariant sheaves on a localic groupoid
+(\xref{sec-VIII-28}{section 28}). The geometric morphism
+\(ℰ → \operatorname{Sh}\)(Loc \(ℰ\)) that corresponds to the identity of
+Loc \(ℰ\) is \emph{hyperconnected}: its inverse image is an isomorphism
+on all posets of subobjects (\xref{ex-VIII-21.15}{exercise 21.15}). The
+hyperconnected--localic factorisation is in Johnstone's \emph{Sketches
+of an Elephant}, part A4.6.
+
+\takeaway{Localic toposes are the Grothendieck toposes generated by their
+subterminal objects. For a cocomplete topos \(ℰ\), geometric morphisms
+\(ℰ → \operatorname{Sh}(Y)\) are, up to isomorphism, the locale maps Loc
+\(ℰ → Y\), and subtoposes of \(\operatorname{Sh}(Y)\) are sublocales of
+\(Y\). A geometric morphism to a cocomplete topos is open exactly when
+its inverse image preserves \(∀\); for locales this means that
+\(f^{-1}\) has a left adjoint satisfying the Frobenius identity.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-21.4}{21.4},
+\xref{ex-\bookid-21.7}{21.7}, \xref{ex-\bookid-21.10}{21.10},
+\xref{ex-\bookid-21.11}{21.11}, \xref{ex-\bookid-21.13}{21.13}.
+
+\exercise{21.1}{}{}{Let \(X\) be a locale. Show that \(y(U)\) is a sheaf for every
+\(U ∈ 𝒪(X)\), and that \(U ↦ y(U)\) is an isomorphism of posets
+\(𝒪(X) ≅ \operatorname{Sub}(1)\) in \(\operatorname{Sh}(X)\).}
+\exercise{21.2}{}{}{Let \(f\;{:}\;Y → X\) be a function between sets, \(V ⊆ Y\) and
+\(U ⊆ X\). Show that \(f(V ∩ f^{-1}(U)) = f(V) ∩ U\). (This is the
+Frobenius identity for open maps of spaces.)}
+\exercise{21.3}{}{}{Show that the projection \(X × Y → X\) is an open map, for all spaces
+\(X\) and \(Y\).}
+\exercise{21.4}{}{}{For a poset \(P\), show that \(\operatorname{PSh}(P)\) is localic, and
+identify the frame of its locale.}
+\exercise{21.5}{}{}{Deduce \xref{it-VIII-21.4}{Corollary 21.4} from
+\xref{it-VIII-21.3}{Theorem 21.3}.}
+\exercise{21.6}{}{}{Show that open maps of locales compose.}
+\exercise{21.7}{}{cf. Mac Lane and Moerdijk, ch. IX, ex. 1}{Let \(f\) be an open map of locales. Show that \(f^{-1}\) preserves all
+meets and implication.}
+\exercise{21.8}{}{}{Let \(F ⊆ ℝ\) be closed, with \(F ≠ ∅\) and \(F ≠ ℝ\). Show that the
+inclusion \(F → ℝ\) is not an open map of locales, but that the
+inclusion of an open subset always is.}
+\exercise{21.9}{}{}{Let \(f\;{:}\;Y → X\) be an open map of locales. Show that the left
+adjoint \(∃_{f}\) of \(\operatorname{Sh}(f)^{*}\), taken at \(E = 1\),
+is \(f_{!}\).}
+\exercise{21.10}{◆}{}{Let \(G\) be a group with more than one element. Show that \(BG\), the
+topos of right \(G\)-sets, is not localic.}
+\exercise{21.11}{◆}{}{For a group \(G\), compute \(\mathrm{Loc}(BG)\), and describe the
+category \(\operatorname{Hom}(BG, \operatorname{Sh}(Y))\) for a locale
+\(Y\).}
+\exercise{21.12}{◆}{}{Prove \xref{it-VIII-21.8}{Proposition 21.8} (b). Recall from
+\xref{sec-VIII-20}{section 20} that the open sublocale of \(V ∈ 𝒪(Y)\)
+has the nucleus \(W ↦ (V ⇒ W)\), and that the image under \(f\) of the
+sublocale with nucleus \(k\) has the nucleus \(f_{*} ∘ k ∘ f^{-1}\).}
+\exercise{21.13}{◆}{}{Give a continuous map that is not open but whose locale map is open.
+Which hypothesis of \xref{it-VIII-21.8}{Proposition 21.8} (c) fails?}
+\exercise{21.14}{◆}{cf. Mac Lane and Moerdijk, ch. IX, ex. 13}{Let \(f\;{:}\;ℱ → ℰ\) and \(g\;{:}\;𝒢 → ℱ\) be geometric morphisms,
+\(g\) a surjection and \(f ∘ g\) open. Show that \(f\) is open.}
+\exercise{21.15}{★}{cf. Mac Lane and Moerdijk, ch. IX, ex. 14}{Let \(ℰ\) be a cocomplete topos and
+\(η\;{:}\;ℰ → \operatorname{Sh}\)(Loc \(ℰ\)) the geometric morphism that
+corresponds to the identity of Loc \(ℰ\). Show that
+\(η^{*}\;{:}\;\operatorname{Sub}(F) → \operatorname{Sub}(η^{*}F)\) is an
+isomorphism for every \(F\), and conclude that \(η\) is an open
+surjection.}
+
+\hinthead
+
+\hint{21.10}{Which \(G\)-sets receive an arrow from 1?}
+\hint{21.11}{Find all subobjects of 1 in \(BG\) and apply
+\xref{it-VIII-21.3}{Theorem 21.3}.}
+\hint{21.12}{Write \(U^{\prime} ≤ f_{*}(V ⇒ f^{-1}(U))\) as an inequality in
+\(𝒪(Y)\), then use the adjunction and the Frobenius identity.}
+\hint{21.13}{Look at spaces with very few open sets.}
+\hint{21.14}{Try \(∃_{f}(C) = ∃_{h}(g^{*}C)\), with \(h = f ∘ g\).}
+\hint{21.15}{Compute \(η_{*}(E)(U)\) first, then \(η_{*}(Ω)\), and use that Sub is
+represented by \(Ω\).}

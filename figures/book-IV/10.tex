@@ -1,0 +1,53 @@
+% Section IV.10
+\newcommand{\figIVtenClimb}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \n in {0,...,9} \coordinate (a\n) at ({3.4*(1-.66^\n)},{1.5*(1-.66^\n)});
+\coordinate (l) at (3.4,1.5);
+\foreach \n in {0,...,7} \coordinate (b\n) at ({3.4+3.2*(1-.62^\n)},{1.5+1.15*(1-.62^\n)});
+\coordinate (m) at (6.6,2.65);
+\draw[gr!55,line width=.5pt] (a1) -- ++(.35,.75) -- ++(.5,.3) (a2) -- ++(.8,-.2) -- ++(.7,.1) (l) -- ++(.9,-.25) -- ++(.8,.15) (b2) -- ++(.15,.65);
+\draw[ac,line width=.8pt] (a0) -- (l) -- (m);
+\foreach \n in {0,...,9} \node[pt] at (a\n) {}; \foreach \n in {1,...,7} \node[pt] at (b\n) {};
+\node[hot] at (l) {}; \node[hot] at (m) {};
+\node[left=3pt,font=\small] at (a0) {start}; \node[below right=1pt and -3pt,font=\small] at (a1) {larger};
+\node[font=\small,anchor=east] (u) at (2.7,2.15) {union of the steps so far}; \draw[thinline] (u.east) -- (3.33,1.58);
+\node[right=4pt,font=\small] at (m) {nothing above it: maximal};
+\end{tikzpicture}}{\lab{A climb that does not stop at infinity.} Each point is a partial object, and higher means larger. After infinitely many steps the union gives a new place to start from. The grey paths are other choices, which may lead to other maximal objects.}}
+
+\newcommand{\figIVtenHasse}{\drawing{\begin{tikzpicture}[x=1.5cm,y=1.15cm,every node/.style={inner sep=3pt}]
+\node[text=ac] (1) at (0,0) {$\mathbf 1$}; \node[text=ac] (2) at (-1,1) {$\mathbf 2$}; \node (3) at (1,1) {$3$}; \node (4) at (-2,2) {$4$}; \node[text=ac] (6) at (0,2) {$\mathbf 6$}; \node (9) at (2,2) {$9$};
+\draw[ac,line width=1.3pt] (1) -- (2) -- (6); \draw[thinline] (1) -- (3) -- (6) (2) -- (4) (3) -- (9);
+\node[font=\small,anchor=west] at (2.7,2) {maximal: $4$, $6$, $9$}; \node[font=\small,anchor=west] at (2.7,1) {$2$ and $3$ are not comparable}; \node[font=\small,anchor=west] at (2.7,0) {$\{1,2,6\}$ is a maximal chain};
+\end{tikzpicture}}{\lab{Maximal is not greatest.} The numbers $1,2,3,4,6,9$, ordered by “divides”. Nothing lies above $4$, $6$ or $9$, but none of them is above all the others. The set $\{2,3\}$ is not a chain; $6$ is an upper bound of it.}}
+
+\newcommand{\figIVtenDictionary}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thinline] (-.2,0) -- (10.3,0);
+\foreach \m in {0,1,2} {\foreach \n in {0,...,11} \node[pt,inner sep=1.1pt] at ({3.4*\m+2.9*(1-.68^\n)},0) {};
+ \draw[gr,line width=.6pt,decorate,decoration={brace,amplitude=4pt}] ({3.4*\m-.05},.3) -- ({3.4*\m+2.95},.3); \node[font=\small,above=5pt] at ({3.4*\m+1.45},.3) {$m=\m$};}
+\foreach \m/\n in {1/2,1/4,2/0,2/3} \node[hot,inner sep=1.9pt] at ({3.4*\m+2.9*(1-.68^\n)},0) {};
+\node[below=3pt,font=\small] at (0,0) {$(0,0)$}; \node[below=3pt,font=\small] at (.93,0) {$(0,1)$};
+\draw[ac,line width=.8pt] ({3.4+2.9*(1-.68^2)},0) circle (.17); \node[below=4pt,font=\small] at ({3.4+2.9*(1-.68^2)},0) {$(1,2)$};
+\node at (10.65,0) {$\cdots$};
+\end{tikzpicture}}{\lab{$\mathbb N\times\mathbb N$ in dictionary order.} One copy of $\mathbb N$ after another. To find the least element of a non-empty set (terracotta), take the first copy that it meets, and there the smallest $n$.}}
+
+\newcommand{\figIVtenCircle}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,bx/.style={draw=gr!60,fill=bg,line width=.6pt,rounded corners=3pt,align=center,font=\small,minimum width=3.1cm,minimum height=.95cm},la/.style={font=\footnotesize,text=black,fill=white,inner sep=1.5pt}]
+\node[bx] (i) at (0,2.4) {(i) axiom of choice}; \node[bx] (ii) at (6.4,2.4) {(ii) well-ordering\\theorem}; \node[bx] (iii) at (6.4,0) {(iii) maximal\\principle}; \node[bx] (iv) at (0,0) {(iv) Zorn's lemma};
+\draw[go,dashed] ([yshift=5pt]i.east) -- node[above=1pt,la] {deep} ([yshift=5pt]ii.west); \draw[go] ([yshift=-5pt]ii.west) -- node[below=1pt,la] {ex.\ 10.5} ([yshift=-5pt]i.east);
+\draw[go,dashed] (ii) -- node[right=2pt,la] {deep} (iii);
+\draw[go,line width=1.3pt] ([yshift=5pt]iii.west) -- node[above=1pt,la,pos=.42] {walkthrough} ([yshift=5pt]iv.east); \draw[go] ([yshift=-5pt]iv.east) -- node[below=1pt,la] {ex.\ 10.7} ([yshift=-5pt]iii.west);
+\draw[go] (iv.north) .. controls (0,1.35) and (3.6,1.1) .. node[la,pos=.4] {ex.\ 10.15} (ii.south west);
+\end{tikzpicture}}{\lab{Around the circle.} Follow the arrows: from each statement one can reach every other. The solid arrows are proved in this section; the two dashed ones are not.}}
+
+\newcommand{\figIVtenZorn}{\inlinedrawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (2.2,0) ellipse (2.6 and .5); \node[font=\small] at (2.2,-.8) {maximal chain $C$};
+\draw[thinline] (.1,0) -- (4.3,0); \foreach \x in {.3,.9,1.5,2.2,2.9,3.6,4.1} \node[pt] at (\x,0) {};
+\node[hot,label=below:$m$] (m) at (6,0) {}; \node[pt,label=below:$p$] (p) at (8,0) {};
+\draw[act] (4.9,0) -- node[above,text=black] {$\le$} (m); \draw[go,dashed] (m) -- node[above,text=black] {$\le$} (p);
+\draw[thinline,->] (8,.25) to[out=150,in=30] node[above,font=\small,text=black] {$p$ fits on top of $C$, so $p$ was in $C$} (3.4,.55);
+\end{tikzpicture}}}
+
+\newcommand{\figIVtenCube}{\drawing{\begin{tikzpicture}[x=1.9cm,y=1.05cm,every node/.style={inner sep=2.5pt,font=\small},infr/.style={draw=ac,fill=ac!12,line width=.8pt,rounded corners=2pt,text=black}]
+\node (0) at (0,0) {$\emptyset$}; \node[infr] (1) at (-1,1) {$\{1\}$}; \node (2) at (0,1) {$\{2\}$}; \node (3) at (1,1) {$\{3\}$};
+\node[infr] (12) at (-1,2) {$\{1,2\}$}; \node[infr] (13) at (0,2) {$\{1,3\}$}; \node (23) at (1,2) {$\{2,3\}$}; \node[infr] (X) at (0,3) {$X$};
+\draw[thinline] (0) -- (1) (0) -- (2) (0) -- (3) (2) -- (12) (2) -- (23) (3) -- (13) (3) -- (23) (23) -- (X);
+\draw[ac,line width=.9pt] (1) -- (12) (1) -- (13) (12) -- (X) (13) -- (X);
+\end{tikzpicture}}{\lab{One set from every pair.} The subsets of $X=\{1,2,3\}$, and the principal ultrafilter at $1$ (framed). A set and its complement lie opposite each other through the centre of the figure: exactly one of the two is framed.}}

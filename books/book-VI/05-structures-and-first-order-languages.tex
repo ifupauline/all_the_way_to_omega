@@ -1,0 +1,535 @@
+\gdef\seclabel{Core}\sectionpage{5}{Structures and first-order languages}{after van Dalen, §3.1--§3.3\par\lab{You need} \xref{sec-VI-1}{Section 1} (formulas as strings, induction and recursion
+on them); \xref{sec-I-7}{Book I, section 7} (quantifiers);
+\xref{sec-II-2}{Book II, section 2} (groups, as an example)}
+
+\head{The question}
+
+Propositional logic cannot see inside a statement. The argument ``every
+square is \(≥ 0\); 9 is a square; so \(9 ≥ 0\)'' has the form
+\(p ∧ q → r\), which is not a tautology. To capture it we need symbols
+for objects (9), for properties and relations (is a square, \(≥\)), for
+operations \((+, · )\), and the quantifiers \(∀\) and \(∃\). What does a
+language with such symbols look like, and what does it talk about?
+
+\head{The idea}
+
+A language has two kinds of expressions. \emph{Terms} name objects:
+\(x\), 0, \(x + (y · 1)\). \emph{Formulas} say something: \(x < y\),
+\(∃y(x = y + y)\).
+
+The language itself means nothing. The symbol \(<\) is just a symbol
+until a structure says which relation it stands for, and the same symbol
+stands for different relations in \(⟨ℕ, < ⟩\) and in \(⟨ℚ, < ⟩\).
+
+\figVIfiveSymbols
+
+Keeping the symbols apart from what they denote is the first habit to
+build; the front matter called it the difference between the object
+language and the metalanguage.
+
+\Needspace{16\baselineskip}
+
+\head{Structures}
+
+We start with the things such a language talks about.
+
+\nexttarget{it-\bookid-5.1}\statement{Definition 5.1}{Structure}{van Dalen, Definition 3.2.1}{A \emph{structure} is a list
+
+\display{\mathfrak{A} = \langle A,\ R_1, \dots, R_n,\ F_1, \dots, F_m,\ \{c_i : i \in I\} \rangle}
+
+where \(A\) is a \textbf{non-empty} set, each \(R_{i}\) is a relation on
+\(A\) (a subset \(R_{i} ⊆ A^{k}\) for some \(k ≥ 1\), its number of
+arguments), each \(F_{j}\) is a function \(F_{j}\;{:}\;A^{k} → A\) for
+some \(k ≥ 1\), defined for all arguments, and each \(c_{i}\) is an
+element of \(A\) (a \emph{constant}). The set \(A\) is the
+\emph{universe} of \(𝔄\), written \(| 𝔄|\). \(𝔄\) is \emph{finite} or
+\emph{infinite} when \(| 𝔄|\) is.}
+
+Every structure also carries the identity relation
+\(\{(a, a)\;{:}\;a ∈ A\}\). It is not listed, because it is always
+there.
+
+For example, \(⟨ℤ, < , + , {−}, 0⟩\) (with \(−\) the unary map
+\(a ↦ {−}a\)) is the ordered additive group of integers, \(⟨ℕ, ≤ ⟩\) is
+an ordered set, and \(⟨G, · , {}^{-1}, e⟩\) is a group
+(\xref{sec-II-2}{Book II, section 2}).
+
+\nexttarget{it-\bookid-5.2}\statement{Definition 5.2}{Similarity type}{van Dalen, Definition 3.2.2}{The \emph{similarity type} of the structure of
+\xref{it-VI-5.1}{Definition 5.1} is
+\(⟨r_{1}, \ldots, r_{n}; a_{1}, \ldots, a_{m}; κ⟩\), where \(r_{i}\) is
+the number of arguments of \(R_{i}\), \(a_{j}\) that of \(F_{j}\), and
+\(κ = | I|\) is the number of constants. A dash marks an empty list.}
+
+So \(⟨ℤ, < , + , {−}, 0⟩\) has type \(⟨2; 2, 1; 1⟩\), \(⟨ℕ, ≤ ⟩\) has
+type \(⟨2; − ; 0⟩\) and a group \(⟨G, · , {}^{-1}, e⟩\) has type
+\(⟨{−}; 2, 1; 1⟩\). Many books call the type a \emph{signature}.
+
+\head{The symbols of a language}
+
+\nexttarget{it-\bookid-5.3}\statement{Definition 5.3}{The language of a type}{van Dalen, §3.3}{Fix a type \(⟨r_{1}, \ldots, r_{n}; a_{1}, \ldots, a_{m}; κ⟩\). Its
+\emph{language} \(L\) has the alphabet:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  predicate symbols \(P_{1}\), \(\ldots\), \(P_{n}\), with \(P_{i}\)
+  taking \(r_{i}\) arguments, and the identity symbol \(=\);
+\item
+  function symbols \(f_{1}\), \(\ldots\), \(f_{m}\), with \(f_{j}\)
+  taking \(a_{j}\) arguments;
+\item
+  constant symbols \(c_{i}\), \(i ∈ I\);
+\item
+  variables \(x_{0}\), \(x_{1}\), \(x_{2}\), \(\ldots\) (countably many;
+  we also write \(x\), \(y\), \(z\), \(u\), \(v\), \(w\) for variables);
+\item
+  the connectives \(∧\), \(∨\), \(→\) and the symbol \(⊥\) of
+  \xref{sec-VI-1}{section 1}, and the quantifiers \(∀\) (``for all'')
+  and \(∃\) (``there exists'');
+\item
+  the brackets ( and ) and the comma.
+\end{itemize}}
+
+As in \xref{sec-VI-1}{section 1}, \(¬φ\) is short for \(φ → ⊥\) and
+\(φ ↔ ψ\) for \((φ → ψ) ∧ (ψ → φ)\) (\xref{it-VI-1.3}{Definition 1.3}).
+The identity symbol belongs to every language: it is a \emph{logical}
+symbol, like \(∧\). The symbols \(P_{i}\), \(f_{j}\), \(c_{i}\) are the
+\emph{non-logical} symbols; they are names, and only a structure gives
+them a meaning.
+
+\emph{Why ``first-order''.} The variables range over the \emph{elements}
+of a structure, never over its subsets or its functions. That is what
+\emph{first-order} means. ``Every non-empty bounded set of reals has a
+least upper bound'' cannot be written in the language of ordered fields,
+because it quantifies over sets. This restriction is a real loss
+(\xref{sec-VI-8}{section 8} shows that ``finite'' cannot be expressed
+either), but it is also the reason why first-order logic has a
+completeness theorem.
+
+\head{Terms and formulas}
+
+\nexttarget{it-\bookid-5.4}\statement{Definition 5.4}{Terms}{van Dalen, Definition 3.3.1}{The set TERM of \emph{terms} of \(L\) is the smallest set of strings
+that contains every variable and every constant symbol and such that, if
+\(t_{1}\), \(\ldots\), \(t_{k}\) are terms and \(f\) is a function
+symbol with \(k\) arguments, then \(f(t_{1}, \ldots, t_{k})\) is a term.}
+
+\nexttarget{it-\bookid-5.5}\statement{Definition 5.5}{Formulas}{van Dalen, Definition 3.3.2}{The set FORM of \emph{formulas} of \(L\) is the smallest set of strings
+such that:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(⊥\) is a formula; if \(t_{1}\), \(\ldots\), \(t_{k}\) are terms and
+  \(P\) is a predicate symbol with \(k\) arguments, then
+  \(P(t_{1}, \ldots, t_{k})\) is a formula; if \(t\) and \(s\) are
+  terms, then \((t = s)\) is a formula. These are the \emph{atomic
+  formulas}, or \emph{atoms};
+\item
+  if \(φ\) and \(ψ\) are formulas, so are \((φ ∧ ψ)\), \((φ ∨ ψ)\) and
+  \((φ → ψ)\);
+\item
+  if \(φ\) is a formula and \(x\) is a variable, then \((∀x\,φ)\) and
+  \((∃x\,φ)\) are formulas.
+\end{itemize}}
+
+In \((∀x\,φ)\) and \((∃x\,φ)\), the formula \(φ\) is the \emph{scope} of
+the quantifier. We use the bracket conventions of
+\xref{sec-VI-1}{section 1}, drop the brackets around quantified
+formulas, and let quantifiers bind more strongly than the binary
+connectives: \(∀x\,φ → ψ\) means \((∀x\,φ) → ψ\), not \(∀x(φ → ψ)\).
+
+We write \(∀x∀y\,φ\) as \(∀xy\,φ\), and use the usual infix notation
+\(x · y\), \(x + y\), \(x < y\) for \(f(x, y)\) or \(P(x, y)\) when the
+symbol is a familiar one.
+
+Terms and formulas are strings, but it is better to see them as trees:
+each step of the construction is a node, and its parts hang below it.
+
+\figVIfiveTrees
+
+\nexttarget{it-\bookid-5.6}\statement{Theorem 5.6}{Induction and recursion on terms and formulas}{van Dalen, Lemmas 3.3.3 and 3.3.4}{(a) If a property holds for all variables and constant symbols, and
+holds for \(f(t_{1}, \ldots, t_{k})\) whenever it holds for \(t_{1}\),
+\(\ldots\), \(t_{k}\), then it holds for all terms.
+
+(b) If a property holds for all atoms, holds for \((φ\,□\,ψ)\) whenever
+it holds for \(φ\) and \(ψ\) (\(□\) one of \(∧\), \(∨\), \(→\)), and
+holds for \((∀x\,φ)\) and \((∃x\,φ)\) whenever it holds for \(φ\), then
+it holds for all formulas.
+
+(c) \emph{Unique readability.} Every term or formula is built in exactly
+one way: a term that is not a variable or a constant is
+\(f(t_{1}, \ldots, t_{k})\) for exactly one \(f\) and one list of terms,
+and likewise for formulas. Hence a function on terms or formulas may be
+defined by recursion, giving its value on the simplest pieces and saying
+how the value of a compound is computed from the values of its parts.}
+
+The proofs are those of \xref{sec-VI-1}{section 1} for propositions;
+\xref{ex-VI-5.15}{exercise 5.15} does (c) for terms.
+
+\head{Free and bound variables}
+
+A bound variable is a placeholder, like the \(x\) in
+\(∫_{0}^{1}\operatorname{sin}x\,dx\) or the \(i\) in a sum. The formula
+\(∃y(x = y + y)\), ``\(x\) is even'', is about \(x\) and not about
+\(y\): we could have written \(∃z(x = z + z)\). The variable \(x\) is
+\emph{free} in it, and \(y\) is \emph{bound}.
+
+\nexttarget{it-\bookid-5.7}\statement{Definition 5.7}{Free variables and sentences}{van Dalen, Definitions 3.3.6--3.3.8}{The set FV of \emph{free variables} is defined by recursion. For terms:
+\(\operatorname{FV}(x) = \{x\}\), \(\operatorname{FV}(c) = ∅\),
+\(\operatorname{FV}(f(t_{1}, \ldots, t_{k})) = \operatorname{FV}(t_{1}) ∪ \cdots ∪ \operatorname{FV}(t_{k})\).
+For formulas:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(\operatorname{FV}(⊥) = ∅\),
+  \(\operatorname{FV}(P(t_{1}, \ldots, t_{k})) = \operatorname{FV}(t_{1}) ∪ \cdots ∪ \operatorname{FV}(t_{k})\),
+  \(\operatorname{FV}(t = s) = \operatorname{FV}(t) ∪ \operatorname{FV}(s)\);
+\item
+  \(\operatorname{FV}(φ\,□\,ψ) = \operatorname{FV}(φ) ∪ \operatorname{FV}(ψ)\);
+\item
+  \(\operatorname{FV}(∀x\,φ) = \operatorname{FV}(∃x\,φ) = \operatorname{FV}(φ) ∖ \{x\}\).
+\end{itemize}
+
+A term or formula is \emph{closed} if it has no free variables. A closed
+formula is a \emph{sentence}. A formula without quantifiers is
+\emph{open}. An occurrence of \(x\) in a quantifier \(∀x\) or \(∃x\), or
+inside the scope of one, is \emph{bound}; the other occurrences of \(x\)
+are \emph{free}.}
+
+\figVIfiveBound
+
+\head{Substitution, and the danger of capture}
+
+\nexttarget{it-\bookid-5.8}\statement{Definition 5.8}{Substitution}{van Dalen, Definitions 3.3.9 and 3.3.10}{For terms \(s\), \(t\) and a variable \(x\), \(s[t/x]\) is \(s\) with
+every occurrence of \(x\) replaced by \(t\): \(x[t/x] = t\),
+\(y[t/x] = y\) for a variable \(y ≠ x\), \(c[t/x] = c\), and
+\(f(s_{1}, \ldots, s_{k})[t/x] = f(s_{1}[t/x], \ldots, s_{k}[t/x])\).
+For a formula \(φ\), \(φ[t/x]\) replaces the \emph{free} occurrences of
+\(x\):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(⊥[t/x] = ⊥\),
+  \(P(s_{1}, \ldots, s_{k})[t/x] = P(s_{1}[t/x], \ldots, s_{k}[t/x])\),
+\item
+  \((s_{1} = s_{2})[t/x] = (s_{1}[t/x] = s_{2}[t/x])\);
+\item
+  \((φ\,□\,ψ)[t/x] = φ[t/x]\,□\,ψ[t/x]\);
+\item
+  \((∀y\,φ)[t/x] = ∀y\,(φ[t/x])\) if \(y ≠ x\), and
+  \((∀x\,φ)[t/x] = ∀x\,φ\); the same for \(∃\).
+\end{itemize}}
+
+\emph{Simultaneous substitution}
+\(φ[t_{1}, \ldots, t_{k}/x_{1}, \ldots, x_{k}]\) replaces all the
+\(x_{i}\) at once; it is not the same as substituting one after the
+other (\xref{ex-VI-5.7}{exercise 5.7}).
+
+Substitution may change the free variables, but must not change which
+variables are bound. Putting \(y\) for \(x\) in \(∃y(x = y + y)\) would
+give \(∃y(y = y + y)\), ``some element is its own double'', which is
+true in \(ℤ\) (take 0) whatever \(x\) is: the meaning has changed.
+
+\figVIfiveCapture
+
+The \emph{free for} condition forbids exactly this capture.
+
+\nexttarget{it-\bookid-5.9}\statement{Definition 5.9}{Free for}{van Dalen, Definition 3.3.12}{A term \(t\) is \emph{free for} \(x\) in \(φ\) if:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(φ\) is atomic; or
+\item
+  \(φ\) is \(φ_{1}\,□\,ψ_{1}\), and \(t\) is free for \(x\) in \(φ_{1}\)
+  and in \(ψ_{1}\); or
+\item
+  \(φ\) is \(∀y\,ψ\) or \(∃y\,ψ\), and either
+  \(x ∉ \operatorname{FV}(φ)\), or \(y ∉ \operatorname{FV}(t)\) and
+  \(t\) is free for \(x\) in \(ψ\).
+\end{itemize}}
+
+In words: no variable \(y\) of \(t\) falls into the scope of a
+quantifier \(∀y\) or \(∃y\) when \(t\) is put in place of the free
+occurrences of \(x\) (van Dalen, Lemma 3.3.13).
+
+A closed term is free for every variable in every formula. So the
+condition never bites when we substitute closed terms, which is what we
+mostly do. From now on, every substitution we write is assumed to be
+free for.
+
+\emph{Notation.} We write \(φ(x)\) for a formula \(φ\) to which we
+intend to substitute for \(x\), and then \(φ(t)\) for \(φ[t/x]\). This
+does not say that \(x\) occurs free in \(φ\), or that no other variable
+does. Likewise \(φ(x, y)\) and \(φ(t, s)\).
+
+\head{A name for every element}
+
+The extended language \(L(𝔄)\) is a technical device with a simple
+purpose. To say what \(∀x\,φ(x)\) means in \(𝔄\), we want to say
+``\(φ(a)\) holds for every element \(a\)''. But \(φ(a)\) is not a
+formula: \(a\) is an element, not a symbol. So we give every element a
+name.
+
+\nexttarget{it-\bookid-5.10}\statement{Definition 5.10}{The extended language \(L(𝔄)\)}{van Dalen, Definition 3.3.16}{For a structure \(𝔄\) of the type of \(L\), the language \(L(𝔄)\) is
+\(L\) with one new constant symbol \(\bar{a}\) for each element
+\(a ∈ | 𝔄|\), the \emph{name} of \(a\).}
+
+In \(L(𝔄)\) every element has a name \(\bar{a}\), and \(φ(\bar{a})\) is
+a sentence. An element may have several names: in \(⟨ℤ, + , {−}, 0⟩\)
+the number 0 is named both by the constant 0 and by its new name
+\(\bar{0}\), which is harmless.
+
+\head{Free variables after a substitution}
+
+\nexttarget{it-\bookid-5.11}\statement{Proposition 5.11}{Free variables after a substitution}{}{Let \(t\) be a term and \(x\) a variable.
+
+(a) If \(x ∉ \operatorname{FV}(φ)\), then \(φ[t/x] = φ\). The same holds
+for terms.
+
+(b) If \(x ∈ \operatorname{FV}(φ)\) and \(t\) is free for \(x\) in
+\(φ\), then
+\(\operatorname{FV}(φ[t/x]) = (\operatorname{FV}(φ) ∖ \{x\}) ∪ \operatorname{FV}(t)\).
+The same holds for terms \(s\) with \(x ∈ \operatorname{FV}(s)\).
+
+(c) In particular, if \(\operatorname{FV}(φ) ⊆ \{x\}\) and \(t\) is
+closed, then \(φ[t/x]\) is a sentence.}
+
+\head{Proof, step by step: free variables after a substitution (Proposition 5.11)}
+
+\begin{steps}
+\step{Terms.}{The free variables of a term are simply all its variables, so this is
+bookkeeping (\xref{it-VI-5.6}{Theorem 5.6} (a)).}{If \(x\) does not occur in \(s\), then \(s[t/x] = s\). If it does,
+induction on \(s\): for \(s = x\),
+\(\operatorname{FV}(t) = (\{x\} ∖ \{x\}) ∪ \operatorname{FV}(t)\).
+
+For \(s = f(s_{1}, \ldots, s_{k})\), the \(s_{i}\) without \(x\) are
+unchanged and keep \(\operatorname{FV}(s_{i})\), those with \(x\) give
+\((\operatorname{FV}(s_{i}) ∖ \{x\}) ∪ \operatorname{FV}(t)\) by the
+induction hypothesis, and at least one \(s_{i}\) contains \(x\); the
+union is \((\operatorname{FV}(s) ∖ \{x\}) ∪ \operatorname{FV}(t)\).}
+\step{Part (a) for formulas.}{Substitution only acts on free occurrences, and there are none.}{Induction on \(φ\) (\xref{it-VI-5.6}{Theorem 5.6} (b)). Atoms use step
+1; connectives are immediate.
+
+For \(φ = ∀y\,ψ\): if \(y = x\), then \(φ[t/x] = φ\) by
+\xref{it-VI-5.8}{Definition 5.8}. If \(y ≠ x\), then
+\(x ∉ \operatorname{FV}(φ) = \operatorname{FV}(ψ) ∖ \{y\}\) gives
+\(x ∉ \operatorname{FV}(ψ)\), so \(ψ[t/x] = ψ\) and
+\(φ[t/x] = ∀y\,ψ = φ\). \(∃\) is the same.}
+\step{Part (b), atoms and connectives.}{FV of a compound is the union of the FV of its parts.}{Atoms are step 1. For \(φ\,□\,ψ\), a part not containing \(x\) free is
+unchanged by (a), a part containing it changes as stated, and the union
+gives \((\operatorname{FV}(φ\,□\,ψ) ∖ \{x\}) ∪ \operatorname{FV}(t)\).}
+\step{Part (b), quantifiers.}{This is the one place where ``free for'' is used: without it, the
+variable \(y\) of \(t\) would be removed by the quantifier \(∀y\).}{Let \(φ = ∀y\,ψ\) with \(x ∈ \operatorname{FV}(φ)\). Then \(y ≠ x\) and
+\(x ∈ \operatorname{FV}(ψ)\), and since \(t\) is free for \(x\) in
+\(φ\), \(y ∉ \operatorname{FV}(t)\) and \(t\) is free for \(x\) in
+\(ψ\). So
+
+\display{\begin{aligned} \mathrm{FV}(\varphi[t/x]) &= \mathrm{FV}(\psi[t/x]) \setminus \{y\} = \big((\mathrm{FV}(\psi) \setminus \{x\}) \cup \mathrm{FV}(t)\big) \setminus \{y\} \\ &= (\mathrm{FV}(\psi) \setminus \{x, y\}) \cup \mathrm{FV}(t), \end{aligned}}
+
+using \(y ∉ \operatorname{FV}(t)\) in the last step; and
+\(\operatorname{FV}(ψ) ∖ \{x, y\} = \operatorname{FV}(φ) ∖ \{x\}\).}
+\step{Part (c).}{A closed term is free for \(x\) everywhere, so (b) applies.}{By (a) if \(x ∉ \operatorname{FV}(φ)\), and by (b) otherwise,
+\(\operatorname{FV}(φ[t/x]) ⊆ (\operatorname{FV}(φ) ∖ \{x\}) ∪ \operatorname{FV}(t) = ∅\).
+∎}
+\end{steps}
+
+Without the free-for condition, (b) fails: for \(φ = ∃y(x = y + y)\) and
+\(t = y\), \(\operatorname{FV}(φ[t/x]) = ∅\), not \(\{y\}\).
+
+\head{Example: the language of ordered fields}
+
+Take the type \(⟨2; 2, 2, 1; 2⟩\) with predicate symbol \(<\), function
+symbols \(+\), \(·\), \(−\) and constant symbols 0, 1. Its structures
+include \(⟨ℝ, < , + , · , {−}, 0, 1⟩\) and
+\(⟨ℚ, < , + , · , {−}, 0, 1⟩\), but also any set with a binary relation,
+two binary and one unary function and two elements: nothing in a
+structure forces \(<\) to be an order.
+
+\emph{Terms.} \(x\), \(1 + 1\), \((x · x) + ({−}1)\). The last is
+officially \(+\)(\(·(x, x)\), \(−\)(1)); unique readability says that it
+can be parsed in only one way.
+
+\emph{Formulas.} Let
+
+\display{\sigma := \forall x\,\big(0 < x \to \exists y\,(x = y \cdot y)\big) \qquad \varphi(x) := \exists y\,(x = y \cdot y)}
+
+\(σ\) is a sentence: ``every positive element is a square''. \(φ\) has
+\(\operatorname{FV}(φ) = \{x\}\): ``\(x\) is a square''. The variable
+\(y\) is bound in both.
+
+\emph{Substitution.} \(φ(1 + 1) = ∃y(1 + 1 = y · y)\) is a sentence, by
+\xref{it-VI-5.11}{Proposition 5.11} (c): ``2 is a square''. Read in
+\(ℝ\) it is true, and in \(ℚ\) false; \xref{sec-VI-6}{section 6} makes
+``read in'' precise.
+
+But \(y\) is not free for \(x\) in \(φ\): \(φ[y/x]\) would be
+\(∃y(y = y · y)\), which says something about no variable at all. To say
+``\(y\) is a square'', first rename the bound variable,
+\(∃z(x = z · z)\), and then substitute: \(∃z(y = z · z)\).
+
+\emph{Free and bound together.} In \(x < 1 ∧ ∃x(0 < x)\), the first
+occurrence of \(x\) is free and the others are bound.
+\({\operatorname{FV}} = \{x\}\). Such formulas are legal, if confusing;
+\xref{sec-VI-6}{section 6} shows that one can always rename the bound
+variables apart (\xref{it-VI-6.6}{Theorem 6.6}).
+
+\begin{mistakes}
+\mistake{Treating a symbol and the relation it denotes as the same thing.}{\(<\) is a symbol of \(L\); it denotes the usual order in \(⟨ℚ, < ⟩\),
+and could denote any binary relation in another structure of the same
+type.}
+\mistake{Substituting into bound occurrences, or letting a variable be captured.}{\((∀x\,φ)[t/x] = ∀x\,φ\), and before substituting \(t\), check that
+\(t\) is free for \(x\); if not, rename the bound variables first.}
+\mistake{Thinking a variable is either free or bound in a formula.}{Free and bound are properties of \emph{occurrences}; in
+\(x < 1 ∧ ∃x(0 < x)\), \(x\) occurs both free and bound.}
+\mistake{Trying to quantify over sets or functions.}{In a first-order language the variables range over elements of the
+universe only; ``for every subset'' is not available.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VI-6}{Section 6} gives the formulas their meaning in a
+structure, and \xref{sec-VI-7}{section 7} gives the rules of proof for
+them. Substitution is the heart of the quantifier rules: \(∀x\,φ(x)\)
+gives \(φ(t)\), and the free-for condition reappears there.
+
+The definition of a structure is the first-order version of the groups
+of \xref{sec-II-2}{Book II, section 2} and the rings of
+\xref{sec-II-16}{Book II, section 16}, with the axioms left out;
+\xref{sec-VI-6}{section 6} puts them back as sentences. In Book VII the
+same terms and formulas are interpreted in a topos instead of in sets: a
+term becomes an arrow and a formula a subobject.
+
+\takeaway{A structure is a non-empty set with relations, functions and constants;
+its language has terms (names of objects) and formulas (statements),
+built by induction, with unique readability. Substitution \(φ[t/x]\)
+replaces free occurrences only, and is allowed when no variable of \(t\)
+gets captured.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-5.3}{5.3},
+\xref{ex-\bookid-5.4}{5.4}, \xref{ex-\bookid-5.10}{5.10},
+\xref{ex-\bookid-5.12}{5.12}, \xref{ex-\bookid-5.14}{5.14}.
+
+\exercise{5.1}{}{}{Give the similarity type of:
+
+(a) \(⟨ℚ, < , 0⟩\);
+
+(b) \(⟨ℕ, + , · , S, 0⟩\), where \(S(n) = n + 1\);
+
+(c) \(⟨𝒫(ℕ), ⊆ , ∪ , ∩ , ∅, ℕ⟩\);
+
+(d) \(⟨\{0, 1\}, ∧ , ∨ , ¬, 0, 1⟩\), with the truth-table operations
+(cf. van Dalen, §3.2, ex. 1).}
+\exercise{5.2}{}{}{In the language of \(⟨ℕ, + , · , S, 0⟩\), say which strings are terms,
+which are formulas and which are neither:
+
+(a) \(S(S(0)) + x\);
+
+(b) \(S(x = 0)\);
+
+(c) \(∀x(x + 0)\);
+
+(d) \(∃y(x = y + y)\);
+
+(e) \(0 = S(0) → ⊥\);
+
+(f) \(∀0(0 = 0)\).}
+\exercise{5.3}{}{}{Find FV of each formula and say which are sentences:
+
+(a) \(∀x(x = y) → ∃y(y = x)\);
+
+(b) \(∀x∃y(x + y = 0)\);
+
+(c) \(∃x(x = x) ∧ x = 0\);
+
+(d) \(∀x(P(x) → ∃x\,Q(x, y))\).}
+\exercise{5.4}{}{}{Decide whether the term is free for the variable in the formula, and if
+so carry out the substitution:
+
+(a) \(x + y\) for \(z\) in \(∀w(z + w = 0)\);
+
+(b) \(x + w\) for \(z\) in \(∀w(z + w = 0)\);
+
+(c) \(y\) for \(x\) in \(∀x(x = y)\);
+
+(d) \(0 + y\) for \(y\) in \(∃x(y = x)\);
+
+(e) \(x\) for \(y\) in \(y = 0 ∧ ∃x(x < y)\) (cf. van Dalen, §3.3, ex.
+4).}
+\exercise{5.5}{}{}{In the language of ordered fields (Example), write:
+
+(a) every positive element has a square root;
+
+(b) between any two elements \(x < y\) there is a third;
+
+(c) a formula with one free variable \(x\) saying that \(x\) is the
+largest element;
+
+(d) every monic quadratic polynomial has a root.}
+\exercise{5.6}{}{}{Define by recursion the set \(\operatorname{BV}(φ)\) of variables \(x\)
+such that \(φ\) contains a quantifier \(∀x\) or \(∃x\). Compute BV and
+FV of \(∀x(x = y) → P(x)\).}
+\exercise{5.7}{}{}{Compute the simultaneous substitution \((x < y)[y, x/x, y]\) and the
+successive substitution \(((x < y)[y/x])[x/y]\).}
+\exercise{5.8}{}{}{Let \(n(φ)\) be the number of occurrences of the connectives \(∧\),
+\(∨\), \(→\) and of quantifiers in \(φ\) (so \(n(φ) = 0\) for atoms).
+Prove that \(n(φ[t/x]) = n(φ)\) for every formula \(φ\), term \(t\) and
+variable \(x\).}
+\exercise{5.9}{◆}{}{Prove that if \(φ\) contains no quantifier \(∀y\) or \(∃y\), then \(y\)
+is free for every \(x\) in \(φ\). Give a formula containing \(∀y\) in
+which \(y\) is still free for \(x\).}
+\exercise{5.10}{◆}{}{In the language with only the identity symbol, write sentences \(λ_{3}\)
+(``there are at least 3 elements''), \(μ_{2}\) (``there are at most 2
+elements'') and a sentence true exactly in the structures with exactly 2
+elements. Then describe \(λ_{n}\) and \(μ_{n}\) for every \(n ≥ 1\).}
+\exercise{5.11}{◆}{}{Write axioms for groups in the language with a single binary function
+symbol \(·\) and no constants. Explain why the axiom for inverses must
+lie inside the scope of the quantifier that introduces the identity.}
+\exercise{5.12}{◆}{}{Let \(x ≠ y\) be variables and \(s\), \(t\) closed terms. Prove that
+\((u[t/x])[s/y] = (u[s/y])[t/x]\) for every term \(u\), and
+\((φ[t/x])[s/y] = (φ[s/y])[t/x]\) for every formula \(φ\). Show by an
+example that this can fail if \(t\) is not closed.}
+\exercise{5.13}{◆}{}{Prove that a language with countably many non-logical symbols has
+exactly countably many terms and countably many formulas.}
+\exercise{5.14}{◆}{}{In the language of \(⟨ℕ, + , · , S, 0⟩\), write a formula \(D(x, y)\)
+saying ``\(x\) divides \(y\)''. Write \(D(z, x)\), the formula saying
+``\(z\) divides \(x\)'', correctly, and explain what goes wrong if you
+substitute naively. Then write a formula saying ``\(x\) is prime''.}
+\exercise{5.15}{★}{}{Prove unique readability for terms:
+
+(a) no term is a proper initial segment of another term;
+
+(b) a term that is not a variable or a constant is
+\(f(t_{1}, \ldots, t_{k})\) for exactly one function symbol \(f\) and
+one list of terms \(t_{1}\), \(\ldots\), \(t_{k}\).}
+
+\hinthead
+
+\hint{5.9}{Use induction on \(φ\); only the quantifier clause of
+\xref{it-VI-5.9}{Definition 5.9} can fail.}
+\hint{5.10}{``At least 3'' means three elements that are pairwise different; ``at
+most 2'' means that among any three, two are equal.}
+\hint{5.11}{The identity must be a variable bound by \(∃\); everything said about it
+must be inside that \(∃\).}
+\hint{5.12}{Induction on \(u\), then on \(φ\); in the quantifier case \(∀z\,ψ\),
+separate \(z = x\), \(z = y\) and \(z\) different from both.}
+\hint{5.13}{Every term and formula is a finite string from a countable alphabet;
+code strings by numbers.}
+\hint{5.14}{The variable bound in \(D(x, y)\) clashes with the variable you
+substitute.}
+\hint{5.15}{Use strong induction on the length of the longer term, and compare two
+terms symbol by symbol from the left.}

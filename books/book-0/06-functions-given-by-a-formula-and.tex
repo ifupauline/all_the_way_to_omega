@@ -1,0 +1,243 @@
+\sectionpage{6}{Functions given by a formula, and sums}{\par\lab{You need} \xref{sec-0-1}{Sections 1} (order of operations), \xref{sec-0-2}{2}
+(expanding) and \xref{sec-0-4}{4} (quadratic equations)}
+
+\head{The question}
+
+What does \(f(x)\) mean, and what do you do with it? And how do you
+write a long sum in a short way?
+
+\head{The idea}
+
+A function is a machine: a number goes in, one number comes out, and the
+same input always gives the same output.
+
+Composing is running two machines in a row, and the order matters. With
+\(f(x) = x + 1\) and \(g(x) = x^{2}\), \(f(g(x)) = x^{2} + 1\) but
+\(g(f(x)) = (x + 1)^{2}\); at \(x = 1\) they give 2 and 4.
+
+\figOsixMachines
+
+\head{Functions and their values}
+
+\statement{Definition}{Function, given by a formula}{}{
+
+A formula such as \(f(x) = 2x + 1\) defines a \emph{function} \(f\): a
+rule that takes a number \(x\) and returns one number \(f(x)\), the
+\emph{value} of \(f\) at \(x\).
+
+To \emph{evaluate} \(f\) at a number, replace \(x\) by that number
+everywhere, in brackets: \(f({−}3) = 2 · ({−}3) + 1 = {−}5\).
+
+}
+
+Evaluating means feeding a number into every \(x\) of the formula; the
+brackets keep its sign attached. For \(f(x) = x^{2}\),
+\(f({−}3) = ({−}3)^{2} = 9\), and \(f(a + 1) = (a + 1)^{2}\).
+
+Some formulas make sense only for some \(x\): \(1/x\) needs \(x ≠ 0\),
+and \(\sqrt{x}\) needs \(x ≥ 0\).
+
+\subhead{Composition}
+
+\(f(g(x))\) means: first apply \(g\) to \(x\), then apply \(f\) to the
+result. In general \(f(g(x))\) and \(g(f(x))\) are different.
+
+\head{Solving \(f(x) = y\)}
+
+For a given \(y\), find all \(x\) with \(f(x) = y\). There may be no
+such \(x\), one, or several.
+
+Solving \(f(x) = y\) runs the machine backwards: which inputs give the
+output \(y\)? For \(f(x) = 2x + 1\) there is always exactly one,
+\(x = (y − 1)/2\). For \(f(x) = x^{2}\) there are two when \(y > 0\)
+(namely \(± \sqrt{y}\)), one when \(y = 0\), and none when \(y < 0\).
+
+\head{Graphs}
+
+The \emph{graph} of \(f\) is the set of all points \((x, f(x))\) in the
+plane, with \(x\) measured to the right and \(f(x)\) upwards.
+
+\figOsixGraphs
+
+\subhead{Lines}
+
+The graph of \(f(x) = mx + c\) is a straight line. It crosses the
+vertical axis at height \(c\), and its \emph{slope} \(m\) is how much it
+rises for each step of 1 to the right (it falls when \(m < 0\)). Through
+two points \((x_{1}, y_{1})\) and \((x_{2}, y_{2})\) with
+\(x_{1} ≠ x_{2}\) the slope is \(m = (y_{2} − y_{1})/(x_{2} − x_{1})\).
+
+In the line \(y = mx + c\), every step of 1 to the right changes the
+height by \(m\), which is why two points determine \(m\).
+
+\subhead{Parabolas}
+
+The graph of \(f(x) = ax^{2} + bx + c\) with \(a ≠ 0\) is a
+\emph{parabola}. It opens upwards when \(a > 0\) and downwards when
+\(a < 0\), it is symmetric about the vertical line \(x = {−}b/(2a)\),
+where it turns, and it meets the horizontal axis at the real solutions
+of \(ax^{2} + bx + c = 0\).
+
+The parabola is symmetric about \(x = {−}b/(2a)\) because completing the
+square (\xref{sec-0-4}{section 4}) writes \(ax^{2} + bx + c\) as
+\(a(x + b/(2a))^{2}\) plus a constant, and the square takes the same
+value at equal distances on either side of \({−}b/(2a)\).
+
+Its crossings with the horizontal axis are the solutions of
+\(ax^{2} + bx + c = 0\), so the discriminant tells you whether the
+parabola crosses the axis twice, touches it once, or misses it.
+
+\head{Sums and the sign \(Σ\)}
+
+For numbers \(a_{1}\), \(a_{2}\), \(\ldots\), \(a_{n}\), the sum
+\(a_{1} + a_{2} + \cdots + a_{n}\) is written with the Greek capital
+sigma:
+
+\nopagebreak
+
+\display{\sum_{k=1}^{n} a_k = a_1 + a_2 + \cdots + a_n}
+
+The \(Σ\) sign is a compact ``and so on'': it says which terms to add,
+and from where to where. In running text we write it
+\(Σ_{k=1}^{n}\,a_{k}\). Read: ``the sum of \(a_{k}\) for \(k\) from 1 to
+\(n\)''. For example, \(Σ_{k=1}^{4}\,k^{2} = 1 + 4 + 9 + 16 = 30\).
+
+The letter \(k\) is only a placeholder, which disappears once the sum is
+written out. The letter \(k\) can be replaced by any other letter, and
+the sum may start at another number:
+\(Σ_{k=0}^{3}\,2^{k} = 1 + 2 + 4 + 8 = 15\).
+
+Sums can be split and constants taken out:
+\(Σ(a_{k} + b_{k}) = Σa_{k} + Σb_{k}\) and
+\(Σ\,c · a_{k} = c · Σa_{k}\).
+
+\head{The sum \(1 + 2 + \cdots + n\)}
+
+\emph{A fact to be proved in Book I.} For every integer \(n ≥ 1\):
+
+\nopagebreak
+
+\display{1 + 2 + \cdots + n = \sum_{k=1}^{n} k = \frac{n(n+1)}{2}}
+
+\figOsixStairs
+
+The formula for \(1 + 2 + \cdots + n\) is easy to test (for \(n = 4\),
+\(1 + 2 + 3 + 4 = 10 = 4 · 5/2\)); Book I proves it for every \(n\).
+
+\subhead{Factorials}
+
+For \(n ≥ 1\), \(n!\) (``\(n\) factorial'') is the product
+\(1 · 2 · 3\cdots n\), and \(0! = 1\). So \(3! = 6\) and \(5! = 120\).
+
+\head{Example: two functions together}
+
+Let \(f(x) = x^{2} − 2x\) and \(g(x) = 3x + 1\). Compute \(f(g(1))\) and
+\(g(f(1))\), find a formula for \(f(g(x))\), and solve \(f(x) = 3\).
+
+\emph{The two values.} \(g(1) = 4\), so \(f(g(1)) = f(4) = 16 − 8 = 8\).
+And \(f(1) = {−}1\), so \(g(f(1)) = g({−}1) = {−}2\).
+
+In general:
+
+\nopagebreak
+
+\display{f(g(x)) = (3x + 1)^2 - 2(3x + 1) = 9x^2 + 6x + 1 - 6x - 2 = 9x^2 - 1}
+
+Check at \(x = 1\): \(9 − 1 = 8\), as before.
+
+\emph{The equation.} Finally, \(f(x) = 3\) means \(x^{2} − 2x − 3 = 0\),
+that is \((x − 3)(x + 1) = 0\), so \(x = 3\) or \(x = {−}1\). Check:
+\(9 − 6 = 3\) and \(1 + 2 = 3\).
+
+\begin{mistakes}
+\mistake{Substituting without brackets.}{For \(f(x) = x^{2}\), \(f({−}3)\) is \(({−}3)^{2} = 9\), not
+\({−}3^{2} = {−}9\), and \(f(a + 1)\) is \((a + 1)^{2}\), not
+\(a^{2} + 1\).}
+\mistake{Assuming \(f(g(x)) = g(f(x))\).}{The order matters, as the example with the two machines shows.}
+\mistake{Treating \(Σ\) like a product.}{\(Σ_{k=1}^{2}\,k · k = 1 + 4 = 5\), but
+\((Σ_{k=1}^{2}\,k)(Σ_{k=1}^{2}\,k) = 3 · 3 = 9\). And a constant added
+\(n\) times gives \(n\) times the constant: \(Σ_{k=1}^{n}\,5 = 5n\), not
+5.}
+\mistake{Miscounting terms.}{\(Σ_{k=1}^{n}\) has \(n\) terms, but \(Σ_{k=0}^{n}\) has \(n + 1\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-I-2}{Book I, section 2} makes ``function'' precise, with a
+domain and a codomain, and writes \(f(g(x))\) as \((f ∘ g)(x)\).
+\xref{sec-I-17}{Book I, section 17} asks when \(f(x) = y\) has exactly
+one solution for every \(y\). \xref{ex-I-4.1}{Book I, exercise 4.1}
+finds the formula for \(1 + 2 + \cdots + n\) by experiment, and
+\xref{ex-I-13.1}{Book I, exercise 13.1} proves it by induction.
+
+\takeaway{Evaluate by substituting in brackets; \(f(g(x))\) means ``first \(g\),
+then \(f\)''; and \(Σ\) is shorthand for a sum whose terms you can
+always write out. \(1 + 2 + \cdots + n = n(n + 1)/2\).}
+
+\exercisehead{Exercises}
+
+\exercise{6.1}{}{}{Let \(f(x) = 3x − 2\) and \(g(x) = x^{2} + 1\). Compute \(f(0)\),
+\(f({−}2)\), \(g({−}3)\), \(g(1/2)\) and \(f(a + 1)\).}
+\exercise{6.2}{}{}{With \(f\) and \(g\) as in \xref{ex-0-6.1}{exercise 6.1}, compute
+\(f(g(2))\) and \(g(f(2))\), and find formulas for \(f(g(x))\) and
+\(g(f(x))\).}
+\exercise{6.3}{}{}{With \(f\) and \(g\) as in \xref{ex-0-6.1}{exercise 6.1}, solve
+
+(a) \(f(x) = 10\);
+
+(b) \(g(x) = 10\);
+
+(c) \(g(x) = 0\).}
+\exercise{6.4}{}{}{For which real \(x\) does each formula make sense?
+
+(a) 1\(/(x − 2)\);
+
+(b) \(\sqrt{x + 3}\);
+
+(c) 1\(/(x^{2} − 1)\);
+
+(d) \(\sqrt{4 − x}/x\).}
+\exercise{6.5}{}{}{Describe each graph in words:
+
+(a) \(y = 2x − 3\);
+
+(b) \(y = {−}x + 4\);
+
+(c) \(y = x^{2} − 4\);
+
+(d) \(y = {−}(x − 1)^{2}\).}
+\exercise{6.6}{}{}{Find the line \(y = mx + c\) through the points \((1, 3)\) and
+\((3, 7)\).}
+\exercise{6.7}{}{}{Write out and compute:
+
+(a) \(Σ_{k=1}^{5}\,k\);
+
+(b) \(Σ_{k=1}^{4}\,k^{2}\);
+
+(c) \(Σ_{k=0}^{3}\,2^{k}\);
+
+(d) \(Σ_{k=1}^{3}\,(2k − 1)\);
+
+(e) \(5!\).}
+\exercise{6.8}{}{}{Write with the \(Σ\) sign:
+
+(a) \(2 + 4 + 6 + \cdots + 100\);
+
+(b) \(1 + 3 + 5 + \cdots + 99\);
+
+(c) \(1 · 2 + 2 · 3 + 3 · 4 + \cdots + 9 · 10\).}
+\exercise{6.9}{◆}{}{Use the formula for \(1 + 2 + \cdots + n\) to compute
+
+(a) \(1 + 2 + \cdots + 100\);
+
+(b) \(2 + 4 + \cdots + 100\);
+
+(c) \(1 + 3 + 5 + \cdots + 99\).}
+\exercise{6.10}{◆}{}{Let \(f(x) = 2x + 1\). Find a formula \(g(y)\) such that the solution of
+\(f(x) = y\) is \(x = g(y)\). Check that \(f(g(y)) = y\) for every \(y\)
+and \(g(f(x)) = x\) for every \(x\).}
+
+\hinthead
+
+\hint{6.9}{For (b), take out the factor 2. For (c), compare with (a) and (b).}
+\hint{6.10}{Solve \(2x + 1 = y\) for \(x\), as in \xref{sec-0-4}{section 4}.}

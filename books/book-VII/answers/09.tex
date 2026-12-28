@@ -1,0 +1,150 @@
+\answerhead{sec-\bookid-9}{9}{Truth arrows and topos semantics}
+
+\answer{9.1}{}{The pullback of true along \(¬\) is \(\{x\;{:}\;¬x = 1\} = \{0\}\),
+which is the image of false : \(\{0\} → \{0, 1\}\). So \(¬\) is the
+character of false. ∎}
+\answer{9.2}{}{\(\{(x, y)\;{:}\;x ∧ y = 1\} = \{(1, 1)\}\), the image of ⟨true, true⟩.
+∎}
+\answer{9.3}{}{The pairs with \(x ∧ y = x\) are \((0, 0)\), \((0, 1)\) and \((1, 1)\):
+exactly the pairs with \(x ≤ y\). Its characteristic function takes the
+value 0 only at \((1, 0)\), which is the truth table of \(⊃\). ∎}
+\answer{9.4}{}{The first copy of \(\{0, 1\}\) is sent to \((1, 0)\) and \((1, 1)\), the
+second to \((0, 1)\) and \((1, 1)\). The image is
+\(\{(1, 1), (1, 0), (0, 1)\}\), and its characteristic function is 0
+only at \((0, 0)\): the truth table of \(∨\). ∎}
+\answer{9.5}{}{Limits and colimits in \(\mathbf{Set}^{2}\) are computed in each
+coordinate, so \(Ω =\) (\(\{0, 1\}\), \(\{0, 1\}\)) with
+\({\operatorname{true}} = (1, 1)\), and each truth arrow is the pair of
+classical truth functions, one in each coordinate: for instance
+\(¬(x, y) = (¬x, ¬y)\) and
+\((x, y) ∧ (x^{\prime}, y^{\prime}) = (x ∧ x^{\prime}, y ∧ y^{\prime})\).}
+\answer{9.6}{}{If a left ideal \(B\) contains \(n\), it contains
+\(\operatorname{min}(m, n)\) for every \(m\), that is, all the numbers
+below \(n\). So the left ideals are \(∅\), \(\{0\}\), \(\{0, 1\}\) and
+\(M\), a chain.
+
+\(¬B = \{m\;{:}\;ω(m, B) = ∅\}\), where
+\(ω(m, B) = \{n\;{:}\;\operatorname{min}(n, m) ∈ B\}\). If \(B ≠ ∅\),
+then \(0 ∈ B\), so \(0 ∈ ω(m, B)\) for every \(m\), and \(¬B = ∅\). If
+\(B = ∅\), then \(ω(m, B) = ∅\) for every \(m\), and \(¬∅ = M\). So
+\(¬\) sends \(∅\) to \(M\) and the other three to \(∅\).
+
+\(∧\) is intersection, and the ideals form a chain, so \(B ∧ C\) is the
+smaller of \(B\) and \(C\).}
+\answer{9.7}{}{$V({∼}π) = ¬(\mathrm{true}, \mathrm{false}) = (\mathrm{false}, \mathrm{true})$,
+so
+$V(π ∨ {∼}π) = (\mathrm{true} ∨ \mathrm{false}, \mathrm{false} ∨ \mathrm{true})$
+$= (\mathrm{true}, \mathrm{true})$, which is true. (By
+\xref{sec-VII-8}{section 8}, \(\mathbf{Set}^{2}\) is classical;
+\xref{sec-VII-11}{section 11} shows that it validates all tautologies.)}
+\answer{9.8}{}{\(Ω\) is the bundle \(2 × I → I\), with stalk \(\{0, 1\} × \{i\}\) over
+\(i\), and \(Ω × Ω\) is the fibred product, with stalk
+\(\{0, 1\}^{2} × \{i\}\) over \(i\). Characters are computed stalk by
+stalk (\xref{sec-VII-4}{section 4}), so \(¬(x, i) = (¬x, i)\), and \(∧\)
+sends \(((x, i), (y, i))\) to \((x ∧ y, i)\), with the classical truth
+functions in each stalk.}
+\answer{9.9}{}{The pullback of ⟨true, true⟩ along \(⟨x, y⟩\) consists of the arrows
+\(h\;{:}\;c → 1\) with \(⟨x, y⟩ ∘ h =\) ⟨true, true⟩ \({}∘ {!}_{c}\),
+that is \(x ∘ h = {\operatorname{true}} ∘ {!}_{c}\) and
+\(y ∘ h = {\operatorname{true}} ∘ {!}_{c}\); by
+\xref{it-VII-7.1}{Lemma 7.1} these are the arrows that factor through
+\(s\) and through \(t\), so it is the pullback of \(s\) and \(t\).
+Stacking it on the square that defines \(∧\), the pullback lemma shows
+that it is the pullback of true along \({∧} ∘ ⟨x, y⟩\); so \(x ∧ y\)
+classifies it.
+
+Now true classifies \(1_{1}\) and false classifies \(0 ↣ 1\)
+(\xref{it-VII-8.4}{Definition 8.4}). The pullback of \(1_{1}\) with
+itself is \(1_{1}\), and the pullback of \(1_{1}\) with 0, or of 0 with
+0, is 0 (any object with an arrow to 0 is initial). So
+\({\operatorname{true}} ∧ {\operatorname{true}} = \operatorname{true}\),
+and the other three values are false. ∎}
+\answer{9.10}{}{If \(ω(m, B) = ∅\), then
+\(ω(n \ast m, B) = ω(n, ω(m, B)) = ω(n, ∅) = ∅\), since
+\(ω(n, B) = \{k\;{:}\;k \ast n ∈ B\}\); so \(¬B\) is a left ideal. If
+\(b ∈ B\), then \(e ∈ ω(b, B)\), so \(b ∉ ¬B\): \(B\) and \(¬B\) are
+disjoint. If \(C\) is a left ideal disjoint from \(B\) and \(c ∈ C\),
+then \(n \ast c ∈ C\), so \(n \ast c ∉ B\), for every \(n\); that is,
+\(ω(c, B) = ∅\) and \(c ∈ ¬B\). ∎}
+\answer{9.11}{}{\(\{0\} ⇒ ∅\): for \(m = 1\), \(ω(1, \{0\}) = \{0\} ⊄ ∅\); for
+\(m = 0\), \(ω(0, \{0\}) = \{0, 1\} ⊄ ω(0, ∅) = ∅\). So
+\(\{0\} ⇒ ∅ = ∅\). \(\{0, 1\} ⇒ \{0\}\): for \(m = 1\),
+\(\{0, 1\} ⊄ \{0\}\); for \(m = 0\),
+\(ω(0, \{0, 1\}) = \{0, 1\} ⊆ ω(0, \{0\}) = \{0, 1\}\). So
+\(\{0, 1\} ⇒ \{0\} = \{0\}\). \(\{0\} ⇒ \{0\} = \{0, 1\}\), since
+\(ω(m, B) ⊆ ω(m, B)\) for every \(m\).}
+\answer{9.12}{Write down what a valuation in a product of two toposes is; the rest is
+reading the two coordinates.}{In \(ℰ_{1} × ℰ_{2}\) everything is computed in each coordinate: \(Ω\),
+the truth arrows, and composites. So a valuation \(V\) is a pair of
+valuations \(V_{1}\) and \(V_{2}\), and by induction on \(α\),
+\(V(α) = (V_{1}(α), V_{2}(α))\). It is true exactly when \(V_{1}(α)\)
+and \(V_{2}(α)\) are both true.
+
+So if \(ℰ_{1} ⊨ α\) and \(ℰ_{2} ⊨ α\), then \(ℰ_{1} × ℰ_{2} ⊨ α\).
+Conversely, let \(ℰ_{1} × ℰ_{2} ⊨ α\) and let \(V_{1}\) be a valuation
+in \(ℰ_{1}\). Choose any valuation \(V_{2}\) in \(ℰ_{2}\), for example
+the one that sends every sentence letter to true. The pair
+\((V_{1}, V_{2})\) gives \(α\) the value true, so \(V_{1}(α)\) is true.
+So \(ℰ_{1} ⊨ α\), and in the same way \(ℰ_{2} ⊨ α\).
+
+If \(\mathbf{Set}^{→} ⊨ α\), then \(α\) is a tautology
+(\xref{it-VII-9.11}{Theorem 9.11}), so \(\mathbf{Set} ⊨ α\) too. So
+\(α\) is valid in \(\mathbf{Set} × \mathbf{Set}^{→}\) exactly when it is
+valid in \(\mathbf{Set}^{→}\). ∎}
+\answer{9.13}{}{The left ideals \(∅ ⊆ \{0\} ⊆ \{0, 1\}\) form a chain, which is a
+lattice with meet \(∩\) and join \(∪\), bounded by \(∅\) and
+\(\{0, 1\}\), and distributive (intersection distributes over union). A
+complement \(y\) of \(\{0\}\) needs \(\{0\} ∩ y = ∅\) and
+\(\{0\} ∪ y = \{0, 1\}\), so \(y = \{1\}\); but \(\{1\}\) is not a left
+ideal, since \(0 · 1 = 0 ∉ \{1\}\). So \(\{0\}\) has no complement.
+
+Yes, it is a Heyting algebra: it is the three-element chain of
+\xref{ex-VI-11.1}{Book VI, exercise 11.1}, with \(¬\{0\} = ∅\); it is
+not Boolean. ∎}
+\answer{9.14}{}{A group has only two left ideals, \(∅\) and \(ℤ_{2}\)
+(\xref{sec-VII-5}{section 5}), and both are fixed by the action, since
+\(ω(m, ℤ_{2}) = ℤ_{2}\) and \(ω(m, ∅) = ∅\). So \(Ω\) is a two-element
+set with the trivial action, \({\operatorname{true}} = ℤ_{2}\),
+\({\operatorname{false}} = ∅\), and the truth arrows are the classical
+truth functions (\(¬\) swaps the two points, \(∧\) is \(∩\), \(∨\) is
+\(∪\)). There are two truth values, and the topos is non-degenerate, so
+it is bivalent; and it is classical, by
+\xref{it-VII-8.15}{Theorem 8.15}.}
+\answer{9.15}{Excluded middle can only fail at a truth value other than true and
+false, and \(\mathbf{Set}^{→}\) has exactly one, \(m\); computing \(¬m\)
+first shows that $π ∨ {∼}π$ becomes \(m ∨ \operatorname{false}\), and to
+see that this is not true it is enough to find one coordinate where
+⟨\(m\), false⟩ misses the subobject classified by \(∨\).}{In \(\mathbf{Set}^{→}\) the terminal object is the identity of
+\(\{0\}\), \(Ω\) is \(t\;{:}\;\{0, \tfrac12, 1\} → \{0, 1\}\) with
+\(t(0) = 0\) and \(t(\tfrac12) = t(1) = 1\), and a truth value is a pair
+\((x, t(x))\). So \({\operatorname{true}} = (1, 1)\),
+\({\operatorname{false}} = (0, 0)\) (the pullback of true along
+\((0, 0)\) is empty in both coordinates), and \(m = (\tfrac12, 1)\).
+
+\emph{First part.} \(¬\) classifies false, so by the pullback lemma
+\(¬ ∘ m\) classifies the pullback of false along \(m\). In the first
+coordinate, \(\tfrac12 ≠ 0\), and in the second, \(1 ≠ 0\), so the
+pullback is \(∅ → ∅\), which is 0. Hence
+\(¬ ∘ m = \operatorname{false}\).
+
+\emph{Second part.} Let \(V(π) = m\). Then
+$V(π ∨ {∼}π) = {∨} ∘ ⟨m, \mathrm{false}⟩$. Let
+\(q = [⟨\operatorname{true}_{Ω}, 1_{Ω}⟩, ⟨1_{Ω}, \operatorname{true}_{Ω}⟩]\;{:}\;Ω + Ω → Ω × Ω\).
+In \(\mathbf{Set}^{→}\), an arrow whose two coordinates are injective is
+monic, and one whose two coordinates are surjective is epic (check on
+the coordinates, as in \xref{ex-VII-7.4}{exercise 7.4}).
+
+So factoring each coordinate of \(q\) through its image in
+\(\mathbf{Set}\) gives an epi--monic factorisation (the map \(t × t\)
+restricts to a map between the two images, because \(q\) is an arrow of
+\(\mathbf{Set}^{→}\)), and this is \(\operatorname{im}q\) by
+\xref{it-VII-7.7}{Theorem 7.7}.
+
+The first coordinate of \(q\) sends \(x\) in the first copy of
+\(\{0, \tfrac12, 1\}\) to \((1, x)\) and \(x\) in the second to
+\((x, 1)\); its image is the set of pairs with at least one coordinate
+equal to 1. The first coordinate of ⟨\(m\), false⟩ is \((\tfrac12, 0)\),
+which is not in it; so ⟨\(m\), false⟩ does not factor through
+\(\operatorname{im}q\), and by \xref{it-VII-7.1}{Lemma 7.1}, \({∨} ∘\)
+⟨\(m\), false⟩ \(≠ \operatorname{true}\). So $π ∨ {∼}π$ is not valid in
+\(\mathbf{Set}^{→}\). ∎}

@@ -1,0 +1,93 @@
+\answerhead{sec-\bookid-4}{4}{Adjunctions: definition and examples}
+
+\answer{4.1}{}{A homomorphism \(φ\;{:}\;F(S) → G\) corresponds to its restriction to
+the generators, a function \(S → U(G)\); a function \(S → U(G)\) extends
+to exactly one homomorphism \(F(S) → G\).}
+\answer{4.2}{}{\(\mathbf{Grp}(ℤ, G) ≅ \mathbf{Set}(1, U(G)) ≅ U(G)\): the homomorphisms
+\(ℤ → G\) correspond to the elements of \(G\), by \(φ ↦ φ(1)\) and
+\(g ↦ (k ↦ g^{k})\).}
+\answer{4.3}{}{\(\mathbf{Set}\): \(∅\) is initial, and the one-element sets are
+terminal. \(\mathbf{Grp}\) and \(\mathbf{Vect}_{k}\): the trivial group
+and \(\{0\}\) are both initial and terminal. \(\mathbf{Ring}\): \(ℤ\) is
+initial (the only homomorphism to \(R\) is \(n ↦ n · 1\)) and the zero
+ring \(\{0\}\) is terminal.}
+\answer{4.4}{}{\(I\) is initial exactly when \(I ≤ p\) for every \(p\): a least
+element. Terminal objects are the greatest elements. Either may fail to
+exist, and in an ordered set each is unique when it exists.}
+\answer{4.5}{}{Both hom-sets \(Q(f(p), q)\) and \(P(p, g(q))\) have at most one
+element, so a bijection between them says exactly that one is non-empty
+when the other is: \(f(p) ≤ q ⟺ p ≤ g(q)\). Naturality is automatic,
+since any two maps with the same domain and codomain are equal. ∎}
+\answer{4.6}{}{Both maps are order-preserving, and for an integer \(n\) and a real
+\(x\), \(\lceil x\rceil ≤ n ⟺ x ≤ n\) and
+\(n ≤ x ⟺ n ≤ \lfloor x\rfloor\). By \xref{ex-V-4.5}{exercise 4.5},
+these say \(\lceil {−}\rceil ⊣\) inclusion and inclusion
+\(⊣ \lfloor {−}\rfloor\). ∎}
+\answer{4.7}{}{There are 4 functions \(\{a\} × \{1, 2\} → \{x, y\}\) and 4 functions
+\(\{a\} → C^{B}\), since \(C^{B}\) has 4 elements. For instance
+\(g(a, 1) = x\), \(g(a, 2) = y\) corresponds to
+\(\bar{g}(a) = (1 ↦ x, 2 ↦ y)\).}
+\answer{4.8}{}{Every function \(S → U(X)\) is continuous as a map \(D(S) → X\), since
+every subset of \(D(S)\) is open; so
+\(\mathbf{Top}(D(S), X) = \mathbf{Set}(S, U(X))\). Every function
+\(U(X) → S\) is continuous as a map \(X → I(S)\), since the only open
+sets of \(I(S)\) are \(∅\) and \(S\); so
+\(\mathbf{Top}(X, I(S)) = \mathbf{Set}(U(X), S)\). Both bijections leave
+the functions unchanged, so they are natural. ∎}
+\answer{4.9}{}{A map \((A, B) → (C, C)\) is a pair of functions \(A → C\) and
+\(B → C\), which is the same as one function \(A ⊔ B → C\). A map
+\((C, C) → (A, B)\) is a pair of functions \(C → A\) and \(C → B\),
+which is the same as one function \(C → A × B\). Both bijections commute
+with composing on either side, so they are natural. ∎}
+\answer{4.10}{}{A functor \(L\;{:}\;\mathbf{1} → 𝒜\) is an object \(I\) of \(𝒜\). It is
+left adjoint to \(𝒜 → \mathbf{1}\) when \(𝒜(I, A) ≅ \mathbf{1}(⋆, ⋆)\)
+for every \(A\), that is, when there is exactly one map \(I → A\): when
+\(I\) is initial. Naturality is automatic, since \(\mathbf{1}(⋆, ⋆)\)
+has one element. ∎}
+\answer{4.11}{}{Let \(π\;{:}\;G → G/G^{\prime}\) be the quotient map and
+\(φ\;{:}\;G → A\) a homomorphism into an abelian group. The image of
+\(φ\) is abelian and isomorphic to \(G/\operatorname{ker}φ\)
+(\xref{it-II-15.2}{Book II, Theorem 15.2}), so \(\operatorname{ker}φ\)
+contains every commutator (\xref{it-II-14.8}{Book II, Theorem 14.8}),
+hence \(G^{\prime} ⊆ \operatorname{ker}φ\).
+
+So \(\bar{φ}(G^{\prime}x) = φ(x)\) is well defined, and it is the only
+homomorphism \(G/G^{\prime} → A\) with \(\bar{φ} ∘ π = φ\). This gives
+the bijection \(\mathbf{Ab}(G/G^{\prime}, A) ≅ \mathbf{Grp}(G, A)\),
+\(ψ ↦ ψ ∘ π\), which commutes with composing with maps of \(A\) on the
+left and with homomorphisms \(H → G\) on the right (they induce
+\(H/H^{\prime} → G/G^{\prime}\)). ∎}
+\answer{4.12}{}{If \(U ⊣ F\), then \(\mathbf{Set}(U(G), X) ≅ \mathbf{Grp}(G, F(X))\) for
+all \(G\) and \(X\). Take \(G\) trivial and \(X = ∅\). The left side is
+the set of functions from a one-element set to \(∅\), which is empty;
+the right side has exactly one element, the trivial homomorphism. ∎}
+\answer{4.13}{Both conditions are ``\(φ(s) = 0\) for all \(s ∈ S\) and \(φ ∈ T\)'',
+read from the two sides. The correspondence of Galois theory between
+subgroups and intermediate fields is a connection of exactly this kind,
+which is where the name comes from.}{Both maps are order-preserving for these orders: \(S ⊆ S^{\prime}\)
+gives \(S^{0} ⊇ S^{\prime 0}\), and \(T ⊇ T^{\prime}\) gives
+\(N(T) ⊆ N(T^{\prime})\). In the reversed order on subsets of \(V^{*}\),
+the condition ``\(S^{0} ≤ T\)'' means \(S^{0} ⊇ T\): every \(φ ∈ T\)
+vanishes at every \(s ∈ S\). The condition \(S ⊆ N(T)\) means: every
+\(s ∈ S\) is sent to 0 by every \(φ ∈ T\).
+
+These are the same statement, so \(S^{0} ⊇ T ⟺ S ⊆ N(T)\), and by
+\xref{ex-V-4.5}{exercise 4.5} this is an adjunction. ∎}
+\answer{4.14}{}{\(X ↦ ℤ[x_{s}\;{:}\;s ∈ X]\), the ring of polynomials with integer
+coefficients in commuting variables \(x_{s}\), one for each element
+\(s\) of \(X\). A ring homomorphism from \(ℤ[x_{s}\;{:}\;s ∈ X]\) to a
+commutative ring \(R\) is determined by the images of the variables,
+since every polynomial is built from the variables and the integers by
+sums and products; and any choice of images works, by substituting them
+into the polynomials. So
+\(\mathbf{CRing}(ℤ[x_{s}\;{:}\;s ∈ X], R) ≅ \mathbf{Set}(X, U(R))\),
+naturally.}
+\answer{4.15}{The computation with \(G = 1\) shows that a left adjoint sends initial
+objects to initial objects. Here the initial group 1 goes to
+\(1 × B ≅ B\), which is not initial, so \(({−}) × B\) cannot be a left
+adjoint.}{If \(R\) were right adjoint to \(({−}) × B\), then
+\(\mathbf{Grp}(G × B, C) ≅ \mathbf{Grp}(G, R(C))\) for all \(G\) and
+\(C\). Take \(G = 1\), so that \(1 × B ≅ B\): then
+\(\mathbf{Grp}(B, C) ≅ \mathbf{Grp}(1, R(C))\), which has exactly one
+element for every \(C\). But for \(C = B\), the identity and the trivial
+homomorphism are two different maps \(B → B\), since \(B ≠ 1\). ∎}

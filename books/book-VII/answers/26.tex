@@ -1,0 +1,148 @@
+\answerhead{sec-\bookid-26}{26}{Sheaves as complete $Ω$-sets}
+
+\answer{26.1}{}{(S1): \([x ≈ a] ∧ [x ≈ y] ≤ [y ≈ a]\), by symmetry and transitivity.
+(S2): \([x ≈ a] ∧ [y ≈ a] = [x ≈ a] ∧ [a ≈ y] ≤ [x ≈ y]\). ∎}
+\answer{26.2}{}{\(Ef = ℝ\) and $Eg = (−2, 2)$. The functions agree on \(({−}2, 0]\),
+whose interior is \(({−}2, 0)\), so \([f ≈ g] = ({−}2, 0)\). Since
+\(Ef ∧{}\) $Eg = (−2, 2)$ is not contained in \(({−}2, 0)\), they are
+not compatible (\xref{it-VII-26.6}{Proposition 26.6} (a)): on \((0, 2)\)
+both exist and differ.}
+\answer{26.3}{}{By \xref{it-VII-26.4}{Proposition 26.4} (b), both sides equal
+\(a↾(p ∧ q)\). By \xref{it-VII-26.4}{Proposition 26.4} (a),
+\(E(a↾0) = 0 = E(b↾0)\) and \([a↾0 ≈ b↾0] ≤ E(a↾0) = 0\), so all three
+are 0 and \(a↾0 = b↾0\) by \xref{it-VII-26.3}{Lemma 26.3}. ∎}
+\answer{26.4}{}{Let \(g\) be \(f\) restricted to the open set
+\(\operatorname{dom}f ∩ p\). For every \(h\), \([h ≈ g]\) is the
+interior of
+\(\{i ∈ \operatorname{dom}h ∩ \operatorname{dom}f ∩ p\;{:}\;h(i) = f(i)\}\).
+Since \(p\) is open, this is the interior of
+\(\{i ∈ \operatorname{dom}h ∩ \operatorname{dom}f\;{:}\;h(i) = f(i)\}\)
+intersected with \(p\), that is \([h ≈ f] ∩ p\). So \(\{g\}\) is the
+singleton \(x ↦ [x ≈ f] ∧ p\), and \(g = f↾p\) by
+\xref{it-VII-26.4}{Proposition 26.4}. ∎}
+\answer{26.5}{}{By \xref{ex-VII-26.4}{exercise 26.4}, $f{\upharpoonright}Eg$ and
+\(g↾Ef\) are \(f\) and \(g\) restricted to
+\(\operatorname{dom}f ∩ \operatorname{dom}g\), so they are equal if and
+only if \(f\) and \(g\) agree there. ∎}
+\answer{26.6}{}{The functions agree where their domains overlap
+(\xref{ex-VII-26.5}{exercise 26.5}), so their union is a function \(a\)
+on the union \(W\) of the domains. It is continuous, because continuity
+is local. \(Ea = W\) is the join of the extents, and by
+\xref{ex-VII-26.4}{exercise 26.4}, \(a↾Ef\) is a restricted to
+\(\operatorname{dom}f\), which is \(f\). So \(a\) is the join. ∎}
+\answer{26.7}{}{\((a↾p_{k})↾E(a↾p_{l}) = a↾(p_{k} ∧ Ea ∧ p_{l}) = a↾(p_{k} ∧ p_{l})\),
+using \(p_{l} ≤ Ea\); this is symmetric in \(k\) and \(l\), so the
+elements are compatible. \(Ea = ⋁_{k}p_{k} = ⋁_{k}E(a↾p_{k})\), and
+\(a↾E(a↾p_{k}) = a↾p_{k}\). So \(a\) is a join, hence the join. ∎}
+\answer{26.8}{}{For every \(x\), \([x ≈ a] ∧ [x ≈ b] ≤ [a ≈ b]\) by transitivity, so
+\([\{a\} ≈ \{b\}] ≤ [a ≈ b]\). For \(x = a\) the term is
+\(Ea ∧ [a ≈ b] = [a ≈ b]\), so \([\{a\} ≈ \{b\}] ≥ [a ≈ b]\). ∎}
+\answer{26.9}{}{As in the Example, a singleton is a family \((s(n))\) of pairwise
+disjoint subsets of \(\{0, 1\}\). The given \(s\) is one, since
+\(s(0) ∩ s(1) = ∅\) and its other values are empty. Each \(\{a\}\) takes
+only the values \(\{0, 1\}\) and \(∅\), and \(s(0) = \{0\}\) is neither,
+so \(s\) is not of the form \(\{a\}\).
+
+In general, disjointness says that each point \(i ∈ \{0, 1\}\) lies in
+\(s(n)\) for at most one \(n\). So a singleton is the same as a partial
+function from \(\{0, 1\}\) to \(ℕ\), sending \(i\) to the \(n\) with
+\(i ∈ s(n)\), if there is one. The singletons of extent \(\{0, 1\}\) are
+the pairs \((m, n) ∈ ℕ × ℕ\) of values at the two points, and the
+singletons \(\{a\}\), \(a ∈ N\), are the constant pairs \((a, a)\).}
+\answer{26.10}{}{By the hint, a singleton is \(∅\) or the set of elements equal (to
+degree 1) to some existing element, that is, an equivalence class of the
+relation \([x ≈ y] = 1\) on the existing elements. The singleton \(∅\)
+is \(\{a\}\) exactly for the elements \(a\) with \(Ea = 0\), so it is
+\(\{a\}\) for exactly one \(a\) if and only if there is exactly one
+element of extent 0.
+
+The class of an existing \(a\) is \(\{a\}\), and it is \(\{b\}\) only
+for the \(b\) in that class; so each class is \(\{a\}\) for exactly one
+\(a\) if and only if the classes have one element, that is,
+\([a ≈ b] = 1\) implies \(a = b\).
+
+So a complete \(\{0, 1\}\)-set is a set \(D\) of existing elements with
+ordinary equality, plus one element of extent 0. The corresponding sheaf
+has \(F(1) = D\) and \(F(0) =\) one point, and by
+\xref{it-VII-26.10}{Theorem 26.10} (c),
+\(\operatorname{Sh}(\{0, 1\}) ≃ \mathbf{Set}\). ∎
+
+(Directly: 0 is covered by the empty family, so \(F(0)\) is a point, and
+\(F(1)\) is arbitrary.)}
+\answer{26.11}{In a complete \(Ω\)-set the only tool for proving two elements equal is
+\xref{it-VII-26.3}{Lemma 26.3}, so compute the three degrees.}{Let \(c = g(a↾p)\) and \(d = g(a)↾p\). Then \(Ec = E(a↾p) = Ea ∧ p\) and
+$Ed = E(g(a)) ∧ p = Ea ∧ p$. Also
+\([c ≈ d] = [g(a↾p) ≈ g(a)] ∧ p ≥ [a↾p ≈ a] ∧ p = Ea ∧ p\), and
+\([c ≈ d] ≤ Ec\). So $[c ≈ d] = Ec = Ed$, and \(c = d\) by
+\xref{it-VII-26.3}{Lemma 26.3}. Since \(g\) preserves extents, it maps
+\(F_{A}(p)\) into \(F_{B}(p)\), and \(g(a↾q) = g(a)↾q\) is naturality. ∎}
+\answer{26.12}{Write out the definition of \(A_{G}\) for \(G = F_{A}\) and compare the
+join of the ``agreement degrees'' with \([a ≈ b]\), using
+\xref{it-VII-26.3}{Lemma 26.3} in both directions.}{\(A_{G}\) is the set of pairs \((a, p)\) with \(a ∈ G(p) = F_{A}(p)\),
+that is \(p = Ea\); so \(a ↦ (a, Ea)\) is a bijection. Let
+\(r ≤ Ea ∧ Eb\) with \(a↾r = b↾r\). Then
+\([a↾r ≈ b↾r] = E(a↾r) = Ea ∧ r = r\), and also
+\([a↾r ≈ b↾r] = [a ≈ b↾r] ∧ r = [a ≈ b] ∧ r\). So \(r ≤ [a ≈ b]\).
+
+Conversely, \(r = [a ≈ b]\) satisfies \(r ≤ Ea ∧ Eb\), and \(a↾r\),
+\(b↾r\) have extent \(r\) and \([a↾r ≈ b↾r] = [a ≈ b] ∧ r = r\), so
+\(a↾r = b↾r\) by \xref{it-VII-26.3}{Lemma 26.3}. Hence the join in
+\xref{it-VII-26.9}{Definition 26.9} is \([a ≈ b]\). ∎}
+\answer{26.13}{}{Let \(R\) be the set of \(r ≤ p ∧ q\) with \(x|r = y|r\), and
+\(r_{0} = ⋁R\). \(R\) is closed under smaller elements, so \(R\) covers
+\(r_{0}\); \(x|r_{0}\) and \(y|r_{0}\) have the same restriction to
+every \(r ∈ R\), so they are equal by uniqueness in COM. Hence
+\(r_{0} ∈ R\) is the largest element. Symmetry is clear.
+
+Transitivity: let \(r_{1} = [(x, p) ≈ (y, q)]\),
+\(r_{2} = [(y, q) ≈ (z, u)]\) and \(r = r_{1} ∧ r_{2}\). Then
+\(x|r = y|r = z|r\), so \(r ≤ [(x, p) ≈ (z, u)]\). Finally \(x|r = x|r\)
+for every \(r ≤ p\), so \(E(x, p) = p\). ∎}
+\answer{26.14}{}{Here \(x|u = r ∧ u\) for \(x = r ∈ F(p)\). By
+\xref{ex-VII-26.13}{exercise 26.13}, the degree is the largest
+\(u ≤ p ∧ p^{\prime}\) with \(r ∧ u = r^{\prime} ∧ u\). In a Heyting
+algebra, \(r ∧ u ≤ r^{\prime}\) if and only if \(u ≤ r ⇒ r^{\prime}\),
+so \(r ∧ u = r^{\prime} ∧ u\) if and only if \(u ≤ r ⇔ r^{\prime}\). The
+largest \(u ≤ p ∧ p^{\prime}\) with this property is
+\(p ∧ p^{\prime} ∧ (r ⇔ r^{\prime})\). ∎}
+\answer{26.15}{The proof of \xref{it-VII-26.11}{Theorem 26.11} never used that the
+elements were functions, only that they could be restricted and glued;
+replacing ``restrict \(f\) to the open set \(s(f)\)'' by ``restrict
+\(x\) to \(σ(x, p)\)'' carries it over word for word.}{Write elements of \(A_{F}\) as \(e = (x, p)\). Let \(σ\) be a singleton.
+Then \(σ(e) ≤ Ee = p\), so \(x|σ(e)\) is defined. \emph{Compatibility.}
+For \(e = (x, p)\) and \(e^{\prime} = (x^{\prime}, p^{\prime})\),
+\(σ(e) ∧ σ(e^{\prime}) ≤ [e ≈ e^{\prime}]\) by (S2), and \(x\),
+\(x^{\prime}\) agree on \([e ≈ e^{\prime}]\)
+(\xref{ex-VII-26.13}{exercise 26.13}), so \(x|σ(e)\) and
+\(x^{\prime}|σ(e^{\prime})\) have the same restriction to
+\(σ(e) ∧ σ(e^{\prime})\).
+
+\emph{Gluing.} The \(σ(e)\) cover \(p_{0} = ⋁_{e}σ(e)\), so by COM there
+is \(z ∈ F(p_{0})\) with \(z|σ(e) = x|σ(e)\) for all \(e\). Let
+\(a = (z, p_{0})\).
+
+\emph{\(σ = \{a\}\).} Since \(z\) and \(x\) agree on
+\(σ(e) ≤ p ∧ p_{0}\), \(σ(e) ≤ [e ≈ a]\). Conversely, let
+\(r = [e ≈ a]\); then \(r ≤ p_{0}\) and \(x|r = z|r\).
+
+By the frame law, \(r\) is the join of the elements
+\(r ∧ σ(e^{\prime})\) over all \(e^{\prime} ∈ A_{F}\). For
+\(e^{\prime} = (x^{\prime}, p^{\prime})\), on \(r ∧ σ(e^{\prime})\) we
+have \(x = z = x^{\prime}\), so
+\(r ∧ σ(e^{\prime}) ≤ [e ≈ e^{\prime}]\), and
+\(r ∧ σ(e^{\prime}) ≤ σ(e^{\prime}) ∧ [e^{\prime} ≈ e] ≤ σ(e)\) by (S1).
+So \(r ≤ σ(e)\).
+
+\emph{Uniqueness.} If \(\{(z, p_{0})\} = \{(z^{\prime}, p_{1})\}\), then
+by \xref{it-VII-26.3}{Lemma 26.3} the degree of equality of the two
+pairs is \(p_{0} = p_{1}\), so
+\(z = z|p_{0} = z^{\prime}|p_{0} = z^{\prime}\) by
+\xref{ex-VII-26.13}{exercise 26.13}.
+
+Finally, let \(e^{\prime} = (x|(p ∧ r), p ∧ r)\). For every
+\(y = (y^{\prime}, q)\), the set of \(u ≤ q ∧ p\) with
+\(y^{\prime}|u = x|u\) is closed under smaller elements and has largest
+element \([y ≈ (x, p)]\) (\xref{ex-VII-26.13}{exercise 26.13}), so the
+largest \(u ≤ q ∧ p ∧ r\) with \(y^{\prime}|u = x|u\), which is
+\([y ≈ e^{\prime}]\), equals \([y ≈ (x, p)] ∧ r\). By
+\xref{it-VII-26.4}{Proposition 26.4}, \(e^{\prime} = (x, p)↾r\). ∎}

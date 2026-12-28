@@ -1,0 +1,212 @@
+\answerhead{special-\bookid-mixed}{}{Bridge to the literature}
+
+\answer{B1}{``Left to the reader'' often means that one good reformulation does all
+the work. Here it is: arrows into \(Δ(S)\) are decompositions.}{(i) A full and faithful functor is faithful, so connected morphisms are
+surjections (\xref{it-VIII-16.1}{Definition 16.1}). We have
+\((f ∘ g)^{*} = g^{*} ∘ f^{*}\), and a composite of full and faithful
+functors is full and faithful. Let \(g^{*} ∘ f^{*}\) and \(g^{*}\) be
+full and faithful. The function from \(\operatorname{Hom}(A, B)\) to
+\(\operatorname{Hom}(g^{*}f^{*}A, g^{*}f^{*}B)\) is bijective, and it is
+the composite of the function given by \(f^{*}\) with the bijection
+given by \(g^{*}\). So the function given by \(f^{*}\) is bijective. A
+connected embedding is a surjection and an embedding, so it is an
+equivalence (\xref{ex-VIII-16.8}{exercise 16.8}).
+
+\VIIIanswerbreak
+
+(ii) Let \(γ\;{:}\;ℰ → \mathbf{Set}\) be the geometric morphism, with
+\(γ^{*}(S) = Δ(S)\), the coproduct of \(S\) copies of 1. By the dual of
+\xref{ex-VIII-16.1}{exercise 16.1}, \(γ^{*}\) is full and faithful if
+and only if every unit \(S → Γ(Δ(S))\) is a bijection. By the proof of
+\xref{it-VIII-15.7}{Theorem 15.7}, an arrow \(1 → Δ(S)\) is the same as
+a decomposition of 1 as a coproduct of subobjects \(V_{s}\), \(s ∈ S\).
+The unit sends \(t ∈ S\) to the decomposition with \(V_{t} = 1\) and
+\(V_{s} = 0\) for \(s ≠ t\).
+
+\emph{If.} Suppose that 1 is not initial, and not a coproduct of two
+non-initial objects. Then the unit is injective, because \(1 ≠ 0\). Let
+\((V_{s})\) be a decomposition of 1. Not all \(V_{s}\) are 0. Let
+\(V_{t} ≠ 0\). Then 1 is the coproduct of \(V_{t}\) and of the union of
+the other \(V_{s}\), so this union is 0. Hence \(V_{t} = 1\), and the
+unit is surjective.
+
+\emph{Only if.} Let every unit be a bijection, and take
+\(S = \{0, 1\}\). If 1 were initial, there would be only one arrow
+\(1 → Δ(S)\), but \(S\) has two elements. Suppose that \(1 = V + W\)
+with \(V\) and \(W\) not initial. Coproduct injections are monic, so
+\((V, W)\) is a decomposition of 1 into subobjects. It is neither
+\((1, 0)\) nor \((0, 1)\): if \(V = 1\), then \(W = V ∩ W = 0\). So the
+unit is not surjective, a contradiction. ∎
+
+\VIIIanswerbreak
+
+(iii) In both toposes, a coproduct decomposition of 1 into two objects
+is a pair of complementary subobjects of 1. In \(\operatorname{PSh}(𝒞)\)
+a subobject of 1 is a set \(𝒰\) of objects with: \(C ∈ 𝒰\) and \(D → C\)
+imply \(D ∈ 𝒰\).
+
+The complement of \(𝒰\) must have the same property. So for every arrow
+\(D → C\), \(D ∈ 𝒰\) if and only if \(C ∈ 𝒰\). If \(𝒞\) is connected,
+\(𝒰\) is empty or contains all objects. If \(𝒞\) has objects but is not
+connected, let \(𝒰\) be the set of the objects joined to a fixed \(C\)
+by a chain; it and its complement are not empty. If \(𝒞\) has no
+objects, 1 is initial.
+
+In \(\operatorname{Sh}(X)\) the subobjects of 1 are the open sets
+(\xref{it-VIII-2.8}{Proposition 2.8}), and a decomposition is a pair of
+disjoint open sets with union \(X\). ∎}
+\answer{B2}{Read ``for some \(k\)'' as ``locally, for some \(k\)''. Then a statement
+about one module over one ring becomes a statement about a family.}{(a) We argue internally, by induction on the number \(n\). We regard
+\(M\) and \(N\) as submodules of \(R^{n}\), and write \(x_{1}\),
+\(\ldots\), \(x_{n}\) for the coordinates of \(x ∈ R^{n}\).
+
+\emph{\(n = 0\).} Then \(R^{n}\) has one element, and \(M = N = 0\) have
+the empty basis.
+
+\emph{\(n ≥ 1\).} Write the first basis vector (1, 0, \(\ldots\), 0) as
+\(u + v\) with \(u ∈ M\) and \(v ∈ N\). The first coordinates satisfy
+\(u_{1} + v_{1} = 1\). As \(R\) is local, \(u_{1}\) or
+\(v_{1} = 1 − u_{1}\) is invertible. The statement is symmetric in \(M\)
+and \(N\), so let \(c = u_{1}\) be invertible.
+
+\emph{Splitting off \(u\).} Let
+\(M^{\prime} = \{m ∈ M \mid m_{1} = 0\}\). Every \(m ∈ M\) is
+\(m = (m_{1}c^{-1})u + m^{\prime}\) with
+\(m^{\prime} = m − (m_{1}c^{-1})u ∈ M^{\prime}\). If
+\(ru + m^{\prime} = 0\) with \(m^{\prime} ∈ M^{\prime}\), the first
+coordinate gives \(rc = 0\), so \(r = 0\) and \(m^{\prime} = 0\). So
+\(M = Ru ⊕ M^{\prime}\), and \(u\) is a basis of \(Ru\).
+
+\emph{The rest is smaller.} We have \(R^{n} = Ru ⊕ M^{\prime} ⊕ N\), so
+\(M^{\prime} ⊕ N ≅ R^{n}/Ru\). Let \(g\;{:}\;R^{n} → R^{n-1}\) send
+\(x\) to the vector with coordinates \(x_{j} − x_{1}c^{-1}u_{j}\), for
+\(j = 2\), \(\ldots\), \(n\). It is surjective, since it is the identity
+on the vectors with \(x_{1} = 0\). If \(g(x) = 0\), then
+\(x_{j} = x_{1}c^{-1}u_{j}\) for \(j ≥ 2\), and also for \(j = 1\), so
+\(x = (x_{1}c^{-1})u\). So the kernel of \(g\) is \(Ru\), and
+\(M^{\prime} ⊕ N ≅ R^{n-1}\).
+
+\emph{Conclusion.} By induction \(M^{\prime}\) has a basis of
+\(k^{\prime}\) elements and \(N\) one of \(l\) elements, with
+\(k^{\prime} + l = n − 1\). With \(u\), \(M\) has a basis of
+\(k^{\prime} + 1\) elements. ∎
+
+The only decision was ``\(u_{1}\) or \(1 − u_{1}\) is invertible'',
+which is the axiom of a local ring. All other steps are equations.
+
+\VIIIanswerbreak
+
+(b) By \xref{it-VIII-19.7}{Proposition 19.7}, \(𝒪\) is a local ring in
+\(\operatorname{Sh}(X)\), and its restriction to an open \(U\) is one in
+\(\operatorname{Sh}(U)\). Suppose that \(ℳ ⊕ 𝒩 ≅ 𝒪^{n}\) on \(U\). By
+(a) and \xref{it-VIII-29.1}{Theorem 29.1}, the finite disjunction over
+\(k = 0\), \(\ldots\), \(n\) of the statements ``\(ℳ\) has a basis of
+\(k\) elements'' is valid in \(\operatorname{Sh}(U)\). So \(U\) has an
+open cover on each member of which one of them is valid
+(\xref{it-VIII-14.4}{Theorem 14.4}). By
+\xref{it-VIII-29.2}{Proposition 29.2} (c), \(ℳ\) is locally free of rank
+\(k\) on that member. Conversely, \(𝒪^{k}\) is a direct summand of
+itself. ∎
+
+\VIIIanswerbreak
+
+(c) Let \(C\) be the sheaf of continuous real functions on \(X\). Its
+stalks are local rings (\xref{sec-VIII-19}{section 19}, Example). The
+matrix \(e\) gives a linear arrow \(e\;{:}\;C^{n} → C^{n}\) with
+\(e^{2} = e\). Let \(ℳ = \{s \mid e·s = s\}\) and
+\(𝒩 = \{s \mid e·s = 0\}\). Every \(s\) is \(e·s + (s − e·s)\), so
+\(C^{n} = ℳ ⊕ 𝒩\).
+
+By (a) and (b), near every point there are bases \(s_{1}\), \(\ldots\),
+\(s_{k}\) of \(ℳ\) and \(t_{1}\), \(\ldots\), \(t_{l}\) of \(𝒩\),
+consisting of continuous sections, with \(k + l = n\).
+
+Let \(x\) be a point of this neighbourhood, and \(w ∈ ℝ^{n}\) with
+\(e(x)w = w\). The section \(y ↦ e(y)w\) belongs to \(ℳ\), so near \(x\)
+it is \(a_{1}s_{1} + \cdots + a_{k}s_{k}\) with continuous \(a_{i}\). At
+\(x\) this gives \(w = a_{1}(x)s_{1}(x) + \cdots + a_{k}(x)s_{k}(x)\).
+So the vectors \(s_{i}(x)\) generate the image of \(e(x)\). In the same
+way the \(t_{j}(x)\) generate the kernel.
+
+Image and kernel together generate \(ℝ^{n}\), so these \(k + l = n\)
+vectors generate \(ℝ^{n}\), and they are linearly independent. So the
+\(s_{i}(x)\) form a basis of the image of \(e(x)\), and the rank of
+\(e(x)\) is \(k\) on the whole neighbourhood. ∎}
+\answer{B3}{The three axioms look arbitrary until one reads them as ``filtering''. A
+theory in a paper is often a flatness condition in disguise.}{\emph{The classifying topos.} \(𝒟 = \operatorname{PSh}(ℕ)\), for the
+monoid \((ℕ, + , 0)\) as a category with one object \(∗\): a set \(X\)
+with an endomap \(τ\) is a right action, \(x·n = τ^{n}(x)\). Let \(ℰ\)
+be a topos with small colimits. By \xref{it-VIII-17.7}{Theorems 17.7}
+and \xref{it-VIII-17.10}{17.10}, \(\operatorname{Hom}(ℰ, 𝒟)\) is
+equivalent to the category of filtering functors \(A\;{:}\;ℕ → ℰ\). Such
+a functor is an object \(A\) with an arrow \(s\;{:}\;A → A\), where
+\(n\) acts as \(s^{n}\). The conditions of
+\xref{it-VIII-17.5}{Definition 17.5} become:
+
+\begin{itemize}
+\tightlist
+\item
+  (i) \(A → 1\) is epic: the first axiom.
+\item
+  (ii) The arrows \(⟨s^{m}, s^{n}⟩\;{:}\;A → A × A\), for all \(m\),
+  \(n\), form an epimorphic family. This says that the union of their
+  images is \(A × A\): the second axiom.
+\item
+  (iii) Let \(E\) be the equaliser of \(s^{m}\) and \(s^{n}\). The
+  arrows \(A → E\) given by the \(w ∈ ℕ\) with \(m + w = n + w\) form an
+  epimorphic family. If \(m = n\), then \(E = A\), \(w = 0\) gives the
+  identity, and there is no condition. If \(m ≠ n\), there is no such
+  \(w\). The empty family is epimorphic into \(E\) if and only if
+  \(E ≅ 0\): the third axiom.
+\end{itemize}
+
+So filtering functors are the models of \(𝕋\), and natural
+transformations are the homomorphisms. These equivalences are compatible
+with inverse images, so \(𝒟\) classifies \(𝕋\). The generic model is
+\(y(∗)\), the set \(ℕ\) with \(n ↦ n + 1\). ∎
+
+\VIIIanswerbreak
+
+\emph{The points.} Let \(A\) be a model in \(\mathbf{Set}\). \emph{\(s\)
+is injective:} let \(s(a) = s(b)\). By the second axiom \(a = s^{m}(z)\)
+and \(b = s^{n}(z)\) for some \(z\). Then \(s^{m+1}(z) = s^{n+1}(z)\),
+so \(m = n\) by the third axiom, and \(a = b\).
+
+\emph{Case 1: some \(a_{0}\) is not in the image of \(s\).} For
+\(b ∈ A\) write \(a_{0} = s^{m}(z)\) and \(b = s^{n}(z)\). Then
+\(m = 0\), so \(b = s^{n}(a_{0})\). The number \(n\) is unique, by the
+third axiom. So \(A ≅ ℕ\) with the successor.
+
+\emph{Case 2: \(s\) is onto.} Then \(s\) is a bijection, and \(s^{n}\)
+makes sense for \(n ∈ ℤ\). Fix \(a_{0}\). As before, every \(b\) is
+\(s^{n-m}(a_{0})\) for some \(m\), \(n\). If
+\(s^{m}(a_{0}) = s^{n}(a_{0})\) with \(m\), \(n ∈ ℤ\), apply a large
+power of \(s\), so that both exponents are in \(ℕ\); so \(m = n\). Hence
+\(A ≅ ℤ\) with \(n ↦ n + 1\).
+
+Both are models. They are not isomorphic, since the successor is onto
+only on \(ℤ\). ∎
+
+\emph{One point is sufficient.} The model \(ℕ\) is \(𝒞(∗, {−})\) for
+\(𝒞 = ℕ\), so \(p^{*}(X) = X ⊗_{𝒞} ℕ ≅ X\), the underlying set of \(X\)
+(\xref{it-VIII-15.5}{Theorem 15.5}). An arrow of \(𝒟\) is an isomorphism
+if its underlying function is a bijection. So the point \(p\) given by
+\(ℕ\) is sufficient alone. (The other point is not: its inverse image is
+\(X ↦ X ⊗_{𝒞} ℤ\), the colimit of \(X → X → \cdots\) with all arrows
+\(τ\). For the set \(\{0, 1\}\) with \(τ\) constant, it sends the arrow
+\(X → 1\), which is not an isomorphism, to one.)
+
+\VIIIanswerbreak
+
+\emph{2-cells.} They are the homomorphisms of models. From \(ℕ\) to
+itself: \(n ↦ n + a\) with \(a ∈ ℕ\), so they form the monoid \(ℕ\).
+From \(ℤ\) to itself: \(n ↦ n + a\) with \(a ∈ ℤ\). From \(ℕ\) to \(ℤ\):
+\(n ↦ n + a\) with \(a ∈ ℤ\), one for each integer. From \(ℤ\) to \(ℕ\)
+there are none: the image of 0 would be \(s^{n}\) of some element for
+every \(n\), and no element of \(ℕ\) is. So there are arrows from the
+point \(ℕ\) to the point \(ℤ\), and none back.
+
+\emph{Truth values.} A subobject of 1 is empty or everything, so \(𝒟\)
+is two-valued. (In general \(Ω\) is the set of the ideals of \(ℕ\):
+\(∅\), and \(\{m\;{:}\;m ≥ n\}\) for each \(n\).) \(𝒟\) is not Boolean,
+because \(ℕ\) is not a group (\xref{ex-VIII-12.7}{exercise 12.7}). ∎}

@@ -1,0 +1,52 @@
+% Section V.18
+\newcommand{\figVeighteenFibres}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob,rounded corners=8pt] (-.8,1) rectangle (7.2,3.2); \draw[blob,rounded corners=6pt] (-.8,-.35) rectangle (7.2,.35);
+\node[left] at (-.95,2.1) {$X$}; \node[left] at (-.95,0) {$B$}; \draw[act] (7.8,2.1) -- node[right,text=black] {$p$} (7.8,0);
+\foreach \x/\l in {0/b_1,2/b_2,4/b_3,6/b_4} \node[pt,label=right:$\l$] at (\x,0) {};
+\foreach \x in {0,2,6} {\draw[ac,line width=.7pt,fill=white] (\x,2.1) ellipse (.36 and .85); \draw[thinline,dashed] (\x,1.2) -- (\x,.1);}
+\foreach \p in {(0,1.65),(0,2.1),(0,2.55),(2,1.85),(2,2.35),(6,2.1)} \node[pt] at \p {};
+\node[right] at (.36,2.1) {$X_{b_1}$}; \node[right] at (2.36,2.1) {$X_{b_2}$}; \node at (4,2.1) {$X_{b_3} = \varnothing$}; \node[right] at (6.36,2.1) {$X_{b_4}$};
+\end{tikzpicture}}{\lab{A map into $B$ is a family over $B$.} Above each point $b$ stands its fibre $X_b = p^{-1}(b)$, the set of points that $p$ sends to $b$. A fibre may be empty.}}
+% a column of dots: x, style, number of dots
+\newcommand{\figVeighteenCol}[3]{\foreach \i in {1,...,#3} \node[#2] at (#1,.2+.3*\i) {};}
+\newcommand{\figVeighteenBase}[1]{\foreach \x/\l in {#1} \node[pt,label=below:$\l$] at (\x,0) {};}
+\newcommand{\figVeighteenOperations}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,op/.style={circle,draw=black,fill=white,line width=.7pt,inner sep=1.3pt}]
+\begin{scope}[shift={(2.4,3.9)}]
+\figVeighteenCol{0}{hot}{2}\figVeighteenCol{1}{op}{3}\figVeighteenBase{0/x,1/y} \draw[thinline] (-.4,0) -- (1.4,0); \node at (.5,1.75) {$X$};
+\end{scope}
+\draw[go] (4.4,4.5) -- node[above,text=black] {$f^*$} node[below,text=black,font=\small\itshape] {reindex} (6.2,4.5);
+\begin{scope}[shift={(7.2,3.9)}]
+\figVeighteenCol{0}{hot}{2}\figVeighteenCol{1}{hot}{2}\figVeighteenCol{2}{op}{3}\figVeighteenBase{0/1,1/2,2/3} \draw[thinline] (-.4,0) -- (2.4,0); \node at (1,1.75) {$f^*X$};
+\end{scope}
+\begin{scope}[shift={(4.8,0)}]
+\figVeighteenCol{0}{hot}{2}\figVeighteenCol{1}{pt}{3}\figVeighteenCol{2}{op}{1}\figVeighteenBase{0/1,1/2,2/3} \draw[thinline] (-.4,0) -- (2.4,0); \node at (1,1.75) {$Y$};
+\end{scope}
+\draw[go] (7.7,.6) -- node[above,text=black] {$\Sigma_f$} node[below,text=black,font=\small\itshape] {add} (9.3,.6);
+\begin{scope}[shift={(10.2,0)}]
+\figVeighteenCol{0}{hot}{2}\foreach \i in {3,4,5} \node[pt] at (0,.2+.3*\i) {}; \figVeighteenCol{1}{op}{1}\figVeighteenBase{0/x,1/y} \draw[thinline] (-.4,0) -- (1.4,0); \node at (.5,2.15) {$\Sigma_f Y$};
+\end{scope}
+\draw[go] (3.9,.6) -- node[above,text=black] {$\Pi_f$} node[below,text=black,font=\small\itshape] {multiply} (2.3,.6);
+\begin{scope}[shift={(.4,0)}]
+\foreach \d in {-.15,.15} {\begin{scope}[shift={(\d,0)}]\figVeighteenCol{0}{pt}{3}\end{scope}} \figVeighteenCol{1}{op}{1}\figVeighteenBase{0/x,1/y} \draw[thinline] (-.4,0) -- (1.4,0); \node at (.5,1.75) {$\Pi_f Y$};
+\end{scope}
+\end{tikzpicture}}{\lab{Three operations on families.} Here $f$ sends $1$ and $2$ to $x$, and $3$ to $y$. Above: the fibre over $x$ is used twice. Below: over $x$ the fibres with $2$ and $3$ elements give $2 + 3$ elements (right) or $2 \times 3$ pairs (left).}}
+\newcommand{\figVeighteenMaps}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3em,row sep=2.8em]
+F(A) \arrow[r, "F(a)"] \arrow[d, "h"'] \& F(A') \arrow[d, "h'"] \\ G(B) \arrow[r, "G(b)"'] \& G(B')
+\end{tikzcd}\hspace{1.6cm}\begin{tikzcd}[ampersand replacement=\&,column sep=1.6em,row sep=2.8em]
+X \arrow[rr, "f"] \arrow[dr, "p"'] \& \& Y \arrow[dl, "q"] \\ \& B \&
+\end{tikzcd}\hspace{1.2cm}\begin{tikzcd}[ampersand replacement=\&,column sep=1.6em,row sep=2.8em]
+\& B \arrow[dl, "i"'] \arrow[dr, "j"] \& \\ X \arrow[rr, "g"'] \& \& Y
+\end{tikzcd}}{\lab{Maps that respect a map.} From left to right: a map in a comma category $F \downarrow G$, in the slice $\mathcal{C}/B$, and in the coslice $B/\mathcal{C}$. Each drawing must commute.}}
+\newcommand{\figVeighteenPullback}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.2em,row sep=2.8em]
+A \times_B X \arrow[r, "\pi_X"] \arrow[d, "\pi_A"'] \& X \arrow[d, "p"] \\ A \arrow[r, "f"'] \& B
+\end{tikzcd}}{\lab{Pulling back along $f$.} The map $p$ on the right becomes $\pi_A$ on the left. In $\mathbf{Set}$, the fibre of $\pi_A$ over $a$ is a copy of the fibre of $p$ over $f(a)$.}}
+\newcommand{\figVeighteenHat}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.2em,row sep=2.6em]
+Y \arrow[dr, dashed, "\hat g"] \arrow[drr, bend left=22, "g"] \arrow[ddr, bend right=28, "q"'] \& \& \\ \& A \times_B X \arrow[r, "\pi_X"'] \arrow[d, "\pi_A"] \& X \arrow[d, "p"] \\ \& A \arrow[r, "f"'] \& B
+\end{tikzcd}}}
+\newcommand{\figVeighteenTriple}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (a) at (0,0) {$\mathcal{C}/A$}; \node (b) at (6,0) {$\mathcal{C}/B$};
+\draw[go] ([yshift=3pt]a.east) to[bend left=22] node[above,text=black] {$\Sigma_f$} ([yshift=5pt]b.west);
+\draw[act] (b.west) -- node[pos=.5,fill=white,text=black,inner sep=2pt] {$f^*$} (a.east);
+\draw[go] ([yshift=-3pt]a.east) to[bend right=22] node[below,text=black] {$\Pi_f$} ([yshift=-5pt]b.west);
+\node[gr] at (3,.5) {\footnotesize$\bot$}; \node[gr] at (3,-.5) {\footnotesize$\bot$};
+\end{tikzpicture}}{\lab{Three functors for one map $f : A \to B$.} As in section 15, the functor above a sign $\bot$ is left adjoint to the functor below it.}}

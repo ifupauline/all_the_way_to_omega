@@ -1,0 +1,238 @@
+\specialpage{mixed}{Mixed problems}
+
+These problems come in no particular order, and none of them says which
+method to use. Deciding is part of the exercise: a question about
+polynomials may be a question about a null space, and a question about a
+subspace may be easiest to answer with a quotient or a dual space. About
+half of them use Part IV. If you are stuck, the hint names the method
+and the first step.
+
+\exerciseheadplain{Problems}
+
+\exercise{M1}{}{}{Let \(n ≥ 2\) and let \(v_{1}\), \(\ldots\), \(v_{n}\) be linearly
+independent in \(V\). Put \(w_{k} = v_{k} + v_{k+1}\) for \(k = 1\),
+\(\ldots\), \(n − 1\), and \(w_{n} = v_{n} + v_{1}\). For which \(n\) is
+the list \(w_{1}\), \(\ldots\), \(w_{n}\) linearly independent? When it
+is, does it span \(\operatorname{span}(v_{1}, \ldots, v_{n})\)?}
+\exercise{M2}{}{}{Let \(U ⊆ W\) be subspaces of \(V\). Prove that
+\(W/U = \{w + U\;{:}\;w ∈ W\}\) is a subspace of \(V/U\) and that
+\((V/U)/(W/U) ≅ V/W\). When \(V\) is finite-dimensional, check that the
+dimensions of the two sides agree.}
+\exercise{M3}{}{}{Let \(c ∈ ℝ\) and let \(T\;{:}\;ℝ^{4} → ℝ^{3}\) be
+\(T(x_{1}, x_{2}, x_{3}, x_{4}) = (x_{1} + 2x_{2} + x_{3}, 2x_{1} + 4x_{2} + 3x_{3} + x_{4}, x_{1} + 2x_{2} + cx_{3} + x_{4})\).
+For each \(c\), find dim null \(T\) and dim range \(T\). For the value
+of \(c\) where the range is smallest, give a basis of null \(T\) and a
+basis of range \(T\).}
+\exercise{M4}{}{cf. Axler, 3F}{For \(k = 0\), 1, 2, let \(φ_{k} ∈ 𝒫_{2}(ℝ)^{\prime}\) be
+\(φ_{k}(p) = p(k)\). Find a basis \(p_{0}\), \(p_{1}\), \(p_{2}\) of
+\(𝒫_{2}(ℝ)\) whose dual basis is \(φ_{0}\), \(φ_{1}\), \(φ_{2}\), and
+deduce that \(φ_{0}\), \(φ_{1}\), \(φ_{2}\) is a basis of
+\(𝒫_{2}(ℝ)^{\prime}\). Conclude that for all \(a\), \(b\), \(c ∈ ℝ\)
+there is exactly one \(p ∈ 𝒫_{2}(ℝ)\) with \(p(0) = a\), \(p(1) = b\)
+and \(p(2) = c\), and write it down.}
+\exercise{M5}{}{}{Which of the following subsets of \(𝒫_{3}(ℝ)\) are subspaces?
+
+(a) \(\{p\;{:}\;p(0) = p(1)\}\).
+
+(b) \(\{p\;{:}\;p(0)p(1) = 0\}\).
+
+(c) \{\(p\;{:}\;p\) has degree exactly 3\}.
+
+(d) \{\(p\;{:}\;p(x) = p(1 − x)\) for all \(x ∈ ℝ\)\}. Give the
+dimension of each subspace.}
+\exercise{M6}{}{cf. Axler, 3E}{Let \(U\) be a subspace of \(V\) such that \(V/U\) is
+finite-dimensional. Prove that \(V ≅ U × (V/U)\). (\(V\) itself may be
+infinite-dimensional.)}
+\exercise{M7}{}{}{Let \(U = \operatorname{span}((1, 2, 0, 1), (0, 1, 1, 1))\) in
+\(ℝ^{4}\).
+
+(a) Find a basis of \(U^{0}\).
+
+(b) Show that \(U =\) \{\(x ∈ ℝ^{4}\) : \(2x_{1} − x_{2} + x_{3} = 0\)
+and \(x_{1} − x_{2} + x_{4} = 0\)\}.
+
+(c) Find \(\operatorname{dim}ℝ^{4}/U\) and an isomorphism from
+\(ℝ^{4}/U\) onto \(ℝ^{2}\).}
+\exercise{M8}{}{cf. Axler, 3B}{For which \(n ≥ 1\) is there a linear map \(T\;{:}\;ℝ^{6} → ℝ^{n}\)
+whose null space is \{\(x ∈ ℝ^{6}\;{:}\;x_{1} = x_{2} = x_{3}\) and
+\(x_{4} = x_{5} = x_{6}\)\}? Give such a map when it exists.}
+\exercise{M9}{}{cf. Axler, 3E and 3F}{Let \(V_{1}\), \(V_{2}\) and \(W\) be vector spaces, not necessarily
+finite-dimensional.
+
+(a) Prove that \(ℒ(V_{1} × V_{2}, W) ≅ ℒ(V_{1}, W) × ℒ(V_{2}, W)\).
+
+(b) Deduce that
+\((V_{1} × V_{2})^{\prime} ≅ V_{1}^{\prime} × V_{2}^{\prime}\).
+
+(c) When the three spaces are finite-dimensional, check (a) by computing
+dimensions.}
+\exercise{M10}{}{}{Let \(T ∈ ℒ(𝒫_{3}(ℝ))\) be given by \((Tp)(x) = p(x + 1)\).
+
+(a) Prove that \(T\) is invertible and find \(T^{-1}\).
+
+(b) Find null \((T − I)\) and range \((T − I)\).
+
+(c) Deduce that for every \(q ∈ 𝒫_{2}(ℝ)\) there is \(p ∈ 𝒫_{3}(ℝ)\)
+with \(p(x + 1) − p(x) = q(x)\) for all \(x\), and describe all such
+\(p\).}
+\exercise{M11}{}{}{Let \(V\) be finite-dimensional and \(T ∈ ℒ(V)\). Prove that the
+following are equivalent:
+
+(i) \(V = \operatorname{null}T ⊕ \operatorname{range}T\);
+
+(ii) null \(T ∩ \operatorname{range}T = \{0\}\);
+
+(iii) null \(T^{2} = \operatorname{null}T\). Give an operator on
+\(ℝ^{2}\) for which they fail.}
+\exercise{M12}{}{cf. Axler, 3F}{Let \(V\) and \(W\) be finite-dimensional and \(T ∈ ℒ(V, W)\).
+
+(a) Prove that \(T\) is invertible if and only if \(T^{\prime}\) is
+invertible, and that then \((T^{\prime})^{-1} = (T^{-1})^{\prime}\).
+
+(b) Check (a) for \(T(x, y) = (x + 2y, y)\) on \(𝐅^{2}\): with
+\(φ_{1}\), \(φ_{2}\) the dual basis of the standard basis, compute
+\(T^{\prime}\) and \((T^{-1})^{\prime}\) on \(φ_{1}\) and \(φ_{2}\), and
+verify that \(T^{\prime}(T^{-1})^{\prime} = I\).}
+\exercise{M13}{}{cf. Axler, 2C}{Let \(U = \{p ∈ 𝒫_{4}(ℝ)\;{:}\;p(1) = p({−}1) = 0\}\).
+
+(a) Find a basis of \(U\).
+
+(b) Prove that \(𝒫_{4}(ℝ)/U ≅ ℝ^{2}\).
+
+(c) Find a subspace \(W\) with \(𝒫_{4}(ℝ) = U ⊕ W\).}
+\exercise{M14}{}{}{Let \(R ∈ ℒ(V)\) satisfy \(R^{2} = I\), and put
+\(V_{+} = \{v ∈ V\;{:}\;Rv = v\}\) and
+\(V_{-} = \{v ∈ V\;{:}\;Rv = {−}v\}\).
+
+(a) Prove that \(R\) is invertible.
+
+(b) Prove that \(V_{+}\) and \(V_{-}\) are subspaces and that
+\(V = V_{+} ⊕ V_{-}\).
+
+(c) For \((Rp)(x) = p({−}x)\) on \(𝒫_{3}(ℝ)\), find bases of \(V_{+}\)
+and \(V_{-}\).}
+\exercise{M15}{}{cf. Axler, 3D}{Let \(\operatorname{dim}V = n\), \(\operatorname{dim}W = m\), and let
+\(v ∈ V\) be non-zero. Show that \(E = \{T ∈ ℒ(V, W)\;{:}\;Tv = 0\}\) is
+a subspace of \(ℒ(V, W)\), and find its dimension.}
+
+\hinthead
+
+\hint{M1}{Linear independence: take a combination
+\(a_{1}w_{1} + \cdots + a_{n}w_{n} = 0\), collect the coefficient of
+each \(v_{k}\), and see what the equations say as you go around the
+circle from \(v_{1}\) back to \(v_{1}\).}
+\hint{M2}{Isomorphisms from quotients (\xref{sec-III-10}{section 10}): define
+\(T\;{:}\;V/U → V/W\) by \(T(v + U) = v + W\), check that it is well
+defined, and find its null space.}
+\hint{M3}{Fundamental theorem of linear maps (\xref{sec-III-8}{section 8}): solve
+\(Tx = 0\) by eliminating \(x_{1}\) from the second and third
+coordinates, and compare dimensions. range \(T\) is spanned by the
+images of the standard basis vectors (\xref{ex-III-8.8}{exercise 8.8}).}
+\hint{M4}{Dual bases: \(p_{k}\) must vanish at the two points other than \(k\),
+and take the value 1 at \(k\). Start with a product of two linear
+factors.}
+\hint{M5}{Subspace test (\xref{sec-III-3}{section 3}) for each set; for
+dimensions, describe each subspace as a null space, or in the variable
+\(t = x − 1/2\).}
+\hint{M6}{Lift a basis of \(V/U\) back to \(V\). Use the linear map lemma
+(\xref{sec-III-7}{section 7}) to build \(L\;{:}\;V/U → V\) with
+\(π ∘ L = I\), and try \((u, x) ↦ u + L(x)\).}
+\hint{M7}{Annihilators: \(φ(x) = ax_{1} + bx_{2} + cx_{3} + dx_{4}\) lies in
+\(U^{0}\) when it vanishes on the two spanning vectors. For (b) and (c),
+the two functionals of (a) make a linear map \(ℝ^{4} → ℝ^{2}\) with null
+space \(U\).}
+\hint{M8}{Fundamental theorem of linear maps (\xref{sec-III-8}{section 8}):
+compute the dimension of the proposed null space first.}
+\hint{M9}{Products: \((v_{1}, v_{2}) = (v_{1}, 0) + (0, v_{2})\). Send \(S\) to
+the pair of maps \(v_{1} ↦ S(v_{1}, 0)\) and \(v_{2} ↦ S(0, v_{2})\).}
+\hint{M10}{Invertibility (\xref{sec-III-9}{section 9}): for (a), guess the inverse
+from what \(T\) does to the graph of \(p\); for (b), look at what
+\(T − I\) does to the degree, then use the fundamental theorem of linear
+maps. For (c), two solutions differ by an element of null \((T − I)\).}
+\hint{M11}{Direct sums and the fundamental theorem: for (ii) \(⟹\) (i), compute
+\(\operatorname{dim}\)(null \(T + \operatorname{range}T\)). For (ii)
+\(⟺\) (iii), take \(v\) with \(T^{2}v = 0\) and look at $Tv$.}
+\hint{M12}{Duality reverses composition: apply
+\((ST)^{\prime} = T^{\prime}S^{\prime}\) to \(ST = I\) and \(TS = I\).
+For the converse, use the dictionary between \(T\) and \(T^{\prime}\) of
+\xref{sec-III-11}{section 11}.}
+\hint{M13}{\(U\) is the null space of \(p ↦ (p(1), p({−}1))\). Start with the
+fundamental theorem of linear maps.}
+\hint{M14}{Direct sum of two subspaces: show that every \(v\) is a vector of
+\(V_{+}\) plus a vector of \(V_{-}\), and that
+\(V_{+} ∩ V_{-} = \{0\}\). For the first part, apply \(R\) to \(v + Rv\)
+and to \(v − Rv\).}
+\hint{M15}{Describe \(E\) as a null space: \(T ↦ Tv\) is a linear map from
+\(ℒ(V, W)\) to \(W\). Is it onto?}
+
+\head{Bridge to Book IV}
+
+These three problems preview topology using only the tools of this Book.
+Topology studies ``nearness'' without measuring it, but in \(ℝ^{2}\)
+nearness is usually measured by a \emph{distance}
+\(d(u, v) = ‖ u − v‖\), built from a \emph{norm} \(‖ ·‖\). A norm
+assigns a number \(‖ v‖ ≥ 0\) to each vector, with \(‖ v‖ = 0\) only for
+\(v = 0\), \(‖ λv‖ = | λ| ‖ v‖\) for every \(λ ∈ ℝ\), and the
+\emph{triangle inequality} \(‖ u + v‖ ≤ ‖ u‖ + ‖ v‖\). On \(ℝ^{2}\) we
+use three of them:
+
+\nopagebreak
+
+\display{\|(x, y)\|_1 = |x| + |y| \qquad \|(x, y)\|_2 = \sqrt{x^2 + y^2} \qquad \|(x, y)\|_\infty = \max(|x|, |y|)}
+
+The \emph{unit ball} of a norm is \(\{v ∈ ℝ^{2}\;{:}\; ‖ v‖ ≤ 1\}\).
+Book IV starts from open sets; in \(ℝ^{2}\) they are the unions of such
+balls, moved and scaled, and taken without their boundary.
+
+\exerciseheadplain{Problems}
+
+\exercise{B1}{}{}{(a) Draw the unit ball of each of the three norms.
+
+(b) Prove that \(‖ v‖_{∞} ≤ ‖ v‖_{2} ≤ ‖ v‖_{1} ≤ 2‖v‖_{∞}\) for every
+\(v ∈ ℝ^{2}\), and translate these inequalities into inclusions between
+the three unit balls and the ball of radius 2 for \(‖ ·‖_{1}\).
+
+(c) Deduce: if \(u\) and \(v\) are within distance \(ε/2\) of each other
+for \(‖ ·‖_{∞}\), then they are within distance \(ε\) for all three
+norms.}
+\exercise{B2}{}{}{(a) Prove the triangle inequality for \(‖ ·‖_{1}\) and \(‖ ·‖_{∞}\). For
+\(‖ ·‖_{2}\), first prove
+\((x_{1}x_{2} + y_{1}y_{2})^{2} ≤ (x_{1}^{2} + y_{1}^{2})(x_{2}^{2} + y_{2}^{2})\).
+
+(b) Deduce that each distance satisfies \(d(u, w) ≤ d(u, v) + d(v, w)\).
+
+(c) Prove that the unit ball of any norm is \emph{convex}: if
+\(‖ u‖ ≤ 1\) and \(‖ v‖ ≤ 1\), then \(‖ λu + (1 − λ)v‖ ≤ 1\) for
+\(0 ≤ λ ≤ 1\).
+
+(d) Let \(f(x, y) =\) $(\sqrt{|x|} + \sqrt{|y|})^2$. Show that
+\(f(λv) = | λ|f(v)\), but that \(f\) fails the triangle inequality, and
+sketch \(\{v\;{:}\;f(v) ≤ 1\}\).}
+\exercise{B3}{}{}{Let \(T(x, y) =\) $(ax + by, cx + dy)$ be a linear map
+\(ℝ^{2} → ℝ^{2}\), and
+\(C = \operatorname{max}(|a| + | c|, | b| + | d|)\).
+
+(a) Prove that \(‖ Tv‖_{1} ≤ C‖v‖_{1}\) for every \(v\).
+
+(b) Deduce that \(‖ Tu − Tv‖_{1} ≤ C‖u − v‖_{1}\), and that for every
+\(ε > 0\) there is \(δ > 0\) with \(‖ Tu − Tv‖_{1} < ε\) whenever
+\(‖ u − v‖_{1} < δ\).
+
+(c) For \(T(x, y) = (x + 2y, 3x − y)\), find \(C\) and a non-zero \(v\)
+with \(‖ Tv‖_{1} = C‖v‖_{1}\).
+
+(d) Using B1, find a constant \(C^{\prime}\) with
+\(‖ Tv‖_{∞} ≤ C^{\prime}‖v‖_{∞}\) for every \(v\).}
+
+\hinthead
+
+\hint{B1}{For (b), compare squares: \(\operatorname{max}(|x|, | y|)^{2}\),
+\(x^{2} + y^{2}\) and \((|x| + | y|)^{2}\). For (c), use the
+inequalities of (b) for the vector \(u − v\).}
+\hint{B2}{For \(‖ ·‖_{2}\), expand
+\((x_{1}^{2} + y_{1}^{2})(x_{2}^{2} + y_{2}^{2}) − (x_{1}x_{2} + y_{1}y_{2})^{2}\)
+and recognise a square; then expand \(‖ u + v‖_{2}^{2}\). For (d), try
+\((1, 0)\) and \((0, 1)\).}
+\hint{B3}{For (a), use \(| s + t| ≤ | s| + | t|\) on each coordinate of $Tv$ and
+collect the terms in \(| x|\) and in \(| y|\). For (b),
+\(Tu − Tv = T(u − v)\).}

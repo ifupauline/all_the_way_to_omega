@@ -1,0 +1,77 @@
+\sectionpage{3}{Symmetry: from the square to torsors}{}
+
+\head{The journey}
+
+\figCthreeSymmetry
+
+\head{1. The symmetries of a square}
+
+\emph{\xref{sec-II-2}{Book II, sections 2} and \xref{sec-II-6}{6}.} A
+square can be rotated and reflected in eight ways, and doing one after
+the other gives another one of the eight. The group \(D_{4}\) is the
+list of the eight, with its table.
+
+\head{2. A group acts}
+
+\emph{\xref{sec-II-8}{Book II, section 8}.} Each element \(g\) moves the
+elements of the group itself: \(x ↦ gx\). So every group is a group of
+permutations (Cayley, \xref{it-II-8.2}{Book II, Theorem 8.2}). An
+abstract group has become a group of motions.
+
+\head{3. A group is a category with one object}
+
+\emph{\xref{sec-V-1}{Book V, section 1}.} The arrows are the elements,
+and composition is the product. A homomorphism is a functor
+(\xref{sec-V-2}{Book V, section 2}). A functor from this category to
+\(\mathbf{Set}\) is a set with an action, and a natural transformation
+is a map that respects the action
+(\xref{ex-V-2.11}{Book V, exercises 2.11} and \xref{ex-V-3.2}{3.2}).
+Cayley's theorem is now the Yoneda lemma for this category.
+
+\head{4. The actions form a topos}
+
+\emph{\xref{sec-VII-5}{Book VII, section 5}.} For a monoid \(M\), the
+\(M\)-sets form a topos, whose \(Ω\) is the set of left ideals
+(\xref{it-VII-5.3}{Book VII, Theorem 5.3}). A group has only two left
+ideals, and so the logic of the \(G\)-sets is classical
+(\xref{it-VII-8.15}{Book VII, Theorem 8.15}). For \(M_{2} = \{0, 1\}\)
+it is not. The symmetry of a thing can be read in the logic of its
+actions.
+
+\head{5. Actions as sheaves}
+
+\emph{\xref{sec-VIII-7}{Book VIII, section 7}.} When \(G\) has a
+topology, the \emph{continuous} \(G\)-sets form a topos too, and it is a
+topos of sheaves on a site whose objects are the orbits \(G/U\)
+(\xref{it-VIII-7.7}{Book VIII, Theorems 7.7} and
+\xref{it-VIII-7.9}{7.9}). For the group of all bijections of \(ℕ\) this
+is the Schanuel topos.
+
+\head{6. \(BG\) classifies torsors}
+
+\emph{\xref{sec-VIII-15}{Book VIII, sections 15}--\xref{sec-VIII-18}{18}.}
+Seen from outside, the topos \(BG\) of \(G\)-sets is a space with one
+point, and the automorphism group of this point is \(G\)
+(\xref{sec-VIII-16}{Book VIII, section 16}). A geometric morphism from
+\(\operatorname{Sh}(X)\) to \(BG\) is a \emph{\(G\)-torsor} on \(X\): a
+family of copies of \(G\) over \(X\), which looks trivial near each
+point, and may be twisted as a whole
+(\xref{it-VIII-18.3}{Book VIII, Theorem 18.3}). For \(G = \{1, {−}1\}\)
+and \(X\) the circle, the twisted one is the double cover of the circle.
+
+\head{What to see}
+
+We started with the motions of one object. We end with a topos whose
+``points'' have motions, and whose maps from \(X\) are the ways of
+twisting along \(X\). The group was never lost: it is the automorphism
+group of the point.
+
+\head{Try it}
+
+Let \(G\) be the group of rotations of a square. Describe \(G\) as a
+category, its action on the four corners as a functor, and the set of
+four corners as a \(G\)-torsor over a one-point space. Which choice
+identifies the corners with the elements of \(G\)?
+
+\emph{Answer.} The choice of one corner; see
+\xref{ex-VIII-18.9}{Book VIII, exercise 18.9}.

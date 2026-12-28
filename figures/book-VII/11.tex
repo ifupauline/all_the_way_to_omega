@@ -1,0 +1,41 @@
+% Section VII.11
+\tikzcdset{VIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIelevenLevels}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.05 and 1.4); \draw[blob] (5.6,0) ellipse (2.3 and 1.6);
+\node[above] at (0,1.5) {truth values $1 \to \Omega$}; \node[above] at (5.6,1.6) {all of $\Omega$};
+\node[pt] (t) at (.35,.7) {}; \node[left] at (.3,.7) {true}; \node[pt] (f) at (.35,-.7) {}; \node[left] at (.3,-.7) {false};
+\node[pt] (T) at (4.5,.7) {}; \node[above] at (4.6,.7) {$\{0,1\}$}; \node[pt] (F) at (4.5,-.7) {}; \node[below] at (4.6,-.72) {$\emptyset$};
+\node[hot] (h) at (6.4,0) {}; \node[right] at (6.45,0) {$\{0\}$};
+\draw[go,shorten <=3pt,shorten >=3pt] (t) -- (T); \draw[go,shorten <=3pt,shorten >=3pt] (f) -- (F);
+\draw[act,shorten <=2pt,shorten >=2pt] (h) -- node[above right,text=black,inner sep=1pt,font=\small] {$0$} (T);
+\node[font=\small,align=center] at (0,-2.25) {outside: two values,\\as in $\mathbf{Set}$}; \node[font=\small,align=center] at (5.6,-2.25) {inside: a third point,\\with $\{0\}\vee\neg\{0\} = \{0\}$};
+\end{tikzpicture}}{\lab{The topos $M_2$, from outside and from inside.} No truth value reaches the point $\{0\}$, because the action of $0$ moves it (blue arrow). So a test with truth values never notices that excluded middle fails there.}}
+
+\newcommand{\figVIIelevenSplit}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[ac!16] (0,2) rectangle (2.4,3.3); \fill[bl!10] (2.4,2) rectangle (4.6,3.3); \draw[gr!60,line width=.6pt] (0,2) rectangle (4.6,3.3); \draw[gr!60,line width=.6pt] (2.4,2) -- (2.4,3.3);
+\node at (1.2,2.65) {$f$ holds}; \node at (3.5,2.65) {$-f$ holds};
+\draw[blob] (2.3,0) ellipse (2.3 and .55); \node[hot] (t) at (1.2,.05) {}; \node[hot,fill=bl] (b) at (3.5,.05) {}; \node[left] at (1.15,.05) {$\top$}; \node[right] at (3.55,.05) {$\bot$};
+\draw[go,shorten >=3pt] (1.2,1.92) -- (t); \draw[act,shorten >=3pt] (3.5,1.92) -- (b); \node at (2.35,1.25) {$\chi_f$};
+\node[left] at (-.1,2.65) {$d$}; \node[left] at (-.1,0) {$\Omega$}; \node[font=\small] at (2.3,-.95) {Boolean: $\Omega \cong 1 + 1$};
+\begin{scope}[shift={(6.6,0)}]
+\fill[ac!16] (0,2) rectangle (1.7,3.3); \fill[bl!10] (3.3,2) rectangle (5,3.3); \draw[gr!60,line width=.6pt] (0,2) rectangle (5,3.3); \draw[gr!60,line width=.6pt] (1.7,2) -- (1.7,3.3) (3.3,2) -- (3.3,3.3);
+\node at (.85,2.65) {$f$ holds}; \node[font=\small] at (2.5,2.65) {neither}; \node at (4.15,2.65) {$-f$ holds};
+\draw[blob] (2.5,0) ellipse (2.5 and .55); \node[hot] (t) at (.85,.05) {}; \node[hot,fill=bl] (b) at (4.15,.05) {}; \node[pt] (m) at (2.5,.05) {}; \node[left] at (.8,.05) {$\top$}; \node[right] at (4.2,.05) {$\bot$};
+\draw[go,shorten >=3pt] (.85,1.92) -- (t); \draw[act,shorten >=3pt] (4.15,1.92) -- (b); \draw[->,gr,line width=.8pt,shorten >=3pt] (2.5,1.92) -- (m); \node at (1.68,1.25) {$\chi_f$};
+\node[font=\small] at (2.5,-.95) {not Boolean: $\Omega$ has more than $\top$ and $\bot$};
+\end{scope}
+\end{tikzpicture}}{\lab{A split of $\Omega$ splits every object.} The character $\chi_f$ pulls the parts of $\Omega$ back to parts of $d$. If $\Omega$ is only $\top$ and $\bot$, nothing is left over between $f$ and $-f$.}}
+
+\newcommand{\figVIIelevenPull}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=4em,row sep=2.6em]
+a + a' \arrow[r] \arrow[d, "{[f,\,-f]}"'] \arrow[dr, phantom, "\scalebox{1.5}{$\lrcorner$}", pos=.14] \& 1 + 1 \arrow[d, "{[\mathrm{true},\,\mathrm{false}]}", "\cong"'] \\ d \arrow[r, "\chi_f"'] \& \Omega
+\end{tikzcd}}}
+
+\newcommand{\figVIIelevenPaste}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3.6em,row sep=2.6em]
+0 \arrow[r] \arrow[d] \arrow[dr, phantom, "\scalebox{1.5}{$\lrcorner$}", pos=.14] \& 1 \arrow[r, "1_1"] \arrow[d, "\iota_1"] \arrow[dr, phantom, "\scalebox{1.5}{$\lrcorner$}", pos=.14] \& 1 \arrow[d, "\mathrm{true}"] \\ 1 \arrow[r, "\iota_2"'] \& 1 + 1 \arrow[r, "k"'] \& \Omega
+\end{tikzcd}}}
+
+\newcommand{\figVIIelevenMiddle}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3.6em,row sep=2.9em]
+\Omega \arrow[r, "\langle 1_\Omega{,}\,\neg \rangle"] \arrow[d, "!_\Omega"'] \& \Omega \times \Omega \arrow[d, "\vee"] \\ 1 \arrow[r, "\mathrm{true}"'] \& \Omega
+\end{tikzcd}\hspace{3.2em}\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3em,row sep=2.9em]
+\{0\} \arrow[r, mapsto] \arrow[d, mapsto] \& (\{0\}, \emptyset) \arrow[d, mapsto] \\ {*} \arrow[r, mapsto] \& \{0,1\} \neq \{0\}
+\end{tikzcd}}{\lab{Excluded middle is one square.} The topos is Boolean exactly when the left square commutes. Right: in $M_2$ the two ways around differ at the point $\{0\}$.}}

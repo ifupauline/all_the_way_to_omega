@@ -1,0 +1,87 @@
+\answerhead{sec-\bookid-2}{2}{The definition of groups}
+
+\answer{2.1}{}{(a) No: not associative.
+
+(b) No: division is not associative (\((8/4)/2 = 1\) but
+8\(/(4/2) = 4\)), and 1 is only a right identity.
+
+(c) Yes.
+
+(d) No: 0 is the identity, but 1 has no inverse, since \(1 + n ≥ 1\) for
+every \(n ∈ ℕ\).
+
+(e) Yes: identity 1, inverse \(1/a\).}
+\answer{2.2}{}{Closure: \(1 + a \ast b = (1 + a)(1 + b) ≠ 0\) when \(a\), \(b ≠ {−}1\),
+so \(a \ast b ≠ {−}1\). Associativity and commutativity were shown in
+the example of \xref{sec-II-1}{section 1}. Identity 0. Inverse of \(a\):
+\({−}a/(1 + a)\), which is not \({−}1\) because
+\(1 + ({−}a/(1 + a)) = 1/(1 + a) ≠ 0\). ∎}
+\answer{2.3}{}{Rows for 0, 1, 2, 3: (0 1 2 3), (1 2 3 0), (2 3 0 1), (3 0 1 2). The
+elements equal to their own inverses are 0 and 2.}
+\answer{2.4}{}{Identity \(∅\), since \(A\,Δ\,∅ = A\). Each set is its own inverse:
+\(A\,Δ\,A = ∅\). \(Δ\) is commutative by its symmetric definition, so
+the group is abelian.}
+\answer{2.5}{}{In row \(a\), the entry in column \(x\) is $ax$. If \(ax = ay\),
+multiplying on the left by \(a^{-1}\) gives
+\(a^{-1}(ax) = (a^{-1}a)x = x\) and likewise \(y\), so \(x = y\): no
+element appears twice in the row. Every \(b\) appears, in column
+\(x = a^{-1}b\), since \(a(a^{-1}b) = b\). A row has as many cells as
+there are elements, so each element appears exactly once. Columns: the
+same argument with \(xa = ya\) and \(x = ba^{-1}\).}
+\answer{2.6}{}{\(ab = a\) would give \(b = e\) (multiply on the left by \(a^{-1}\)),
+and \(ab = b\) would give \(a = e\). So \(ab = e\), and likewise
+\(ba = e\). Next, \(a^{2} = a\) would give \(a = e\), and
+\(a^{2} = e = ab\) would give \(a = b\). So \(a^{2} = b\), and similarly
+\(b^{2} = a\).
+
+The table: \(e·x = x·e = x\); \(aa = b\), \(ab = e\); \(ba = e\),
+\(bb = a\). It is the table of \(ℤ_{3}\), with \(e\), \(a\), \(b\)
+written as 0, 1, 2.}
+\answer{2.7}{}{Closure: \(ac ≠ 0\) when \(a\), \(c ≠ 0\). The pair
+\((a, b) \ast (c, d) = (ac, bc + d)\) encodes the map
+\(x ↦ c(ax + b) + d\), the composite of \(x ↦ ax + b\) followed by
+\(x ↦ cx + d\). Composition is associative, so \(∗\) is.
+
+Identity \((1, 0)\):
+\((a, b) \ast (1, 0) = (a, b) = (1, 0) \ast (a, b)\). The inverse of
+\((a, b)\) is \((1/a, {−}b/a)\): both products equal \((1, 0)\). Not
+abelian: \((2, 0) \ast (1, 1) = (2, 1)\) but
+\((1, 1) \ast (2, 0) = (2, 2)\).}
+\answer{2.8}{}{\(sr = r^{3}s\) gives
+\(sr^{2} = (sr)r = r^{3}(sr) = r^{3}r^{3}s = r^{6}s = r^{2}s\). So
+\(sr^{2} = r^{2}s\). Then \(r^{2}\) commutes with \(s\) and with every
+rotation, hence with every product \(r^{k}s\):
+\(r^{2}(r^{k}s) = r^{k}(r^{2}s) = r^{k}(sr^{2}) = (r^{k}s)r^{2}\). So
+yes.}
+\answer{2.9}{}{\(2^{3} = 8\) elements. The identity is 000, and \(101 + 101 = 000\), so
+101 is its own inverse (as is every word).}
+\answer{2.10}{}{\(\operatorname{det}(AB) = \operatorname{det}A · \operatorname{det}B = 1\),
+so the set is closed;
+\(\operatorname{det}(A^{-1}) = 1/\operatorname{det}A = 1\), so it
+contains inverses; the identity matrix has determinant 1; matrix
+multiplication is associative.
+
+For $A = \left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ and
+$B = \left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$:
+$AB = \left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$ but
+$BA = \left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$.}
+\answer{2.11}{}{The product of two non-zero residues modulo 5 is non-zero (5 is prime),
+so the set is closed; multiplication modulo 5 is associative; 1 is the
+identity; inverses: \(1 ↔ 1\), \(2 ↔ 3\), \(4 ↔ 4\). Rows for 1, 2, 3,
+4: (1 2 3 4), (2 4 1 3), (3 1 4 2), (4 3 2 1).}
+\answer{2.12}{}{Closure fails: \(2 · 3 = 6 ≡ 0\), which is not in the set. So
+multiplication modulo 6 is not even an operation on this set.}
+\answer{2.13}{}{Rotations: \(r^{a}r^{b} = r^{a+b}\), and exponents can be reduced modulo
+4 because \(r^{4} = e\); \(r^{0} = e\) is the identity and \(r^{k}\) has
+inverse \(r^{4-k}\). Reflections: \(s · (rs) = r^{3}\) is a rotation, so
+the set is not closed (and it does not contain \(e\)).}
+\answer{2.14}{}{Union is an operation, it is associative, and \(∅\) is the identity. But
+no non-empty set has an inverse: \(A ∪ B = ∅\) forces \(A = ∅\). So (G1)
+and (G2) hold, (G3) fails, and this is not a group.}
+\answer{2.15}{You want \(ab = e\), but you only know products of the form
+(something)$\,\cdot\,a$ and (something)$\,\cdot\,b$. Write the \(e\) in
+front of $ab$ as \(cb\), with \(c\) a left inverse of \(b\); then \(a\)
+and \(b\) sit between factors you can simplify.}{Let \(ba = e\), and choose \(c\) with \(cb = e\). Then
+\(ab = e(ab) = (cb)(ab) = c(ba)b = c(eb) = cb = e\). So \(b\) is a
+two-sided inverse of \(a\). Then \(ae = a(ba) = (ab)a = ea = a\), so
+\(e\) is a two-sided identity. ∎}

@@ -1,0 +1,128 @@
+\answerhead{sec-\bookid-23}{23}{Theories, models in toposes and geometric logic}
+
+\answer{23.1}{}{\(⊤ ⊢_{x} E(x, x)\); \(E(x, y) ⊢ E(y, x)\) in context \((x, y)\);
+\(E(x, y) ∧ E(y, z) ⊢ E(x, z)\) and \(⊤ ⊢ E(x, y) ∨ E(y, z) ∨ E(x, z)\)
+in context \((x, y, z)\). The last axiom says that among any three
+elements two are equivalent.}
+\answer{23.2}{}{The axiom says that the equaliser of the two projections
+\(M(X) × M(X) → M(X)\) is everything, so the projections are equal. Then
+any two arrows into \(M(X)\) are equal, that is, \(M(X) → 1\) is monic.
+Conversely, if \(M(X) → 1\) is monic, the projections are equal. The
+second axiom says that the image of \(M(X) → 1\) is 1, so \(M(X) → 1\)
+is also epic. Then \(M(X) ≅ 1\). ∎}
+\answer{23.3}{}{The theory of groups consists of equations, so it is geometric, and
+\xref{it-VIII-23.4}{Theorem 23.4} applies. \(γ^{*}(G)\) is the constant
+sheaf: its sections over \(U\) are the locally constant functions
+\(U → G\) (\xref{ex-VII-28.13}{Book VII, exercise 28.13}). The
+operations are pointwise. ∎}
+\answer{23.4}{}{\(f^{*}(¬A) ∧ f^{*}(A) = f^{*}(¬A ∧ A) = f^{*}(0) = 0\). So
+\(f^{*}(¬A) ≤ ¬f^{*}(A)\), the largest subobject disjoint from
+\(f^{*}(A)\). If \(f\) is open, equality is step 4 of the walkthrough. ∎}
+\answer{23.5}{}{The language has one relation symbol, and the condition on \(R\) in
+\xref{it-VIII-23.2}{Definition 23.2} says: \(x ≤ y\) implies
+\(H(x) ≤ H(y)\). Let \(M\) be \(\{0, 1\}\) with only \(x ≤ x\), and
+\(N\) the set \(\{0, 1\}\) with \(0 ≤ 1\). The identity function
+\(M → N\) is a bijective homomorphism. Its inverse does not preserve
+\(0 ≤ 1\). ∎}
+\answer{23.6}{}{Let \([g]\) be a germ. If \(g(0) ≠ 0\), then \(g\) has no zero near 0,
+by continuity, and \([g]\) is invertible. If \(g(0) = 0\), then
+\(1 − g(0) ≠ 0\) and \([1 − g]\) is invertible. Also {[}0{]} \(≠\)
+{[}1{]}. So the ring is local. The germ of \(t ↦ t\) is not zero, since
+\(t ↦ t\) vanishes on no neighbourhood of 0, and it is not invertible,
+since its value at 0 is 0. So the ring is not a field. ∎}
+\answer{23.7}{}{(a) \(M(x)\) is a product with a factor 0, so it is 0 (the projection to
+0 forces it). Then \(\operatorname{Sub}(M(x))\) has one element, and
+every sequent in this context holds.
+
+(b) Interpret the only sort \(Y\) by \(∅\). In context \(y\) both sides
+are the unique subset of \(∅\). In the empty context \(⊤\) is 1 and
+\(⊥\) is 0, and \(1 ≤ 0\) fails in \(\mathbf{Set}\). ∎}
+\answer{23.8}{}{By the Example \(C\) satisfies F2. By \xref{it-VIII-23.5}{Theorem 23.5},
+\((f^{*}C)(φ) = f^{*}(C(φ))\) for both sides of F2, and \(f^{*}\)
+preserves order. So F2 holds in \(f^{*}(C)\). ∎}
+\answer{23.9}{The existence rule read upwards produces a free \(y\). It can only be
+replaced by a term, and in the empty context there is no term of sort
+\(Y\).}{Start with the identity \(∃y\,(y = y) ⊢_{z} ∃y\,(y = y)\). The existence
+rule gives \(y = y ⊢ ∃y\,(y = y)\) in context \((z, y)\). Substitute
+\(z\) for \(y\): \(z = z ⊢_{z} ∃y\,(y = y)\). By the equality rule
+\(⊤ ⊢_{z} z = z\), and cut gives \(⊤ ⊢_{z} ∃y\,(y = y)\).
+
+For the empty context, interpret \(Y\) by \(∅\) in \(\mathbf{Set}\), a
+Boolean topos. (\xref{it-VIII-23.1}{Definition 23.1} allows this. Book
+VI does not.) Then \(∃y\,(y = y)\) is interpreted by the image of
+\(∅ → 1\), which is 0. So the sequent fails, and by
+\xref{it-VIII-23.7}{Proposition 23.7} it is not derivable in either
+calculus. ∎}
+\answer{23.10}{``Field'', in the form F1, is geometric, so it is a property of stalks.}{Both sequents are geometric. If they hold in \(R\), they hold in each
+stalk (\xref{it-VIII-23.4}{Theorem 23.4}), and a commutative ring in
+\(\mathbf{Set}\) satisfying both is a field. Conversely let every stalk
+be a field. The points \(\hat{x}\), \(x ∈ X\), form a sufficient class
+for \(\operatorname{Sh}(X)\), and a geometric sequent that holds at
+every point of a sufficient class holds
+(\xref{it-VII-29.5}{Book VII, Corollary 29.5}
+(\xref{sec-VII-29}{section 29})). So both sequents hold in \(R\). ∎}
+\answer{23.11}{In \(\mathbf{Set}\), \(D\) is ``different'', and a map that preserves
+``different'' is injective.}{\emph{Models.} The axioms say that \(Δ ∧ D = 0\) and \(Δ ∨ D = 1\) in
+\(\operatorname{Sub}(X × X)\), where \(Δ\) is the diagonal. So \(D\) is
+a complement of \(Δ\). Complements are unique in a distributive lattice,
+so \(D\) is determined by \(X\).
+
+\emph{Homomorphisms.} Let \(H\;{:}\;X → X^{\prime}\) be an arrow between
+models, and let \(K = (H × H)^{-1}(Δ^{\prime})\) be its kernel pair,
+which contains \(Δ\). \(H\) is a homomorphism iff
+\(D ≤ (H × H)^{-1}(D^{\prime})\). As \((H × H)^{-1}\) preserves
+complements, this is the complement of \(K\). So \(H\) is a homomorphism
+iff \(D ∧ K = 0\), iff \(K ≤ Δ\), iff \(K = Δ\), iff \(H\) is monic. ∎}
+\answer{23.12}{To prove an equation between left adjoints, test against an arbitrary
+\(C\) and move everything to the other side.}{For \(C ∈ \operatorname{Sub}(E)\): \(∃_{α}(α^{-1}(A) ∧ B) ≤ C\) iff
+\(α^{-1}(A) ∧ B ≤ α^{-1}(C)\) iff
+\(B ≤ (α^{-1}(A) ⇒ α^{-1}(C)) = α^{-1}(A ⇒ C)\) iff
+\(∃_{α}(B) ≤ (A ⇒ C)\) iff \(A ∧ ∃_{α}(B) ≤ C\). So the two subobjects
+are contained in the same \(C\), and they are equal.
+
+For the rule, let \(α\) be the projection \(π\) that forgets \(y\). As
+\(y\) is not in \(x\), the formula \(φ\) is interpreted in the larger
+context by \(π^{-1}(M(φ))\). So
+\(M(φ ∧ ∃y\,ψ) = M(φ) ∧ ∃_{π}(M(ψ)) = ∃_{π}(π^{-1}(M(φ)) ∧ M(ψ)) = M(∃y\,(φ ∧ ψ))\).
+∎}
+\answer{23.13}{Both \(∃\) and \(∨\) are left adjoints. To derive a sequent out of them,
+take the left side apart first.}{\emph{First sequent.} From \(∃y\,φ ⊢_{x} ∃y\,φ\) and the existence rule,
+\(φ ⊢ ∃y\,φ\) in context \((x, y)\). With the disjunction axioms and
+cut, \(φ ⊢ (∃y\,φ) ∨ (∃y\,ψ)\), and in the same way
+\(ψ ⊢ (∃y\,φ) ∨ (∃y\,ψ)\). So \(φ ∨ ψ ⊢ (∃y\,φ) ∨ (∃y\,ψ)\) in context
+\((x, y)\). The existence rule gives the claim.
+
+\emph{Converse.} \(φ ⊢ φ ∨ ψ ⊢ ∃y\,(φ ∨ ψ)\) in context \((x, y)\), so
+\(∃y\,φ ⊢_{x} ∃y\,(φ ∨ ψ)\). The same holds for \(ψ\), and the
+disjunction rule gives the claim. ∎}
+\answer{23.14}{``For some \(n\)'' has no bound. Compactness turns arbitrarily large
+finite orders into an infinite one.}{The axiom is \(⊤ ⊢_{x} ⋁(nx = 0)\), with the disjunction over all
+\(n ≥ 1\). It is geometric because all disjuncts are in context \(x\).
+
+Suppose a first-order theory \(T\) had exactly the torsion groups as
+models. Add a constant \(c\) and the sentences \(¬(nc = 0)\), \(n ≥ 1\).
+A finite part of the new theory mentions only \(n < N\) for some
+\(N ≥ 1\). It has the model \(ℤ/N\) with \(c = 1\), since \(n·1 ≠ 0\) in
+\(ℤ/N\) for \(1 ≤ n < N\). By the compactness theorem
+(\xref{sec-VI-8}{Book VI, section 8}) the whole theory has a model. This
+is a model of \(T\) with an element \(c\) of infinite order, a
+contradiction. ∎}
+\answer{23.15}{The only connective that is not geometric is \(¬\). A complement can be
+described by two geometric sequents: ``disjoint'' and ``together
+everything''.}{Take as \(T^{\prime}\) the following sequents, in the context of the
+free variables involved. For atomic \(φ\): \(P_{φ} ⊢ φ\) and
+\(φ ⊢ P_{φ}\). For a conjunction \(χ = φ ∧ ψ\):
+\(P_{χ} ⊢ P_{φ} ∧ P_{ψ}\) and \(P_{φ} ∧ P_{ψ} ⊢ P_{χ}\). For \(χ = ¬φ\):
+\(P_{φ} ∧ P_{χ} ⊢ ⊥\) and \(⊤ ⊢ P_{φ} ∨ P_{χ}\). For \(χ = ∃y\,φ\):
+\(P_{χ} ⊢ ∃y\,P_{φ}\) and \(∃y\,P_{φ} ⊢ P_{χ}\). For each \(σ ∈ T\):
+\(⊤ ⊢ P_{σ}\). All are geometric.
+
+Let \(N\) be a model of \(T^{\prime}\) in \(\mathbf{Set}\). By induction
+on \(φ\), \(N(P_{φ}) = N(φ)\). This is clear for atomic \(φ\) and for
+\(∧\) and \(∃\). For \(χ = ¬φ\), the two sequents say that \(N(P_{χ})\)
+is the complement of \(N(P_{φ}) = N(φ)\), which is \(N(¬φ)\). So
+\(N(σ) = 1\) for \(σ ∈ T\), and \(N\) is a model of \(T\).
+
+Conversely a model \(M\) of \(T\) becomes a model of \(T^{\prime}\) with
+\(M(P_{φ}) = M(φ)\). The two constructions are inverse, since the
+\(P_{φ}\) are forced. ∎}

@@ -1,0 +1,165 @@
+\answerhead{sec-\bookid-4}{4}{Soundness and completeness}
+
+\answer{4.1}{}{(a) Consistent: the valuation that is 0 everywhere makes every
+implication true (\xref{it-VI-4.4}{Corollary 4.4}).
+
+(b) Inconsistent: each of the four rows of \((v(p_{0}), v(p_{1}))\)
+falsifies one clause, namely \((0, 0)\) the first, \((1, 0)\) the
+second, \((0, 1)\) the third and \((1, 1)\) the fourth. So the set is
+not satisfiable, hence \(Γ ⊨ ⊥\) and, by \xref{it-VI-4.9}{Theorem 4.9},
+\(Γ ⊢ ⊥\).
+
+(c) Consistent: the valuation that is 1 on every proposition symbol
+makes it true.
+
+(d) Inconsistent: \({→}\mathrm{E}\) on \(p_{0}\) and \(p_{0} → p_{1}\)
+gives \(p_{1}\), and \({→}\mathrm{E}\) on \(p_{1}\) and \(¬p_{1}\) gives
+\(⊥\).}
+\answer{4.2}{}{By \xref{it-VI-4.1}{Theorem 4.1} it suffices to find valuations.
+\(⊬ p_{0}\) and \(⊬ ¬¬p_{0}\): take \(v(p_{0}) = 0\). \(⊬ ¬p_{0}\): take
+\(v(p_{0}) = 1\). \(⊬ (p_{0} → p_{1}) → (p_{1} → p_{0})\): take
+\(v(p_{0}) = 0\), \(v(p_{1}) = 1\). \(p_{0} → p_{1} ⊬ p_{1}\): take
+\(v\) constantly 0, which makes \(p_{0} → p_{1}\) true and \(p_{1}\)
+false.}
+\answer{4.3}{}{If \(Γ ⊢ φ\), then \(Γ ∪ \{¬φ\}\) derives both \(φ\) and \(¬φ\), so
+\(⊥\) by \({→}\mathrm{E}\). Conversely, if \(Γ ∪ \{¬φ\} ⊢ ⊥\), then
+\(Γ ⊢ φ\) by RAA (\xref{it-VI-4.3}{Lemma 4.3} (b)). ∎}
+\answer{4.4}{}{Let \(κ = φ_{1} ∧ \cdots ∧ φ_{n}\). By \({∧}\mathrm{I}\),
+\(\{φ_{1}, \ldots, φ_{n}\} ⊢ κ\), and by \({∧}\mathrm{E}\),
+\(κ ⊢ φ_{i}\) for each \(i\). With the cut rule,
+\(\{φ_{1}, \ldots, φ_{n}\} ⊢ ⊥\) iff \(κ ⊢ ⊥\), which by
+\xref{it-VI-3.4}{Lemma 3.4} (c) holds iff \(⊢ κ → ⊥\), that is \(⊢ ¬κ\).
+∎}
+\answer{4.5}{}{\(v\) makes \(Γ(v)\) true, so \(Γ(v)\) is consistent by
+\xref{it-VI-4.4}{Corollary 4.4}. Let \(Γ(v) ⊆ Δ\) with \(Δ\) consistent,
+and let \(ψ ∈ Δ\). If \(v(ψ) = 0\), then \(v(¬ψ) = 1\), so
+\(¬ψ ∈ Γ(v) ⊆ Δ\), and \(Δ\) contains \(ψ\) and \(¬ψ\), so it is
+inconsistent. Hence \(v(ψ) = 1\), \(ψ ∈ Γ(v)\), and \(Δ = Γ(v)\). ∎}
+\answer{4.6}{}{If \(Γ\) is maximally consistent, use \xref{it-VI-4.7}{Lemma 4.7} (b).
+Conversely, let \(Γ\) be consistent with \(φ ∈ Γ\) or \(¬φ ∈ Γ\) for
+every \(φ\), and let \(Γ ⊆ Δ\) with \(Δ\) consistent. If \(ψ ∈ Δ ∖ Γ\),
+then \(¬ψ ∈ Γ ⊆ Δ\), so \(Δ\) is inconsistent, a contradiction. So
+\(Δ = Γ\). ∎}
+\answer{4.7}{}{The instance \(p_{0} → p_{1}\), \(¬p_{0} ⊢ ¬p_{1}\) is not a semantic
+consequence: \(v(p_{0}) = 0\), \(v(p_{1}) = 1\) makes the premises true
+and \(¬p_{1}\) false. So soundness fails. The set \(\{¬p_{0}, p_{1}\}\)
+is satisfiable by the same valuation, but in the new system it derives
+\(⊥\): from \(p_{1}\), \({→}\mathrm{I}\) gives \(p_{0} → p_{1}\); the
+new rule with \(¬p_{0}\) gives \(¬p_{1}\); and \({→}\mathrm{E}\) with
+\(p_{1}\) gives \(⊥\).}
+\answer{4.8}{}{The valuation that is 0 everywhere makes \(Γ\) true (\(p_{1}\) and
+\(p_{0} ∧ ¬p_{2}\) are both 0, and \(p_{2} → p_{0}\) is 1) and makes
+\(p_{1} → p_{2}\) true, so \(Γ ⊬ ¬(p_{1} → p_{2})\) by soundness. The
+valuation with \(v(p_{0}) = v(p_{1}) = 1\) and \(v(p_{2}) = 0\) makes
+\(Γ\) true (\(p_{0} ∧ ¬p_{2}\) is 1, as is \(p_{1}\), and
+\(p_{2} → p_{0}\) is 1) and makes \(p_{1} → p_{2}\) false, so
+\(Γ ⊬ p_{1} → p_{2}\).}
+\answer{4.9}{}{By \xref{it-VI-4.9}{Theorem 4.9}, \(⊢ φ\) iff \(⊨ φ\).
+
+(a) Derivable: \(v(p_{0} ∨ ¬p_{0}) = 1\), so
+\(v(¬¬(p_{0} ∨ ¬p_{0})) = 1\).
+
+(b) Derivable: if \(v(p_{0} → p_{1}) = 0\), then \(v(p_{0}) = 1\), so
+\(v(p_{1} → p_{0}) = 1\).
+
+(c) Not derivable: \(v(p_{0}) = 0\), \(v(p_{1}) = 1\).}
+\answer{4.10}{The completeness proof already turns a maximally consistent set into a
+valuation; check that this undoes \(v ↦ Γ(v)\).}{Injective: if \(v ≠ w\), they differ on some proposition symbol \(p\)
+(\xref{it-VI-2.2}{Theorem 2.2}), say \(v(p) = 1\) and \(w(p) = 0\); then
+\(p ∈ Γ(v)\) and \(p ∉ Γ(w)\). Surjective: let \(Γ\) be maximally
+consistent. In the walkthrough, \(Γ^{+} = Γ\), since \(Γ ⊆ Γ^{+}\) and
+\(Γ^{+}\) is consistent; so the valuation \(v\) of step 3 satisfies
+\(v(ψ) = 1\) iff \(ψ ∈ Γ\), by step 4. That is, \(Γ = Γ(v)\). ∎}
+\answer{4.11}{Both statements say ``an infinite semantic fact already holds for a
+finite part'', which is exactly the shape of compactness once the
+statement is put as non-satisfiability.}{(a) If \(Γ ⊨ φ\), then \(Γ ∪ \{¬φ\}\) is not satisfiable
+(\xref{it-VI-2.5}{Proposition 2.5} (b)). By
+\xref{it-VI-4.10}{Corollary 4.10} some finite subset is not satisfiable;
+it has the form \(Δ\) or \(Δ ∪ \{¬φ\}\) with \(Δ ⊆ Γ\) finite, and in
+both cases \(Δ ∪ \{¬φ\}\) is not satisfiable, so \(Δ ⊨ φ\).
+
+(b) No valuation makes all \(¬φ_{n}\) true, so by
+\xref{it-VI-4.10}{Corollary 4.10} some finite subset
+\(\{¬φ_{n}\;{:}\;n ∈ S\}\) is not satisfiable. Let \(m\) be the largest
+element of \(S\). Every valuation makes some \(φ_{n}\) with \(n ∈ S\)
+true, hence makes \(φ_{1} ∨ \cdots ∨ φ_{m}\) true. ∎}
+\answer{4.12}{Complete means ``decides every formula''; semantically, the models of
+\(Γ\) cannot disagree on any formula, and valuations are fixed by their
+values on atoms.}{Suppose \(Γ\) is consistent and complete. By \xref{it-VI-4.8}{Lemma 4.8}
+some valuation makes \(Γ\) true. If \(v\) and \(w\) both do, then for
+each proposition symbol \(p\), \(Γ ⊢ p\) or \(Γ ⊢ ¬p\); by soundness
+\(v\) and \(w\) both give \(p\) the value 1 in the first case and 0 in
+the second. So \(v = w\) by \xref{it-VI-2.2}{Theorem 2.2}.
+
+Conversely, suppose exactly one valuation \(v\) makes \(Γ\) true. Then
+\(Γ\) is satisfiable, hence consistent. For any \(φ\), if \(v(φ) = 1\),
+then every valuation making \(Γ\) true makes \(φ\) true, so \(Γ ⊨ φ\)
+and \(Γ ⊢ φ\) by completeness; if \(v(φ) = 0\), then likewise
+\(Γ ⊢ ¬φ\). ∎}
+\answer{4.13}{Compactness turns ``every finite part is fine'' into ``the whole is
+fine'' for anything that can be written as a set of propositional
+formulas; the work is in the encoding.}{The index \(3n + c\) is different for different pairs \((n, c)\), so the
+symbols \(q(n, c)\) are distinct. Let \(Γ\) consist of:
+\(q(n, 0) ∨ q(n, 1) ∨ q(n, 2)\) for each \(n\);
+\(¬(q(n, c) ∧ q(n, c^{\prime}))\) for each \(n\) and \(c ≠ c^{\prime}\);
+and \(¬(q(m, c) ∧ q(n, c))\) for each edge \(\{m, n\}\) and each \(c\).
+
+A valuation making \(Γ\) true gives each \(n\) exactly one colour \(c\)
+with \(v(q(n, c)) = 1\), and adjacent vertices different colours.
+
+Let \(Δ ⊆ Γ\) be finite, and let \(F\) be the finite set of vertices
+mentioned in \(Δ\). Colour \(F\) as the hypothesis allows, with colour
+\(κ(n)\) for \(n ∈ F\), and put \(v(q(n, c)) = 1\) iff \(n ∈ F\) and
+\(κ(n) = c\). Each formula of \(Δ\) only mentions vertices of \(F\) and
+is then true: each \(n ∈ F\) has exactly one colour, and two vertices of
+\(F\) joined by an edge have different colours.
+
+By \xref{it-VI-4.10}{Corollary 4.10}, some valuation \(v\) makes all of
+\(Γ\) true, and colouring \(n\) by the unique \(c\) with
+\(v(q(n, c)) = 1\) colours \(ℕ\) properly. ∎}
+\answer{4.14}{Zorn's lemma needs upper bounds for chains, and the natural candidate,
+the union, works because consistency is a finite condition. This version
+needs no list of formulas, so it works for languages with uncountably
+many proposition symbols.}{Let \(P\) be the set of consistent sets \(Δ\) with \(Γ ⊆ Δ\), ordered by
+\(⊆\). \(P\) is not empty \((Γ ∈ P)\). Let \(C\) be a chain in \(P\). If
+\(C\) is empty, \(Γ\) is an upper bound. Otherwise let \(U\) be the
+union of \(C\). If \(U ⊢ ⊥\), a derivation uses finitely many
+hypotheses, each in some member of \(C\); as \(C\) is a chain, one
+member contains them all, and it would be inconsistent. So \(U ∈ P\) is
+an upper bound of \(C\).
+
+By Zorn's lemma \(P\) has a maximal element \(Γ^{+}\). If \(Γ^{+} ⊆ Δ\)
+with \(Δ\) consistent, then \(Δ ∈ P\), so \(Δ = Γ^{+}\) by maximality:
+\(Γ^{+}\) is maximally consistent. ∎}
+\answer{4.15}{The axioms of a total order extending \(≤\) are propositional once each
+pair has its own symbol; compactness reduces the problem to finite sets,
+where an inductive argument works.}{\emph{Finite case}, by induction on \(| X|\). The empty set is trivial.
+If \(X\) is finite and not empty, it has a minimal element \(m\) (start
+anywhere and step down while possible; this stops since \(X\) is finite
+and \(<\) is a strict order). By induction, \(≤\) restricted to
+\(X ∖ \{m\}\) extends to a total order \(≤^{\prime\prime}\).
+
+Define \(a ≤^{\prime} b\) iff \(a = m\), or \(a\), \(b ≠ m\) and
+\(a ≤^{\prime\prime} b\). This is a total order with \(m\) least. It
+extends \(≤\): if \(a ≤ b\) and \(b = m\), then \(a = m\) by minimality;
+if \(a = m\) it holds; otherwise \(a ≤^{\prime\prime} b\).
+
+\emph{General case.} If \(X\) is finite we are done, so let
+\(X = \{x_{0}, x_{1}, \ldots\}\) with the \(x_{i}\) distinct. Let
+\(r(i, j)\) be the proposition symbol \(p\) whose index is
+\(2^{i}(2j + 1) − 1\); distinct pairs give distinct indices.
+
+Let \(Γ\) consist of: \(r(i, i)\); \(¬(r(i, j) ∧ r(j, i))\) for
+\(i ≠ j\); \(r(i, j) ∧ r(j, k) → r(i, k)\); \(r(i, j) ∨ r(j, i)\); and
+\(r(i, j)\) whenever \(x_{i} ≤ x_{j}\).
+
+For a finite \(Δ ⊆ Γ\), let \(F\) be the finite set of \(x_{i}\) whose
+index occurs in \(Δ\), extend \(≤\) on \(F\) to a total order \(≤_{F}\)
+by the finite case, and put \(v(r(i, j)) = 1\) iff \(x_{i}\),
+\(x_{j} ∈ F\) and \(x_{i} ≤_{F} x_{j}\). Every formula of \(Δ\) only
+mentions elements of \(F\), and is true because \(≤_{F}\) is a total
+order extending \(≤\).
+
+By compactness some \(v\) makes \(Γ\) true; then
+\(x_{i} ≤^{\prime} x_{j}\) iff \(v(r(i, j)) = 1\) is reflexive,
+antisymmetric, transitive and total, and extends \(≤\). ∎}

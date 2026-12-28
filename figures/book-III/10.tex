@@ -1,0 +1,27 @@
+% Section III.10
+\newcommand{\figIIItenLines}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \c in {-2,-1,1,2} \draw[bl!55,line width=.7pt] (\c-1.2,-1.2) -- (\c+1.2,1.2); \draw[bl!70!black,line width=1.3pt] (1-1.2,-1.2) -- (2.2,1.2);
+\draw[ac,line width=1.3pt] (-1.2,-1.2) -- (1.2,1.2); \node[above] at (1.2,1.2) {$U$}; \node[above] at (2.35,1.2) {$v+U$};
+\draw[act] (0,0) -- (1.35,.35); \draw[act] (0,0) -- (.45,-.55); \node[pt] at (0,0) {}; \node[left] at (-.05,.05) {$0$}; \node[right] at (1.4,.3) {$v$}; \node[right] at (.5,-.6) {$v'$};
+\draw[->,line width=.9pt] (3.9,0) -- node[above] {$\pi$} (5.3,0); \draw[gr!70,line width=.6pt] (5.9,0) -- (10.9,0);
+\foreach \k in {-2,-1,2} \node[pt] at (8.2+\k,0) {}; \node[hot] at (8.2,0) {}; \node[circle,fill=bl,inner sep=1.7pt] at (9.2,0) {};
+\node[font=\small,below=2pt] at (8.1,-.03) {$0+U$}; \node[font=\small,below=2pt] at (9.35,-.03) {$v+U$}; \node at (8.4,.6) {$V/U$}; \node at (-3,.9) {$V$};
+\end{tikzpicture}}{\lab{A line becomes a point.} The translates of $U$ are the lines parallel to $U$. Each of them is one element of $V/U$. Here $v$ and $v'$ give the same element.}}
+
+\newcommand{\figIIItenAdd}{\drawing{\begin{tikzpicture}[x=1.1cm,y=.85cm]
+\draw[ac,line width=1.1pt] (-4,0) -- (3,0) node[right,text=black] {$U$}; \foreach \y/\l in {1/{v+U},1.6/{w+U},2.6/{(v+w)+U}} \draw[bl!50,line width=.7pt] (-4,\y) -- (3,\y) node[right,text=black] {$\l$};
+\draw[gr,dashed,line width=.6pt] (1.3,1) -- (1.8,2.6) -- (.5,1.6); \draw[gr,dashed,line width=.6pt] (-2.3,1) -- (-3.2,2.6) -- (-.9,1.6);
+\draw[act] (0,0) -- (1.3,1); \draw[act] (0,0) -- (.5,1.6); \draw[go] (0,0) -- (1.8,2.6); \draw[act] (0,0) -- (-2.3,1); \draw[act] (0,0) -- (-.9,1.6); \draw[go] (0,0) -- (-3.2,2.6);
+\node[pt] at (0,0) {}; \node[below] at (0,0) {$0$};
+\node[below right=-2pt and 0pt] at (1.3,1) {$v$}; \node[above left=-1pt and -1pt] at (.5,1.6) {$w$}; \node[above] at (1.8,2.6) {$v+w$}; \node[below left=-2pt and 0pt] at (-2.3,1) {$v'$}; \node[above right=-1pt and -1pt] at (-.9,1.6) {$w'$}; \node[above] at (-3.2,2.6) {$v'+w'$};
+\end{tikzpicture}}{\lab{Other vectors, same line.} Replace $v$ by $v'$ and $w$ by $w'$, on the same lines. The sum moves too, but it stays on its line.}}
+
+\newcommand{\figIIItenFactor}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4.5em,row sep=2.8em]
+V \arrow[r, "T"] \arrow[d, "\pi"'] \& W \\
+V/(\operatorname{null} T) \arrow[r, "\cong", "\tilde T"'] \& \operatorname{range} T \arrow[u, "\text{inclusion}"']
+\end{tikzcd}}{\lab{Three simple maps in a row.} Every linear map is a quotient map, then an isomorphism, then an inclusion.}}
+
+\newcommand{\figIIItenTriangle}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4em,row sep=2.8em]
+V \arrow[r, "T"] \arrow[d, "\pi"'] \& W \\
+V/U \arrow[ur, dashed, "S"'] \&
+\end{tikzcd}}{\lab{Maps that kill $U$ pass to $V/U$.} If $T$ is $0$ on $U$, then exactly one dashed map $S$ gives $S\circ\pi = T$.}}

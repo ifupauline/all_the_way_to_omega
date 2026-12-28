@@ -1,0 +1,253 @@
+\answerhead{special-\bookid-mixed}{}{Mixed problems}
+
+\answer{M1}{}{(a) 36. The orders of elements of \(ℤ_{12}\) are the divisors of 12, and
+those of \(ℤ_{18}\) the divisors of 18. The order of \((a, b)\) is
+$\operatorname{lcm}(\operatorname{ord} a, \operatorname{ord} b)$, which
+divides \(\operatorname{lcm}(12, 18) = 36\), and \((1, 1)\) has order
+exactly 36.
+
+(b) No: the group has \(12 · 18 = 216\) elements, but no element of
+order 216.
+
+(c) 3. \((a, b)\) has order 2 exactly when \(2a = 0\), \(2b = 0\) and
+\((a, b) ≠ (0, 0)\). In \(ℤ_{12}\), \(2a = 0\) means \(a ∈ \{0, 6\}\);
+in \(ℤ_{18}\), \(2b = 0\) means \(b ∈ \{0, 9\}\). This gives four pairs,
+minus \((0, 0)\): \((6, 0)\), \((0, 9)\) and \((6, 9)\).}
+\answer{M2}{The only information is \(x^{2} = x\), so apply it to new elements built
+from \(x\) and \(y\), and the simplest are \(x + x\) and \(x + y\).}{Applying \(x^{2} = x\) to \(x + x\):
+\(x + x = (x + x)^{2} = x^{2} + x^{2} + x^{2} + x^{2} = x + x + x + x\).
+Subtracting \(x + x\) gives \(x + x = 0\), so \({−}x = x\). Next,
+\(x + y = (x + y)^{2} = x^{2} + xy + yx + y^{2} = x + xy + yx + y\), so
+\(xy + yx = 0\), and \(xy = {−}yx = yx\). ∎
+
+Example: \(ℤ_{2} × ℤ_{2}\), since \(0^{2} = 0\) and \(1^{2} = 1\) in
+each coordinate. (Another: the subsets of a set, with symmetric
+difference as addition and intersection as multiplication.)}
+\answer{M3}{}{\(σ =\) $(1\;2\;3)(4\;5\;6)$. For example, \(3 ↦ 4\) under
+$(3\;4\;5\;6)$, and \(4 ↦ 1\) under $(1\;2\;3\;4)$, so \(σ(3) = 1\); and
+1 is fixed by $(3\;4\;5\;6)$ and sent to 2 by $(1\;2\;3\;4)$, so
+\(σ(1) = 2\). Similarly \(τ =\) $(1\;2\;4)(3\;5\;6)$.
+
+The order of \(σ\) is \(\operatorname{lcm}(3, 3) = 3\). Each 3-cycle is
+a product of two transpositions, so \(σ\) is a product of four
+transpositions: \(σ\) is even. (Also, each of the two 4-cycles is odd,
+and odd \(·\) odd is even.)
+
+Since \(100 = 3 · 33 + 1\), \(σ^{100} = σ =\) $(1\;2\;3)(4\;5\;6)$. And
+\(σ ≠ τ\): \(σ(3) = 1\) but \(τ(3) = 5\). So the two 4-cycles do not
+commute.}
+\answer{M4}{}{Every ideal is an additive subgroup, and the subgroups of the cyclic
+group \(ℤ_{12}\) are \(⟨d⟩\) for the divisors \(d = 1\), 2, 3, 4, 6, 12
+of 12 (\xref{sec-II-10}{section 10}), where \(⟨12⟩ = ⟨0⟩ = \{0\}\). Each
+\(⟨d⟩\) is the set of multiples of \(d\), so it is closed under
+multiplication by any element: all six are ideals.
+
+For \(d \mid 12\), the map \(ℤ_{12} → ℤ_{d}\), \(x ↦\) (remainder of
+\(x\) modulo \(d\)), is well defined and is a homomorphism onto
+\(ℤ_{d}\) with kernel \(⟨d⟩\), so \(ℤ_{12}/⟨d⟩ ≅ ℤ_{d}\) (and
+\(ℤ_{12}/⟨0⟩ ≅ ℤ_{12}\)).
+
+A proper ideal is prime when the quotient is a domain and maximal when
+the quotient is a field (\xref{sec-II-18}{section 18}). \(ℤ_{d}\) is a
+domain exactly when \(d\) is prime, and then it is a field. So the prime
+ideals are \(⟨2⟩\) and \(⟨3⟩\), and they are also the maximal ones.
+\(⟨1⟩ = ℤ_{12}\) is not proper, and \(⟨4⟩\), \(⟨6⟩\) and \(⟨0⟩\) are not
+prime: \(2 · 2 ∈ ⟨4⟩\), \(2 · 3 ∈ ⟨6⟩\) and \(3 · 4 = 0\).}
+\answer{M5}{}{From \(x^{2} = e\) we get \(x^{-1} = x\) for every \(x\). For \(a\),
+\(b ∈ G\): \(ab = (ab)^{-1} = b^{-1}a^{-1} = ba\). ∎
+
+Example: \(ℤ_{2} × ℤ_{2}\). The converse fails: \(ℤ_{3}\) is abelian,
+but \(1 + 1 ≠ 0\).}
+\answer{M6}{The range of \(f\) is linked to \(G\) by the theorem
+\(G/\operatorname{ker}f ≅ f(G)\), and to \(H\) because it is a subgroup
+of \(H\); each link gives one divisibility.}{By the fundamental homomorphism theorem, in the form
+\(G/\operatorname{ker}f ≅ f(G)\), the range has
+\((G\;{:}\;\operatorname{ker}f)\) elements, and
+\(| G| = | \operatorname{ker}f| · (G\;{:}\;\operatorname{ker}f)\) by
+Lagrange's theorem in \(G\). So \(| f(G)|\) divides \(| G|\). Also
+\(f(G)\) is a subgroup of \(H\) (the range of a homomorphism is a
+subgroup), so \(| f(G)|\) divides \(| H|\) by Lagrange's theorem in
+\(H\). ∎
+
+For \(f\;{:}\;ℤ_{7} → S_{4}\), \(| f(ℤ_{7})|\) divides 7 and
+\(24 = | S_{4}|\), so it divides \(\operatorname{gcd}(7, 24) = 1\). The
+range is \(\{ε\}\), and \(f\) sends everything to the identity.}
+\answer{M7}{}{There are six. A homomorphism \(f\;{:}\;ℤ_{12} → ℤ_{18}\) satisfies
+\(f(x) = x · f(1)\), so it is determined by \(a = f(1)\). Since
+\(12 · 1 = 0\) in \(ℤ_{12}\), we need \(12a ≡ 0\) (mod 18), that is,
+\(18 \mid 12a\), that is, \(3 \mid 2a\), that is,
+\(a ∈ \{0, 3, 6, 9, 12, 15\}\).
+
+Conversely, for each such \(a\), \(f(x) = ax\) mod 18 is well defined
+(if \(x ≡ x^{\prime}\) mod 12, then \(ax − ax^{\prime}\) is a multiple
+of \(12a\), hence of 18) and is a homomorphism.
+
+The kernels and ranges are:
+
+\begin{itemize}
+\tightlist
+\item
+  \(a = 0\): kernel \(ℤ_{12}\), range \(\{0\}\).
+\item
+  \(a = 3\) or 15: kernel \(⟨6⟩ = \{0, 6\}\), range \(⟨3⟩\), of order 6.
+\item
+  \(a = 6\) or 12: kernel \(⟨3⟩ = \{0, 3, 6, 9\}\), range
+  \(⟨6⟩ = \{0, 6, 12\}\).
+\item
+  \(a = 9\): kernel \(⟨2⟩\), of order 6, range \(⟨9⟩ = \{0, 9\}\).
+\end{itemize}
+
+In each case \(|\)kernel\(| · | {\operatorname{range}}| = 12\), as the
+fundamental homomorphism theorem predicts.}
+\answer{M8}{An isomorphism carries every property stated in terms of the operation.
+``Every element is a sum of an element with itself'' holds in
+\((ℚ, + )\); in \(M\) it would say that every positive rational number
+is a square of a rational number, which is false.}{The map exp : \(ℝ → P\), \(x ↦ e^{x}\), satisfies
+\(e^{x+y} = e^{x}e^{y}\), so it is a homomorphism, and it is a bijection
+with inverse ln. So \((ℝ, + ) ≅ P\).
+
+Now suppose \(φ\;{:}\;(ℚ, + ) → M\) were an isomorphism. Let
+\(y = φ^{-1}(2) ∈ ℚ\). Then \(y = z + z\) with \(z = y/2 ∈ ℚ\), so
+\(2 = φ(z + z) = φ(z)^{2}\). But \(φ(z)\) is a positive rational number,
+and no rational number has square 2. So there is no isomorphism. ∎}
+\answer{M9}{}{Since \((G\;{:}\;H) = 2\), there are two left cosets, \(H\) and
+\(G ∖ H\) (the cosets partition \(G\), and \(H\) is one of them). In the
+same way the two right cosets are \(H\) and \(G ∖ H\). If \(a ∈ H\),
+then \(aH = H = Ha\). If \(a ∉ H\), then $aH$ and $Ha$ both differ from
+\(H\), so \(aH = G ∖ H = Ha\). So \(aH = Ha\) for every \(a\), and \(H\)
+is normal. ∎
+
+For \(n ≥ 2\), \(A_{n}\) has \(n!/2\) elements, so its index in
+\(S_{n}\) is 2, and \(A_{n}\) is normal.}
+\answer{M10}{}{If \(b = 0\), then \(a^{2} = 0\), so \(a = 0 = b\), since a domain has
+no divisors of zero. Suppose \(b ≠ 0\). Then
+\(a^{3} = a · a^{2} = ab^{2}\), and \(b^{3} = b · b^{2}\), so
+\(0 = a^{3} − b^{3} = (a − b)b^{2}\). Since \(b^{2} ≠ 0\) in a domain,
+\(a − b = 0\). ∎
+
+In \(ℤ_{4}\), take \(a = 0\) and \(b = 2\): then
+\(b^{2} = 4 = 0 = a^{2}\) and \(b^{3} = 8 = 0 = a^{3}\), but \(a ≠ b\).}
+\answer{M11}{In \(ℤ_{3} × ℤ_{3}\), list the subgroups generated by \((1, 0)\),
+\((0, 1)\), \((1, 1)\) and \((1, 2)\); every other non-zero element lies
+in one of them, and the pattern is a partition.}{By Lagrange's theorem, the order of an element divides \(p^{2}\), so it
+is 1, \(p\) or \(p^{2}\). An element of order \(p^{2}\) would generate
+\(G\), which is not cyclic. So every \(a ≠ e\) has order \(p\), and
+generates a subgroup \(⟨a⟩\) of order \(p\).
+
+Every subgroup of order \(p\) is cyclic, generated by any of its
+\(p − 1\) non-identity elements (\xref{sec-II-12}{section 12}). Two
+different subgroups of order \(p\) meet in a subgroup whose order
+divides \(p\) and is less than \(p\), so they meet only in \(e\).
+
+Hence the subgroups of order \(p\) split the \(p^{2} − 1\) non-identity
+elements into disjoint sets of \(p − 1\) elements each, and there are
+\((p^{2} − 1)/(p − 1) = p + 1\) of them. ∎
+
+For \(ℤ_{2} × ℤ_{2}\): the 3 subgroups \(\{(0, 0), (1, 0)\}\),
+\(\{(0, 0), (0, 1)\}\) and \(\{(0, 0), (1, 1)\}\), and \(2 + 1 = 3\).}
+\answer{M12}{}{The invertible elements of \(ℤ_{15}\) are the \(x\) with
+\(\operatorname{gcd}(x, 15) = 1\)
+(\xref{it-I-16.5}{Book I, Theorem 16.5}): 1, 2, 4, 7, 8, 11, 13, 14.
+They form a group under multiplication
+(\xref{it-II-16.6}{Theorem 16.6}). The squares are \(1^{2} = 1\),
+\(2^{2} = 4\), \(4^{2} = 16 = 1\), \(7^{2} = 49 = 4\),
+\(8^{2} = 64 = 4\), \(11^{2} = 121 = 1\), \(13^{2} = 169 = 4\) and
+\(14^{2} = 196 = 1\).
+
+So every \(x^{2}\) is 1 or 4, and \(x^{4} = 1\) or \(16 = 1\). Hence
+every element has order dividing 4, no element has order 8, and the
+group of order 8 is not cyclic.
+
+Finally \(7^{100} = (7^{4})^{25} = 1\) (mod 15). (Lagrange's theorem in
+this group of order 8 gives only \(7^{8} ≡ 1\); here the exponent 4
+already works.)}
+\answer{M13}{To build a map out of \(ℤ_{n}\), start from \(ℤ\), where every remainder
+map is a homomorphism, and divide by the kernel. The difference between
+\(6 = 2 · 3\) and \(4 = 2 · 2\) is that 2 and 3 are coprime: that is
+exactly what makes the kernel \(⟨6⟩\) rather than something larger.}{Let \(f\;{:}\;ℤ → ℤ_{2} × ℤ_{3}\), \(f(n) =\) (\(n\) mod 2, \(n\) mod
+3). Each coordinate is a ring homomorphism, since remainders respect
+sums and products (\xref{it-I-16.3}{Book I, Theorem 16.3}), so \(f\) is
+one.
+
+Its kernel is the set of \(n\) divisible by 2 and by 3. If \(n = 2k\)
+and \(3 \mid 2k\), then \(3 \mid k\)
+(\xref{it-I-15.5}{Book I, Lemma 15.5}, as
+\(\operatorname{gcd}(3, 2) = 1\)), so \(6 \mid n\); conversely
+\(6 \mid n\) gives both. So \(\operatorname{ker}f = ⟨6⟩\).
+
+Then \(ℤ/⟨6⟩ ≅ f(ℤ)\) (\xref{it-II-18.3}{Theorem 18.3} applied to \(f\)
+as a map onto its range), and \(f(ℤ)\) has 6 elements, so it is all of
+\(ℤ_{2} × ℤ_{3}\), which has \(2 · 3 = 6\) elements. Since \(ℤ/⟨6⟩\) is
+\(ℤ_{6}\), this gives \(ℤ_{6} ≅ ℤ_{2} × ℤ_{3}\), by \(x ↦\) (\(x\) mod
+2, \(x\) mod 3). ∎
+
+No: \(ℤ_{4}\) is not isomorphic to \(ℤ_{2} × ℤ_{2}\), not even as an
+additive group: 1 has additive order 4 in \(ℤ_{4}\), while every element
+\(v\) of \(ℤ_{2} × ℤ_{2}\) has \(v + v = 0\), and an isomorphism
+preserves orders.}
+\answer{M14}{}{If \(H ⊆ K\), then \(H ∪ K = K\) is a subgroup; likewise if \(K ⊆ H\).
+Conversely, suppose \(H ∪ K\) is a subgroup but neither contains the
+other. Choose \(h ∈ H\) with \(h ∉ K\) and \(k ∈ K\) with \(k ∉ H\).
+Then \(hk ∈ H ∪ K\). If \(hk ∈ H\), then \(k = h^{-1}(hk) ∈ H\), which
+is false. If \(hk ∈ K\), then \(h = (hk)k^{-1} ∈ K\), which is false.
+This contradiction proves the claim. ∎}
+\answer{M15}{The subgroup \(⟨(2, 2)⟩\) lies on the diagonal \(a = b\), and \(a − b\)
+kills the whole diagonal. That loses the information ``\(b\) is even'',
+which the second coordinate puts back.}{Let \(f\;{:}\;ℤ × ℤ → ℤ × ℤ_{2}\), \(f(a, b) =\) (\(a − b\), \(b\) mod
+2). It is a homomorphism, since both coordinates respect addition. It is
+onto: \((n, 0) = f(n, 0)\) and \((n, 1) = f(n + 1, 1)\).
+
+Its kernel: \(a − b = 0\) and \(b\) even, that is,
+\((a, b) = (2k, 2k)\), the subgroup \(⟨(2, 2)⟩\). By the fundamental
+homomorphism theorem, \((ℤ × ℤ)/⟨(2, 2)⟩ ≅ ℤ × ℤ_{2}\). ∎
+
+It is not cyclic. A cyclic group is isomorphic to \(ℤ\) or to some
+\(ℤ_{n}\) (\xref{sec-II-10}{section 10}). \(ℤ × ℤ_{2}\) is infinite, so
+it is not \(ℤ_{n}\); and it has the element \((0, 1)\) of order 2, while
+in \(ℤ\) no element other than 0 has finite order.}
+\answer{M16}{}{Since \(ba = a^{-1}(ab)a\), we get
+\((ba)^{n} = a^{-1}(ab)a · a^{-1}(ab)a\cdots a^{-1}(ab)a = a^{-1}(ab)^{n}a\)
+for every \(n ≥ 1\), because the inner factors \(aa^{-1}\) cancel. So
+\((ba)^{n} = e\) if and only if \((ab)^{n} = e\) (multiply by \(a\) on
+the left and \(a^{-1}\) on the right, or the other way round). The two
+elements therefore have the same order, and one has infinite order
+exactly when the other does. ∎}
+\answer{M17}{In the quotient, \(2 + i = 0\) means \(i = {−}2\). Then \(i^{2} = {−}1\)
+forces \(4 = {−}1\), that is \(5 = 0\), so the quotient should be
+\(ℤ_{5}\), with \(a + bi\) becoming \(a − 2b\).}{Define \(φ\;{:}\;ℤ[i] → ℤ_{5}\) by \(φ(a + bi) = a − 2b\) mod 5. It
+respects sums. For products,
+\((a + bi)(c + di) = (ac − bd) + (ad + bc)i\) is sent to
+\(ac − bd − 2ad − 2bc\), while
+\((a − 2b)(c − 2d) = ac − 2ad − 2bc + 4bd\); the two differ by \(5bd\),
+a multiple of 5. So \(φ\) is a ring homomorphism, and it is onto, since
+\(φ(a) = a\) mod 5.
+
+Its kernel contains \(2 + i\), since \(2 − 2 = 0\), hence all of
+\(⟨2 + i⟩\). Conversely, if \(a − 2b = 5k\), then
+\(a + bi = b(2 + i) + 5k\), and \(5 = (2 + i)(2 − i) ∈ ⟨2 + i⟩\), so
+\(a + bi ∈ ⟨2 + i⟩\).
+
+So the kernel is \(⟨2 + i⟩\), and \(ℤ[i]/⟨2 + i⟩ ≅ ℤ_{5}\) by the
+fundamental homomorphism theorem for rings. Since \(ℤ_{5}\) is a field,
+\(⟨2 + i⟩\) is maximal (\xref{sec-II-18}{section 18}). ∎}
+\answer{M18}{\(N\) should be the largest normal subgroup inside \(H\). A normal
+subgroup inside \(H\) is inside every conjugate of \(H\) too, which
+suggests intersecting all of them; then check that the intersection is
+itself normal.}{For each \(x\), \(φ(h) = xhx^{-1}\) is a homomorphism
+\((xhx^{-1} · xkx^{-1} = x(hk)x^{-1})\), so \(xHx^{-1} = φ(H)\) is a
+subgroup (\xref{it-II-13.5}{Theorem 13.5} for the restriction of \(φ\)
+to \(H\)). An intersection of subgroups is a subgroup
+(\xref{sec-II-4}{section 4}), so \(N\) is one, and \(N ⊆ eHe^{-1} = H\).
+
+Normality: let \(a ∈ N\) and \(g ∈ G\). For every \(y ∈ G\), put
+\(x = g^{-1}y\); then \(a ∈ xHx^{-1}\), say \(a = xhx^{-1}\), and
+\(gag^{-1} = (gx)h(gx)^{-1} = yhy^{-1} ∈ yHy^{-1}\). So \(gag^{-1}\)
+lies in every conjugate, that is \(gag^{-1} ∈ N\).
+
+Finally, let \(M\) be normal in \(G\) with \(M ⊆ H\). For \(a ∈ M\) and
+\(x ∈ G\), \(x^{-1}ax ∈ M ⊆ H\), so
+\(a = x(x^{-1}ax)x^{-1} ∈ xHx^{-1}\). So \(M ⊆ N\). ∎
+
+In \(D_{4}\), \(rHr^{-1} = \{e, rsr^{-1}\} = \{e, r^{2}s\}\), because
+\(sr^{-1} = sr^{3} = rs\) and so \(rsr^{-1} = r^{2}s\). Hence
+\(N ⊆ \{e, s\} ∩ \{e, r^{2}s\} = \{e\}\), and \(N = \{e\}\).}

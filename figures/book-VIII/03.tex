@@ -1,0 +1,60 @@
+% Section VIII.3
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIIthreeSlices}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=.8pt] (0,0) -- (9,0); \node[right] at (9.05,0) {$X$};
+\draw[gr!70,dashed,line width=.6pt] (4.5,0) -- (4.5,3.35); \node[pt] at (4.5,0) {}; \node[below] at (4.5,-.08) {$x$}; \node[font=\small,above] at (4.5,3.35) {the stalk $F_x$};
+\foreach \h/\a/\b/\c in {.75/1/8/gr,1.45/2.4/6.4/ac,2.1/.6/5.4/bl,2.75/3.4/8.5/gr} {\draw[\c,line width=1.2pt,domain=\a:\b,samples=40] plot (\x,{\h+.13*sin(\x*70)}); \node[pt] at (4.5,{\h+.13*sin(315)}) {};}
+\node[right] at (6.5,1.55) {$\dot s(U)$}; \draw[ac,line width=2pt] (2.4,0) -- (6.4,0); \node[below] at (6.1,-.08) {$U$};
+\end{tikzpicture}}{\lab{A space made of slices.} Over the point $x$ lies the stalk, the set of all germs at $x$. Each element $s$ of $F(U)$ is a slice over $U$ (red) and meets the stalk in one point, its germ at $x$. Slices can have different lengths and can merge, but they are never vertical.}}
+
+\newcommand{\figVIIIthreeBasis}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=.8pt] (0,0) -- (9,0); \node[right] at (9.05,0) {$X$};
+\fill[bg] (3,.1) rectangle (5.6,2.6); \draw[gr!70,dashed,line width=.5pt] (3,0) -- (3,2.6) (5.6,0) -- (5.6,2.6);
+\draw[ac,line width=1.2pt] (.6,2.15) .. controls (1.8,2.15) and (2.2,1.45) .. (3,1.4) -- (5.6,1.4) .. controls (6,1.4) and (6.3,1.8) .. (6.8,2);
+\draw[bl,line width=1.2pt,dashed] (1.6,.7) .. controls (2.2,.7) and (2.4,1.25) .. (3,1.31) -- (5.6,1.31) .. controls (6.4,1.31) and (7,.7) .. (8.4,.7);
+\node[left] at (.55,2.15) {$\dot s(U)$}; \node[right] at (8.45,.7) {$\dot t(V)$}; \node at (4.3,1.85) {$\dot s(N)$}; \draw[ac,line width=2.2pt] (3,0) -- (5.6,0); \node[below] at (4.3,-.05) {$N$};
+\end{tikzpicture}}{\lab{Two slices meet in a slice.} The set $N$, where $s$ and $t$ have the same germ, is open. So the common part of the two slices lies over an open set. (The common part is drawn as two lines close together.)}}
+
+\newcommand{\figVIIIthreeAdjunction}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=7em,row sep=3.2em]
+\operatorname{PSh}(X) \arrow[r, shift left=1.3ex, "\Lambda"] \arrow[r, phantom, "\scriptstyle\bot"] \arrow[d, dashed, "\Lambda"'] \& \mathbf{Top}/X \arrow[l, shift left=1.3ex, "\Gamma"] \arrow[d, dashed, "\Gamma"] \\
+\mathbf{Et}(X) \arrow[r, shift left=.8ex, "\Gamma"] \arrow[r, phantom, "\scriptstyle\simeq"] \& \operatorname{Sh}(X) \arrow[l, shift left=.8ex, "\Lambda"]
+\end{tikzcd}}{\lab{Germs one way, sections back.} Upper row: $\Lambda$ is left adjoint to $\Gamma$. Lower row: the values of the two functors (dashed). There they become inverse to each other: this is Corollary 3.7.}}
+
+\newcommand{\figVIIIthreeTriangles}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3em,row sep=2.6em]
+\Gamma(Y) \arrow[r, "\eta_{\Gamma(Y)}"] \arrow[dr, "1"'] \& \Gamma\Lambda\Gamma(Y) \arrow[d, "\Gamma(\varepsilon_Y)"] \\ \& \Gamma(Y)
+\end{tikzcd}\hspace{2.4em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3em,row sep=2.6em]
+\Lambda(P) \arrow[r, "\Lambda(\eta_P)"] \arrow[dr, "1"'] \& \Lambda\Gamma\Lambda(P) \arrow[d, "\varepsilon_{\Lambda(P)}"] \\ \& \Lambda(P)
+\end{tikzcd}}}
+
+\newcommand{\figVIIIthreeSheafify}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.4em,row sep=2.8em]
+P \arrow[r, "\eta_P"] \arrow[dr, "\theta"'] \& a(P) \arrow[d, dashed, "\exists!\,\sigma"] \\ \& F
+\end{tikzcd}}{\lab{The best approximation by a sheaf.} Every arrow from $P$ to a sheaf factors uniquely through $a(P)$.}}
+
+\newcommand{\figVIIIthreeRepair}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,7.6} {\draw[line width=.8pt] (\s,0) -- (\s+5,0); \node[right] at (\s+5.05,0) {$X$};
+\draw[gr!70,line width=1.6pt] (\s+.4,-.35) -- (\s+2.9,-.35); \draw[gr!70,line width=1.6pt] (\s+2.1,-.55) -- (\s+4.6,-.55);}
+\draw[bl,line width=1.2pt] (.4,1.75) -- (4.6,1.75); \draw[bl,line width=1.2pt] (.4,2.05) -- (4.6,2.05); \node[left] at (.35,1.75) {$t$}; \node[left] at (.35,2.1) {$s$};
+\draw[ac,line width=1.2pt] (.4,.7) -- (2.9,.7); \draw[ac,line width=1.2pt] (2.1,.85) -- (4.6,.85); \node[left] at (.35,.7) {$r_1$}; \node[right] at (4.65,.85) {$r_2$};
+\draw[bl,line width=1.2pt] (8,1.9) -- (12.2,1.9); \node[left] at (7.95,1.9) {$\dot s=\dot t$}; \draw[ac,line width=1.2pt] (8,.78) -- (12.2,.78); \node[left] at (7.95,.78) {$r$};
+\draw[act] (5.35,1.4) -- node[above,text=black] {$\eta_P$} (6.6,1.4); \node at (2.5,2.6) {elements of $P$}; \node at (10.1,2.6) {elements of $a(P)$};
+\end{tikzpicture}}{\lab{Two failures, one repair.} The grey lines are a cover of $X$. Left: $s$ and $t$ are different but agree on each member of the cover; $r_1$ and $r_2$ agree on the overlap but have no gluing in $P$. Right: $s$ and $t$ have become equal, and a new element $r$ glues $r_1$ and $r_2$.}}
+
+\newcommand{\figVIIIthreeHelix}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[bl,line width=1pt,domain=-200:700,samples=160] plot ({1.7*cos(\x)},{1.35+.0022*\x+.38*sin(\x)}); \draw[bl,line width=1pt,dashed,domain=-235:-200,samples=20] plot ({1.7*cos(\x)},{1.35+.0022*\x+.38*sin(\x)}); \draw[bl,line width=1pt,dashed,domain=700:735,samples=20] plot ({1.7*cos(\x)},{1.35+.0022*\x+.38*sin(\x)});
+\draw[ac,line width=2.4pt,domain=235:300,samples=30] plot ({1.7*cos(\x)},{1.35+.0022*\x+.38*sin(\x)});
+\draw[line width=.9pt] (0,-1.1) ellipse (1.7 and .38); \draw[ac,line width=2.4pt,domain=235:300,samples=30] plot ({1.7*cos(\x)},{-1.1+.38*sin(\x)});
+\draw[act] (0,.3) -- (0,-.55); \node[left] at (2.75,1.8) {$\mathbb{R}$}; \node[right] at (1.8,-1.1) {$S^1$}; \node[below] at (-.1,-1.55) {$U$};
+\node[right,font=\small,align=left] (n) at (3.6,1.3) {over a short arc $U$:\\one lift on every turn}; \node[right,font=\small,align=left] at (3.6,-.55) {over the whole circle:\\the line does not close up,\\so there is no lift};
+\end{tikzpicture}}{\lab{Locally yes, globally no.} The line $\mathbb{R}$ is wound over the circle. A short arc can be lifted to it (red), and such arcs cover the circle. The whole circle cannot be lifted. In exercise 3.10 this gives an epic arrow of sheaves that is not surjective on global elements.}}
+
+\newcommand{\figVIIIthreeDiagonal}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.4em,row sep=2.8em]
+Y \arrow[dr, dashed, "\delta"{pos=.55}] \arrow[drr, bend left=20, "1"] \arrow[ddr, bend right=24, "1"'] \& \& \\ \& Y\times_X Y \figVIIcorner \arrow[r] \arrow[d] \& Y \arrow[d, "p"] \\ \& Y \arrow[r, "p"'] \& X
+\end{tikzcd}}}
+
+\newcommand{\figVIIIthreeSplit}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=.8pt] (0,0) -- (9,0); \node[right] at (9.05,0) {$\mathbb{R}$}; \node[pt] at (4.5,0) {}; \node[below] at (4.5,-.08) {$0$};
+\draw[gr!70,dashed,line width=.5pt] (4.5,0) -- (4.5,2.6);
+\draw[line width=1.2pt] (.4,1.35) -- (4.38,1.35); \draw[ac,line width=1.2pt] (4.5,1.9) .. controls (5.6,1.95) and (7,2.05) .. (8.6,2.5); \draw[bl,line width=1.2pt] (4.5,.8) -- (8.6,.8);
+\node[circle,draw=black,fill=white,line width=.7pt,inner sep=1.4pt] at (4.5,1.35) {}; \node[hot] at (4.5,1.9) {}; \node[circle,fill=bl,inner sep=1.7pt] at (4.5,.8) {};
+\node[above left] at (4.45,1.9) {$\mathrm{germ}_0(f)$}; \node[below left] at (4.45,.85) {$\mathrm{germ}_0(g)$}; \node[right] at (8.65,2.5) {$\dot f$}; \node[right] at (8.65,.8) {$\dot g$}; \node[above] at (1.4,1.4) {$\dot f=\dot g$};
+\end{tikzpicture}}{\lab{A line that splits at $0$.} To the left of $0$ the two slices are one (black). At $0$ there are already two points. The black part has no last point: the small circle belongs to no slice.}}

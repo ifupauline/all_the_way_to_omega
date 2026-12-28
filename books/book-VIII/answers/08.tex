@@ -1,0 +1,142 @@
+\answerhead{sec-\bookid-8}{8}{Power objects, exponentials and finite colimits}
+
+\answer{8.1}{}{\(S\) names the family of its fibres over \(A\): \(a ↦ \{1\}\),
+\(b ↦ \{1, 2\}\), \(c ↦ ∅\). The corresponding arrow \(B → P(A)\) is
+\(1 ↦ \{a, b\}\), \(2 ↦ \{b\}\).}
+\answer{8.2}{}{Take \(A = P(C)\) in \xref{it-VIII-8.2}{Lemma 8.2}, and let \(g\) be the
+identity of \(P(C)\). It names the subobject of \(C × P(C)\) with
+character \({∈_{C}}\). By \xref{it-VIII-8.2}{Lemma 8.2}, \(P(h)\) names
+its pullback along \(h × 1\), whose character is \({∈_{C}} ∘ (h × 1)\).
+And an arrow \(g\) is the transpose of \({∈_{B}} ∘ (1 × g)\), so
+\({∈_{B}} ∘ (1_{B} × P(h)) = {∈_{C}} ∘ (h × 1)\). Since each arrow into
+\(Ω\) has exactly one transpose, this equation determines \(P(h)\). ∎}
+\answer{8.3}{}{\(∃_{k}(U) = U\), seen as a subset of \(\{1, 2, 3\}\).
+\(P(k)(V) = V ∩ \{1, 2\}\). So \(P(k)(∃_{k}(U)) = U ∩ \{1, 2\} = U\) for
+\(U ⊆ \{1, 2\}\). In the other order, \(∃_{k}(P(k)(V)) = V ∩ \{1, 2\}\),
+which is \(V\) only if \(3 ∉ V\).}
+\answer{8.4}{}{An element \(S\) of \(P(C × B)\) is a pair of subsets of \(C\), the
+fibres over 0 and over 1. Among the 8 subsets of \(C\), 3 are singletons
+and 5 are not. So \(u\) takes the value \(\{0, 1\}\) for \(3 · 3 = 9\)
+elements \(S\), the value \(\{0\}\) for \(3 · 5 = 15\), the value
+\(\{1\}\) for 15, and the value \(∅\) for \(5 · 5 = 25\). The sum is
+\(64 = 2^{6}\). \(C^{B}\) is the set of \(S\) with \(u(S) = B\), and it
+has \(9 = 3^{2}\) elements, one for each function \(B → C\).}
+\answer{8.5}{}{\(C^{\prime}\) is the set of \(c ∈ C\) with \(g(c) ∈ k(B^{\prime})\),
+and \(g^{\prime}(c)\) is the unique element with
+\(k(g^{\prime}(c)) = g(c)\). For \(c ∈ C\): \(c ∈ P(g)(∃_{k}(U))\) if
+and only if \(g(c) = k(u)\) for some \(u ∈ U\), if and only if
+\(c ∈ C^{\prime}\) and \(g^{\prime}(c) ∈ U\), if and only if
+\(c ∈ ∃_{m}(P(g^{\prime})(U))\). ∎}
+\answer{8.6}{}{\(P(A)\) has 4 elements and \(P(P(A))\) has \(2^{4} = 16\). The unit
+sends \(a\) to \(\{\{a\}, \{a, b\}\}\) and \(b\) to
+\(\{\{b\}, \{a, b\}\}\).}
+\answer{8.7}{}{Terminal object, binary products and equalisers give all finite limits.
+For the power objects, put \(P(B) = Ω^{B}\) and let \({∈_{B}}\) be the
+evaluation ev, written \(B × Ω^{B} → Ω\). The universal property of the
+exponential says that every \(f\;{:}\;B × A → Ω\) is
+\({∈_{B}} ∘ (1_{B} × g)\) for exactly one \(g\;{:}\;A → Ω^{B}\). ∎}
+\answer{8.8}{}{\(T\) preserves finite limits, so it sends the diagonal of \(B\) to the
+diagonal of \(T(B)\). It preserves characters: \(T\) sends the pullback
+square of the character \(δ_{B}\) to a pullback square over \(T\)(true),
+which is a subobject classifier of \(ℱ\). So \(T(δ_{B})\) is the
+character of the diagonal of \(T(B)\). It preserves transposes, since it
+preserves the arrows \(∈\). So the transpose \(\{·\}_{B}\) of \(δ_{B}\)
+goes to the transpose of the character of the diagonal of \(T(B)\),
+which is the singleton arrow of \(T(B)\). ∎}
+\answer{8.9}{\(P\) turns every finite colimit into a limit, because as a functor
+\(ℰ^{\mathrm{op}} → ℰ\) it is a right adjoint.}{For every \(X\), by \(P^{\mathrm{op}} ⊣ P\),
+\(\operatorname{Hom}(X, P(0)) ≅ \operatorname{Hom}(0, P(X))\), which has
+one element. So \(P(0)\) is terminal.
+
+And
+\(\operatorname{Hom}(X, P(A + B)) ≅ \operatorname{Hom}(A + B, P(X)) ≅ \operatorname{Hom}(A, P(X)) × \operatorname{Hom}(B, P(X)) ≅ \operatorname{Hom}(X, P(A)) × \operatorname{Hom}(X, P(B)) ≅ \operatorname{Hom}(X, P(A) × P(B))\),
+naturally in \(X\). By the Yoneda lemma \(P(A + B) ≅ P(A) × P(B)\). In
+\(\mathbf{Set}\) it says that a subset of \(A + B\) is a pair, a subset
+of \(A\) and a subset of \(B\). ∎}
+\answer{8.10}{}{\(f\) is epic in \(ℰ\) if and only if it is monic in
+\(ℰ^{\mathrm{op}}\). \(P\;{:}\;ℰ^{\mathrm{op}} → ℰ\) is a right adjoint,
+so it preserves pullbacks and hence monics; so \(P(f)\) is monic if
+\(f\) is epic. Conversely \(P\) is faithful, so it reflects monics
+(\xref{it-VII-28.2}{Book VII, Proposition 28.2}); if \(P(f)\) is monic
+in \(ℰ\), then \(f\) is monic in \(ℰ^{\mathrm{op}}\), that is epic in
+\(ℰ\). ∎}
+\answer{8.11}{}{\(q\) is an equaliser of \(f\) and \(g\) in \(ℰ^{\mathrm{op}}\), and the
+right adjoint \(P\;{:}\;ℰ^{\mathrm{op}} → ℰ\) preserves it. So \(P(q)\)
+is the equaliser of \(P(f)\) and \(P(g)\). In \(\mathbf{Set}\), \(P(Q)\)
+is the set of \(U ⊆ B\) with \(f^{-1}(U) = g^{-1}(U)\), that is of the
+\(U\) that contain \(x\) if and only if they contain \(y\). These are
+\(∅\), \(\{z\}\), \(\{x, y\}\) and \(\{x, y, z\}\). So \(P(Q)\) has 4
+elements and \(Q\) has 2. ∎}
+\answer{8.12}{In a topos only 0 itself has an arrow to 0. If \(ℰ^{\mathrm{op}}\) is a
+topos, this says that in \(ℰ\) only 1 receives an arrow from 1. But true
+: \(1 → Ω\) is such an arrow.}{\(ℰ^{\mathrm{op}}\) is cartesian closed by
+\xref{it-VIII-8.8}{Theorem 8.8}, and its initial object is the terminal
+object 1 of \(ℰ\). By \xref{it-VII-1.7}{Book VII, Theorem 1.7} (b),
+applied to \(ℰ^{\mathrm{op}}\), an arrow from \(A\) to 1 in
+\(ℰ^{\mathrm{op}}\), that is an arrow \(1 → A\) in \(ℰ\), exists only if
+\(A ≅ 1\).
+
+Apply this to true : \(1 → Ω\): we get \(Ω ≅ 1\). So 1 has only one
+subobject. But \(0 → 1\) is monic
+(\xref{it-VII-1.7}{Book VII, Theorem 1.7} (d)), so it is the same
+subobject as \(1 → 1\), and \(0 ≅ 1\). By part (c) of the same theorem
+\(ℰ\) is degenerate. \(\mathbf{Set}\) is not degenerate, so
+\(\mathbf{Set}^{\mathrm{op}}\) is not a topos. ∎}
+\answer{8.13}{``For every monic there is exactly one \(χ\) such that the square is a
+pullback'' already has the form of a terminal object.}{\emph{A classifier is terminal.} Let true : \(1 → Ω\) be a subobject
+classifier. For a monic \(m\;{:}\;S ↣ B\), an arrow
+\(m → \operatorname{true}\) in \(M(ℰ)\) is a pullback square with top
+\(S → 1\) and bottom \(B → Ω\). There is only one possible top, and by
+definition exactly one bottom.
+
+\emph{A terminal object is a classifier.} Let \(t\;{:}\;W ↣ Ω\) be
+terminal in \(M(ℰ)\). We show that \(W\) is terminal in \(ℰ\).
+
+For any arrow \(a\;{:}\;B → W\), the square with left side \(1_{B}\),
+right side \(t\), top \(a\) and bottom \(t ∘ a\) is a pullback: if
+\(t ∘ a ∘ x = t ∘ y\), then \(a ∘ x = y\), because \(t\) is monic, so
+\((x, y)\) factors through \(B\) by \(x\), and only by \(x\).
+
+So every arrow \(a\;{:}\;B → W\) gives an arrow \(1_{B} → t\) of
+\(M(ℰ)\), and different a give different arrows. Exactly one arrow
+\(1_{B} → t\) exists, and its top is an arrow \(B → W\). So there is
+exactly one arrow \(B → W\), and \(W\) is terminal.
+
+Terminality of \(t\) in \(M(ℰ)\) now says that every monic has exactly
+one character. ∎}
+\answer{8.14}{\(T\) knows about limits and \(P\). So test colimits with \(P\), which
+turns them into limits.}{Let \(D\) be a finite diagram in \(ℰ\) with colimit \(Q\), let
+\(Q^{\prime}\) be the colimit of \(T(D)\) in \(ℱ\), and
+\(c\;{:}\;Q^{\prime} → T(Q)\) the comparison arrow. As a functor
+\(ℰ^{\mathrm{op}} → ℰ\), \(P\) is a right adjoint, so \(P(Q)\) is the
+limit of \(P(D)\). \(T\) preserves this finite limit, so \(T(P(Q))\) is
+the limit of \(T(P(D))\). \(T\) preserves power objects, naturally:
+\(T(P(B)) ≅ P(T(B))\), and \(T(P(h))\) corresponds to \(P(T(h))\),
+because \(P(h)\) is determined by pullbacks
+(\xref{it-VIII-8.2}{Lemma 8.2}).
+
+So \(P(T(Q))\) is the limit of \(P(T(D))\). But \(P(Q^{\prime})\) is
+also this limit, and \(P(c)\;{:}\;P(T(Q)) → P(Q^{\prime})\) is the
+comparison between the two limits. So \(P(c)\) is an isomorphism, and
+\(c\) is one, because \(P\) reflects isomorphisms (step 3 of the
+walkthrough). ∎}
+\answer{8.15}{If \(A\) is a power set \(P(X)\), a point \(p ∈ X\) can be seen inside
+\(A\) as the family \(U\) of all \(x ∈ A\) that contain \(p\). The
+condition defining \(X\) singles out exactly these families.}{Let
+\(F = P^{\mathrm{op}}\;{:}\;\mathbf{Set} → \mathbf{Set}^{\mathrm{op}}\),
+so \(T = P ∘ F\). In the proof of \xref{it-VIII-8.9}{Theorem 8.9}, \(L\)
+is the coequaliser in \(\mathbf{Set}^{\mathrm{op}}\) of \(F(a)\) and
+\(ε_{FA}\). In \(\mathbf{Set}\) this is the equaliser of
+\(P(a)\;{:}\;P(A) → P(P(P(A)))\) and the unit
+\(η^{\prime}\;{:}\;P(A) → P(P(P(A)))\) of the object \(P(A)\).
+
+For \(U ⊆ A\), \(P(a)(U) = \{𝒰\;{:}\;a(𝒰) ∈ U\}\) and
+\(η^{\prime}(U) = \{𝒰\;{:}\;U ∈ 𝒰\}\). They are equal if and only if
+\(U ∈ X\). So \(L = X\), and \(e\), read in \(\mathbf{Set}\), is the
+inclusion \(X → P(A)\).
+
+\(G(e)\) is \(P\) of this inclusion: it sends \(𝒰 ⊆ P(A)\) to \(𝒰 ∩ X\).
+The proof gives a bijection \(λ\;{:}\;A → P(X)\) with
+\(λ(a(𝒰)) = 𝒰 ∩ X\). For \(x ∈ A\), the unit law of the algebra says
+\(x = a(η_{A}(x))\), and \(η_{A}(x) = \{U ⊆ A\;{:}\;x ∈ U\}\). So
+\(λ(x) = \{U ∈ X\;{:}\;x ∈ U\}\). ∎}

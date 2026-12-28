@@ -1,0 +1,148 @@
+\answerhead{sec-\bookid-9}{9}{Compact spaces}
+
+\answer{9.1}{}{The sets \((1/n, 1] = (1/n, 2) ∩ (0, 1]\), \(n ≥ 1\), are open in
+\((0, 1]\) and cover it. Finitely many of them have union \((1/N, 1]\),
+where \(N\) is the largest \(n\) used, and this misses the point
+\(1/N\). So no finite subcover exists. For \(ℝ\), the open intervals
+\(({−}n, n)\), \(n ≥ 1\), cover \(ℝ\), and finitely many of them have
+union \(({−}N, N)\), which misses \(N\).}
+\answer{9.2}{}{A finite space has only finitely many open sets, so every open cover is
+already finite. A discrete space is covered by its one-point sets, which
+are open, and a subfamily that covers it must contain all of them; so if
+\(X\) is compact, \(X\) is finite. ∎}
+\answer{9.3}{}{Let \(𝒜\) be a family of open sets of \(ℝ\) whose union contains \(K\)
+(\xref{it-IV-9.2}{Lemma 9.2}). Some \(A ∈ 𝒜\) contains 0, and since
+\(A\) is open, \(({−}ε, ε) ⊆ A\) for some \(ε > 0\). Then \(1/n ∈ A\)
+for every \(n > 1/ε\). Each of the finitely many remaining points
+\(1/n\) with \(n ≤ 1/ε\) lies in some member of \(𝒜\). Those members
+together with \(A\) form a finite subfamily covering \(K\). ∎}
+\answer{9.4}{}{Let \(K_{1}\), \(\ldots\), \(K_{n}\) be compact and \(𝒜\) a family of
+open sets of \(X\) whose union contains \(K_{1} ∪ \cdots ∪ K_{n}\). By
+\xref{it-IV-9.2}{Lemma 9.2}, each \(K_{i}\) is covered by a finite
+subfamily \(𝒜_{i}\); the union of \(𝒜_{1}\), \(\ldots\), \(𝒜_{n}\) is
+finite and covers all of \(K_{1} ∪ \cdots ∪ K_{n}\). ∎}
+\answer{9.5}{}{By \xref{it-IV-9.10}{Theorem 9.10}: the square is closed and bounded, so
+compact (also by \xref{it-IV-9.9}{Theorems 9.9} and
+\xref{it-IV-9.13}{9.13}). The circle is bounded and closed, being the
+preimage of \(\{1\}\) under the continuous map
+\((x, y) ↦ x^{2} + y^{2}\): compact. The hyperbola is closed (preimage
+of \(\{1\}\) under \((x, y) ↦ xy\)) but not bounded, since it contains
+\((n, 1/n)\) for every \(n ≥ 1\): not compact. The punctured disc is
+bounded but not closed, since the centre is in its closure: not compact.
+
+Finally, \([0, 1] ∩ ℚ\) is not closed in \(ℝ\) (the irrational
+\(\sqrt{2}/2\) is in its closure), so it is not compact.}
+\answer{9.6}{}{(a) \(A ∩ C\) is closed in the subspace \(A\)
+(\xref{it-IV-4.3}{Theorem 4.3}), and \(A\) is a compact space. So
+\(A ∩ C\) is compact (\xref{it-IV-9.3}{Theorem 9.3}).
+
+(b) Let the \(A_{i}\) be compact subsets of a Hausdorff space, and
+choose one of them, \(A_{0}\). Each \(A_{i}\) is closed
+(\xref{it-IV-9.12}{Theorem 9.12}), so their intersection \(C\) is
+closed. And \(C ⊆ A_{0}\), so \(C = A_{0} ∩ C\), which is compact by
+(a). ∎}
+\answer{9.7}{In this topology every non-empty open set is huge, so one set does
+almost all the work and only finitely many points are left over.}{Let \(Y ⊆ ℝ\) and let \(𝒜\) be a family of open sets whose union
+contains \(Y\) (\xref{it-IV-9.2}{Lemma 9.2}). If \(Y = ∅\), the empty
+subfamily works. Otherwise some \(A ∈ 𝒜\) is non-empty, and \(ℝ ∖ A\) is
+finite, so \(Y ∖ A\) is finite. Choose one member of \(𝒜\) for each
+point of \(Y ∖ A\). Together with \(A\), these finitely many members
+cover \(Y\). ∎}
+\answer{9.8}{}{Yes: every open cover in \(𝒯\) is an open cover in \(𝒯^{\prime}\), so it
+has a finite subcover. (Or: the identity map from \((X, 𝒯^{\prime})\) to
+\((X, 𝒯)\) is continuous; apply \xref{it-IV-9.4}{Theorem 9.4}.) The
+converse fails: \(ℝ\) with the indiscrete topology is compact (its only
+open cover with a non-empty member contains \(ℝ\) itself), but \(ℝ\)
+with the finer usual topology is not.}
+\answer{9.9}{}{Let \(C\) be closed in \(X\). Then \(C\) is compact
+(\xref{it-IV-9.3}{Theorem 9.3}), so \(f(C)\) is compact
+(\xref{it-IV-9.4}{Theorem 9.4}), so \(f(C)\) is closed in the Hausdorff
+space \(Y\) (\xref{it-IV-9.12}{Theorem 9.12}). ∎}
+\answer{9.10}{\xref{it-IV-9.12}{Theorem 9.12} separates a point from a compact set; to
+separate two compact sets, run the same argument once more, with the
+roles reversed.}{If \(A = ∅\), take \(U = ∅\) and \(V = X\). Otherwise, for each
+\(a ∈ A\), \xref{it-IV-9.12}{Theorem 9.12} applied to the compact set
+\(B\) and the point \(a ∉ B\) gives disjoint open sets \(U_{a} ∋ a\) and
+\(V_{a} ⊇ B\). The sets \(U_{a}\) cover \(A\), so finitely many, for
+\(a = a_{1}\), \(\ldots\), \(a_{n}\), already do
+(\xref{it-IV-9.2}{Lemma 9.2}).
+
+Let \(U\) be the union of these \(U_{a}\) and \(V\) the intersection of
+the corresponding \(V_{a}\). Then \(U ⊇ A\) and \(V ⊇ B\) are open, and
+they are disjoint: a point of \(U\) lies in some \(U_{a}\) with
+\(a = a_{i}\), and that \(U_{a}\) misses \(V_{a} ⊇ V\). ∎}
+\answer{9.11}{}{\(f\) is continuous because its components are, and it is a bijection
+because each point of \(S^{1}\) has exactly one angle in \([0, 2π)\). If
+\(f\) were a homeomorphism, then \(f^{-1}\;{:}\;S^{1} → [0, 1)\) would
+be continuous, and \([0, 1) = f^{-1}(S^{1})\) would be compact by
+\xref{it-IV-9.4}{Theorem 9.4}, since \(S^{1}\) is compact
+(\xref{ex-IV-9.5}{exercise 9.5}). But \([0, 1)\) is not closed in \(ℝ\),
+so it is not compact (\xref{it-IV-9.10}{Theorem 9.10}).
+
+\xref{it-IV-9.5}{Theorem 9.5} does not apply because the source
+\([0, 1)\) is not compact. Concretely, \(f^{-1}\) jumps: points of the
+circle just below \((1, 0)\) are sent near 1, while \((1, 0)\) itself is
+sent to 0.}
+\answer{9.12}{}{Any finite subfamily $C_{i_1}$, \(\ldots\), $C_{i_k}$ has intersection
+\(C_{m}\), where \(m\) is the largest index, and this is non-empty. So
+the family has the finite intersection property, and its intersection is
+non-empty by \xref{it-IV-9.8}{Theorem 9.8}. ∎
+
+In \(ℝ\), the closed sets \(C_{n} = [n, ∞)\) are non-empty and
+decreasing, but no real number lies in all of them.}
+\answer{9.13}{}{Let \(F\) be closed in \(X × Y\) and \(x ∉ π(F)\). Then the slice
+\(\{x\} × Y\) lies in the open set \(N = (X × Y) ∖ F\). By the tube
+lemma (\xref{it-IV-9.6}{Lemma 9.6}), some open \(W ∋ x\) has
+\(W × Y ⊆ N\), that is, \(W × Y\) misses \(F\). So no point of \(W\) is
+the first coordinate of a point of \(F\): \(W ∩ π(F) = ∅\). Hence
+\(X ∖ π(F)\) is open, and \(π(F)\) is closed. ∎
+
+(Without compactness this fails: the hyperbola \(\{xy = 1\}\) is closed
+in \(ℝ^{2}\), but its projection \(ℝ ∖ \{0\}\) is not closed.)}
+\answer{9.14}{The condition \(f(x) ∉ V\) describes a closed piece of the graph, and
+its ``shadow'' on \(X\) is exactly the complement of \(f^{-1}(V)\);
+\xref{ex-IV-9.13}{exercise 9.13} is the tool that says shadows of closed
+sets are closed.}{\emph{Continuous implies closed graph} (this uses only that \(Y\) is
+Hausdorff). Let \((x, y) ∉ G\), so \(y ≠ f(x)\). Choose disjoint open
+sets \(V ∋ y\) and \(W ∋ f(x)\). Then \(f^{-1}(W) × V\) is an open set
+containing \((x, y)\), and it misses \(G\): if
+\((x^{\prime}, f(x^{\prime}))\) were in it, \(f(x^{\prime})\) would lie
+in both \(W\) and \(V\). So the complement of \(G\) is open.
+
+\emph{Closed graph implies continuous} (this uses that \(Y\) is
+compact). Let \(V\) be open in \(Y\). The set \(F = G ∩ (X × (Y ∖ V))\)
+is closed in \(X × Y\), and its projection to \(X\) is
+\(\{x\;{:}\;f(x) ∉ V\} = X ∖ f^{-1}(V)\). By
+\xref{ex-IV-9.13}{exercise 9.13}, this projection is closed, so
+\(f^{-1}(V)\) is open. ∎
+
+Compactness is needed: \(f\;{:}\;ℝ → ℝ\) with \(f(x) = 1/x\) for
+\(x ≠ 0\) and \(f(0) = 0\) has the closed graph $\{xy=1\}\cup\{(0,0)\}$,
+but it is not continuous.}
+\answer{9.15}{This is a diagonal argument in topological form. To avoid the \(n\)-th
+point, shrink an open set so that its closure misses \(x_{n}\);
+compactness guarantees that the shrinking never runs out of points.}{\emph{Step 1.} Given a non-empty open set \(U\) and a point \(x\), there
+is a non-empty open \(V ⊆ U\) with \(x ∉ \bar{V}\). Indeed, choose
+\(y ∈ U\) with \(y ≠ x\): if \(x ∈ U\), this is possible because
+\(U ≠ \{x\}\), as \(\{x\}\) is not open; if \(x ∉ U\), any \(y ∈ U\)
+works. Choose disjoint open sets \(W_{1} ∋ x\) and \(W_{2} ∋ y\), and
+let \(V = W_{2} ∩ U\). Then \(V\) is open, non-empty \((y ∈ V)\) and
+\(V ⊆ U\). And \(W_{1}\) is an open set containing \(x\) that misses
+\(W_{2} ⊇ V\), so \(x ∉ \bar{V}\).
+
+\emph{Step 2.} Let \(n ↦ x_{n}\) be any map \(ℤ_{+} → X\). By step 1
+with \(U = X\) choose \(V_{1}\) with \(x_{1} ∉ \bar{V}_{1}\), and then,
+for each \(n ≥ 2\), \(V_{n} ⊆ V_{n-1}\) non-empty and open with
+\(x_{n} ∉ \bar{V}_{n}\).
+
+The closures \(\bar{V}_{1} ⊇ \bar{V}_{2} ⊇ \cdots\) are non-empty and
+closed, so by \xref{ex-IV-9.12}{exercise 9.12} some point \(x\) lies in
+all of them. Then \(x ≠ x_{n}\) for every \(n\), since
+\(x ∈ \bar{V}_{n}\) and \(x_{n} ∉ \bar{V}_{n}\). So the map is not onto.
+∎
+
+\([0, 1]\) is non-empty, compact (\xref{it-IV-9.9}{Theorem 9.9}) and
+Hausdorff, and no point \(p\) is open in it, since every interval around
+\(p\) contains other points. So \([0, 1]\) is uncountable, a proof that
+uses no decimal expansions (compare
+\xref{it-I-17.7}{Book I, Theorem 17.7}).}

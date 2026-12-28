@@ -1,0 +1,486 @@
+\gdef\seclabel{Core}\sectionpage{15}{Geometric morphisms, tensor products and group actions}{after Mac Lane and Moerdijk, §VII.1--3\par\lab{You need} \xref{sec-VIII-4}{Sections 4} (inverse images of sheaves),
+\xref{sec-VIII-9}{9} (slices) and \xref{sec-VIII-11}{11} (actions and
+coalgebras); \xref{sec-V-22}{Book V, section 22} (Kan extensions);
+\xref{sec-VII-28}{Book VII, section 28} (geometric morphisms and points)}
+
+\head{The question}
+
+\xref{sec-VII-28}{Book VII, section 28}, defines geometric morphisms and
+lists examples, mostly without proof. We now prove that the examples are
+what they claim to be, and we learn to compute with them.
+
+\head{The idea}
+
+A geometric morphism is the topos form of a continuous map. It is
+written in terms of what it does to sheaves: pull them back, push them
+forward. \xref{it-VIII-15.3}{Theorem 15.3} says that for sober spaces
+nothing is lost or added. A left exact functor
+\(\operatorname{Sh}(Y) → \operatorname{Sh}(X)\) with a right adjoint
+\emph{is} a continuous map \(X → Y\).
+
+\figVIIIfifteenPull
+
+\head{Geometric morphisms and their arrows}
+
+\nexttarget{it-\bookid-15.1}\statement{Definition 15.1}{Geometric morphisms and their category}{Mac Lane and Moerdijk, §VII.1}{A \emph{geometric morphism} \(f\;{:}\;ℱ → ℰ\) between toposes is an
+adjoint pair \(f^{*} ⊣ f_{*}\) with \emph{inverse image}
+\(f^{*}\;{:}\;ℰ → ℱ\) left exact and \emph{direct image}
+\(f_{*}\;{:}\;ℱ → ℰ\). It is \emph{essential} if \(f^{*}\) also has a
+left adjoint \(f_{!}\;{:}\;ℱ → ℰ\). The composite with \(g\;{:}\;𝒢 → ℱ\)
+has \((f ∘ g)^{*} = g^{*} ∘ f^{*}\) and \((f ∘ g)_{*} = f_{*} ∘ g_{*}\).}
+
+\figVIIIfifteenPair
+
+The geometric morphisms \(ℱ → ℰ\) are the objects of a category
+\(\operatorname{Hom}(ℱ, ℰ)\). Its arrows \(f ⇒ g\) are the natural
+transformations \(f^{*} → g^{*}\). Equivalently, they are the natural
+transformations \(g_{*} → f_{*}\), in the opposite direction
+(\xref{ex-VIII-15.10}{exercise 15.10}). When we say that a geometric
+morphism is \emph{unique}, we mean unique up to isomorphism in this
+category.
+
+\head{First examples: slices, sheaves, coalgebras}
+
+\nexttarget{it-\bookid-15.2}\statement{Proposition 15.2}{First examples}{Mac Lane and Moerdijk, §VII.1}{Let \(ℰ\) be a topos.
+
+(a) \emph{Slices.} Every arrow \(k\;{:}\;B → A\) of \(ℰ\) gives an
+essential geometric morphism \(ℰ/B → ℰ/A\) with inverse image \(k^{*}\),
+direct image \(Π_{k}\) and \(k_{!} = Σ_{k}\).
+
+(b) \emph{Sheaves.} For a Lawvere--Tierney topology \(j\) on \(ℰ\), the
+associated sheaf functor $a$ and the inclusion \(i\) form a geometric
+morphism \(\operatorname{Sh}_{j}(ℰ) → ℰ\), with \(a = i^{*}\) and the
+inclusion as direct image.
+
+(c) \emph{Coalgebras.} For a left exact comonad \(W\) on \(ℰ\), the
+forgetful functor \(V\;{:}\;ℰ_{W} → ℰ\) and the cofree functor \(R\)
+form a geometric morphism \(ℰ → ℰ_{W}\) with inverse image \(V\).}
+
+\figVIIIfifteenThree
+
+\emph{Proof.} (a) \(Σ_{k} ⊣ k^{*} ⊣ Π_{k}\)
+(\xref{sec-VIII-9}{section 9}), and \(k^{*}\) is left exact because it
+is a right adjoint.
+
+(b) \(a ⊣ i\), and $a$ is left exact (\xref{sec-VIII-10}{section 10}).
+
+(c) \(V ⊣ R\), and \(V\) preserves finite limits
+(\xref{it-VIII-11.9}{Theorem 11.9} and
+\xref{ex-VIII-11.7}{exercise 11.7}). ∎
+
+\head{From spaces to toposes}
+
+\emph{Continuous maps.} A continuous map \(φ\;{:}\;X → Y\) gives a
+geometric morphism \(\operatorname{Sh}(X) → \operatorname{Sh}(Y)\), also
+written \(φ\). Here \((φ_{*}E)(V) = E(φ^{-1}(V))\), and \(φ^{*}\) pulls
+back étale spaces; \xref{sec-VIII-4}{section 4} proves the adjunction
+and that \(φ^{*}\) is left exact.
+
+\nexttarget{it-\bookid-15.3}\statement{Theorem 15.3}{Maps of spaces are geometric morphisms}{cf. Mac Lane and Moerdijk, §VII.1}{Let \(X\) be a space and \(Y\) a sober space
+(\xref{it-IV-12.3}{Book IV, Definition 12.3}). Every geometric morphism
+\(\operatorname{Sh}(X) → \operatorname{Sh}(Y)\) is isomorphic to the one
+induced by exactly one continuous map \(X → Y\).}
+
+Mac Lane and Moerdijk prove this for Hausdorff \(Y\); Hausdorff spaces
+are sober (\xref{it-IV-12.13}{Book IV, Theorem 12.13}).
+
+\head{Proof, step by step: geometric morphisms between spaces are continuous maps (Theorem 15.3)}
+
+Let \(f\;{:}\;\operatorname{Sh}(X) → \operatorname{Sh}(Y)\) be a
+geometric morphism, with \(Y\) sober. The open sets of a space are
+visible in its topos, as the subobjects of 1. So we look at what
+\(f^{*}\) does to them.
+
+\begin{steps}
+\step{Restrict \(f^{*}\) to open sets.}{Left exact functors preserve the terminal object and monics.}{The subobjects of 1 in \(\operatorname{Sh}(Y)\) are the open sets
+\(V ⊆ Y\). As \(f^{*}\) preserves 1 and monics, \(f^{*}(V)\) is a
+subobject of 1 in \(\operatorname{Sh}(X)\), an open set \(h(V) ⊆ X\).
+This defines \(h\;{:}\;𝒪(Y) → 𝒪(X)\).}
+\step{\(h\) is a frame map}{\(f^{*}\) is a left adjoint, so it preserves coproducts and epics, and
+it preserves monics.}{(\xref{it-IV-11.3}{Book IV, Definition 11.3}). It preserves finite
+meets, since these are pullbacks. It preserves joins: the union of the
+\(V_{i}\) is the image of \(∐V_{i} → 1\), and \(f^{*}\) preserves
+coproducts and images.}
+\step{From the frame map to a map of points.}{This is \xref{it-IV-12.8}{Book IV, Theorem 12.8}, the only place where
+sobriety is used.}{There is exactly one continuous \(φ\;{:}\;X → Y\) with
+\(φ^{-1}(V) = h(V)\) for all \(V\).
+
+\figVIIIfifteenOpen}
+\step{\(f_{*} ≅ φ_{*}\).}{The outer isomorphisms are the Yoneda lemma, with \(V\) regarded as a
+sheaf. All of them are natural in \(E\) and in \(V\): an inclusion
+\(V^{\prime} ⊆ V\) goes to the only arrow \(h(V^{\prime}) → h(V)\)
+between subobjects of 1.}{For a sheaf \(E\) on \(X\) and \(V\) open in \(Y\),
+
+\display{\begin{aligned}
+f_*(E)(V) &\cong \mathrm{Hom}(V, f_*E) \cong \mathrm{Hom}(f^*V, E) \\ &= \mathrm{Hom}(\varphi^{-1}(V), E) \cong E(\varphi^{-1}(V)) = \varphi_*(E)(V).
+\end{aligned}}}
+\step{\(f^{*} ≅ φ^{*}\).}{Left adjoints of isomorphic functors are isomorphic
+(\xref{ex-V-6.15}{Book V, exercise 6.15}).}{}
+\step{\(φ\) is unique.}{Isomorphic subobjects of 1 are the same open set.}{If \(φ\) and \(ψ\) induce isomorphic geometric morphisms, then
+\(φ^{-1}(V) ≅ ψ^{-1}(V)\) as subobjects of 1, so they are equal open
+sets. By step 3, \(φ = ψ\). ∎}
+\end{steps}
+
+\head{The tensor product of functors}
+
+Between presheaf toposes, geometric morphisms come from functors. The
+tensor product is the calculus for these functors. A presheaf \(P\) is a
+\emph{right} \(𝒞\)-module without addition, a functor
+\(A\;{:}\;𝒞 → \mathbf{Set}\) is a \emph{left} one, and \(P ⊗ A\) glues
+them along the action of \(𝒞\).
+
+\nexttarget{it-\bookid-15.4}\statement{Definition 15.4}{Tensor product of functors}{Mac Lane and Moerdijk, §VII.2}{Let \(𝒞\) be a small category, \(P\) a presheaf on \(𝒞\), and
+\(A\;{:}\;𝒞 → ℰ\) a functor into a category with all small colimits. The
+\emph{tensor product} \(P ⊗_{𝒞} A\) is the colimit of the objects
+\(A(C)\) over the category of elements of \(P\), one copy of \(A(C)\)
+for each \(p ∈ P(C)\):
+
+\nopagebreak
+
+\display{P \otimes_{\mathcal{C}} A \;=\; \mathrm{colim}_{(C, p)}\, A(C) .}
+
+For \(ℰ = \mathbf{Set}\), this is the set of pairs \((p, a)\) with
+\(p ∈ P(C)\) and \(a ∈ A(C)\), for all \(C\), modulo the equivalence
+relation generated by
+
+\display{(p \cdot u,\, a) \sim (p,\, u \cdot a) \qquad (p \in P(C),\ u : C' \to C,\ a \in A(C')),}
+
+where \(u·a = A(u)(a)\). The class of \((p, a)\) is written \(p ⊗ a\).
+So \((p·u) ⊗ a = p ⊗ (u·a)\), as for modules over a ring.}
+
+\figVIIIfifteenTensor
+
+Everything one knows about \(⊗\) for modules suggests a true statement
+here: \(\operatorname{Hom}\)--tensor adjunction, tensoring with \(𝒞\)
+itself does nothing, and tensoring is right exact but in general not
+left exact.
+
+\nexttarget{it-\bookid-15.5}\statement{Theorem 15.5}{\(\operatorname{Hom}\) and tensor}{Mac Lane and Moerdijk, Theorem VII.2.1}{Let \(A\;{:}\;𝒞 → ℰ\) be as in \xref{it-VIII-15.4}{Definition 15.4},
+with \(ℰ\) locally small. The functor
+\({−} ⊗_{𝒞} A\;{:}\;\operatorname{PSh}(𝒞) → ℰ\) is left adjoint to
+\(E ↦ ℰ(A({−}), E)\):
+
+\nopagebreak
+
+\display{\mathcal{E}(P \otimes_{\mathcal{C}} A,\, E) \;\cong\; \mathrm{PSh}(\mathcal{C})\big(P,\, \mathcal{E}(A(-), E)\big).}
+
+Moreover \(y(C) ⊗_{𝒞} A ≅ A(C)\) and \(P ⊗_{𝒞} 𝒞(C, {−}) ≅ P(C)\), and
+every colimit-preserving functor \(\operatorname{PSh}(𝒞) → ℰ\) is
+isomorphic to \({−} ⊗_{𝒞} A\) for \(A =\) its composite with \(y\).}
+
+\emph{Proof.} \(P ⊗_{𝒞} A\) is the object \(L_{A}(P)\) of
+\xref{it-V-22.6}{Book V, Theorem 22.6}, which contains everything except
+the second isomorphism (\xref{ex-VIII-15.4}{exercise 15.4}). It is worth
+seeing the case \(ℰ = \mathbf{Set}\) directly.
+
+A map \(P ⊗_{𝒞} A → E\) is a family of functions \(t(p, a)\) with
+\(t(p·u, a) = t(p, u·a)\). For \(p ∈ P(C)\) let
+\(\bar{t}(p)\;{:}\;A(C) → E\) be the function \(a ↦ t(p, a)\). The
+condition says \(\bar{t}(p·u) = \bar{t}(p) ∘ A(u)\), that is,
+\(\bar{t}\) is a natural transformation from \(P\) to the presheaf
+\(C ↦ \mathbf{Set}(A(C), E)\). Note the directions: \(A\) is covariant,
+so this \(\operatorname{Hom}\) is contravariant in \(C\), as a presheaf
+must be. ∎
+
+\emph{Flat functors.} The functors \(A\) for which \({−} ⊗ A\) is left
+exact are the \emph{flat} ones. By \xref{it-VIII-15.5}{Theorem 15.5}
+they are exactly the functors that give geometric morphisms
+\(\mathbf{Set} → \operatorname{PSh}(𝒞)\)
+(\xref{sec-VIII-16}{section 16}). \xref{sec-VIII-17}{Section 17} does
+the same for functors \(𝒞 → ℰ\).
+
+\head{Functors between small categories}
+
+Between presheaf toposes there is one geometric morphism for each
+functor \(φ\;{:}\;𝒞 → 𝒟\), and usually many others
+(\xref{sec-VIII-17}{section 17}). The one from \(φ\) is special:
+\(φ^{*}\) is plain substitution, so it has adjoints on both sides. For
+general spaces the extra left adjoint is missing
+(\xref{ex-VIII-15.11}{exercise 15.11}).
+
+\nexttarget{it-\bookid-15.6}\statement{Theorem 15.6}{Functors give essential geometric morphisms}{Mac Lane and Moerdijk, VII.2.2}{Let \(φ\;{:}\;𝒞 → 𝒟\) be a functor between small categories. It induces
+an essential geometric morphism
+\(\operatorname{PSh}(𝒞) → \operatorname{PSh}(𝒟)\), also written \(φ\),
+with \(φ^{*}(Q) = Q ∘ φ^{\mathrm{op}}\) and
+
+\display{\varphi_!(P)(D) = P \otimes_{\mathcal{C}} \mathcal{D}(D, \varphi -), \qquad
+\varphi_*(P)(D) = \mathrm{PSh}(\mathcal{C})\big(\mathcal{D}(\varphi -, D),\, P\big).}}
+
+\figVIIIfifteenString
+
+\emph{Proof.} \emph{The left adjoint.} Let
+\(A = y ∘ φ\;{:}\;𝒞 → \operatorname{PSh}(𝒟)\). By
+\xref{it-VIII-15.5}{Theorem 15.5} and the Yoneda lemma,
+
+\display{\begin{aligned}
+\mathrm{PSh}(\mathcal{D})(P \otimes_{\mathcal{C}} A,\, Q) &\cong \mathrm{PSh}(\mathcal{C})\big(P,\, \mathrm{PSh}(\mathcal{D})(y\varphi(-), Q)\big) \\ &\cong \mathrm{PSh}(\mathcal{C})(P,\, \varphi^* Q).
+\end{aligned}}
+
+So \(φ_{!}(P) = P ⊗_{𝒞} A\) is a left adjoint of \(φ^{*}\). Colimits of
+presheaves are pointwise, which gives the formula. Hence \(φ^{*}\)
+preserves all limits.
+
+\emph{The right adjoint.} Limits and colimits are pointwise and
+\(φ^{*}\) only reindexes, so \(φ^{*}\) also preserves all colimits. By
+the last part of \xref{it-VIII-15.5}{Theorem 15.5},
+\(φ^{*} ≅ {−} ⊗_{𝒟} F\) with \(F = φ^{*} ∘ y\). Its right adjoint sends
+\(P\) to \(D ↦ \operatorname{PSh}(𝒞)(F(D), P)\), and
+\(F(D) = 𝒟(φ−, D)\). ∎
+
+In the language of \xref{sec-V-22}{Book V, section 22}, \(φ_{!}\) and
+\(φ_{*}\) are the left and the right Kan extension along
+\(φ^{\mathrm{op}}\).
+
+\head{The one map to \(\mathbf{Set}\): constant objects}
+
+\nexttarget{it-\bookid-15.7}\statement{Theorem 15.7}{Constant objects}{Mac Lane and Moerdijk, §VII.1}{Let \(ℰ\) be a topos with all set-indexed coproducts, for instance a
+Grothendieck topos. For a set \(S\) let \(Δ(S)\) be the coproduct of
+\(S\) copies of 1, and let \(Γ(E) = ℰ(1, E)\). Then \(Δ ⊣ Γ\), \(Δ\) is
+left exact, and \((Δ, Γ)\) is, up to isomorphism, the only geometric
+morphism \(ℰ → \mathbf{Set}\).}
+
+For \(ℰ = \operatorname{Sh}(X)\) this is the map from \(X\) to the
+one-point space. The proof uses one picture: an arrow into \(Δ(S)\) cuts
+its domain into pieces, one for each element of \(S\).
+
+\figVIIIfifteenPieces
+
+\head{Proof of Theorem 15.7, step by step}
+
+\begin{steps}
+\step{The adjunction.}{}{An arrow \(Δ(S) → E\) is a family of arrows \(1 → E\) indexed by \(S\),
+that is a function \(S → Γ(E)\).}
+\step{Arrows into \(Δ(S)\) are decompositions.}{}{In a topos, coproduct injections are monic and pairwise disjoint, and
+coproducts are stable under pullback, since pullback functors have right
+adjoints (\xref{sec-VIII-9}{section 9}). Let \(u\;{:}\;E → Δ(S)\), and
+let \(E_{s} ⊆ E\) be the pullback of the injection \(s\;{:}\;1 → Δ(S)\)
+along \(u\). Then \(E\) is the coproduct of the pairwise disjoint
+subobjects \(E_{s}\), and \(u\) is determined by the \(E_{s}\): it is
+\(E_{s} → 1 → Δ(S)\) on each part.
+
+Conversely every decomposition \(E = ∐E_{s}\) gives an arrow \(u\). For
+a function \(σ\;{:}\;S → R\), the arrow \(Δ(σ) ∘ u\) corresponds to the
+decomposition whose part at \(r\) is the union of the \(E_{s}\) with
+\(σ(s) = r\).}
+\step{\(Δ\) is left exact: what to show.}{}{Clearly \(Δ(1) = 1\), so it is enough to consider a pullback
+\(S ×_{R} T\) of functions \(σ\;{:}\;S → R\) and \(τ\;{:}\;T → R\). Let
+\(u\;{:}\;E → Δ(S)\) and \(v\;{:}\;E → Δ(T)\) satisfy
+\(Δ(σ) ∘ u = Δ(τ) ∘ v = w\). Let \((E_{s})\), \((F_{t})\) and
+\((G_{r})\) be the decompositions of \(u\), \(v\) and \(w\). Then \(E\)
+is the coproduct of the objects \(E_{s} ∩ F_{t}\), by stability.
+
+\figVIIIfifteenLeftExact}
+\step{\(Δ\) is left exact: the arrow exists.}{}{If \(σ(s) ≠ τ(t)\), then \(E_{s} ∩ F_{t}\) is contained in the parts of
+\(w\) at \(σ(s)\) and at \(τ(t)\), which are disjoint. So it is 0. Hence
+\(E\) is the coproduct of the \(E_{s} ∩ F_{t}\) with
+\((s, t) ∈ S ×_{R} T\). This decomposition gives an arrow
+\(E → Δ(S ×_{R} T)\) with components \(u\) and \(v\).}
+\step{\(Δ\) is left exact: it is the only one.}{}{For another such arrow has parts \(H(s, t) ⊆ E_{s} ∩ F_{t}\). Since the
+parts \(H(s^{\prime}, t^{\prime})\) with
+\((s^{\prime}, t^{\prime}) ≠ (s, t)\) are disjoint from
+\(E_{s} ∩ F_{t}\), stability gives \(E_{s} ∩ F_{t} = H(s, t)\).}
+\step{Uniqueness.}{}{This is \xref{it-VII-28.4}{Book VII, Theorem 28.4}. ∎}
+\end{steps}
+
+\head{Homomorphisms of groups}
+
+A group is a category with one object, and a homomorphism is a functor.
+So we expect three functors between categories of actions, and we now
+write them down. The group may live in any topos \(ℰ\)
+(\xref{sec-VIII-11}{section 11}).
+
+\nexttarget{it-\bookid-15.8}\statement{Theorem 15.8}{Homomorphisms of groups}{Mac Lane and Moerdijk, Theorem VII.3.1}{For an internal group \(G\) of a topos \(ℰ\), let \(B_{ℰ}(G)\) be the
+topos of \emph{right} \(G\)-objects. A homomorphism \(φ\;{:}\;G → H\) of
+internal groups induces an essential geometric morphism
+\(B_{ℰ}(G) → B_{ℰ}(H)\), as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  \(φ^{*}(Y)\) is \(Y\) with the action \(y·g = y·φ(g)\).
+\item
+  \(φ_{!}(X) = X ⊗_{G} H\) is the quotient of \(X × H\) by
+  \((x·g, h) ∼ (x, φ(g)h)\), that is, the coequaliser of the
+  corresponding two arrows \(X × G × H → X × H\). The group \(H\) acts
+  by \((x ⊗ h)·k = x ⊗ hk\).
+\item
+  \(φ_{*}(X) = \{t ∈ X^{H} \mid ∀h ∈ H\,∀g ∈ G\,(t(hφ(g)) = t(h)·g)\}\),
+  with \((t·k)(h) = t(kh)\).
+\end{itemize}}
+
+For \(ℰ = \mathbf{Set}\) this is \xref{it-VIII-15.6}{Theorem 15.6} for
+the functor \(φ\) between one-object categories.
+
+\head{Proof of Theorem 15.8, step by step}
+
+Right \(G\)-objects are left objects of the opposite group, so
+\(B_{ℰ}(G)\) is a topos (\xref{it-VIII-11.10}{Theorem 11.10}). We argue
+with generalised elements.
+
+\begin{steps}
+\step{\(φ_{!} ⊣ φ^{*}\): from \(f\) to \(t\).}{}{The functor \({−} × H\) preserves coequalisers, so the action of \(H\)
+on \(X × H\) passes to the quotient. Let \(f\;{:}\;X ⊗_{G} H → Y\) be an
+\(H\)-map. Put \(t(x) = f(x ⊗ 1)\). Then
+
+\display{t(x \cdot g) = f(x \cdot g \otimes 1) = f(x \otimes \varphi(g)) = f(x \otimes 1) \cdot \varphi(g) = t(x) \cdot \varphi(g),}
+
+so \(t\;{:}\;X → φ^{*}(Y)\) is a \(G\)-map.}
+\step{\(φ_{!} ⊣ φ^{*}\): from \(t\) to \(f\).}{}{Conversely, for a \(G\)-map \(t\) the arrow \((x, h) ↦ t(x)·h\)
+satisfies \(t(x·g)·h = t(x)·φ(g)h\). So it induces an arrow \(f\) on the
+quotient with \(f(x ⊗ h) = t(x)·h\), and \(f\) is an \(H\)-map. The two
+constructions are inverse to each other and natural.}
+\step{\(φ^{*} ⊣ φ_{*}\): from \(u\) to \(\bar{u}\).}{}{First, \(t·k\) satisfies the condition if \(t\) does, and
+\(((t·k)·k^{\prime})(h) = (t·k)(k^{\prime}h) = t(kk^{\prime}h)\), so
+\(φ_{*}(X)\) is a right \(H\)-object. For a \(G\)-map
+\(u\;{:}\;φ^{*}(Y) → X\) put \(\bar{u}(y)(h) = u(y·h)\). Then
+
+\display{\bar u(y)(h\varphi(g)) = u(y \cdot h\varphi(g)) = u(y \cdot h) \cdot g, \qquad
+\bar u(y \cdot k)(h) = u(y \cdot kh) = \bar u(y)(kh),}
+
+so \(\bar{u}\;{:}\;Y → φ_{*}(X)\) is an \(H\)-map.}
+\step{\(φ^{*} ⊣ φ_{*}\): back again.}{}{Conversely, an \(H\)-map \(t\;{:}\;Y → φ_{*}(X)\) gives
+\(u(y) = t(y)(1)\). It is a \(G\)-map, since
+\(u(y·φ(g)) = (t(y)·φ(g))(1) = t(y)(φ(g)) = t(y)(1)·g\). Again the
+constructions are inverse: \(t(y)(h) = (t(y)·h)(1) = t(y·h)(1)\).}
+\step{Left exactness.}{}{So \(φ^{*}\) has adjoints on both sides. It preserves finite limits,
+being a right adjoint. ∎}
+\end{steps}
+
+\head{Example: orbits and fixed points}
+
+Let \(G\) be a group and \(φ\;{:}\;G → 1\). Then
+\(B(1) = \mathbf{Set}\), and for a right \(G\)-set \(X\)
+\xref{it-VIII-15.8}{Theorem 15.8} gives
+
+\display{\varphi_!(X) = X/G \ \text{(orbits)}, \qquad \varphi^*(S) = S \ \text{with trivial action}, \qquad \varphi_*(X) = X^G \ \text{(fixed points)}.}
+
+Indeed \(X ⊗_{G} 1\) identifies \(x·g\) with \(x\), and a function
+\(t\;{:}\;1 → X\) with \(t(∗) = t(∗)·g\) is a fixed point. So \(φ\) is
+the geometric morphism \((Δ, Γ)\) of \xref{it-VIII-15.7}{Theorem 15.7},
+and here \(Δ\) has a further left adjoint.
+
+\emph{A small case.} Let \(G = \{1, g\}\) have two elements, and let
+\(X = \{1, 2, 3\}\) with \(g\) exchanging 1 and 2. There are two orbits,
+\(\{1, 2\}\) and \(\{3\}\), and one fixed point, 3.
+
+\figVIIIfifteenOrbits
+
+\emph{Check the adjunctions for \(S = \{a, b\}\).} A \(G\)-map
+\(X → φ^{*}(S)\) is a function that is constant on orbits. There are
+\(2^{2} = 4\) of them, as many as functions \(X/G → S\). A \(G\)-map
+\(φ^{*}(S) → X\) sends $a$ and \(b\) to fixed points. There is 1, as
+many as functions \(S → X^{G}\).
+
+\emph{\(φ_{!}\) is not left exact.} In \(X × X\) the element \(g\) fixes
+only \((3, 3)\), so the other eight points form four orbits. So
+\((X × X)/G\) has 5 elements, while \(X/G × X/G\) has 4. So \(φ_{!}\) is
+not the inverse image of a geometric morphism \(\mathbf{Set} → B(G)\),
+although it has the right adjoint \(φ^{*}\). The \emph{middle} functor
+\(φ^{*}\) is left exact, and it is the inverse image of
+\(φ\;{:}\;B(G) → \mathbf{Set}\).
+
+\begin{mistakes}
+\mistake{Taking the direction from \(f^{*}\).}{\(f\;{:}\;ℱ → ℰ\) has the direction of \(f_{*}\), and \(f^{*}\) goes
+from \(ℰ\) to \(ℱ\).}
+\mistake{Expecting every geometric morphism to be essential.}{This holds for slices and for functors between small categories, but
+fails already for the points of \(ℝ\)
+(\xref{ex-VIII-15.11}{exercise 15.11}).}
+\mistake{Thinking that \({−} ⊗_{𝒞} A\) gives a geometric morphism for every
+\(A\).}{It has a right adjoint, but it must also be left exact, which is a
+strong condition on \(A\).}
+\mistake{Forgetting sobriety in \xref{it-VIII-15.3}{Theorem 15.3}.}{If \(Y\) is not sober, there can be geometric morphisms that come from
+no map, and different maps can give isomorphic ones
+(\xref{sec-VII-28}{Book VII, section 28}, Example).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VIII-16}{Section 16} factors every geometric morphism into one
+like \xref{it-VIII-15.2}{Proposition 15.2} (c) followed by one like (b).
+\xref{sec-VIII-17}{Section 17} describes all geometric morphisms
+\(ℰ → \operatorname{PSh}(𝒞)\), for cocomplete \(ℰ\), as flat functors
+\(𝒞 → ℰ\). For a group \(G\) these are the \emph{torsors} of
+\xref{sec-VIII-18}{section 18}, so the topos of \(G\)-sets classifies
+principal bundles. Toposes, geometric morphisms and the arrows \(f ⇒ g\)
+form a 2-category, the subject of \xref{sec-VIII-26}{section 26}.
+Essential geometric morphisms are studied in the literature on
+\emph{cohesion} and \emph{local} and \emph{locally connected} toposes,
+for instance in Johnstone's \emph{Sketches of an Elephant}, Part C.
+
+\takeaway{Continuous maps into sober spaces, functors between small categories and
+homomorphisms of groups all are geometric morphisms. The tensor product
+\(P ⊗_{𝒞} A\) computes the left adjoints, and it is left adjoint to
+\(\operatorname{Hom}\). In the last two cases, substitution \(φ^{*}\)
+has adjoints on both sides, \(φ_{!} ⊣ φ^{*} ⊣ φ_{*}\).}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-15.3}{15.3},
+\xref{ex-\bookid-15.5}{15.5}, \xref{ex-\bookid-15.10}{15.10},
+\xref{ex-\bookid-15.11}{15.11}, \xref{ex-\bookid-15.12}{15.12}.
+
+\exercise{15.1}{}{}{Let \(B\) be an object of a topos \(ℰ\) and \(f\;{:}\;ℰ/B → ℰ\) the
+geometric morphism of \xref{it-VIII-15.2}{Proposition 15.2} (a) for
+\(B → 1\). Describe \(f_{!}\), \(f^{*}\) and, for \(ℰ = \mathbf{Set}\),
+\(f_{*}\).}
+\exercise{15.2}{}{}{Let \(k\;{:}\;B → A\) and \(l\;{:}\;C → B\) be arrows of \(ℰ\). Show
+that the composite of the geometric morphisms \(ℰ/C → ℰ/B → ℰ/A\) is
+isomorphic to the one induced by \(k ∘ l\).}
+\exercise{15.3}{}{}{Let \(𝒞\) be a small category and \(φ\;{:}\;𝒞 → \mathbf{1}\) the functor
+to the category with one arrow. Show that \(φ_{!}(P)\) is the colimit of
+\(P\) and \(φ_{*}(P)\) is its limit, for
+\(P\;{:}\;𝒞^{\mathrm{op}} → \mathbf{Set}\).}
+\exercise{15.4}{}{}{Show that \(p ⊗ u ↦ p·u\) is a bijection \(P ⊗_{𝒞} 𝒞(C, {−}) ≅ P(C)\).}
+\exercise{15.5}{}{}{Let \(G = \{1, g\}\) be the group with two elements, \(X = \{1, 2, 3\}\)
+the right \(G\)-set in which \(g\) exchanges 1 and 2, and
+\(A = \{a, b\}\) the left \(G\)-set in which \(g\) exchanges \(a\) and
+\(b\). List the elements of \(X ⊗_{G} A\).}
+\exercise{15.6}{}{}{Show that for every functor \(φ\) between small categories, \(φ^{*}\)
+preserves all limits and colimits, epics, monics and the natural numbers
+object.}
+\exercise{15.7}{}{cf. Mac Lane and Moerdijk, ch. VII, ex. 1}{Let \(C\) be an object of a small category \(𝒞\). Show that \(P ↦ P(C)\)
+is the inverse image of an essential geometric morphism
+\(\mathbf{Set} → \operatorname{PSh}(𝒞)\), and that its left adjoint
+sends a set \(S\) to the coproduct of \(S\) copies of \(y(C)\).}
+\exercise{15.8}{}{}{Let \(H\) be a subgroup of a group \(G\), \(φ\) the inclusion, and \(X\)
+a right \(H\)-set. Show that every element of \(φ_{!}(X)\) is \(x ⊗ r\)
+for exactly one \(x ∈ X\) and one \(r\) in a chosen set of
+representatives of the cosets \(Hr\). What is \(φ_{!}(1)\)?}
+\exercise{15.9}{◆}{cf. Mac Lane and Moerdijk, §VII.1}{Let \(φ\), \(ψ\;{:}\;X → Y\) be continuous maps. Show that there is at
+most one arrow \(φ ⇒ ψ\) in
+\(\operatorname{Hom}(\operatorname{Sh}(X), \operatorname{Sh}(Y))\), and
+that there is one if and only if \(φ^{-1}(V) ⊆ ψ^{-1}(V)\) for every
+open \(V ⊆ Y\).}
+\exercise{15.10}{◆}{}{Let \(f\), \(g\;{:}\;ℱ → ℰ\) be geometric morphisms. Construct a
+bijection between natural transformations \(f^{*} → g^{*}\) and natural
+transformations \(g_{*} → f_{*}\).}
+\exercise{15.11}{◆}{}{Let \(x ∈ ℝ\). Show that the point
+\(\mathbf{Set} → \operatorname{Sh}(ℝ)\) given by \(x\) is not essential.}
+\exercise{15.12}{◆}{cf. Mac Lane and Moerdijk, ch. VII, ex. 4}{Let \(φ\;{:}\;𝒞 → 𝒟\) be a functor between small categories. Show that
+\(φ_{!}(y(C)) ≅ y(φ(C))\), naturally in \(C\), and that \(φ_{!}\) is up
+to isomorphism the only colimit-preserving functor with this property.}
+\exercise{15.13}{◆}{cf. Mac Lane and Moerdijk, §VII.3}{Let \(φ\;{:}\;G → H\) be a continuous homomorphism of topological
+groups. Show that restriction along \(φ\) is the inverse image of a
+geometric morphism \(B(G) → B(H)\) between the toposes of continuous
+right actions (\xref{sec-VIII-7}{section 7}).}
+\exercise{15.14}{★}{}{Let \(φ\;{:}\;𝒞 → 𝒟\) be a full and faithful functor between small
+categories. Show that \(φ_{!}\) and \(φ_{*}\) are full and faithful.}
+\exercise{15.15}{★}{cf. Mac Lane and Moerdijk, ch. VII, ex. 2}{Let \(φ\), \(ψ\;{:}\;G → H\) be homomorphisms of groups. Show that the
+arrows \(φ ⇒ ψ\) in \(\operatorname{Hom}(B(G), B(H))\) correspond to the
+elements \(h ∈ H\) with \(φ(g)h = hψ(g)\) for all \(g ∈ G\). Deduce that
+all these arrows are isomorphisms, and that \(φ\) and \(ψ\) induce
+isomorphic geometric morphisms if and only if they are conjugate.}
+
+\hinthead
+
+\hint{15.9}{Look first at the component of \(φ^{*} → ψ^{*}\) at an open set \(V\),
+regarded as a sheaf. Every sheaf is a colimit of open sets.}
+\hint{15.10}{Use the Yoneda lemma on
+\(\operatorname{Hom}(f^{*}(E), F) ≅ \operatorname{Hom}(E, f_{*}(F))\).}
+\hint{15.11}{An inverse image with a left adjoint preserves infinite products.}
+\hint{15.12}{\(φ_{!}\) is a left adjoint of \(φ^{*}\); use the Yoneda lemma twice.}
+\hint{15.13}{For the right adjoint, combine \xref{it-VIII-15.8}{Theorem 15.8} for the
+discrete groups with the comonad of
+\xref{ex-VIII-11.10}{exercise 11.10}.}
+\hint{15.14}{Compute \(φ^{*}(φ_{!}(P))\) with \xref{ex-VIII-15.4}{exercise 15.4}.}
+\hint{15.15}{The underlying-set functor on right \(H\)-sets is represented by \(H\).}

@@ -1,0 +1,186 @@
+\gdef\seclabel{Core}\sectionpage{3}{Elementary properties of groups}{after Pinter, chapter 4\par\lab{You need} \xref{sec-II-1}{Sections 1} (inverses are unique,
+\xref{ex-II-1.12}{exercise 1.12}) and \xref{sec-II-2}{2} (the group
+axioms, the group \(D_{4}\))}
+
+\head{The question}
+
+In school algebra we divide both sides of an equation by the same
+number. What may we do in a group, where there is no division and $ab$
+need not be $ba$?
+
+\head{The idea}
+
+The rules of this section are the grammar of every group computation.
+Cancellation lets you divide on one side, but only on the same side:
+from \(ab = ca\) you cannot conclude \(b = c\) unless the group is
+abelian.
+
+The rule \((ab)^{-1} = b^{-1}a^{-1}\) is the socks-and-shoes rule: to
+undo ``socks then shoes'', take off the shoes first.
+
+\figIIthreeSocks
+
+\head{Cancellation and inverses}
+
+Throughout, \(G\) is a group and \(a\), \(b\), \(c ∈ G\).
+
+\nexttarget{it-\bookid-3.1}\statement{Theorem 3.1}{Cancellation}{Pinter, ch. 4, Theorem 1}{If \(ab = ac\), then \(b = c\). If \(ba = ca\), then \(b = c\).}
+
+\nexttarget{it-\bookid-3.2}\statement{Theorem 3.2}{}{Pinter, ch. 4, Theorem 2}{If \(ab = e\), then \(a = b^{-1}\) and \(b = a^{-1}\).}
+
+\nexttarget{it-\bookid-3.3}\statement{Theorem 3.3}{Inverse of a product}{Pinter, ch. 4, Theorem 3}{\((ab)^{-1} = b^{-1}a^{-1}\) and \((a^{-1})^{-1} = a\).}
+
+The three theorems at a glance:
+
+\nopagebreak
+
+\display{\begin{array}{lll}
+ab = ac \Rightarrow b = c \qquad & ba = ca \Rightarrow b = c \qquad & (ab)^{-1} = b^{-1}a^{-1} \\[3pt]
+\multicolumn{2}{l}{ab = e \Rightarrow a = b^{-1} \text{ and } b = a^{-1}} & (a^{-1})^{-1} = a
+\end{array}}
+
+\head{Proof, step by step: cancellation and inverses (Theorems 3.1 to 3.3)}
+
+\begin{steps}
+\step{Cancellation.}{There is no division in a group; associativity moves the brackets so
+that \(a^{-1}\) and \(a\) can meet.}{Multiply \(ab = ac\) on the left by \(a^{-1}\) and regroup:
+\((a^{-1}a)b = (a^{-1}a)c\), so \(eb = ec\) and \(b = c\). The case
+\(ba = ca\) is the same, multiplying on the right.}
+\step{One product equal to \(e\) is enough.}{This is uniqueness of inverses in disguise.}{If \(ab = e\), then \(ab = aa^{-1}\), and step 1 gives \(b = a^{-1}\).
+Also \(ab = e = b^{-1}b\), and right cancellation gives \(a = b^{-1}\).}
+\step{The inverse of a product.}{To prove that something is an inverse, you never need a formula: show
+that the product is \(e\), and step 2 does the rest.}{\((ab)(b^{-1}a^{-1}) = a(bb^{-1})a^{-1} = aea^{-1} = e\). By step 2,
+\(b^{-1}a^{-1}\) is the inverse of $ab$.}
+\step{The inverse of an inverse.}{}{Finally, \(a^{-1}a = e\), so by step 2, \(a\) is the inverse of
+\(a^{-1}\). ∎}
+\end{steps}
+
+\nexttarget{it-\bookid-3.4}\statement{Corollary 3.4}{Uniqueness}{}{A group has exactly one identity element, and each element has exactly
+one inverse.}
+
+\emph{Proof.} Two identities are equal by
+\xref{ex-II-1.7}{exercise 1.7}. If \(b\) and \(c\) are both inverses of
+\(a\), then \(ab = e = ac\), and cancellation gives \(b = c\). ∎
+
+\head{Example: two equations in \(D_{4}\)}
+
+Equations are solved by multiplying by inverses on the correct side. The
+equation \(ax = b\) has the unique solution \(x = a^{-1}b\), and
+\(xa = b\) has \(x = ba^{-1}\) (\xref{ex-II-3.14}{exercise 3.14}).
+
+Solve \(rx = s\) in \(D_{4}\). Multiply on the left by
+\(r^{-1} = r^{3}\): \(x = r^{3}s\), one of the reflections. Check:
+\(r(r^{3}s) = r^{4}s = s\).
+
+By contrast, \(xr = s\) gives \(x = sr^{-1} = sr^{3} = rs\), a different
+element, because \(D_{4}\) is not abelian. (Using \(sr = r^{3}s\) three
+times, \(sr^{3} = r^{9}s = rs\).)
+
+\figIIthreeRows
+
+\head{Products of several factors}
+
+\emph{Notation.} By associativity, a product of several factors has the
+same value however it is bracketed, so we leave out brackets: $abc$,
+$abcd$. (This general fact is proved by induction on the number of
+factors; we do not give the proof.)
+
+For \(n ≥ 1\), \(a^{n} = aa\cdots a\) with \(n\) factors;
+\xref{sec-II-9}{section 9} extends this to all integers \(n\). In
+\emph{additive notation}, used only for abelian groups, we write
+\(a + b\), 0, \({−}a\) and $na$ instead of $ab$, \(e\), \(a^{-1}\) and
+\(a^{n}\).
+
+\head{Order and direct product}
+
+\nexttarget{it-\bookid-3.5}\statement{Definition 3.5}{Order of a group}{}{The \emph{order} of a finite group \(G\), written \(| G|\), is its
+number of elements.}
+
+Direct products build bigger groups from smaller ones.
+
+\nexttarget{it-\bookid-3.6}\statement{Definition 3.6}{Direct product}{}{For groups \(G\) and \(H\), the \emph{direct product} \(G × H\) is the
+set of pairs \((a, b)\) with \(a ∈ G\) and \(b ∈ H\), with the operation
+\((a, b)(c, d) = (ac, bd)\). It is a group: each axiom holds coordinate
+by coordinate, the identity is \((e, e)\), and the inverse of \((a, b)\)
+is \((a^{-1}, b^{-1})\).}
+
+For example, \(ℤ_{2} × ℤ_{2}\) has four elements, and each of them is
+its own inverse.
+
+\figIIthreeProduct
+
+\begin{mistakes}
+\mistake{Cancelling across sides.}{\(ab = ca\) does not give \(b = c\) (\xref{ex-II-3.10}{exercise 3.10}).
+Cancel \(a\) only when it stands on the same side in both products.}
+\mistake{Writing \((ab)^{-1} = a^{-1}b^{-1}\).}{\((ab)^{-1} = b^{-1}a^{-1}\). The other order is right only when
+\(ab = ba\) (\xref{ex-II-3.9}{exercise 3.9}).}
+\mistake{Writing fractions \(a/b\) in a non-abelian group.}{\(a/b\) could mean \(ab^{-1}\) or \(b^{-1}a\), which can differ. Write
+\(ab^{-1}\) or \(b^{-1}a\), whichever is meant.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+The proof in \xref{ex-II-1.12}{exercise 1.12} that inverses are unique
+uses only associativity and the identity. So it works for any invertible
+arrow in any category (\xref{sec-V-1}{Book V, section 1}), and so does
+the rule \((g ∘ f)^{-1} = f^{-1} ∘ g^{-1}\).
+
+The direct product \(G × H\) is the first example of a \emph{product},
+an object defined by a universal property: homomorphisms
+(\xref{sec-II-13}{section 13}) from a group \(K\) into \(G × H\)
+correspond exactly to pairs of homomorphisms \(K → G\) and \(K → H\).
+Products are among the simplest \emph{limits}
+(\xref{sec-V-12}{Book V, section 12}).
+
+\takeaway{Cancel and solve on the correct side, and invert products in reverse
+order.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-3.1}{3.1},
+\xref{ex-\bookid-3.2}{3.2}, \xref{ex-\bookid-3.7}{3.7},
+\xref{ex-\bookid-3.10}{3.10}, \xref{ex-\bookid-3.14}{3.14}.
+
+\exercise{3.1}{}{cf. Pinter, ch. 4}{Solve for \(x\) in a group:
+
+(a) \(axb = c\);
+
+(b) \(axa^{-1} = b\);
+
+(c) \((ax)^{-1} = b\).}
+\exercise{3.2}{◆}{}{Prove that if \(x^{2} = e\) for every \(x\) in \(G\), then \(G\) is
+abelian.}
+\exercise{3.3}{◆}{}{Prove that \((ab)^{2} = a^{2}b^{2}\) if and only if \(ab = ba\).}
+\exercise{3.4}{}{cf. Pinter, ch. 4}{Prove that if \(ab = ba\), then \(ab^{-1} = b^{-1}a\).}
+\exercise{3.5}{}{}{Prove that \((abc)^{-1} = c^{-1}b^{-1}a^{-1}\).}
+\exercise{3.6}{}{}{In \(D_{4}\), compute \((rs)^{-1}\) in two ways: with the formula for
+the inverse of a product, and by noticing what kind of element \(rs\)
+is.}
+\exercise{3.7}{◆}{cf. Pinter, ch. 4}{Prove that a finite group of even order contains an element \(x ≠ e\)
+with \(x = x^{-1}\).}
+\exercise{3.8}{}{cf. Pinter, ch. 4}{Show that \(G × H\) is abelian if and only if both \(G\) and \(H\) are
+abelian.}
+\exercise{3.9}{◆}{}{Prove that if \((ab)^{-1} = a^{-1}b^{-1}\) for all \(a\), \(b\) in
+\(G\), then \(G\) is abelian.}
+\exercise{3.10}{}{}{Find elements \(a\), \(b\), \(c\) of \(D_{4}\) with \(ab = ca\) but
+\(b ≠ c\).}
+\exercise{3.11}{}{}{Find all \(x\) in \(D_{4}\) with \(x^{2} = r^{2}\).}
+\exercise{3.12}{◆}{cf. Pinter, ch. 4}{Prove that if \(a^{2} = b^{2} = (ab)^{2} = e\), then \(ab = ba\).}
+\exercise{3.13}{}{cf. Pinter, ch. 4}{In an abelian group, prove by induction that \((ab)^{n} = a^{n}b^{n}\)
+for every \(n ≥ 1\).}
+\exercise{3.14}{}{}{Prove that \(ax = b\) has exactly one solution \(x\) in \(G\). Deduce
+that the map \(x ↦ ax\) is a bijection from \(G\) to \(G\).}
+\exercise{3.15}{★}{}{Suppose that for some \(k ≥ 1\), \((ab)^{i} = a^{i}b^{i}\) holds for all
+\(a\), \(b ∈ G\) and for each of the three consecutive exponents
+\(i = k\), \(k + 1\), \(k + 2\). Prove that \(G\) is abelian.}
+
+\hinthead
+
+\hint{3.2}{Write \(ab = (ab)^{-1}\) and use the inverse of a product.}
+\hint{3.3}{Expand both sides and cancel \(a\) on the left and \(b\) on the right.}
+\hint{3.7}{Pair each element with its inverse.}
+\hint{3.9}{Take inverses of both sides.}
+\hint{3.12}{$abab$ \(= e\) gives \(ab = (ab)^{-1}\).}
+\hint{3.15}{Comparing the cases \(i = k\) and \(i = k + 1\) gives
+\(b^{k}a = ab^{k}\). Comparing \(k + 1\) and \(k + 2\) gives the same
+with \(k + 1\). Combine.}

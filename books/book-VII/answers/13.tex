@@ -1,0 +1,156 @@
+\answerhead{sec-\bookid-13}{13}{Intuitionistic logic and Kripke frames in a topos}
+
+\answer{13.1}{}{For every \(x\), \(x ≤ (a ⇒ a)\) if and only if \(a ∧ x ≤ a\), which
+always holds. So \(a ⇒ a\) is above every element: it is the greatest
+element. Hence a Heyting algebra in the sense of
+\xref{it-VII-13.3}{Definition 13.3} has a least and a greatest element
+and satisfies \(x ∧ a ≤ b ⟺ x ≤ (a ⇒ b)\), which is
+\xref{it-VI-11.1}{Book VI, Definition 11.1}; the converse is clear. ∎}
+\answer{13.2}{}{A chain is a lattice with \(a ∧ b = \operatorname{min}(a, b)\) and
+\(a ∨ b = \operatorname{max}(a, b)\). We need: \(x ≤ (a ⇒ b)\) if and
+only if \(\operatorname{min}(a, x) ≤ b\). If \(a ≤ b\), then
+\(\operatorname{min}(a, x) ≤ a ≤ b\) for every \(x\), so \(a ⇒ b = 1\)
+works. If \(b < a\), then \(\operatorname{min}(a, x) ≤ b\) holds if and
+only if \(x ≤ b\): if \(x ≤ b\) the minimum is \(≤ b\), and if \(x > b\)
+both \(a\) and \(x\) are \(> b\). So \(a ⇒ b = b\) works. With the least
+element 0, \(L\) is a Heyting algebra. ∎}
+\answer{13.3}{}{By \xref{ex-VII-13.2}{exercise 13.2}, \(m ⇒ 0 = 0\), then \(0 ⇒ m = 1\),
+and then \(1 ⇒ m = m\). So the value is \(m\), not 1: this classical
+tautology (Peirce's law) is not valid in the chain. In particular the
+chain is not a Boolean algebra.
+
+\(¬0 = 1\), \(¬m = m ⇒ 0 = 0\) and \(¬1 = 0\). So for every \(x\),
+\(¬x\) is 0 or 1. If \(¬x = 1\) the join is 1, and if \(¬x = 0\) then
+\(¬¬x = ¬0 = 1\). So \(¬x ∨ ¬¬x = 1\) for every \(x\), although
+\(m ∨ ¬m = m ≠ 1\). ∎}
+\answer{13.4}{}{An object of \(\mathbf{Set}^{2}\) is a pair of sets, the terminal object
+is \((\{∗\}, \{∗\})\), and a subobject of it is a pair
+\((A^{\prime}, B^{\prime})\) of subsets of \(\{∗\}\), ordered
+componentwise. So \(\operatorname{Sub}(1) ≅ 𝒫(\{0, 1\})\), a Boolean
+algebra with \(0 ≠ 1\). By \xref{it-VII-13.5}{Theorem 13.5} and
+\xref{sec-VII-9}{section 9}, \(\mathbf{Set}^{2} ⊨ α\) if and only if
+\(α\) is a tautology. It has four truth values, so it is not bivalent:
+bivalence is sufficient for classical validity
+(\xref{sec-VII-9}{section 9}), but not necessary.}
+\answer{13.5}{}{If \(I = \{i\}\), a bundle over \(I\) is just a set, \(\mathbf{Bn}(I)\)
+is equivalent to \(\mathbf{Set}\), and the statement is that
+\(\mathbf{Set}\) validates exactly the tautologies. If \(I = ∅\), the
+only bundle is \(∅ → ∅\), so \(\mathbf{Bn}(∅)\) is a degenerate topos:
+\(\operatorname{Sub}(1)\) has one element, \(0 = 1\), and every sentence
+is valid. This is why \(I ≠ ∅\) is needed in
+\xref{it-VII-13.6}{Corollary 13.6} (b).}
+\answer{13.6}{}{\(M(π) = \{1\}\). \({∼}π\) holds at \(p\) iff \(π\) holds at no
+\(q ≥ p\); both stages have 1 above them, so \(M({∼}π) = ∅\). Then
+\(M({∼}{∼}π) = \{0, 1\}\), \(M(π ∨ {∼}π) = \{1\} ∪ ∅ = \{1\}\),
+\(M({∼}π ∨ {∼}{∼}π) = \{0, 1\}\), and \(M({∼}{∼}π ⊃ π) =\) \{\(p\) :
+every \(q ≥ p\) lies in \(\{1\}\)\} \(= \{1\}\).}
+\answer{13.7}{}{\(P^{+}\) is a topology by \xref{it-IV-1.10}{Book IV, Theorem 1.10} (a).
+The interior of a set \(X ⊆ P\) is the largest hereditary subset of
+\(X\), which is \(X\)° \(= \{p\;{:}\;[p) ⊆ X\}\): this set is hereditary
+(if \(p ≤ q\), then \([q) ⊆ [p)\)), it is contained in \(X\)
+\((p ∈ [p))\), and every hereditary \(U ⊆ X\) satisfies \([p) ⊆ U ⊆ X\)
+for \(p ∈ U\). Now \(¬S =\) \{\(p\) : no \(q ≥ p\) lies in \(S\)\}
+\(= \{p\;{:}\;[p) ⊆ P ∖ S\}\), and \(S ⇒ T =\) \{\(p\) : every \(q ≥ p\)
+in \(S\) lies in \(T\)\} \(= \{p\;{:}\;[p) ⊆ (P ∖ S) ∪ T\}\). ∎}
+\answer{13.8}{}{For \(χ\), \(ψ\;{:}\;d → Ω\),
+\(({∧} ∘ ⟨χ, ψ⟩) ∘ h = {∧} ∘ ⟨χ ∘ h, ψ ∘ h⟩\), and likewise for \(∨\)
+and \(⇒\); \((¬ ∘ χ) ∘ h = ¬ ∘ (χ ∘ h)\);
+\({\operatorname{true}_{d}} ∘ h = {\operatorname{true}} ∘ {!}_{d} ∘ h = {\operatorname{true}} ∘ {!}_{e} = \operatorname{true}_{e}\),
+and likewise
+\({\operatorname{false}_{d}} ∘ h = \operatorname{false}_{e}\). So
+\(χ ↦ χ ∘ h\) preserves all the operations of
+\xref{it-VII-13.4}{Theorem 13.4} (c), and hence the order.
+
+By pasting pullbacks, the pullback of \(f\) along \(h\) has character
+\(χ_{f} ∘ h\). Under the isomorphisms of
+\xref{it-VII-13.4}{Theorem 13.4} (c), pulling back along \(h\) is
+therefore \(χ ↦ χ ∘ h\), and it preserves \(∩\), \(∪\), \(⇛\), \(−\), 0
+and 1. ∎}
+\answer{13.9}{The formula says ``\(m\) is in \(B ⇒ C\) if every multiple \(n \ast m\)
+that lands in \(B\) lands in \(C\)''; the identity \(e\) recovers \(m\)
+itself, and the left-ideal property moves from \(m\) to its multiples.}{\emph{Left ideal.} Let \(m ∈ B ⇒ C\) and \(k ∈ M\). For every \(n\),
+\(n \ast (k \ast m) = (n \ast k) \ast m\), so \(n \ast (k \ast m) ∈ B\)
+implies \((n \ast k) \ast m ∈ C\), that is \(n \ast (k \ast m) ∈ C\). So
+\(k \ast m ∈ B ⇒ C\).
+
+\emph{Adjunction.} Let \(D\) be a left ideal. If \(D ⊆ B ⇒ C\) and
+\(m ∈ B ∩ D\), then \(ω(m, B) ⊆ ω(m, C)\) and \(e ∈ ω(m, B)\), so
+\(e ∈ ω(m, C)\), that is \(m ∈ C\). So \(B ∩ D ⊆ C\).
+
+Conversely, let \(B ∩ D ⊆ C\) and \(m ∈ D\). If \(n \ast m ∈ B\), then
+\(n \ast m ∈ D\) because \(D\) is a left ideal, so
+\(n \ast m ∈ B ∩ D ⊆ C\). So \(ω(m, B) ⊆ ω(m, C)\) and \(m ∈ B ⇒ C\).
+Hence \(D ⊆ B ⇒ C\) iff \(B ∩ D ⊆ C\). With least element \(∅\), \(L\)
+is a Heyting algebra. ∎}
+\answer{13.10}{By step 5 of the walkthrough, \({−}{−}f\) has character
+\(¬ ∘ ¬ ∘ χ_{f}\), so any \(f\) whose character takes the value
+\(\{0\}\) works; \(⊤\), with character \(1_{Ω}\), is the simplest.}{A subobject of the one-point \(M_{2}\)-set 1 is a sub-\(M_{2}\)-set of
+it: \(∅\) or 1. So \(\operatorname{Sub}(1)\) is the two-element Boolean
+algebra, and by \xref{it-VII-13.5}{Theorem 13.5} and
+\xref{sec-VII-9}{section 9}, \(M_{2} ⊨ α\) iff \(α\) is a tautology.
+
+In \xref{sec-VII-9}{section 9}, \(¬\{0\} = ∅\) and \(¬∅ = M\), so
+\(¬ ∘ ¬\) sends \(\{0\}\) to \(M ≠ \{0\}\); hence \(¬ ∘ ¬ ≠ 1_{Ω}\) and
+\(M_{2}\) is not Boolean by \xref{it-VII-13.7}{Theorem 13.7}.
+
+For \(f = ⊤\), the sub-\(M_{2}\)-set \(\{M\}\) of \(Ω\), the subobject
+\({−}{−}⊤\) has character \(¬ ∘ ¬\), so it is
+\(\{B ∈ Ω\;{:}\;¬¬B = M\}\). Since \(¬¬∅ = ∅\), \(¬¬\{0\} = M\) and
+\(¬¬M = M\), we get \({−}{−}⊤ = \{\{0\}, M\} ≠ \{M\} = ⊤\). ∎}
+\answer{13.11}{}{By \xref{it-VII-13.5}{Theorem 13.5} it is enough to show that the
+sentence is valid in a Heyting algebra \(H\) that is a chain. Let \(a\),
+\(b ∈ H\). In a chain \(a ≤ b\) or \(b ≤ a\), and \(x ≤ y\) gives
+\(x ⇒ y = 1\) (\xref{ex-VII-13.2}{exercise 13.2}). So
+\((a ⇒ b) ∨ (b ⇒ a) = 1\), and every valuation gives the sentence the
+value 1. For a topos that does not validate it: \(\mathbf{Top}(ℝ)\), by
+\xref{it-VII-13.6}{Corollary 13.6} (c) and
+\xref{it-VI-11.10}{Book VI, Proposition 11.10} (b).
+(\xref{sec-VII-16}{Section 16} gives another: \(\mathbf{Set}^{P}\) for
+the frame \(0 < 1\), \(0 < 2\).) ∎}
+\answer{13.12}{\({∼}{∼}α\) at \(p\) means ``\(α\) is never refuted after \(p\)''; a
+stage refuting \(α\) would have to be incompatible with a stage knowing
+\(α\), and directedness forbids that.}{Let \(M\) be a model on \(P\) and \(p\) a stage. If \(M ⊨_{p} {∼}α\), we
+are done. Otherwise some \(q ≥ p\) has \(M ⊨_{q} α\). Let \(r ≥ p\). By
+directedness \(q\) and \(r\) have an upper bound \(s\), and
+\(M ⊨_{s} α\) by persistence; so \({∼}α\) fails at \(r\). Hence no
+\(r ≥ p\) satisfies \({∼}α\), that is \(M ⊨_{p} {∼}{∼}α\). Either way
+\(M ⊨_{p} {∼}α ∨ {∼}{∼}α\). ∎}
+\answer{13.13}{}{\(P\) is not discrete \((0 < 1)\), so \(π ∨ {∼}π\) is not valid
+(\xref{it-VII-13.12}{Theorem 13.12} (a)). \(P\) is directed: any two
+stages have the upper bound 3. So \({∼}π ∨ {∼}{∼}π\) is valid
+(\xref{it-VII-13.11}{Proposition 13.11}, or
+\xref{ex-VII-13.12}{exercise 13.12}). \(P\) is not weakly linear:
+\(0 ≤ 1\) and \(0 ≤ 2\) with 1, 2 incomparable. So
+\((π_{1} ⊃ π_{2}) ∨ (π_{2} ⊃ π_{1})\) is not valid
+(\xref{it-VII-13.12}{Theorem 13.12} (b)); the counter-model is
+\(V(π_{1}) = [1) = \{1, 3\}\), \(V(π_{2}) = [2) = \{2, 3\}\).}
+\answer{13.14}{Translate the arrow equation into a statement about subobjects with
+\xref{it-VII-12.3}{Theorem 12.3}, then into Heyting algebra with
+\xref{it-VII-13.4}{Theorem 13.4}; one inclusion is free, and the other
+is (C) of \xref{it-VII-13.7}{Theorem 13.7}.}{The subobjects \({−}{−}⊤\) and \(⊤\) of \(Ω\) have characters \(¬ ∘ ¬\)
+and \(1_{Ω}\) (walkthrough, steps 1 and 4). By
+\xref{it-VII-12.3}{Theorem 12.3} (3), \(f ⊆ g\) iff
+\({⇒} ∘ ⟨χ_{f}, χ_{g}⟩ = \operatorname{true}_{d}\); so
+\({⇒} ∘ ⟨¬ ∘ ¬, 1_{Ω}⟩ = \operatorname{true}_{Ω}\) iff \({−}{−}⊤ ⊆ ⊤\).
+In every Heyting algebra \(x ≤ ¬¬x\)
+(\xref{it-VI-11.2}{Book VI, Proposition 11.2} (d)), so \(⊤ ⊆ {−}{−}⊤\)
+by \xref{it-VII-13.4}{Theorem 13.4} (b). Hence the equation holds iff
+\({−}{−}⊤ ≃ ⊤\), iff (\(Ω\)-axiom) \(¬ ∘ ¬ = 1_{Ω}\), iff \(ℰ\) is
+Boolean (\xref{it-VII-13.7}{Theorem 13.7}). ∎
+
+In \(M_{2}\) the arrow \({⇒} ∘ ⟨¬ ∘ ¬, 1_{Ω}⟩\) is therefore not
+\(\operatorname{true}_{Ω}\), although \(M_{2} ⊨ {∼}{∼}π ⊃ π\)
+(\xref{ex-VII-13.10}{exercise 13.10}). The sentence is valid because
+every \emph{truth value} \(x\) satisfies
+\(¬¬x ⇒ x = \operatorname{true}\); the arrow fails at the
+\emph{generalised} element \(1_{Ω}\;{:}\;Ω → Ω\), which is not a truth
+value.}
+\answer{13.15}{As in \xref{it-VII-13.12}{Theorem 13.12}, make the letter true exactly
+from one of the two ``bad'' stages on; the other bad stage then refutes
+it forever.}{Suppose \(P\) is not directed: \(p ≤ q\) and \(p ≤ r\), and no \(s\)
+satisfies \(q ≤ s\) and \(r ≤ s\). Let \(V(π) = [q)\), a hereditary set.
+Then \({∼}π\) fails at \(p\), because \(q ≥ p\) and \(π\) holds at
+\(q\). And \({∼}π\) holds at \(r\): a stage \(s ≥ r\) with \(π\) would
+satisfy \(s ≥ q\), giving a common upper bound. So \({∼}{∼}π\) fails at
+\(p\), because \(r ≥ p\) and \({∼}π\) holds at \(r\). Hence
+\({∼}π ∨ {∼}{∼}π\) fails at \(p\), and \(P ⊭ {∼}π ∨ {∼}{∼}π\). ∎}

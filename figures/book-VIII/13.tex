@@ -1,0 +1,57 @@
+% Section VIII.13
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIIthirteenStairs}{\drawing{\begin{tikzpicture}[x=1.35cm,y=.62cm]
+\foreach \k in {0,...,4} {\node[gr] at (\k,.9) {$[\k]$}; \fill[bg] (\k-.36,-4.4) rectangle (\k+.36,.35);}
+\foreach \n in {0,...,4} \node[left] at (-.6,-\n) {$F_{\n}$};
+\foreach \n in {0,...,4} \foreach \k in {0,...,4} {\ifnum\k<\n \node[gr] at (\k,-\n) {$\varnothing$}; \else \node[hot] at (\k,-\n) {}; \fi}
+\node at (4.8,-2) {$\cdots$}; \node at (-.86,-4.9) {$\vdots$}; \foreach \k in {0,...,4} \node at (\k,-4.9) {$\vdots$}; \node[left,gr,font=\small] at (-.45,.9) {stages};
+\end{tikzpicture}}{\lab{No stage has them all.} A point means that $F_n$ has elements at that stage, $\varnothing$ means that it has none. Every row has points, so every $F_n$ is non-empty. But the column of $[n]$ has an empty place in the row of $F_{n+1}$. An element of the product would need a full column.}}
+
+\newcommand{\figVIIIthirteenArrow}{\drawing{\begin{tikzpicture}[x=1.15cm,y=1.35cm]
+\foreach \i in {0,...,4} {\node[pt,label=above:$\i$] (a\i) at (\i,1) {};} \foreach \i in {0,1,2} {\node[pt,label=below:$\i$] (b\i) at (\i,0) {}; \draw[act] (a\i) -- (b\i);}
+\draw[go,dashed] (a3) -- (b1); \draw[go,dashed] (a4) -- (b2); \node[left] at (-.4,1) {$[4]$}; \node[left] at (-.4,0) {$[2]$};
+\end{tikzpicture}}{\lab{An arrow $[4]\to[2]$ of $\mathcal{A}$.} It must fix $0$, $1$ and $2$ (blue). The points $3$ and $4$ may go anywhere (dashed). So there are $3^2=9$ such arrows, and none from $[2]$ to $[4]$.}}
+
+\newcommand{\figVIIIthirteenDense}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.6em,row sep=2.4em]
+Q \figVIIcorner \arrow[r] \arrow[d, tail, "\text{dense}"'] \& H_{n+1} \arrow[d, tail, "\text{dense}"] \\ H_n \arrow[r, "u"'] \& F_{n+1}
+\end{tikzcd}\hspace{3em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.6em,row sep=2.4em]
+g \arrow[r, mapsto] \arrow[d, mapsto] \& h \arrow[d, mapsto] \\ g \arrow[r, mapsto] \& u(g)=h
+\end{tikzcd}}}
+
+\newcommand{\figVIIIthirteenTwo}{\inlinedrawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[hot,label=left:$m+1$] (s) at (0,0) {}; \node[pt,label=above:$n+1$] (a) at (3,.6) {}; \node[pt,label=below:$g(n+1)$] (b) at (3,-.6) {}; \node[pt,label={[xshift=1mm]right:$g(n+1)$}] (c) at (6,0) {};
+\draw[go] (s) -- node[above,text=black] {$f$} (a); \draw[go,dashed] (s) -- node[below,text=black] {$f'$} (b); \draw[act] (a) -- node[above,text=black] {$g$} (c); \draw[act] (b) -- node[below,text=black] {$g$} (c);
+\node[gr] at (0,-1.45) {$[m+1]$}; \node[gr] at (3,-1.45) {$[m]$}; \node[gr] at (6,-1.45) {$[n]$};
+\end{tikzpicture}}}
+
+\newcommand{\figVIIIthirteenSections}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.6em,row sep=2.6em]
+L' \figVIIcorner \arrow[r] \arrow[d] \& \big(\coprod_n F_n\big)^{N} \arrow[d, "q^{N}"] \\ 1 \arrow[r, "\ulcorner 1_N \urcorner"'] \& N^{N}
+\end{tikzcd}\hspace{2.5em}\begin{minipage}{4.6cm}\small\color{gr}\raggedright $L'$ is the object of sections of $q$: the functions $N\to\coprod_n F_n$ that $q^N$ sends to $1_N$.\end{minipage}}}
+
+\newcommand{\figVIIIthirteenFormula}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.2em]
+X\times Y \arrow[r, "f\times 1_Y"] \& Y\times Y \arrow[r, "\delta_Y"] \& \Omega
+\end{tikzcd}\hspace{3.6em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3em,row sep=2.4em]
+\{x\mid\varphi(x)\} \figVIIcorner \arrow[r] \arrow[d, tail] \& 1 \arrow[d, tail, "\mathrm{true}"] \\ X \arrow[r, "\varphi"'] \& \Omega
+\end{tikzcd}}{\lab{From a formula to a subobject.} Left: the formula $f(x)=y$ is a composite of two arrows. Right: a formula $\varphi(x)$ is an arrow into $\Omega$, and pulling back true along it gives the ``set'' of the $x$ for which it holds.}}
+
+\newcommand{\figVIIIthirteenShadow}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gr!60,line width=.6pt] (0,0) rectangle (8,2.4); \fill[ac!13] (1.2,.5) -- (3,.5) -- (3,0) -- (5,0) -- (5,2.4) -- (3,2.4) -- (3,1.7) -- (1.2,1.7) -- cycle; \draw[ac,line width=.8pt] (1.2,.5) -- (3,.5) -- (3,0) -- (5,0) -- (5,2.4) -- (3,2.4) -- (3,1.7) -- (1.2,1.7) -- cycle;
+\node at (2.1,1.1) {$S$}; \node[right] at (8.1,1.2) {$X\times Y$}; \node[left] at (-.1,1.2) {$Y$};
+\draw[line width=.8pt] (0,-.7) -- (8,-.7); \node[right] at (8.1,-.7) {$X$}; \draw[act] (8.7,.85) -- node[right,text=black] {$\pi$} (8.4,-.4);
+\draw[thinline,dashed] (1.2,.5) -- (1.2,-1.25) (3,0) -- (3,-1.8) (5,0) -- (5,-1.8);
+\draw[bl,line width=2pt] (1.2,-1.25) -- (5,-1.25); \node[right] at (5.15,-1.25) {$\exists_\pi(S)$: some $y$ works}; \draw[ac,line width=2pt] (3,-1.8) -- (5,-1.8); \node[right] at (5.15,-1.8) {$\forall_\pi(S)$: every $y$ works};
+\end{tikzpicture}}{\lab{The two quantifiers as shadows.} The subobject $S=\{(x,y)\mid\varphi(x,y)\}$ lies over $X$. The quantifier $\exists$ keeps the $x$ with a point of $S$ above them, $\forall$ those whose whole column lies in $S$. (The picture is exact in $\mathbf{Set}$.)}}
+
+\newcommand{\figVIIIthirteenGraph}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,baseline=.9cm]
+\draw[gr!60,line width=.6pt,fill=bg] (0,0) rectangle (4.6,2.2); \draw[ac,line width=1.3pt] (0,.5) .. controls (1.4,2.4) and (2.8,.2) .. (4.6,1.7); \node at (.6,1.65) {$R$};
+\draw[line width=.8pt] (0,-.6) -- (4.6,-.6); \node[right] at (4.65,-.6) {$X$}; \node[left] at (-.05,1.1) {$Y$}; \draw[thinline,dashed] (3,-.6) -- (3,2.2); \node[pt] at (3,-.6) {}; \node[hot] at (3,1.15) {}; \node[below] at (3,-.65) {$x$}; \node[right,inner sep=3pt] at (3.02,.85) {$y$};
+\end{tikzpicture}\hspace{3em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3em,row sep=2.8em]
+R \arrow[d, "p"', "\cong"] \arrow[r, tail] \arrow[dr, "q"{pos=.45}] \& X\times Y \arrow[d, "\pi_2"] \\ X \arrow[r, dashed, "f"'] \& Y
+\end{tikzcd}}{\lab{A relation that is a graph.} Every column meets $R$ (existence), and in one point only (uniqueness). So the projection $p$ is an isomorphism, and going back along it gives the arrow $f=q\circ p^{-1}$.}}
+
+\newcommand{\figVIIIthirteenDecidable}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (.95 and 1.4); \draw[blob] (4,0) ellipse (.95 and 1.4); \node[above] at (0,1.4) {stage $0$}; \node[above] at (4,1.4) {stage $1$};
+\draw[ac!70,fill=ac!12,line width=.7pt] (0,-.8) ellipse (.55 and .33); \draw[ac!70,fill=ac!12,line width=.7pt] (4,-.15) ellipse (.62 and 1.05);
+\node[pt,label=left:$1$] (a) at (.05,.85) {}; \node[pt,label=left:$2$] (b) at (.05,.15) {}; \node[hot,label=left:$3$] (c) at (.05,-.8) {}; \node[hot,label=right:$u$] (u) at (3.95,.5) {}; \node[hot,label=right:$v$] (v) at (3.95,-.8) {};
+\draw[act] (a) -- (u); \draw[act] (b) -- (u); \draw[act] (c) -- (v); \node at (2,1) {$r$};
+\end{tikzpicture}}{\lab{The object $X$, and $D(X)$ shaded.} At stage $0$ the elements $1$ and $2$ are different, but they become equal later. So at stage $0$ neither ``$1=2$'' nor ``$1\neq 2$'' is true, and $D(X)$ contains neither.}}

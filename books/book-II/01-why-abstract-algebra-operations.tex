@@ -1,0 +1,199 @@
+\gdef\seclabel{Core}\sectionpage{1}{Why abstract algebra? Operations}{after Pinter, chapters 1--2\par\lab{You need} \xref{sec-I-2}{Book I, sections 2} (functions) and \xref{sec-I-7}{7}
+(statements ``for all'' and ``there exists'')}
+
+\head{The question}
+
+Numbers can be added, functions can be composed, movements can be done
+one after the other. What do all these ways of combining two things have
+in common?
+
+\head{The idea}
+
+Classical algebra was the art of solving equations. Modern algebra
+studies the \emph{rules} that calculations obey, independently of what
+is being calculated: numbers, matrices, functions, symmetries or code
+words.
+
+A handful of laws (associativity, identity, inverses, commutativity,
+distributivity) keep recurring, and a structure is defined by choosing
+some of them as axioms. Everything proved from the axioms then holds in
+every example at once. This is abstraction in the scientific sense:
+keeping only the aspect that matters.
+
+The first step is to say what a calculation is. An operation on a set
+\(A\) combines two elements of \(A\) into one element of \(A\). It must
+pass three tests.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Every pair.} It is defined for \emph{every} pair (division fails
+  on \(ℝ\) because of \(3/0\)).
+\item
+  \emph{One answer.} It gives a \emph{unique} answer (``the number whose
+  square is $ab$'' fails).
+\item
+  \emph{Inside the set.} And it stays \emph{inside} \(A\), which is
+  called closure (division fails on \(ℤ\) because \(3/4 ∉ ℤ\)).
+\end{itemize}
+
+\figIIoneTests
+
+\head{What an operation is}
+
+\nexttarget{it-\bookid-1.1}\statement{Definition 1.1}{Operation}{}{An \emph{operation} \(∗\) on a set \(A\) is a rule that assigns to each
+ordered pair \((a, b)\) of elements of \(A\) exactly one element
+\(a \ast b\) of \(A\). In other words, an operation is a function from
+\(A × A\) to \(A\).
+
+\display{\ast : A \times A \to A, \qquad (a, b) \mapsto a \ast b}}
+
+On a finite set, an operation can be written as a table: the entry in
+row \(a\) and column \(b\) is \(a \ast b\).
+
+\figIIoneTable
+
+\head{Two laws}
+
+\nexttarget{it-\bookid-1.2}\statement{Definition 1.2}{Commutative and associative operations}{}{An operation \(∗\) on \(A\) is \emph{commutative} if
+\(a \ast b = b \ast a\) for all \(a\), \(b ∈ A\). It is
+\emph{associative} if \((a \ast b) \ast c = a \ast (b \ast c)\) for all
+\(a\), \(b\), \(c ∈ A\).
+
+\display{\text{commutative: } a \ast b = b \ast a \qquad \text{associative: } (a \ast b) \ast c = a \ast (b \ast c)}}
+
+\figIIoneTrees
+
+\head{Identity and inverses}
+
+\nexttarget{it-\bookid-1.3}\statement{Definition 1.3}{Identity element}{}{An element \(e ∈ A\) is an \emph{identity element} (or \emph{neutral
+element}) for \(∗\) if \(e \ast a = a\) and \(a \ast e = a\) for every
+\(a ∈ A\). If only \(a \ast e = a\) holds for all \(a\), then \(e\) is a
+\emph{right identity}; if only \(e \ast a = a\), a \emph{left identity}.}
+
+For addition of numbers the identity element is 0, for multiplication it
+is 1. An operation has at most one identity element
+(\xref{ex-II-1.7}{exercise 1.7}), so we may speak of \emph{the}
+identity.
+
+\nexttarget{it-\bookid-1.4}\statement{Definition 1.4}{Inverse}{}{Let \(∗\) have an identity element \(e\), and let \(a ∈ A\). An element
+\(x ∈ A\) is an \emph{inverse} of \(a\) if \(a \ast x = e\) and
+\(x \ast a = e\). For an associative operation, \(a\) has at most one
+inverse (\xref{ex-II-1.12}{exercise 1.12}), and we write it \(a^{-1}\).
+
+\display{\text{identity: } e \ast a = a \ast e = a \text{ for all } a \qquad \text{inverse of } a: \ a \ast a^{-1} = a^{-1} \ast a = e}}
+
+\head{Example: a new operation on \(ℝ\)}
+
+On \(ℝ\), define \(a \ast b = a + b + ab\).
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Commutative.} It is commutative, since the formula is symmetric.
+\item
+  \emph{Associative.} It is associative: both \((a \ast b) \ast c\) and
+  \(a \ast (b \ast c)\) expand to \(a + b + c + ab + ac + bc + abc\).
+\item
+  \emph{Identity.} The identity is 0, since \(a \ast 0 = 0 \ast a = a\).
+\item
+  \emph{Inverses.} For an inverse, solve \(a \ast x = 0\):
+  \(x(1 + a) = {−}a\), so \(x = {−}a/(1 + a)\), which exists only when
+  \(a ≠ {−}1\).
+\end{itemize}
+
+The secret of this operation is the identity
+\(1 + (a \ast b) = (1 + a)(1 + b)\): it is ordinary multiplication in
+disguise, shifted by 1.
+
+\figIIoneDisguise
+
+\begin{mistakes}
+\mistake{Checking the formula but not closure.}{Subtraction is a perfectly good formula on \(ℕ\), yet \(1 − 2 ∉ ℕ\).
+Check that \(a \ast b\) is defined, unique and in \(A\) for every pair.}
+\mistake{Confusing the laws.}{The average \((a + b)/2\) is commutative but not associative. Check each
+law on its own.}
+\mistake{Checking a law on a few examples and declaring it true.}{A law is a statement ``for all \(a\), \(b\), \(c\)''. Prove it in
+general, or refute it with one counterexample.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+An operation is simply a function \(A × A → A\), and each law is an
+equation between two ways of computing the same thing: associativity
+compares two functions \(A × A × A → A\).
+
+Category theory takes this seriously
+(\xref{sec-V-1}{Book V, section 1}). There a structure is described by
+its maps, and the interesting information lies in the maps between
+structures, not inside them. For groups, these maps are the
+homomorphisms of \xref{sec-II-13}{section 13}.
+
+\takeaway{An operation must be defined on every pair, single-valued and closed;
+algebra studies which laws it obeys.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-1.6}{1.6},
+\xref{ex-\bookid-1.7}{1.7}, \xref{ex-\bookid-1.9}{1.9},
+\xref{ex-\bookid-1.12}{1.12}, \xref{ex-\bookid-1.14}{1.14}.
+
+\exercise{1.1}{}{cf. Pinter, ch. 2}{Which of these are operations on the given set?
+
+(a) Subtraction on \(ℕ\).
+
+(b) Subtraction on \(ℤ\).
+
+(c) \(a \ast b = \sqrt{ab}\) on the positive reals.
+
+(d) \(a \ast b = a/b\) on \(ℚ\).
+
+(e) \(a \ast b = \operatorname{max}(a, b)\) on \(ℝ\).}
+\exercise{1.2}{}{}{For \(a \ast b = a − b\) on \(ℤ\), decide whether \(∗\) is commutative,
+associative, and has an identity.}
+\exercise{1.3}{}{cf. Pinter, ch. 2}{For \(a \ast b = | a − b|\) on \(ℝ\), decide whether \(∗\) is
+commutative, associative, and has an identity.}
+\exercise{1.4}{◆}{cf. Pinter, ch. 2}{How many different operations exist on a set with 2 elements? With 3
+elements?}
+\exercise{1.5}{◆}{cf. Pinter, ch. 2}{How many of the operations on a 2-element set \(\{a, b\}\) are
+commutative?}
+\exercise{1.6}{}{cf. Pinter, ch. 3}{On \(ℤ\), let \(a \ast b = a + b − 3\). Show that \(∗\) is commutative
+and associative, find the identity, and find the inverse of each
+element.}
+\exercise{1.7}{◆}{}{Prove that an operation has at most one identity element.}
+\exercise{1.8}{}{}{Let \(X = \{1, 2, 3\}\). On the set of all subsets of \(X\), consider
+the operation \(A ∩ B\). Is it commutative? Associative? Find the
+identity element. Which subsets have an inverse?}
+\exercise{1.9}{◆}{}{Give an operation on a set with at least two elements that is
+associative but not commutative.}
+\exercise{1.10}{}{}{Is composition \(f ∘ g\) an operation on the set of all functions
+\(ℝ → ℝ\)? Is it commutative? Associative? Which functions have an
+inverse?}
+\exercise{1.11}{}{cf. Pinter, ch. 2}{On \(ℤ\), let \(a \ast b = a + 2b\). Show that \(∗\) is neither
+commutative nor associative, and that 0 is a right identity
+\((a \ast 0 = a)\) but not a left identity.}
+\exercise{1.12}{◆}{}{Let \(∗\) be associative with identity \(e\). Prove that if \(ba = e\)
+and \(ac = e\), then \(b = c\). In particular, an element has at most
+one inverse.}
+\exercise{1.13}{◆}{cf. Pinter, ch. 2}{How many of the 16 operations on a set \(\{x, y\}\) have an identity
+element?}
+\exercise{1.14}{}{cf. Pinter, ch. 2}{On \(ℤ\), let \(a \ast b = \operatorname{max}(a, b)\). Is it
+commutative? Associative? Is there an identity? Answer the same
+questions on \(ℕ\).}
+\exercise{1.15}{★}{}{Let \(∗\) be an associative operation on a non-empty \emph{finite} set
+\(A\) with both cancellation laws (\(a \ast x = a \ast y ⇒ x = y\) and
+\(x \ast a = y \ast a ⇒ x = y\)). Prove that \(A\) has an identity
+element.}
+
+\hinthead
+
+\hint{1.4}{Each of the \(n^{2}\) cells of the table is filled independently.}
+\hint{1.5}{Once \(a \ast b\) is chosen, \(b \ast a\) is forced.}
+\hint{1.7}{Compute \(e \ast e^{\prime}\) in two ways.}
+\hint{1.9}{Try ``keep the left element'': \(a \ast b = a\).}
+\hint{1.12}{Write \(b = b \ast e\) and replace \(e\) by \(a \ast c\).}
+\hint{1.13}{Choose which element is the identity; then only one cell of the table is
+still free.}
+\hint{1.15}{Fix \(a\). The map \(x ↦ a \ast x\) is injective on a finite set, so it
+hits \(a\): \(a \ast e = a\) for some \(e\). Then show \(e \ast y = y\)
+and \(y \ast e = y\) by cancelling.}

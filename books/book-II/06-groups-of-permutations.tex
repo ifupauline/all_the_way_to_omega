@@ -1,0 +1,180 @@
+\gdef\seclabel{When needed}\sectionpage{6}{Groups of permutations}{after Pinter, chapter 7\par\lab{You need} \xref{sec-II-4}{Sections 4} (subgroups) and \xref{sec-II-5}{5}
+(bijections, composites and inverses)\par\lab{When needed:} for the groups of permutations, the main source of examples.}
+
+\head{The question}
+
+Symmetries, shuffles and rearrangements all move the points of a set
+around. Do such movements always form a group, and how large is it?
+
+\head{The idea}
+
+Composition of functions is always associative, the identity function is
+neutral, and bijections have inverse bijections: so the permutations of
+any set form a group, with no calculation needed. This is the original
+source of group theory; historically, ``group'' meant a group of
+permutations.
+
+A symmetry of a polygon is determined by where it sends the vertices, so
+the symmetry group of a polygon is a group of permutations of its
+vertices.
+
+\figIIsixVertices
+
+\head{The symmetric group}
+
+\nexttarget{it-\bookid-6.1}\statement{Definition 6.1}{Permutation; symmetric group}{}{A \emph{permutation} of a set \(A\) is a bijection \(A → A\). \(S_{A}\)
+denotes the set of all permutations of \(A\), with composition as the
+operation. For \(A = \{1, \ldots, n\}\) we write \(S_{n}\).}
+
+\nexttarget{it-\bookid-6.2}\statement{Theorem 6.2}{}{}{\(S_{A}\) is a group, called the \emph{symmetric group} on \(A\).}
+
+\head{Proof, step by step: $S_{A}$ is a group (Theorem 6.2)}
+
+\begin{steps}
+\step{Operation.}{An operation must stay inside the set (\xref{sec-II-1}{section 1}).}{If \(f\), \(g ∈ S_{A}\), then \(f ∘ g\) is a bijection \(A → A\)
+(\xref{it-II-5.5}{Proposition 5.5}), so \(f ∘ g ∈ S_{A}\).}
+\step{Associativity.}{Both send \(x\) to \(h(g(f(x)))\); no property of permutations is used.}{\(h ∘ (g ∘ f) = (h ∘ g) ∘ f\) (\xref{it-II-5.5}{Proposition 5.5}).}
+\step{Identity.}{Doing nothing before or after \(f\) changes nothing.}{\(\operatorname{id}_{A}\) is a bijection, and
+\({\operatorname{id}_{A}} ∘ f = f ∘ {\operatorname{id}_{A}} = f\).}
+\step{Inverses.}{Here bijectivity cannot be avoided: a function that is not bijective has
+no inverse.}{A bijection \(f\) has an inverse function \(f^{-1}\)
+(\xref{it-II-5.4}{Theorem 5.4}). It is again a bijection, since \(f\) is
+an inverse of it, and
+\(f ∘ f^{-1} = f^{-1} ∘ f = \operatorname{id}_{A}\). ∎}
+\end{steps}
+
+\head{How to write permutations}
+
+\emph{Notation.} We write \(fg\) for \(f ∘ g\), so \(fg\) means ``apply
+\(g\) first, then \(f\)''.
+
+\display{(f \circ g)(x) = f(g(x)) \ \text{(apply } g \text{ first)}}
+
+A permutation of \(\{1, \ldots, n\}\) can be written in two rows, with
+1, \(\ldots\), \(n\) on top and their images below. Shorter is
+\emph{cycle notation}: $(1\;2\;3\;4)$ is the permutation
+\(1 ↦ 2 ↦ 3 ↦ 4 ↦ 1\), and $(1\;2)(3\;4)$ swaps 1 with 2 and 3 with 4.
+\xref{sec-II-7}{Section 7} defines cycles precisely
+(\xref{it-II-7.1}{Definition 7.1}).
+
+\figIIsixSix
+
+\(S_{3}\) is the smallest non-abelian group.
+
+\head{Groups of permutations}
+
+\nexttarget{it-\bookid-6.3}\statement{Definition 6.3}{Group of permutations; dihedral group}{}{A \emph{group of permutations} is a subgroup of some \(S_{A}\). For
+\(n ≥ 3\), the \emph{dihedral group} \(D_{n}\) is the group of
+symmetries of a regular \(n\)-gon: the rotations and reflections of the
+plane that map the \(n\)-gon onto itself, viewed as permutations of its
+vertices.}
+
+The regular \(n\)-gon has \(n\) rotations and \(n\) reflections: its
+group \(D_{n}\), the \emph{dihedral group}, has \(2n\) elements.
+
+\nexttarget{it-\bookid-6.4}\statement{Theorem 6.4}{Counting \(S_{n}\) and \(D_{n}\)}{}{\(| S_{n}| = n!\) and, for \(n ≥ 3\), \(| D_{n}| = 2n\).
+
+\display{|S_n| = n! \qquad |D_n| = 2n}}
+
+\figIIsixCount
+
+\emph{Proof.} \emph{Permutations.} A permutation of \(\{1, \ldots, n\}\)
+is fixed by choosing the image of 1 (\(n\) ways), then of 2 (\(n − 1\)
+ways, since it must differ), and so on: \(n(n − 1)\cdots1 = n!\).
+
+\emph{Symmetries.} A symmetry of the regular \(n\)-gon must send vertex
+1 to some vertex (\(n\) ways), and vertex 2, a neighbour of 1, to one of
+the two neighbours of that vertex (2 ways). Those two choices determine
+where every other vertex goes, because the symmetry preserves adjacency
+around the polygon: vertex 3 is the neighbour of 2 other than 1, and so
+on. Every one of the \(2n\) choices is realised by a rotation or a
+reflection, so \(| D_{n}| = 2n\). ∎
+
+\head{Example: the square inside \(S_{4}\)}
+
+Number the vertices of the square anticlockwise, 1 at the top right,
+then 2, 3, 4. The rotation \(r\) sends each vertex to the next: \(r =\)
+$(1\;2\;3\;4)$. The reflection \(s\) in the vertical axis swaps
+\(1 ↔ 2\) and \(3 ↔ 4\): \(s =\) $(1\;2)(3\;4)$.
+
+Composing (\(s\) first, then \(r\)) gives \(rs =\) $(1\;3)$, the
+reflection in the diagonal through 2 and 4, while \(sr =\) $(2\;4)$.
+
+\figIIsixCompose
+
+So \(D_{4}\) is a subgroup of \(S_{4}\) with 8 of its 24 elements.
+
+\begin{mistakes}
+\mistake{Composing in the wrong order.}{In this Book, \(fg\) means ``apply \(g\) first'', so
+\((fg)(x) = f(g(x))\). Check one point by hand whenever in doubt.}
+\mistake{Treating a permutation as a list.}{A permutation is a function; the list 3 1 2 is only the bottom row of
+its two-row notation, the images of 1, 2, 3.}
+\mistake{Expecting \(S_{A}\) to be abelian.}{\(S_{A}\) is abelian only when \(A\) has at most 2 elements
+(\xref{ex-II-6.12}{exercise 6.12}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\(S_{A}\) is the \emph{automorphism group} of \(A\) in the category of
+sets: all invertible arrows from \(A\) to itself
+(\xref{sec-V-1}{Book V, section 1}). Every object of every category has
+such a group; \(D_{4}\), for instance, is the automorphism group of the
+square as a geometric figure.
+
+A \emph{group action} of \(G\) on a set \(A\) is a homomorphism
+\(G → S_{A}\) (\xref{sec-II-13}{section 13}).
+\xref{sec-V-2}{Book V, section 2} describes actions as functors from the
+one-object category \(G\) to the category of sets. In this Book, the
+action of a group on itself by conjugation sorts it into conjugacy
+classes (\xref{sec-II-11}{section 11}), and \xref{sec-II-12}{section 12}
+counts the elements of each class (\xref{it-II-12.9}{Proposition 12.9}).
+
+\takeaway{Permutations of any set form a group under composition; symmetry groups
+are groups of permutations of points.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-6.2}{6.2},
+\xref{ex-\bookid-6.5}{6.5}, \xref{ex-\bookid-6.7}{6.7},
+\xref{ex-\bookid-6.9}{6.9}, \xref{ex-\bookid-6.12}{6.12}.
+
+\exercise{6.1}{}{}{What are the orders of \(S_{4}\) and of \(D_{6}\)?}
+\exercise{6.2}{}{}{In \(S_{3}\), let \(α =\) $(1\;2)$ and \(β =\) $(1\;2\;3)$. Compute
+\(αβ\) and \(βα\) (right factor first).}
+\exercise{6.3}{◆}{}{Show that for every \(n ≥ 3\), \(S_{n}\) is not abelian.}
+\exercise{6.4}{}{}{With the numbering of the example, check that \(sr = r^{3}s\) as
+permutations of the vertices.}
+\exercise{6.5}{}{}{Show that the 6 symmetries of an equilateral triangle give all 6
+permutations of its vertices, so that \(D_{3}\) is \(S_{3}\).}
+\exercise{6.6}{◆}{}{Give a permutation of the vertices of the square that is not a symmetry.
+Why is \(D_{4}\) smaller than \(S_{4}\)?}
+\exercise{6.7}{◆}{cf. Pinter, ch. 7}{Show that the maps \(x ↦ ax + b\) with \(a ≠ 0\) form a subgroup of
+\(S_{ℝ}\).}
+\exercise{6.8}{}{cf. Pinter, ch. 7}{For a fixed \(a_{0} ∈ A\), show that
+\(\{f ∈ S_{A}\;{:}\;f(a_{0}) = a_{0}\}\) is a subgroup of \(S_{A}\).}
+\exercise{6.9}{}{cf. Pinter, ch. 7}{List the symmetries of a rectangle that is not a square. Is this group
+cyclic?}
+\exercise{6.10}{}{}{In \(D_{4}\), compute \(s(rs)\) and \((rs)s\). What kind of element is a
+product of two reflections?}
+\exercise{6.11}{}{}{In \(S_{4}\), compute $(1\;2\;3)(1\;2)$ and $(1\;2)(1\;2\;3)$.}
+\exercise{6.12}{◆}{}{Show that \(S_{A}\) is abelian if and only if \(A\) has at most 2
+elements.}
+\exercise{6.13}{}{cf. Pinter, ch. 7}{Show that the translations \(x ↦ x + b\) \((b ∈ ℝ)\) form an abelian
+subgroup of \(S_{ℝ}\).}
+\exercise{6.14}{}{}{How many symmetries does a regular pentagon have, and how many are
+rotations?}
+\exercise{6.15}{★}{cf. Pinter, ch. 8}{Prove that \(S_{n}\) \((n ≥ 2)\) is generated by $(1\;2)$ and the
+\(n\)-cycle \(c =\) $(1\;2\;\cdots\;n)$. You may use the results of
+\xref{sec-II-7}{section 7}.}
+
+\hinthead
+
+\hint{6.3}{Exhibit two permutations that do not commute.}
+\hint{6.6}{A symmetry must preserve adjacency of vertices.}
+\hint{6.7}{Write out the composite of \(x ↦ ax + b\) and \(x ↦ cx + d\), and the
+inverse of \(x ↦ ax + b\).}
+\hint{6.12}{For three or more points, use the idea of
+\xref{ex-II-6.3}{exercise 6.3}.}
+\hint{6.15}{Compute $c(1\;2)c^{-1}$, $c^{2}(1\;2)c^{-2}$, \(\ldots\) with
+\xref{it-II-7.8}{Theorem 7.8}. Then show that adjacent transpositions
+generate all transpositions, and use \xref{it-II-7.3}{Proposition 7.3}.}

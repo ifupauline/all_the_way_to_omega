@@ -1,0 +1,175 @@
+\answerhead{sec-\bookid-8}{8}{Connected spaces}
+
+\answer{8.1}{}{By \xref{it-IV-8.9}{Theorem 8.9}, the connected ones are the intervals:
+\((0, ∞)\) and \(\{5\}\). The others are not intervals:
+\([0, 1) ∪ \{2\}\) misses \(3/2\), which lies between 0 and 2; \(ℚ\)
+misses \(\sqrt{2}\), which lies between 1 and 2; \(ℝ ∖ ℤ\) misses 1,
+which lies between \(1/2\) and \(3/2\).}
+\answer{8.2}{}{In the indiscrete topology the only non-empty open set is \(X\) itself,
+so there are no two disjoint non-empty open sets. In the discrete
+topology, if \(x ∈ X\) and \(X\) has another point, then \(\{x\}\) and
+\(X ∖ \{x\}\) are disjoint, non-empty, open, and cover \(X\): a
+separation. ∎}
+\answer{8.3}{}{The topologies are \(\{∅, X\}\), \(\{∅, \{a\}, X\}\),
+\(\{∅, \{b\}, X\}\) and the discrete topology
+(\xref{ex-IV-1.1}{exercise 1.1}). Only the discrete one is not connected
+(\xref{ex-IV-8.2}{exercise 8.2}); in the middle two, the only non-empty
+proper open set is a single point whose complement is not open. These
+two are copies of the Sierpiński space.
+
+In \(S\), define \(γ\;{:}\;[0, 1] → S\) by \(γ(0) = 0\) and \(γ(t) = 1\)
+for \(t > 0\). The preimages of the open sets \(∅\), \(\{1\}\), \(S\)
+are \(∅\), \((0, 1]\) and \([0, 1]\), all open in \([0, 1]\), so \(γ\)
+is a path from 0 to 1. The path \(t ↦ γ(1 − t)\) goes from 1 to 0, and
+constant paths join each point to itself. So \(S\) is path connected.}
+\answer{8.4}{}{If \(f\;{:}\;X → \{0, 1\}\) is continuous and not constant, then
+\(f^{-1}(\{0\})\) and \(f^{-1}(\{1\})\) are open, disjoint, non-empty
+and cover \(X\), so \(X\) is not connected. Conversely, if \(U\), \(V\)
+is a separation, let \(f = 0\) on \(U\) and \(f = 1\) on \(V\). The
+preimages of \(∅\), \(\{0\}\), \(\{1\}\), \(\{0, 1\}\) are \(∅\), \(U\),
+\(V\), \(X\), all open, so \(f\) is continuous and not constant. ∎}
+\answer{8.5}{}{Yes: a separation of \(X\) in \(𝒯\) consists of sets that are also open
+in \(𝒯^{\prime}\), so it would be a separation in \(𝒯^{\prime}\).
+(Equivalently, the identity map from \((X, 𝒯^{\prime})\) to \((X, 𝒯)\)
+is continuous; apply \xref{it-IV-8.6}{Theorem 8.6}.) The converse fails:
+on \(\{a, b\}\), the indiscrete topology is connected and the finer
+discrete topology is not.}
+\answer{8.6}{\xref{it-IV-8.4}{Theorem 8.4} needs one point common to all the sets.
+The \(A_{n}\) need not have one, but the growing unions \(B_{n}\) do.}{Let \(B_{n} = A_{1} ∪ \cdots ∪ A_{n}\). \(B_{1} = A_{1}\) is connected.
+If \(B_{n}\) is connected, then \(B_{n+1} = B_{n} ∪ A_{n+1}\) is the
+union of two connected sets with a common point, since
+\(A_{n} ∩ A_{n+1} ⊆ B_{n} ∩ A_{n+1}\) is non-empty; so \(B_{n+1}\) is
+connected by \xref{it-IV-8.4}{Theorem 8.4}.
+
+Now \(A_{1}\) is non-empty (it meets \(A_{2}\)), so pick \(p ∈ A_{1}\).
+Every \(B_{n}\) contains \(p\), and the union of all \(B_{n}\) is the
+union of all \(A_{n}\), which is therefore connected by
+\xref{it-IV-8.4}{Theorem 8.4}. ∎}
+\answer{8.7}{}{Suppose \(U\), \(V\) is a separation. Both are non-empty and open, so
+\(ℝ ∖ U\) and \(ℝ ∖ V\) are countable. Since \(U\) and \(V\) are
+disjoint, \(V ⊆ ℝ ∖ U\), so \(V\) is countable. Then \(ℝ = V ∪ (ℝ ∖ V)\)
+is a union of two countable sets, hence countable, contradicting
+\xref{it-I-17.7}{Book I, Theorem 17.7}. ∎
+
+(The same argument shows that an infinite set with the finite complement
+topology is connected; compare \xref{ex-IV-1.4}{exercise 1.4}.)}
+\answer{8.8}{}{For \(p\), \(q ∈ D\), let \(γ(t) = (1 − t)p + tq\) for \(t ∈ [0, 1]\).
+Its two coordinates are polynomials in \(t\), so \(γ\) is continuous
+(\xref{it-IV-3.9}{Theorems 3.9} and \xref{it-IV-6.13}{6.13}), and by the
+triangle inequality for the Euclidean length
+(\xref{sec-IV-6}{section 6}),
+\(‖ γ(t)‖ ≤ (1 − t)‖p‖ + t‖q‖ ≤ (1 − t) + t = 1\). So \(γ\) is a path in
+\(D\) from \(p\) to \(q\).
+
+The circle is the image of the interval \([0, 2π]\) under the continuous
+map \(t ↦\) (cos \(t\), sin \(t\)), so it is connected by
+\xref{it-IV-8.9}{Theorems 8.9} and \xref{it-IV-8.6}{8.6}. (It is even
+path connected: compose this map with a path in \([0, 2π]\).)}
+\answer{8.9}{``\(f(x) = x\)'' is an equation; move everything to one side and look
+for a sign change.}{\(g(x) = f(x) − x\) is continuous on \([0, 1]\), with
+\(g(0) = f(0) ≥ 0\) and \(g(1) = f(1) − 1 ≤ 0\). By the intermediate
+value theorem (\xref{it-IV-8.10}{Theorem 8.10}) with \(r = 0\), there is
+\(c\) with \(g(c) = 0\), that is \(f(c) = c\). ∎
+
+For \((0, 1)\) it fails: \(f(x) = x/2\) has no fixed point in
+\((0, 1)\). For \([0, 1)\) it fails too: \(f(x) = (1 + x)/2\) maps
+\([0, 1)\) into \([1/2, 1)\), and \(f(x) = x\) would force \(x = 1\).}
+\answer{8.10}{All three spaces are connected, so connectedness alone cannot tell them
+apart; removing a point produces new spaces to which it does apply, and
+endpoints behave differently from interior points.}{If \(h\;{:}\;X → Y\) is a homeomorphism and \(p ∈ X\), then \(h\)
+restricts to a homeomorphism from \(X ∖ \{p\}\) onto \(Y ∖ \{h(p)\}\)
+(\xref{it-IV-5.8}{Theorem 5.8}). Call \(p\) a \emph{cut point} of \(X\)
+if \(X ∖ \{p\}\) is not connected. Then \(h\) carries cut points to cut
+points, and the other points to the other points.
+
+By \xref{it-IV-8.9}{Theorem 8.9}: in \((0, 1)\) every point is a cut
+point; in \([0, 1)\) every point except 0 is a cut point, since
+\([0, 1) ∖ \{p\} = [0, p) ∪ (p, 1)\) for \(p > 0\) is not an interval,
+while \([0, 1) ∖ \{0\} = (0, 1)\) is one; in \([0, 1]\) exactly the
+points other than 0 and 1 are cut points. So the three spaces have 0, 1
+and 2 points that are not cut points, and no two of them are
+homeomorphic. ∎}
+\answer{8.11}{The conclusion is that a function vanishes, so build that function; its
+antisymmetry provides the change of sign.}{The map \(x ↦ {−}x\) of \(ℝ^{2}\) is continuous, so
+\(g(x) = f(x) − f({−}x)\) is continuous on \(S^{1}\), and
+\(g({−}x) = {−}g(x)\). Take any \(x_{0} ∈ S^{1}\). Of the two numbers
+\(g(x_{0})\) and \(g({−}x_{0}) = {−}g(x_{0})\), one is \(≤ 0\) and the
+other \(≥ 0\).
+
+\(S^{1}\) is connected (\xref{ex-IV-8.8}{exercise 8.8}), so by the
+intermediate value theorem \(g(c) = 0\) for some \(c\), that is
+\(f(c) = f({−}c)\). ∎
+
+(Read \(f\) as the temperature along the equator: some two opposite
+points have the same temperature.)}
+\answer{8.12}{}{In \(ℚ\), every subset \(Y\) with two points \(p < q\) is disconnected:
+choose an irrational a between \(p\) and \(q\), and \(Y ∩ ({−}∞, a)\),
+\(Y ∩ (a, ∞)\) separate \(Y\). So the components of \(ℚ\) are its
+one-point sets, and so are its path components, since a path component
+lies inside a component (the image of a path is connected).
+
+In \(X = [0, 1] ∪ [2, 3] ∪ \{5\}\), a connected subset of \(X\) is a
+connected subset of \(ℝ\), hence an interval
+(\xref{it-IV-8.9}{Theorem 8.9}), hence lies in one of the three pieces.
+The pieces are intervals, so connected, and even path connected
+(straight-line paths). So the components and the path components are
+\([0, 1]\), \([2, 3]\) and \(\{5\}\).}
+\answer{8.13}{\(\overline{A} ∖ A\)° is the ``fence'' between the inside of \(A\) and
+the outside of \(A\); if \(C\) avoids the fence, its points split into
+inside and outside points, and both parts are open.}{Suppose \(C ∩ ∂A = ∅\). Let \(P = C ∩ A\)° and
+\(Q = C ∖ \overline{A} = C ∩ (X ∖ \overline{A})\). Both are open in
+\(C\), and they are disjoint because \(A\)° \(⊆ \overline{A}\).
+
+They cover \(C\): a point of \(C\) in \(\overline{A}\) is not in \(∂A\),
+so it is in \(A\)°. \(P\) is non-empty: a point \(c ∈ C ∩ A\) lies in
+\(\overline{A}\), so it lies in \(A\)°. \(Q\) is non-empty: a point
+\(c ∈ C ∖ A\) is not in \(A\)° \(⊆ A\), so it is not in \(\overline{A}\)
+(otherwise it would be in \(∂A\)). So \(P\), \(Q\) is a separation of
+\(C\), a contradiction. ∎}
+\answer{8.14}{}{Let \(C\) be a component and \(x ∈ C\). Choose a connected open \(V\)
+containing \(x\). By \xref{it-IV-8.15}{Theorem 8.15}, \(V\) lies in the
+component of \(x\), which is \(C\). So \(C\) is a union of open sets,
+and open. ∎
+
+In \(ℝ ∖ ℤ\), each interval \((n, n + 1)\) is connected, so it lies in a
+component; a component is a connected subset of \(ℝ\), hence an interval
+(\xref{it-IV-8.9}{Theorem 8.9}), and an interval of \(ℝ ∖ ℤ\) that
+contains \((n, n + 1)\) cannot reach beyond it without containing an
+integer. So the components are the intervals \((n, n + 1)\), \(n ∈ ℤ\),
+and they are open.
+
+In \(ℚ\) the components are the points, and \(\{q\}\) is not open in
+\(ℚ\); here no point has a connected open neighbourhood, since every
+open set of \(ℚ\) containing \(q\) contains other rationals and is
+therefore disconnected (\xref{ex-IV-8.12}{exercise 8.12}).}
+\answer{8.15}{In a finite space, \({↑}x\) is the smallest neighbourhood of \(x\), and
+it plays the role of a tiny connected ball. Chains of overlapping balls
+are the finite version of paths, and the clopen-set method explained
+after \xref{it-IV-8.2}{Proposition 8.2} shows that they reach
+everywhere.}{(a) Suppose \(P\), \(Q\) is a separation of \({↑}x\), with \(x ∈ P\).
+\(P\) is open in \({↑}x\), and \({↑}x\) is open in \(X\)
+(\xref{it-IV-1.10}{Theorem 1.10}), so \(P\) is open in \(X\)
+(\xref{it-IV-3.3}{Lemma 3.3}). As \(P\) contains \(x\) and \({↑}x\) is
+the smallest such open set, \({↑}x ⊆ P\), so \(Q = ∅\), a contradiction.
+
+(b) Note first: if \(w ∈ {↑}z\), then \({↑}w ⊆ {↑}z\), because \({↑}z\)
+is an open set containing \(w\).
+
+\emph{Chains imply connected.} Fix \(x\). For every \(y\) there is a
+chain from \(x\) to \(y\), and by induction (as in
+\xref{ex-IV-8.6}{exercise 8.6}) the union
+\({↑}x_{0} ∪ \cdots ∪ {↑}x_{n}\) is connected and contains \(x\) and
+\(y\). So every \(y\) lies in the component of \(x\), and \(X\), being a
+single component, is connected (\xref{it-IV-8.15}{Theorem 8.15}).
+
+\emph{Connected implies chains.} Fix \(x\), and let \(R\) be the set of
+points reached from \(x\) by a chain. If \(z ∈ R\) and \(w ∈ {↑}z\),
+then \(w ∈ {↑}w ∩ {↑}z\), so the chain to \(z\) extended by \(w\)
+reaches \(w\): \({↑}z ⊆ R\). Hence \(R\) is a union of open sets
+\({↑}z\), and open.
+
+If \(w ∉ R\), then \({↑}w ∩ R = ∅\): a point \(v\) in it would have
+\({↑}v ⊆ {↑}w\), so \(v ∈ {↑}v ∩ {↑}w\), and the chain to \(v\) extended
+by \(w\) would reach \(w\). So \(X ∖ R\) is also a union of open sets.
+\(R\) is clopen and contains \(x\), so \(R = X\)
+(\xref{it-IV-8.2}{Proposition 8.2}). ∎}

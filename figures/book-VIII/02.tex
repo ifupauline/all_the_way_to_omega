@@ -1,0 +1,55 @@
+% Section VIII.2
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIItwoSieve}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node at (0,1.5) {$U = U_1\cup U_2$};
+\fill[ac,fill opacity=.10] (-1,0) ellipse (1.68 and 1.12); \fill[ac,fill opacity=.10] (1,0) ellipse (1.68 and 1.12);
+\draw[ac!80,line width=.8pt] (-1,0) ellipse (1.68 and 1.12); \draw[ac!80,line width=.8pt] (1,0) ellipse (1.68 and 1.12);
+\node at (-1.75,.45) {$U_1$}; \node at (1.75,.45) {$U_2$}; \draw[bl,line width=.8pt] (-1.75,-.4) ellipse (.42 and .3); \node[font=\small] at (-1.75,-.4) {$V$}; \draw[bl,line width=.8pt] (0,-.25) ellipse (.36 and .28); \node[font=\small] at (0,-.25) {$W$};
+\begin{scope}[shift={(7.3,0)}]
+\fill[ac!12,rounded corners=12pt] (-2.4,1.02) -- (2.4,1.02) -- (2.4,-1.95) -- (-2.4,-1.95) -- cycle;
+\node (U) at (0,1.6) {$U$}; \node (a) at (-1.2,.65) {$U_1$}; \node (b) at (1.2,.65) {$U_2$}; \node (c) at (0,-.35) {$U_1\cap U_2$}; \node (v) at (-1.8,-.75) {$V$}; \node (w) at (0,-1.45) {$W$};
+\draw[->,gr,dashed,line width=.7pt] (a) -- (U); \draw[->,gr,dashed,line width=.7pt] (b) -- (U); \draw[go] (c) -- (a); \draw[go] (c) -- (b); \draw[go] (v) -- (a); \draw[go] (w) -- (c);
+\node at (2,-1.55) {$S$};
+\end{scope}
+\end{tikzpicture}}{\lab{A cover and the sieve it generates.} Left: $U_1$ and $U_2$ cover $U$. Right: some members of the sieve $S$ (shaded), with an arrow for every inclusion drawn. With each open set, $S$ contains all smaller ones; $U$ itself is not in $S$. A compatible family is a choice of one element at each member of $S$ that respects all red arrows.}}
+
+\newcommand{\figVIIItwoBounded}{\drawing{\begin{tikzpicture}[x=1cm,y=.62cm]
+\draw[->,gr!80,line width=.6pt] (-4.4,0) -- (4.6,0) node[right,text=black] {$\mathbb{R}$}; 
+\draw[ac,line width=1.1pt] (-4,-2.4) -- (4,2.4); \draw[ac,line width=1.1pt,dashed] (4,2.4) -- (4.6,2.76) (-4,-2.4) -- (-4.6,-2.76);
+\foreach \a/\b/\y in {-4/-2/-3.4,-3/-1/-3.8,-2/0/-3.4,-1/1/-3.8,0/2/-3.4,1/3/-3.8,2/4/-3.4} \draw[bl,line width=1.5pt] (\a+.06,\y) -- (\b-.06,\y);
+\foreach \x in {1,3} \draw[gr!70,dashed,line width=.5pt] (\x,-3.7) -- (\x,{.6*\x}); \draw[gr!70,dashed,line width=.5pt] (1,.6) -- (3.3,.6) (3,1.8) -- (3.3,1.8); \draw[<->,gr,line width=.6pt] (3.3,.6) -- (3.3,1.8);
+\node[right,font=\small] at (3.4,.95) {bounded here}; \node[left] at (-.4,1.2) {$x\mapsto x$};
+\end{tikzpicture}}{\lab{Bounded is not a local property.} The function $x \mapsto x$ is bounded on every interval of the cover (blue), but not on $\mathbb{R}$. So a gluing of bounded functions can be unbounded.}}
+
+\newcommand{\figVIIItwoTriangle}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em,row sep=2.8em]
+S \arrow[r, "\theta"] \arrow[d, hook] \& P \\ y(U) \arrow[ur, dashed, "\exists !"'] \&
+\end{tikzcd}}{\lab{The sheaf condition as one triangle.} $P$ is a sheaf when every such triangle, with $S$ a covering sieve on $U$, has exactly one filler.}}
+
+\newcommand{\figVIIItwoGlueSheaves}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,baseline={(0,0)}]
+\fill[ac,fill opacity=.08] (90:.85) circle (1.25) (210:.85) circle (1.25) (330:.85) circle (1.25);
+\foreach \a in {90,210,330} \draw[ac!80,line width=.8pt] (\a:.85) circle (1.25);
+\node at (90:1.5) {$W_k$}; \node at (210:1.5) {$W_l$}; \node at (330:1.5) {$W_m$}; \node[hot] at (0,0) {};
+\end{tikzpicture}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=2.6em,row sep=2.8em,baseline=(\tikzcdmatrixname-2-1.base)]
+\& F_k \arrow[dl, "\theta_{kl}"'] \arrow[dr, "\theta_{km}"] \& \\ F_l \arrow[rr, "\theta_{lm}"'] \& \& F_m
+\end{tikzcd}}{\lab{Three ways to compare, one result.} On an overlap of two sets, two sheaves are compared by an isomorphism. Where all three sets meet (red point), the triangle must commute.}}
+
+\newcommand{\figVIIItwoSmall}{\drawing{\begin{tikzpicture}[x=1cm,y=.74cm]
+\fill[bg] (-1.5,0) ellipse (2.4 and 1.35); \fill[bg] (1.5,0) ellipse (2.4 and 1.35);
+\draw[gr!70,line width=.6pt] (-1.5,0) ellipse (2.4 and 1.35); \draw[gr!70,line width=.6pt] (1.5,0) ellipse (2.4 and 1.35); \node at (-3.1,.45) {$U_1$}; \node at (3.1,.45) {$U_2$};
+\draw[bl,line width=1pt] (0,0) ellipse (2.1 and .62); \node[bl] at (0,.35) {$B$};
+\draw[ac,line width=.9pt] (-1.1,-.08) circle (.4); \node[font=\small] at (-1.3,-.08) {$C$}; \draw[ac,line width=.9pt] (-.55,-.08) circle (.4); \node[font=\small] at (-.35,-.08) {$C'$}; \draw[ac,line width=.9pt] (1.35,-.05) circle (.4); \node[font=\small] at (1.35,-.05) {$C''$};
+\end{tikzpicture}}{\lab{Small sets inside a large one.} The basic set $B$ lies in no $U_i$, so no element is given for it. The small basic sets inside it (red) have elements, they agree on overlaps, and they cover $B$. So the element for $B$ is glued from them.}}
+
+\newcommand{\figVIIItwoDense}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4.5em,row sep=2em]
+A \arrow[r, hook, "\text{dense}"] \arrow[dr, "\sigma"'] \& G \arrow[d, dashed, "\exists!\,\tau"] \\ \& H
+\end{tikzcd}}}
+
+\newcommand{\figVIIItwoSierpinski}{\drawing{\begin{tikzpicture}[x=1cm,y=.78cm]
+\draw[gr!70,line width=.7pt] (0,0) ellipse (1.7cm and .85cm); \draw[ac,line width=.8pt] (.75,0) circle (.5cm);
+\node[pt,label=below:$0$] at (-.85,.1) {}; \node[hot] at (.75,.12) {}; \node at (.75,-.2) {$1$}; \node at (0,1.5) {$X$};
+\foreach \k/\y/\l in {a/-1.5/$\varnothing$,b/-.5/$\{\varnothing\}$,c/.5/${\{\varnothing,\{1\}\}}$,d/1.5/maximal} \node (s\k) at (4.6,\y) {\l};
+\foreach \a/\b in {a/b,b/c,c/d} \draw[gr!80,line width=.6pt] (s\a) -- (s\b);
+\foreach \k/\y/\l in {b/-.5/$\varnothing$ (false),c/.5/$\{1\}$,d/1.5/$X$ (true)} \node[anchor=west] (t\k) at (8.1,\y) {\l};
+\draw[go] (sd) -- (td); \draw[go] (sc) -- (tc); \draw[go] (sb) -- (tb); \draw[go] (sa) -- (tb.south west);
+\node[font=\small,gr] at (4.6,2.15) {sieves on $X$}; \node[font=\small,gr,anchor=west] at (8.1,2.15) {open sets};
+\end{tikzpicture}}{\lab{Four truth values become three.} A sieve on $X$ (middle) goes to its union (right).}}

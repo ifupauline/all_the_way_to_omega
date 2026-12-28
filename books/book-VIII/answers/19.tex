@@ -1,0 +1,151 @@
+\answerhead{sec-\bookid-19}{19}{Rings, local rings and the Zariski topos}
+
+\answer{19.1}{}{Products of sheaves are computed on each open set. So an arrow
+\(F × F → F\) is a family of functions \(F(W) × F(W) → F(W)\) that
+commute with restriction, and similarly for the other operations. A
+diagram of sheaves commutes iff it commutes at every \(W\). So the
+operations make each \(F(W)\) a ring, and naturality says that the
+restriction maps are homomorphisms. The converse is the same statement
+read backwards. ∎}
+\answer{19.2}{}{(a) \(ℤ/(m, n) = ℤ/(d)\), where \(d\) is the greatest common divisor of
+\(m\) and \(n\): by \xref{it-VIII-19.3}{Lemma 19.3} the coproduct of
+\(ℤ/(m)\) and \(ℤ/(n)\) is \(ℤ/(m, n)\), and the ideal \((m, n)\) is
+\((d)\). For \(m = 2\) and \(n = 3\) it is \(\{0\}\).
+
+(b) \(ℤ[Y]/(Y^{2} − 1)\), because \(X\) generates \(ℤ[X]\).}
+\answer{19.3}{}{For \(ℤ[X, Y]/(XY − 1)\): the pairs \((a, b)\) with \(ab = 1\), in
+bijection with the invertible elements \(a\) of \(R\). For
+\(ℤ[X]/(X^{2} − X)\): the idempotents, \(a^{2} = a\). For the last: the
+``circle'' \(\{(a, b) ∈ R^{2}\;{:}\;a^{2} + b^{2} = 1\}\). In \(ℤ/\)(3)
+the squares are \(0^{2} = 0\) and \(1^{2} = 2^{2} = 1\). So
+\(a^{2} + b^{2} = 1\) iff exactly one of \(a\), \(b\) is 0, which gives
+the 4 solutions \((0, 1)\), \((0, 2)\), \((1, 0)\), \((2, 0)\).}
+\answer{19.4}{}{\(ℤ[6^{-1}]\) is the ring of the fractions \(m/6^{k}\) in \(ℚ\), that
+is, the fractions whose denominator is a product of powers of 2 and 3.
+
+In (\(ℤ/\)(6))\([2^{-1}]\), \(2·3 = 0\) and 2 is invertible, so
+\(3 = 0\); hence it is (\(ℤ/\)(3))\([2^{-1}]\), and this is \(ℤ/\)(3),
+since 2 is already invertible there. In (\(ℤ/\)(4))\([2^{-1}]\),
+\(2^{2} = 0\) and 2 is invertible, so \(1 = 0\): it is \(\{0\}\).}
+\answer{19.5}{}{In a presheaf topos, products, equalisers and images are computed at
+each stage. So \(U_{1}(B)\) is the set of invertible elements of \(B\),
+and \(U_{2}(B) =\) \{\(a ∈ B\;{:}\;1 − a\) is invertible\}. Unions are
+also computed at each stage. For \(B = ℤ[X]\) the invertible elements
+are 1 and \({−}1\), so \(X\) is neither in \(U_{1}(B)\) nor in
+\(U_{2}(B)\), and \(U_{1} ∪ U_{2} ≠ R\). So \(R\) is not local. ∎
+
+(It also fails condition (i) at the stage \(\{0\}\).)}
+\answer{19.6}{}{All stalks of the constant sheaf are isomorphic to \(A\), as rings. By
+\xref{it-VIII-19.7}{Proposition 19.7} it is local iff \(A\) is local,
+since there is at least one stalk. ∎}
+\answer{19.7}{}{\(f^{*}\) preserves finite limits, images, unions and the initial
+object. So it sends the subobjects \(U_{1}\) and \(U_{2}\) of \(R\) to
+those of \(f^{*}(R)\), and the equaliser of 0 and 1 to that of
+\(f^{*}(R)\). Hence (i) and (ii) of \xref{it-VIII-19.6}{Definition 19.6}
+are preserved. ∎}
+\answer{19.8}{}{This is \xref{it-VIII-19.5}{Theorems 19.5} and \xref{it-VIII-19.8}{19.8}
+for \(ℰ = \mathbf{Set}\). The functor is
+\(φ_{A}(B) ≅ \mathbf{Ring}(B, A)\), the set of solutions in \(A\) of the
+equations that present \(B\): this is step 2 of the walkthrough with
+\(X = 1\). ∎}
+\answer{19.9}{``\(a\) or \(1 − a\) is invertible'' is ``\(a + b = 1\) implies \(a\) or
+\(b\) invertible''; negate it, and you read that sums of non-invertible
+elements are not invertible.}{\emph{If.} Let \(M\) be the only maximal ideal. Then \(R ≠ \{0\}\), so
+\(0 ≠ 1\). If \(a\) is not invertible, the ideal \((a)\) is proper, so
+it lies in a maximal ideal (\xref{it-IV-10.9}{Book IV, Theorem 10.9}),
+which is \(M\). If \(a\) and \(1 − a\) were both not invertible, then
+\(1 = a + (1 − a) ∈ M\), which is false.
+
+\emph{Only if.} Let \(R\) be local and \(M\) the set of elements that
+are not invertible. \(0 ∈ M\), since \(0 ≠ 1\). If \(a ∈ M\) and
+\(r ∈ R\), then \(ra ∈ M\), for an inverse of \(ra\) gives one of \(a\).
+
+Let \(a\), \(b ∈ M\) and suppose \(a + b\) is invertible,
+\(u(a + b) = 1\). Then \(ua\) or \(1-ua=ub\) is invertible, so \(a\) or
+\(b\) is, a contradiction. So \(M\) is a proper ideal. Every proper
+ideal contains no invertible element, so it lies in \(M\). So \(M\) is
+the only maximal ideal. ∎}
+\answer{19.10}{Over the cover \(\{p\}\), \(\{q\}\) the element \((1, 0)\) is invertible
+on one piece, and its complement on the other.}{In a field \(0 ≠ 1\). If \(a ≠ 0\), then \(a\) is invertible; if
+\(a = 0\), then \(1 − a = 1\) is. So a field is a local ring, and
+\xref{it-VIII-19.7}{Proposition 19.7} applies. \emph{Example.} On
+\(X = \{p, q\}\) discrete, let \(R\) be the sheaf with both stalks a
+field \(k\). Then \(R(X) = k × k\). The element \((1, 0)\) and
+\(1 − (1, 0) = (0, 1)\) are both not invertible, so \(k × k\) is not
+local, although \(R\) is local in \(\operatorname{Sh}(X)\). ∎}
+\answer{19.11}{The relation \(aY = 1\) can only be used finitely often, and each use
+costs one factor \(a\).}{If \(a^{k}b = 0\), then \(b = Y^{k}a^{k}b = 0\) in \(A[a^{-1}]\), since
+\(aY = 1\) there. Conversely let \(b = (aY − 1)·Q(Y)\) in \(A[Y]\), with
+\(Q = q_{0} + q_{1}Y + \cdots + q_{e}\,Y^{e}\). The constant term gives
+\(b = {−}q_{0}\).
+
+The coefficient of \(Y^{i}\), for \(1 ≤ i ≤ e\), gives
+\(a·q_{i-1} = q_{i}\), and the highest coefficient gives
+\(a·q_{e} = 0\). So \(q_{e} = a^{e}q_{0}\) and, with \(k = e + 1\),
+\(a^{k}q_{0} = 0\), that is, \(a^{k}b = 0\). For \(b = 1\):
+\(A[a^{-1}] = \{0\}\) iff \(1 = 0\) in it, iff \(a^{k} = 0\) for some
+\(k\). ∎}
+\answer{19.12}{List what each ring says about \(p\): ``zero'', ``invertible'', or
+neither. Only ``neither'' can still become one of the others.}{\(ℚ\) and \(ℤ/(p)\) are fields, hence local
+(\xref{ex-VIII-19.10}{exercise 19.10}). In \(L\), \(m/n\) is invertible
+iff \(p\) does not divide \(m\). If \(p\) divides \(m\), it does not
+divide \(n − m\), so \(1 − m/n\) is invertible. And \(0 ≠ 1\). So \(L\)
+is local.
+
+By \xref{it-VIII-19.8}{Theorem 19.8} the 2-cells are the ring
+homomorphisms. There are two of them besides the identities: the
+inclusion \(L → ℚ\), and \(L → ℤ/(p)\), \(m/n ↦ m·n^{-1}\). Each of
+these rings admits at most one homomorphism to any ring, since a
+homomorphism is determined by its values on \(ℤ\) and those are forced.
+
+There are none out of \(ℚ\) to \(L\) or \(ℤ/(p)\), as \(1/p\) would have
+to go to an inverse of \(p\). There are none out of \(ℤ/(p)\) to \(L\)
+or \(ℚ\), as \(p = 0\) in \(ℤ/(p)\) and \(p ≠ 0\) in these. ∎
+
+The homomorphism \(L → ℚ\) sends \(p\), which is not invertible, to an
+invertible element: it is a 2-cell, but not a local homomorphism.}
+\answer{19.13}{To compute a direct image, apply the formula
+\(f_{*}(E)(C) = ℰ(A(C), E)\); representables make the right-hand side
+easy.}{The morphism \(g\) corresponds to the left exact functor \(n ↦ R^{n}\),
+so \(g_{*}(P)(n)\) is the set of arrows \(R^{n} → P\)
+(\xref{it-VIII-17.7}{Theorem 17.7}). Now \(R = y(ℤ[X])\), and \(y\) is
+left exact, so \(R^{n}\) is \(y\) of the \(n\)-th power of \(ℤ[X]\) in
+\(\mathbf{fp}^{\mathrm{op}}\), which is the coproduct
+\(ℤ[X_{1}, \ldots, X_{n}]\) of \(\mathbf{fp}\). By the Yoneda lemma,
+arrows \(y(ℤ[X_{1}, \ldots, X_{n}]) → P\) are elements of
+\(P(ℤ[X_{1}, \ldots, X_{n}])\). ∎}
+\answer{19.14}{``Local'' has been translated into ``covers become epimorphic'', and in
+a sheaf topos, ``becomes epimorphic'' means ``is a cover''.}{The functor
+\(a'\circ y:\mathbf{fp}^{\mathrm{op}}\to\mathrm{Sh}(\mathbf{fp}^{\mathrm{op}},J')\)
+is left exact and sends \(ℤ[X]\) to \(a^{\prime}(R)\), so it is
+isomorphic to \(φ\) for the ring \(a^{\prime}(R)\)
+(\xref{it-VIII-19.4}{Theorem 19.4}). This ring is local, so by
+\xref{it-VIII-19.9}{Theorem 19.9} \(a^{\prime} ∘ y\) sends every Zariski
+cover \(\{A → A[a_{i}^{-1}]\}\) to an epimorphic family. Let \(S\) be a
+Zariski covering sieve on \(A\). It contains such a family, so the
+arrows from \(a^{\prime}(y(A[a_{i}^{-1}]))\) to \(a^{\prime}(y(A))\)
+factor through the monic \(a^{\prime}(S) → a^{\prime}(y(A))\), and this
+monic is epic, hence an isomorphism.
+
+By \xref{ex-VIII-16.7}{exercise 16.7}, \(S\) is dense in \(y(A)\) for
+\(J^{\prime}\), that is, \(S ∈ J^{\prime}(A)\). So every
+\(J^{\prime}\)-sheaf is a \(J\)-sheaf, and
+\(\mathrm{Sh}(\mathbf{fp}^{\mathrm{op}},J')\subseteq\mathcal{Z}\). ∎}
+\answer{19.15}{Negation at a stage \(A\) quantifies over all later stages; choose the
+later stage where \(a = 0\) is forced, and see what the hypothesis says
+about it.}{Let \(A\) be a stage and \(a ∈ 𝒪(A) = A\), and suppose \(A ⊩ ¬(a = 0)\).
+This means: for every homomorphism \(h\;{:}\;A → B\) in \(\mathbf{fp}\)
+with \(B ⊩ h(a) = 0\), the empty family covers \(B\), that is
+\(B = \{0\}\). Take \(B = A/(a)\), which is finitely presented, and
+\(h\) the quotient map. Then \(h(a) = 0\), so \(A/(a) = \{0\}\), and
+\(1 ∈ (a)\). So \(a·y = 1\) for some \(y ∈ A\), and
+\(A ⊩ ∃y\,(a·y = 1)\). Since this holds at every stage, the formula is
+true in \(𝒵\). ∎
+
+In \(\mathbf{Set}\) the formula says that every non-zero element is
+invertible: \(R\) is a field, if it is local. The local ring \(L\) of
+\xref{ex-VIII-19.12}{exercise 19.12} does not satisfy it, since
+\(p ≠ 0\) is not invertible. There is no contradiction: every local ring
+is \(f^{*}(𝒪)\) for some \(f\), but inverse images need not preserve
+\(⇒\), \(¬\) and \(∀\), so what is true of the universal local ring can
+fail for others.}

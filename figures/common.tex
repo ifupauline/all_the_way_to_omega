@@ -1,0 +1,313 @@
+% ---------- figures (pipeline v2; Goldblatt figures restored from the memo build kit) ----------
+\tikzset{
+  dot/.style={circle, fill=blueT, inner sep=1.4pt},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=blueT},
+  setbox/.style={draw=grayT, rounded corners=6pt, thick},
+  lab/.style={font=\small\color{grayT}},
+  grp/.style={draw=blueT, fill=blueBg, rounded corners=3pt, inner sep=3pt, font=\small},
+}
+
+% ===================== GOLDBLATT =====================
+% The Omega-axiom pullback square
+\newcommand{\figClassifier}{\memofigure{%
+\begin{tikzpicture}[x=2.2cm, y=1.5cm]
+\node (a) at (0,1) {$a$}; \node (one) at (1.4,1) {$1$};
+\node (d) at (0,0) {$d$}; \node (Om) at (1.4,0) {$\Omega$};
+\draw[arr] (a) -- node[above, font=\small] {$!$} (one);
+\draw[{Hooks[right]}-{Stealth[length=2.2mm]}, thick, blueT] (a) -- node[left, font=\small] {$f$} (d);
+\draw[arr] (one) -- node[right, font=\small] {$\top$} (Om);
+\draw[arr, coral] (d) -- node[below, font=\small, coral] {$\exists!\ \chi_f$} (Om);
+\draw[grayT] (0.14,0.72) -- (0.24,0.72) -- (0.24,0.82);
+\end{tikzpicture}}{The $\Omega$-axiom: every subobject f of d is the pullback of true along exactly one arrow $\chi_f$, its character. In Set, $\Omega = \{0, 1\}$ and $\chi_f$ is the characteristic function.}}
+
+% A bundle over I with an empty stalk
+\newcommand{\figBundle}{\memofigure{%
+\begin{tikzpicture}[x=1cm, y=1cm]
+\draw[thick, grayT] (0,0) -- (5.6,0); \node[lab, right] at (5.65,0) {$I$};
+\foreach \x/\n in {0.8/3, 2.1/2, 4.7/4} {
+  \draw[thick, blueT] (\x,0.6) -- (\x,{0.6+0.5*\n}) ;
+  \foreach \k in {1,...,\n} \node[dot] at (\x,{0.45+0.5*\k}) {};
+  \node[dot, fill=grayT] at (\x,0) {};
+}
+\node[dot, fill=grayT] at (3.4,0) {};
+\node[lab] at (3.4,0.75) {$\emptyset$};
+\node[font=\small\color{blueT}] at (0.8,2.4) {$A_i$};
+\draw[arr] (5.3,1.3) -- node[right, font=\small] {$p$} (5.3,0.15);
+\node[font=\small\color{coral}, right, align=left] at (6.4,1.3) {no section: a section must pick\\one point in every stalk};
+\end{tikzpicture}}{A bundle over I: a function p : A → I seen as a family of stalks $A_i = p^{-1}(\{i\})$. Because one stalk is empty, this bundle has no section, so it is a non-initial object of Bn(I) with no elements.}}
+
+% Epi-mono factorisation (image)
+\newcommand{\figImage}{\memofigure{%
+\begin{tikzpicture}[x=2.2cm, y=1.4cm]
+\node (a) at (0,1) {$a$}; \node (b) at (2,1) {$b$}; \node (fa) at (1,0) {$f(a)$};
+\draw[arr] (a) -- node[above, font=\small] {$f$} (b);
+\draw[-{Stealth[length=2.2mm]}, thick, blueT] (a) -- node[below left, font=\small] {$e_f$ (epic)} (fa);
+\draw[{Hooks[right]}-{Stealth[length=2.2mm]}, thick, coral] (fa) -- node[below right, font=\small, coral] {$\mathrm{im}\, f$ (monic)} (b);
+\end{tikzpicture}}{Every arrow in a topos factors as an epic followed by a monic, uniquely up to a unique isomorphism. The monic part im f is the smallest subobject of b through which f factors.}}
+
+% Open sets of R: U and its pseudo-complement
+\newcommand{\figOpenNeg}{\memofigure{%
+\begin{tikzpicture}[x=1cm, y=1cm]
+\draw[thick, grayT, ->] (-4,0) -- (4,0); \node[lab, right] at (4,0) {$\mathbb{R}$};
+\draw[line width=3pt, blueT!60] (0.08,0.25) -- (3.8,0.25); \node[font=\small\color{blueT}] at (2,0.6) {$U = (0, \infty)$};
+\draw[line width=3pt, coral!70] (-3.8,0.25) -- (-0.08,0.25); \node[font=\small\color{coral}] at (-2,0.6) {$\neg U = (-\infty, 0)$};
+\draw[thick, purpleT] (0,0.25) circle (0.09); \node[font=\small\color{purpleT}] at (0,-0.4) {$0$: in neither};
+\end{tikzpicture}}{In the open sets of ℝ, the negation of U is the interior of its complement. The boundary point 0 lies in neither U nor $\neg U$, so $U \cup \neg U \neq \mathbb{R}$: excluded middle fails.}}
+
+% Kripke frames: the two-point chain and the fork
+\newcommand{\figKripke}{\memofigure{%
+\begin{tikzpicture}[x=1.4cm, y=1.2cm]
+\node[dot] (p0) at (0,0) {}; \node[dot, fill=coral] (p1) at (0,1) {};
+\node[font=\small, left] at (p0) {$0$}; \node[font=\small, left] at (p1) {$1$};
+\draw[arr] (p0) -- (p1);
+\node[font=\small\color{coral}, right] at (0.1,1) {$\pi$ true};
+\node[lab] at (0,-0.6) {chain: $\pi \vee {\sim}\pi$ fails at 0};
+\begin{scope}[xshift=5.2cm]
+\node[dot] (q0) at (0,0) {}; \node[dot, fill=coral] (q1) at (-0.8,1) {}; \node[dot, fill=tealFrame!70!black] (q2) at (0.8,1) {};
+\node[font=\small, below] at (q0) {$0$}; \node[font=\small, above] at (q1) {$1$}; \node[font=\small, above] at (q2) {$2$};
+\draw[arr] (q0) -- (q1); \draw[arr] (q0) -- (q2);
+\node[font=\small\color{coral}, left] at (-0.9,1) {$\pi_1$};
+\node[font=\small\color{tealFrame!50!black}, right] at (0.9,1) {$\pi_2$};
+\node[lab] at (0,-0.6) {fork: $(\pi_1 \supset \pi_2) \vee (\pi_2 \supset \pi_1)$ fails at 0};
+\end{scope}
+\end{tikzpicture}}{Two Kripke frames. Points are stages of knowledge, ordered by time, and a sentence once true stays true later. Left: at stage 0, π is not yet true but not refuted either. Right: two incompatible futures.}}
+
+% Time till truth in Set^omega
+\newcommand{\figTimeTillTruth}{\memofigure{%
+\begin{tikzpicture}[x=1.25cm, y=1cm]
+\foreach \m in {0,...,6} { \node[lab] at (\m,-0.55) {\m}; \draw[grayT] (\m,-0.25) -- (\m,1.9); }
+\node[lab, left] at (-0.3,-0.55) {stage};
+\fill[tealBg, draw=tealFrame!70!black, rounded corners=3pt] (2.7,0.85) rectangle (6.4,1.75);
+\node[font=\small\color{tealFrame!50!black}] at (5.4,1.5) {$F$};
+\foreach \m in {0,...,6} { \node[dot] (x\m) at (\m,1.15) {}; }
+\foreach \m in {0,...,5} { \pgfmathtruncatemacro{\n}{\m+1} \draw[arr, thin] (x\m) -- (x\n); }
+\node[font=\small, left] at (-0.1,1.15) {$x$};
+\draw[coral, thick, decorate, decoration={brace, amplitude=5pt, mirror}] (0,0.2) -- (2.95,0.2);
+\node[font=\small\color{coral}, fill=white, inner sep=1.5pt] at (1.5,-0.12) {not yet in $F$};
+\node[font=\small\color{coral}, right, fill=white, inner sep=1.5pt] at (3.1,0.35) {$\chi_0(x) = 3$};
+\end{tikzpicture}}{An element x of G at stage 0 moves through later stages and enters the subobject F at stage 3. Its truth value "x is in F" at stage 0 is the set of stages [3), that is, "true from stage 3 on".}}
+
+% Gluing compatible local sections (COM)
+\newcommand{\figGluing}{\memofigure{%
+\begin{tikzpicture}[x=1cm, y=1cm]
+\draw[thick, grayT] (0,0) -- (9,0); \node[lab, right] at (9,0) {$I$};
+\draw[thick, blueT] (0.5,-0.35) -- (5.5,-0.35); \node[font=\small\color{blueT}] at (1.3,-0.65) {$V_1$};
+\draw[thick, coral] (3.5,-0.6) -- (8.5,-0.6); \node[font=\small\color{coral}] at (7.7,-0.9) {$V_2$};
+\draw[thick, blueT, domain=0.5:5.5, samples=40] plot (\x,{1.2+0.35*sin(\x*60)});
+\draw[thick, coral, dashed, domain=3.5:8.5, samples=40] plot (\x,{1.2+0.35*sin(\x*60)+0.04});
+\node[font=\small\color{blueT}] at (1.2,1.85) {$s_1$}; \node[font=\small\color{coral}] at (8.1,1.75) {$s_2$};
+\fill[purpleT, opacity=0.12] (3.5,0.6) rectangle (5.5,1.8);
+\node[font=\scriptsize\color{purpleT}] at (4.5,2.05) {agree on $V_1 \cap V_2$};
+\end{tikzpicture}}{The sheaf condition COM: local sections that agree on the overlaps of an open cover glue to exactly one section over the union.}}
+
+% A first-order Kripke model on the chain 0 < 1
+\newcommand{\figKripkeFO}{\memofigure{%
+\begin{tikzpicture}[x=2.4cm, y=1cm]
+\draw[setbox] (0,0) ellipse (0.55 and 0.9); \draw[setbox] (1.6,0) ellipse (0.55 and 0.9);
+\node[lab] at (0,-1.2) {$A_0$ (stage 0)}; \node[lab] at (1.6,-1.2) {$A_1$ (stage 1)};
+\node[dot] (b) at (0,0.35) {}; \node[dot] (c) at (0,-0.35) {}; \node[dot] (c1) at (1.6,0) {};
+\node[font=\small, left] at (b) {$b$}; \node[font=\small, left] at (c) {$c$}; \node[font=\small, right] at (c1) {$c$};
+\draw[arr, thin] (b) -- (c1); \draw[arr, thin] (c) -- (c1);
+\node[font=\small\color{coral}, right] at (2.3,0.4) {$\forall x\,(x \approx c)$: false at 0, true at 1};
+\node[font=\small\color{coral}, right] at (2.3,-0.3) {$b \approx c$: not yet, but later};
+\end{tikzpicture}}{A Kripke model with a varying domain: at stage 1 the individuals b and c become identified. So ∀x (x ≈ c) is neither true nor refuted at stage 0, and excluded middle fails for it.}}
+
+% The adjoint triple: image, inverse image, universal image
+\newcommand{\figAdjointTriple}{\memofigure{%
+\begin{tikzpicture}[x=1cm, y=1cm]
+\foreach \i/\n in {0/3,1/2,2/2,3/1} {
+  \foreach \k in {1,...,\n} \node[dot] (a\i\k) at (1.6*\i,{0.55*\k+0.6}) {};
+  \node[dot, fill=grayT] (b\i) at (1.6*\i,-0.4) {};
+}
+\draw[setbox] (-0.6,0.85) rectangle (5.4,2.5); \node[lab, left] at (-0.6,1.7) {$A$};
+\draw[setbox] (-0.6,-0.75) rectangle (5.4,-0.05); \node[lab, left] at (-0.6,-0.4) {$B$};
+\fill[coral, opacity=0.18, rounded corners=3pt] (-0.35,1.0) rectangle (0.35,2.4);
+\fill[coral, opacity=0.18, rounded corners=3pt] (1.25,1.0) rectangle (1.95,1.4);
+\fill[coral, opacity=0.18, rounded corners=3pt] (4.45,1.0) rectangle (5.15,1.4);
+\node[font=\small\color{coral}, right] at (5.5,1.7) {$X \subseteq A$};
+\node[font=\scriptsize, right] at (5.5,-0.2) {$\exists_f X$: points 0, 1, 3 (some preimage in $X$)};
+\node[font=\scriptsize, right] at (5.5,-0.6) {$\forall_f X$: points 0, 3 (all preimages in $X$)};
+\draw[arr, thin] (0.25,0.85) -- (0.25,-0.05); \node[font=\small] at (0.5,0.4) {$f$};
+\end{tikzpicture}}{For f : A → B, the image $\exists_f$ and the "universal image" $\forall_f$ are the left and right adjoints of the inverse image $f^{-1}$: they are the existential and universal quantifiers.}}
+
+% ===================== MAC LANE - MOERDIJK =====================
+% Etale space of a sheaf (Mac Lane & Moerdijk's "shishkebab")
+\newcommand{\figEtale}{\memofigure{%
+\begin{tikzpicture}[x=1cm, y=1cm]
+\draw[thick, grayT] (0,0) -- (9,0); \node[lab, right] at (9,0) {$X$};
+\draw[dashed, grayT] (4.5,0) -- (4.5,3.1); \node[font=\small] at (4.5,-0.3) {$x$};
+\foreach \h/\a/\b/\c in {0.7/1.0/7.6/blueT, 1.35/2.4/6.2/coral, 2.0/0.6/5.2/purpleT, 2.6/3.6/8.4/blueT} {
+  \draw[thick, \c, domain=\a:\b, samples=30] plot (\x,{\h+0.18*sin(\x*70)});
+  \node[dot, fill=\c] at (4.5,{\h+0.18*sin(4.5*70)}) {};
+}
+\node[font=\small, right] at (4.6,3.05) {stalk $F_x$};
+\node[font=\small\color{coral}] at (6.9,1.75) {a section $\dot s$};
+\draw[|-|, thick, coral] (2.4,-0.55) -- (6.2,-0.55); \node[font=\small\color{coral}] at (6.5,-0.55) {$U$};
+\end{tikzpicture}}{The étale space of a sheaf F (Mac Lane and Moerdijk's “shishkebab”): over each point x lies the stalk of germs, and each element s of F(U) is a horizontal slice over U. Slices may have different lengths and may merge, but they are never vertical.}}
+
+% ===================== BOOK V =====================
+\newcommand{\figNatSquare}{\memofigure{%
+\begin{tikzcd}[ampersand replacement=\&, column sep=large, row sep=large]
+F(A) \arrow[r, "F(f)"] \arrow[d, "\alpha_A"'] \& F(A') \arrow[d, "\alpha_{A'}"] \\
+G(A) \arrow[r, "G(f)"'] \& G(A')
+\end{tikzcd}}{The naturality square of $\alpha : F \to G$ for a map $f : A \to A'$: both ways from $F(A)$ to $G(A')$ give the same map.}}
+\newcommand{\figUniversalArrow}{\memofigure{%
+\begin{tikzcd}[ampersand replacement=\&, column sep=large, row sep=large]
+A \arrow[r, "\eta_A"] \arrow[dr, "f"'] \& G(F(A)) \arrow[d, "G(\bar f)"] \& F(A) \arrow[d, dashed, "\exists!\,\bar f"] \\
+ \& G(B) \& B
+\end{tikzcd}}{The unit is a universal map: every $f : A \to G(B)$ is $G(\bar f) \circ \eta_A$ for exactly one $\bar f : F(A) \to B$.}}
+\newcommand{\figProductCone}{\memofigure{%
+\begin{tikzcd}[ampersand replacement=\&, column sep=large, row sep=large]
+ \& A \arrow[dl, "f_1"'] \arrow[d, dashed, "\exists!\,\bar f"] \arrow[dr, "f_2"] \& \\
+X \& P \arrow[l, "p_1"] \arrow[r, "p_2"'] \& Y
+\end{tikzcd}}{A product of X and Y: every pair of maps from A to X and to Y comes from exactly one map $A \to P$.}}
+\newcommand{\figPullback}{\memofigure{%
+\begin{tikzcd}[ampersand replacement=\&, column sep=large, row sep=large]
+A \arrow[drr, bend left=20, "f_1"] \arrow[ddr, bend right=20, "f_2"'] \arrow[dr, dashed, "\exists!\,\bar f"] \&  \& \\
+ \& P \arrow[r, "p_1"] \arrow[d, "p_2"'] \& X \arrow[d, "s"] \\
+ \& Y \arrow[r, "t"'] \& Z
+\end{tikzcd}}{A pullback of s and t: every commuting square with corner A factors through P in exactly one way. In \textbf{Set}, $P = \{(x, y) : s(x) = t(y)\}$.}}
+\newcommand{\figEqualizer}{\memofigure{%
+\begin{tikzcd}[ampersand replacement=\&, column sep=large, row sep=large]
+E \arrow[r, "i"] \& X \arrow[r, shift left, "s"] \arrow[r, shift right, "t"'] \& Y \\
+A \arrow[u, dashed, "\exists!\,\bar f"] \arrow[ur, "f"'] \& \&
+\end{tikzcd}}{An equaliser of s and t: every f with $s \circ f = t \circ f$ factors through i in exactly one way. In \textbf{Set}, $E = \{x : s(x) = t(x)\}$.}}
+
+% ===================== BOOK I =====================
+\newcommand{\figVenn}{\memofigure{%
+\begin{tikzpicture}[scale=0.9]
+\def\A{(0,0) circle (1)} \def\B{(1.1,0) circle (1)} \def\C{(0.55,-0.95) circle (1)}
+\begin{scope}\clip \A; \fill[blueSub!35] \B; \fill[blueSub!35] \C;\end{scope}
+\draw[thick, blueT] \A; \draw[thick, blueT] \B; \draw[thick, blueT] \C;
+\node[font=\small] at (-0.95,0.85) {$A$}; \node[font=\small] at (2.05,0.85) {$B$}; \node[font=\small] at (1.75,-1.6) {$C$};
+\end{tikzpicture}}{The shaded region is A ∩ (B ∪ C). It is also (A ∩ B) ∪ (A ∩ C).}}
+\newcommand{\figPreimage}{\memofigure{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[setbox] (0,0) rectangle (2.4,2.6); \draw[setbox] (4.6,0) rectangle (7,2.6);
+\node[lab] at (1.2,2.9) {$A$}; \node[lab] at (5.8,2.9) {$B$};
+\fill[blueSub!22, rounded corners=5pt] (0.35,1.0) rectangle (2.05,2.4); \fill[coral!22, rounded corners=5pt] (4.95,1.45) rectangle (6.65,2.4);
+\foreach \n/\y in {a/2.1,b/1.65,c/1.2,d/0.5} \node[dot] (\n) at (1.2,\y) {};
+\foreach \n/\y in {p/2.1,q/1.7,r/1.0,s/0.45} \node[dot] (\n) at (5.4,\y) {};
+\draw[arr] (a)--(p); \draw[arr] (b)--(p); \draw[arr] (c)--(q); \draw[arr] (d)--(r);
+\node[font=\small\color{coral}] at (6.2,1.9) {$S$}; \node[font=\small\color{blueT}, left] at (-0.1,1.7) {$f^{-1}(S)$};
+\end{tikzpicture}}{The preimage of S is the set of all points of A that f sends into S. It exists whether or not f has an inverse.}}
+\newcommand{\figImplication}{\memofigure{%
+\begin{tikzcd}[ampersand replacement=\&, column sep=8em, row sep=4em]
+P \Rightarrow Q \arrow[r, leftrightarrow, dashed, "\text{converse}"] \arrow[d, leftrightarrow, dashed, "\text{inverse}"'] \arrow[dr, equal, "\text{contrapositive}" {description, inner sep=3pt}] \& Q \Rightarrow P \arrow[d, leftrightarrow, dashed, "\text{inverse}"] \\
+\neg P \Rightarrow \neg Q \arrow[r, leftrightarrow, dashed, "\text{converse}"'] \& \neg Q \Rightarrow \neg P
+\end{tikzcd}}{An implication and its contrapositive (joined by the double line) are always both true or both false. Nothing of the kind holds along a dashed line.}}
+\newcommand{\figEuclid}{\memofigure{%
+\begin{tikzpicture}[scale=0.34]
+\fill[blueBg] (0,0) rectangle (12,6); \fill[tealBg] (12,2) rectangle (16,6); \fill[coralBg] (12,0) rectangle (16,2);
+\draw[thick, blueT] (0,0) rectangle (16,6); \draw[thick, blueT] (6,0)--(6,6) (12,0)--(12,6) (12,2)--(16,2) (14,0)--(14,2);
+\node[font=\small] at (3,3) {$6$}; \node[font=\small] at (9,3) {$6$}; \node[font=\small] at (14,4) {$4$}; \node[font=\small] at (13,1) {$2$}; \node[font=\small] at (15,1) {$2$};
+\node[lab] at (8,6.9) {$16$}; \node[lab] at (-0.9,3) {$6$};
+\end{tikzpicture}}{The algorithm for 16 and 6, as squares cut from a rectangle: 16 = 2 · 6 + 4, then 6 = 1 · 4 + 2, then 4 = 2 · 2. The last square has side 2 = gcd(16, 6).}}
+\newcommand{\figClock}{\memofigure{%
+\begin{tikzpicture}[scale=1.25]
+\draw[thick, grayT] (0,0) circle (1);
+\foreach \k in {0,...,11} { \node[dot] at ({90-30*\k}:1) {}; \node[font=\small] at ({90-30*\k}:1.25) {\k}; }
+\draw[arr, coral] ({90-270}:0.8) arc[start angle={90-270}, end angle={90-420}, radius=0.8];
+\node[font=\small\color{coral}] at (0,0.15) {$+5$};
+\end{tikzpicture}}{Arithmetic modulo 12 on a clock: 9 + 5 ≡ 2 (mod 12).}}
+\newcommand{\figMaps}{\memofigure{%
+\begin{tikzpicture}[x=1cm,y=0.62cm]
+\foreach \x/\t in {0/{injective, not surjective},4.4/{surjective, not injective},8.8/{bijective}} \node[lab] at (\x+1,-0.6) {\t};
+\foreach \n/\x/\y in {a1/0/2.6,a2/0/1.6,b1/2/3,b2/2/2,b3/2/1,c1/4.4/3,c2/4.4/2,c3/4.4/1,d1/6.4/2.6,d2/6.4/1.6,e1/8.8/3,e2/8.8/2,e3/8.8/1,f1/10.8/3,f2/10.8/2,f3/10.8/1} \node[dot] (\n) at (\x,\y) {};
+\draw[arr] (a1)--(b1); \draw[arr] (a2)--(b3); \draw[arr] (c1)--(d1); \draw[arr] (c2)--(d1); \draw[arr] (c3)--(d2);
+\draw[arr] (e1)--(f2); \draw[arr] (e2)--(f1); \draw[arr] (e3)--(f3);
+\foreach \x/\a/\b in {0/1.1/3.1,2/0.5/3.5,4.4/0.5/3.5,6.4/1.1/3.1,8.8/0.5/3.5,10.8/0.5/3.5} \draw[setbox, thin] (\x-0.35,\a) rectangle (\x+0.35,\b);
+\end{tikzpicture}}{Injective: no point on the right is hit twice. Surjective: every point on the right is hit. Bijective: every point is hit exactly once.}}
+\newcommand{\figPartition}{\memofigure{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[setbox] (0,0) rectangle (6,2.4); \draw[blueT, thick] (2,0)--(2,2.4) (4.1,0)--(4.1,2.4);
+\foreach \x/\y/\t in {0.5/1.9/0,1.4/1.3/3,0.6/0.6/6,2.6/1.9/1,3.5/1.2/4,2.7/0.5/7,4.6/1.8/2,5.5/1.2/5,4.8/0.5/8} { \node[dot] at (\x,\y) {}; \node[font=\small, right] at (\x,\y) {\t}; }
+\foreach \x/\t in {1/{[0]},3.05/{[1]},5.05/{[2]}} { \node[dot, fill=coral] (q\x) at (\x,-1.1) {}; \node[font=\small\color{coral}, right] at (\x,-1.1) {$\t$}; \draw[arr, coral] (\x,-0.1)--(\x,-0.95); }
+\end{tikzpicture}}{Having the same remainder modulo 3, on the numbers 0 to 8. The classes cut the set into pieces that do not overlap, and each piece becomes one new point.}}
+
+% ===================== BOOK III =====================
+\newcommand{\figDirectSum}{\memofigure{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[blueBg] (-2.6,-0.8)--(1.6,-0.8)--(2.8,0.8)--(-1.4,0.8)--cycle; \draw[blueT] (-2.6,-0.8)--(1.6,-0.8)--(2.8,0.8)--(-1.4,0.8)--cycle;
+\node[font=\small\color{blueT}] at (2.05,-0.75) {$U$};
+\draw[thick, coral] (-0.35,-1.4)--(0.7,2.8); \node[font=\small\color{coral}, right] at (0.7,2.75) {$W$};
+\coordinate (O) at (0,0); \coordinate (u) at (1.5,0.25); \coordinate (w) at (0.45,1.8); \coordinate (v) at (1.95,2.05);
+\draw[arr] (O)--(u); \draw[arr, coral] (O)--(w); \draw[arr, purpleT] (O)--(v); \draw[dashed, grayT] (u)--(v)--(w);
+\node[font=\small, below] at (u) {$u$}; \node[font=\small, left] at (w) {$w$}; \node[font=\small, right] at (v) {$v = u + w$}; \node[dot] at (O) {}; \node[font=\small, below left] at (O) {$0$};
+\end{tikzpicture}}{A direct sum in ℝ³: a plane U and a line W that meet only in 0. Every v is u + w in exactly one way.}}
+\newcommand{\figLinFHT}{\memofigure{%
+\begin{tikzcd}[ampersand replacement=\&, column sep=large, row sep=large]
+V \arrow[r, "T"] \arrow[d, "\pi"'] \& W \\
+V/(\operatorname{null} T) \arrow[r, "\cong"', "\tilde T"] \& \operatorname{range} T \arrow[u, "\text{inclusion}"']
+\end{tikzcd}}{Every linear map is a quotient map, then an isomorphism, then an inclusion.}}
+\newcommand{\figQuotientLines}{\memofigure{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \c in {-2,-1,0,1,2} \draw[blueSub, thick] (\c-1.3,-1.3)--(\c+1.3,1.3);
+\draw[blueT, very thick] (-1.3,-1.3)--(1.3,1.3); \node[font=\small\color{blueT}, above] at (1.35,1.3) {$U$}; \node[font=\small, above] at (2.5,1.3) {$v + U$};
+\node[dot] at (0,0) {}; \node[font=\small, above left] at (0,0) {$0$}; \draw[arr, coral] (0,0)--(1.6,0.6); \node[font=\small\color{coral}, above] at (0.95,0.38) {$v$};
+\draw[arr] (3.9,0)--node[above, font=\small]{$\pi$} (5.1,0); \draw[thick, grayT] (5.6,0)--(9.4,0);
+\foreach \k in {0,...,4} \node[dot] at (5.9+0.8*\k,0) {}; \node[font=\small, below] at (7.35,-0.05) {$0 + U$}; \node[font=\small, below] at (8.6,-0.05) {$v + U$}; \node[lab] at (7.5,0.45) {$V/U$};
+\end{tikzpicture}}{The translates of a line U in the plane are its parallels. Each parallel is one element of V/U, and two vectors on the same parallel become equal.}}
+\newcommand{\figDuality}{\memofigure{%
+\begin{tikzcd}[ampersand replacement=\&, column sep=large, row sep=large]
+V \arrow[r, "\Lambda_V"] \arrow[d, "T"'] \& V'' \arrow[d, "T''"] \\
+W \arrow[r, "\Lambda_W"'] \& W''
+\end{tikzcd}}{The maps into the double dual fit together: for every linear map T, both ways from V to W″ agree. This is what \emph{natural} means.}}
+
+% ===================== BOOK II =====================
+\newcommand{\figSquare}{\memofigure{%
+\begin{tikzpicture}[scale=1.15]
+\draw[thick, grayT, fill=blueBg] (-1,-1) rectangle (1,1);
+\draw[dashed, blueSub, thick] (0,-1.5)--(0,1.5) (-1.5,0)--(1.5,0) (-1.4,-1.4)--(1.4,1.4) (-1.4,1.4)--(1.4,-1.4);
+\node[font=\small, above] at (0,1.5) {$s$}; \node[font=\small, right] at (1.5,0) {$r^2s$}; \node[font=\small, above right] at (1.35,1.35) {$r^3s$}; \node[font=\small, above left] at (-1.35,1.35) {$rs$};
+\draw[arr, coral] (20:0.55) arc[start angle=20, end angle=110, radius=0.55]; \node[font=\small\color{coral}] at (66:0.8) {$r$};
+\end{tikzpicture}}{The eight symmetries of the square: four rotations (r is a quarter turn) and four reflections, each written on its axis.}}
+\newcommand{\figDfourLattice}{\memofigure{%
+\begin{tikzpicture}[x=1.95cm, y=1.35cm]
+\node[grp] (D) at (2,3) {$D_4$};
+\node[grp] (V1) at (0.4,2) {$\{e, r^2, s, r^2s\}$}; \node[grp] (R) at (2,2) {$\langle r \rangle$}; \node[grp] (V2) at (3.6,2) {$\{e, r^2, rs, r^3s\}$};
+\node[grp] (s) at (0,1) {$\{e, s\}$}; \node[grp] (r2s) at (0.95,1) {$\{e, r^2s\}$}; \node[grp] (r2) at (2,1) {$\{e, r^2\}$}; \node[grp] (rs) at (3.05,1) {$\{e, rs\}$}; \node[grp] (r3s) at (4,1) {$\{e, r^3s\}$};
+\node[grp] (e) at (2,0) {$\{e\}$};
+\foreach \a/\b in {D/V1,D/R,D/V2,V1/s,V1/r2s,V1/r2,R/r2,V2/r2,V2/rs,V2/r3s,s/e,r2s/e,r2/e,rs/e,r3s/e} \draw[grayT] (\a)--(\b);
+\end{tikzpicture}}{The ten subgroups of the square. A line means that the lower group is contained in the upper one.}}
+\newcommand{\figCosets}{\memofigure{%
+\begin{tikzpicture}[x=1.5cm, y=0.75cm]
+\foreach \k/\a/\b/\n in {0/e/s/H,1/r/{r^3s}/{Hr},2/{r^2}/{r^2s}/{Hr^2},3/{r^3}/{rs}/{Hr^3}} {
+ \draw[draw=blueT, fill=blueBg, rounded corners=3pt] (\k-0.38,-0.45) rectangle (\k+0.38,1.45);
+ \node[font=\small] at (\k,1) {$\a$}; \node[font=\small] at (\k,0) {$\b$}; \node[lab] at (\k,-0.85) {$\n$}; }
+\end{tikzpicture}}{The cosets of $H = \{e, s\}$ cut the eight elements of the square into four pieces of two.}}
+\newcommand{\figFHT}{\memofigure{%
+\begin{tikzcd}[ampersand replacement=\&, column sep=large, row sep=large]
+G \arrow[r, "f"] \arrow[d, "\pi"'] \& H \\
+G/K \arrow[ur, dashed, "\varphi"', "\cong"] \&
+\end{tikzcd}}{A homomorphism f of G onto H with kernel K: divide G by K, and what remains is a copy of H.}}
+
+% the small corner of a pullback square (used in Books VII and VIII)
+\providecommand{\figVIIcorner}{\arrow[dr, phantom, start anchor=center, end anchor=center, "{\color{gr}\vrule width 5.5pt height .55pt depth 0pt\vrule width .55pt height 6pt depth 0pt}"{pos=.27,inner sep=0pt}]}
+% Section V.10
+\newcommand{\figYonedaIdea}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,2.9) ellipse (1.55 and .82); \draw[blob] (6.2,2.9) ellipse (1.55 and .82);
+\draw[blob] (0,0) ellipse (1.55 and .82); \draw[blob] (6.2,0) ellipse (1.55 and .82);
+\node[above] at (0,3.72) {$H_A(A)$}; \node[above] at (6.2,3.72) {$X(A)$};
+\node[below] at (0,-.82) {$H_A(B)$}; \node[below] at (6.2,-.82) {$X(B)$};
+\node[hot,label=left:$1_A$] (i) at (0,2.9) {}; \node[hot,label=right:$x$] (x) at (6.2,2.9) {};
+\node[pt] at (-.75,2.45) {}; \node[pt] at (.7,2.5) {}; \node[pt] at (5.4,3.2) {}; \node[pt] at (6.9,2.45) {};
+\node[pt,label=left:$f$] (f) at (0,0) {}; \node[pt,label=right:$(Xf)(x)$] (y) at (5.55,.05) {};
+\node[pt] at (-.8,.35) {}; \node[pt] at (.75,-.35) {}; \node[pt] at (5.6,-.5) {}; \node[pt] at (6.6,.5) {};
+\draw[go] (i) to[bend left=10] node[above,text=black] {$\alpha_A$: you choose} (x);
+\draw[go,dashed] (f) to[bend right=10] node[below,text=black] {$\alpha_B$: forced} (y);
+\draw[act] (i) -- node[left,text=black,pos=.55] {$H_A(f)$} (f); \draw[act] (x) -- node[right,text=black,pos=.55] {$Xf$} (y);
+\end{tikzpicture}}{\lab{One choice decides everything.} Choose where $1_A$ goes. The map $f$ is reached from $1_A$ along $H_A(f)$, so its image must be reached from $x$ along $Xf$.}}
+\newcommand{\figSpreadSquare}{\par{\centering\begin{tikzcd}[ampersand replacement=\&,column sep=7.5em,row sep=2.9em]
+\mathcal{A}(B, A) \arrow[r, "H_A(b)\;=\;{-}\,\circ\, b"] \arrow[d, "\tilde{x}_B"'] \& \mathcal{A}(B', A) \arrow[d, "\tilde{x}_{B'}"] \\ X(B) \arrow[r, "Xb"'] \& X(B')
+\end{tikzcd}\par}}
+\newcommand{\figChase}{\par{\centering\begin{tikzcd}[ampersand replacement=\&,column sep=2.6em,row sep=2.9em]
+\mathcal{A}(A, A) \arrow[r, "\alpha_A"] \arrow[d, "H_A(f)"'] \& X(A) \arrow[d, "Xf"] \\ \mathcal{A}(B, A) \arrow[r, "\alpha_B"'] \& X(B)
+\end{tikzcd}\hspace{1.6em}\begin{tikzcd}[ampersand replacement=\&,column sep=2.6em,row sep=2.9em]
+1_A \arrow[r, mapsto] \arrow[d, mapsto] \& x \arrow[d, mapsto] \\ f \arrow[r, mapsto] \& \alpha_B(f) = (Xf)(x)
+\end{tikzcd}\par}}
+\newcommand{\figSieve}{{\centering\begin{tikzpicture}[x=.74cm,y=.8cm,every node/.style={text=black}]
+\node (A) at (2,0) {$A$}; \node (B) at (0,.95) {$B$}; \node (C) at (0,-.95) {$C$}; \node (D) at (-1.6,.95) {$D$};
+\draw[go] (B) -- node[above,text=black] {$f$} (A); \draw[go] (C) -- (A); \draw[act] (D) -- node[above,text=black] {$g$} (B);
+\draw[go,dashed] (D) to[out=-60,in=190] node[below,text=black,pos=.35] {$f\circ g$} (A);
+\end{tikzpicture}\par\vspace{2pt}}}

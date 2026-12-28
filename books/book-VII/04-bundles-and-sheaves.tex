@@ -1,0 +1,430 @@
+\gdef\seclabel{Core}\sectionpage{4}{Bundles and sheaves}{after Goldblatt, §4.5\par\lab{You need} \xref{sec-VII-1}{Sections 1} (elements), \xref{sec-VII-2}{2}
+(characters) and \xref{sec-VII-3}{3} (toposes, truth values);
+\xref{sec-IV-4}{Book IV, sections 4} (closure), \xref{sec-IV-11}{11}
+(open sets as truth values) and \xref{sec-IV-12}{12} (local
+homeomorphisms)}
+
+\head{The question}
+
+What happens to the logic of \(\mathbf{Set}\) when a set is allowed to
+vary over a base: freely from point to point, or continuously over a
+space?
+
+\head{The idea}
+
+A bundle is a set that varies over a base: one set \(A_{i}\) for each
+point \(i\).
+
+\figVIIfourBundle
+
+Constructions in \(\mathbf{Bn}(I)\), the category of bundles over \(I\),
+are made point by point, so the topos behaves like a family of copies of
+\(\mathbf{Set}\), one for each \(i ∈ I\). A statement about a bundle can
+be true at some points of the base and false at others, and its truth
+value is the set of points where it is true: a subset of \(I\)
+(\xref{it-VII-4.4}{Proposition 4.4}). For \(I = \{1, 2\}\),
+\(\mathbf{Bn}(I)\) is essentially \(\mathbf{Set}^{2}\)
+(\xref{ex-VII-4.9}{exercise 4.9}).
+
+A sheaf adds continuity: the stalks (the sets \(A_{i}\)) vary
+\emph{continuously} over the space \(I\), because each germ (each point
+of \(A\)) has neighbours over all nearby points of \(I\) (\(A → I\) is a
+local homeomorphism).
+
+\figVIIfourSheaf
+
+Then truth values are open sets of \(I\)
+(\xref{it-VII-4.11}{Theorem 4.11} below), and a character records not
+only whether a point is in a subobject but how close it is to it. This
+is the main geometric source of toposes, from Grothendieck's algebraic
+geometry.
+
+\head{Bundles over a set}
+
+\nexttarget{it-\bookid-4.1}\statement{Definition 4.1}{Bundle}{Goldblatt, §4.5}{Let \(I\) be a set. A \emph{bundle} over \(I\) is a function
+\(p\;{:}\;A → I\). The set \(I\) is the \emph{base}, the set
+\(A_{i} = p^{-1}(\{i\})\) is the \emph{stalk} (or fibre) over \(i ∈ I\),
+and the points of \(A\) are called \emph{germs}. An arrow from
+\(p\;{:}\;A → I\) to \(q\;{:}\;B → I\) is a function \(k\;{:}\;A → B\)
+with \(q ∘ k = p\); it sends each stalk \(A_{i}\) into \(B_{i}\). These
+form the category \(\mathbf{Bn}(I) = \mathbf{Set}↓I\).}
+
+A bundle over \(I\) is the same as a family of sets \((A_{i})\),
+\(i ∈ I\), one sitting over each point of the base: \(A\) is their
+disjoint union and \(p\) says where each germ sits. An arrow is a family
+of functions \(A_{i} → B_{i}\), one for each \(i\).
+
+\nexttarget{it-\bookid-4.2}\statement{Proposition 4.2}{The topos of bundles}{Goldblatt, §4.5}{\(\mathbf{Bn}(I)\) is a topos:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  the terminal object is \(1_{I}\), whose stalks are the one-point sets
+  \(\{i\}\);
+\item
+  pullbacks, and in particular products, are computed in
+  \(\mathbf{Set}\) and then stalk by stalk: the product of
+  \(p\;{:}\;A → I\) and \(q\;{:}\;B → I\) is the \emph{fibred product}
+  \(A ×_{I} B = \{(x, y)\;{:}\;p(x) = q(y)\}\), whose stalk over \(i\)
+  is \(A_{i} × B_{i}\);
+\item
+  colimits are computed in \(\mathbf{Set}\), with the induced map to
+  \(I\);
+\item
+  the exponential of \(q\) by \(p\) has as stalk over \(i\) the set of
+  all functions \(A_{i} → B_{i}\), that is, it is
+  \(E = \{(i, k)\;{:}\;i ∈ I, k\;{:}\;A_{i} → B_{i}\}\) with
+  \((i, k) ↦ i\), and \(\operatorname{ev}((i, k), x) = k(x)\)
+  (\xref{ex-VII-4.10}{exercise 4.10});
+\item
+  the subobject classifier is
+  \(Ω = \operatorname{pr}_{I}\;{:}\;2 × I → I\), a bundle whose stalks
+  are copies of \(2 = \{0, 1\}\), with true : \(I → 2 × I\),
+  \(\operatorname{true}(i) = (1, i)\). The character of a sub-bundle
+  \(A ⊆ B\) of \(g\;{:}\;B → I\) is \(χ(x) = (χ_{A}(x), g(x))\), where
+  \(χ_{A}\) is the characteristic function of \(A\) in \(B\).
+\end{itemize}}
+
+\figVIIfourCharacter
+
+The walkthrough proves the last item; the others are
+\xref{ex-VII-4.4}{exercises 4.4} and \xref{ex-VII-4.10}{4.10} and the
+remark that a commuting square of bundles is a pullback in
+\(\mathbf{Bn}(I)\) exactly when it is one in \(\mathbf{Set}\) (and
+similarly for colimits, which are computed on the sets of germs).
+
+\head{Proof, step by step: the $Ω$-axiom for bundles (Proposition 4.2)}
+
+Let \(g\;{:}\;B → I\) be a bundle, \(A ⊆ B\) a sub-bundle (with the
+restriction \(f\) of \(g\)), and \(χ(x) = (χ_{A}(x), g(x))\).
+
+\begin{steps}
+\step{\(χ\) is an arrow of}{The second coordinate of \(χ(x)\) is \(g(x)\).}{\(\mathbf{Bn}(I)\). That is, \({\operatorname{pr}_{I}} ∘ χ = g\).}
+\step{The square commutes.}{\(χ_{A}\) is 1 on \(A\), and \(f\) is the restriction of \(g\).}{For \(x ∈ A\), \(χ(x) = (1, g(x)) = \operatorname{true}(f(x))\).}
+\step{It is a pullback.}{Pullbacks in \(\mathbf{Bn}(I)\) are the pullbacks of \(\mathbf{Set}\),
+and in \(\mathbf{Set}\) this is the walkthrough of
+\xref{sec-VII-2}{section 2}.}{Let \(k\;{:}\;C → I\) be a bundle and \(h\) an arrow from \(k\) to \(g\)
+with \(χ ∘ h = {\operatorname{true}} ∘ k\). Then \(χ_{A}(h(c)) = 1\) for
+every \(c ∈ C\), so \(h\) takes its values in \(A\) and factors through
+the inclusion, uniquely. The factorisation is an arrow over \(I\),
+because \(g ∘ h = k\).}
+\step{Uniqueness.}{An arrow into \(2 × I\) over \(I\) has only one free coordinate, which
+is classified in \(\mathbf{Set}\).}{Let \(ψ\;{:}\;B → 2 × I\) be an arrow over \(I\) whose square is a
+pullback. Its second coordinate is \(g\), because \(ψ\) is over \(I\).
+Its first coordinate is a function \(B → 2\) along which 1 pulls back to
+\(A\), so it is \(χ_{A}\) (\xref{it-VII-2.6}{Proposition 2.6}). Hence
+\(ψ = χ\). ∎}
+\end{steps}
+
+Monics in \(\mathbf{Bn}(I)\) are the injective arrows (as in
+\(\mathbf{Set}\): the pullback test of
+\xref{it-V-12.9}{Book V, Lemma 12.9} is the same in both categories), so
+every subobject is \(≃\) to a sub-bundle \(A ⊆ B\), and the walkthrough
+covers all subobjects.
+
+\head{Elements are sections, truth values are subsets}
+
+\nexttarget{it-\bookid-4.3}\statement{Definition 4.3}{Section}{Goldblatt, §4.5}{A \emph{section} of a bundle \(p\;{:}\;A → I\) is a function
+\(s\;{:}\;I → A\) with \(p ∘ s = 1_{I}\): a choice of one germ in each
+stalk.}
+
+An element \(1_{I} → p\) of a bundle is a function \(s\;{:}\;I → A\)
+with \(p ∘ s = 1_{I}\). So \emph{the elements of a bundle are its
+sections}. A bundle with an empty stalk has no elements, although it is
+not initial unless all its stalks are empty.
+
+\nexttarget{it-\bookid-4.4}\statement{Proposition 4.4}{Truth values of bundles}{Goldblatt, §4.5}{The truth values of \(\mathbf{Bn}(I)\) correspond to the subsets of
+\(I\): \(U ⊆ I\) gives the section \(s_{U}(i) = (χ_{U}(i), i)\) of
+\(Ω\), and every section of \(Ω\) is \(s_{U}\) for exactly one \(U\).}
+
+\emph{Proof.} A section \(s\;{:}\;I → 2 × I\) has \(s(i) = (ε(i), i)\)
+with \(ε(i) ∈ \{0, 1\}\), and is determined by
+\(U = \{i\;{:}\;ε(i) = 1\}\); then \(s = s_{U}\). Different subsets give
+different sections. ∎
+
+\head{The general theorem behind bundles}
+
+\nexttarget{it-\bookid-4.5}\statement{Theorem 4.5}{Fundamental theorem of toposes}{Goldblatt, §4.5}{(Freyd.) If \(ℰ\) is a topos and \(a\) is an object of \(ℰ\), then
+\(ℰ↓a\) is a topos.}
+
+\(\mathbf{Bn}(I)\) is the case \(ℰ = \mathbf{Set}\), \(a = I\).
+Goldblatt does not prove Theorem 4.5, and neither do we; the proof is in
+Mac Lane and Moerdijk, chapter IV, section 7.
+
+\head{What a set looks like near a point}
+
+Now let \(I\) be a topological space, with set of open sets \(𝒪(I)\)
+(\xref{sec-IV-11}{Book IV, section 11}).
+
+\nexttarget{it-\bookid-4.6}\statement{Definition 4.6}{Germ of an open set}{Goldblatt, §4.5}{Let \(i ∈ I\). Open sets \(U\) and \(V\) \emph{have the same germ at
+\(i\)} if \(U ∩ W = V ∩ W\) for some open \(W\) containing \(i\). The
+class of \(U\) is its \emph{germ at \(i\)}, written \([U]_{i}\). Write
+\([U]_{i} ⊑ [V]_{i}\) if \(U ∩ W ⊆ V ∩ W\) for some open \(W\)
+containing \(i\).}
+
+So the germ of \(U\) at \(i\) records what \(U\) looks like near \(i\),
+and forgets everything else: \((0, 1)\) and \((0, ∞)\) have the same
+germ at 0 in \(ℝ\), since they agree on \(({−}1, 1)\).
+
+\nexttarget{it-\bookid-4.7}\statement{Lemma 4.7}{The two extreme germs}{}{Let \(i ∈ I\) and \(U\), \(V\) open.
+
+(a) ``Same germ at \(i\)'' is an equivalence relation on \(𝒪(I)\), and
+\(⊑\) is a well-defined partial order on the germs at \(i\), with least
+element \([∅]_{i}\) and greatest element \([I]_{i}\).
+
+(b) \([U]_{i} = [I]_{i}\) if and only if \(i ∈ U\).
+
+(c) \([U]_{i} = [∅]_{i}\) if and only if \(i\) has an open neighbourhood
+disjoint from \(U\), that is, \(i\) is not in the closure of \(U\)
+(\xref{it-IV-4.6}{Book IV, Theorem 4.6}).}
+
+\figVIIfourGerms
+
+\emph{Proof.} (a) Reflexive: take \(W = I\). Symmetric: the condition is
+symmetric. Transitive: if \(U ∩ W_{1} = V ∩ W_{1}\) and
+\(V ∩ W_{2} = X ∩ W_{2}\) with \(i ∈ W_{1} ∩ W_{2}\), then
+\(W = W_{1} ∩ W_{2}\) is open, contains \(i\), and
+\(U ∩ W = V ∩ W = X ∩ W\).
+
+The same intersection trick shows that \(⊑\) does not depend on the
+representatives, that it is transitive, and that
+\([U]_{i} ⊑ [V]_{i} ⊑ [U]_{i}\) gives \(U ∩ W = V ∩ W\) for some \(W\),
+so \([U]_{i} = [V]_{i}\). Clearly \(∅ ∩ W ⊆ U ∩ W ⊆ I ∩ W\).
+
+(b) If \(U ∩ W = I ∩ W = W\) with \(i ∈ W\), then \(i ∈ U\). Conversely,
+if \(i ∈ U\), take \(W = U\).
+
+(c) \([U]_{i} = [∅]_{i}\) means \(U ∩ W = ∅\) for some open \(W\)
+containing \(i\). ∎
+
+\head{Sheaves over a space}
+
+\nexttarget{it-\bookid-4.8}\statement{Definition 4.8}{Sheaf}{Goldblatt, §4.5}{A \emph{sheaf over} \(I\) is a local homeomorphism \(p\;{:}\;A → I\)
+(\xref{it-IV-12.9}{Book IV, Definition 12.9}). The sheaves over \(I\),
+with the continuous maps \(k\;{:}\;A → B\) satisfying \(q ∘ k = p\) as
+arrows from \(p\) to \(q\), form the category \(\mathbf{Top}(I)\).}
+
+\nexttarget{it-\bookid-4.9}\statement{Definition 4.9}{The sheaf of germs}{Goldblatt, §4.5}{Let \(Ω_{I}\) be the set of pairs \((i, [U]_{i})\) with \(i ∈ I\) and
+\(U\) open, with the projection \((i, [U]_{i}) ↦ i\). For \(U\), \(V\)
+open, let \(⟨U, V⟩ = \{(i, [U]_{i})\;{:}\;i ∈ V\}\). These sets form a
+base of a topology on \(Ω_{I}\), and for this topology the projection is
+a local homeomorphism (a routine check, which we omit).
+
+For an open set \(U\), \(s_{U}\;{:}\;I → Ω_{I}\) is the section
+\(s_{U}(i) = (i, [U]_{i})\).}
+
+\nexttarget{it-\bookid-4.10}\statement{Theorem 4.10}{The topos of sheaves}{Goldblatt, §4.5}{\(\mathbf{Top}(I)\) is a topos. Its terminal object is \(1_{I}\), and
+the subobjects of a sheaf \(q\;{:}\;B → I\) are, up to \(≃\), the open
+subsets \(A ⊆ B\) with the restriction of \(q\). Its subobject
+classifier is the sheaf of germs \(Ω_{I} → I\), with
+\({\operatorname{true}} = s_{I}\).
+
+The character of an open \(A ⊆ B\) sends \(x ∈ B\) to the pair
+(\(q(x)\), germ at \(q(x)\) of \(q(A ∩ S)\)), where \(S\) is any open
+neighbourhood of \(x\) such that \(q\) maps \(S\) homeomorphically onto
+an open set.}
+
+A point inside \(A\) gets the value ``true near here'', \([I]\); a point
+with a neighbourhood missing \(A\) gets ``false near here'', \([∅]\);
+and a boundary point gets a germ strictly between the two.
+
+Goldblatt describes \(Ω\) and the characters but does not prove
+\xref{it-VII-4.10}{Theorem 4.10}; nor do we.
+\xref{ex-VII-4.13}{Exercises 4.13} and \xref{ex-VII-4.15}{4.15} check
+that the character is well defined, continuous, and pulls true back to
+\(A\). \xref{sec-VII-23}{Section 23} obtains \(\mathbf{Top}(I)\) as a
+category of sheaves in the ``presheaf with gluing'' sense, where the
+topos structure is easier to verify (Mac Lane and Moerdijk, chapter II).
+
+\head{The truth values of a space are its open sets}
+
+\nexttarget{it-\bookid-4.11}\statement{Theorem 4.11}{Truth values of a space}{cf. Goldblatt, §4.5}{Let \(I\) be a space. Every section \(s_{U}\) (\(U\) open) of the sheaf
+of germs \(Ω_{I}\) is continuous, every continuous section of \(Ω_{I}\)
+is \(s_{U}\) for exactly one open set \(U\), and \(s_{U} ↦ U\) is a
+bijection from the continuous sections to \(𝒪(I)\). So, granting
+\xref{it-VII-4.10}{Theorem 4.10}, the truth values of
+\(\mathbf{Top}(I)\) correspond to the open sets of \(I\).}
+
+\head{Proof of Theorem 4.11}
+
+\begin{steps}
+\step{Every \(s_{U}\) is continuous.}{Two sets with the same germ at \(i\) agree on a whole neighbourhood of
+\(i\), so they have the same germ at all nearby points.}{The preimage under \(s_{U}\) of a basic open set \(⟨U^{\prime}, V⟩\) is
+\(O = \{i ∈ V\;{:}\;[U]_{i} = [U^{\prime}]_{i}\}\). If \(i ∈ O\), there
+is an open \(W ∋ i\) with \(U ∩ W = U^{\prime} ∩ W\), and then
+\([U]_{j} = [U^{\prime}]_{j}\) for every \(j ∈ W ∩ V\), so
+\(W ∩ V ⊆ O\). Hence \(O\) is open, and \(s_{U}\) is continuous.}
+\step{Near each point, a continuous section comes from one open set.}{}{Let \(s\) be a continuous section. For \(i ∈ I\) write
+\(s(i) = (i, [V_{i}]_{i})\). The set \(⟨V_{i}, I⟩\) is an open
+neighbourhood of \(s(i)\), so by continuity there is an open
+\(W_{i} ∋ i\) with \(s(j) ∈ ⟨V_{i}, I⟩\), that is
+\(s(j) = (j, [V_{i}]_{j})\), for all \(j ∈ W_{i}\).}
+\step{The local open sets fit together.}{}{Put \(U = \{j ∈ I\;{:}\;s(j) = (j, [I]_{j})\}\). For \(j ∈ W_{i}\),
+\xref{it-VII-4.7}{Lemma 4.7} (b) gives: \(j ∈ U\) iff
+\([V_{i}]_{j} = [I]_{j}\) iff \(j ∈ V_{i}\). So
+\(U ∩ W_{i} = V_{i} ∩ W_{i}\). This is open, and \(U\) is the union of
+the sets \(U ∩ W_{i}\), so \(U\) is open. Moreover
+\([U]_{i} = [V_{i}]_{i}\), witnessed by \(W_{i}\), so
+\(s(i) = (i, [U]_{i})\) for every \(i\): \(s = s_{U}\).}
+\step{Uniqueness.}{}{If \(s_{U} = s_{V}\), then \([U]_{i} = [V]_{i}\) for every \(i\), so by
+\xref{it-VII-4.7}{Lemma 4.7} (b), \(i ∈ U\) iff \(i ∈ V\). Hence
+\(U = V\). ∎}
+\end{steps}
+
+The proof shows what continuity does: it forces the germ chosen at \(i\)
+to be the germ of one fixed open set near \(i\), and these local open
+sets fit together into a single \(U\).
+
+\head{Example: a space with two points}
+
+For the Sierpiński space \(S\)
+(\xref{it-IV-1.3}{Book IV, Definition 1.3}), the topos
+\(\mathbf{Top}(S)\) has three truth values, the open sets \(∅\),
+\(\{1\}\) and \(S\), exactly like \(\mathbf{Set}^{→}\). This is no
+accident: a sheaf over \(S\) amounts to a function from its stalk over 0
+to its stalk over 1.
+
+\figVIIfourSierpinski
+
+Indeed \(S\) is the only open set containing 0, so each germ over 0 lies
+on exactly one continuous section over \(S\), and we send it to the
+value of that section at 1.
+
+\head{Example: closeness in \(\mathbf{Top}(ℝ)\)}
+
+Take the terminal sheaf \(1_{ℝ}\) (\xref{ex-VII-4.7}{exercise 4.7}) and
+its open subobject \(A = (0, ∞)\). The identity is a homeomorphism on
+\(S = ℝ\), so the character sends \(x\) to \((x, [(0, ∞)]_{x})\). By
+\xref{it-VII-4.7}{Lemma 4.7}:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  for \(x > 0\), \(x ∈ A\), so the germ is \([ℝ]_{x}\): ``\(x\) is in
+  \(A\)'';
+\item
+  for \(x < 0\), the neighbourhood \(({−}∞, 0)\) misses \(A\), so the
+  germ is \([∅]_{x}\): ``\(x\) is far from \(A\)'';
+\item
+  for \(x = 0\), the germ is neither: \(0 ∉ A\), so it is not
+  \([ℝ]_{0}\); every neighbourhood of 0 meets \(A\), so it is not
+  \([∅]_{0}\). And \([∅]_{0} ⊑ [(0, ∞)]_{0} ⊑ [ℝ]_{0}\). So 0 gets a
+  third value, ``on the boundary of \(A\)''.
+\end{itemize}
+
+So the stalk of \(Ω_{ℝ}\) over 0 has many points: \(∅\), \((0, ∞)\),
+\(({−}∞, 0)\), \(ℝ ∖ \{0\}\) and \(ℝ\) have five different germs at 0.
+
+\figVIIfourFive
+
+On the other hand, the sets \(({−}∞, 0) ∪ (1/n, ∞)\), \(n ≥ 1\), all
+have the same germ at 0 as \(({−}∞, 0)\), since they agree with it on
+\(({−}1/n, 1/n)\): germs forget what happens away from the point. The
+truth value of the subobject \(A ⊆ 1_{ℝ}\), as an element of \(Ω_{ℝ}\),
+is the section \(s_{A}\) of \xref{it-VII-4.11}{Theorem 4.11}.
+
+\begin{mistakes}
+\mistake{Assuming every bundle has a section.}{A bundle with an empty stalk has no section, hence no elements, yet it
+is initial only if all its stalks are empty
+(\xref{ex-VII-4.2}{exercise 4.2}).}
+\mistake{Taking \(Ω\) in \(\mathbf{Bn}(I)\) to be the set \(\{0, 1\}\).}{\(Ω\) is the bundle \(2 × I → I\), with a copy of \(\{0, 1\}\) over each
+point.}
+\mistake{Using arbitrary subsets of \(I\) as truth values in \(\mathbf{Top}(I)\).}{They must be open, because a truth value is a continuous section of
+\(Ω_{I}\) (\xref{it-VII-4.11}{Theorem 4.11}).}
+\mistake{Thinking that the germ of \(U\) at \(i\) is determined by whether
+\(i ∈ U\).}{Only for the extreme germs; \([U]_{i} = [I]_{i}\) iff \(i ∈ U\), but at
+a boundary point the germ is neither \([I]_{i}\) nor \([∅]_{i}\), and
+there can be many different germs of this kind.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\(\mathbf{Bn}(I)\) is equivalent to the category of functors from the
+discrete category \(I\) to \(\mathbf{Set}\), the simplest functor
+category (\xref{sec-VII-14}{section 14}). In the terms of
+\xref{sec-VII-8}{section 8}, \(\mathbf{Bn}(I)\) is classical but, when
+\(I\) has at least two points, not \emph{bivalent}: it has more than two
+truth values.
+
+\(\mathbf{Top}(I)\) is the prototype of a Grothendieck topos:
+\xref{sec-VII-23}{section 23} shows that local homeomorphisms over \(I\)
+are the same as sheaves on \(𝒪(I)\) in the ``restriction and gluing''
+sense of \xref{it-IV-12.14}{Book IV, Theorem 12.14}, and
+\xref{sec-VII-24}{sections 24}--\xref{sec-VII-26}{26} build its logic,
+which is the logic of the Heyting algebra \(𝒪(I)\)
+(\xref{sec-IV-11}{Book IV, section 11}). Mac Lane and Moerdijk, chapter
+II, prove that the two descriptions of sheaves agree.
+
+\takeaway{Bundles over a set \(I\) form a topos whose truth values are the subsets
+of \(I\); sheaves over a space \(I\) form a topos whose truth values are
+the open sets of \(I\), and whose characters measure how close a point
+is to a subobject through germs of open sets.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-4.3}{4.3},
+\xref{ex-\bookid-4.8}{4.8}, \xref{ex-\bookid-4.10}{4.10},
+\xref{ex-\bookid-4.13}{4.13}, \xref{ex-\bookid-4.14}{4.14}.
+
+\exercise{4.1}{}{}{Using the axiom of choice (\xref{it-V-7.10}{Book V, Definition 7.10}),
+show that a bundle whose stalks are all non-empty has a section.}
+\exercise{4.2}{}{}{Describe the stalks of the terminal object of \(\mathbf{Bn}(I)\). Give a
+bundle over \(I = \{1, 2\}\) that has no section and is not initial.}
+\exercise{4.3}{}{}{Let \(I = \{1, 2\}\), \(B\) with stalks \(B_{1} = \{a, b\}\) and
+\(B_{2} = \{c\}\), and \(A ⊆ B\) the sub-bundle with stalks
+\(A_{1} = \{a\}\) and \(A_{2} = ∅\). Compute the character
+\(χ\;{:}\;B → 2 × I\).}
+\exercise{4.4}{}{}{Show that the fibred product \(A ×_{I} B\), with its two projections, is
+a product in \(\mathbf{Bn}(I)\), and that its stalk over \(i\) is
+\(A_{i} × B_{i}\).}
+\exercise{4.5}{}{}{Show that the truth values of \(\mathbf{Bn}(I)\), ordered as subobjects
+of 1, form a partially ordered set isomorphic to \(𝒫(I)\).}
+\exercise{4.6}{}{}{Show that \(\mathbf{Bn}(∅)\) is a degenerate topos.}
+\exercise{4.7}{}{}{Show that the identity of \(I\) is a terminal object of
+\(\mathbf{Top}(I)\).}
+\exercise{4.8}{}{}{In \(\mathbf{Top}(ℝ)\), describe the values of the truth value \(s_{U}\)
+for \(U = (0, 1)\): at points of \(U\), outside its closure, and at 0
+and 1.}
+\exercise{4.9}{◆}{}{Show that \(\mathbf{Bn}(\{1, 2\})\) is equivalent to
+\(\mathbf{Set}^{2}\).}
+\exercise{4.10}{◆}{}{Show that the bundle \(E\) of \xref{it-VII-4.2}{Proposition 4.2}, with
+\(\operatorname{ev}((i, k), x) = k(x)\) defined on \(E ×_{I} A\), is an
+exponential of \(q\;{:}\;B → I\) by \(p\;{:}\;A → I\) in
+\(\mathbf{Bn}(I)\).}
+\exercise{4.11}{◆}{}{In \(\mathbf{Top}(ℝ)\), compute the character of the open subobject
+\(ℝ ∖ \{0\}\) of \(1_{ℝ}\) at \(x = 0\), and compare it with \([ℝ]_{0}\)
+and \([∅]_{0}\).}
+\exercise{4.12}{◆}{}{Show that \([U ∩ V]_{i}\) and \([U ∪ V]_{i}\) depend only on \([U]_{i}\)
+and \([V]_{i}\), and that they are the meet and the join of \([U]_{i}\)
+and \([V]_{i}\) for \(⊑\).}
+\exercise{4.13}{◆}{cf. Goldblatt, §4.5}{In \xref{it-VII-4.10}{Theorem 4.10}, show that the germ at \(q(x)\) of
+\(q(A ∩ S)\) does not depend on the choice of \(S\).}
+\exercise{4.14}{◆}{}{Let \(I\) have the discrete topology. Show that a function
+\(p\;{:}\;A → I\) from a space \(A\) is a local homeomorphism if and
+only if \(A\) is discrete, and deduce that \(\mathbf{Top}(I)\) is
+isomorphic to \(\mathbf{Bn}(I)\). Describe the germs at a point \(i\).}
+\exercise{4.15}{★}{}{Let \(q\;{:}\;B → I\) be a sheaf and \(A ⊆ B\) open. Show that the
+character \(χ\) of \xref{it-VII-4.10}{Theorem 4.10} is a continuous map
+\(B → Ω_{I}\) over \(I\), and that \(χ(x) = \operatorname{true}(q(x))\)
+if and only if \(x ∈ A\).}
+
+\hinthead
+
+\hint{4.9}{Send a bundle over \(\{1, 2\}\) to its pair of stalks, and a pair of
+sets to their disjoint union.}
+\hint{4.10}{An arrow from \(r\;{:}\;X → I\) to the exponential picks, for each
+\(x ∈ X\), a function from the stalk of \(A\) over \(r(x)\) to the stalk
+of \(B\) over \(r(x)\).}
+\hint{4.11}{Use \xref{it-VII-4.7}{Lemma 4.7} (b) and (c).}
+\hint{4.12}{Intersect the two neighbourhoods that witness the hypotheses.}
+\hint{4.13}{Given two choices \(S\) and \(S^{\prime}\), compare both sets with
+\(q(A ∩ S ∩ S^{\prime})\) on the open set \(q(S ∩ S^{\prime})\).}
+\hint{4.14}{A homeomorphism onto a discrete space has a discrete domain. In a
+discrete space, \(\{i\}\) is an open neighbourhood of \(i\).}
+\hint{4.15}{On the open set \(S\), \(χ\) is \(s_{U} ∘ q\) for the fixed open set
+\(U = q(A ∩ S)\); use the continuity of \(s_{U}\) from
+\xref{it-VII-4.11}{Theorem 4.11}.}

@@ -1,0 +1,74 @@
+\sectionpage{5}{Gluing: from cosets to descent}{}
+
+\head{The journey}
+
+\figCfiveGluing
+
+\head{1. Equivalence relations and cosets}
+
+\emph{\xref{sec-I-18}{Book I, section 18};
+\xref{sec-II-11}{Book II, sections 11}--\xref{sec-II-14}{14}.} To
+identify elements, cut the set into classes and make each class a point.
+For a group, the classes multiply well only if the subgroup is normal
+(\xref{sec-II-14}{Book II, section 14}).
+
+\head{2. The quotient is known by the maps out of it}
+
+\emph{\xref{sec-II-14}{Book II, section 14};
+\xref{sec-III-10}{Book III, section 10}.} A map out of \(G/N\) is a map
+out of \(G\) that kills \(N\). The classes were only one way to build
+the thing; what matters is this property.
+
+\head{3. Gluing spaces}
+
+\emph{\xref{sec-IV-7}{Book IV, section 7}.} Identify the two ends of an
+interval and you have a circle. The same property holds: continuous maps
+out of the quotient are continuous maps that agree on the glued points.
+
+\head{4. Colimits}
+
+\emph{\xref{sec-V-13}{Book V, section 13}.} The property becomes the
+definition. A coequaliser is a quotient, a pushout is a gluing along a
+common part, and the construction with classes is a proof that they
+exist in \(\mathbf{Set}\).
+
+\head{5. Gluing functions: sheaves}
+
+\emph{\xref{sec-VII-23}{Book VII, section 23};
+\xref{sec-VIII-2}{Book VIII, sections 2} and \xref{sec-VIII-6}{6}.} Now
+the pieces are not spaces but data \emph{on} the pieces of a space. A
+sheaf is a presheaf in which matching pieces of data have exactly one
+common extension. If a presheaf is not a sheaf, it can be repaired:
+identify data that agree locally, and add the glued data that are
+missing (\xref{it-VIII-6.9}{Book VIII, Theorems 6.9} and
+\xref{it-VIII-10.9}{10.9}).
+
+\head{6. Descent}
+
+\emph{\xref{sec-VIII-28}{Book VIII, section 28}.} One level higher, the
+pieces are themselves sheaves, or modules, or torsors. ``Agree on the
+overlap'' can no longer mean ``are equal''; it means that an isomorphism
+is given, and that the isomorphisms fit together on triple overlaps.
+When such pieces always glue, one speaks of a \emph{stack}. Sheaves form
+a stack (\xref{it-VIII-28.10}{Book VIII, Theorem 28.10}).
+
+\head{What to see}
+
+Stations 1--4 glue points. Station 5 glues elements of sets, and here
+``equal on the overlap'' is a condition. Station 6 glues objects, and
+here ``isomorphic on the overlap'' is a choice.
+
+The circle shows the difference: glue two trivial double covers of two
+arcs, and the choice on the overlap decides whether the result is
+trivial or twisted (\xref{sec-VIII-28}{Book VIII, section 28}, Example).
+
+\head{Try it}
+
+Two intervals are glued at both ends to make a circle. Over each
+interval put two copies of it. In how many ways can the copies be
+matched at the two ends, and how many different results are there?
+
+\emph{Answer.} There are \(2 · 2 = 4\) ways to match and 2 results: the
+trivial double cover if the two matchings are equal, and the twisted one
+if they are different. Renaming the two copies over one interval changes
+both matchings at once.

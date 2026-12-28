@@ -1,0 +1,63 @@
+% Section VIII.15
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIIfifteenPull}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=1pt] (0,0) -- (4,0); \draw[line width=1pt] (6.6,0) -- (10.6,0); \node[left] at (-.1,0) {$X$}; \node[right] at (10.7,0) {$Y$};
+\fill[bg] (0,.45) rectangle (4,2.5); \fill[bg] (6.6,.45) rectangle (10.6,2.5);
+\draw[ac,line width=1.2pt] (0,1) .. controls (1.3,1.4) and (2.7,.7) .. (4,1); \draw[bl,line width=1.2pt] (0,2) .. controls (1.3,2.3) and (2.7,1.7) .. (4,2);
+\draw[ac,line width=1.2pt] (6.6,1.1) .. controls (7.9,.7) and (9.3,1.4) .. (10.6,1); \draw[bl,line width=1.2pt] (6.6,2.1) .. controls (7.9,1.7) and (9.3,2.3) .. (10.6,1.9);
+\draw[go] (4.3,0) -- node[below,text=black] {$\varphi$} (6.3,0); \draw[act] (6.3,1.85) -- node[above,text=black] {$\varphi^*$} (4.3,1.85); \draw[act] (4.3,1.1) -- node[below,text=black] {$\varphi_*$} (6.3,1.1);
+\node[pt] (x) at (1.1,0) {}; \node[below] at (1.1,-.05) {$x$}; \node[pt] (y) at (9.2,0) {}; \node[below] at (9.2,-.05) {$\varphi(x)$}; \draw[thinline,dashed] (1.1,0) -- (1.1,2.5) (9.2,0) -- (9.2,2.5);
+\node[hot] at (1.1,1.11) {}; \node[hot] at (1.1,2.08) {}; \node[hot] at (9.2,1.115) {}; \node[hot] at (9.2,2.04) {};
+\node[above] at (2,2.5) {a sheaf on $X$}; \node[above] at (8.6,2.5) {a sheaf on $Y$};
+\end{tikzpicture}}{\lab{One map below, two functors above.} The inverse image $\varphi^*$ pulls the sheets over $Y$ back to $X$: over $x$ it puts what was over $\varphi(x)$. The direct image $\varphi_*$ goes the other way: its elements over $V$ are those of the sheaf over $\varphi^{-1}(V)$.}}
+
+\newcommand{\figVIIIfifteenPair}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=6em]
+\mathcal{F} \arrow[r, bend right=18, "f_*"'] \arrow[r, phantom, "\bot"] \& \mathcal{E} \arrow[l, bend right=18, "f^*"']
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em]
+\mathcal{F} \arrow[r, "f"] \& \mathcal{E}
+\end{tikzcd}}{\lab{One arrow is a pair of functors.} The arrow $f$ on the right stands for the pair on the left. It has the direction of $f_*$. The sign $\bot$ says that the upper functor is the left adjoint; it must also be left exact.}}
+
+\newcommand{\figVIIIfifteenThree}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=5.6em]
+\mathcal{E}/B \arrow[r, bend left=38, "\Sigma_k"] \arrow[r, bend right=38, "\Pi_k"'] \& \mathcal{E}/A \arrow[l, "k^*" description]
+\end{tikzcd}\hspace{2.4em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4.4em]
+\mathrm{Sh}_j(\mathcal{E}) \arrow[r, bend right=22, hook, "i"'] \& \mathcal{E} \arrow[l, bend right=22, "a"']
+\end{tikzcd}\hspace{2.4em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4.4em]
+\mathcal{E} \arrow[r, bend right=22, "R"'] \& \mathcal{E}_W \arrow[l, bend right=22, "V"']
+\end{tikzcd}}{\lab{Three examples.} Slices, sheaves, coalgebras. In each drawing a functor is left adjoint to the one drawn below it. The arrows to the left are the inverse images: change of base, sheafification, and forgetting the structure.}}
+
+\newcommand{\figVIIIfifteenOpen}{\inlinedrawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.7 and 1); \draw[blob] (6,0) ellipse (1.7 and 1); \node[above left] at (-1.1,.65) {$X$}; \node[above right] at (7.1,.65) {$Y$};
+\draw[ac,densely dashed,fill=ac!13,line width=.8pt] (.1,-.05) ellipse (.9 and .55); \draw[ac,densely dashed,fill=ac!13,line width=.8pt] (5.8,0) ellipse (.8 and .55); \node at (-.15,-.1) {$h(V)$}; \node at (5.55,-.05) {$V$};
+\draw[go] (2.1,-.55) -- node[below,text=black] {$\varphi$: points} (3.95,-.55); \draw[act] (3.95,.45) -- node[above,text=black] {$h$: open sets} (2.1,.45);
+\end{tikzpicture}}}
+
+\newcommand{\figVIIIfifteenTensor}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,5} {\draw[blob] (\x,2) ellipse (1.15 and .62); \draw[blob] (\x,0) ellipse (1.15 and .62);}
+\node[hot,label=left:$p\cdot u$] (pu) at (.35,2) {}; \node[hot,label=right:$p$] (p) at (4.65,2) {}; \node[pt,label=left:$a$] (a) at (.35,0) {}; \node[pt,label=right:$u\cdot a$] (ua) at (4.65,0) {};
+\draw[go] (p) -- node[above,text=black] {act on the right} (pu); \draw[act] (a) -- node[below,text=black] {act on the left} (ua);
+\draw[line width=1pt,densely dashed] (pu) -- (a); \draw[line width=1pt,densely dashed] (p) -- (ua);
+\node[left] at (-1.3,2) {$P$}; \node[left] at (-1.3,0) {$A$}; \node (d) at (0,-1.35) {$C'$}; \node (c) at (5,-1.35) {$C$}; \draw[->,line width=.8pt] (d) -- node[below] {$u$} (c); \node[font=\large] at (2.6,1) {$=$};
+\end{tikzpicture}}{\lab{Gluing $P$ and $A$ along $\mathcal{C}$.} Each dashed line is a pair, an element of $P$ together with an element of $A$ over the same object. An arrow $u$ moves elements of $P$ to the left and elements of $A$ to the right. The two pairs that it connects are one element of $P\otimes_{\mathcal{C}}A$.}}
+
+\newcommand{\figVIIIfifteenString}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=8em]
+\mathrm{PSh}(\mathcal{C}) \arrow[r, bend left=28, "\varphi_!"] \arrow[r, bend right=28, "\varphi_*"'] \& \mathrm{PSh}(\mathcal{D}) \arrow[l, "\varphi^*" description]
+\end{tikzcd}}{\lab{An adjoint string.} Each functor is left adjoint to the one drawn below it. The middle one substitutes; $\varphi_!$ is given by a tensor product, $\varphi_*$ by a Hom.}}
+
+\newcommand{\figVIIIfifteenPieces}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gr!60,line width=.6pt,fill=bg] (0,.6) rectangle (7.5,2.1); \fill[ac!12] (2.5,.6) rectangle (5,2.1); \draw[thinline] (2.5,.6) -- (2.5,2.1) (5,.6) -- (5,2.1); \draw[gr!60,line width=.6pt] (0,.6) rectangle (7.5,2.1);
+\node[left] at (-.1,1.35) {$E$}; \node[left] at (-.1,-.7) {$\Delta(S)$};
+\foreach \x/\s in {1.25/s,3.75/{s'},6.25/{s''}} {\node at (\x,1.35) {$E_{\s}$}; \node[pt,label=below:$\s$] (q) at (\x,-.7) {}; \draw[act] (\x,.5) -- (q);} \node[right] at (6.35,-.05) {$u$};
+\end{tikzpicture}}{\lab{An arrow into a constant object.} The arrow $u$ is the same as a way to cut $E$ into disjoint pieces with labels in $S$. On $E_s$ it is constant with value $s$.}}
+
+\newcommand{\figVIIIfifteenLeftExact}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.4em,row sep=2.4em]
+E \arrow[drr, bend left=20, "v"] \arrow[ddr, bend right=26, "u"'] \arrow[dr, dashed] \& \& \\ \& \Delta(S\times_R T) \arrow[r] \arrow[d] \& \Delta(T) \arrow[d, "\Delta(\tau)"] \\ \& \Delta(S) \arrow[r, "\Delta(\sigma)"'] \& \Delta(R)
+\end{tikzcd}}}
+
+\newcommand{\figVIIIfifteenOrbits}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.1 and 1.2); \draw[blob] (4.6,0) ellipse (1.35 and 1.35); \draw[blob] (9.2,0) ellipse (1.1 and 1.2);
+\draw[ac!70,fill=ac!12,line width=.7pt] (4.6,.45) ellipse (.95 and .42); \draw[ac!70,fill=ac!12,line width=.7pt] (4.6,-.7) ellipse (.5 and .36);
+\node[pt,label={[inner sep=2pt]left:$1$}] (a) at (4.25,.42) {}; \node[pt,label={[inner sep=2pt]right:$2$}] (b) at (4.95,.42) {}; \draw[act,<->] (a) to[bend left=50] (b); \node[hot,label={[inner sep=2pt]right:$3$}] (c) at (4.5,-.7) {};
+\node[pt] (o) at (0,.45) {}; \node[pt] (q) at (0,-.7) {}; \node[left,inner sep=3pt] at (0,.45) {$\{1,2\}$}; \node[left,inner sep=3pt] at (0,-.7) {$\{3\}$}; \node[hot,label=right:$3$] (f) at (9.2,-.7) {};
+\draw[thinline,->] (3.6,.45) -- (o); \draw[thinline,->] (4.05,-.7) -- (q); \draw[thinline,->] (f) -- (5.2,-.7);
+\node at (0,-1.7) {orbits: $\varphi_!(X)=X/G$}; \node at (4.6,-1.7) {$X$}; \node at (9.2,-1.7) {fixed points: $\varphi_*(X)=X^G$};
+\end{tikzpicture}}{\lab{Two ways to forget a symmetry.} The blue arrow is the action of $g$. On the left, points that $g$ exchanges become one point. On the right, only the points that $g$ does not move are kept.}}

@@ -1,0 +1,486 @@
+\gdef\seclabel{Core}\sectionpage{11}{Open sets as truth values}{after Johnstone, Stone Spaces, ch. I and II; Goldblatt, ch. 8\par\lab{You need} \xref{sec-IV-1}{Sections 1} (Sierpiński space, specialisation preorder),
+\xref{sec-IV-4}{4} (closure, interior) and \xref{sec-IV-5}{5}
+(continuous maps); \xref{sec-I-2}{Book I, section 2} (preimages)}
+
+\head{The question}
+
+In this section \(X\) is a topological space and \(𝒪(X)\) is the set of
+its open sets, ordered by inclusion \(⊆\). We study \(𝒪(X)\) as an
+ordered set in its own right. What kind of algebra is it, and what does
+it have to do with ``true'' and ``false''?
+
+\head{The idea}
+
+Think of an open set as a property of points that is \emph{stable}: if a
+point has it, so do all points near enough. ``\(U\) and \(V\)'' is
+stable, and so is ``\(U\) or \(V\) or \(\ldots\)'' for any family. But
+infinitely many ``and''s need not be: every interval \(({−}1/n, 1/n)\)
+is a stable property of 0, and their common part \(\{0\}\) is not.
+
+Negation must be stable too. We write \(¬U\) for ``not \(U\)''. \(¬U\)
+is not the complement of \(U\), but the set of points that are
+\emph{robustly} outside \(U\): those with a whole neighbourhood missing
+\(U\). A boundary point of \(U\) lies neither in \(U\) nor in \(¬U\).
+
+\figIVelevenNot
+
+For \(U = ℝ ∖ \{0\}\), the point 0 is such a point, and ``\(U\) or not
+\(U\)'' fails there. This is not a defect. It is a logic,
+\emph{intuitionistic logic}, in which ``not not \(P\)'' does not give
+\(P\) and ``\(P\) or not \(P\)'' is not a law.
+
+In \(𝒪(X)\), ``true'' is \(X\), ``false'' is \(∅\), and the open sets in
+between are the possible truth values of a statement about the points of
+\(X\): a statement is ``true on \(U\)''.
+
+\head{Meets and joins of open sets}
+
+First, two words for partially ordered sets
+(\xref{it-IV-1.8}{Definition 1.8}).
+
+\nexttarget{it-\bookid-11.1}\statement{Definition 11.1}{Meet and join}{}{Let \((P, ≤ )\) be a partially ordered set and \((a_{i})\) a family of
+elements of $P$. An \emph{upper bound} of the family is an element \(b\)
+with \(a_{i} ≤ b\) for every \(i\). A \emph{join} of the family is an
+upper bound that is \(≤\) every upper bound; we write it \(⋁_{i}a_{i}\),
+and \(a ∨ b\) for the join of two elements. Dually, a \emph{meet}
+\(⋀_{i}a_{i}\) is a lower bound that is \(≥\) every lower bound, and
+\(a ∧ b\) is the meet of two elements.
+
+By antisymmetry a family has at most one join and at most one meet.
+Every element is an upper bound of the empty family, so the join of the
+empty family, if it exists, is the least element of \(P\), written
+\(⊥\); dually, the meet of the empty family is the greatest element
+\(⊤\).}
+
+\nexttarget{it-\bookid-11.2}\statement{Theorem 11.2}{The open sets form a frame}{}{In \((𝒪(X), ⊆ )\):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  every family \((U_{i})\) of open sets has a join, its union
+  \(⋃_{i}U_{i}\); in particular \(⊥ = ∅\);
+\item
+  any two open sets have a meet, their intersection \(U ∩ V\), and
+  \(⊤ = X\);
+\item
+  the \emph{infinite distributive law} holds:
+  \(U ∩ ⋃_{i}V_{i} = ⋃_{i}(U ∩ V_{i})\) for every open \(U\) and every
+  family \((V_{i})\) of open sets;
+\item
+  every non-empty family \((U_{i})\) also has a meet, the interior
+  \((⋂_{i}U_{i})\)°, which can be smaller than \(⋂_{i}U_{i}\).
+\end{itemize}}
+
+The distributive law says that ``\(U\) and (\(V_{1}\) or \(V_{2}\) or
+\(\ldots\))'' means ``(\(U\) and \(V_{1}\)) or (\(U\) and \(V_{2}\)) or
+\(\ldots\)''.
+
+\emph{Proof.} A union of open sets is open, contains each \(U_{i}\), and
+is contained in every set that contains each \(U_{i}\); so it is the
+join. The same argument works for the intersection of two open sets. The
+distributive law is a fact about sets: \(x\) lies in the left side iff
+\(x ∈ U\) and \(x ∈ V_{i}\) for some \(i\), iff \(x\) lies in some
+\(U ∩ V_{i}\).
+
+Finally, the interior of a set is its largest open subset
+(\xref{it-IV-4.4}{Definition 4.4}), so an open \(W\) lies below every
+\(U_{i}\) iff \(W ⊆ ⋂_{i}U_{i}\) iff \(W ⊆ (⋂_{i}U_{i})\)°. ∎
+
+For example, in \(ℝ\) the intervals \(({−}1/n, 1/n)\), \(n ≥ 1\), have
+intersection \(\{0\}\), but their meet in \(𝒪(ℝ)\) is \(\{0\}\)° \(= ∅\)
+(\xref{ex-IV-11.3}{exercise 11.3}).
+
+\figIVelevenShrink
+
+That is why a topology allows any unions but only finite intersections,
+and why the meet of infinitely many open sets is an interior.
+
+\head{Frames and frame maps}
+
+A frame is an ordered set with exactly these rules.
+
+\nexttarget{it-\bookid-11.3}\statement{Definition 11.3}{Frames and frame maps}{}{A \emph{frame} is a partially ordered set \(L\) in which every family
+has a join, any two elements have a meet, there is a greatest element
+\(⊤\), and \(a ∧ ⋁_{i}b_{i} = ⋁_{i}(a ∧ b_{i})\) for every \(a\) and
+every family \((b_{i})\). A \emph{frame map} \(h\;{:}\;L → M\) between
+frames is a function that preserves finite meets and all joins:
+
+\nopagebreak
+
+\display{h(\top) = \top \qquad h(a \wedge b) = h(a) \wedge h(b) \qquad h\Big(\bigvee_i a_i\Big) = \bigvee_i h(a_i)}}
+
+The last rule, for the empty family, says \(h(⊥) = ⊥\). A frame map
+preserves order: if \(a ≤ b\), then \(a = a ∧ b\), so
+\(h(a) = h(a) ∧ h(b) ≤ h(b)\).
+
+By \xref{it-IV-11.2}{Theorem 11.2}, \(𝒪(X)\) is a frame. The power set
+\(𝒫(X)\) is a frame too: it is \(𝒪(X)\) for the discrete topology.
+
+\head{Implication and negation}
+
+\nexttarget{it-\bookid-11.4}\statement{Definition 11.4}{Implication and negation}{}{For open sets \(U\) and \(V\) of \(X\), put
+
+\display{U \Rightarrow V = \big((X \setminus U) \cup V\big)^\circ \qquad \neg U = U \Rightarrow \emptyset = (X \setminus U)^\circ}}
+
+The set \((X ∖ U) ∪ V\) is the classical ``if \(U\) then \(V\)''; it is
+usually not open, so we take its interior.
+
+\figIVelevenImplies
+
+\nexttarget{it-\bookid-11.5}\statement{Theorem 11.5}{The Heyting property}{}{For open sets \(U\), \(V\) and \(W\) of \(X\),
+
+\display{W \subseteq (U \Rightarrow V) \iff W \cap U \subseteq V}}
+
+So \(U ⇒ V\) is the largest open set \(W\) with \(W ∩ U ⊆ V\), and
+\(¬U\) is the largest open set disjoint from \(U\).
+
+\emph{Proof.} Suppose \(W ⊆ (U ⇒ V)\). The interior of a set is
+contained in the set, so \(W ⊆ (X ∖ U) ∪ V\): every point of \(W\) is
+outside \(U\) or in \(V\). Hence every point of \(W ∩ U\) is in \(V\).
+
+Conversely, if \(W ∩ U ⊆ V\), then every point of \(W\) is outside \(U\)
+or in \(V\), so \(W ⊆ (X ∖ U) ∪ V\). As \(W\) is open, it is contained
+in the largest open subset of \((X ∖ U) ∪ V\), which is \(U ⇒ V\).
+Taking \(V = ∅\) gives the statement about \(¬U\). ∎
+
+\head{Heyting algebras: logic without excluded middle}
+
+\nexttarget{it-\bookid-11.6}\statement{Definition 11.6}{Heyting algebra and Boolean algebra}{}{A \emph{Heyting algebra} is a partially ordered set \(H\) with a least
+element \(⊥\), a greatest element \(⊤\), a meet and a join for any two
+elements, and an operation \(⇒\) such that for all \(a\), \(b\),
+\(c ∈ H\)
+
+\display{c \le (a \Rightarrow b) \iff c \wedge a \le b}
+
+Its \emph{negation} is \(¬a = a ⇒ ⊥\). A \emph{Boolean algebra} is a
+Heyting algebra in which \(a ∨ ¬a = ⊤\) for every \(a\).}
+
+By \xref{it-IV-11.2}{Theorems 11.2} and \xref{it-IV-11.5}{11.5},
+\(𝒪(X)\) is a Heyting algebra. \(𝒫(X)\) is a Boolean algebra: with the
+discrete topology every set is open, \(¬A = X ∖ A\) and \(A ∪ ¬A = X\).
+Every frame is a Heyting algebra (\xref{ex-IV-11.14}{exercise 11.14}).
+
+\nexttarget{it-\bookid-11.7}\statement{Proposition 11.7}{Excluded middle and double negation fail}{}{In \(𝒪(ℝ)\) let \(U = ℝ ∖ \{0\}\). Then \(¬U = ∅\), so
+\(U ∪ ¬U = U ≠ ℝ\), and \(¬¬U = ℝ ≠ U\).}
+
+\figIVelevenDouble
+
+\emph{Proof.} \(¬U = \{0\}\)°. Every non-empty open subset of \(ℝ\)
+contains an interval, so the only open subset of \(\{0\}\) is \(∅\), and
+\(¬U = ∅\). Then \(¬¬U = ¬∅ = (ℝ ∖ ∅)\)° \(= ℝ\). ∎
+
+Two laws survive in every Heyting algebra: \(a ∧ ¬a = ⊥\) and
+\(a ≤ ¬¬a\) (\xref{ex-IV-11.5}{exercise 11.5}). What fails is
+\(a ∨ ¬a = ⊤\) and \(¬¬a ≤ a\).
+
+\head{Continuous maps act on open sets, backwards}
+
+\nexttarget{it-\bookid-11.8}\statement{Theorem 11.8}{Preimage is a frame map}{}{If \(f\;{:}\;X → Y\) is continuous, then \(f^{-1}\;{:}\;𝒪(Y) → 𝒪(X)\),
+\(V ↦ f^{-1}(V)\), is a frame map. Moreover
+\((g ∘ f)^{-1} = f^{-1} ∘ g^{-1}\) for continuous \(g\;{:}\;Y → Z\), and
+the identity of \(X\) gives the identity of \(𝒪(X)\).}
+
+\emph{Proof.} \(f^{-1}(V)\) is open because \(f\) is continuous.
+Preimages commute with unions and intersections
+(\xref{it-I-2.6}{Book I, Theorem 2.6}), \(f^{-1}(Y) = X\) and
+\(f^{-1}(∅) = ∅\). Finally \(x ∈ (g ∘ f)^{-1}(W)\) iff \(g(f(x)) ∈ W\)
+iff \(x ∈ f^{-1}(g^{-1}(W))\). ∎
+
+Note the reversal of direction: a map \(X → Y\) gives a frame map
+\(𝒪(Y) → 𝒪(X)\). Note also what is \emph{not} claimed: \(f^{-1}\) need
+not preserve \(¬\) or \(⇒\). For the inclusion \(j\;{:}\;\{0\} → ℝ\) and
+\(U = ℝ ∖ \{0\}\), \(j^{-1}(¬U) = j^{-1}(∅) = ∅\), while
+\(¬j^{-1}(U) = ¬∅ = \{0\}\) in \(𝒪(\{0\})\).
+
+\head{The space of truth values}
+
+Recall the \emph{Sierpiński space} \(S = \{0, 1\}\) of
+\xref{sec-IV-1}{section 1}, whose open sets are \(∅\), \(\{1\}\) and
+\(S\). Read 1 as ``true'' and 0 as ``false''.
+
+The Sierpiński space is the space of truth values. In \(\mathbf{Set}\),
+a subset \(A ⊆ X\) is the same as its characteristic function
+\(X → \{0, 1\}\). In topology, an \emph{open} subset is the same as a
+\emph{continuous} map \(X → S\). The asymmetry of \(S\), with \(\{1\}\)
+open and \(\{0\}\) not, is exactly the asymmetry between \(U\) and its
+complement.
+
+\figIVelevenSierpinski
+
+For an open set \(U\) of \(X\), the \emph{characteristic map}
+\(χ_{U}\;{:}\;X → S\) sends \(x\) to 1 if \(x ∈ U\) and to 0 otherwise.
+
+\nexttarget{it-\bookid-11.9}\statement{Theorem 11.9}{The Sierpiński space classifies open sets}{}{Let \(X\) be a space.
+
+\begin{itemize}
+\tightlist
+\item
+  A function \(g\;{:}\;X → S\) is continuous if and only if
+  \(g^{-1}(\{1\})\) is open in \(X\).
+\item
+  \(U ↦ χ_{U}\) is a bijection from \(𝒪(X)\) to the set of continuous
+  maps \(X → S\), with inverse \(g ↦ g^{-1}(\{1\})\).
+\item
+  If \(f\;{:}\;X → Y\) is continuous and \(V\) is open in \(Y\), then
+  \(χ_{V} ∘ f\) is the characteristic map of \(f^{-1}(V)\).
+\end{itemize}}
+
+The first part is \xref{ex-IV-5.10}{exercise 5.10} (a); the walkthrough
+below proves all three.
+
+\head{Proof, step by step: open sets are maps to $S$ (Theorem 11.9)}
+
+\begin{steps}
+\step{Continuity needs one check.}{\(g\) is continuous iff the preimage of every open set of \(S\) is open,
+and two of the three preimages are always open.}{The open sets of \(S\) are \(∅\), \(\{1\}\) and \(S\). For any function
+\(g\;{:}\;X → S\), \(g^{-1}(∅) = ∅\) and \(g^{-1}(S) = X\) are open. So
+\(g\) is continuous iff \(g^{-1}(\{1\})\) is open.}
+\step{The characteristic map of an open set is continuous.}{By definition \(χ_{U}\) takes the value 1 exactly on \(U\).}{\(χ_{U}^{-1}(\{1\}) = U\), which is open, so \(χ_{U}\) is continuous by
+step 1.}
+\step{The two constructions are inverse.}{A function into a two-point set is determined by the set where it takes
+one of the values.}{Starting from \(U\), we get \(χ_{U}\) and then
+\(χ_{U}^{-1}(\{1\}) = U\). Starting from a continuous \(g\), put
+\(U = g^{-1}(\{1\})\); then \(χ_{U}(x) = 1\) iff \(g(x) = 1\), and since
+\(S\) has only the two points 0 and 1, \(χ_{U} = g\).}
+\step{Naturality.}{This says that pulling an open set back along \(f\) is the same as
+composing its characteristic map with \(f\).}{For \(f\;{:}\;X → Y\) and \(V\) open in \(Y\), \((χ_{V} ∘ f)(x) = 1\)
+iff \(f(x) ∈ V\) iff \(x ∈ f^{-1}(V)\). So \(χ_{V} ∘ f\) is the
+characteristic map of \(f^{-1}(V)\). ∎}
+\end{steps}
+
+The proof is short because \(S\) is built for it: it has exactly one
+non-trivial open set, and that open set is where ``true'' holds.
+
+\head{Points that open sets cannot separate}
+
+Recall the \emph{specialisation preorder} of \(X\)
+(\xref{it-IV-1.9}{Definition 1.9}): \(x ≤ y\) when every open set
+containing \(x\) also contains \(y\). For a point \(x\), write
+\(\bar{x}\) for the closure of the one-point set \(\{x\}\). By
+\xref{it-IV-4.8}{Proposition 4.8}, \(x ≤ y\) if and only if
+\(x ∈ \bar{y}\).
+
+A point \(x\) with \(x ≤ y\) is a point that ``cannot be separated from
+\(y\)'': every open set containing \(x\) also contains \(y\). In a
+Hausdorff space this never happens for \(x ≠ y\). In a finite space it
+is the whole story, since the open sets are exactly the up-sets of \(≤\)
+(\xref{it-IV-1.10}{Theorem 1.10}).
+
+\nexttarget{it-\bookid-11.10}\statement{Definition 11.10}{\(T_{0}\) space}{}{A space \(X\) is \emph{\(T_{0}\)} if for any two distinct points there
+is an open set that contains one of them and not the other.}
+
+In the Sierpiński space the closed sets are \(∅\), \(\{0\}\) and \(S\),
+so \(\bar{0} = \{0\}\) and \(\bar{1} = S\). Hence \(0 ≤ 1\) and not
+\(1 ≤ 0\): ``\({\operatorname{false}} ≤ \operatorname{true}\)''. In a
+Hausdorff space, \(x ≤ y\) only when \(x = y\)
+(\xref{ex-IV-11.7}{exercise 11.7}), so there the preorder says nothing.
+It can matter only for spaces that are not Hausdorff, such as most
+finite spaces.
+
+\nexttarget{it-\bookid-11.11}\statement{Proposition 11.11}{The specialisation preorder}{}{Let \(X\) be a space.
+
+\begin{itemize}
+\tightlist
+\item
+  \(≤\) is a preorder: it is reflexive and transitive.
+\item
+  Every open set is an up-set (\xref{it-IV-1.8}{Definition 1.8}). Every
+  closed set \(F\) is a down-set: if \(y ∈ F\) and \(x ≤ y\), then
+  \(x ∈ F\).
+\item
+  \(≤\) is a partial order (antisymmetric) if and only if \(X\) is
+  \(T_{0}\).
+\end{itemize}}
+
+\emph{Proof.} Reflexivity is clear, and if every open set containing
+\(x\) contains \(y\), and every open set containing \(y\) contains
+\(z\), then every open set containing \(x\) contains \(z\). An open set
+\(U\) is an up-set by the definition of \(≤\): if \(x ∈ U\) and
+\(x ≤ y\), then \(y ∈ U\). If \(F\) is closed, \(y ∈ F\) and \(x ≤ y\),
+then \(x ∈ \bar{y} ⊆ F\), since \(F\) is a closed set containing \(y\).
+
+Lastly, by \xref{it-IV-1.9}{Definition 1.9}, ``\(x ≤ y\) and \(y ≤ x\)''
+says that \(x\) and \(y\) lie in exactly the same open sets.
+Antisymmetry says that such points are equal, which is the
+contrapositive of the \(T_{0}\) condition. ∎
+
+\head{Example: a three-point space by hand}
+
+Let \(X = \{a, b, c\}\) with open sets
+
+\display{\emptyset, \quad \{a\}, \quad \{b\}, \quad \{a, b\}, \quad X}
+
+This is a topology: unions and intersections of these sets are again in
+the list.
+
+\figIVelevenThree
+
+\emph{Order.} The open sets containing \(a\) are \(\{a\}\), \(\{a, b\}\)
+and \(X\), and only \(a\) lies in all three; likewise for \(b\). The
+only open set containing \(c\) is \(X\). So the specialisation preorder
+is \(c ≤ a\) and \(c ≤ b\) (besides \(x ≤ x\)), and \(a\), \(b\) are not
+comparable: a ``\(V\)'' with \(c\) at the bottom. It is a partial order,
+so \(X\) is \(T_{0}\). The open sets are exactly the up-sets, as
+\xref{it-IV-1.10}{Theorem 1.10} says they must be.
+
+\emph{Negations.} \(¬U\) is the largest open set inside \(X ∖ U\):
+
+\nopagebreak
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}llllll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} \(U\)} & \leavevmode{\sffamily\bfseries\color{ac} \(∅\)} & \leavevmode{\sffamily\bfseries\color{ac} \(\{a\}\)} & \leavevmode{\sffamily\bfseries\color{ac} \(\{b\}\)} & \leavevmode{\sffamily\bfseries\color{ac} \(\{a, b\}\)} & \leavevmode{\sffamily\bfseries\color{ac} X} \\\midrule
+\(X ∖ U\) & X & \(\{b, c\}\) & \(\{a, c\}\) & \(\{c\}\) & \(∅\) \\
+\(¬U\) & X & \(\{b\}\) & \(\{a\}\) & \(∅\) & \(∅\) \\
+\(¬¬U\) & \(∅\) & \(\{a\}\) & \(\{b\}\) & X & X \\
+\bottomrule\end{tabular}}\par\vspace{8pt}
+
+So \(\{a\} ∪ ¬\{a\} = \{a, b\} ≠ X\): excluded middle fails at
+\(\{a\}\). And \(¬¬\{a, b\} = X ≠ \{a, b\}\): double negation fails at
+\(\{a, b\}\). The point \(c\) is responsible for both. It is not in
+\(\{a, b\}\), but its only neighbourhood \(X\) meets \(\{a, b\}\), so it
+is ``not not'' in \(\{a, b\}\).
+
+\emph{An implication.} \(\{a\} ⇒ \{b\} = ((X ∖ \{a\}) ∪ \{b\})\)°
+\(= \{b, c\}\)° \(= \{b\}\). Check with \xref{it-IV-11.5}{Theorem 11.5}:
+the open sets \(W\) with \(W ∩ \{a\} ⊆ \{b\}\) are those not containing
+\(a\), namely \(∅\) and \(\{b\}\), and the largest is \(\{b\}\).
+
+\emph{Maps to \(S\).} There are \(2^{3} = 8\) functions \(X → S\), one
+for each subset \(g^{-1}(\{1\})\). By \xref{it-IV-11.9}{Theorem 11.9}
+exactly 5 are continuous, one for each open set. The other three are
+those with \(g^{-1}(\{1\})\) equal to \(\{c\}\), \(\{a, c\}\) or
+\(\{b, c\}\).
+
+\head{In practice: observable properties in computing}
+
+A running program either stops or runs forever. ``It stops'' can be
+confirmed by watching long enough; ``it runs forever'' can never be
+confirmed in finite time. In the theory of programming languages (domain
+theory, after Dana Scott), the result of such a test is a point of the
+Sierpiński space: \(1 =\) ``stopped'', \(0 =\) ``not yet, perhaps
+never'', and only \(\{1\}\) is open.
+
+Open sets play the role of \emph{observable} properties. Two
+observations can be combined into ``both'' (run both tests and wait for
+both), and any family into ``at least one'' (one success is enough). But
+infinitely many ``and''s cannot be observed in general, and neither can
+negation: this is exactly the shape of a topology and of the frame laws.
+The idea is developed in Vickers, \emph{Topology via Logic}.
+
+\begin{mistakes}
+\mistake{Taking \(¬U\) to be the complement \(X ∖ U\).}{\(¬U\) must be open, so it is the interior \((X ∖ U)\)°, the largest
+open set disjoint from \(U\).}
+\mistake{Computing the meet of infinitely many open sets as their intersection.}{The meet is the interior of the intersection; the meet of the
+\(({−}1/n, 1/n)\) in \(𝒪(ℝ)\) is \(∅\), not \(\{0\}\).}
+\mistake{Expecting \(f^{-1}\) to preserve \(¬\) and \(⇒\).}{It preserves finite meets and all joins, which is what a frame map is;
+the inclusion \(\{0\} → ℝ\) breaks \(¬\)
+(\xref{it-IV-11.8}{Theorem 11.8}).}
+\mistake{Reading the specialisation preorder backwards.}{\(x ≤ y\) means \(x ∈ \bar{y}\), so every open set containing \(x\)
+contains \(y\); open sets are \emph{up}-sets. In \(S\), \(0 ≤ 1\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{it-IV-11.5}{Theorem 11.5} says that the order-preserving maps
+\(W ↦ W ∩ U\) and \(V ↦ (U ⇒ V)\) form an adjoint pair, the simplest
+kind of adjunction (\xref{sec-V-4}{Book V, section 4}).
+\xref{it-IV-11.9}{Theorem 11.9} says that the contravariant functor
+\(X ↦ 𝒪(X)\) is represented by \(S\) (\xref{sec-V-9}{Book V, section 9},
+representable functors).
+
+Book VI uses Heyting algebras as the truth values of intuitionistic
+logic, and reads finite ordered sets such as the ``\(V\)'' of the
+example as Kripke models: \(c\) is a state of knowledge that can grow
+into \(a\) or into \(b\).
+
+In Book VII a \emph{subobject classifier} \(Ω\) is an object such that
+subobjects of \(X\) correspond to maps \(X → Ω\), as the open subsets of
+\(X\) correspond to continuous maps \(X → S\). In Book VIII, in the
+topos of sheaves on \(X\), the truth values over an open set \(U\) are
+exactly the open subsets of \(U\).
+
+\takeaway{The open sets of a space form a frame, and hence a Heyting algebra in
+which \(¬U\) is the interior of the complement; its logic is
+intuitionistic, and classical only when every open set is also closed
+(\xref{ex-IV-11.11}{exercise 11.11}). Continuous maps act on open sets
+by preimage, and an open set of \(X\) is the same thing as a continuous
+map \(X → S\).}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-11.2}{11.2},
+\xref{ex-\bookid-11.5}{11.5}, \xref{ex-\bookid-11.9}{11.9},
+\xref{ex-\bookid-11.13}{11.13}, \xref{ex-\bookid-11.14}{11.14}.
+
+\exercise{11.1}{}{}{For the Sierpiński space \(S\), list \(𝒪(S)\), compute \(¬U\) for each
+open \(U\), and write the \(3 × 3\) table of \(U ⇒ V\).}
+\exercise{11.2}{}{}{In \(ℝ\), compute \(¬U\) and \(¬¬U\) for \(U = (0, 1)\) and for
+\(U = (0, 1) ∪ (1, 2)\).}
+\exercise{11.3}{}{}{Find the meet in \(𝒪(ℝ)\) of each family of open sets:
+
+(a) \(({−}1/n, 1/n)\), \(n ≥ 1\);
+
+(b) \((0, 1 + 1/n)\), \(n ≥ 1\);
+
+(c) \(ℝ ∖ \{q\}\), one for each \(q ∈ ℚ\);
+
+(d) \(({−}1, 1) ∪ (n, ∞)\), \(n ≥ 1\). In which case is the meet equal
+to the intersection?}
+\exercise{11.4}{}{}{Let \(X = \{a, b, c\}\) with open sets \(∅\), \(\{a\}\), \(\{a, b\}\)
+and \(X\), the space of \xref{ex-IV-5.1}{exercise 5.1}. Compute \(¬U\)
+for each open \(U\), find the open sets with \(U ∪ ¬U = X\), and find
+the specialisation preorder.}
+\exercise{11.5}{}{}{In a Heyting algebra, prove that \(a ∧ ¬a = ⊥\), that \(a ≤ ¬¬a\), and
+that \((a ⇒ b) = ⊤\) if and only if \(a ≤ b\).}
+\exercise{11.6}{}{}{Use \xref{it-IV-11.9}{Theorem 11.9} to recount the continuous maps
+\(X → S\) of \xref{ex-IV-5.1}{exercise 5.1}, without listing functions.
+Then show that for any space \(X\), the continuous maps from \(X\) to
+the two-point \emph{discrete} space \(\{0, 1\}\) correspond to the
+subsets of \(X\) that are both open and closed.}
+\exercise{11.7}{}{}{Prove that in a Hausdorff space, \(x ≤ y\) in the specialisation
+preorder if and only if \(x = y\).}
+\exercise{11.8}{}{}{Prove that a continuous map \(f\;{:}\;X → Y\) preserves the
+specialisation preorder: \(x ≤ y\) implies \(f(x) ≤ f(y)\).}
+\exercise{11.9}{◆}{}{Write \(⋀\) for meets in \(𝒪(ℝ)\). Show that the dual distributive law
+\(U ∪ ⋀_{i}V_{i} = ⋀_{i}(U ∪ V_{i})\) fails in \(𝒪(ℝ)\).}
+\exercise{11.10}{◆}{}{Use \xref{it-IV-4.5}{Proposition 4.5} to show that
+\(¬U = X ∖ \overline{U}\) and \(¬¬U = \overline{U}\)° for every open set
+\(U\) of a space \(X\). Then prove that \(¬¬(U ∩ V) = ¬¬U ∩ ¬¬V\) for
+all open \(U\), \(V\).}
+\exercise{11.11}{◆}{}{Prove that \(𝒪(X)\) is a Boolean algebra (\(U ∪ ¬U = X\) for every open
+\(U\)) if and only if every open set of \(X\) is also closed.}
+\exercise{11.12}{◆}{}{Prove that \(U ⇒ (V ∩ W) = (U ⇒ V) ∩ (U ⇒ W)\) and
+\((U ∪ V) ⇒ W = (U ⇒ W) ∩ (V ⇒ W)\) for all open sets \(U\), \(V\),
+\(W\) of a space.}
+\exercise{11.13}{◆}{}{Let \(f\;{:}\;X → Y\) be continuous. For open \(U ⊆ X\), let
+\(f_{*}(U)\) be the union of all open \(V ⊆ Y\) with \(f^{-1}(V) ⊆ U\).
+Prove that \(f^{-1}(V) ⊆ U\) if and only if \(V ⊆ f_{*}(U)\), for all
+open \(U ⊆ X\) and \(V ⊆ Y\).}
+\exercise{11.14}{◆}{}{Prove that every frame is a Heyting algebra, with
+\(a ⇒ b = ⋁\{c\;{:}\;c ∧ a ≤ b\}\).}
+\exercise{11.15}{★}{}{(a) Show that the maps min and max from \(S × S\) to \(S\) are
+continuous, and that for open \(U\), \(V ⊆ X\) the composite of
+\(x ↦ (χ_{U}(x), χ_{V}(x))\) with min is the characteristic map of
+\(U ∩ V\), and with max that of \(U ∪ V\).
+
+(b) Let \(1 = \{∗\}\) be a one-point space. Show that there is no
+continuous map \(n\;{:}\;S → S\) such that \(n ∘ χ_{U}\) is the
+characteristic map of \(¬U\) for every space \(X\) and every open
+\(U ⊆ X\).}
+
+\hinthead
+
+\hint{11.9}{Use a family \(V_{i}\) whose intersection is a single point, and an open
+\(U\) that misses only that point (\xref{ex-IV-11.3}{exercise 11.3}).}
+\hint{11.10}{For \(⊇\), show that every point of the open set \(¬¬U ∩ ¬¬V\) lies in
+the closure of \(U ∩ V\).}
+\hint{11.11}{If \(U ∪ ¬U = X\), compare \(¬U\) with \(X ∖ U\).}
+\hint{11.12}{By \xref{it-IV-11.5}{Theorem 11.5}, two open sets are equal if exactly
+the same open sets \(T\) are contained in them.}
+\hint{11.13}{\(f^{-1}\) preserves unions, so \(f^{-1}(f_{*}(U)) ⊆ U\).}
+\hint{11.14}{Use the infinite distributive law to compute
+\((⋁\{c\;{:}\;c ∧ a ≤ b\}) ∧ a\).}
+\hint{11.15}{For (b), test the property on \(X = S\) with \(U = \{1\}\), and on
+\(X = 1\) with \(U = ∅\).}

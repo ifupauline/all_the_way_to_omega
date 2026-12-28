@@ -1,0 +1,26 @@
+% Section I.9
+\newcommand{\figInineStronger}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\draw[draw=bl,fill=bl!9,line width=.8pt] (0,0) ellipse (2.3 and 1.25); \draw[draw=ac,fill=ac!14,line width=.8pt] (-.2,0) ellipse (.75 and .42);
+\node[text=ac] at (-.2,0) {$H$}; \node[text=bl] at (1.75,0) {$C$}; \node[font=\small] at (0,-1.6) {if $H$, then $C$};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+\draw[draw=bl!55,densely dashed,line width=.7pt] (0,0) ellipse (2.3 and 1.25); \draw[draw=bl,fill=bl!9,line width=.8pt] (-.1,0) ellipse (1.8 and .98); \draw[draw=ac,fill=ac!14,line width=.8pt] (-.2,0) ellipse (1.2 and .68); \draw[draw=ac!65,densely dashed,line width=.7pt] (-.2,0) ellipse (.75 and .42);
+\node[text=ac] at (-.2,0) {$H'$}; \node[text=bl] at (1.33,0) {$C'$}; \node[font=\small] at (0,-1.6) {if $H'$, then $C'$};
+\end{scope}
+\end{tikzpicture}}{\lab{A stronger theorem.} Each region contains the objects that satisfy the condition. On the right, the hypothesis $H'$ covers more objects than $H$, and the conclusion $C'$ leaves less freedom than $C$. The dashed lines show the old regions.}}
+
+\newcommand{\figInineDominoes}{\drawing{\begin{tikzpicture}[x=.62cm,y=.55cm]
+\foreach \r in {1,2,3} \foreach \c in {1,3,5} \draw[gr!70,fill=bg,line width=.6pt,rounded corners=4pt] (\c-.32,\r-.32) rectangle (\c+1.32,\r+.32);
+\draw[gr!70,fill=bg,line width=.6pt,rounded corners=4pt] (6.68,1.68) rectangle (7.32,3.32);
+\foreach \r in {1,2,3} \foreach \c in {1,...,6} \node[pt] at (\c,\r) {};
+\node[pt] at (7,2) {}; \node[pt] at (7,3) {}; \node[hot] at (7,1) {};
+\end{tikzpicture}}{\lab{The example $3 \cdot 7 = 21$.} The dots are taken in pairs: 10 pairs, and one dot is left over. An odd number is a number of dots that always leaves one alone.}}
+
+\newcommand{\figIninePythagoras}{\drawing{\begin{tikzpicture}[x=.5cm,y=.5cm]
+\foreach \p in {{(0,0) -- (3,0) -- (0,4)},{(7,0) -- (7,3) -- (3,0)},{(7,7) -- (4,7) -- (7,3)},{(0,7) -- (0,4) -- (4,7)}} \draw[gr,fill=bg,line width=.6pt] \p -- cycle;
+\draw[ac,fill=ac!14,line width=.9pt] (3,0) -- (7,3) -- (4,7) -- (0,4) -- cycle; \draw[line width=.8pt] (0,0) rectangle (7,7);
+\foreach \p in {{(.4,0) -- (.4,.4) -- (0,.4)},{(6.6,0) -- (6.6,.4) -- (7,.4)},{(6.6,7) -- (6.6,6.6) -- (7,6.6)},{(.4,7) -- (.4,6.6) -- (0,6.6)}} \draw[gr,line width=.5pt] \p;
+\node at (1.5,-.5) {$a$}; \node at (5,-.5) {$b$}; \node at (7.5,1.5) {$a$}; \node at (7.5,5) {$b$}; \node at (5.5,7.5) {$a$}; \node at (2,7.5) {$b$}; \node at (-.5,5.5) {$a$}; \node at (-.5,2) {$b$};
+\node[text=ac] at (1.95,2.3) {$c$}; \node[text=ac] at (4.7,1.95) {$c$}; \node[text=ac] at (5.05,4.7) {$c$}; \node[text=ac] at (2.3,5.05) {$c$}; \node[text=ac] at (3.5,3.5) {$c^2$};
+\end{tikzpicture}}{\lab{Four triangles and a tilted square.} The big square has side $a + b$. It is made of four copies of the triangle and the coloured square of side $c$.}}

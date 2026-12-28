@@ -1,0 +1,218 @@
+\gdef\seclabel{When needed}\sectionpage{8}{Null spaces and ranges}{after Axler, section 3B\par\lab{You need} \xref{sec-III-6}{Sections 6} (dimension) and \xref{sec-III-7}{7} (linear
+maps)\par\lab{When needed:} for null spaces and ranges, before \xref{sec-III-9}{sections 9},
+\xref{sec-III-10}{10} and \xref{sec-III-11}{11}.}
+
+\head{The question}
+
+What does a linear map lose, what does it reach, and how are the two
+related?
+
+\head{The idea}
+
+The null space measures what \(T\) destroys, the range what \(T\)
+reaches. The fundamental theorem is a conservation law: every dimension
+of \(V\) either collapses to 0 or survives in the range.
+
+\figIIIeightBlobs
+
+\head{The null space}
+
+Throughout, \(T ∈ ℒ(V, W)\).
+
+\nexttarget{it-\bookid-8.1}\statement{Definition 8.1}{Null space}{Axler 3.11}{The \emph{null space} of \(T\) is null \(T = \{v ∈ V\;{:}\;Tv = 0\}\),
+the set of vectors that \(T\) sends to 0.}
+
+\nexttarget{it-\bookid-8.2}\statement{Proposition 8.2}{}{Axler 3.13}{null \(T\) is a subspace of \(V\).}
+
+\nexttarget{it-\bookid-8.3}\statement{Theorem 8.3}{}{Axler 3.15}{\(T\) is injective (\xref{sec-I-17}{Book I, section 17}) if and only if
+null \(T = \{0\}\). Indeed, \(Tu = Tv\) exactly when \(T(u − v) = 0\).}
+
+\head{The range}
+
+\nexttarget{it-\bookid-8.4}\statement{Definition 8.4}{Range}{Axler 3.16}{The \emph{range} of \(T\) is range \(T =\) $\{Tv \;{:}\; v \in V\}$, the
+set of vectors that \(T\) reaches. So \(T\) is \emph{surjective} exactly
+when range \(T = W\) (Axler 3.19).}
+
+\nexttarget{it-\bookid-8.5}\statement{Proposition 8.5}{}{Axler 3.18}{range \(T\) is a subspace of \(W\).}
+
+\head{The fundamental theorem}
+
+\nexttarget{it-\bookid-8.6}\statement{Theorem 8.6}{Fundamental theorem of linear maps}{Axler 3.21}{If \(V\) is finite-dimensional, then range \(T\) is finite-dimensional
+and
+
+\display{\dim V = \dim \operatorname{null} T + \dim \operatorname{range} T}}
+
+It is the linear version of the fundamental homomorphism theorem
+\(G/\operatorname{ker}f ≅ f(G)\)
+(\xref{it-II-15.2}{Book II, Theorem 15.2}), with sizes measured by
+dimension instead of by counting: for a finite group,
+\(| G| = | \operatorname{ker}f| · | f(G)|\).
+\xref{sec-III-10}{Section 10} proves the linear version itself,
+\(V/\operatorname{null}T ≅ \operatorname{range}T\).
+
+\head{Proof, step by step: the fundamental theorem (Theorem 8.6)}
+
+\begin{steps}
+\step{Split off the null space.}{Null \(T\) is finite-dimensional as a subspace of \(V\)
+(\xref{it-III-4.9}{Theorem 4.9}), and it is where \(T\) vanishes, so it
+should be split off first.}{Take a basis \(u_{1}\), \(\ldots\), \(u_{m}\) of null \(T\) and extend
+it to a basis \(u_{1}\), \(\ldots\), \(u_{m}\), \(v_{1}\), \(\ldots\),
+\(v_{n}\) of \(V\) (\xref{it-III-5.5}{Theorem 5.5}).
+
+\figIIIeightBases}
+\step{\(Tv_{1}\), \(\ldots\), \(Tv_{n}\) spans range \(T\).}{Each \(Tu_{i} = 0\).}{Any \(v ∈ V\) is \(Σa_{i}u_{i} + Σb_{j}v_{j}\), and
+\(Tv = Σb_{j}\,Tv_{j}\).}
+\step{\(Tv_{1}\), \(\ldots\), \(Tv_{n}\) is independent.}{\(Σb_{j}v_{j} − Σc_{i}u_{i} = 0\) is a linear relation among the vectors
+of a basis of \(V\), so all \(b_{j}\) (and \(c_{i}\)) are 0.}{If \(Σb_{j}\,Tv_{j} = 0\), then \(T(Σb_{j}v_{j}) = 0\), so
+\(Σb_{j}v_{j} ∈ \operatorname{null}T\) and \(Σb_{j}v_{j} = Σc_{i}u_{i}\)
+for some scalars \(c_{i}\).}
+\step{Count.}{}{So \(Tv_{1}\), \(\ldots\), \(Tv_{n}\) is a basis of range \(T\), dim
+range \(T = n\), and
+\(\operatorname{dim}V = m + n = \operatorname{dim}\) null
+\(T + \operatorname{dim}\) range \(T\). ∎}
+\end{steps}
+
+\head{Example: differentiation}
+
+\(D\;{:}\;𝒫_{3}(ℝ) → 𝒫_{2}(ℝ)\), \(p ↦ p^{\prime}\). Its null space is
+the constants (dimension 1), and its range is all of \(𝒫_{2}(ℝ)\)
+(dimension 3), since \(a + bx + cx^{2}\) is the derivative of
+\(ax + bx^{2}/2 + cx^{3}/3\). Check:
+\(\operatorname{dim}𝒫_{3}(ℝ) = 4 = 1 + 3\).
+
+\figIIIeightDerivative
+
+\head{Too large to be injective, too small to be surjective}
+
+\nexttarget{it-\bookid-8.7}\statement{Corollary 8.7}{}{Axler 3.22}{If \(V\), \(W\) are finite-dimensional and
+\(\operatorname{dim}V > \operatorname{dim}W\), then no \(T ∈ ℒ(V, W)\)
+is injective. Indeed dim null
+\(T = \operatorname{dim}V − \operatorname{dim}\) range
+\(T ≥ \operatorname{dim}V − \operatorname{dim}W > 0\).}
+
+\nexttarget{it-\bookid-8.8}\statement{Corollary 8.8}{}{Axler 3.24}{If \(V\), \(W\) are finite-dimensional and
+\(\operatorname{dim}V < \operatorname{dim}W\), then no \(T ∈ ℒ(V, W)\)
+is surjective. Indeed dim range
+\(T ≤ \operatorname{dim}V < \operatorname{dim}W\).}
+
+\xref{it-III-8.9}{Corollary 8.9} below turns these two facts into
+statements about systems of linear equations.
+
+\head{Linear systems}
+
+The consequences of the fundamental theorem are concrete. Three linear
+equations in four unknowns, all with right-hand side 0, always have a
+non-zero solution. No computation is needed: the map \(𝐅^{4} → 𝐅^{3}\)
+given by the left-hand sides cannot be injective.
+
+\nexttarget{it-\bookid-8.9}\statement{Corollary 8.9}{Linear systems}{}{Consider \(m\) equations \(Σ_{k}\,A_{j, k}\,x_{k} = c_{j}\)
+{}\((j = 1, \ldots, m)\) in \(n\) unknowns \(x_{1}\), \(\ldots\),
+\(x_{n}\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(n > m\) and all \(c_{j} = 0\), there is a non-zero solution
+  (Axler 3.26).
+\item
+  If \(m > n\), some choice of \(c_{1}\), \(\ldots\), \(c_{m}\) gives no
+  solution (Axler 3.28).
+\end{itemize}}
+
+\emph{Proof.} The left-hand sides define \(T ∈ ℒ(𝐅^{n}, 𝐅^{m})\),
+
+\display{T(x_1, \ldots, x_n) = \Big( \sum_k A_{1,k}\, x_k,\ \ldots,\ \sum_k A_{m,k}\, x_k \Big)}
+
+If \(n > m\), \(T\) is not injective (\xref{it-III-8.7}{Corollary 8.7}),
+so null \(T ≠ \{0\}\) (\xref{it-III-8.3}{Theorem 8.3}): a non-zero
+solution of the homogeneous system. If \(m > n\), \(T\) is not
+surjective (\xref{it-III-8.8}{Corollary 8.8}), so some
+\((c_{1}, \ldots, c_{m})\) is not in range \(T\). ∎
+
+\begin{mistakes}
+\mistake{Mixing up where things live.}{Null \(T ⊆ V\) and range \(T ⊆ W\).}
+\mistake{Proving injectivity by showing \(T0 = 0\). That is true of every linear
+map.}{Show that \(Tv = 0\) implies \(v = 0\) (\xref{it-III-8.3}{Theorem 8.3}).}
+\mistake{Using \xref{it-III-8.6}{Theorem 8.6}, or its consequence ``injective
+\(⟺\) surjective'' for maps from a space to itself, when \(V\) is
+infinite-dimensional. \(D\) on \(𝒫(ℝ)\) is surjective but not injective
+(\xref{ex-III-8.5}{exercise 8.5}).}{\xref{it-III-8.6}{Theorem 8.6} needs \(V\) finite-dimensional.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+The null space is the \emph{kernel} of \(T\), and in category theory it
+is defined by a universal property: null \(T → V\) is the
+\emph{equaliser} of \(T\) and the zero map, the largest subspace on
+which they agree (\xref{sec-V-12}{Book V, section 12}).
+
+\xref{sec-III-10}{Section 10} shows that \(T\) induces an isomorphism
+\(V/\operatorname{null}T ≅ \operatorname{range}T\), and gives a second
+proof of \xref{it-III-8.6}{Theorem 8.6} from it
+(\xref{ex-III-10.12}{exercise 10.12}).
+
+The theorem also says that the sequence
+\(0 → \operatorname{null}T → V → \operatorname{range}T → 0\) is
+\emph{exact} (at each place, the range of one map is the null space of
+the next), and that dimension adds along such sequences. This additivity
+is the simplest case of an \emph{Euler characteristic}, a theme of
+homological algebra beyond this book.
+
+\takeaway{For finite-dimensional \(V\),
+\(\operatorname{dim}V = \operatorname{dim}\) null
+\(T + \operatorname{dim}\) range \(T\): what \(T\) does not destroy, it
+keeps.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-8.1}{8.1},
+\xref{ex-\bookid-8.2}{8.2}, \xref{ex-\bookid-8.5}{8.5},
+\xref{ex-\bookid-8.7}{8.7}, \xref{ex-\bookid-8.13}{8.13}.
+
+\exercise{8.1}{}{}{Find null \(T\) and range \(T\) for \(T(x, y, z) = (x + y, y + z)\),
+from \(ℝ^{3}\) to \(ℝ^{2}\).}
+\exercise{8.2}{◆}{cf. Axler, 3B}{Is there a linear map \(ℝ^{5} → ℝ^{2}\) whose null space is
+\{\((x_{1}, \ldots, x_{5})\;{:}\;x_{1} = 3x_{2}\) and
+\(x_{3} = x_{4} = x_{5}\)\}?}
+\exercise{8.3}{}{cf. Axler, 3B}{Find \(T ∈ ℒ(ℝ^{4})\) with range \(T = \operatorname{null}T\).}
+\exercise{8.4}{◆}{cf. Axler, 3B}{Prove that no \(T ∈ ℒ(ℝ^{5})\) has range \(T = \operatorname{null}T\).}
+\exercise{8.5}{◆}{}{Show that \(D\) is surjective but not injective on \(𝒫(ℝ)\), and that
+multiplication by \(x\) is injective but not surjective. Why can this
+not happen for a map from a finite-dimensional space to itself?}
+\exercise{8.6}{}{}{Find the dimension of the null space of \(p ↦ p(1)\), from \(𝒫_{4}(ℝ)\)
+to \(ℝ\).}
+\exercise{8.7}{◆}{cf. Axler, 3B}{If \(φ ∈ ℒ(V, 𝐅)\) is non-zero and \(V\) is finite-dimensional, prove
+that dim null \(φ = \operatorname{dim}V − 1\), and that
+\(V = \operatorname{null}φ ⊕ \operatorname{span}(u)\) for every
+\(u ∉ \operatorname{null}φ\).}
+\exercise{8.8}{}{cf. Axler, 3B}{If \(v_{1}\), \(\ldots\), \(v_{n}\) spans \(V\), prove that range
+\(T = \operatorname{span}(Tv_{1}, \ldots, Tv_{n})\).}
+\exercise{8.9}{}{}{Does the system \(x_{1} + x_{2} + x_{3} = 0\), \(x_{1} − x_{2} = 0\)
+have a non-zero solution in \(ℝ^{3}\)? Answer without solving it.}
+\exercise{8.10}{}{}{If \(\operatorname{dim}V = 5\) and \(\operatorname{dim}W = 3\), prove
+that every \(T ∈ ℒ(V, W)\) has dim null \(T ≥ 2\).}
+\exercise{8.11}{}{}{Find \(T ∈ ℒ(𝐅^{3})\) with null \(T = \operatorname{span}((1, 1, 1))\).}
+\exercise{8.12}{}{cf. Axler, 3B}{If \(T\) is injective and \(v_{1}\), \(\ldots\), \(v_{m}\) is
+independent, prove that \(Tv_{1}\), \(\ldots\), \(Tv_{m}\) is
+independent.}
+\exercise{8.13}{}{}{For \(T ∈ ℒ(U, V)\) and \(S ∈ ℒ(V, W)\), prove that range
+\(ST ⊆ \operatorname{range}S\) and null \(T ⊆ \operatorname{null}ST\).}
+\exercise{8.14}{◆}{cf. Axler, 3B}{For \(T ∈ ℒ(U, V)\) and \(S ∈ ℒ(V, W)\) with \(V\) finite-dimensional,
+prove that dim range \(ST ≤ \operatorname{min}\)(dim range \(S\), dim
+range \(T\)).}
+\exercise{8.15}{★}{cf. Axler, 3B}{If \(U\), \(V\) are finite-dimensional, \(T ∈ ℒ(U, V)\) and
+\(S ∈ ℒ(V, W)\), prove that dim null \(ST ≤ \operatorname{dim}\) null
+\(S + \operatorname{dim}\) null \(T\).}
+
+\hinthead
+
+\hint{8.2}{Compute the dimension of that subspace, then use the fundamental
+theorem.}
+\hint{8.4}{What does range \(T = \operatorname{null}T\) say about dimensions? Use
+the fundamental theorem.}
+\hint{8.5}{Find what \(D\) kills and what multiplication by \(x\) misses. In finite
+dimensions, use \xref{it-III-8.6}{Theorem 8.6} with \(W = V\).}
+\hint{8.7}{The range of \(φ\) is a non-zero subspace of \(𝐅\).}
+\hint{8.14}{range \(ST = S\)(range \(T\)).}
+\hint{8.15}{Restrict \(T\) to null \(ST\). Its range lies in null \(S\), and its
+null space is null \(T\).}

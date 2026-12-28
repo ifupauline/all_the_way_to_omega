@@ -1,0 +1,164 @@
+\answerhead{sec-\bookid-5}{5}{Structures and first-order languages}
+
+\answer{5.1}{}{(a) \(⟨2; − ; 1⟩\).
+
+(b) \(⟨{−}; 2, 2, 1; 1⟩\).
+
+(c) \(⟨2; 2, 2; 2⟩\).
+
+(d) \(⟨{−}; 2, 2, 1; 2⟩\).}
+\answer{5.2}{}{(a) A term (officially \(+ (S(S(0)), x)\)).
+
+(b) Neither: \(S\) must be applied to a term, and \(x = 0\) is a
+formula.
+
+(c) Neither: a quantifier must be followed by a formula, and \(x + 0\)
+is a term.
+
+(d) A formula.
+
+(e) A formula.
+
+(f) Neither: a quantifier needs a variable, and 0 is a constant.}
+\answer{5.3}{}{(a) \(\operatorname{FV}(∀x(x = y)) = \{y\}\) and
+\(\operatorname{FV}(∃y(y = x)) = \{x\}\), so
+\({\operatorname{FV}} = \{x, y\}\); not a sentence.
+
+(b) \({\operatorname{FV}} = ∅\); a sentence.
+
+(c) \({\operatorname{FV}} = \{x\}\), from the second conjunct; not a
+sentence.
+
+(d) The inner \(∃x\) binds the \(x\) of \(Q\), and \(∀x\) binds the
+\(x\) of \(P\); \({\operatorname{FV}} = \{y\}\); not a sentence.}
+\answer{5.4}{}{(a) Free, since \(w ∉ \operatorname{FV}(x + y)\):
+\(∀w((x + y) + w = 0)\).
+
+(b) Not free: \(z\) occurs free inside \(∀w\), and
+\(w ∈ \operatorname{FV}(x + w)\).
+
+(c) Free, because \(x ∉ \operatorname{FV}(∀x(x = y))\); the formula is
+unchanged.
+
+(d) Free, since \(x\) does not occur in \(0 + y\): \(∃x((0 + y) = x)\).
+
+(e) Not free: \(y\) occurs free inside \(∃x\) in the second conjunct,
+and \(x\) would be captured; the naive result \(x = 0 ∧ ∃x(x < x)\) says
+something else.}
+\answer{5.5}{}{(a) \(∀x(0 < x → ∃y(y · y = x))\).
+
+(b) \(∀x∀y(x < y → ∃z(x < z ∧ z < y))\).
+
+(c) \(∀y(y < x ∨ y = x)\).
+
+(d) \(∀y∀z∃x((x · x + y · x) + z = 0)\).}
+\answer{5.6}{}{\(\operatorname{BV}(φ) = ∅\) for atoms,
+\(\operatorname{BV}(φ\,□\,ψ) = \operatorname{BV}(φ) ∪ \operatorname{BV}(ψ)\),
+\(\operatorname{BV}(∀x\,φ) = \operatorname{BV}(∃x\,φ) = \operatorname{BV}(φ) ∪ \{x\}\).
+For \(∀x(x = y) → P(x)\): \({\operatorname{BV}} = \{x\}\),
+\({\operatorname{FV}} = \{y\} ∪ \{x\} = \{x, y\}\). So \(x\) is both
+free (in \(P(x)\)) and bound.}
+\answer{5.7}{}{Simultaneously: \(y < x\). Successively: \((x < y)[y/x] = (y < y)\),
+then \((y < y)[x/y] = (x < x)\). They differ.}
+\answer{5.8}{}{Induction on \(φ\). If \(φ\) is atomic, so is \(φ[t/x]\), and both
+counts are 0. For \(φ\,□\,ψ\),
+\(n((φ\,□\,ψ)[t/x]) = 1 + n(φ[t/x]) + n(ψ[t/x]) = 1 + n(φ) + n(ψ)\). For
+\(∀y\,ψ\), the result is \(∀y\,ψ\) or \(∀y(ψ[t/x])\), and in both cases
+\(n = 1 + n(ψ)\) by the induction hypothesis. \(∃\) is the same. ∎}
+\answer{5.9}{}{Induction on \(φ\). Atomic \(φ\): always free. \(φ\,□\,ψ\): by the
+induction hypothesis on the parts, which also contain no \(∀y\), \(∃y\).
+\(φ = ∀z\,ψ\) or \(∃z\,ψ\): here \(z ≠ y\), so
+\(z ∉ \operatorname{FV}(y) = \{y\}\), and \(y\) is free for \(x\) in
+\(ψ\) by the induction hypothesis; so the third clause of
+\xref{it-VI-5.9}{Definition 5.9} holds. ∎
+
+Example: in \(∀y(y = y) ∧ x = 0\), the term \(y\) is free for \(x\); the
+substitution gives \(∀y(y = y) ∧ y = 0\), and no \(y\) is captured,
+because \(x\) does not occur inside \(∀y\).}
+\answer{5.10}{The only thing the identity language can say is whether elements are
+equal, so count by naming elements and saying which are distinct.}{\(λ_{3} \mathrel{:=} ∃x∃y∃z(¬(x = y) ∧ ¬(x = z) ∧ ¬(y = z))\).
+\(μ_{2} \mathrel{:=} ∀x∀y∀z(x = y ∨ x = z ∨ y = z)\). Exactly 2:
+\(λ_{2} ∧ μ_{2}\) with \(λ_{2} \mathrel{:=} ∃x∃y\,¬(x = y)\).
+
+In general \(λ_{n} \mathrel{:=} ∃y_{1}\ldots∃y_{n}\) (the conjunction of
+\(¬(y_{i} = y_{j})\) for all \(i < j\)), and
+\(μ_{n} \mathrel{:=} ∀y_{0}\ldots∀y_{n}\) (the disjunction of
+\(y_{i} = y_{j}\) for all \(i < j ≤ n\)); for \(n = 1\) put
+\(λ_{1} \mathrel{:=} ∃y_{1}(y_{1} = y_{1})\). \(μ_{n}\) says that among
+any \(n + 1\) elements two coincide, which by the pigeonhole principle
+means at most \(n\) elements.}
+\answer{5.11}{In the language of Book II there is a constant \(e\); without it, the
+identity must be introduced by \(∃\), and then every statement about it
+must stay in the scope of that \(∃\).}{\(∀x∀y∀z((x · y) · z = x · (y · z))\) and
+\(∃e(∀x(e · x = x ∧ x · e = x) ∧ ∀x∃y(x · y = e ∧ y · x = e))\). Here
+\(e\) is a variable. Outside the scope of \(∃e\) it would be a free
+variable, so ``\(∀x∃y(x · y = e ∧ y · x = e)\)'' written as a separate
+axiom would not refer to the identity at all.
+
+Writing \(∀x∃y∃e(\ldots)\) instead would be wrong too: it allows a
+different ``identity'' for each \(x\). The models of the two sentences
+are exactly the groups, since the element \(e\) they provide is an
+identity, and identities in a semigroup are unique.}
+\answer{5.12}{The trouble can only come from \(t\) containing \(y\) (or \(s\)
+containing \(x\)), so closedness is the natural hypothesis.}{Terms, by induction on \(u\). For \(u = x\):
+\((x[t/x])[s/y] = t[s/y] = t\), since \(t\) is closed, and
+\((x[s/y])[t/x] = x[t/x] = t\), since \(x ≠ y\). The case \(u = y\) is
+symmetric. Other variables and constants are unchanged by both. For
+\(f(u_{1}, \ldots, u_{k})\), apply the induction hypothesis to each
+\(u_{i}\).
+
+Formulas, by induction on \(φ\): atoms by the term case; connectives
+part by part. For \(∀z\,ψ\): if \(z = x\), then
+\((∀x\,ψ)[t/x] = ∀x\,ψ\), and both sides equal \(∀x(ψ[s/y])\); if
+\(z = y\), symmetrically both sides equal \(∀y(ψ[t/x])\); otherwise both
+sides are \(∀z\) of the two sides for \(ψ\), which agree by the
+induction hypothesis. \(∃\) is the same. Since \(s\) and \(t\) are
+closed, all substitutions are free for. ∎
+
+Counterexample with \(t\) not closed: take \(u = x\) and \(t = y\). Then
+\((x[y/x])[s/y] = y[s/y] = s\), but \((x[s/y])[y/x] = x[y/x] = y\).}
+\answer{5.13}{A term is just a finite string; counting finite strings over a countable
+alphabet is a coding problem.}{List the symbols of the alphabet as \(s_{0}\), \(s_{1}\), \(s_{2}\),
+\(\ldots\) (variables, connectives, brackets and the non-logical symbols
+together form a countable set). Send the string
+\(s_{i_{1}}s_{i_{2}}\ldots s_{i_{k}}\) to the number
+\(2^{i_{1}+1} · 3^{i_{2}+1}\cdots p_{k}^{i_{k}+1}\), where \(p_{k}\) is
+the \(k\)-th prime. By unique factorisation this map from finite strings
+to \(ℕ\) is injective, so there are countably many strings, and hence at
+most countably many terms and formulas.
+
+There are infinitely many, since \(x_{0}\), \(x_{1}\), \(\ldots\) are
+terms and \(x_{0} = x_{0}\), \(x_{1} = x_{1}\), \(\ldots\) are formulas.
+∎}
+\answer{5.14}{Before every substitution, compare the bound variables of the formula
+with the variables you put in.}{\(D(x, y) \mathrel{:=} ∃z(x · z = y)\). Substituting \(z\) for \(x\) and
+\(x\) for \(y\) naively gives \(∃z(z · z = x)\), ``\(x\) is a square'':
+the new \(z\) is captured by \(∃z\). Rename first: \(D(x, y)\) is
+equivalent to \(∃w(x · w = y)\), and then
+\(D(z, x) \mathrel{:=} ∃w(z · w = x)\).
+
+Primes:
+\(P(x) \mathrel{:=} ¬(x = S(0)) ∧ ∀y(D(y, x) → y = S(0) ∨ y = x)\),
+where \(D(y, x) = ∃z(y · z = x)\) causes no clash. The number 0 is
+excluded automatically, since every number divides 0.}
+\answer{5.15}{A term is read from the left; the only question is where \(t_{1}\) ends,
+and (a) says that it cannot end in two different places.}{(a) We prove, by strong induction on the length of \(t\): every term
+\(t^{\prime}\) that is an initial segment of \(t\) equals \(t\). If
+\(t\) is a variable or constant, a non-empty initial segment of \(t\) is
+\(t\) itself.
+
+Otherwise \(t = f(t_{1}, \ldots, t_{k})\). The first symbol of
+\(t^{\prime}\) is \(f\), which is neither a variable nor a constant, so
+\(t^{\prime} = f(t_{1}^{\prime}, \ldots, t_{k}^{\prime})\) with the same
+\(f\), hence the same number \(k\) of arguments. Both \(t_{1}\) and
+\(t_{1}^{\prime}\) start at the third symbol, so one is an initial
+segment of the other; the longer one is shorter than \(t\), so by the
+induction hypothesis they are equal.
+
+Then both continue with a comma, and \(t_{2}\), \(t_{2}^{\prime}\) start
+at the same place; repeating, \(t_{i} = t_{i}^{\prime}\) for all \(i\),
+and \(t^{\prime} = t\).
+
+(b) If \(f(t_{1}, \ldots, t_{k}) = g(s_{1}, \ldots, s_{l})\), then
+\(f = g\) (the first symbol), so \(k = l\); the comparison in (a) gives
+\(t_{1} = s_{1}\), then \(t_{2} = s_{2}\), and so on. ∎}

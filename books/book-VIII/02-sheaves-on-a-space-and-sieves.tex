@@ -1,0 +1,476 @@
+\gdef\seclabel{When needed}\sectionpage{2}{Sheaves on a space and sieves}{after Mac Lane and Moerdijk, §II.1--2\par\lab{You need} \xref{sec-VIII-1}{Section 1} (presheaves, sieves, implication);
+\xref{sec-VII-23}{Book VII, section 23} (presheaves and sheaves on a
+space); \xref{sec-V-12}{Book V, sections 12} (limits) and
+\xref{sec-V-16}{16} (limits of presheaves);
+\xref{sec-IV-2}{Book IV, section 2} (bases)\par\lab{When needed:} for sieves and gluing on a space, if
+\xref{sec-VII-23}{Book VII, section 23}, went too fast.}
+
+\head{The question}
+
+\xref{sec-VII-23}{Book VII, section 23} defined sheaves on a space. This
+section adds the tools used to work with them: a test for subsheaves,
+gluing, bases, and above all a definition of ``sheaf'' by covering
+sieves. That definition mentions neither points nor intersections, and
+\xref{sec-VIII-6}{section 6} will apply it to any small category.
+
+\head{The idea}
+
+A sheaf holds data that are local: they can be restricted, and
+compatible pieces glue in exactly one way. ``Separated'' is the
+uniqueness half of this: an element is determined by its restrictions to
+a cover.
+
+A cover of \(U\) is a family of open sets. Together with all smaller
+open sets it forms a sieve, a set of open sets that is closed downwards.
+The theorem to remember in this section says that such a sieve is as
+good as \(U\) itself.
+
+\figVIIItwoSieve
+
+\head{The sheaf condition}
+
+Let \(X\) be a space and \(𝒪(X)\) the poset of its open sets, seen as a
+category: one arrow \(V → U\) when \(V ⊆ U\). We write
+\(\operatorname{PSh}(X)\) for \(\operatorname{PSh}(𝒪(X))\) and \(x|V\)
+for the restriction of \(x ∈ P(U)\) to \(V ⊆ U\). So \(x|V ∩ W\) always
+means the restriction of \(x\) to \(V ∩ W\).
+
+\nexttarget{it-\bookid-2.1}\statement{Definition 2.1}{Sheaf; separated presheaf}{Mac Lane and Moerdijk, §II.1}{Let \(P\) be a presheaf on \(X\) and \((U_{i})\) an open cover of \(U\).
+A family of elements \(x_{i} ∈ P(U_{i})\) is \emph{compatible} if
+\(x_{i}\) and \(x_{j}\) have the same restriction to \(U_{i} ∩ U_{j}\)
+for all \(i\), \(j\). Consider
+
+\display{P(U) \xrightarrow{\;e\;} \prod_i P(U_i) \rightrightarrows \prod_{i,j} P(U_i \cap U_j)}
+
+where \(e(x) = (x|U_{i})_{i}\) and the two parallel maps send
+\((x_{i})\) to the family of all \(x_{i}|U_{i} ∩ U_{j}\) and to the
+family of all \(x_{j}|U_{i} ∩ U_{j}\).
+
+\(P\) is a \emph{sheaf} if, for every open \(U\) and every open cover of
+\(U\), \(e\) is an equaliser of the two maps: every compatible family is
+\((x|U_{i})_{i}\) for exactly one \(x ∈ P(U)\). This is
+\xref{it-VII-23.2}{Book VII, Definition 23.2}.
+
+\(P\) is \emph{separated} if every \(e\) is injective: at most one
+\(x\).
+
+\(\operatorname{Sh}(X)\) is the full subcategory of
+\(\operatorname{PSh}(X)\) whose objects are the sheaves.}
+
+\head{Subsheaves: a property that can be checked locally}
+
+\nexttarget{it-\bookid-2.2}\statement{Proposition 2.2}{Subsheaves are local}{Mac Lane and Moerdijk, Proposition II.1.1}{Let \(F\) be a sheaf and \(S ⊆ F\) a subpresheaf. \(S\) is a sheaf if
+and only if, for every open cover \((U_{i})\) of \(U\) and every
+\(x ∈ F(U)\), \(x|U_{i} ∈ S(U_{i})\) for all \(i\) implies \(x ∈ S(U)\).}
+
+\emph{Proof.} Let \(S\) be a sheaf and \(x|U_{i} ∈ S(U_{i})\) for all
+\(i\). This family is compatible, so it glues to some \(s ∈ S(U)\). Then
+\(s\) and \(x\) are two gluings of the same family in \(F\), so
+\(x = s ∈ S(U)\).
+
+Conversely, assume the condition. A compatible family
+\(s_{i} ∈ S(U_{i})\) glues in \(F\) to a unique \(x\), and \(x ∈ S(U)\)
+by the condition. It is the only gluing in \(S\), because \(F\) has no
+other. ∎
+
+\xref{it-VIII-2.2}{Proposition 2.2} says when a property of elements
+defines a subsheaf: exactly when it can be checked locally. Positive
+continuous functions form a subsheaf of the continuous functions.
+Bounded ones do not, for example on \(ℝ\).
+
+\figVIIItwoBounded
+
+\head{Moving a sheaf along a map}
+
+\nexttarget{it-\bookid-2.3}\statement{Definition 2.3}{Direct image}{Mac Lane and Moerdijk, §II.1}{For a continuous map \(f\;{:}\;X → Y\) and a sheaf \(F\) on \(X\), the
+\emph{direct image} \(f_{*}F\) is the sheaf on \(Y\) with
+\((f_{*}F)(V) = F(f^{-1}(V))\). This defines a functor
+\(f_{*}\;{:}\;\operatorname{Sh}(X) → \operatorname{Sh}(Y)\)
+(\xref{ex-VIII-2.3}{exercise 2.3}).}
+
+\head{Covering sieves}
+
+\nexttarget{it-\bookid-2.4}\statement{Definition 2.4}{Covering sieve}{Mac Lane and Moerdijk, §II.2}{A sieve on \(U\) (\xref{it-VIII-1.3}{Definition 1.3}, for the category
+\(𝒪(X)\)) is a set \(S\) of open subsets of \(U\) such that \(V ∈ S\)
+and \(V^{\prime} ⊆ V\) imply \(V^{\prime} ∈ S\). Book VII calls it a
+\(U\)-crible. As a subpresheaf of \(y(U)\), it has \(S(V) = \{∗\}\) if
+\(V ∈ S\) and \(S(V) = ∅\) otherwise.
+
+\(S\) is a \emph{covering sieve}, or \emph{covers} \(U\), if the union
+of its members is \(U\). A family \((U_{i})\) of open subsets of \(U\)
+\emph{generates} the sieve of all \(V\) contained in some \(U_{i}\). The
+sieve is \emph{principal} if it is generated by one open set.}
+
+\head{A sheaf cannot tell a covering sieve from the whole}
+
+\xref{it-VIII-2.5}{Theorem 2.5} is the most important statement of this
+section. A compatible family on a cover is one arrow \(S → P\), where
+\(S\) is the sieve generated by the cover. An element of \(P(U)\) is an
+arrow \(y(U) → P\). So the sheaf condition says that \(P\) cannot see
+the difference between \(U\) and a covering sieve of \(U\).
+
+\nexttarget{it-\bookid-2.5}\statement{Theorem 2.5}{Sheaves via covering sieves}{Mac Lane and Moerdijk, Proposition II.2.1}{A presheaf \(P\) on \(X\) is a sheaf if and only if, for every open
+\(U\) and every covering sieve \(S\) on \(U\), restriction along
+\(S ⊆ y(U)\) is a bijection
+
+\display{\mathrm{Hom}(y(U), P) \longrightarrow \mathrm{Hom}(S, P)}}
+
+In words: every arrow \(S → P\) extends in exactly one way to \(y(U)\).
+
+\figVIIItwoTriangle
+
+Only two ingredients are used: the category \(𝒪(X)\), and the choice of
+which sieves cover. The walkthrough below proves the theorem.
+
+\head{Proof, step by step: sheaves via covering sieves (Theorem 2.5)}
+
+Let \(P\) be a presheaf, \((U_{i})\) an open cover of \(U\) and \(S\)
+the sieve it generates.
+
+\begin{steps}
+\step{Arrows \(S → P\) are families.}{\(S(V)\) has one element for \(V ∈ S\) and none otherwise, so \(θ_{V}\)
+is the choice of one element; the equation is naturality.}{An arrow \(θ\;{:}\;S → P\) is a family of elements \(x_{V} ∈ P(V)\), one
+for each \(V ∈ S\), with \(x_{V}|V^{\prime} = x_{V^{\prime}}\) whenever
+\(V^{\prime} ⊆ V\).}
+\step{Such a family is a compatible family on the cover.}{\(x_{i}\) and \(x_{j}\) both restrict to the member of the family at
+\(U_{i} ∩ U_{j}\).}{Send \((x_{V})\) to the family of the \(x_{i} = x_{V}\) for
+\(V = U_{i}\). It is compatible.}
+\step{Every compatible family arises once.}{If \(V ⊆ U_{i}\) and \(V ⊆ U_{j}\), then \(V ⊆ U_{i} ∩ U_{j}\), where
+\(x_{i}\) and \(x_{j}\) agree. No other choice of \(x_{V}\) is possible,
+by the equation of step 1.}{Given a compatible family \((x_{i})\), put \(x_{V} = x_{i}|V\) for any
+\(i\) with \(V ⊆ U_{i}\). This does not depend on \(i\), and it
+satisfies the equation of step 1.}
+\step{Elements of \(P(U)\).}{The arrow \(y(U) → P\) of \(x\) sends the element of \(y(U)(V)\) to
+\(x|V\).}{By Yoneda, arrows \(y(U) → P\) correspond to elements \(x ∈ P(U)\).
+Restricting such an arrow to \(S\) gives the family \((x|V)\), and then,
+by step 2, the family \((x|U_{i})_{i} = e(x)\).}
+\step{Compare.}{Steps 2--4 identify the two maps.}{So \(\operatorname{Hom}(y(U), P) → \operatorname{Hom}(S, P)\) is a
+bijection if and only if \(e\) is a bijection from \(P(U)\) onto the
+compatible families on \((U_{i})\).}
+\step{All covers, all sieves.}{\(S\) is already closed under smaller open sets, so its members generate
+nothing new.}{The sieve generated by a cover is a covering sieve. Conversely, every
+covering sieve \(S\) is generated by the cover consisting of all its
+members. So the condition for all covering sieves is the condition for
+all covers. ∎}
+\end{steps}
+
+\head{Limits, monics and the subsheaves of 1}
+
+\nexttarget{it-\bookid-2.6}\statement{Proposition 2.6}{Limits of sheaves}{Mac Lane and Moerdijk, Proposition II.2.2}{\(\operatorname{Sh}(X)\) has all small limits, and they are computed as
+in \(\operatorname{PSh}(X)\), hence pointwise.}
+
+\emph{Proof.} Let \(L\) be the limit in \(\operatorname{PSh}(X)\) of a
+small diagram of sheaves \(F_{k}\), and \(S\) a covering sieve on \(U\).
+The functors \(\operatorname{Hom}(y(U), {−})\) and
+\(\operatorname{Hom}(S, {−})\) preserve limits
+(\xref{it-V-16.1}{Book V, Proposition 16.1}). So
+\(\operatorname{Hom}(y(U), L) → \operatorname{Hom}(S, L)\) is the limit
+of the bijections
+\(\operatorname{Hom}(y(U), F_{k}) → \operatorname{Hom}(S, F_{k})\),
+hence a bijection. So \(L\) is a sheaf by
+\xref{it-VIII-2.5}{Theorem 2.5}. It has the universal property of the
+limit in \(\operatorname{Sh}(X)\), because \(\operatorname{Sh}(X)\) is a
+full subcategory. ∎
+
+\nexttarget{it-\bookid-2.7}\statement{Corollary 2.7}{}{Mac Lane and Moerdijk, Corollary II.2.3}{An arrow of sheaves \(m\;{:}\;H → F\) is monic in
+\(\operatorname{Sh}(X)\) if and only if every \(m_{U}\) is injective. So
+every subobject of \(F\) in \(\operatorname{Sh}(X)\) is represented by
+exactly one subsheaf of \(F\).}
+
+\emph{Proof.} An arrow is monic exactly when the square with sides 1, 1,
+\(m\), \(m\) is a pullback (\xref{it-V-12.9}{Book V, Lemma 12.9}), and
+pullbacks of sheaves are pointwise. If \(m\) is monic, \(H\) is
+isomorphic over \(F\) to the subpresheaf \(m(H) ⊆ F\), which is
+therefore a sheaf. ∎
+
+\nexttarget{it-\bookid-2.8}\statement{Proposition 2.8}{Open sets are subsheaves of 1}{Mac Lane and Moerdijk, Proposition II.2.4}{For \(W\) open let \(S_{W} ⊆ 1\) have \(S_{W}(U) = \{∗\}\) if \(U ⊆ W\)
+and \(∅\) otherwise. Then \(W ↦ S_{W}\) is an isomorphism of ordered
+sets from \(𝒪(X)\) to the subobjects of 1 in \(\operatorname{Sh}(X)\).}
+
+\emph{Proof.} If \(U\) is the union of sets \(U_{i} ⊆ W\), then
+\(U ⊆ W\); so \(S_{W}\) is a sheaf by
+\xref{it-VIII-2.2}{Proposition 2.2}. Let \(S ⊆ 1\) be any subsheaf, and
+\(W\) the union of the \(U\) with \(S(U) ≠ ∅\). These \(U\) cover \(W\),
+so \(S(W) ≠ ∅\) by \xref{it-VIII-2.2}{Proposition 2.2}. Since \(S\) is a
+presheaf, \(S(U) ≠ ∅\) for every \(U ⊆ W\), and by definition of \(W\)
+for no other \(U\). So \(S = S_{W}\). Clearly \(W ⊆ V\) if and only if
+\(S_{W} ⊆ S_{V}\). ∎
+
+So the category \(\operatorname{Sh}(X)\) remembers the ordered set
+\(𝒪(X)\), although not always the points of \(X\)
+(\xref{sec-IV-12}{Book IV, section 12}).
+
+\head{Gluing sheaves}
+
+\nexttarget{it-\bookid-2.9}\statement{Theorem 2.9}{Sheaves glue}{Mac Lane and Moerdijk, Theorem II.1.2}{Let \((W_{k})\) be an open cover of \(X\), and for each \(k\) let
+\(F_{k}\) be a sheaf on \(W_{k}\), such that \(F_{k}\) and \(F_{l}\)
+have the same restriction to \(W_{k} ∩ W_{l}\) for all \(k\), \(l\).
+Then there is a sheaf \(F\) on \(X\), unique up to isomorphism, with
+isomorphisms \(F|W_{k} ≅ F_{k}\) that agree on the overlaps.}
+
+\emph{Proof.} Let \(ℬ\) be the set of open sets contained in at least
+one \(W_{k}\). It is a basis of \(X\), closed under binary
+intersections. For \(B ∈ ℬ\) with \(B ⊆ W_{k}\) put
+\(F_{0}(B) = F_{k}(B)\). By hypothesis this does not depend on \(k\). If
+\(B ⊆ W_{k}\) is covered by members of \(ℬ\), they all lie in \(W_{k}\),
+and \(F_{k}\) is a sheaf; so \(F_{0}\) is a sheaf on \(ℬ\). By
+\xref{it-VIII-2.10}{Theorem 2.10} below there is a sheaf \(F\) on \(X\)
+whose restriction to \(ℬ\) is isomorphic to \(F_{0}\). All open subsets
+of \(W_{k}\) are in \(ℬ\), so this isomorphism contains isomorphisms
+\(F|W_{k} ≅ F_{k}\), and they agree on the overlaps.
+
+\emph{Uniqueness.} If \(F^{\prime}\) is another such sheaf, its
+isomorphisms \(F^{\prime}|W_{k} ≅ F_{k}\) agree on the overlaps, so
+together they form an isomorphism from the restriction of \(F^{\prime}\)
+to \(ℬ\) onto \(F_{0}\). So \(F\) and \(F^{\prime}\) have isomorphic
+restrictions to \(ℬ\), and \(F ≅ F^{\prime}\) because the restriction
+functor of \xref{it-VIII-2.10}{Theorem 2.10} is full and faithful. ∎
+
+In practice the \(F_{k}\) agree only up to isomorphism on the overlaps.
+Then the isomorphisms must be compatible on triple overlaps, and gluing
+still works (\xref{ex-VIII-2.15}{exercise 2.15}). This is the first
+example of \emph{descent} (\xref{sec-VIII-28}{section 28}).
+
+\figVIIItwoGlueSheaves
+
+\head{A sheaf is determined on a basis}
+
+Bases make sheaves easy to define. By \xref{it-VIII-2.10}{Theorem 2.10}
+below it is enough to say what \(F\) does on basic open sets. In
+algebraic geometry this is how the structure sheaf of a ring is defined,
+on the open sets ``where \(a\) is invertible''
+(\xref{sec-VIII-5}{section 5}; \xref{ex-VIII-6.14}{exercise 6.14} checks
+the gluing).
+
+\nexttarget{it-\bookid-2.10}\statement{Theorem 2.10}{A sheaf is determined on a basis}{}{(Mac Lane and Moerdijk, Theorem II.1.3.) Let \(ℬ\) be a basis of \(X\)
+with \(B ∩ B^{\prime} ∈ ℬ\) for all \(B\), \(B^{\prime} ∈ ℬ\). A
+\emph{sheaf on} \(ℬ\) is a functor
+\(F\;{:}\;ℬ^{\mathrm{op}} → \mathbf{Set}\) that satisfies the condition
+of \xref{it-VIII-2.1}{Definition 2.1} for covers of basic sets by basic
+sets. Let \(\operatorname{Sh}(ℬ)\) be the category of these. Then
+restriction \(r\;{:}\;\operatorname{Sh}(X) → \operatorname{Sh}(ℬ)\) is
+an equivalence of categories.}
+
+\head{Proof, step by step: a sheaf is determined on a basis (Theorem 2.10)}
+
+Steps 1 and 2 show that \emph{\(r\) is full and faithful}. Let \(F\),
+\(G\) be sheaves on \(X\) and \(τ\;{:}\;r(F) → r(G)\) an arrow. Steps 3
+to 5 show that \emph{\(r\) is essentially surjective}.
+
+\begin{steps}
+\step{An extension of \(τ\).}{}{Let \(U\) be open and \(x ∈ F(U)\). The basic sets \(B ⊆ U\) cover
+\(U\). The elements \(τ_{B}(x|B) ∈ G(B)\) are compatible, since on
+\(B ∩ B^{\prime}\) both restrict to the value of \(τ\) at
+\(x|B ∩ B^{\prime}\). So they glue to a unique \(y ∈ G(U)\), and we put
+\(\bar{τ}_{U}(x) = y\).}
+\step{It is natural, and it is the only one.}{}{If \(V ⊆ U\), then \(y|V\) and \(\bar{τ}_{V}(x|V)\) have the same
+restriction \(τ_{B}(x|B)\) to every basic \(B ⊆ V\), so they are equal:
+\(\bar{τ}\) is natural. For \(U\) basic, \(U\) is one of the \(B\), so
+\(\bar{τ}_{U} = τ_{U}\). Any arrow \(F → G\) that extends \(τ\) sends
+\(x\) to an element with restrictions \(τ_{B}(x|B)\), so it is
+\(\bar{τ}\).}
+\step{A presheaf on \(X\).}{}{Let \(F ∈ \operatorname{Sh}(ℬ)\). For \(U\) open let \(F^{\prime}(U)\)
+be the set of families \((x_{B})\), one \(x_{B} ∈ F(B)\) for each basic
+\(B ⊆ U\), with \(x_{B}|C = x_{C}\) for all basic \(C ⊆ B\). Restricting
+to \(V ⊆ U\) forgets the \(B\) not contained in \(V\). So \(F^{\prime}\)
+is a presheaf.}
+\step{\(F^{\prime}\) is a sheaf.}{}{Let \((U_{i})\) cover \(U\), and let the families of
+\(F^{\prime}(U_{i})\) be compatible. This means that they give the same
+element \(x_{B} ∈ F(B)\) for every basic \(B\) contained in several
+\(U_{i}\). So \(x_{B}\) is defined for every \emph{small} \(B\), one
+that lies in some \(U_{i}\).
+
+\figVIIItwoSmall
+
+\emph{Large basic sets.} Let \(B ⊆ U\) be any basic set. The small sets
+contained in \(B\) cover \(B\), and the \(x_{C}\), for \(C ⊆ B\) small,
+are compatible, since on \(C ∩ C^{\prime}\) both restrict to the element
+at \(C ∩ C^{\prime}\). So there is a unique \(x_{B} ∈ F(B)\) with
+\(x_{B}|C = x_{C}\) for all small \(C ⊆ B\). If \(B\) is itself small,
+this is the old \(x_{B}\).
+
+\emph{One family.} If \(C ⊆ B\) is basic, \(x_{B}|C\) and \(x_{C}\) have
+the same restrictions to the small subsets of \(C\), so they are equal.
+So the family \((x_{B})\) is in \(F^{\prime}(U)\). It restricts to the
+given families, and it is the only one that does.}
+\step{\(F^{\prime}\) extends \(F\).}{}{Finally \(r(F^{\prime}) ≅ F\): for \(B\) basic, sending a family in
+\(F^{\prime}(B)\) to its member at \(B\) is a bijection onto \(F(B)\),
+with inverse \(x ↦ (x|C)\), and it is compatible with restriction. A
+functor that is full, faithful and essentially surjective is an
+equivalence (\xref{it-V-3.7}{Book V, Proposition 3.7}). ∎}
+\end{steps}
+
+\head{Sheaves extend along dense inclusions}
+
+\nexttarget{it-\bookid-2.11}\statement{Theorem 2.11}{Sheaves extend along dense inclusions}{}{(\xref{it-VII-23.9}{Book VII, Theorem 23.9}, where only the uniqueness
+was proved.) A subpresheaf \(A ⊆ G\) is \emph{dense} if, for every \(U\)
+and every \(x ∈ G(U)\), the open sets \(V ⊆ U\) with \(x|V ∈ A(V)\)
+cover \(U\). A presheaf \(H\) is a sheaf if and only if, for every dense
+\(A ⊆ G\), every arrow \(A → H\) has exactly one extension \(G → H\).}
+
+\figVIIItwoDense
+
+\emph{Proof.} \emph{Extending an arrow.} Let \(H\) be a sheaf, \(A ⊆ G\)
+dense and \(σ\;{:}\;A → H\). For \(x ∈ G(U)\) let \(S\) be the set of
+open \(V ⊆ U\) with \(x|V ∈ A(V)\). It is a covering sieve on \(U\), and
+\(V ↦ σ_{V}(x|V)\) is an arrow \(S → H\). By
+\xref{it-VIII-2.5}{Theorem 2.5} there is a unique \(τ_{U}(x) ∈ H(U)\)
+with \(τ_{U}(x)|V = σ_{V}(x|V)\) for all \(V ∈ S\).
+
+\(τ\) is natural: for \(U^{\prime} ⊆ U\), the elements
+\(τ_{U}(x)|U^{\prime}\) and \(τ_{U^{\prime}}(x|U^{\prime})\) have the
+same restriction \(σ_{V}(x|V)\) to every \(V ⊆ U^{\prime}\) with
+\(x|V ∈ A(V)\). It extends \(σ\): if \(x ∈ A(U)\), then \(U ∈ S\), so
+\(τ_{U}(x) = σ_{U}(x)\). It is the only extension, since any extension
+\(τ^{\prime}\) satisfies
+\(τ_{U}^{\prime}(x)|V = τ_{V}^{\prime}(x|V) = σ_{V}(x|V)\).
+
+Conversely, assume the extension property. A covering sieve \(S\) on
+\(U\) is a dense subpresheaf of \(y(U)\): for \(V ⊆ U\), the sets
+\(V ∩ W\) with \(W ∈ S\) are in \(S\) and cover \(V\). So
+\(\operatorname{Hom}(y(U), H) → \operatorname{Hom}(S, H)\) is a
+bijection, and \(H\) is a sheaf by \xref{it-VIII-2.5}{Theorem 2.5}. ∎
+
+\head{Example: sheaves on the Sierpiński space}
+
+Let \(X = \{0, 1\}\) with open sets \(∅\), \(\{1\}\) and \(X\).
+
+\emph{Sheaves.} A cover of \(X\) must contain \(X\), since \(X\) is the
+only open set containing 0. A cover of \(\{1\}\) by open subsets must
+contain \(\{1\}\). So the only condition is that \(F(∅)\) has one
+element, from the empty cover of \(∅\). A sheaf is therefore a function
+\(F(X) → F(\{1\})\), and \(\operatorname{Sh}(X)\) is equivalent to the
+category \(\mathbf{Set}^{→}\) of functions.
+
+\emph{Truth values.} The sieves on \(X\) are \(∅\), \(\{∅\}\),
+\(\{∅, \{1\}\}\) and the maximal one: \(Ω(X)\) has four elements in
+\(\operatorname{PSh}(X)\). In \(\operatorname{Sh}(X)\) the subobjects of
+1 are the three open sets (\xref{it-VIII-2.8}{Proposition 2.8}), so
+there are three truth values: false, ``true on \(\{1\}\)'', true. The
+sieve \(∅\) and the sieve \(\{∅\}\) are different for presheaves, but a
+sheaf has an element over \(∅\) in any case.
+
+\figVIIItwoSierpinski
+
+\emph{Direct images.} A sheaf on the one-point space is a set \(A\),
+with a one-element set over \(∅\). Let \(j\) be the inclusion of the
+open point 1 and \(i\) that of the closed point 0. Then
+\((j_{*}A)(X) = A\) and \((j_{*}A)(\{1\}) = A\), so \(j_{*}A\) is the
+identity \(A → A\). For \(i\), the preimage of \(\{1\}\) is empty, so
+\((i_{*}A)(\{1\})\) has one element and \(i_{*}A\) is \(A → \{∗\}\).
+
+\begin{mistakes}
+\mistake{Checking existence of a gluing and forgetting uniqueness.}{The equaliser condition contains both. On a two-point discrete space,
+the constant presheaf with value \(\{a, b\}\), changed to \(\{∗\}\) over
+\(∅\), fails existence (\xref{sec-VII-23}{Book VII, section 23});
+\xref{ex-VIII-2.2}{exercise 2.2} has a presheaf that fails uniqueness.}
+\mistake{Confusing a cover with a covering sieve.}{A cover is a family; it generates a sieve, which also contains all
+smaller open sets, \(∅\) included if the family is not empty. The empty
+family generates the empty sieve, and this sieve covers \(∅\).}
+\mistake{Taking the pointwise union of two subsheaves as their join in
+\(\operatorname{Sh}(X)\).}{Meets of subsheaves are pointwise, joins must be made local
+(\xref{ex-VIII-2.13}{exercise 2.13}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VIII-3}{Section 3} gives the second picture of a sheaf, a
+space lying over \(X\), and constructs the sheaf associated with a
+presheaf. \xref{sec-VIII-4}{Section 4} shows that
+\(\operatorname{Sh}(X)\) is a topos. \xref{it-VIII-2.5}{Theorem 2.5}
+becomes the definition of a sheaf on a site in
+\xref{sec-VIII-6}{section 6}. \xref{it-VIII-2.10}{Theorem 2.10} is a
+first case of the \emph{comparison lemma}, which says when two sites
+have the same sheaves (\xref{sec-VIII-25}{section 25}). Sheaves of rings
+on a space are the language of modern geometry: a smooth manifold can be
+defined as a space with a suitable sheaf of functions (Mac Lane and
+Moerdijk, §II.3), and a scheme as a space with a suitable sheaf of rings
+(\mbox{R.} Hartshorne, \emph{Algebraic Geometry}, chapter II).
+
+\takeaway{A sheaf on \(X\) is a presheaf that sees no difference between an open
+set and a covering sieve of it. Limits of sheaves are pointwise,
+subobjects are the subpresheaves whose membership is local, the
+subsheaves of 1 are the open sets, and a sheaf can be given on a basis
+or glued from pieces.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-2.2}{2.2},
+\xref{ex-\bookid-2.3}{2.3}, \xref{ex-\bookid-2.12}{2.12},
+\xref{ex-\bookid-2.13}{2.13}, \xref{ex-\bookid-2.15}{2.15}.
+
+\exercise{2.1}{}{}{For spaces \(X\) and \(Y\), show that \(U ↦\) \{continuous maps
+\(U → Y\)\} is a sheaf on \(X\).}
+\exercise{2.2}{}{}{Show that \(U ↦\) \{bounded continuous functions \(U → ℝ\)\} is a
+separated presheaf on every space \(X\). Then let \(X = \{0, 1\}\) be
+discrete, \(P(X) = \{a, b\}\) and \(P(U) = \{∗\}\) for every other open
+\(U\). Show that \(P\) is not separated.}
+\exercise{2.3}{}{}{Let \(f\;{:}\;X → Y\) be continuous. Show that \(f_{*}F\) is a sheaf
+when \(F\) is one, that \(f_{*}\) is a functor, and that
+\((g ∘ f)_{*} = g_{*} ∘ f_{*}\) for continuous \(g\;{:}\;Y → Z\).}
+\exercise{2.4}{}{}{Show that the representable presheaf \(y(U)\) is a sheaf.}
+\exercise{2.5}{}{}{List the sieves on \(X = \{0, 1\}\) with the discrete topology. Which of
+them cover \(X\)?}
+\exercise{2.6}{}{}{Prove directly with compatible families, without
+\xref{it-VIII-2.5}{Theorem 2.5}, that the pointwise product of two
+sheaves is a sheaf, and that \(\{x ∈ F(U)\;{:}\;α_{U}(x) = β_{U}(x)\}\)
+is a sheaf for two arrows \(α\), \(β\;{:}\;F → G\) of sheaves.}
+\exercise{2.7}{}{}{Let \(j\;{:}\;U → X\) be the inclusion of an open subset. Show that
+\(F ↦ F|U\), the restriction to open subsets of \(U\), is a functor
+\(\operatorname{Sh}(X) → \operatorname{Sh}(U)\), and compute the
+restriction of \(j_{*}G\) to \(U\) for a sheaf \(G\) on \(U\).}
+\exercise{2.8}{}{}{Let \(X\) be a discrete space. Use \xref{it-VIII-2.10}{Theorem 2.10}
+with the basis consisting of \(∅\) and the one-point sets to show that
+\(\operatorname{Sh}(X)\) is equivalent to the category of families
+\((A_{x})\) of sets indexed by \(x ∈ X\).}
+\exercise{2.9}{◆}{cf. Mac Lane and Moerdijk, ch. II, ex. 1}{Show that a sieve \(S\) on \(U\) is principal if and only if \(S\), as a
+subpresheaf of \(y(U)\), is a sheaf.}
+\exercise{2.10}{◆}{cf. Mac Lane and Moerdijk, ch. II, ex. 2}{Show that \(P\) is a sheaf if and only if, for every covering sieve
+\(S\) on every open \(U\), the restriction maps make \(P(U)\) the limit
+of the sets \(P(V)\) for \(V ∈ S\).}
+\exercise{2.11}{◆}{}{Let \(ℬ\) be as in \xref{it-VIII-2.10}{Theorem 2.10} and
+\(h\;{:}\;F → G\) an arrow of sheaves on \(X\). Show that \(h\) is monic
+if and only if \(h_{B}\) is injective for every \(B ∈ ℬ\), and an
+isomorphism if and only if \(h_{B}\) is bijective for every \(B ∈ ℬ\).}
+\exercise{2.12}{◆}{}{Let \(S\) and \(T\) be subsheaves of a sheaf \(F\). Show that the
+subpresheaf \(S ⇒ T\) of \xref{it-VIII-1.6}{Proposition 1.6} is a sheaf,
+and that it is the implication of \(S\) and \(T\) in the ordered set of
+subsheaves of \(F\). Then show that the negation in that ordered set,
+applied to \(S_{W} ⊆ 1\), gives \(S_{V}\) with \(V = ¬W\), the interior
+of \(X ∖ W\), while the formula for \(¬\) in
+\xref{it-VIII-1.6}{Proposition 1.6} gives the empty presheaf. Why do
+they differ?}
+\exercise{2.13}{◆}{}{Let \(S\) and \(T\) be subsheaves of a sheaf \(F\). Show that their join
+among the subsheaves of \(F\) consists of the \(x ∈ F(U)\) for which
+some open cover \((U_{i})\) of \(U\) has
+\(x|U_{i} ∈ S(U_{i}) ∪ T(U_{i})\) for every \(i\). Give an example where
+it is larger than the pointwise union.}
+\exercise{2.14}{◆}{}{Let \(ℬ\) be the set of open intervals of \(ℝ\), with \(∅\). For
+\(B ∈ ℬ\) non-empty let \(F(B) = ℤ\), with identity restrictions, and
+let \(F(∅) = \{∗\}\). Show that \(F\) is a sheaf on \(ℬ\) and describe
+the corresponding sheaf on \(ℝ\).}
+\exercise{2.15}{★}{cf. Mac Lane and Moerdijk, ch. II, ex. 8}{(Gluing up to isomorphism.) Let \((W_{k})\) be an open cover of \(X\),
+let \(F_{k}\) be a sheaf on \(W_{k}\), and for all \(k\), \(l\) let
+\(θ_{kl}\;{:}\;F_{k} → F_{l}\) be an isomorphism of sheaves on
+\(W_{k} ∩ W_{l}\), such that \(θ_{lm} ∘ θ_{kl} = θ_{km}\) on
+\(W_{k} ∩ W_{l} ∩ W_{m}\). Show that there are a sheaf \(F\) on \(X\)
+and isomorphisms \(φ_{k}\;{:}\;F|W_{k} → F_{k}\) with
+\(φ_{l} = θ_{kl} ∘ φ_{k}\) on \(W_{k} ∩ W_{l}\).}
+
+\hinthead
+
+\hint{2.9}{A subsheaf of \(y(U)\) is a subsheaf of 1. Use
+\xref{it-VIII-2.8}{Proposition 2.8}.}
+\hint{2.10}{Compare a natural transformation \(S → P\) with a cone.}
+\hint{2.11}{For ``monic'', let \(x\), \(y ∈ F(U)\) have the same image and restrict
+to basic sets. For ``isomorphism'', use
+\xref{it-VIII-2.10}{Theorem 2.10}.}
+\hint{2.12}{For the first part use \xref{it-VIII-2.2}{Proposition 2.2}. For
+negation, find the least subsheaf of 1.}
+\hint{2.13}{Check that the formula defines a subsheaf, then that every subsheaf
+containing \(S\) and \(T\) contains it.}
+\hint{2.14}{In a cover of an interval by intervals, how can you pass from one member
+to another?}
+\hint{2.15}{Let \(ℬ\) be the set of open sets contained in some \(W_{k}\). For each
+\(B ∈ ℬ\) choose one \(k\) with \(B ⊆ W_{k}\) and put
+\(F(B) = F_{k}(B)\). Which restriction maps are possible?}

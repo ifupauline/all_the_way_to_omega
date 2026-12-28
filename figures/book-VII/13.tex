@@ -1,0 +1,52 @@
+% Section VII.13
+\newcommand{\figVIIthirteenGap}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{open/.style={circle,draw=black,fill=white,line width=.7pt,inner sep=1.7pt}}
+\node[open] (o) at (0,0) {}; \node[open] (a) at (-1.5,1.1) {}; \node[hot] (b) at (1.3,1.1) {}; \node[hot] (a1) at (-2.4,2.2) {}; \node[hot,fill=bl] (a2) at (-.6,2.2) {}; \node[hot] (b1) at (1.3,2.2) {};
+\foreach \x/\y in {o/a,o/b,a/a1,a/a2,b/b1} \draw[->,gr,line width=.7pt,shorten <=3pt,shorten >=3pt] (\x) -- (\y);
+\node[left] at (-2.5,2.2) {$\pi$}; \node[right] at (1.4,1.1) {$\pi$}; \node[right] at (1.4,2.2) {$\pi$}; \node[right] at (-.5,2.2) {${\sim}\pi$}; \node[right] at (.1,-.05) {$p$};
+\begin{scope}[shift={(4,0)}]
+\node[hot] at (0,2) {}; \node[right] at (.2,2) {$\pi$ is known}; \node[hot,fill=bl] at (0,1.2) {}; \node[right] at (.2,1.2) {$\pi$ will never be known}; \node[open] at (0,.4) {}; \node[right] at (.2,.4) {the gap: neither yet};
+\end{scope}
+\end{tikzpicture}}{\lab{Where the gaps come from.} An arrow leads to a later stage. The full points spread upwards: what is known stays known. At the open points $\pi$ is undecided.}}
+
+\newcommand{\figVIIthirteenDouble}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,3.6,7.2} {\draw[blob] (\x,.8) ellipse (.95 and 1.45); \node[above] at (\x,2.3) {$\Omega$};}
+\foreach \x/\n in {0/a,3.6/b,7.2/c} {\node[pt] (\n2) at (\x,1.7) {}; \node[pt] (\n1) at (\x,.8) {}; \node[pt] (\n0) at (\x,-.1) {};}
+\node[hot] at (0,.8) {}; \node[hot] at (3.6,-.1) {}; \node[hot] at (7.2,1.7) {};
+\node[left] at (-1,1.7) {$\{0,1\}$}; \node[left] at (-1,.8) {$\{0\}$}; \node[left] at (-1,-.1) {$\emptyset$}; \node[right] at (8.2,1.7) {$\{0,1\}$}; \node[right] at (8.2,.8) {$\{0\}$}; \node[right] at (8.2,-.1) {$\emptyset$};
+\foreach \u/\v in {a2/b0,a0/b2,b2/c0,b1/c0} \draw[->,gr!75,line width=.6pt,shorten <=3pt,shorten >=3pt] (\u) -- (\v);
+\draw[go,line width=1.1pt,shorten <=3pt,shorten >=3pt] (a1) -- (b0); \draw[go,line width=1.1pt,shorten <=3pt,shorten >=3pt] (b0) -- (c2);
+\node at (1.8,2.1) {$\neg$}; \node at (5.4,2.1) {$\neg$};
+\end{tikzpicture}}{\lab{Double negation in $M_2$.} The points $\{0,1\}$ (true) and $\emptyset$ (false) come back to themselves. The point $\{0\}$ does not (thick arrows), so $\neg \circ \neg \neq 1_\Omega$.}}
+
+\newcommand{\figVIIthirteenShapes}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{ar/.style={->,gr,line width=.7pt,shorten <=3pt,shorten >=3pt}}
+\node[pt] at (-.5,.8) {}; \node[pt] at (.5,.8) {};
+\node[pt] (l0) at (3.2,0) {}; \node[pt] (l1) at (3.2,.8) {}; \node[pt] (l2) at (3.2,1.6) {}; \draw[ar] (l0) -- (l1); \draw[ar] (l1) -- (l2);
+\node[pt] (d0) at (6.5,0) {}; \node[pt] (d1) at (5.8,.8) {}; \node[pt] (d2) at (7.2,.8) {}; \node[hot] (d3) at (6.5,1.6) {}; \draw[ar] (d0) -- (d1); \draw[ar] (d0) -- (d2); \draw[ar] (d1) -- (d3); \draw[ar] (d2) -- (d3);
+\node[pt] (f0) at (9.7,0) {}; \node[pt] (f1) at (9,1.1) {}; \node[pt] (f2) at (10.4,1.1) {}; \draw[ar] (f0) -- (f1); \draw[ar] (f0) -- (f2);
+\foreach \x in {1.6,4.9,8.1} \draw[thinline] (\x,-1.6) -- (\x,1.9);
+\begin{scope}[font=\small]
+\foreach \x/\t in {0/discrete,3.2/weakly linear,6.5/directed,9.7/a fork} \node[anchor=base] at (\x,-.75) {\lab{\t}};
+\node[anchor=base] at (0,-1.35) {$\alpha \vee {\sim}\alpha$}; \node[anchor=base] at (3.2,-1.35) {$(\alpha \supset \beta) \vee (\beta \supset \alpha)$}; \node[anchor=base] at (6.5,-1.35) {${\sim}\alpha \vee {\sim}{\sim}\alpha$}; \node[anchor=base] at (9.7,-1.35) {none of these};
+\end{scope}
+\end{tikzpicture}}{\lab{The shape of the future decides the law.} Under each shape, the law that it gives; it also gives the laws to its right. Diamond: the two futures meet again. Fork: they never do.}}
+
+\newcommand{\figVIIthirteenThree}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[font=\small] at (0,2.9) {$\mathrm{Sub}(1)$ in $\mathbf{Set}^{\to}$}; \node[font=\small] at (3.4,2.9) {values}; \node[font=\small] at (6.6,2.9) {$P^+$ for $0 < 1$};
+\foreach \y/\a/\b/\c in {0/{(\emptyset, \emptyset)}/0/{\emptyset},1.1/{(\emptyset, \{*\})}/m/{\{1\}},2.2/{(\{*\}, \{*\})}/1/{\{0, 1\}}} {\node (a\b) at (0,\y) {$\a$}; \node (b\b) at (3.4,\y) {$\b$}; \node (c\b) at (6.6,\y) {$\c$}; \draw[thinline,dashed] (a\b) -- (b\b) -- (c\b);}
+\foreach \n in {a,b,c} \draw[gr,line width=.7pt] (\n0) -- (\n m) -- (\n1);
+\node[right] at (8.1,1.1) {$\pi$ and $\pi \vee {\sim}\pi$}; \node[right] at (8.1,0) {${\sim}\pi$}; \node[right] at (8.1,2.2) {${\sim}{\sim}\pi$};
+\end{tikzpicture}}{\lab{Three faces of one chain.} On the right, the values when $\pi$ gets the middle value $m$, ``false at stage 0, true at stage 1''. So $\pi \vee {\sim}\pi$ only reaches $m$, not $1$.}}
+
+\newcommand{\figVIIthirteenFrames}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{ar/.style={->,gr,line width=.7pt,shorten <=3pt,shorten >=3pt}}
+\node[pt,label=left:$0$] (a) at (0,0) {}; \node[hot,label=left:$1$] (b) at (0,1.4) {}; \draw[ar] (a) -- (b);
+\node[right] at (.25,1.4) {$\pi$}; \node[right,align=left] at (.25,0) {neither $\pi$ nor ${\sim}\pi$,\\so not $\pi \vee {\sim}\pi$}; \node[font=\small] at (1.2,-1) {a chain, $V(\pi) = \{1\}$};
+\draw[thinline] (4.6,-1) -- (4.6,1.9);
+\begin{scope}[shift={(7.2,0)}]
+\node[pt,label=left:$0$] (a) at (0,0) {}; \node[hot,label=left:$1$] (b) at (-1.1,1.4) {}; \node[hot,fill=bl,label=left:$2$] (c) at (1.1,1.4) {}; \draw[ar] (a) -- (b); \draw[ar] (a) -- (c);
+\node[right] at (-.95,1.4) {$\pi_1$}; \node[right] at (1.25,1.4) {$\pi_2$};
+\node[right,align=left] at (.62,.05) {neither $\pi_1 \supset \pi_2$\\nor $\pi_2 \supset \pi_1$}; \node[font=\small] at (.7,-1) {a fork, $V(\pi_1) = \{1\}$, $V(\pi_2) = \{2\}$};
+\end{scope}
+\end{tikzpicture}}{\lab{Two Kripke frames.} Points are stages of knowledge, ordered by time, and a sentence once true stays true later. Left: at stage 0, $\pi$ is not yet true but not refuted either. Right: two incompatible futures.}}

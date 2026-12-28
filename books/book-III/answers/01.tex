@@ -1,0 +1,87 @@
+\answerhead{sec-\bookid-1}{1}{$ℝ^{n}$ and $ℂ^{n}$}
+
+\answer{1.1}{}{\((3 + 2i)(1 − 4i) = 3 − 12i + 2i − 8i^{2} = 11 − 10i\).
+1\(/(3 − 4i) = (3 + 4i)/((3 − 4i)(3 + 4i)) = (3 + 4i)/25 = 3/25 + (4/25)i\).}
+\answer{1.2}{}{With \(ω = ({−}1 + \sqrt{3}\,i)/2\):
+\(ω^{2} = (1 − 2\sqrt{3}\,i + 3i^{2})/4 = ({−}1 − \sqrt{3}\,i)/2\), and
+\(ω^{3} = ω · ω^{2} = (({−}1)^{2} − (\sqrt{3}\,i)^{2})/4 = (1 + 3)/4 = 1\).
+∎}
+\answer{1.3}{}{\((1 + i)/\sqrt{2}\) and \({−}(1 + i)/\sqrt{2}\), since
+\(((1 + i)/\sqrt{2})^{2} = (1 + 2i + i^{2})/2 = 2i/2 = i\).}
+\answer{1.4}{}{\((a + bi)(c + di) = (ac − bd) + (ad + bc)i\) and
+\((c + di)(a + bi) = (ca − db) + (cb + da)i\). These are equal because
+multiplication and addition of real numbers are commutative. ∎}
+\answer{1.5}{}{For \(α = a + bi\), \(β = {−}a − bi\) satisfies \(α + β = 0\). If
+\(α + β = 0\) and \(α + β^{\prime} = 0\), then
+\(β = β + 0 = β + (α + β^{\prime}) = (β + α) + β^{\prime} = 0 + β^{\prime} = β^{\prime}\),
+using associativity and commutativity of addition in \(ℂ\). ∎}
+\answer{1.6}{}{\(2x = (5, 9, {−}6, 8) − (4, {−}3, 1, 7) = (1, 12, {−}7, 1)\), so
+\(x = (1/2, 6, {−}7/2, 1/2)\).}
+\answer{1.7}{One coordinate already determines \(λ\); the other coordinates are then
+checks, and an equation with no solution is shown by one failed check.}{Since \(2 − 3i ≠ 0\), the first coordinates force
+\(λ = (12 − 5i)/(2 − 3i) = (12 − 5i)(2 + 3i)/13 = (39 + 26i)/13 = 3 + 2i\).
+The second coordinate works: \((3 + 2i)(5 + 4i) = 7 + 22i\). The third
+fails: \((3 + 2i)({−}6 + 7i) = {−}32 + 9i ≠ {−}32 − 9i\). So no \(λ\)
+works. ∎}
+\answer{1.8}{}{Coordinate \(k\) of each side is
+\((x_{k} + y_{k}) + z_{k} = x_{k} + (y_{k} + z_{k})\), by associativity
+of addition in \(𝐅\). Lists with the same coordinates are equal. ∎}
+\answer{1.9}{}{Coordinate \(k\): \((a + b)x_{k} = ax_{k} + bx_{k}\) and
+\(a(x_{k} + y_{k}) = ax_{k} + ay_{k}\), by distributivity in \(𝐅\). ∎}
+\answer{1.10}{}{\(2^{3} = 8\) lists. All except \((0, 0, 0)\) and \((1, 1, 1)\) contain
+both values: 6.}
+\answer{1.11}{An ordering must make every non-zero square positive, so look for a
+number whose square is \({−}1\), the negative of a square; \(ℂ\) is
+built to contain one.}{Suppose \(P\) were an ordering of \(ℂ\). \emph{Non-zero squares are in
+\(P\).} Let \(a ≠ 0\). By (i), \(a ∈ P\) or \({−}a ∈ P\). In the first
+case \(a^{2} = a · a ∈ P\) by (ii); in the second
+\(a^{2} = ({−}a)({−}a) ∈ P\) by (ii), since \(({−}a)({−}a) = a^{2}\) in
+every field.
+
+\emph{Contradiction.} So \(1 = 1^{2} ∈ P\) and \({−}1 = i^{2} ∈ P\). But
+(i) for \(a = 1\) says that \(1 ∈ P\) and \({−}1 ∈ P\) cannot both hold.
+∎}
+\answer{1.12}{Compute what multiplication by \(i\) does to \((1, 0)\) and \((0, 1)\),
+then by a general \(c + di\).}{The map is a bijection with inverse \((a, b) ↦ a + bi\) (it only
+renames: formally \(a + bi\) is the pair \((a, b)\)). It sends
+\((a + bi) + (c + di) = (a + c) + (b + d)i\) to
+\((a + c, b + d) = (a, b) + (c, d)\), and \(r(a + bi) = ra + rbi\) to
+\((ra, rb) = r(a, b)\) for real \(r\). Multiplication by \(c + di\)
+sends \(a + bi\) to \((ca − db) + (da + cb)i\), so on \(ℝ^{2}\) it
+becomes the map \((a, b) ↦ (ca − db, da + cb)\).
+
+For \(c + di ≠ 0\) this is a rotation followed by a stretch by
+\(\sqrt{c^{2} + d^{2}}\): for instance, multiplication by \(i\) is the
+rotation \((a, b) ↦ ({−}b, a)\) by a right angle.}
+\answer{1.13}{}{With \(z = a + bi\): \(a^{2} − b^{2} = {−}5\) and \(2ab = 12\). Then
+\((a^{2} + b^{2})^{2} = (a^{2} − b^{2})^{2} + (2ab)^{2} = 25 + 144 = 169\),
+so \(a^{2} + b^{2} = 13\). Hence \(a^{2} = 4\), \(b^{2} = 9\), and
+\(ab = 6 > 0\): \(z = 2 + 3i\) or \(z = {−}2 − 3i\). Check:
+\((2 + 3i)^{2} = 4 + 12i − 9 = {−}5 + 12i\).}
+\answer{1.14}{}{If \(λ ≠ 0\), then \(x = 1x = ((1/λ)λ)x = (1/λ)(λx) = (1/λ)0 = 0\),
+working coordinate by coordinate. ∎}
+\answer{1.15}{Do \xref{ex-III-1.13}{exercise 1.13} first; the general case is the same
+computation with letters, plus a check that the signs leave exactly two
+choices.}{Let \(w = c + di ≠ 0\) and \(r = \sqrt{c^{2} + d^{2}} > 0\). For
+\(z = a + bi\), \(z^{2} = w\) means \(a^{2} − b^{2} = c\) and
+\(2ab = d\).
+
+\emph{Every root has a known form.} If \(z^{2} = w\), then
+\((a^{2} + b^{2})^{2} = (a^{2} − b^{2})^{2} + (2ab)^{2} = c^{2} + d^{2}\),
+so \(a^{2} + b^{2} = r\). Hence \(a^{2} = (r + c)/2\) and
+\(b^{2} = (r − c)/2\) (both \(≥ 0\), as \(r ≥ | c|\)). Put
+\(a_{0} = \sqrt{(r + c)/2}\) and \(b_{0} = \sqrt{(r − c)/2}\); so
+\(a = ± a_{0}\) and \(b = ± b_{0}\).
+
+\emph{Existence.} Note \(4a_{0}^{2}b_{0}^{2} = r^{2} − c^{2} = d^{2}\),
+so \(2a_{0}b_{0} = | d|\). Take \(z_{0} = a_{0} + b_{0}i\) if \(d ≥ 0\)
+and \(z_{0} = a_{0} − b_{0}i\) if \(d < 0\). Then \(a^{2} − b^{2} = c\)
+and \(2ab = d\) hold, so \(z_{0}^{2} = w\).
+
+\emph{Exactly two.} \({−}z_{0}\) is also a root, and
+\({−}z_{0} ≠ z_{0}\) because \(z_{0} ≠ 0\). Conversely, every root is
+one of \(± a_{0} ± b_{0}i\). If \(d ≠ 0\), then \(a_{0}\), \(b_{0} ≠ 0\)
+and the sign of \(ab\) must be the sign of \(d\), which leaves only
+\(z_{0}\) and \({−}z_{0}\). If \(d = 0\), then \(r = | c|\) with
+\(c ≠ 0\), so one of \(a_{0}\), \(b_{0}\) is 0, and the four candidates
+collapse to the two numbers \(± z_{0}\). ∎}

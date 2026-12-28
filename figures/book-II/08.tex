@@ -1,0 +1,23 @@
+% Section II.8
+\newcommand{\IItab}[3]{% #1 operation sign, #2 four names, #3 rows as row/col/entry/style
+\node[IIhd] at (0,0) {$#1$}; \foreach \v [count=\k] in {#2} {\node[IIhd] at (\k,0) {$\v$}; \node[IIhd] at (0,-\k) {$\v$};}
+\foreach \r/\c/\v/\s in {#3} \node[\s] at (\c,-\r) {$\v$};}
+\newcommand{\figIIeightRename}{\drawing{\begin{tikzpicture}[x=.92cm,y=.62cm]
+\begin{scope}\IItab{+}{0,1,2,3}{1/1/0/IIhot,1/2/1/IIcell,1/3/2/IIcell,1/4/3/IIcell,2/1/1/IIcell,2/2/2/IIcell,2/3/3/IIcell,2/4/0/IIhot,3/1/2/IIcell,3/2/3/IIcell,3/3/0/IIhot,3/4/1/IIcell,4/1/3/IIcell,4/2/0/IIhot,4/3/1/IIcell,4/4/2/IIcell}\node[font=\small] at (2,-5.1) {$\mathbb Z_4$};\end{scope}
+\draw[go] (4.9,-2) -- node[above,font=\small,text=black] {rename} node[below,font=\small,text=black] {$k \mapsto r^k$} (6.9,-2);
+\begin{scope}[xshift=6.9cm]\IItab{\cdot}{e,r,r^2,r^3}{1/1/e/IIhot,1/2/r/IIcell,1/3/r^2/IIcell,1/4/r^3/IIcell,2/1/r/IIcell,2/2/r^2/IIcell,2/3/r^3/IIcell,2/4/e/IIhot,3/1/r^2/IIcell,3/2/r^3/IIcell,3/3/e/IIhot,3/4/r/IIcell,4/1/r^3/IIcell,4/2/e/IIhot,4/3/r/IIcell,4/4/r^2/IIcell}\node[font=\small] at (2,-5.1) {the rotations of the square};\end{scope}
+\end{tikzpicture}}{\lab{The same table with other names.} Replace $0, 1, 2, 3$ by $e, r, r^2, r^3$ everywhere in the first table, and you get the second one. The identity is coloured.}}
+
+\newcommand{\figIIeightSquare}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=8em,row sep=2.6em]
+a,\ b \arrow[r, mapsto, "\text{multiply in }G_1"] \arrow[d, mapsto, "f"'] \& ab \arrow[d, mapsto, "f"] \\
+f(a),\ f(b) \arrow[r, mapsto, "\text{multiply in }G_2"'] \& f(a)f(b) = f(ab)
+\end{tikzcd}}{\lab{Two ways, one result.} First multiply and then rename, or first rename and then multiply: an isomorphism makes no difference between the two.}}
+
+\newcommand{\figIIeightCompare}{\drawing{\begin{tikzpicture}[x=.92cm,y=.62cm]
+\begin{scope}\IItab{\cdot}{e,r,r^2,r^3}{1/1/e/IIhot,1/2/r/IIcell,1/3/r^2/IIcell,1/4/r^3/IIcell,2/1/r/IIcell,2/2/r^2/IIcell,2/3/r^3/IIcell,2/4/e/IIhot,3/1/r^2/IIcell,3/2/r^3/IIcell,3/3/e/IIhot,3/4/r/IIcell,4/1/r^3/IIcell,4/2/e/IIhot,4/3/r/IIcell,4/4/r^2/IIcell}\node[font=\small] at (2,-5.1) {$R$};\end{scope}
+\begin{scope}[xshift=6.5cm]\IItab{\cdot}{e,r^2,s,r^2s}{1/1/e/IIhot,1/2/r^2/IIcell,1/3/s/IIcell,1/4/r^2s/IIcell,2/1/r^2/IIcell,2/2/e/IIhot,2/3/r^2s/IIcell,2/4/s/IIcell,3/1/s/IIcell,3/2/r^2s/IIcell,3/3/e/IIhot,3/4/r^2/IIcell,4/1/r^2s/IIcell,4/2/s/IIcell,4/3/r^2/IIcell,4/4/e/IIhot}\node[font=\small] at (2,-5.1) {$V$};\end{scope}
+\end{tikzpicture}}{\lab{No renaming can help.} In the table of $V$ the identity fills the whole diagonal, because $x^2 = e$ for every $x$. In the table of $R$ it does not.}}
+
+\newcommand{\figIIeightCayley}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4.5em]
+x \arrow[r, mapsto, "\pi_b"] \arrow[rr, mapsto, bend right=30, "\pi_{ab}"'] \& bx \arrow[r, mapsto, "\pi_a"] \& abx
+\end{tikzcd}}}

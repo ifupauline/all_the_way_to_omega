@@ -1,0 +1,36 @@
+% Section I.2
+\tikzset{Iset/.style={draw=ac,fill=ac!14,line width=.8pt}, Ibset/.style={draw=bl,fill=bl!9,line width=.8pt}}
+\newcommand{\figItwoArrows}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,4.6,9.2} {\draw[blob] (\s,0) ellipse (.52 and 1.15); \draw[blob] (\s+2.2,0) ellipse (.52 and 1.15); \node[font=\small] at (\s,1.42) {$A$}; \node[font=\small] at (\s+2.2,1.42) {$B$};
+\foreach \y in {.7,0,-.7} \node[pt] at (\s,\y) {}; \foreach \y in {.7,0,-.7} \node[pt] at (\s+2.2,\y) {};}
+\draw[act,shorten >=3pt,shorten <=3pt] (0,.7) -- (2.2,.7); \draw[act,shorten >=3pt,shorten <=3pt] (0,0) -- (2.2,.7); \draw[act,shorten >=3pt,shorten <=3pt] (0,-.7) -- (2.2,-.7);
+\draw[act,shorten >=3pt,shorten <=3pt] (4.6,.7) -- (6.8,.7); \draw[act,shorten >=3pt,shorten <=3pt] (4.6,-.7) -- (6.8,0); \node[hot] at (4.6,0) {};
+\draw[act,shorten >=3pt,shorten <=3pt] (9.2,.7) -- (11.4,.7); \draw[go,shorten >=3pt,shorten <=3pt] (9.2,0) -- (11.4,0); \draw[go,shorten >=3pt,shorten <=3pt] (9.2,0) -- (11.4,-.7); \draw[act,shorten >=3pt,shorten <=3pt] (9.2,-.7) to[bend right=12] (11.4,-.7); \node[hot] at (9.2,0) {};
+\node[font=\small] at (1.1,-1.6) {a function}; \node[font=\small,text=ac] at (5.7,-1.6) {no: an input without output}; \node[font=\small,text=ac] at (10.3,-1.6) {no: two outputs};
+\end{tikzpicture}}{\lab{Exactly one arrow from each input.} Look at the left side of each picture. On the right side, a point may receive two arrows, or none.}}
+
+\newcommand{\figItwoGraph}{\drawing{\begin{tikzpicture}[x=1.15cm,y=.85cm]
+\draw[thinline] (.4,0) -- (4.6,0); \draw[thinline] (0,.4) -- (0,3.6);
+\foreach \x/\n in {1/a_1,2/a_2,3/a_3,4/a_4} {\draw[ln,line width=.6pt] (\x,.1) -- (\x,3.4); \node[pt,label={[font=\small]below:$\n$}] at (\x,0) {};}
+\foreach \y in {1,2,3} {\draw[ln,line width=.6pt] (.1,\y) -- (4.4,\y); \node[pt,label={[font=\small]left:$b_{\y}$}] at (0,\y) {};}
+\foreach \p in {(1,2),(2,3),(3,2),(4,1)} \node[hot] at \p {};
+\node at (4.95,0) {$A$}; \node at (0,3.95) {$B$};
+\end{tikzpicture}}{\lab{A graph has one point above each input.} Here $f(a_1) = b_2$, $f(a_2) = b_3$, $f(a_3) = b_2$ and $f(a_4) = b_1$. A column with no point, or with two, would mean that this is not a function.}}
+
+\newcommand{\figItwoPreimage}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,7.9} {\draw[blob] (\s,0) ellipse (.95 and 1.6); \draw[blob] (\s+3.4,0) ellipse (.95 and 1.6); \node at (\s,1.88) {$A$}; \node at (\s+3.4,1.88) {$B$};}
+\draw[Iset] (0,.52) ellipse (.6 and .72); \draw[Ibset] (3.4,.66) ellipse (.6 and .52);
+\draw[Ibset] (7.9,.52) ellipse (.6 and .72); \draw[Iset] (11.3,.35) ellipse (.6 and .85);
+\foreach \s in {0,7.9} {\foreach \n/\y in {a/.95,b/.52,c/.1,d/-.75} \node[pt] (\n) at (\s,\y) {}; \foreach \n/\y in {p/.9,q/.42,r/-.2,t/-.95} \node[pt] (\n) at (\s+3.4,\y) {};
+\draw[->,gr,line width=.7pt,shorten >=2pt,shorten <=2pt] (a) -- (p); \draw[->,gr,line width=.7pt,shorten >=2pt,shorten <=2pt] (b) -- (p); \draw[->,gr,line width=.7pt,shorten >=2pt,shorten <=2pt] (c) -- (q); \draw[->,gr,line width=.7pt,shorten >=2pt,shorten <=2pt] (d) -- (t);}
+\node[text=ac] at (-.38,.52) {\small$X$}; \node[text=bl,right] at (4.3,.95) {\small$f(X)$}; \draw[bl,line width=.4pt] (4.36,.92) -- (4.0,.78);
+\node[text=ac] at (11.68,.35) {\small$S$}; \node[text=bl,left] at (6.98,-.12) {\small$f^{-1}(S)$}; \draw[bl,line width=.4pt] (6.7,.12) -- (7.32,.4);
+\end{tikzpicture}}{\lab{Forwards and backwards.} Left: start with a set $X$ of inputs and collect where they land. Right: start with a set $S$ of possible outputs and collect all inputs that land in it. A point of $S$ that no arrow reaches does no harm.}}
+
+\newcommand{\figItwoComposite}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\n in {0/A,3.6/B,7.2/C} {\draw[blob] (\x,0) ellipse (.75 and .95); \node at (\x,1.22) {$\n$};}
+\node[pt] (a) at (0,.05) {}; \node[pt] (b) at (3.6,.05) {}; \node[pt] (c) at (7.2,.05) {};
+\node[font=\small] at (0,-.32) {$a$}; \node[font=\small] at (3.6,-.32) {$f(a)$}; \node[font=\small] at (7.2,-.32) {$g(f(a))$};
+\draw[act,shorten >=2pt,shorten <=2pt] (a) -- node[above,text=black] {$f$} (b); \draw[act,shorten >=2pt,shorten <=2pt] (b) -- node[above,text=black] {$g$} (c);
+\draw[go] (0,-1.05) to[bend right=16] node[below,text=black] {$g \circ f$} (7.2,-1.05);
+\end{tikzpicture}}{\lab{First $f$, then $g$.} The composite $g \circ f$ goes from $A$ to $C$ in one step. In $g(f(a))$ the letter nearest to $a$ acts first.}}

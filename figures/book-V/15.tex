@@ -1,0 +1,38 @@
+% Section V.15
+\newcommand{\figVfifteenApart}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (a) at (1.6,2) {$A$}; \node (i) at (0,0) {$D(I)$}; \node (j) at (1.6,0) {$D(J)$}; \node (k) at (3.2,0) {$D(K)$};
+\draw[act] (i) -- (j); \draw[act] (j) -- (k); \draw[go] (a) -- node[left=2pt,text=black] {$f_I$} (i); \draw[go] (a) -- node[right,text=black,pos=.6] {$f_J$} (j); \draw[go] (a) -- node[right=3pt,text=black] {$f_K$} (k);
+\draw[->,decorate,decoration={snake,amplitude=1pt,segment length=6pt,post length=3pt},gr,line width=.7pt] (4.3,1) -- (5.5,1);
+\begin{scope}[shift={(6.7,0)}]
+\foreach \x/\n in {0/a,1.9/b,3.8/c} \node (\n) at (\x,2) {$A$};
+\node (i) at (0,0) {$D(I)$}; \node (j) at (1.9,0) {$D(J)$}; \node (k) at (3.8,0) {$D(K)$};
+\draw[act] (i) -- (j); \draw[act] (j) -- (k); \draw[act] (a) -- node[above,text=black] {$1_A$} (b); \draw[act] (b) -- node[above,text=black] {$1_A$} (c);
+\draw[go] (a) -- node[right,text=black] {$f_I$} (i); \draw[go] (b) -- node[right,text=black] {$f_J$} (j); \draw[go] (c) -- node[right,text=black] {$f_K$} (k);
+\node[right] at (4.3,2) {$\Delta A$}; \node[right] at (4.5,0) {$D$};
+\end{scope}
+\end{tikzpicture}}{\lab{A cone, with its vertex pulled apart.} The triangles on the left become squares on the right: the same maps $f_I$, $f_J$, $f_K$, now read as a natural transformation $\Delta A \Rightarrow D$.}}
+\newcommand{\figVfifteenLimMap}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4em,row sep=2.6em]
+L \arrow[r, dashed, "\exists!\;\lim\alpha"] \arrow[d, "p_I"'] \& L' \arrow[d, "p'_I"] \\ D(I) \arrow[r, "\alpha_I"'] \& D'(I)
+\end{tikzcd}}{\lab{One square for each object $I$.} The dashed map does not depend on $I$: it makes all these squares commute at once.}}
+\newcommand{\figVfifteenTriple}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (f) at (0,0) {$[\mathbf{I}, \mathcal{A}]$}; \node (a) at (6,0) {$\mathcal{A}$};
+\draw[go] ([yshift=3pt]f.east) to[bend left=22] node[above,text=black] {$\mathrm{colim}$} ([yshift=5pt]a.west);
+\draw[act] (a.west) -- node[pos=.5,fill=white,text=black,inner sep=2pt] {$\Delta$} (f.east);
+\draw[go] ([yshift=-3pt]f.east) to[bend right=22] node[below,text=black] {$\lim$} ([yshift=-5pt]a.west);
+\node[gr] at (3.35,.52) {\footnotesize$\bot$}; \node[gr] at (3.35,-.48) {\footnotesize$\bot$};
+\node[below=2pt,gr,font=\small] at (f.south) {diagrams}; \node[below=2pt,gr,font=\small] at (a.south) {objects};
+\end{tikzpicture}}{\lab{One functor with two adjoints.} The sign $\bot$ is $\dashv$ turned on its side: the functor above it is left adjoint to the functor below it.}}
+\newcommand{\figVfifteenSquare}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.6em]
+A \arrow[r, "1_A"] \arrow[d, "f_I"'] \& A \arrow[d, "f_J"] \\ D(I) \arrow[r, "D(u)"'] \& D(J)
+\end{tikzcd}}}
+\newcommand{\figVfifteenQuantifiers}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (-.2,1.6) rectangle (6.2,3.9); \draw[blob] (-.2,-.35) rectangle (6.2,.35); \node[left] at (-.35,2.75) {$A$}; \node[left] at (-.35,0) {$B$};
+\fill[ac!20] (.4,1.85) -- (4.55,1.85) -- (4.55,3.15) -- (2.7,3.15) -- (2.7,3.75) -- (.4,3.75) -- cycle; \node[ac] at (1.35,2.85) {$U$};
+\foreach \x/\a in {.75/2.05,2/2.05,4/2.05,5.5/2.05} {\draw[thinline,dashed] (\x,1.75) -- (\x,.12);}
+\foreach \p in {(.75,2.2),(.75,3.4),(2,2.2),(2,2.8),(2,3.4),(4,2.2),(4,2.8)} \node[hot] at \p {};
+\foreach \p in {(4,3.5),(5.5,2.4),(5.5,3.2)} \node[pt] at \p {};
+\foreach \x/\l in {.75/b_1,2/b_2,4/b_3,5.5/b_4} \node[pt,label=right:$\l$] at (\x,0) {};
+\draw[act] (7,2.75) -- node[right,text=black] {$f$} (7,0);
+\draw[decorate,decoration={brace,mirror,amplitude=4pt},gr] (.5,-.5) -- (2.6,-.5) node[midway,below=4pt,text=black] {$\forall_f(U)$};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt},gr] (.5,-1.25) -- (4.6,-1.25) node[midway,below=4pt,text=black] {$\exists_f(U)$};
+\end{tikzpicture}}{\lab{The two quantifiers of a map.} Each point $b$ of $B$ has its preimages above it. All of them lie in $U$ for $b_1$ and $b_2$; at least one does for $b_1$, $b_2$ and $b_3$.}}

@@ -1,0 +1,356 @@
+\gdef\seclabel{Core}\sectionpage{19}{Filtered colimits}{after Riehl, section 3.8\par\lab{You need} \xref{sec-V-13}{Sections 13} (colimits of sets), \xref{sec-V-14}{14}
+(preserving limits) and \xref{sec-V-16}{16} (limits in functor
+categories)}
+
+\head{The question}
+
+In a colimit of sets, it can be hard to say when two elements are equal.
+For which diagrams is it easy? And for which diagrams may we take the
+colimit before or after a limit, with the same result?
+
+\head{The idea}
+
+A filtered category is a direction in which to go: there is at least one
+place, any two places can be continued to a common later place, and any
+two ways of getting from one place to another become equal if you go
+further.
+
+A colimit over it is ``a limit at infinity'' of a growing system: the
+union of an increasing chain of sets, a set as the union of its finite
+subsets, the germs of functions at a point as the neighbourhoods shrink.
+
+\figVnineteenMerge
+
+\head{Filtered categories}
+
+``Going further'' can mean two things.
+
+\figVnineteenConditions
+
+\nexttarget{it-\bookid-19.1}\statement{Definition 19.1}{Filtered category}{cf. Riehl 3.8.7}{A small category \(I\) is \emph{filtered} if
+
+(a) it has at least one object;
+
+(b) for any two objects \(i\) and \(j\) there are an object \(k\) and
+maps \(i → k\) and \(j → k\); and
+
+(c) for any two parallel maps \(u\), \(v\;{:}\;i → j\) there is a map
+\(w\;{:}\;j → k\) with \(w ∘ u = w ∘ v\).
+
+A \emph{filtered colimit} is a colimit of a diagram \(D\;{:}\;I → 𝒞\)
+with \(I\) filtered.
+
+A preordered set is filtered exactly when it is non-empty and any two
+elements have an upper bound; it is then called \emph{directed}, and (c)
+holds automatically.}
+
+For example, \((ℕ, ≤ )\) is directed, and so are the finite subsets of a
+set, ordered by \(⊆\) (\xref{ex-V-19.1}{exercises 19.1} and
+\xref{ex-V-19.3}{19.3}).
+
+The three conditions are the three simplest cases of one condition on
+finite diagrams.
+
+\nexttarget{it-\bookid-19.2}\statement{Lemma 19.2}{}{}{A small category \(I\) is filtered if and only if every finite diagram
+in \(I\) (a functor \(J → I\), where \(J\) has finitely many objects and
+maps) has a cocone. This is Riehl's definition (Riehl 3.8.7); the proof
+is \xref{ex-V-19.9}{exercise 19.9}.}
+
+\head{When are two elements equal?}
+
+The general colimit formula of \xref{it-V-13.7}{Proposition 13.7} uses
+the equivalence relation \emph{generated} by \(x ∼ D(u)(x)\), which may
+involve long zigzags.
+
+\note{\textbf{Recall.} An element of \(\operatorname{colim}D\) is a class
+\([i, x]\) with \(x ∈ D(i)\), and moving \(x\) along a map \(u\) of
+\(I\) does not change its class (\xref{sec-V-13}{section 13}).}
+
+For filtered diagrams the zigzags collapse: two elements are equal in
+the colimit exactly when they become equal at some later stage
+(\xref{it-V-19.3}{Proposition 19.3}).
+
+\nexttarget{it-\bookid-19.3}\statement{Proposition 19.3}{Filtered colimits of sets}{}{Let \(I\) be filtered and \(D\;{:}\;I → \mathbf{Set}\). Write \([i, x]\)
+for the class of \(x ∈ D(i)\) in \(\operatorname{colim}D\)
+(\xref{it-V-13.7}{Proposition 13.7}). Then:
+
+\nopagebreak
+
+(i) \([i, x] = [j, y]\) if and only if there are maps \(u\;{:}\;i → k\)
+and \(v\;{:}\;j → k\) with \(D(u)(x) = D(v)(y)\);
+
+(ii) \([i, x] = [i, x^{\prime}]\) if and only if there is one map
+\(u\;{:}\;i → k\) with \(D(u)(x) = D(u)(x^{\prime})\);
+
+(iii) any finitely many elements of \(\operatorname{colim}D\) have
+representatives in one set \(D(k)\).}
+
+In the first drawing of this section, (i) and (ii) say that \(x\) and
+\(y\) give one element because they meet at stage 2. Part (iii) says
+that finitely many elements can always be compared at one stage.
+
+\head{Proof, step by step: filtered colimits of sets (Proposition 19.3)}
+
+Let \(≈\) be the relation on the disjoint union of the \(D(i)\) given by
+\((i, x) ≈ (j, y)\) when there are \(u\;{:}\;i → k\) and
+\(v\;{:}\;j → k\) with \(D(u)(x) = D(v)(y)\).
+
+\begin{steps}
+\step{Reflexive and symmetric.}{Take \(k = i\) and \(u = v = 1_{i}\); the definition is symmetric in the
+two pairs.}{\(≈\) is reflexive and symmetric.}
+\step{Transitive: find a common stage.}{This is where \(I\) being filtered is used.}{\(≈\) is transitive. Let \((i, x) ≈ (j, y)\) by \(u\;{:}\;i → k\),
+\(v\;{:}\;j → k\), and \((j, y) ≈ (l, z)\) by
+\(v^{\prime}\;{:}\;j → k^{\prime}\), \(w\;{:}\;l → k^{\prime}\). Choose
+\(a\;{:}\;k → m\) and \(b\;{:}\;k^{\prime} → m\) by (b), then
+\(c\;{:}\;m → n\) with \(c ∘ a ∘ v = c ∘ b ∘ v^{\prime}\) by (c).
+
+\figVnineteenCommon}
+\step{Transitive: compare there.}{The first and the last equality are the two assumptions, moved to stage
+\(n\); the middle one is the choice of \(c\).}{At stage \(n\), both \(x\) and \(z\) have the same image as \(y\). Then
+
+\display{\begin{aligned} D(c \circ a \circ u)(x) &= D(c \circ a \circ v)(y) \\ &= D(c \circ b \circ v')(y) = D(c \circ b \circ w)(z), \end{aligned}}
+
+so \((i, x) ≈ (l, z)\).}
+\step{\(≈\) is the generated relation.}{The generated relation is the smallest equivalence relation containing
+the pairs.}{\(≈\) is the equivalence relation generated by the pairs
+\(x ∼ D(u)(x)\). It contains them (use the maps \(u\) and 1), and any
+two \(≈\)-related elements are joined by two generating steps,
+\(x ∼ D(u)(x) = D(v)(y) ∼ y\). By the colimit formula of
+\xref{it-V-13.7}{Proposition 13.7}, this proves (i).}
+\step{Part (ii): one map instead of two.}{Condition (c) turns two maps into one.}{For (ii), suppose \(u\), \(v\;{:}\;i → k\) with
+\(D(u)(x) = D(v)(x^{\prime})\). Take \(w\;{:}\;k → l\) with
+\(w ∘ u = w ∘ v\) by (c), and put \(t = w ∘ u\). Then
+
+\display{D(t)(x) = D(w)(D(u)(x)) = D(w)(D(v)(x')) = D(t)(x').}
+
+The converse is (i) with \(u = v\).}
+\step{Part (iii): one stage for finitely many elements.}{An element and its image at a later stage have the same class.}{For (iii), finitely many objects \(i_{1}\), \(\ldots\), \(i_{n}\) have
+maps \(u_{r}\;{:}\;i_{r} → k\) to one object \(k\), by (b) used
+repeatedly, or by (a) if \(n = 0\), and
+\([i_{r}, x_{r}] = [k, D(u_{r})(x_{r})]\) by (i). ∎}
+\end{steps}
+
+\head{Filtered colimits commute with finite limits}
+
+Equality in a filtered colimit is decided at a single stage. That is why
+filtered colimits are easy to compute, and why they commute with finite
+limits: finitely many equations, each true from some stage on, are all
+true from one common stage on.
+
+Infinitely many equations need not be
+(\xref{ex-V-19.13}{exercise 19.13}), and some colimits, such as sums, do
+not commute even with binary products (\xref{ex-V-19.7}{exercise 19.7}).
+
+\nexttarget{it-\bookid-19.4}\statement{Theorem 19.4}{Filtered colimits commute with finite limits}{}{Let \(I\) be filtered. Then
+\(\operatorname{colim}\;{:}\;[I, \mathbf{Set}] → \mathbf{Set}\)
+preserves finite limits (Riehl 3.8.9).}
+
+\xref{it-V-19.4}{Theorem 19.4}, with its proof below, says that filtered
+colimits \emph{commute with finite limits} in \(\mathbf{Set}\): for
+\(I\) filtered, the functor
+\(\operatorname{colim}\;{:}\;[I, \mathbf{Set}] → \mathbf{Set}\)
+preserves finite limits. Since limits in \([I, \mathbf{Set}]\) are
+computed pointwise (\xref{it-V-16.3}{Theorem 16.3}), this means that for
+a finite category \(J\) and a functor \(D\;{:}\;I × J → \mathbf{Set}\),
+the canonical map
+
+\display{\kappa : \operatorname*{colim}_{i \in I} \lim_{j \in J} D(i, j) \longrightarrow \lim_{j \in J} \operatorname*{colim}_{i \in I} D(i, j)}
+
+is a bijection. Here \(κ\) sends the class of a compatible family
+\((x_{j})\) in the limit over \(J\) at stage \(i\) to the family of
+classes \(([i, x_{j}])\).
+
+\head{Proof of Theorem 19.4, step by step}
+
+It is enough to treat the terminal object, binary products and
+equalisers, because a functor that preserves these preserves all finite
+limits (\xref{ex-V-19.12}{exercise 19.12}). We use
+\xref{it-V-19.3}{Proposition 19.3} throughout.
+
+\begin{steps}
+\step{Terminal object.}{}{The colimit of the diagram with value 1 everywhere has one element:
+there is at least one because \(I\) is non-empty, and any two are equal
+by 19.3 (i) and condition (b).}
+\step{Binary products.}{Two elements that live at different stages can be moved to one stage,
+and there they form a pair.}{For \(X\), \(Y\;{:}\;I → \mathbf{Set}\),
+\(κ\;{:}\;\operatorname{colim}(X × Y) → \operatorname{colim}X × \operatorname{colim}Y\)
+sends \([i, (x, y)]\) to \(([i, x], [i, y])\). It is onto: given
+\([i, x]\) and \([j, y]\), write them as \([k, x^{\prime}]\) and
+\([k, y^{\prime}]\) with one \(k\) by 19.3 (iii); then the pair is
+\(κ[k, (x^{\prime}, y^{\prime})]\).}
+\step{Binary products: \(κ\) is one-to-one.}{}{By 19.3 (iii), two elements of the left side can be written
+\([i, (x, y)]\) and \([i, (x^{\prime}, y^{\prime})]\) with the same
+\(i\). If their images agree, 19.3 (ii) gives \(u\;{:}\;i → k\) with
+\(X(u)(x) = X(u)(x^{\prime})\) and \(v\;{:}\;i → l\) with
+\(Y(v)(y) = Y(v)(y^{\prime})\). So the first coordinates agree at stage
+\(k\), and the second ones at stage \(l\).}
+\step{Binary products: one stage for both equations.}{An equation that is true at one stage stays true at every later stage.
+Here two equations, each true from some stage on, are both true at stage
+\(n\).}{Map \(k\) and \(l\) to one \(m\) by \(a\) and \(b\), and choose \(c\)
+with \(c ∘ a ∘ u = c ∘ b ∘ v\) by (c); call this map \(r\).
+
+\figVnineteenBoth
+
+Then \(X(r)(x) = X(r)(x^{\prime})\) and \(Y(r)(y) = Y(r)(y^{\prime})\),
+so \([i, (x, y)] = [i, (x^{\prime}, y^{\prime})]\).}
+\step{Equalisers.}{}{Let \(s\), \(t\;{:}\;X ⇒ Y\) and
+\(Q(i) = \{x ∈ X(i)\;{:}\;s_{i}(x) = t_{i}(x)\}\), the pointwise
+equaliser. The canonical map
+\(\operatorname{colim}Q → \operatorname{colim}X\) sends \([i, x]\) to
+\([i, x]\); we show it is a bijection onto the equaliser of
+\(\operatorname{colim}s\) and \(\operatorname{colim}t\).}
+\step{Equalisers: the map is one-to-one.}{\(X(u)\) maps \(Q(i)\) into \(Q(k)\) because \(s\) and \(t\) are
+natural.}{By 19.3 (iii) in \(\operatorname{colim}Q\), two elements of
+\(\operatorname{colim}Q\) can be written \([i, x]\) and
+\([i, x^{\prime}]\) with the same \(i\); if they are equal in
+\(\operatorname{colim}X\), there is \(u\;{:}\;i → k\) with
+\(X(u)(x) = X(u)(x^{\prime})\); since \(X(u)\) maps \(Q(i)\) into
+\(Q(k)\), the two are already equal in \(\operatorname{colim}Q\).}
+\step{Equalisers: its image is the equaliser.}{\(x\) itself need not satisfy \(s_{i}(x) = t_{i}(x)\), but its image at
+the later stage \(k\) does.}{The image clearly lies in it, and if \([i, s_{i}(x)] = [i, t_{i}(x)]\)
+in \(\operatorname{colim}Y\), there is \(u\;{:}\;i → k\) with
+\(Y(u)(s_{i}(x)) = Y(u)(t_{i}(x))\), that is
+\(s_{k}(X(u)(x)) = t_{k}(X(u)(x))\) by naturality; so
+\(X(u)(x) ∈ Q(k)\), and \([i, x] = [k, X(u)(x)]\) is in the image. ∎}
+\end{steps}
+
+\head{Example: germs and stalks}
+
+Let \(X\) be a topological space and \(x ∈ X\). A presheaf \(F\) on
+\(X\) is a functor \(𝒪(X)^{\mathrm{op}} → \mathbf{Set}\): a set \(F(U)\)
+for each open set \(U\) and restriction maps \(F(U) → F(V)\),
+\(s ↦ s|V\), for \(V ⊆ U\).
+
+Let \(I\) be the open neighbourhoods of \(x\), with a map \(U → V\) when
+\(V ⊆ U\). It is a directed set: \(X\) is a neighbourhood of \(x\), and
+\(U\) and \(V\) have the later stage \(U ∩ V\). So ``later'' means
+``smaller'': we look closer and closer at \(x\).
+
+The \emph{stalk} \(F_{x}\) is the colimit of the sets \(F(U)\) over
+\(I\). By \xref{it-V-19.3}{Proposition 19.3}, its elements are the
+\emph{germs} \([U, s]\) with \(x ∈ U\) and \(s ∈ F(U)\), and
+\([U, s] = [V, t]\) exactly when \(s\) and \(t\) agree on some
+neighbourhood \(W ⊆ U ∩ V\) of \(x\).
+
+For the presheaf of continuous real functions, the functions 0 and
+\(g(t) = \operatorname{max}(0, | t| − 1)\) on \(ℝ\) are different, but
+they agree on \(({−}1, 1)\), so they have the same germ at 0.
+
+\figVnineteenGerms
+
+\xref{it-V-19.4}{Theorem 19.4} says that taking stalks preserves finite
+limits: for instance, the stalk of a product of presheaves is the
+product of the stalks, \((F × G)_{x} ≅ F_{x} × G_{x}\), since a germ of
+a pair of sections is a pair of germs.
+
+For a local homeomorphism \(p\;{:}\;E → X\)
+(\xref{it-IV-12.9}{Book IV, Definition 12.9}), the stalk at \(x\) of its
+presheaf of continuous sections is the fibre \(p^{-1}(x)\) (we do not
+prove this here).
+
+\begin{mistakes}
+\mistake{Using the simple relation of \xref{it-V-19.3}{Proposition 19.3} for any
+colimit.}{It describes the colimit when the diagram is filtered, but not in
+general; for a coequaliser the generated relation of
+\xref{it-V-13.6}{Proposition 13.6} is needed.}
+\mistake{Thinking that filtered means directed.}{A filtered category may have parallel maps, and condition (c) makes them
+equal later; the one-object category with an idempotent is filtered
+(\xref{ex-V-19.4}{exercise 19.4}).}
+\mistake{Thinking that filtered colimits commute with all limits.}{In \(\mathbf{Set}\) they commute with finite limits, but in general not
+with infinite ones, such as infinite products
+(\xref{ex-V-19.13}{exercise 19.13}).}
+\mistake{Mixing up filtered and cofiltered, for instance with Book VIII's
+``filtering''.}{Check which way the maps go before applying
+\xref{it-V-19.4}{Theorem 19.4}.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+In Book VIII, the stalk at \(x\) is the inverse image functor of a
+\emph{point} of the topos of sheaves on \(X\), and the reason it is
+allowed to be one is \xref{it-V-19.4}{Theorem 19.4}: inverse image
+functors must preserve finite limits.
+
+Filtered colimits also govern Book VIII's \emph{flat} functors
+\(A\;{:}\;𝒞 → \mathbf{Set}\), those for which the tensor product of
+\xref{sec-V-22}{section 22} preserves finite limits; Book VIII proves
+that \(A\) is flat exactly when its category of elements is
+``filtering'', and the ideas of \xref{it-V-19.3}{Proposition 19.3} and
+\xref{it-V-19.4}{Theorem 19.4} are the heart of that proof. Note that
+Book VIII's ``filtering'' asks for cones (maps \emph{into} two given
+objects) rather than cocones.
+
+\takeaway{In a filtered colimit of sets, two elements are equal exactly when they
+become equal at some later stage; this is why filtered colimits commute
+with finite limits in \(\mathbf{Set}\).}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-19.2}{19.2},
+\xref{ex-\bookid-19.5}{19.5}, \xref{ex-\bookid-19.6}{19.6},
+\xref{ex-\bookid-19.11}{19.11}, \xref{ex-\bookid-19.13}{19.13}.
+
+\exercise{19.1}{}{cf. Riehl 3.8.8}{Show that \((ℕ, ≤ )\) is filtered, and that the discrete category with
+two objects and the category with two objects and two parallel maps
+between them are not.}
+\exercise{19.2}{}{}{Show that a category with a terminal object \(t\) is filtered, and that
+the colimit of \(D\;{:}\;I → \mathbf{Set}\) over it is \(D(t)\).}
+\exercise{19.3}{}{}{Show that the finite subsets of a set \(S\), ordered by \(⊆\), form a
+directed set, and that \(S\), with the inclusions, is the colimit in
+\(\mathbf{Set}\) of the diagram \(F ↦ F\).}
+\exercise{19.4}{}{cf. Riehl 3.8.8}{Show that the category with one object \(⋆\) and one map \(e\) besides
+the identity, with \(e ∘ e = e\), is filtered.}
+\exercise{19.5}{}{}{Compute the colimit in \(\mathbf{Set}\) of the sequence
+\(ℤ → ℤ → ℤ → \cdots\) in which every map is \(x ↦ 2x\).}
+\exercise{19.6}{}{}{Do the functions \(t ↦ t\) and \(t ↦ | t|\) on \(ℝ\) have the same germ
+at 0? At 1? At \({−}1\)?}
+\exercise{19.7}{}{}{Find sets \(A\), \(B\), \(C\), \(D\) such that \((A + B) × (C + D)\) is
+not in bijection with \((A × C) + (B × D)\). Explain why this shows that
+colimits over the discrete category with two objects do not commute with
+binary products.}
+\exercise{19.8}{}{}{Let \(x\) be a point of a space \(X\). Check that the open
+neighbourhoods of \(x\), with a map \(U → V\) when \(V ⊆ U\), form a
+directed set, and describe the stalk at \(x\) of the presheaf of
+continuous real functions.}
+\exercise{19.9}{◆}{}{Prove \xref{it-V-19.2}{Lemma 19.2}.}
+\exercise{19.10}{◆}{}{Show that a filtered category is connected (any two objects are joined
+by a chain of maps, in either direction), and deduce that, in any
+category, the colimit over a filtered \(I\) of the constant diagram with
+value \(A\) is \(A\).}
+\exercise{19.11}{◆}{}{Let \(α\;{:}\;X ⇒ Y\) be a natural transformation between functors
+\(I → \mathbf{Set}\), with \(I\) filtered and every \(α_{i}\) injective.
+Show that the induced map
+\(\operatorname{colim}X → \operatorname{colim}Y\) is injective.}
+\exercise{19.12}{◆}{}{Let \(𝒜\) have finite limits, and let \(F\;{:}\;𝒜 → ℬ\) preserve
+terminal objects, binary products and equalisers. Show that \(F\)
+preserves all finite limits. (This completes the proof of
+\xref{it-V-19.4}{Theorem 19.4}.)}
+\exercise{19.13}{◆}{}{Show that filtered colimits do not commute with infinite products in
+\(\mathbf{Set}\).}
+\exercise{19.14}{★}{}{Let \(D\;{:}\;I → \mathbf{Grp}\) with \(I\) filtered. Show that the
+colimit of the underlying sets has exactly one group structure that
+makes every map \(D(i) → \operatorname{colim}D\) a homomorphism, and
+that with it, it is a colimit of \(D\) in \(\mathbf{Grp}\). So
+\(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\) preserves filtered colimits,
+though it preserves neither sums (\xref{ex-V-14.2}{exercise 14.2}) nor
+coequalisers (\xref{ex-V-21.10}{exercise 21.10}).}
+\exercise{19.15}{★}{}{Show that for a set \(S\), the functor \(\mathbf{Set}(S, {−})\)
+preserves filtered colimits if and only if \(S\) is finite.}
+
+\hinthead
+
+\hint{19.9}{For ``only if'', first find one object that receives maps from all
+objects of the diagram, then make the finitely many triangles commute
+one at a time with condition (c).}
+\hint{19.10}{For the second part, show that a cocone on a constant diagram over a
+connected category is a single map.}
+\hint{19.11}{Use \xref{it-V-19.3}{Proposition 19.3} (ii), and naturality of \(α\) to
+move representatives.}
+\hint{19.12}{Follow the construction of a limit from products and an equaliser in
+\xref{it-V-12.7}{Theorem 12.7}.}
+\hint{19.13}{Over \((ℕ, ≤ )\), use for each \(m\) a diagram that is a two-element set
+up to stage \(m\) and a one-element set afterwards.}
+\hint{19.14}{To multiply \([i, x]\) and \([j, y]\), move both to one \(D(k)\) and
+multiply there.}
+\hint{19.15}{For \(S\) finite, \(\mathbf{Set}(S, X)\) is a finite product of copies
+of \(X\). For \(S\) infinite, use \xref{ex-V-19.3}{exercise 19.3}.}

@@ -1,0 +1,131 @@
+\answerhead{sec-\bookid-8}{8}{Extensionality and bivalence}
+
+\answer{8.1}{}{An element of \((A, B)\) is a pair of elements, one of \(A\) and one of
+\(B\), so \((A, B)\) is empty if and only if \(A = ∅\) or \(B = ∅\). It
+is isomorphic to \(0 = (∅, ∅)\) if and only if \(A = B = ∅\). So the
+non-zero empty objects are \((∅, B)\) with \(B ≠ ∅\) and \((A, ∅)\) with
+\(A ≠ ∅\). An object isomorphic to 0 has no elements
+(\xref{it-VII-8.2}{Proposition 8.2}, as \(\mathbf{Set}^{2}\) is
+non-degenerate), so there are no non-empty objects isomorphic to 0.}
+\answer{8.2}{}{An arrow \((∅, \{0\}) → (∅, \{0, 1\})\) is a pair (empty function,
+\(g\)) with \(g\;{:}\;\{0\} → \{0, 1\}\). The choices \(g(0) = 0\) and
+\(g(0) = 1\) give two distinct arrows. By
+\xref{ex-VII-8.1}{exercise 8.1}, \((∅, \{0\})\) has no elements, so no
+element distinguishes them, and extensionality fails.}
+\answer{8.3}{}{\(\mathbf{Set}^{2}\): (false, false), the pair of functions picking
+\(0 ∈ \{0, 1\}\) in each coordinate. \(\mathbf{Bn}(I)\): the section
+\(i ↦ (0, i)\) of the bundle \(2 × I → I\). \(\mathbf{Top}(I)\): the
+section \(i ↦ [∅]_{i}\), the germ of the empty open set at each point.
+\(M\)-\(\mathbf{Set}\): the arrow picking the left ideal \(∅\). In each
+case this is the character of \(0 ↣ 1\), computed with the descriptions
+of \(Ω\) in \xref{sec-VII-2}{sections 2}, \xref{sec-VII-4}{4} and
+\xref{sec-VII-5}{5}.}
+\answer{8.4}{}{Each element of \(A + C\) comes from exactly one of \(A\) and \(C\). Two
+elements from the same side have different images because \(f\) or \(g\)
+is injective; two from different sides have different images because the
+images are disjoint. In \(\mathbf{Set}\), \(f\) and \(g\) are disjoint
+exactly when their images are disjoint (the pullback is
+\(\{(a, c)\;{:}\;f(a) = g(c)\}\)), so this is
+\xref{it-VII-8.8}{Lemma 8.8} in \(\mathbf{Set}\). ∎}
+\answer{8.5}{}{Colimits in \(\mathbf{Set}^{2}\) are computed in each coordinate, so
+\(1 + 1 =\) (\(\{0, 1\}\), \(\{0, 1\}\)), and {[}true, false{]} is the
+pair of functions \(\{0, 1\} → \{0, 1\}\) sending the first point to 1
+and the second to 0. Both are bijections, so {[}true, false{]} is an
+isomorphism. ∎}
+\answer{8.6}{}{In \(\mathbf{Set}^{→}\), \(1 + 1\) is the identity function of a
+two-element set, while \(Ω\) is
+\(t\;{:}\;\{0, \tfrac12, 1\} → \{0, 1\}\) (\xref{sec-VII-3}{section 3}).
+An isomorphism in \(\mathbf{Set}^{→}\) is a pair of bijections, and
+there is no bijection between a two-element and a three-element set. So
+\(Ω ≇ 1 + 1\), and {[}true, false{]} is not an isomorphism. ∎}
+\answer{8.7}{}{In \(ℰ_{1} × ℰ_{2}\) the objects 1 and \(Ω\) are the pairs \((1, 1)\)
+and \((Ω_{1}, Ω_{2})\), and an arrow is a pair of arrows. So a truth
+value is a pair of truth values, and there are \(m · n\) of them.
+
+A non-degenerate topos has at least two truth values, true and false. So
+\(m · n ≥ 4\), and \(ℰ_{1} × ℰ_{2}\) is not bivalent. \(\mathbf{Set}\)
+has two truth values and \(\mathbf{Set}^{→}\) has three
+(\xref{sec-VII-3}{section 3}), so \(\mathbf{Set} × \mathbf{Set}^{→}\)
+has exactly six. ∎}
+\answer{8.8}{}{In \(\mathbf{Set}^{→}\), an element of \(h\;{:}\;A → B\) is a commuting
+square from the identity of \(\{0\}\), that is, a pair \((a, h(a))\); so
+\(h\) is empty if and only if \(A = ∅\). The object \(∅ → \{0\}\) is
+empty and not initial (the initial object is \(∅ → ∅\)).
+
+In \(\mathbf{Bn}(I)\), elements are sections. Choose \(i_{0} ≠ i_{1}\)
+in \(I\) and let \(A = \{⋆\}\) lie over \(i_{0}\). Its stalk over
+\(i_{1}\) is empty, so it has no section, but \(A ≠ ∅\), so it is not
+initial.
+
+When \(I = \{i\}\), \(\mathbf{Bn}(I)\) is isomorphic to \(\mathbf{Set}\)
+(a bundle is just its total set), where non-zero means non-empty.}
+\answer{8.9}{In a product of two toposes, an object can be empty in one coordinate
+and not in the other, and an element must exist in both coordinates at
+once.}{Let \(d = (1, 0)\): the terminal object of \(ℰ_{1}\) and the initial
+object of \(ℰ_{2}\). It is non-zero, since \(d ≅ (0, 0)\) would give
+\(1 ≅ 0\) in \(ℰ_{1}\). An element of \(d\) is a pair of arrows
+\(1 → 1\) in \(ℰ_{1}\) and \(1 → 0\) in \(ℰ_{2}\). Every arrow into 0 is
+an isomorphism (\xref{it-VII-1.7}{Theorem 1.7} (b)), so an arrow
+\(1 → 0\) would make \(ℰ_{2}\) degenerate. So \(d\) has no elements.
+
+In a well-pointed topos every non-zero object has an element
+(\xref{it-VII-8.5}{Theorem 8.5}). So \(ℰ_{1} × ℰ_{2}\) is not
+well-pointed. ∎}
+\answer{8.10}{}{\(f ∘{}\) {[}true, false{]}
+\(= [f ∘ \operatorname{true}, f ∘ \operatorname{false}] =\) {[}true,
+false{]} \(= 1_{Ω} ∘{}\) {[}true, false{]}, but \(f ≠ 1_{Ω}\). So
+{[}true, false{]} is not epic. ∎}
+\answer{8.11}{}{The elements of \(Ω\) are true and false, and
+\(f ∘ {\operatorname{true}} = \operatorname{true}\),
+\(f ∘ {\operatorname{false}} = \operatorname{false}\); so \(f\) is a
+bijection on elements, hence surjective and injective. But
+\(f ∘ f = f\): indeed \(f\) sends \(\{0, 1\}\) and \(\{0\}\) to
+\(\{0, 1\}\), which \(f\) fixes, and fixes \(∅\). So
+\(f ∘ f = 1_{Ω} ∘ f\) with \(f ≠ 1_{Ω}\), and \(f\) is not epic; and
+\(f ∘ f = f ∘ 1_{Ω}\) with \(f ≠ 1_{Ω}\), and \(f\) is not monic. ∎
+
+\xref{it-VII-8.14}{Theorem 8.14} does not apply, because \(M_{2}\) is
+not well-pointed.}
+\answer{8.12}{}{If \(a ≅ 0\), then \(a\) is initial, so there is only one arrow
+\(a → Ω\), and \({\operatorname{true}_{a}} = \operatorname{false}_{a}\).
+Conversely, if
+\({\operatorname{true}} ∘ {!}_{a} = {\operatorname{false}} ∘ {!}_{a}\),
+then \({!}_{a}\) factors through the pullback of true along false, which
+is 0; so there is an arrow \(a → 0\), and \(a ≅ 0\) by strictness. ∎}
+\answer{8.13}{}{Let \(a\) be the object \(∅ → \{0\}\) and \(b\) the object
+\(∅ → \{0, 1\}\), and let \(f\;{:}\;a → b\) be the empty function on
+domains and the inclusion \(\{0\} → \{0, 1\}\) on codomains. By
+\xref{ex-VII-8.8}{exercise 8.8}, \(b\) has no elements, so \(f\) is
+surjective on elements. The two arrows \(b → b\) given by (empty
+function, identity) and (empty function, constant 0) are different, but
+they agree after \(f\), since both send 0 to 0. So \(f\) is not epic. ∎}
+\answer{8.14}{}{\(\mathbf{Bn}(I)\) is classical: \(1 + 1\) is the bundle \(I + I → I\)
+(two copies of \(I\)), and {[}true, false{]} sends the first copy of
+\(i\) to \((1, i)\) and the second to \((0, i)\) in \(2 × I\); this is a
+bijection over \(I\), hence an isomorphism of bundles, as in
+\xref{ex-VII-8.5}{exercise 8.5}. By \xref{ex-VII-8.8}{exercise 8.8} it
+has a non-zero empty object. It is non-degenerate, as \(I ≠ ∅\). By
+\xref{it-VII-8.12}{Theorem 8.12}, it is not well-pointed.
+
+Directly: let \(A = \{⋆\}\) over \(i_{0}\) as in
+\xref{ex-VII-8.8}{exercise 8.8}. Then \(\operatorname{true}_{A}\) and
+\(\operatorname{false}_{A}\) are two arrows \(A → Ω\), sending \(⋆\) to
+\((1, i_{0})\) and to \((0, i_{0})\); they are different, and \(A\) has
+no elements to distinguish them. ∎}
+\answer{8.15}{To find a preimage of \(y\), form the ``fibre of \(f\) over \(y\)'',
+which is the pullback; the problem then becomes showing that this fibre
+has an element, and the two tools for that are ``pullbacks preserve
+epics'' (so the fibre is not 0) and \xref{it-VII-8.5}{Theorem 8.5}
+(non-zero objects have elements).}{Let \(f\;{:}\;a → b\) be epic and \(y\;{:}\;1 → b\) an element. Pull
+\(f\) back along \(y\): we get an object \(c\) with \(p\;{:}\;c → 1\)
+and \(q\;{:}\;c → a\), and \(f ∘ q = y ∘ p\).
+
+By Fact 1 (\xref{it-VII-7.8}{Theorem 7.8}), \(p\) is epic. If \(c ≅ 0\),
+then \(p\;{:}\;0 → 1\) is monic (strictness) and epic, hence an
+isomorphism (\xref{it-VII-7.3}{Corollary 7.3}), so \(1 ≅ 0\) and the
+topos is degenerate, which a well-pointed topos is not. So \(c\) is
+non-zero, and by \xref{it-VII-8.5}{Theorem 8.5} it has an element
+\(z\;{:}\;1 → c\).
+
+Let \(x = q ∘ z\). Then \(f ∘ x = f ∘ q ∘ z = y ∘ p ∘ z = y\), since
+\(p ∘ z\;{:}\;1 → 1\) is the identity. So \(f\) is surjective. ∎}

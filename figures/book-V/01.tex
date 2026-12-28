@@ -1,0 +1,59 @@
+% Section V.1
+\newcommand{\figVoneWorld}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (A) at (0,0) {$A$}; \node (B) at (3,1.7) {$B$}; \node (C) at (6,0) {$C$};
+\draw[go] (A) -- node[above left=-1pt,text=black] {$f$} (B); \draw[go] (B) -- node[above right=-1pt,text=black] {$g$} (C);
+\draw[go,dashed] (A) -- node[below,text=black] {$g\circ f$} (C);
+\draw[act] (A) to[out=215,in=145,looseness=7] node[left,text=black] {$1_A$} (A);
+\draw[act] (B) to[out=55,in=125,looseness=7] node[above,text=black] {$1_B$} (B);
+\draw[act] (C) to[out=-35,in=35,looseness=7] node[right,text=black] {$1_C$} (C);
+\end{tikzpicture}}{\lab{Objects, maps, composites.} Two maps in a row have a composite (dashed), and every object has an identity, the map that does nothing. We never see what is inside $A$, $B$ or $C$.}}
+
+\newcommand{\figVoneSmall}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,tit/.style={font=\small,anchor=base}]
+% monoid
+\node (s) at (0,0) {$\star$};
+\draw[go] (s) to[out=60,in=120,looseness=9] node[above,text=black] {$1$} (s);
+\draw[go] (s) to[out=180,in=240,looseness=9] node[below left=-3pt,text=black] {$2$} (s);
+\draw[go] (s) to[out=300,in=0,looseness=9] node[below right=-3pt,text=black] {$3$} (s);
+\node[tit] at (0,-1.75) {monoid $(\mathbb N,+)$};
+% ordered set: divisors of 6
+\begin{scope}[shift={(3.7,0)}]
+\node (o) at (0,-1) {$1$}; \node (a) at (-.85,0) {$2$}; \node (b) at (.85,0) {$3$}; \node (t) at (0,1) {$6$};
+\draw[go] (o) -- (a); \draw[go] (o) -- (b); \draw[go] (a) -- (t); \draw[go] (b) -- (t); \draw[go,dashed] (o) -- (t);
+\node[tit] at (0,-1.75) {ordered set};
+\end{scope}
+% discrete
+\begin{scope}[shift={(6.9,0)}]
+\node[pt] at (-.55,.45) {}; \node[pt] at (.5,.6) {}; \node[pt] at (-.2,-.5) {}; \node[pt] at (.65,-.3) {};
+\node[tit] at (0,-1.75) {discrete};
+\end{scope}
+% 1 and 2
+\begin{scope}[shift={(9.2,0)}]\node[pt] at (0,0) {}; \node[tit] at (0,-1.75) {$\mathbf 1$};\end{scope}
+\begin{scope}[shift={(11.1,0)}]\node (z) at (0,-.6) {$0$}; \node (e) at (0,.6) {$1$}; \draw[go] (z) -- (e); \node[tit] at (0,-1.75) {$\mathbf 2$};\end{scope}
+\end{tikzpicture}}{\lab{Five small categories,} drawn without their identities. For $(\mathbb N,+)$ only three of the infinitely many maps are shown; the composite of $1$ and $2$ is $1+2=3$. The ordered set is $\{1,2,3,6\}$ ordered by ``divides''; the dashed arrow is the composite of both ways up.}}
+
+\newcommand{\figVoneIso}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (A) at (0,0) {$A$}; \node (B) at (3.6,0) {$B$};
+\draw[go] ([yshift=3pt]A.east) to[bend left=14] node[above,text=black] {$f$} ([yshift=3pt]B.west);
+\draw[go] ([yshift=-3pt]B.west) to[bend left=14] node[below,text=black] {$g$} ([yshift=-3pt]A.east);
+\draw[act] (A) to[out=215,in=145,looseness=7] node[left,text=black] {$g\circ f=1_A$} (A);
+\draw[act] (B) to[out=-35,in=35,looseness=7] node[right,text=black] {$f\circ g=1_B$} (B);
+\end{tikzpicture}}{\lab{There and back.} Going to the other object and coming back is the same as staying.}}
+
+\newcommand{\figVoneOpposite}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.4em]
+A \arrow[r, "f"] \arrow[rr, dashed, bend right=38, "g\,\circ f"'] \& B \arrow[r, "g"] \& C
+\end{tikzcd}\hspace{4.5em}\begin{tikzcd}[ampersand replacement=\&,column sep=3.4em]
+A \& B \arrow[l, "f"'] \& C \arrow[l, "g"'] \arrow[ll, dashed, bend left=38, "g\,\circ f"]
+\end{tikzcd}}{\lab{A category and its opposite.} Left: three maps of $\mathcal A$. Right: the same three maps in $\mathcal A^{\mathrm{op}}$. There $g$ comes first and $f$ second, and their composite is still the map that $\mathcal A$ calls $g\circ f$.}}
+
+% the square: 1 top right, then anticlockwise; #1..#4 are the labels at top right, top left, bottom left, bottom right
+\newcommand{\VoneSq}[5]{\begin{scope}[shift={#1}]\draw[gr,line width=.7pt,fill=bg] (-.6,-.6) rectangle (.6,.6);
+\node[font=\small] at (.8,.8) {$#2$}; \node[font=\small] at (-.8,.8) {$#3$}; \node[font=\small] at (-.8,-.8) {$#4$}; \node[font=\small] at (.8,-.8) {$#5$};\end{scope}}
+\newcommand{\figVoneSquare}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\VoneSq{(0,0)}{1}{2}{3}{4}
+\VoneSq{(4.2,1.45)}{4}{1}{2}{3}\VoneSq{(8.4,1.45)}{1}{4}{3}{2}
+\VoneSq{(4.2,-1.45)}{2}{1}{4}{3}\VoneSq{(8.4,-1.45)}{3}{2}{1}{4}
+\draw[go] (1.2,.35) -- node[above,text=black] {$r$} (3,1.25); \draw[go] (1.2,-.35) -- node[below,text=black] {$s$} (3,-1.25);
+\draw[act] (5.4,1.45) -- node[above,text=black] {$s$} (7.2,1.45); \draw[act] (5.4,-1.45) -- node[above,text=black] {$r$} (7.2,-1.45);
+\node[anchor=west] at (9.6,1.45) {$s\circ r=sr$}; \node[anchor=west] at (9.6,-1.45) {$r\circ s=rs$};
+\draw[ac,densely dashed,line width=.8pt] (7.8,.85) -- (9,2.05); \draw[ac,densely dashed,line width=.8pt] (7.8,-.85) -- (9,-2.05);
+\end{tikzpicture}}{\lab{The order matters.} Here $r$ is the quarter turn anticlockwise and $s$ the reflection in the vertical axis. First $r$, then $s$ is the reflection in one diagonal (dashed); first $s$, then $r$ is the reflection in the other.}}

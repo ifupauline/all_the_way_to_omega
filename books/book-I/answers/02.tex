@@ -1,0 +1,78 @@
+\answerhead{sec-\bookid-2}{2}{Functions}
+
+\answer{2.1}{}{Only (b). (a) is undefined at 0; (c) is undefined for \(x < 0\); (d)
+gives two values for \(x > 0\) and none for \(x < 0\).}
+\answer{2.2}{}{\(f(ℝ) =\) {[}\({−}4\), \(∞\)); \(f^{-1}(\{0\}) = \{{−}2, 2\}\);
+\(f^{-1}(\{{−}5\}) = ∅\).}
+\answer{2.3}{}{\((g ∘ f)(x) = (2x + 1)^{2} = 4x^{2} + 4x + 1\);
+\((f ∘ g)(x) = 2x^{2} + 1\).}
+\answer{2.4}{}{\(\{1, 2\}\); \(\{3\}\); \(\{1, 2, 3\}\); \(∅\).}
+\answer{2.5}{}{Each of the 3 elements has 2 choices: \(2^{3} = 8\).}
+\answer{2.6}{}{\(x^{2} − 5x + 6 = (x − 2)(x − 3)\) vanishes exactly at 2 and 3, so the
+largest domain is \(ℝ ∖ \{2, 3\}\).}
+\answer{2.7}{}{No. \(1/2 = 2/4\), but the rule gives 1 for the first and 2 for the
+second. The output depends on the representation, not on the number.}
+\answer{2.8}{}{\emph{\(⊆\):} if \(y = f(a)\) with \(a ∈ A_{1} ∪ A_{2}\), then
+\(a ∈ A_{1}\) (so \(y ∈ f(A_{1})\)) or \(a ∈ A_{2}\) (so
+\(y ∈ f(A_{2})\)). \emph{\(⊇\):} if \(y ∈ f(A_{1})\), then \(y = f(a)\)
+with \(a ∈ A_{1} ⊆ A_{1} ∪ A_{2}\), so \(y ∈ f(A_{1} ∪ A_{2})\); the
+same for \(A_{2}\). ∎}
+\answer{2.9}{Equality can only fail at a value \(y\) that is reached from \(A_{1}\)
+and from \(A_{2}\), but by different points; so make two points share a
+value.}{If \(y = f(a)\) with \(a ∈ A_{1} ∩ A_{2}\), then \(y ∈ f(A_{1})\) and
+\(y ∈ f(A_{2})\). ∎
+
+Strict example: \(f(x) = x^{2}\) on \(ℝ\), \(A_{1} = \{{−}1\}\),
+\(A_{2} = \{1\}\). Then \(f(A_{1} ∩ A_{2}) = f(∅) = ∅\), but
+\(f(A_{1}) ∩ f(A_{2}) = \{1\}\).}
+\answer{2.10}{}{\(a ∈ f^{-1}(S ∩ T) ⇔ f(a) ∈ S ∩ T ⇔ f(a) ∈ S\) and
+\(f(a) ∈ T ⇔ a ∈ f^{-1}(S) ∩ f^{-1}(T)\). ∎
+
+The same chain with ``or'' proves the first identity. Preimages respect
+intersections perfectly, unlike images (\xref{ex-I-2.9}{exercise 2.9}).}
+\answer{2.11}{}{Both sides are functions from \(A\) to \(D\). For every \(a ∈ A\),
+\((h ∘ (g ∘ f))(a) = h((g ∘ f)(a)) = h(g(f(a)))\), and
+\(((h ∘ g) ∘ f)(a) = (h ∘ g)(f(a)) = h(g(f(a)))\). They have the same
+value everywhere, so they are equal by \xref{it-I-2.1}{Definition 2.1}.
+∎}
+\answer{2.12}{The first inclusion is strict when a point outside \(X\) shares a value
+with a point of \(X\); the second when \(S\) contains values that \(f\)
+never takes.}{If \(a ∈ X\), then \(f(a) ∈ f(X)\), so \(a ∈ f^{-1}(f(X))\). If
+\(y ∈ f(f^{-1}(S))\), then \(y = f(a)\) for some \(a ∈ f^{-1}(S)\), that
+is, with \(f(a) ∈ S\); so \(y ∈ S\). ∎
+
+Strict examples with \(f(x) = x^{2}\) on \(ℝ\): for \(X = \{1\}\),
+\(f^{-1}(f(X)) = f^{-1}(\{1\}) = \{{−}1, 1\} ≠ X\); for
+\(S = \{{−}1, 1\}\), \(f^{-1}(S) = \{{−}1, 1\}\) and
+\(f(f^{-1}(S)) = \{1\} ≠ S\).}
+\answer{2.13}{}{\(f\)({[}\({−}1\), 2{]}) \(=\) {[}0, 4{]}: for \(x\) in {[}\({−}1\),
+2{]} we have \(0 ≤ x^{2} ≤ 4\), and each \(y\) in {[}0, 4{]} is reached
+at \(x = \sqrt{y} ∈\) {[}0, 2{]}.
+
+\(f^{-1}\)({[}1, 4{]}) \(= \{x\;{:}\;1 ≤ x^{2} ≤ 4\} =\) {[}\({−}2\),
+\({−}1\){]} \(∪\) {[}1, 2{]}.
+
+\(f^{-1}\)({[}\({−}4\), \({−}1\){]}) \(= ∅\), since \(x^{2}\) is never
+negative.}
+\answer{2.14}{A rule is well defined exactly when its output depends only on the
+number \(p/q\); rewriting it in terms of \(p/q\) proves this, and two
+names of one number with different outputs disprove it.}{(a) Well defined. If \(p/q = r/s\), then
+\((p + q)/q = p/q + 1 = r/s + 1 = (r + s)/s\). The rule is \(x ↦ x + 1\)
+in disguise.
+
+(b) Not well defined: \(1/2 = 2/4\), but \(1^{2}/2 = 1/2\) while
+\(2^{2}/4 = 1\).}
+\answer{2.15}{The strict example of \xref{ex-I-2.9}{exercise 2.9} used two points with
+the same value. That suggests the property, and also which subsets to
+test: the smallest ones, single points.}{\emph{If:} by \xref{ex-I-2.9}{exercise 2.9}, only
+\(f(A_{1}) ∩ f(A_{2}) ⊆ f(A_{1} ∩ A_{2})\) is left. Let \(y\) be in
+\(f(A_{1}) ∩ f(A_{2})\), so \(y = f(a_{1}) = f(a_{2})\) with
+\(a_{1} ∈ A_{1}\) and \(a_{2} ∈ A_{2}\). By the property,
+\(a_{1} = a_{2}\), so \(a_{1} ∈ A_{1} ∩ A_{2}\) and
+\(y ∈ f(A_{1} ∩ A_{2})\).
+
+\emph{Only if:} suppose \(f(a) = f(a^{\prime})\). Put \(A_{1} = \{a\}\)
+and \(A_{2} = \{a^{\prime}\}\). Then \(f(A_{1}) ∩ f(A_{2}) = \{f(a)\}\)
+is not empty, so by hypothesis \(f(A_{1} ∩ A_{2})\) is not empty, so
+\(A_{1} ∩ A_{2} = \{a\} ∩ \{a^{\prime}\}\) is not empty, which forces
+\(a = a^{\prime}\). ∎}

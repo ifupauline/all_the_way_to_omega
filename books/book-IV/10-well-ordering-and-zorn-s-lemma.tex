@@ -1,0 +1,479 @@
+\gdef\seclabel{When needed}\sectionpage{10}{Well-ordering and Zorn's lemma}{after Munkres, §10--§11\par\lab{You need} \xref{sec-IV-1}{Section 1} (preorders and partial orders) and
+\xref{sec-IV-9}{section 9} (compactness, for
+\xref{ex-IV-10.14}{exercise 10.14}); \xref{sec-I-13}{Book I, section 13}
+(\(ℕ\) is well-ordered); \xref{sec-II-17}{Book II, sections 17} and
+\xref{sec-II-18}{18} (ideals, quotient rings);
+\xref{sec-III-4}{Book III, sections 4} and \xref{sec-III-5}{5}
+(independence, bases)\par\lab{When needed:} for Zorn's lemma, before \xref{sec-VI-8}{Book VI, section 8}, and
+\xref{sec-VIII-22}{Book VIII, section 22}.}
+
+\head{The question}
+
+Does every vector space have a basis, even one that no finite list of
+vectors spans? Is every proper ideal contained in a maximal one? In both
+cases we want an object that cannot be made larger, and there is no
+obvious way to construct it.
+
+\head{The idea}
+
+Zorn's lemma is a tool for proving that maximal objects exist when there
+is no way to build them by a finite, or even a countable, process.
+
+Picture a climb. Start with a ``partial'' object, for instance an
+independent set of vectors, and enlarge it again and again. After
+infinitely many steps, take the union of everything so far, and go on
+from there. Zorn's lemma says: if there is always something above the
+steps already made, however many they are, then there is a top, an
+object with nothing above it.
+
+\figIVtenClimb
+
+\Needspace{17\baselineskip}
+
+\head{Orders, chains and maximal elements}
+
+\nexttarget{it-\bookid-10.1}\statement{Definition 10.1}{Partial orders and chains}{}{A \emph{partial order} on a set \(P\) is a relation \(≤\) that is
+reflexive, antisymmetric and transitive (as in
+\xref{it-IV-1.8}{Definition 1.8}, and
+\xref{ex-I-9.9}{Book I, exercise 9.9}); then \((P, ≤ )\) is a
+\emph{partially ordered set}. We write \(x < y\) when \(x ≤ y\) and
+\(x ≠ y\). Two elements \(x\), \(y\) are \emph{comparable} if \(x ≤ y\)
+or \(y ≤ x\).
+
+A \emph{chain} is a subset \(C ⊆ P\) any two of whose elements are
+comparable, and \(≤\) is a \emph{total order} if \(P\) itself is a
+chain. An \emph{upper bound} of a subset \(A ⊆ P\) is an element
+\(u ∈ P\) with \(a ≤ u\) for every \(a ∈ A\).
+
+An element \(m ∈ P\) is \emph{maximal} if there is no \(p ∈ P\) with
+\(m < p\), and \emph{greatest} if \(p ≤ m\) for every \(p ∈ P\). A chain
+is \emph{maximal} if no other chain properly contains it.}
+
+\figIVtenHasse
+
+Munkres works with strict orders \((<)\) instead; the two versions carry
+the same information (Munkres, §11, ex. 2).
+
+The main example is a family of subsets of a set, ordered by \(⊆\): a
+chain is then a family of sets that are nested, any two of them one
+inside the other, and the union of a chain is an upper bound of it
+whenever it belongs to the family.
+
+\head{Well-orderings}
+
+\nexttarget{it-\bookid-10.2}\statement{Definition 10.2}{Well-ordering}{Munkres, §10}{A total order on a set \(W\) is a \emph{well-ordering} if every
+non-empty subset of \(W\) has a least element. For example, \(ℕ\) is
+well-ordered (\xref{sec-I-13}{Book I, section 13}), so is every subset
+of a well-ordered set, and so is \(ℕ × ℕ\) in the \emph{dictionary
+order}, where \((m, n) < (m^{\prime}, n^{\prime})\) when
+\(m < m^{\prime}\), or \(m = m^{\prime}\) and \(n < n^{\prime}\). The
+usual orders of \(ℤ\) and of \([0, 1]\) are not well-orderings.}
+
+\figIVtenDictionary
+
+\head{Four statements that say the same}
+
+\nexttarget{it-\bookid-10.3}\statement{Definition 10.3}{Choice function}{}{Let $A_i$ \((i ∈ I)\) be a family of non-empty sets. A \emph{choice
+function} for the family is a function \(c\;{:}\;I → ⋃A_{i}\) with
+\(c(i) ∈ A_{i}\) for every \(i ∈ I\).}
+
+Four statements about sets:
+
+\nopagebreak
+
+(i) \emph{Axiom of choice.} Every family of non-empty sets has a choice
+function.
+
+(ii) \emph{Well-ordering theorem (Zermelo, 1904).} Every set has a
+well-ordering.
+
+(iii) \emph{Hausdorff maximal principle.} Every partially ordered set
+has a maximal chain.
+
+(iv) \emph{Zorn's lemma.} If every chain in a partially ordered set
+\(P\) has an upper bound in \(P\), then \(P\) has a maximal element.
+
+\nexttarget{it-\bookid-10.4}\statement{Theorem 10.4}{}{Munkres, §10 and §11}{The statements (i)--(iv) are equivalent.}
+
+\figIVtenCircle
+
+We prove (iii) \(⇒\) (iv) in the walkthrough below, and (ii) \(⇒\) (i),
+(iv) \(⇒\) (iii) and (iv) \(⇒\) (ii) in
+\xref{ex-IV-10.5}{exercises 10.5}, \xref{ex-IV-10.7}{10.7} and
+\xref{ex-IV-10.15}{10.15}.
+
+The remaining steps, (i) \(⇒\) (ii) and (ii) \(⇒\) (iii), are the deep
+ones: they build an object one element at a time along a well-ordered
+set long enough to exhaust any given set, which needs definitions by
+recursion over well-ordered sets. We do not prove them; Munkres sketches
+(ii) \(⇒\) (iii) in §11 and outlines (i) \(⇒\) (ii) in the supplementary
+exercises at the end of his chapter 1. With these two steps, the
+implications close up into a circle: (i) \(⇒\) (ii) \(⇒\) (iii) \(⇔\)
+(iv) \(⇒\) (ii) \(⇒\) (i).
+
+Like almost all of mathematics, we accept the axiom of choice as an
+axiom of set theory, so all four statements are available. If the other
+usual axioms of set theory are consistent, it can be neither proved nor
+refuted from them (Gödel, 1938; Cohen, 1963); we do not prove this.
+
+\head{Proof, step by step: Zorn's lemma from the maximal principle (Theorem 10.4)}
+
+Assume the Hausdorff maximal principle, and let \(P\) be a partially
+ordered set in which every chain has an upper bound.
+
+\begin{steps}
+\step{A maximal chain.}{This is the maximal principle.}{Choose a maximal chain \(C\) in \(P\).}
+\step{Something above it.}{The hypothesis of Zorn's lemma, applied to the chain \(C\).}{Choose an upper bound \(m ∈ P\) of \(C\).}
+\step{Try to go higher.}{Transitivity; the elements of \(C\) are already comparable with each
+other.}{Let \(p ∈ P\) with \(m ≤ p\). Then \(c ≤ m ≤ p\) for every \(c ∈ C\), so
+\(p\) is comparable with every element of \(C\), and \(C ∪ \{p\}\) is a
+chain.
+
+\figIVtenZorn}
+\step{It was already there.}{\(C ∪ \{p\}\) is a chain containing \(C\).}{By maximality of \(C\), \(C ∪ \{p\} = C\), so \(p ∈ C\), and therefore
+\(p ≤ m\).}
+\step{Conclusion.}{This is the definition of a maximal element.}{From \(m ≤ p\) and \(p ≤ m\), antisymmetry gives \(p = m\). So nothing
+lies strictly above \(m\): \(m\) is maximal. ∎}
+\end{steps}
+
+The proof is short because the maximal principle already did the hard
+work, choosing a chain that cannot be extended. The upper bound \(m\)
+then sits on top of a chain to which nothing can be added, so nothing
+can be above it.
+
+\head{Why an axiom is needed}
+
+Why is an axiom needed at all? Suppose we want a maximal chain in \(P\).
+If the elements of \(P\) can be listed as \(p_{1}\), \(p_{2}\),
+\(p_{3}\), \(\ldots\), there is an honest construction: go through the
+list and keep \(p_{n}\) whenever it is comparable with every element
+kept so far. The kept elements form a chain, and it is maximal, because
+each discarded element was incomparable with something kept.
+
+When \(P\) is uncountable there is no such list. The well-ordering
+theorem supplies a ``list'' indexed by a well-ordered set, and the same
+procedure, run along it, gives (ii) \(⇒\) (iii). The axiom of choice is
+what makes such lists possible.
+
+\head{In practice: how to use Zorn's lemma}
+
+Its use usually follows the same three steps.
+
+\begin{itemize}
+\tightlist
+\item
+  First, let \(P\) be the set of ``partial'' objects (independent sets
+  of vectors, proper ideals, filters), ordered by \(⊆\), and check that
+  there is at least one.
+\item
+  Second, show that the union of a non-empty chain of partial objects is
+  again a partial object; it is then an upper bound of the chain.
+\item
+  Third, show that a maximal partial object is complete, because an
+  incomplete one could be enlarged.
+\end{itemize}
+
+Note that the empty set is a chain, and it has an upper bound exactly
+when \(P\) is non-empty. So in practice one applies Zorn's lemma by
+checking that \(P ≠ ∅\) and that every \emph{non-empty} chain has an
+upper bound in \(P\).
+
+\xref{it-IV-10.7}{Theorems 10.7}, \xref{it-IV-10.8}{10.8} and
+\xref{it-IV-10.9}{10.9} are three runs of this pattern. The first is
+about filters, which we now define.
+
+\head{Filters and ultrafilters}
+
+\nexttarget{it-\bookid-10.5}\statement{Definition 10.5}{Filters and ultrafilters}{}{Let \(X\) be a set. A \emph{filter} on \(X\) is a set \(F\) of subsets
+of \(X\) such that
+
+(a) \(X ∈ F\) and \(∅ ∉ F\);
+
+(b) if \(A\), \(B ∈ F\), then \(A ∩ B ∈ F\);
+
+(c) if \(A ∈ F\) and \(A ⊆ B ⊆ X\), then \(B ∈ F\).
+
+An \emph{ultrafilter} on \(X\) is a filter that is not properly
+contained in any other filter on \(X\). For \(x ∈ X\), the
+\emph{principal ultrafilter} at \(x\) is \(\{A ⊆ X\;{:}\;x ∈ A\}\).}
+
+\figIVtenCube
+
+Think of the members of a filter as the ``large'' subsets of \(X\). In a
+space \(X\), the subsets that contain an open set containing a point
+\(x\) form a filter, the \emph{neighbourhood filter} of \(x\)
+(\xref{ex-IV-10.9}{exercise 10.9}). Its relatives made of open sets, the
+completely prime filters, are the points of \xref{sec-IV-12}{section 12}
+(\xref{it-IV-12.5}{Definition 12.5}).
+
+\nexttarget{it-\bookid-10.6}\statement{Proposition 10.6}{}{}{A filter \(U\) on \(X\) is an ultrafilter if and only if, for every
+\(A ⊆ X\), \(A ∈ U\) or \(X ∖ A ∈ U\). In particular, principal
+ultrafilters are ultrafilters.}
+
+\emph{Proof.} Suppose the condition holds and \(U ⊊ G\) for a filter
+\(G\). Take \(A ∈ G ∖ U\). Then \(X ∖ A ∈ U ⊆ G\), so
+\(∅ = A ∩ (X ∖ A) ∈ G\), which is impossible. So \(U\) is an
+ultrafilter.
+
+Conversely, let \(U\) be an ultrafilter and \(A ⊆ X\) with
+\(X ∖ A ∉ U\). Then no \(C ∈ U\) lies inside \(X ∖ A\) (by (c)), that
+is, \(A ∩ C ≠ ∅\) for every \(C ∈ U\). Let \(G\) be the set of \(B ⊆ X\)
+that contain \(A ∩ C\) for some \(C ∈ U\).
+
+\(G\) is a filter: \(X ∈ G\), \(∅ ∉ G\) because every \(A ∩ C\) is
+non-empty, \(B ⊇ A ∩ C\) and \(B^{\prime} ⊇ A ∩ C^{\prime}\) give
+\(B ∩ B^{\prime} ⊇ A ∩ (C ∩ C^{\prime})\), and \(G\) is closed under
+supersets. Also \(U ⊆ G\) (since \(C ⊇ A ∩ C\)) and \(A ∈ G\). By
+maximality \(G = U\), so \(A ∈ U\). ∎
+
+\nexttarget{it-\bookid-10.7}\statement{Theorem 10.7}{Ultrafilter lemma}{}{Every filter on a set \(X\) is contained in an ultrafilter on \(X\).}
+
+\head{Proof of the ultrafilter lemma (Theorem 10.7)}
+
+\begin{steps}
+\step{The partial objects.}{}{Let \(F\) be a filter, and let \(P\) be the set of filters on \(X\) that
+contain \(F\), ordered by \(⊆\). \(P\) contains \(F\).}
+\step{Unions of chains.}{}{Let \(𝒞\) be a non-empty chain in \(P\) and \(G\) its union. Then
+\(X ∈ G\) and \(∅ ∉ G\), and \(G\) is closed under supersets. If \(A\),
+\(B ∈ G\), say \(A ∈ F_{1}\) and \(B ∈ F_{2}\) with \(F_{1}\),
+\(F_{2} ∈ 𝒞\), then one of \(F_{1}\), \(F_{2}\) contains the other, say
+\(F_{1} ⊆ F_{2}\), and \(A ∩ B ∈ F_{2} ⊆ G\). So \(G ∈ P\), and it is an
+upper bound of \(𝒞\).}
+\step{A maximal one is an ultrafilter.}{}{By Zorn's lemma, \(P\) has a maximal element \(U\). If
+\(U ⊆ U^{\prime}\) for a filter \(U^{\prime}\), then \(U^{\prime}\)
+contains \(F\), so \(U^{\prime} ∈ P\) and \(U^{\prime} = U\). So \(U\)
+is an ultrafilter. ∎}
+\end{steps}
+
+\Needspace{16\baselineskip}
+
+\head{Every vector space has a basis}
+
+\nexttarget{it-\bookid-10.8}\statement{Theorem 10.8}{Every vector space has a basis}{}{Let \(V\) be a vector space over \(𝐅\). Call a subset \(S ⊆ V\)
+\emph{linearly independent} if every list of distinct vectors of \(S\)
+is linearly independent (\xref{it-III-4.6}{Book III, Definition 4.6}),
+say that \(S\) \emph{spans} \(V\) if every vector of \(V\) is a linear
+combination of some list of vectors of \(S\), and call \(S\) a
+\emph{basis} if it does both. Then \(V\) has a basis. (For finite \(S\),
+this is a basis in the sense of \xref{sec-III-5}{Book III, section 5},
+listed in any order.) (cf. Munkres, §11, ex. 8)}
+
+\head{Proof: every vector space has a basis (Theorem 10.8)}
+
+\begin{steps}
+\step{The partial objects.}{}{Let \(P\) be the set of linearly independent subsets of \(V\), ordered
+by \(⊆\). \(P\) contains \(∅\).}
+\step{Unions of chains.}{A relation between vectors involves only finitely many of them, so it
+already lives in one member of the chain.}{Let \(𝒞\) be a non-empty chain in \(P\) and \(S^{*}\) its union. Take
+distinct vectors \(v_{1}\), \(\ldots\), \(v_{n}\) of \(S^{*}\), with
+\(v_{j} ∈ S_{j} ∈ 𝒞\). Finitely many members of a chain have a largest
+one, \(S\) say, which contains all the \(v_{j}\); \(S\) is independent,
+so the list \(v_{1}\), \(\ldots\), \(v_{n}\) is independent. Hence
+\(S^{*} ∈ P\) is an upper bound of \(𝒞\).}
+\step{A maximal one spans.}{}{By Zorn's lemma, \(P\) has a maximal element \(B\). Suppose some
+\(v ∈ V\) is not a linear combination of vectors of \(B\). Then
+\(B ∪ \{v\}\) is independent: in a relation a
+\(v + a_{1}v_{1} + \cdots + a_{k}v_{k} = 0\) with distinct
+\(v_{j} ∈ B\), \(a ≠ 0\) would give
+\(v = {−}a^{-1}(a_{1}v_{1} + \cdots + a_{k}v_{k})\), so \(a = 0\), and
+then all \(a_{j} = 0\) because \(B\) is independent. This contradicts
+the maximality of \(B\). So \(B\) spans \(V\). ∎}
+\end{steps}
+
+For example, \(ℝ\) is a vector space over \(ℚ\), so it has a basis over
+\(ℚ\) (a \emph{Hamel basis}). It must be uncountable, since a countable
+set has only countably many rational linear combinations, and no one has
+ever exhibited one.
+
+\head{Every proper ideal lies in a maximal one}
+
+\nexttarget{it-\bookid-10.9}\statement{Theorem 10.9}{Maximal ideals}{}{Let \(A\) be a commutative ring with unity and \(J\) a proper ideal of
+\(A\). Then \(J\) is contained in a maximal ideal of \(A\)
+(\xref{it-II-18.4}{Book II, Definition 18.4}).}
+
+\head{Proof: maximal ideals exist (Theorem 10.9)}
+
+\begin{steps}
+\step{Proper means ``without 1''.}{}{An ideal \(K\) of \(A\) is proper exactly when \(1 ∉ K\): if \(1 ∈ K\),
+then \(x = x · 1 ∈ K\) for every \(x\).}
+\step{The partial objects.}{}{Let \(P\) be the set of proper ideals that contain \(J\), ordered by
+\(⊆\); \(J ∈ P\).}
+\step{Unions of chains.}{}{Let \(𝒞\) be a non-empty chain in \(P\) and \(K^{*}\) its union.
+\(K^{*}\) is non-empty. If \(a\), \(b ∈ K^{*}\), say \(a ∈ K_{1}\) and
+\(b ∈ K_{2}\) with \(K_{1} ⊆ K_{2}\) (the chain makes them comparable),
+then \(a − b ∈ K_{2} ⊆ K^{*}\); and \(xa ∈ K_{1} ⊆ K^{*}\) for every
+\(x ∈ A\). So \(K^{*}\) is an ideal
+(\xref{it-II-17.2}{Book II, Definition 17.2}).}
+\step{The union is still proper.}{}{It contains \(J\), and \(1 ∉ K^{*}\) because 1 lies in no member of
+\(𝒞\). So \(K^{*} ∈ P\) is an upper bound of \(𝒞\).}
+\step{A maximal one is a maximal ideal.}{}{By Zorn's lemma, \(P\) has a maximal element \(M\). \(M\) is a proper
+ideal, and if \(K\) is an ideal with \(M ⊊ K ⊊ A\), then \(K ∈ P\),
+contradicting the maximality of \(M\) in \(P\). So \(M\) is a maximal
+ideal. ∎}
+\end{steps}
+
+In particular, every commutative ring with unity in which \(1 ≠ 0\) has
+a maximal ideal (take \(J = \{0\}\)), and so it has a field as a
+quotient (\xref{it-II-18.5}{Book II, Theorem 18.5}).
+
+\head{Example: an ultrafilter on \(ℕ\) with no finite set}
+
+Let \(F_{0}\) be the set of subsets of \(ℕ\) whose complement is finite
+(the \emph{cofinite filter}). It is a filter: \(ℕ ∈ F_{0}\);
+\(∅ ∉ F_{0}\), since \(ℕ\) is infinite; if \(ℕ ∖ A\) and \(ℕ ∖ B\) are
+finite, so is \(ℕ ∖ (A ∩ B) = (ℕ ∖ A) ∪ (ℕ ∖ B)\); and a superset of
+\(A\) has a smaller complement. It is not an ultrafilter, by
+\xref{it-IV-10.6}{Proposition 10.6}: neither the even numbers nor the
+odd numbers have finite complement.
+
+By \xref{it-IV-10.7}{Theorem 10.7}, \(F_{0}\) is contained in an
+ultrafilter \(U\). \(U\) contains no finite set \(A\): otherwise
+\(ℕ ∖ A ∈ F_{0} ⊆ U\), and \(∅ = A ∩ (ℕ ∖ A) ∈ U\). In particular \(U\)
+is not a principal ultrafilter, since the principal ultrafilter at \(n\)
+contains \(\{n\}\).
+
+By \xref{it-IV-10.6}{Proposition 10.6}, \(U\) decides for every set of
+natural numbers whether it is ``large'': it contains exactly one of the
+evens and the odds, exactly one of the primes and the non-primes, and so
+on, in a way compatible with intersections. Which one it picks is
+decided by Zorn's lemma, not by any rule we can state.
+
+\head{The price: existence without construction}
+
+The price is that Zorn's lemma proves existence without construction. It
+gives a basis of \(ℝ\) as a vector space over \(ℚ\), and an ultrafilter
+on \(ℕ\) that contains no finite set, but nobody can write either one
+down.
+
+\begin{mistakes}
+\mistake{Checking only increasing sequences.}{Zorn's lemma needs an upper bound for \emph{every} chain, and chains can
+be uncountable with no largest element. The argument with unions handles
+all chains at once.}
+\mistake{Forgetting that the upper bound must lie in \(P\).}{Show that the union of the chain is again in \(P\). In the family of
+finite subsets of \(ℕ\), the chain
+\(\{0\} ⊆ \{0, 1\} ⊆ \{0, 1, 2\} ⊆ \cdots\) has union \(ℕ\), which is
+not finite, and indeed this family has no maximal element. For ideals,
+the union must be shown to be proper, which is why we used \(1 ∉ K\).}
+\mistake{Confusing maximal with greatest.}{Nothing lies strictly above a maximal element, but other elements may be
+incomparable with it, and there can be many maximal elements
+(\xref{ex-IV-10.3}{exercise 10.3}).}
+\mistake{Expecting Zorn's lemma to produce an explicit object.}{It proves existence only. It gives no formula for a basis of \(ℝ\) over
+\(ℚ\), or for a non-principal ultrafilter on \(ℕ\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{it-IV-10.8}{Theorem 10.8} completes Book III, which built bases
+only for finite-dimensional spaces, and \xref{it-IV-10.9}{Theorem 10.9}
+completes \xref{sec-II-18}{Book II, section 18}, which assumed maximal
+ideals were available. Filters return in \xref{sec-IV-12}{section 12}:
+the points of a frame correspond to completely prime filters of open
+sets (\xref{it-IV-12.5}{Definition 12.5}).
+
+\xref{ex-IV-10.6}{Exercise 10.6} shows that the axiom of choice says
+that every surjection has a right inverse, the form in which it appears
+in \xref{sec-V-7}{Book V, section 7}. An argument of the same kind
+reappears in Book VI, where every consistent set of formulas is extended
+to a maximal consistent one.
+
+And in Book VII the axiom of choice turns out to carry classical logic
+with it: a topos in which it holds also satisfies the law of excluded
+middle (Diaconescu's theorem), so in the intuitionistic world of
+\xref{sec-IV-11}{section 11} it cannot hold in general.
+
+\takeaway{Zorn's lemma: if every chain has an upper bound, there is a maximal
+element. To use it, order the partial objects by inclusion, check that
+there is at least one, show that the union of a non-empty chain is again
+one, and show that a maximal one is complete.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-10.6}{10.6},
+\xref{ex-\bookid-10.8}{10.8}, \xref{ex-\bookid-10.10}{10.10},
+\xref{ex-\bookid-10.11}{10.11}, \xref{ex-\bookid-10.13}{10.13}.
+
+\exercise{10.1}{}{}{Which of these sets are well-ordered: (a) \(ℤ\), (b)
+\(\{1/n\;{:}\;n ∈ ℤ_{+}\}\), (c) \(\{{−}1/n\;{:}\;n ∈ ℤ_{+}\}\), (d)
+\([0, 1]\), all in the usual order of \(ℝ\); (e) \(\{0, 1\} × ℕ\) in the
+dictionary order?}
+\exercise{10.2}{}{cf. Munkres, §10, ex. 2}{Show that in a well-ordered set \(W\), every element \(a\) that is not
+the largest has an \emph{immediate successor}: an element \(b > a\) with
+no element strictly between \(a\) and \(b\). Does every element of
+\(ℕ × ℕ\) (dictionary order) other than the least have an
+\emph{immediate predecessor}, defined in the same way?}
+\exercise{10.3}{}{}{Let \(P\) be the set of non-empty proper subsets of \(\{1, 2, 3\}\),
+ordered by \(⊆\). Find its maximal elements, show that it has no
+greatest element, and list its maximal chains.}
+\exercise{10.4}{}{}{Give a partially ordered set with exactly two maximal elements and no
+greatest element, and one with no maximal element.}
+\exercise{10.5}{}{cf. Munkres, §10, ex. 5}{Prove that the well-ordering theorem implies the axiom of choice.}
+\exercise{10.6}{◆}{cf. Munkres, §9, ex. 5}{Prove that the axiom of choice holds if and only if every surjection
+\(f\;{:}\;A → B\) has a \emph{right inverse}, a function
+\(g\;{:}\;B → A\) with \(f ∘ g = \operatorname{id}_{B}\).}
+\exercise{10.7}{◆}{cf. Munkres, §11}{Prove that Zorn's lemma implies the Hausdorff maximal principle.}
+\exercise{10.8}{}{}{Let \(X\) be a finite set. Show that every filter on \(X\) has the form
+\(\{A ⊆ X\;{:}\;S ⊆ A\}\) for a non-empty \(S ⊆ X\). How many filters
+are there on a three-element set, and which of them are ultrafilters?}
+\exercise{10.9}{}{}{Let \(X\) be a space and \(x ∈ X\). Show that the set of subsets of
+\(X\) that contain an open set containing \(x\) is a filter on \(X\).
+Show that it is an ultrafilter if and only if \(\{x\}\) is open.}
+\exercise{10.10}{}{}{Let \(U\) be an ultrafilter on \(X\). Show that if \(A ∪ B ∈ U\), then
+\(A ∈ U\) or \(B ∈ U\), and extend this to unions of finitely many sets.}
+\exercise{10.11}{◆}{}{Let \(U\) be an ultrafilter on a set \(X\). Prove that \(U\) is
+principal if and only if it contains a finite set, and that otherwise it
+contains every subset of \(X\) with finite complement.}
+\exercise{10.12}{◆}{}{Let \(A\) be a commutative ring with unity. Prove that every element of
+\(A\) that is not invertible lies in a maximal ideal. Deduce that if
+\(1 ≠ 0\) in \(A\), then \(A\) has a quotient ring that is a field.}
+\exercise{10.13}{◆}{}{Let \(V\) be a vector space. Prove that every linearly independent
+subset \(S\) of \(V\) is contained in a basis, and that every spanning
+subset \(T\) of \(V\) contains a basis (in the sense of
+\xref{it-IV-10.8}{Theorem 10.8}).}
+\exercise{10.14}{★}{}{A filter \(F\) on a space \(X\) \emph{converges} to \(x ∈ X\) if every
+open set containing \(x\) belongs to \(F\). Prove that \(X\) is compact
+if and only if every ultrafilter on \(X\) converges to some point.}
+\exercise{10.15}{★}{}{Prove the well-ordering theorem from Zorn's lemma.}
+
+\hinthead
+
+\hint{10.6}{For the converse, given a family $A_i$ \((i ∈ I)\), apply the hypothesis
+to the map from the set of pairs \((i, a)\) with \(a ∈ A_{i}\) to \(I\)
+that forgets \(a\).}
+\hint{10.7}{Apply Zorn's lemma to the set of all chains of \(P\), ordered by \(⊆\).}
+\hint{10.11}{A finite set is a finite union of one-point sets; use
+\xref{ex-IV-10.10}{exercise 10.10} and
+\xref{it-IV-10.6}{Proposition 10.6}.}
+\hint{10.12}{The principal ideal \(⟨a⟩\) is proper exactly when \(a\) is not
+invertible.}
+\hint{10.13}{Run the proof of \xref{it-IV-10.8}{Theorem 10.8} with \(P\) the
+independent sets that contain \(S\), or the independent sets contained
+in \(T\).}
+\hint{10.14}{For ``if'', take an open cover with no finite subcover; the complements
+of finite unions of its members generate a filter.}
+\hint{10.15}{Order the well-ordered subsets of \(X\) by ``\(B\) extends \(A\) at the
+top'', and add a new largest element to a maximal one.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  Every interval of \(ℝ\) is connected (\xref{it-IV-8.9}{Theorem 8.9}).
+\item
+  A union of connected sets with a common point is connected, and a
+  product of two connected spaces is connected
+  (\xref{it-IV-8.4}{Theorems 8.4} and \xref{it-IV-8.14}{8.14}).
+\item
+  Every closed interval \([a, b]\) is compact
+  (\xref{it-IV-9.9}{Theorem 9.9}).
+\item
+  A compact subset of a Hausdorff space is closed, and a continuous
+  bijection from a compact space to a Hausdorff space is a homeomorphism
+  (\xref{it-IV-9.12}{Theorems 9.12} and \xref{it-IV-9.5}{9.5}).
+\item
+  Zorn's lemma, from the Hausdorff maximal principle
+  (\xref{it-IV-10.4}{Theorem 10.4}).
+\item
+  Every proper ideal of a commutative ring with unity lies in a maximal
+  ideal (\xref{it-IV-10.9}{Theorem 10.9}).
+\end{enumerate}}

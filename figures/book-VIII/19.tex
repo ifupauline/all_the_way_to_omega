@@ -1,0 +1,48 @@
+% Section VIII.19
+\providecommand{\figVIIcorner}{\arrow[dr, phantom, start anchor=center, end anchor=center, "{\color{gr}\vrule width 5.5pt height .55pt depth 0pt\vrule width .55pt height 6pt depth 0pt}"{pos=.27,inner sep=0pt}]}
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIInineteenSolutions}{\drawing{\begin{tikzpicture}[x=.8cm,y=.8cm]
+\foreach \s in {0,5,10} {\foreach \i in {0,1,2} {\draw[gr!35,line width=.5pt] (\s+\i,-.4) -- (\s+\i,2.4); \draw[gr!35,line width=.5pt] (\s-.4,\i) -- (\s+2.4,\i); \node[below,font=\small] at (\s+\i,-.4) {$\i$}; \node[left,font=\small] at (\s-.4,\i) {$\i$};}}
+\foreach \x in {0,1,2} \foreach \y in {0,1,2} \node[hot] at (\x,\y) {};
+\foreach \x/\y in {0/0,1/0,2/0,0/1,0/2} \node[hot] at (5+\x,\y) {}; \foreach \x/\y in {1/1,2/2} \node[hot] at (10+\x,\y) {};
+\node at (1,-1.65) {$\mathbb{Z}[X,Y]$}; \node at (6,-1.65) {$\mathbb{Z}[X,Y]/(XY)$}; \node at (11,-1.65) {$\mathbb{Z}[X,Y]/(XY-1)$};
+\node at (1,2.95) {no equation}; \node at (6,2.95) {$xy=0$}; \node at (11,2.95) {$xy=1$};
+\end{tikzpicture}}{\lab{A ring as a list of solution sets.} Here $R=\mathbb{Z}/(3)$, with the elements $0,1,2$. Two variables and no equation give all of $R\times R$. Each equation cuts out a part of it. The systems themselves are the rings written below.}}
+
+\newcommand{\figVIIInineteenUniversal}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=5em,row sep=2.8em]
+A \arrow[r] \arrow[dr, "h"'] \& {A[a^{-1}]} \arrow[d, dashed, "\text{exists iff }h(a)\text{ is invertible}"] \\ \& B
+\end{tikzcd}}}
+
+\newcommand{\figVIIInineteenEqualiser}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4.4em]
+\varphi_R(B) \arrow[r, tail] \& R^{n} \arrow[r, shift left=1.2, "{(P_1, \dots, P_m)}"] \arrow[r, shift right=1.2, "0"'] \& R^{m}
+\end{tikzcd}}{\lab{Solutions as an equaliser.} The object of solutions in $R$ of the equations that present $B$. In $\mathbf{Set}$ it is the set of the $x\in R^n$ that both arrows send to the same place.}}
+
+\newcommand{\figVIIInineteenLocal}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,6.8} {\draw[blob] (\s,0) ellipse (2.6 and 1.45);}
+\draw[ac,fill=ac!14,line width=.8pt] (-.55,0) ellipse (1.75 and 1.05); \draw[bl,fill=bl!12,fill opacity=.55,line width=.8pt,dashed] (.55,0) ellipse (1.75 and 1.05); \draw[ac,line width=.8pt] (-.55,0) ellipse (1.75 and 1.05);
+\node at (-1.75,0) {$1$}; \node at (1.75,0) {$0$}; \node at (-.55,0) {$2$}; \node at (0,.35) {$3$}; \node at (.55,0) {$4$};
+\begin{scope}[shift={(6.8,0)}] \draw[ac,fill=ac!14,line width=.8pt] (-1.35,.1) ellipse (.85 and .7); \draw[bl,fill=bl!12,line width=.8pt,dashed] (1.35,.1) ellipse (.85 and .7);
+\node at (-1.65,.1) {$1$}; \node at (-1.05,.1) {$5$}; \node at (1.05,.1) {$0$}; \node at (1.65,.1) {$2$}; \node at (-.2,-.85) {$3$}; \node at (.3,-.85) {$4$}; \end{scope}
+\node at (0,-1.85) {$\mathbb{Z}/(5)$: local}; \node at (6.8,-1.85) {$\mathbb{Z}/(6)$: not local}; \node at (-2.35,1.35) {$U_1$}; \node at (2.35,1.35) {$U_2$}; \node at (4.45,1.35) {$U_1$}; \node at (9.15,1.35) {$U_2$};
+\draw[thinline] (-2.05,1.2) -- (-1.6,.88) (2.05,1.2) -- (1.6,.88) (4.75,1.2) -- (5.05,.72) (8.85,1.2) -- (8.55,.72);
+\end{tikzpicture}}{\lab{Two rings and the test.} $U_1$ (red) contains the elements $a$ that are invertible, $U_2$ (blue, dashed) those for which $1-a$ is. In $\mathbb{Z}/(5)$ the two parts cover everything. In $\mathbb{Z}/(6)$ the elements $3$ and $4$ are in neither: $1-3=4$, and neither $3$ nor $4$ is invertible.}}
+
+\newcommand{\figVIIInineteenStages}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (z) at (0,0) {$\mathbb{Z}[X]$}; \node (a) at (4.4,.95) {$\mathbb{Z}[X,X^{-1}]$}; \node (b) at (4.4,-.95) {$\mathbb{Z}[X,(1-X)^{-1}]$}; \draw[go] (z) -- (a); \draw[act] (z) -- (b);
+\node[right] at (6,.95) {here $X$ is invertible}; \node[right] at (6,-.95) {here $1-X$ is invertible}; \node (o) at (0,-2.4) {$\{0\}$}; \node[right] at (2.9,-2.4) {covered by nothing: here $0=1$};
+\end{tikzpicture}}{\lab{The two declarations.} The stage $\mathbb{Z}[X]$, where nothing is known about $X$, is covered by two later stages. Each of them knows one of the two alternatives. The stage where $0=1$ is declared empty. (The arrows are ring homomorphisms; in $\mathbf{fp}^{\mathrm{op}}$ they point into $\mathbb{Z}[X]$.)}}
+
+\newcommand{\figVIIInineteenFactor}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4.5em,row sep=3em]
+\& \mathcal{Z} \arrow[d, hook] \\ \mathcal{E} \arrow[r, "R"'] \arrow[ur, dashed, "R\text{ local}"] \& {[\mathbf{fp},\mathbf{Set}]}
+\end{tikzcd}}{\lab{A ring is a map; a local ring is a map into $\mathcal{Z}$.} Every ring $R$ in $\mathcal{E}$ is a geometric morphism into the ring classifier. It lands in the subtopos $\mathcal{Z}$ exactly when $R$ is local.}}
+
+\newcommand{\figVIIInineteenLift}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4.5em,row sep=2.8em]
+\& {\varphi_R(A[a_i^{-1}])} \arrow[d] \\ W_k \arrow[r] \arrow[ur, dashed] \& \varphi_R(A)
+\end{tikzcd}}}
+
+\newcommand{\figVIIInineteenLine}{\drawing{\begin{tikzpicture}[x=1.7cm,y=1cm]
+\draw[->,line width=.6pt,gr] (-1.7,0) -- (3,0); \draw[ac,line width=1.2pt] (-1.3,-1.3) -- (2,2) node[right,text=black] {$f$}; \draw[bl,line width=1.2pt,dashed] (-1,2) -- (2.2,-1.2) node[right,text=black] {$1-f$};
+\node[hot] at (0,0) {}; \node[circle,fill=bl,inner sep=1.7pt] at (1,0) {}; \node[below right,inner sep=3pt] at (0,0) {$0$}; \node[below left,inner sep=3pt] at (1,0) {$1$};
+\draw[ac,line width=1.8pt] (-1.6,-2) -- (-.05,-2) (.05,-2) -- (2.7,-2); \draw[ac,fill=white,line width=.8pt] (0,-2) circle (.07cm); \node[right] at (2.8,-2) {$W_1$: here $1/f$ exists};
+\draw[bl,line width=1.8pt] (-1.6,-2.6) -- (.95,-2.6) (1.05,-2.6) -- (2.7,-2.6); \draw[bl,fill=white,line width=.8pt] (1,-2.6) circle (.07cm); \node[right] at (2.8,-2.6) {$W_2$: here $1/(1-f)$ exists};
+\end{tikzpicture}}{\lab{Two zeros in different places.} The function $f(x)=x$ is zero only at $0$, and $1-f$ is zero only at $1$. So $W_1$ and $W_2$, each with one point missing, cover the line. On each piece one of the two functions is invertible.}}

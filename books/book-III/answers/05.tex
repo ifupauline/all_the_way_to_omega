@@ -1,0 +1,98 @@
+\answerhead{sec-\bookid-5}{5}{Bases}
+
+\answer{5.1}{}{\((3, 1, 0, 0)\), \((0, 0, 7, 1)\). Every element is
+\((3y, y, 7w, w) = y(3, 1, 0, 0) + w(0, 0, 7, 1)\), so the list spans,
+and it is independent because neither vector is a multiple of the other.}
+\answer{5.2}{The smallest change to a basis that keeps it a basis is to rescale one
+vector; this works as soon as there is a vector to rescale.}{Only \(\{0\}\), whose only basis is the empty list. If \(v_{1}\),
+\(\ldots\), \(v_{n}\) is a basis with \(n ≥ 1\), then \(v_{1} ≠ 0\), and
+\(2v_{1}\), \(v_{2}\), \(\ldots\), \(v_{n}\) is a different basis: it
+spans, since \(v_{1} = (1/2)(2v_{1})\), and a relation
+\(2a_{1}v_{1} + a_{2}v_{2} + \cdots = 0\) forces all \(a_{k} = 0\).}
+\answer{5.3}{}{It spans: \(1 = 1\), \(z = (z − 1) + 1\) and
+\(z^{2} = (z − 1)^{2} + 2(z − 1) + 1\). It is independent by
+\xref{ex-III-4.11}{exercise 4.11} (degrees 0, 1, 2). ∎}
+\answer{5.4}{}{Spanning: \(v_{4}\) is in the list; \(v_{3} = (v_{3} + v_{4}) − v_{4}\),
+\(v_{2} = (v_{2} + v_{3}) − v_{3}\) and
+\(v_{1} = (v_{1} + v_{2}) − v_{2}\) are in its span. Independence:
+\(a(v_{1} + v_{2}) + b(v_{2} + v_{3}) + c(v_{3} + v_{4}) + dv_{4} = av_{1} + (a + b)v_{2} + (b + c)v_{3} + (c + d)v_{4} = 0\)
+gives \(a = 0\), \(a + b = 0\), \(b + c = 0\), \(c + d = 0\), so
+\(a = b = c = d = 0\). ∎}
+\answer{5.5}{Start from the standard basis; the only bad vector is \(z^{2}\), and
+adding \(z^{3}\) to it raises its degree without losing anything.}{Yes: 1, \(z\), \(z^{2} + z^{3}\), \(z^{3}\). It spans, since
+\(z^{2} = (z^{2} + z^{3}) − z^{3}\). It is independent:
+\(a + bz + c(z^{2} + z^{3}) + dz^{3} = a + bz + cz^{2} + (c + d)z^{3} = 0\)
+gives \(a = b = c = 0\) and \(c + d = 0\), so \(d = 0\).}
+\answer{5.6}{}{Let \(u_{1}\), \(\ldots\), \(u_{m}\) and \(w_{1}\), \(\ldots\),
+\(w_{n}\) be the two bases. Every \(v ∈ V\) is \(u + w\) with \(u ∈ U\)
+and \(w ∈ W\), each a combination of its basis, so the joined list
+spans. If \(Σa_{i}u_{i} + Σb_{j}w_{j} = 0\), put \(u = Σa_{i}u_{i} ∈ U\)
+and \(w = Σb_{j}w_{j} ∈ W\). Then \(u + w = 0 = 0 + 0\), and by
+uniqueness in the direct sum \(u = 0\) and \(w = 0\). Each basis is
+independent, so all \(a_{i}\) and \(b_{j}\) are 0. ∎}
+\answer{5.7}{}{For example the \(x\)-axis \(\{(x, 0)\}\) and the \(y\)-axis
+\(\{(0, y)\}\). For the \(x\)-axis:
+\((a, b) = (b/2, b) + (a − b/2, 0)\), and a vector
+\((x, 2x) = (x^{\prime}, 0)\) has \(x = 0\), so the intersection is
+\(\{0\}\). The \(y\)-axis works the same way. (Any line through 0 other
+than \(U\) works.)}
+\answer{5.8}{}{\((a, b, c) = (a − b)(1, 0, 0) + (b − c)(1, 1, 0) + c(1, 1, 1)\), and
+these coefficients are forced: if
+\(x(1, 0, 0) + y(1, 1, 0) + z(1, 1, 1) = (a, b, c)\), the third
+coordinate gives \(z = c\), the second \(y + z = b\) and the first
+\(x + y + z = a\). Unique coordinates mean a basis
+(\xref{it-III-5.2}{Theorem 5.2}), and the coordinates of \((a, b, c)\)
+are \((a − b, b − c, c)\).}
+\answer{5.9}{A subspace can avoid \(v_{3}\) and \(v_{4}\) and still contain a
+combination of them; look for the simplest such combination.}{No. Take \(U = \operatorname{span}(v_{1}, v_{2}, v_{3} + v_{4})\). It
+contains \(v_{1}\) and \(v_{2}\). It does not contain \(v_{3}\): if
+\(v_{3} = av_{1} + bv_{2} + c(v_{3} + v_{4})\), unique coordinates
+(\xref{it-III-5.2}{Theorem 5.2}) give \(c = 1\) from \(v_{3}\) and
+\(c = 0\) from \(v_{4}\), a contradiction. The same argument shows
+\(v_{4} ∉ U\). But \(v_{3} + v_{4} ∈ U\) is not in
+\(\operatorname{span}(v_{1}, v_{2})\), again by unique coordinates. So
+\(v_{1}\), \(v_{2}\) does not span \(U\).}
+\answer{5.10}{}{A finite basis would span \(𝐅^{∞}\) and make it finite-dimensional,
+contradicting \xref{ex-III-4.7}{exercise 4.7}.}
+\answer{5.11}{}{\(U\) contains 0, and if \(p(1) = q(1) = 0\), then \((p + q)(1) = 0\)
+and \((ap)(1) = 0\), so \(U\) is a subspace. If
+\(p = a_{0} + a_{1}z + a_{2}z^{2} + a_{3}z^{3}\) and \(p(1) = 0\), then
+\(a_{0} = {−}(a_{1} + a_{2} + a_{3})\), so
+\(p = a_{1}(z − 1) + a_{2}(z^{2} − 1) + a_{3}(z^{3} − 1)\): the three
+polynomials span \(U\), and they lie in \(U\). They are independent by
+the argument of \xref{ex-III-4.11}{exercise 4.11}: in a relation, the
+term of largest degree with a non-zero coefficient cannot cancel. ∎}
+\answer{5.12}{}{The constants, \(\operatorname{span}(1)\). Every \(p\) is
+\((p − p(1)) + p(1)\), with \(p − p(1) ∈ U\) and \(p(1)\) a constant.
+The only constant in \(U\) is 0. So
+\(𝒫_{3}(𝐅) = U ⊕ \operatorname{span}(1)\).}
+\answer{5.13}{}{The map hits \(v\) exactly when \(v\) is a combination of the list, so
+it is surjective exactly when the list spans \(V\). It is injective
+exactly when each \(v\) is hit at most once, and the proof of
+\xref{it-III-5.2}{Theorem 5.2} shows that this holds exactly when the
+list is independent: independence gives uniqueness for every \(v\), and
+uniqueness for \(v = 0\) is independence. So the map is a bijection
+exactly when the list spans and is independent, that is, is a basis. ∎}
+\answer{5.14}{}{\((1, 0)\), \((i, 0)\), \((0, 1)\), \((0, i)\). Every element is
+\((a + bi, c + di) = a(1, 0) + b(i, 0) + c(0, 1) + d(0, i)\) with \(a\),
+\(b\), \(c\), \(d\) real, and this real combination is 0 only when
+\(a = b = c = d = 0\).}
+\answer{5.15}{Draw a line \(U\) in \(ℝ^{2}\) and one complement \(W\); tilting \(W\)
+towards \(U\) gives new lines, still different from \(U\). In symbols,
+tilting means adding a multiple of a vector of \(U\).}{By \xref{it-III-5.6}{Theorem 5.6}, \(U\) has a complement \(W\), and
+\(W ≠ \{0\}\) because \(U ≠ V\). Let \(w_{1}\), \(\ldots\), \(w_{n}\) be
+a basis of \(W\) \((n ≥ 1)\), and fix \(u ≠ 0\) in \(U\). For \(t ∈ 𝐅\),
+let \(W_{t} = \operatorname{span}(w_{1} + tu, w_{2}, \ldots, w_{n})\).
+
+\emph{\(W_{t}\) is a complement.} \(U + W_{t}\) contains \(U\) and
+\(w_{1} = (w_{1} + tu) − tu\), \(w_{2}\), \(\ldots\), \(w_{n}\), so it
+contains \(W\), hence \(U + W = V\). If
+\(v = b(w_{1} + tu) + c_{2}w_{2} + \cdots + c_{n}w_{n}\) lies in \(U\),
+then \(bw_{1} + c_{2}w_{2} + \cdots + c_{n}w_{n} = v − btu\) lies in
+\(U ∩ W = \{0\}\), so \(b = c_{2} = \cdots = c_{n} = 0\) and \(v = 0\).
+So \(V = U ⊕ W_{t}\) (\xref{it-III-3.7}{Theorem 3.7}).
+
+\emph{They are all different.} If \(s ≠ t\) and \(W_{s} = W_{t}\), then
+\((w_{1} + tu) − (w_{1} + su) = (t − s)u\) is a non-zero vector of
+\(U ∩ W_{t}\), which is impossible. Since \(𝐅\) is infinite, \(U\) has
+infinitely many complements. ∎}

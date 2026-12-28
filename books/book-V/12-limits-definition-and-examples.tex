@@ -1,0 +1,313 @@
+\gdef\seclabel{Core}\sectionpage{12}{Limits: definition and examples}{after Leinster, section 5.1\par\lab{You need} \xref{sec-V-4}{Sections 4} (terminal objects), \xref{sec-V-7}{7}
+(products, equalisers and inverse images of sets), \xref{sec-V-8}{8}
+(small categories) and \xref{sec-V-11}{11} (unique up to unique
+isomorphism)}
+
+\head{The question}
+
+\xref{sec-V-7}{Section 7} described products, equalisers and inverse
+images of sets by the maps that go into them. Is there one definition
+behind all these constructions, in every category?
+
+\head{The idea}
+
+A limit is the best object with maps into every part of a diagram,
+compatible with the maps of the diagram.
+
+\figVtwelveIdea
+
+It is the universal answer to ``find something that maps consistently to
+all of these''. Products, equalisers, pullbacks, terminal objects,
+kernels, intersections and inverse images are all limits.
+
+We look at three cases first, and then at the general definition. Let
+\(𝒜\) be a category.
+
+\Needspace{14\baselineskip}
+
+\head{Products}
+
+\nexttarget{it-\bookid-12.1}\statement{Definition 12.1}{Product}{Leinster 5.1.1, 5.1.7}{A \emph{product} of objects \(X\) and \(Y\) is an object \(P\) with maps
+\(p_{1}\;{:}\;P → X\) and \(p_{2}\;{:}\;P → Y\), the \emph{projections},
+such that for every object \(A\) and maps \(f_{1}\;{:}\;A → X\),
+\(f_{2}\;{:}\;A → Y\) there is exactly one map \(\bar{f}\;{:}\;A → P\)
+with \(p_{1} ∘ \bar{f} = f_{1}\) and \(p_{2} ∘ \bar{f} = f_{2}\). We
+write \(P = X × Y\).
+
+The product \(∏_{i}X_{i}\) of a family \((X_{i})\) indexed by a set is
+defined in the same way, with one projection \(p_{i}\) for each index
+\(i\). The product of the empty family is a terminal object.}
+
+\figVtwelveProduct
+
+\head{Equalisers}
+
+\nexttarget{it-\bookid-12.2}\statement{Definition 12.2}{Fork and equaliser}{Leinster 5.1.11}{Let \(s\), \(t\;{:}\;X → Y\) be two maps. A \emph{fork} on \(s\) and
+\(t\) is a map \(f\;{:}\;A → X\) with \(s ∘ f = t ∘ f\). An
+\emph{equaliser} of \(s\) and \(t\) is a fork \(i\;{:}\;E → X\) such
+that every fork \(f\;{:}\;A → X\) factors as \(f = i ∘ \bar{f}\) for
+exactly one map \(\bar{f}\;{:}\;A → E\).}
+
+\figVtwelveEqualiser
+
+\head{Pullbacks}
+
+\nexttarget{it-\bookid-12.3}\statement{Definition 12.3}{Pullback}{Leinster 5.1.16}{Let \(s\;{:}\;X → Z\) and \(t\;{:}\;Y → Z\). A \emph{pullback} of \(s\)
+and \(t\) is an object \(P\) with maps \(p_{1}\;{:}\;P → X\) and
+\(p_{2}\;{:}\;P → Y\) such that \(s ∘ p_{1} = t ∘ p_{2}\), and such that
+for every object \(A\) and maps \(f_{1}\;{:}\;A → X\),
+\(f_{2}\;{:}\;A → Y\) with \(s ∘ f_{1} = t ∘ f_{2}\) there is exactly
+one \(\bar{f}\;{:}\;A → P\) with \(p_{1} ∘ \bar{f} = f_{1}\) and
+\(p_{2} ∘ \bar{f} = f_{2}\).
+
+The square formed by \(p_{1}\), \(p_{2}\), \(s\) and \(t\) is then
+called a \emph{pullback square}.}
+
+\figVtwelvePullback
+
+\head{Example: kernels and inverse images}
+
+Two limits in familiar places.
+
+\figVtwelveFamiliar
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Kernels.} For a group homomorphism \(θ\;{:}\;G → H\), the
+  equaliser of \(θ\) and the trivial homomorphism is the inclusion
+  \(\operatorname{ker}θ → G\) (Leinster 5.1.14). A homomorphism
+  \(φ\;{:}\;A → G\) with \(θ ∘ φ\) trivial takes its values in
+  \(\operatorname{ker}θ\), so it factors through the inclusion, and in
+  only one way since the inclusion is injective.
+\item
+  \emph{Inverse images.} In \(\mathbf{Set}\), the pullback of an
+  inclusion \(U ⊆ Z\) along \(s\;{:}\;X → Z\) is \(s^{-1}(U)\), with its
+  inclusion into \(X\) (\xref{ex-V-7.13}{exercise 7.13}). Intersections
+  are the special case where \(s\) is also an inclusion
+  (\xref{ex-V-12.7}{exercise 12.7}).
+\end{itemize}
+
+\head{The general definition}
+
+Products, equalisers and pullbacks are all cases of one notion.
+
+\nexttarget{it-\bookid-12.4}\statement{Definition 12.4}{Diagram, cone, limit}{Leinster 5.1.18, 5.1.19}{Let \(\mathbf{I}\) be a small category. A \emph{diagram} of shape
+\(\mathbf{I}\) in \(𝒜\) is a functor \(D\;{:}\;\mathbf{I} → 𝒜\).
+
+A \emph{cone} on \(D\) with \emph{vertex} \(A\) is a family of maps
+\(f_{I}\;{:}\;A → D(I)\), one for each object \(I\) of \(\mathbf{I}\),
+such that \(D(u) ∘ f_{I} = f_{J}\) for every map \(u\;{:}\;I → J\) of
+\(\mathbf{I}\).
+
+A \emph{limit} of \(D\) is a cone \((L, p)\) on \(D\) such that every
+cone \((A, f)\) on \(D\) factors as \(f_{I} = p_{I} ∘ \bar{f}\) (for all
+\(I\)) for exactly one map \(\bar{f}\;{:}\;A → L\). The maps \(p_{I}\)
+are the \emph{projections}, and we write \(L = \operatorname{lim}D\).}
+
+\figVtwelveCone
+
+The shape \(\mathbf{I}\) decides which kind of limit we get.
+
+\figVtwelveShapes
+
+When \(\mathbf{I}\) is discrete with two objects, a limit is a product;
+when \(\mathbf{I}\) has two objects and two parallel maps between them,
+it is an equaliser; when \(\mathbf{I}\) is the shape \(• → • ← •\), it
+is a pullback; when \(\mathbf{I}\) is empty, it is a terminal object
+(Leinster 5.1.21).
+
+In an ordered set, seen as a category, a limit is a greatest lower bound
+(\xref{ex-V-12.2}{exercise 12.2}).
+
+\head{Limits of sets}
+
+\nexttarget{it-\bookid-12.5}\statement{Proposition 12.5}{Limits in Set}{Leinster 5.1.22}{Every diagram \(D\;{:}\;\mathbf{I} → \mathbf{Set}\) has a limit: the set
+
+\display{\lim D = \{ (x_I)_{I \in \mathbf{I}} : x_I \in D(I),\ D(u)(x_I) = x_J \text{ for all } u : I \to J \text{ in } \mathbf{I} \}}
+
+of \emph{compatible families}, with the projections
+\(p_{I}((x_{J})) = x_{I}\). The proof is
+\xref{ex-V-12.8}{exercise 12.8}.}
+
+The formula for \(\mathbf{Set}\) shows what is going on: an element of
+the limit is a choice of one element in each \(D(I)\), compatible with
+all the maps.
+
+\figVtwelveFamily
+
+In groups, rings and vector spaces, limits are built in the same way, on
+the underlying sets (Leinster 5.1.23); in \(\mathbf{Top}\), the same set
+gets the coarsest topology that makes the projections continuous
+(Leinster 5.1.24), which for a product is the product topology of
+\xref{sec-IV-3}{Book IV, section 3}. \xref{sec-V-14}{Section 14}
+explains why this works.
+
+\head{All limits from products and equalisers}
+
+The formula for \(\mathbf{Set}\) has two parts: choose a family (a
+product), then keep the compatible ones (an equaliser). The same two
+steps work in every category.
+
+\nexttarget{it-\bookid-12.6}\statement{Definition 12.6}{Having limits, complete}{Leinster 5.1.25, 6.3.6}{\(𝒜\) \emph{has limits of shape} \(\mathbf{I}\) if every diagram of
+shape \(\mathbf{I}\) in \(𝒜\) has a limit. It \emph{has all limits}, or
+is \emph{complete}, if it has limits of every small shape. It \emph{has
+finite limits} if it has limits of every finite shape, that is, of every
+\(\mathbf{I}\) with finitely many objects and maps.}
+
+\nexttarget{it-\bookid-12.7}\statement{Theorem 12.7}{Limits from products and equalisers}{Leinster 5.1.26}{(a) If \(𝒜\) has all products (indexed by sets) and all equalisers, then
+\(𝒜\) has all limits.
+
+(b) If \(𝒜\) has finite products and equalisers, then \(𝒜\) has finite
+limits.}
+
+\head{Proof, step by step: limits from products and equalisers (Theorem 12.7)}
+
+Suppose \(𝒜\) has all products and equalisers, and let
+\(D\;{:}\;\mathbf{I} → 𝒜\) be a diagram. Form the products
+
+\display{P = \prod_{I \in \mathrm{ob}\, \mathbf{I}} D(I) \qquad Q = \prod_{u : I \to J \text{ in } \mathbf{I}} D(J)}
+
+\begin{steps}
+\step{What \(P\) and \(Q\) contain.}{\(\mathbf{I}\) is small, so these are products indexed by sets; and a
+map into \(P\) is the same as a family of maps into the \(D(I)\).}{\(P\) has one factor for each object of \(\mathbf{I}\), and \(Q\) has
+one factor for each map of \(\mathbf{I}\), the factor for
+\(u\;{:}\;I → J\) being \(D(J)\).}
+\step{Two maps to compare.}{The two maps compare ``go to \(D(I)\), then along \(u\)'' with ``go
+directly to \(D(J)\)''.}{Define \(s\), \(t\;{:}\;P → Q\) by their components: the \(u\)-component
+of \(s\) is \(D(u) ∘ \operatorname{pr}_{I}\), and the \(u\)-component of
+\(t\) is \(\operatorname{pr}_{J}\), where pr denotes a product
+projection.
+
+\figVtwelveComponents}
+\step{Take the equaliser.}{}{Let \(i\;{:}\;L → P\) be an equaliser of \(s\) and \(t\).
+
+\figVtwelveForkCone}
+\step{A fork is a cone.}{}{By the universal property of \(P\), a map \(f\;{:}\;A → P\) is a family
+of maps \(f_{I}\;{:}\;A → D(I)\), and \(s ∘ f = t ∘ f\) says exactly
+that \(D(u) ∘ f_{I} = f_{J}\) for every \(u\). So the forks on \(s\) and
+\(t\) with vertex \(A\) are exactly the cones on \(D\) with vertex
+\(A\).}
+\step{\(L\) is the limit.}{}{By the equaliser property, such forks correspond to maps \(A → L\). So
+$(L,(\mathrm{pr}_I\circ i))$ is a cone on \(D\) through which every cone
+factors uniquely: it is a limit of \(D\). ∎}
+\end{steps}
+
+For (b), when \(\mathbf{I}\) is finite, \(P\) and \(Q\) are finite
+products, and the same proof works.
+
+\head{Monic maps}
+
+In \(\mathbf{Set}\), a map is injective when different elements stay
+different. In a category we say this with generalised elements.
+
+\nexttarget{it-\bookid-12.8}\statement{Definition 12.8}{Monic}{Leinster 5.1.29}{A map \(m\;{:}\;A → B\) is \emph{monic} if, for every object \(C\) and
+all maps \(x\), \(y\;{:}\;C → A\), \(m ∘ x = m ∘ y\) implies \(x = y\).}
+
+\xref{it-V-12.9}{Lemma 12.9} describes monics by a pullback.
+
+\nexttarget{it-\bookid-12.9}\statement{Lemma 12.9}{Monics via pullbacks}{}{A map \(m\;{:}\;A → B\) is monic if and only if the square with sides
+\(1_{A}\), \(1_{A}\), \(m\), \(m\) (from \(A\) to \(B\)) is a pullback
+(Leinster 5.1.32).}
+
+\figVtwelveMonic
+
+\emph{Proof.} The square commutes, since \(m ∘ 1_{A} = m ∘ 1_{A}\). It
+is a pullback when, for every pair \(x\), \(y\;{:}\;C → A\) with
+\(m ∘ x = m ∘ y\), there is exactly one \(z\;{:}\;C → A\) with
+\(1_{A} ∘ z = x\) and \(1_{A} ∘ z = y\).
+
+Such a \(z\) exists if and only if \(x = y\), and it is then unique
+\((z = x)\). So the square is a pullback exactly when \(m ∘ x = m ∘ y\)
+forces \(x = y\), that is, when \(m\) is monic. ∎
+
+\begin{mistakes}
+\mistake{Forgetting the maps.}{A limit is an object \emph{together with} its projections. The same
+object with other maps need not be a limit: \(X × X\) with both maps
+equal to the first projection is not a product of \(X\) and \(X\) when
+\(X\) has two elements.}
+\mistake{Checking only that the factorisation \(\bar{f}\) exists.}{Check also that it is unique; in \(\mathbf{Set}\) this usually follows
+because an element is determined by its components.}
+\mistake{Expecting limits of algebras to be new constructions.}{Products and equalisers of groups, rings and vector spaces are built on
+the product and the equaliser of the underlying sets
+(\xref{sec-V-14}{section 14}). Colimits are a different story
+(\xref{sec-V-13}{section 13}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+A topos has all finite limits, and pullback is its most used operation:
+it is how a subobject (a monic into \(A\)) is pulled back along a map
+into \(A\).
+
+The definition of a subobject classifier in Book VII is a pullback
+statement: for every monic \(m\;{:}\;S → A\) there is exactly one
+\(χ\;{:}\;A → Ω\) such that \(m\) is a pullback of
+$\mathrm{true}\;{:}\;1\to\Omega$ along \(χ\). In \(\mathbf{Set}\), \(χ\)
+is the characteristic function and the pullback is \(χ^{-1}\)(true), as
+in \xref{sec-V-7}{section 7}.
+
+\xref{sec-V-18}{Section 18} turns pullback along a map \(f\;{:}\;A → B\)
+into a functor \(f^{*}\;{:}\;𝒞/B → 𝒞/A\), whose adjoints carry the
+quantifiers of the logic of a topos.
+
+\takeaway{A limit is a universal cone; products and equalisers are enough to build
+all limits, and in \(\mathbf{Set}\) they are sets of compatible
+families.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-12.2}{12.2},
+\xref{ex-\bookid-12.10}{12.10}, \xref{ex-\bookid-12.12}{12.12},
+\xref{ex-\bookid-12.13}{12.13}, \xref{ex-\bookid-12.15}{12.15}.
+
+\exercise{12.1}{}{}{Show that \(X × Y\), with its two projections, is a product in
+\(\mathbf{Set}\).}
+\exercise{12.2}{◆}{}{Regard an ordered set as a category, with one map \(x → y\) when
+\(x ≤ y\). Show that a product of \(x\) and \(y\) is a greatest lower
+bound \(x ∧ y\), and that a terminal object is a greatest element.}
+\exercise{12.3}{}{}{Show that a terminal object is the same as a limit of the empty diagram.}
+\exercise{12.4}{}{}{Show that the direct product \(G × H\) of groups
+(\xref{it-II-3.6}{Book II, Definition 3.6}), with its projections, is a
+product in \(\mathbf{Grp}\).}
+\exercise{12.5}{}{}{In \(\mathbf{Grp}\), let \(θ\;{:}\;ℤ → ℤ_{2}\) be reduction modulo 2.
+Describe the pullback of \(θ\) and \(θ\) as a subgroup of \(ℤ × ℤ\), and
+show that it is isomorphic to \(ℤ × ℤ\).}
+\exercise{12.6}{}{}{In \(\mathbf{Vect}_{k}\), show that the equaliser of \(f\),
+\(g\;{:}\;V → W\) is the inclusion of the subspace
+\(\operatorname{ker}(f − g)\).}
+\exercise{12.7}{}{}{In \(\mathbf{Set}\), show that the pullback of two inclusions \(X ⊆ Z\)
+and \(Y ⊆ Z\) is \(X ∩ Y\), with its inclusions into \(X\) and \(Y\).}
+\exercise{12.8}{◆}{cf. Leinster, 5.1}{Prove \xref{it-V-12.5}{Proposition 12.5}.}
+\exercise{12.9}{◆}{}{Show directly that if \((L, p)\) and \((L^{\prime}, p^{\prime})\) are
+limits of the same diagram, there is exactly one isomorphism
+\(L → L^{\prime}\) compatible with the projections.}
+\exercise{12.10}{}{}{Show that in \(\mathbf{Set}\), a map is monic if and only if it is
+injective.}
+\exercise{12.11}{◆}{}{Show that in \(\mathbf{Grp}\), a homomorphism is monic if and only if it
+is injective.}
+\exercise{12.12}{◆}{cf. Leinster, 5.2}{Show that an equaliser \(i\;{:}\;E → X\) is always monic.}
+\exercise{12.13}{◆}{cf. Leinster, 5.1}{In a pullback square with \(s ∘ p_{1} = t ∘ p_{2}\) as in
+\xref{it-V-12.3}{Definition 12.3}, show that if \(t\) is monic, then so
+is the opposite side \(p_{1}\).}
+\exercise{12.14}{}{}{Let \(ℤ_{+} = \{1, 2, 3, \ldots\}\) be ordered by divisibility
+(\(m ≤ n\) when \(m\) divides \(n\)). What are binary products in this
+ordered set?}
+\exercise{12.15}{★}{cf. Leinster, 5.1}{Show that a category with pullbacks and a terminal object has binary
+products and equalisers, and hence all finite limits.}
+
+\hinthead
+
+\hint{12.2}{In an ordered set there is at most one map between two objects, so
+uniqueness is automatic.}
+\hint{12.8}{Check that the set of compatible families is a cone, then factor a cone
+\((A, f)\) by \(a ↦ (f_{I}(a))\).}
+\hint{12.9}{Factor each limit through the other, and use uniqueness to identify the
+two composites with identities.}
+\hint{12.11}{Use homomorphisms out of \(ℤ\) as ``generalised elements''.}
+\hint{12.12}{Two maps \(x\), \(y\) with \(i ∘ x = i ∘ y\) are factorisations of the
+same fork.}
+\hint{12.13}{Show first that \(p_{2} ∘ x = p_{2} ∘ y\), using that \(t\) is monic.}
+\hint{12.15}{A product is a pullback over the terminal object. For an equaliser of
+\(s\), \(t\;{:}\;X → Y\), pull back the diagonal \(Y → Y × Y\) along the
+map \(X → Y × Y\) with components \(s\) and \(t\).}

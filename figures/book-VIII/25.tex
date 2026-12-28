@@ -1,0 +1,58 @@
+% Section VIII.25
+\providecommand{\figVIIcorner}{\arrow[dr, phantom, start anchor=center, end anchor=center, "{\color{gr}\vrule width 5.5pt height .55pt depth 0pt\vrule width .55pt height 6pt depth 0pt}"{pos=.27,inner sep=0pt}]}
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIItwentyfiveGlue}{\drawing{\begin{tikzpicture}[x=.78cm,y=1cm]
+\draw[ac,fill=ac!14,line width=.8pt] (0,1.9) rectangle (2.4,2.5); \draw[bl,fill=bl!12,line width=.8pt] (1.7,.95) rectangle (4.3,1.55); \draw[gr,fill=gr!18,line width=.8pt] (3.6,0) rectangle (6,.6);
+\fill[pattern=north east lines,pattern color=gr!80] (1.7,1.9) rectangle (2.4,2.5) (1.7,.95) rectangle (2.4,1.55) (3.6,.95) rectangle (4.3,1.55) (3.6,0) rectangle (4.3,.6);
+\draw[thinline,dashed] (1.7,1.9) -- (1.7,1.55) (2.4,1.9) -- (2.4,1.55) (3.6,.95) -- (3.6,.6) (4.3,.95) -- (4.3,.6);
+\node at (.85,2.2) {$D_1$}; \node at (3,1.25) {$D_2$}; \node at (5.15,.3) {$D_3$};
+\draw[go,->>] (6.7,1.25) -- node[above,text=black] {glue} (8.5,1.25);
+\begin{scope}[shift={(9.2,.95)}] \fill[ac!14] (0,0) rectangle (2.4,.6); \fill[bl!12] (1.7,0) rectangle (4.3,.6); \fill[gr!18] (3.6,0) rectangle (6,.6); \fill[pattern=north east lines,pattern color=gr!80] (1.7,0) rectangle (2.4,.6) (3.6,0) rectangle (4.3,.6); \draw[line width=.9pt] (0,0) rectangle (6,.6); \node[above] at (3,.65) {$E$}; \end{scope}
+\node at (3,-.5) {side by side: $D_1+D_2+D_3$}; \node at (12.2,-.5) {the quotient by ``same point''};
+\end{tikzpicture}}{\lab{Every object is built in two moves.} First put the pieces side by side: this is a coproduct. Then identify the points that are to be the same (hatched parts): this is a quotient by an equivalence relation. Giraud's conditions say that both moves behave as in $\mathbf{Set}$.}}
+
+\newcommand{\figVIIItwentyfiveStable}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[ac!14] (0,0) rectangle (3.5,.8); \fill[bl!12] (3.5,0) rectangle (7,.8); \draw[line width=.8pt] (0,0) rectangle (7,.8); \draw[line width=.8pt] (3.5,0) -- (3.5,.8); \node at (1.75,.4) {$E_1$}; \node at (5.25,.4) {$E_2$}; \node[left] at (-.1,.4) {$E$};
+\fill[ac!14] (1.2,1.9) rectangle (3.5,2.7); \fill[bl!12] (3.5,1.9) rectangle (6.4,2.7); \draw[line width=.8pt] (1.2,1.9) rectangle (6.4,2.7); \draw[ac,line width=.9pt,dashed] (3.5,.85) -- (3.5,2.7); \node at (2.35,2.3) {$E'\times_E E_1$}; \node at (4.95,2.3) {$E'\times_E E_2$}; \node[left] at (-.1,2.3) {$E'$};
+\draw[->,line width=.8pt] (-.38,2) -- (-.38,.75);
+\end{tikzpicture}}{\lab{Disjoint and stable.} The pieces $E_1$ and $E_2$ do not overlap, and together they are $E$. An arrow $E'\to E$ cuts $E'$ in the same way: the part that goes to $E_1$ and the part that goes to $E_2$ do not overlap, and together they are $E'$.}}
+
+\newcommand{\figVIIItwentyfiveFork}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3em]
+R \arrow[r, shift left=.6ex] \arrow[r, shift right=.6ex] \& E \arrow[r, "q"] \& Q
+\end{tikzcd}}}
+
+\newcommand{\figVIIItwentyfiveLadder}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.5 and 1.15); \foreach \x/\y/\w/\h/\n in {-.75/0/.36/.72/1,.1/.05/.36/.85/2,.9/0/.3/.55/3} {\draw[ac!80,fill=ac!10,line width=.7pt] (\x,\y) ellipse (\w cm and \h cm); \coordinate (c\n) at (\x,\y);}
+\foreach \x/\y in {-.75/.35,-.75/-.3,.1/.5,.1/0,.1/-.5,.9/.05} \node[pt] at (\x,\y) {};
+\foreach \x in {-.75,.1,.9} \node[hot] at (\x,-2.2) {}; \draw[line width=.8pt] (-1.4,-2.2) -- (1.5,-2.2); \draw[->,line width=.8pt] (0,-1.3) -- node[right] {$q$} (0,-2); \node[left] at (-1.6,0) {$E$}; \node[left] at (-1.6,-2.2) {$Q$};
+\node at (6.6,-1) {\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=2.6em,row sep=2.8em]
+R\times_Q Q' \arrow[r, shift left=.6ex] \arrow[r, shift right=.6ex] \arrow[d] \& E\times_Q Q' \figVIIcorner \arrow[r] \arrow[d] \& Q' \arrow[d] \\ R \arrow[r, shift left=.6ex] \arrow[r, shift right=.6ex] \& E \arrow[r, "q"'] \& Q
+\end{tikzcd}};
+\end{tikzpicture}}{\lab{A fork, and the fork pulled back.} Left: $R$ divides $E$ into classes, $R$ consists of the pairs in one class, and $q$ makes each class a point. Right: the lower row is an exact fork. It is stably exact if the upper row is always exact too.}}
+
+\newcommand{\figVIIItwentyfiveLift}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.6em,row sep=2.8em]
+X' \arrow[r, shift left=.7ex, "x_1"] \arrow[r, shift right=.7ex, "x_2"'] \arrow[d, two heads, "t"'] \& E \arrow[d, two heads, "p"] \arrow[dr, "u"] \& \\ X \arrow[r, shift left=.7ex, "a"] \arrow[r, shift right=.7ex, "b"'] \& Q \arrow[r, "v"'] \& A
+\end{tikzcd}}}
+
+\newcommand{\figVIIItwentyfiveDescend}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3em,row sep=2.6em]
+\coprod_{i,j} D_i\times_E D_j \arrow[r, shift left=.6ex] \arrow[r, shift right=.6ex] \& \coprod_i D_i \arrow[r, two heads, "(r_i)"] \arrow[dr, "(x_i)"'] \& E \arrow[d, dashed, "\exists!\,x"] \\ \& \& E'
+\end{tikzcd}}}
+
+\newcommand{\figVIIItwentyfiveSheaf}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.2em,row sep=2.2em]
+\& \& R \arrow[dd, dashed, "\cong"] \\ N(I) \arrow[r, shift left=.6ex] \arrow[r, shift right=.6ex] \& N(E) \arrow[ur, two heads] \arrow[dr, two heads, "N(q)"'] \& \\ \& \& N(Q)
+\end{tikzcd}}}
+
+\newcommand{\figVIIItwentyfiveCompare}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[gr!70,fill=bg,line width=.7pt] (0,0) .. controls (-.3,1.4) and (1.4,2.3) .. (2.9,2.1) .. controls (4.6,2) and (5,.9) .. (4.5,.1) .. controls (4,-.8) and (.4,-.9) .. (0,0) -- cycle;
+\foreach \x/\y/\r in {.75/.35/.62,1.6/1.25/.68,2.2/.2/.72,3.2/1.15/.72,3.75/.2/.62} \draw[ac,line width=.8pt,fill=ac!12,fill opacity=.6] (\x,\y) circle (\r); \node at (4.75,1.9) {$C$}; \node at (1.6,1.3) {$A$}; \node at (3.75,.2) {$A'$};
+\node at (9.2,.7) {\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3em,row sep=2.6em]
+D \arrow[r] \arrow[dr] \& A \arrow[d] \\ \& C
+\end{tikzcd}}; \node[font=\small,align=center] at (9.2,-1) {every arrow $D\to C$ of the cover\\passes through some $A$ in $\mathcal{A}$};
+\end{tikzpicture}}{\lab{A basis is enough.} Think of $\mathcal{C}$ as all open sets and of $\mathcal{A}$ as the discs. Every $C$ is covered by the discs that lie in it (five are drawn). So the values of a sheaf on discs determine it.}}
+
+\newcommand{\figVIIItwentyfiveAb}{\drawing{\begin{tikzpicture}[x=.55cm,y=.55cm]
+\begin{scope} \draw[ac,line width=1.6pt] (-3.4,0) -- (3.4,0); \draw[bl,line width=1.6pt] (0,-3.4) -- (0,3.4); \draw[line width=.9pt,densely dashed] (-3.4,-3.4) -- (3.4,3.4);
+\foreach \x in {-3,...,3} \foreach \y in {-3,...,3} \fill[gr] (\x,\y) circle (1.1pt); \foreach \x in {-3,-2,-1,1,2,3} \node[pt] at (\x,\x) {}; \node[hot] at (0,0) {};
+\node[right] at (3.5,0) {$\mathbb{Z}\oplus 0$}; \node[above] at (0,3.45) {$0\oplus\mathbb{Z}$}; \node[right] at (3.45,3.4) {$\delta(n)=(n,n)$}; \node at (0,-4.3) {in $\mathbf{Ab}$: a direct sum}; \end{scope}
+\begin{scope}[shift={(14,0)}] \draw[blob] (-1.9,.2) ellipse (1.7 and 2.4); \draw[blob] (1.9,.2) ellipse (1.7 and 2.4); \fill[ac!12] (-1.9,.2) ellipse (1.7 and 2.4); \fill[bl!10] (1.9,.2) ellipse (1.7 and 2.4); \draw[line width=.9pt,densely dashed] (-3,-.6) -- (3,1.2); \foreach \x in {-2.6,-1.6,-.8,.9,1.7,2.6} \node[pt] at (\x,{.3+.3*\x}) {}; \node at (-1.9,3.2) {$S_1$}; \node at (1.9,3.2) {$S_2$}; \node at (0,-4.3) {in $\mathbf{Set}$: a disjoint union}; \end{scope}
+\end{tikzpicture}}{\lab{Why a direct sum is not a union.} Left: the diagonal meets the two summands only in $0$ (red). Its other points lie in neither, so the two pullbacks do not give $\mathbb{Z}$ back. Right: in a disjoint union every point of the dashed set lies in $S_1$ or in $S_2$.}}

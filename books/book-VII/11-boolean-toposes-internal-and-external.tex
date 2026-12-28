@@ -1,0 +1,386 @@
+\gdef\seclabel{Core}\sectionpage{11}{Boolean toposes, internal and external}{after Goldblatt, §7.3--7.4\par\lab{You need} \xref{sec-VII-8}{Sections 8} (classical and bivalent toposes),
+\xref{sec-VII-9}{9} (truth arrows, \(ℰ\)-validity) and
+\xref{sec-VII-10}{10} (the lattice of subobjects of \(d\))}
+
+\head{The question}
+
+The topos \(M_{2}\) validates every tautology
+(\xref{sec-VII-9}{section 9}), and yet the subobject \(⊤\) of its \(Ω\)
+has no complement (\xref{sec-VII-10}{section 10}). So when does a topos
+really obey classical logic?
+
+\head{The idea}
+
+A topos can satisfy excluded middle at two levels.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Externally}, every truth value satisfies ``\(p\) or not \(p\)'':
+  every subobject of 1 has a complement. This is exactly what
+  \(ℰ\)-validity of \(α ∨ {∼}α\) measures
+  (\xref{it-VII-11.5}{Theorem 11.5}).
+\item
+  \emph{Internally}, \(p ∨ ¬p = \operatorname{true}\) holds as an
+  equation of arrows on \(Ω\), with \(p\) a variable ranging over all of
+  \(Ω\), not only over its truth values. This is the condition that the
+  topos is Boolean, and it is equivalent to \(Ω ≅ 1 + 1\)
+  (\xref{it-VII-11.4}{Theorem 11.4} and
+  \xref{it-VII-11.7}{Theorem 11.7}).
+\end{itemize}
+
+\(M_{2}\) shows that the two levels differ. From outside it looks
+classical: it has two truth values and validates every tautology. From
+inside it is not: \(Ω\) has a third point \(\{0\}\), and at that point
+excluded middle fails.
+
+\figVIIelevenLevels
+
+Goldblatt's view is that for doing mathematics inside a topos, the
+internal logic is the one that counts.
+
+\head{Boolean toposes}
+
+Let \(ℰ\) be a topos. By \xref{it-VII-10.4}{Theorems 10.4},
+\xref{it-VII-10.5}{10.5} and \xref{it-VII-10.7}{10.7}, each
+\(\operatorname{Sub}(d)\) is a bounded distributive lattice. So, in the
+sense of \xref{it-VII-9.3}{Definition 9.3}, \(\operatorname{Sub}(d)\) is
+a Boolean algebra exactly when every subobject has a complement.
+
+\nexttarget{it-\bookid-11.1}\statement{Definition 11.1}{Boolean topos}{Goldblatt, §7.3}{\(ℰ\) is \emph{Boolean} if \(\operatorname{Sub}(d)\) is a Boolean
+algebra for every object \(d\).}
+
+To test this, only one candidate for the complement of \(f\) has to be
+tried, namely \({−}f\):
+
+\nopagebreak
+
+\nexttarget{it-\bookid-11.2}\statement{Proposition 11.2}{}{}{\(\operatorname{Sub}(d)\) is a Boolean algebra if and only if
+\(f ∪ {−}f ≃ 1_{d}\) for every subobject \(f\) of \(d\). In that case
+\({−}f\) is the complement of \(f\).}
+
+\emph{Proof.} Suppose \(f\) has a complement \(g\). Then
+\(f ∩ g ≃ 0_{d}\), so \(g ⊆ {−}f\) by \xref{it-VII-10.10}{Theorem 10.10}
+(b), and \(1_{d} ≃ f ∪ g ⊆ f ∪ {−}f\). Conversely, if
+\(f ∪ {−}f ≃ 1_{d}\), then \({−}f\) is a complement of \(f\), since
+\(f ∩ {−}f ≃ 0_{d}\) (\xref{it-VII-10.10}{Theorem 10.10} (c)).
+Complements are unique (\xref{it-VII-9.4}{Proposition 9.4} (a)). ∎
+
+\head{Seven forms of the same condition}
+
+\nexttarget{it-\bookid-11.3}\statement{Lemma 11.3}{}{}{In every topos, the two injections \(ι_{1}\), \(ι_{2}\;{:}\;1 → 1 + 1\)
+are disjoint: their pullback is 0.}
+
+\emph{Proof.} Let \(c\) be an object with
+\(ι_{1} ∘ {!}_{c} = ι_{2} ∘ {!}_{c}\) (a commuting square over \(ι_{1}\)
+and \(ι_{2}\) can only use \({!}_{c}\)). Composing with {[}true,
+false{]} gives
+\({\operatorname{true}} ∘ {!}_{c} = {\operatorname{false}} ∘ {!}_{c}\),
+so \({!}_{c}\) factors through the pullback of true along false, which
+is 0. An arrow \(c → 0\) makes \(c\) initial, so 0, with its unique
+arrows, is the pullback. ∎
+
+\nexttarget{it-\bookid-11.4}\statement{Theorem 11.4}{}{Goldblatt, Theorem 7.3.1}{For a topos \(ℰ\), the following are equivalent:
+
+\nopagebreak
+
+(1) \(ℰ\) is Boolean;
+
+(2) \(\operatorname{Sub}(Ω)\) is a Boolean algebra;
+
+(3) \(⊤\) has a complement in \(\operatorname{Sub}(Ω)\);
+
+(4) \(⊥\) is the complement of \(⊤\) in \(\operatorname{Sub}(Ω)\);
+
+(5) \(⊤ ∪ ⊥ ≃ 1_{Ω}\);
+
+(6) \(ℰ\) is classical: {[}true, false{]} : \(1 + 1 → Ω\) is an
+isomorphism;
+
+(7) the injection \(ι_{1}\;{:}\;1 → 1 + 1\) is a subobject classifier.}
+
+Here \(⊤\) and \(⊥\) are true and false seen as subobjects of \(Ω\). The
+walkthrough below proves the theorem.
+
+\xref{it-VII-11.4}{Theorem 11.4} also says that Booleanness is decided
+by a single subobject, \(⊤\) in \(\operatorname{Sub}(Ω)\). Since every
+subobject is a pullback of \(⊤\) (\xref{sec-VII-2}{section 2}), and
+pulling back preserves the lattice operations
+(\xref{it-VII-10.6}{Proposition 10.6}), a complement of \(⊤\) pulls back
+to a complement of every subobject.
+
+\figVIIelevenSplit
+
+\head{Proof, step by step: the seven forms of Booleanness (Theorem 11.4)}
+
+\begin{steps}
+\step{(1) \(⇒\) (2) \(⇒\) (3) \(⇒\) (4) \(⇒\) (5).}{Each condition is a weakening or a restatement of the previous one.}{The first two steps are special cases. (3) \(⇒\) (4) is
+\xref{it-VII-10.9}{Theorem 10.9}. (4) \(⇒\) (5) is part of the
+definition of a complement.}
+\step{(5) \(⇒\) (6).}{In a topos, monic and epic is iso.}{{[}true, false{]} is monic (\xref{it-VII-8.10}{Theorem 8.10}), and its
+image is \(⊤ ∪ ⊥\) (\xref{it-VII-10.3}{Theorem 10.3}), which is
+\(≃ 1_{Ω}\) by (5). So {[}true, false{]} is epic
+(\xref{ex-VII-7.12}{exercise 7.12}), and by
+\xref{it-VII-7.3}{Corollary 7.3} it is an isomorphism.}
+\step{(6) \(⇒\) (1).}{When \(Ω\) splits as ``true part \(+ \operatorname{false}\) part'',
+every object \(d\) splits along \(χ_{f}\) into ``where \(f\) holds \(+\)
+where \(f\) fails''.}{Let \(f\;{:}\;a ↣ d\). The pullback of true along \(χ_{f}\) is \(f\),
+and the pullback of false along \(χ_{f}\) is \({−}f\)
+(\xref{it-VII-10.10}{Theorem 10.10} (a)). By Fact 2
+(\xref{it-VII-7.9}{Theorem 7.9}), the pullback of {[}true, false{]}
+along \(χ_{f}\) is \([f, {−}f]\;{:}\;a + a^{\prime} → d\), where
+\(a^{\prime}\) is the domain of \({−}f\).
+
+\figVIIelevenPull
+
+A pullback of an isomorphism is an isomorphism, so \([f, {−}f]\) is an
+isomorphism; its image is \(1_{d}\), and \(f ∪ {−}f ≃ 1_{d}\) by
+\xref{it-VII-10.3}{Theorem 10.3}. By
+\xref{it-VII-11.2}{Proposition 11.2}, \(\operatorname{Sub}(d)\) is a
+Boolean algebra.}
+\step{(6) \(⇒\) (7).}{Composing with an isomorphism changes neither commuting squares nor
+their universal property.}{Let \(k =\) {[}true, false{]}, an isomorphism with
+\(k ∘ ι_{1} = \operatorname{true}\). For a monic \(f\), the arrow
+\(ψ = k^{-1} ∘ χ_{f}\) satisfies \(ψ ∘ f = ι_{1} ∘ {!}_{a}\), and a
+commuting square over \(ψ\) and \(ι_{1}\) becomes, after composing with
+\(k\), a commuting square over \(χ_{f}\) and true; so \(f\) is the
+pullback of \(ι_{1}\) along \(ψ\).
+
+If \(f\) is also the pullback of \(ι_{1}\) along \(ψ^{\prime}\), the
+same argument shows that \(f\) is the pullback of true along
+\(k ∘ ψ^{\prime}\), so \(k ∘ ψ^{\prime} = χ_{f}\) and
+\(ψ^{\prime} = ψ\).}
+\step{(7) \(⇒\) (6): the comparison arrow is {[}true, false{]}.}{The outer rectangle is a pullback because both squares are, and the only
+arrow \(1 → Ω\) along which true pulls back to 0 is false
+(\xref{it-VII-8.4}{Definition 8.4}).}{Let \(k\;{:}\;1 + 1 → Ω\) be the character of the monic \(ι_{1}\), so
+that \(ι_{1}\) is the pullback of true along \(k\) and
+\(k ∘ ι_{1} = \operatorname{true}\). By the pullback lemma, the pullback
+of true along \(k ∘ ι_{2}\) is the pullback of \(ι_{1}\) along
+\(ι_{2}\), which is 0 by \xref{it-VII-11.3}{Lemma 11.3}; so
+\(k ∘ ι_{2} = \operatorname{false}\), and \(k =\) {[}true, false{]}.
+
+\figVIIelevenPaste}
+\step{(7) \(⇒\) (6): \(k\) is an isomorphism.}{Two subobject classifiers are isomorphic, by the comparison arrows
+(\xref{sec-VII-2}{section 2}); \xref{it-VII-11.3}{Lemma 11.3} identifies
+the comparison arrow as {[}true, false{]}.}{To see that \(k\) is an isomorphism, let \(j\;{:}\;Ω → 1 + 1\) classify
+the subobject true with respect to the classifier \(ι_{1}\), so that
+true is the pullback of \(ι_{1}\) along \(j\). By the pullback lemma,
+\(ι_{1}\) is the pullback of \(ι_{1}\) along \(j ∘ k\), and so is it
+along 1; by the uniqueness in (7), \(j ∘ k = 1\). Likewise true is the
+pullback of true along \(k ∘ j\), and along \(1_{Ω}\), so
+\(k ∘ j = 1_{Ω}\). ∎}
+\end{steps}
+
+\head{The external side: what validity measures}
+
+\nexttarget{it-\bookid-11.5}\statement{Theorem 11.5}{}{Goldblatt, Theorem 7.4.2}{For a non-degenerate topos \(ℰ\), the following are equivalent:
+
+\nopagebreak
+
+(1) for every sentence \(α\), \(ℰ ⊨ α\) if and only if
+\(⊢_{\mathrm{CL}} α\);
+
+(2) \(ℰ ⊨ α ∨ {∼}α\) for every sentence \(α\);
+
+(3) \(\operatorname{Sub}(1)\) is a Boolean algebra.}
+
+Goldblatt omits the hypothesis ``non-degenerate'', but it is needed: in
+the degenerate topos every sentence is valid, so (1) fails while (2) and
+(3) hold.
+
+\emph{Proof.} (1) \(⇒\) (2): \(α ∨ {∼}α\) is axiom XII of CL.
+
+(2) \(⇒\) (3): let \(f\;{:}\;a ↣ 1\), and take an \(ℰ\)-valuation with
+\(V(π) = χ_{f}\). By \xref{it-VII-10.1}{Definition 10.1},
+\(V(π ∨ {∼}π) = {∨} ∘ ⟨χ_{f}, ¬ ∘ χ_{f}⟩\) is the character of
+\(f ∪ {−}f\). It equals true, the character of \(1_{1}\), so
+\(f ∪ {−}f ≃ 1_{1}\), and \(\operatorname{Sub}(1)\) is a Boolean algebra
+by \xref{it-VII-11.2}{Proposition 11.2}.
+
+(3) \(⇒\) (2): for any \(V\) and \(α\), \(V(α)\;{:}\;1 → Ω\) is the
+character of some \(f\;{:}\;a ↣ 1\), and \(V(α ∨ {∼}α)\) is the
+character of \(f ∪ {−}f ≃ 1_{1}\)
+(\xref{it-VII-11.2}{Proposition 11.2}); so it is true.
+
+(3) \(⇒\) (1): this needs the subobject \(f ⇛ g\) of
+\xref{sec-VII-12}{section 12}, and is \xref{it-VII-12.7}{Theorem 12.7}.
+∎
+
+The proof of (3) \(⇒\) (2) does not use non-degeneracy.
+
+\nexttarget{it-\bookid-11.6}\statement{Corollary 11.6}{}{Goldblatt, Theorem 7.4.1, and Corollary to Theorem 7.4.2}{(a) If \(ℰ\) is Boolean, then \(ℰ ⊨ α ∨ {∼}α\) for every \(α\); if
+moreover \(ℰ\) is non-degenerate, \(ℰ\) validates exactly the
+CL-theorems.
+
+(b) The converse fails: in \(M_{2}\), \(\operatorname{Sub}(1)\) is a
+Boolean algebra, so \(M_{2}\) validates exactly the CL-theorems, but
+\(M_{2}\) is not Boolean.}
+
+\emph{Proof.} (a) \(\operatorname{Sub}(1)\) is a Boolean algebra, so
+\xref{it-VII-11.5}{Theorem 11.5} applies ((3) \(⇒\) (2) needs no
+hypothesis).
+
+(b) In \(M_{2}\), 1 is a one-point set, so
+\(\operatorname{Sub}(1) = \{0_{1}, 1_{1}\}\), a two-element Boolean
+algebra, and \(M_{2}\) is non-degenerate. \(M_{2}\) is not classical
+(\xref{it-VII-8.15}{Theorem 8.15}, since 0 has no inverse in \(M_{2}\)),
+so it is not Boolean by \xref{it-VII-11.4}{Theorem 11.4}. ∎
+
+\head{Internal versus external}
+
+(Goldblatt, §7.4.) \(\operatorname{Sub}(d)\), and the set \(ℰ(1, Ω)\) of
+truth values, are sets that we form by looking at the topos from
+outside; they are not objects of \(ℰ\). The power object \(Ω^{d}\)
+(\xref{sec-VII-6}{section 6}) and the truth arrows on \(Ω\) are objects
+and arrows of \(ℰ\) itself: they are what a mathematician living inside
+\(ℰ\) can see.
+
+\xref{it-VII-11.5}{Theorem 11.5} is about the external logic:
+\(ℰ\)-validity only tests truth values \(1 → Ω\). The next result is the
+internal version of excluded middle, an equation between arrows
+\(Ω → Ω\).
+
+\nexttarget{it-\bookid-11.7}\statement{Theorem 11.7}{Excluded middle as a diagram}{Goldblatt, Theorem 7.4.3}{\(\operatorname{Sub}(Ω)\) is a Boolean algebra, that is, \(ℰ\) is
+Boolean, if and only if
+
+\display{\vee \circ \langle 1_\Omega, \neg \rangle = \mathrm{true}_\Omega : \Omega \to \Omega}}
+
+\emph{Proof.} The subobject \(⊤\) of \(Ω\) has character \(1_{Ω}\), and
+\({−}⊤\) has character \(¬ ∘ 1_{Ω} = ¬\). So \(⊤ ∪ {−}⊤\) has character
+\({∨} ∘ ⟨1_{Ω}, ¬⟩\), while \(1_{Ω}\), as a subobject of \(Ω\), has
+character \(\operatorname{true}_{Ω}\).
+
+Hence the equation holds if and only if \(⊤ ∪ {−}⊤ ≃ 1_{Ω}\), that is,
+\(⊤ ∪ ⊥ ≃ 1_{Ω}\) (\xref{it-VII-10.8}{Theorem 10.8}), which is condition
+(5) of \xref{it-VII-11.4}{Theorem 11.4}. ∎
+
+\figVIIelevenMiddle
+
+In \(\mathbf{Set}\) the equation says \(x ∨ ¬x = 1\) for
+\(x ∈ \{0, 1\}\): the truth table of excluded middle, read as an
+equation of functions.
+
+\head{Example: which of our toposes are Boolean}
+
+\begin{itemize}
+\tightlist
+\item
+  \(\mathbf{Set}\), \(\mathbf{Set}^{2}\) and \(\mathbf{Bn}(I)\) are
+  classical (\xref{sec-VII-8}{section 8} and
+  \xref{ex-VII-8.14}{exercise 8.14}), hence Boolean. So ``Boolean'' does
+  not mean ``two truth values'': \(\mathbf{Set}^{2}\) is Boolean with
+  four truth values, and \(\mathbf{Bn}(I)\) with \(2^{n}\) when \(I\)
+  has \(n\) points.
+\item
+  For a group \(G\), \(G\)-\(\mathbf{Set}\) is classical
+  (\xref{it-VII-8.15}{Theorem 8.15}), hence Boolean.
+\item
+  \(\mathbf{Set}^{→}\) is not Boolean. Its \(\operatorname{Sub}(1)\) is
+  the chain \(0 < s < 1\), in which \(s\) has no complement
+  (\xref{ex-VII-10.11}{exercise 10.11}). So even
+  \(\operatorname{Sub}(1)\) is not a Boolean algebra, and by
+  \xref{it-VII-11.5}{Theorem 11.5}, \(\mathbf{Set}^{→}\) does not
+  validate \(π ∨ {∼}π\), as \xref{ex-VII-9.15}{exercise 9.15} found by
+  computation.
+\item
+  \(M_{2}\) is in between. \(\operatorname{Sub}(1)\) has two elements,
+  so externally \(M_{2}\) validates all of classical logic
+  (\xref{it-VII-11.6}{Corollary 11.6}). Internally it is not Boolean:
+  \(Ω\) has three points and \(1 + 1\) two, \(⊤\) has no complement in
+  \(\operatorname{Sub}(Ω)\) (\xref{sec-VII-10}{section 10}, Example),
+  and \({∨} ∘ ⟨1_{Ω}, ¬⟩\) sends \(\{0\}\) to \(\{0\} ≠ \{0, 1\}\)
+  (\xref{sec-VII-9}{section 9}, Example).
+\end{itemize}
+
+\begin{mistakes}
+\mistake{Thinking that a topos which validates all tautologies is Boolean.}{Validity only sees \(\operatorname{Sub}(1)\); \(M_{2}\) validates all
+tautologies and is not Boolean (\xref{it-VII-11.6}{Corollary 11.6}).}
+\mistake{Thinking ``Boolean'' means ``two truth values''.}{Boolean means \(Ω ≅ 1 + 1\); \(\mathbf{Set}^{2}\) is Boolean with four
+truth values, and \(M_{2}\) has two truth values without being Boolean.}
+\mistake{Checking excluded middle only at true and false.}{\({∨} ∘ ⟨1_{Ω}, ¬⟩\) agrees with \(\operatorname{true}_{Ω}\) at true and
+false in every topos (\xref{it-VII-9.9}{Theorem 9.9}); the internal
+condition concerns all of \(Ω\), as an equation of arrows.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VII-12}{Section 12} shows that the implication of subobjects
+is \({−}f ∪ g\) exactly in Boolean toposes, and proves (3) \(⇒\) (1) of
+\xref{it-VII-11.5}{Theorem 11.5}. For a poset \(P\), the topos of
+functors \(P → \mathbf{Set}\) validates exactly the sentences valid on
+\(P\) as a Kripke frame
+(\xref{sec-VII-14}{sections 14}--\xref{sec-VII-16}{16}); it is Boolean
+only when the order of \(P\) is trivial. In Book VIII, the \emph{double
+negation topology} turns any topos into a Boolean one, by keeping only
+the sheaves for \(¬¬\) (Mac Lane and Moerdijk, chapter VI); this is the
+topos form of Cohen's forcing (\xref{sec-VI-12}{Book VI, section 12}).
+
+\takeaway{A topos is Boolean if and only if \(Ω ≅ 1 + 1\), if and only if the
+excluded middle equation \({∨} ∘ ⟨1_{Ω}, ¬⟩ = \operatorname{true}_{Ω}\)
+holds; it validates all tautologies as soon as \(\operatorname{Sub}(1)\)
+is Boolean, which is a strictly weaker, external condition.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-11.4}{11.4},
+\xref{ex-\bookid-11.8}{11.8}, \xref{ex-\bookid-11.11}{11.11},
+\xref{ex-\bookid-11.12}{11.12}, \xref{ex-\bookid-11.15}{11.15}.
+
+\exercise{11.1}{}{}{Show that \(\mathbf{Set}^{2}\) and \(\mathbf{Bn}(I)\) are Boolean.}
+\exercise{11.2}{}{}{Let \(G\) be a group and \(X\) a \(G\)-set. The \emph{orbit} of
+\(x ∈ X\) is \(\{g·x\;{:}\;g ∈ G\}\). Suppose that \(X\) has exactly
+\(n\) orbits. How many sub-\(G\)-sets has \(X\)? Describe the ordered
+set \(\operatorname{Sub}(X)\), and deduce that \(G\)-\(\mathbf{Set}\) is
+Boolean without using \xref{it-VII-8.15}{Theorem 8.15}.}
+\exercise{11.3}{}{}{Check that the excluded middle equation of
+\xref{it-VII-11.7}{Theorem 11.7} holds in \(\mathbf{Set}\).}
+\exercise{11.4}{}{}{Describe the subobject classifier \(ι_{1}\;{:}\;1 → 1 + 1\) of
+\(\mathbf{Set}^{2}\) given by \xref{it-VII-11.4}{Theorem 11.4} (7), and
+count the truth values of \(\mathbf{Set}^{2}\).}
+\exercise{11.5}{}{}{Find a topos that validates \(π ∨ {∼}π\) but is neither Boolean nor
+bivalent. (Try a product of two toposes, and see
+\xref{ex-VII-11.13}{exercise 11.13}.)}
+\exercise{11.6}{}{}{Show that \(\mathbf{Set}^{→}\) is not Boolean.}
+\exercise{11.7}{}{}{Let \(ℰ\) be a non-degenerate topos whose \(\operatorname{Sub}(1)\) is a
+chain. Show that \(ℰ ⊨ π ∨ {∼}π\) if and only if \(ℰ\) is bivalent. What
+does this say about \(\mathbf{Set}^{→}\) and about \(M_{2}\)?}
+\exercise{11.8}{}{}{Let \(ℰ\) be a non-degenerate Boolean topos. Show that
+\(ℰ ⊨ {∼}{∼}π ⊃ π\), and that \(ℰ ⊭ π ∧ {∼}π\).}
+\exercise{11.9}{◆}{}{In a Boolean topos, show that \({−}{−}f ≃ f\) for every subobject \(f\).}
+\exercise{11.10}{◆}{}{In a Boolean topos, show that \(¬ ∘ ¬ = 1_{Ω}\).}
+\exercise{11.11}{◆}{}{In \(M_{2}\)-\(\mathbf{Set}\), let \(X = \{a, b\}\) with
+\(0·a = 0·b = a\). Show that the sub-\(M_{2}\)-set \(\{a\}\) has no
+complement in \(\operatorname{Sub}(X)\), and compute \({−}\{a\}\).}
+\exercise{11.12}{◆}{}{In any topos, let \(x\;{:}\;1 → Ω\) classify the subobject \(s\) of 1.
+Show that \({∨} ∘ ⟨x, ¬ ∘ x⟩ = \operatorname{true}\) if and only if
+\(s\) has a complement in \(\operatorname{Sub}(1)\).}
+\exercise{11.13}{◆}{}{Let \(ℰ_{1}\) and \(ℰ_{2}\) be toposes. Show that the topos
+\(ℰ_{1} × ℰ_{2}\) (\xref{sec-VII-3}{section 3}) is Boolean if and only
+if \(ℰ_{1}\) and \(ℰ_{2}\) are.}
+\exercise{11.14}{◆}{}{In a Boolean topos, show that every monic \(f\;{:}\;a ↣ d\) is a
+coproduct injection: there are an object \(a^{\prime}\) and an
+isomorphism \(d ≅ a + a^{\prime}\) under which \(f\) becomes \(i_{a}\).}
+\exercise{11.15}{★}{}{Let \(M\) be a monoid, \(X\) an \(M\)-set and \(Y\) a sub-\(M\)-set.
+Show that \({−}Y =\) \{\(x\;{:}\;m·x ∉ Y\) for every \(m ∈ M\)\}, and
+that \(Y\) has a complement in \(\operatorname{Sub}(X)\) if and only if
+\(X ∖ Y\) is closed under the action. Deduce, without
+\xref{it-VII-8.15}{Theorem 8.15}, that \(M\)-\(\mathbf{Set}\) is Boolean
+if and only if \(M\) is a group.}
+
+\hinthead
+
+\hint{11.9}{By \xref{it-VII-11.2}{Proposition 11.2}, \({−}f\) is the complement of
+\(f\); what is the complement of \({−}f\)?}
+\hint{11.10}{Apply \xref{ex-VII-11.9}{exercise 11.9} to the subobject \(⊤\) of \(Ω\),
+whose character is \(1_{Ω}\).}
+\hint{11.11}{Use \xref{it-VII-10.10}{Theorem 10.10} (b): \({−}\{a\}\) is the largest
+sub-\(M_{2}\)-set disjoint from \(\{a\}\).}
+\hint{11.12}{By \xref{it-VII-10.1}{Definition 10.1}, \({∨} ∘ ⟨x, ¬ ∘ x⟩\) is the
+character of \(s ∪ {−}s\); then use the argument of
+\xref{it-VII-11.2}{Proposition 11.2}.}
+\hint{11.13}{Everything in \(ℰ_{1} × ℰ_{2}\) is computed in each coordinate; use
+condition (6) of \xref{it-VII-11.4}{Theorem 11.4}.}
+\hint{11.14}{Use \xref{ex-VII-10.12}{exercise 10.12} with \(g = {−}f\).}
+\hint{11.15}{For the formula, use \xref{it-VII-10.10}{Theorem 10.10} (b). For
+``Boolean implies group'', apply the criterion to \(X = M\), acting on
+itself by multiplication, and \(Y = \{n \ast m\;{:}\;n ∈ M\}\).}

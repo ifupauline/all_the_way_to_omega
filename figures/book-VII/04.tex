@@ -1,0 +1,51 @@
+% Section VII.4
+\newcommand{\figVIIfourBundle}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thinline] (-.6,0) -- (6.2,0); \node[right] at (6.3,0) {$I$};
+\foreach \x/\n in {.4/3,2/2,3.6/0,5.2/4} {\draw[blob] (\x,1.75) ellipse (.42 and 1.15); \node[pt] at (\x,0) {}; \ifnum\n>0 \foreach \k in {1,...,\n} \node[pt] at (\x,{1.75+.5*(\k-(\n+1)/2)}) {}; \fi}
+\node at (3.6,1.75) {$\varnothing$}; \node[below] at (.4,-.05) {$i$}; \node[left] at (-.1,1.75) {$A_i$}; \draw[act] (6.45,1.7) -- node[right,text=black] {$p$} (6.45,.35); \node at (6.45,1.95) {$A$};
+\node[right,align=left,font=\small,gr] at (7.2,1.6) {no element: an element\\must pick one point\\in every column};
+\end{tikzpicture}}{\lab{One set over each point.} The function $p\colon A\to I$ sends every point of a column to the point below it. One column may be empty; this does not make the whole bundle empty.}}
+
+\newcommand{\figVIIfourSheaf}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thinline] (-3.6,0) -- (3.6,0); \node[right] at (3.7,0) {$I$};
+\draw[gr,line width=.9pt] (-3.6,1.1) .. controls (-1.5,.75) and (1,1.35) .. (3.6,1);
+\draw[gr,line width=.9pt] (-1.6,2) .. controls (-.3,2.35) and (.9,2.3) .. (2.3,1.9); \draw[fill=white,line width=.6pt] (-1.6,2) circle (2pt) (2.3,1.9) circle (2pt);
+\begin{scope}\clip (-.5,1.6) rectangle (.9,2.6); \draw[ac,line width=2.4pt] (-1.6,2) .. controls (-.3,2.35) and (.9,2.3) .. (2.3,1.9);\end{scope}
+\draw[ac,line width=2.4pt] (-.5,0) -- (.9,0); \node[hot,label=above:$x$] at (.2,2.2) {}; \node[hot,label=below:$p(x)$] at (.2,0) {};
+\draw[thinline,dashed] (-.5,2.1) -- (-.5,.08) (.9,2.18) -- (.9,.08); \node[right] at (3.7,1.5) {$A$}; \draw[act] (3.95,1.2) -- node[right,text=black] {$p$} (3.95,.3);
+\end{tikzpicture}}{\lab{A sheaf lies over its base in sheets.} The thick piece of $A$ around $x$ is an exact copy of the thick piece of $I$ below it. The upper sheet covers only an open part of $I$.}}
+
+\newcommand{\figVIIfourCharacter}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thinline] (-.5,0) -- (3.5,0); \node[font=\small,gr] at (1.5,-.85) {$B$, and the values of $\chi_A$};
+\foreach \x/\l in {.2/1,1.5/2,2.8/3} {\node[pt,label=below:$\l$] at (\x,0) {}; \draw[blob] (\x,1.45) ellipse (.45 and 1);}
+\node[hot,label={[xshift=3mm]right:$1$}] at (.2,1.9) {}; \node[pt,label={[xshift=3mm]right:$0$}] at (.2,1) {}; \node[hot,label={[xshift=3mm]right:$1$}] at (1.5,1.45) {}; \node[pt,label={[xshift=3mm]right:$0$}] at (2.8,2) {}; \node[pt,label={[xshift=3mm]right:$0$}] at (2.8,1.45) {}; \node[pt,label={[xshift=3mm]right:$0$}] at (2.8,.9) {};
+\begin{scope}[shift={(6.6,0)}]
+\draw[thinline] (-.5,0) -- (3.5,0); \node[font=\small,gr] at (1.5,-.85) {$\Omega=2\times I$};
+\foreach \x/\l in {.2/1,1.5/2,2.8/3} {\node[pt,label=below:$\l$] at (\x,0) {}; \draw[blob] (\x,1.45) ellipse (.45 and 1); \node[pt] at (\x,1.95) {}; \node[pt] at (\x,.95) {};}
+\node[left] at (-.35,1.95) {$1$}; \node[left] at (-.35,.95) {$0$};
+\draw[ac,line width=1pt,dashed] (.2,1.95) -- (1.5,1.95) -- (2.8,.95); \node[hot] at (.2,1.95) {}; \node[hot] at (1.5,1.95) {}; \node[hot] at (2.8,.95) {};
+\end{scope}
+\end{tikzpicture}}{\lab{Bundles over $I=\{1,2,3\}$.} Left: the red points form a sub-bundle $A$ of $B$, and its character says $1$ or $0$ at each point. Right: a truth value picks $1$ or $0$ in every column. The red one says ``true at $1$ and $2$, false at $3$'': it is the subset $\{1,2\}$ of $I$.}}
+
+\newcommand{\figVIIfourGerms}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\i/\t/\v in {0/-.1/{$i$ is outside: false}/{[\varnothing]_i},4.6/.55/{$i$ is on the boundary}/{\text{between}},9.2/1.2/{$i$ is inside: true}/{[I]_i}} {\begin{scope}[shift={(\s,0)}]
+\fill[bl!12] ({\i-.45},-.3) rectangle ({\i+.45},.3); \draw[bl,line width=.6pt,dashed] ({\i-.45},-.3) rectangle ({\i+.45},.3);
+\draw[thinline] (-1.2,0) -- (2.2,0); \draw[ac,line width=2.6pt] (.55,0) -- (2.2,0); \draw[fill=white,line width=.7pt] (.55,0) circle (2.2pt);
+\draw[->,line width=.6pt] (\i,-.75) -- (\i,-.12); \node[below] at (\i,-.7) {$i$}; \node[bl] at (\i,.55) {$W$}; \node[ac,above] at (1.95,.05) {$U$};
+\node[font=\small,anchor=base] at (.5,-1.6) {\t}; \node at (.5,1.25) {$\v$};
+\end{scope}}
+\end{tikzpicture}}{\lab{What does $U$ look like near $i$?} Look only through the window $W$, which may be as small as you like. On the left the window shows nothing of $U$, on the right it shows only $U$. In the middle every window shows points of $U$ and points outside $U$.}}
+
+\newcommand{\figVIIfourSierpinski}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob,rounded corners=9pt] (-.6,-.4) rectangle (4,.4); \draw[ac!70,fill=ac!12,line width=.7pt] (3.4,0) circle (.32); \node[pt] at (0,0) {}; \node[hot] at (3.4,0) {}; \node[below] at (0,-.42) {$0$}; \node[below] at (3.4,-.42) {$1$}; \node[right] at (4.2,0) {$S$};
+\draw[blob] (0,2) ellipse (.6 and .95); \draw[blob] (3.4,2) ellipse (.6 and .95); \node[left] at (-.75,2) {$A_0$}; \node[right] at (4.1,2) {$A_1$};
+\node[pt] (a) at (0,2.5) {}; \node[pt] (b) at (0,1.95) {}; \node[pt] (c) at (0,1.45) {}; \node[pt] (p) at (3.4,2.3) {}; \node[pt] (q) at (3.4,1.75) {}; \node[pt] (r) at (3.4,1.3) {};
+\draw[act] (a) -- (p); \draw[act] (b) -- (p); \draw[act] (c) -- (q);
+\node[right,align=left,font=\small,gr] at (5.3,2) {each arrow is one\\section over $S$}; \node[right,align=left,font=\small,gr] at (5.3,0) {open sets: $\varnothing$, $\{1\}$, $S$};
+\end{tikzpicture}}{\lab{A sheaf over two points is a function.} The point $0$ has no small neighbourhood: every open set that contains $0$ contains $1$ too. So a germ over $0$ always continues to a germ over $1$.}}
+
+\newcommand{\figVIIfourFive}{\inlinedrawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (e) at (0,0) {$[\varnothing]_0$}; \node (l) at (-1.7,.85) {$[(-\infty,0)]_0$}; \node (r) at (1.7,.85) {$[(0,\infty)]_0$}; \node (u) at (0,1.7) {$[\mathbb R\setminus\{0\}]_0$}; \node (t) at (0,2.65) {$[\mathbb R]_0$};
+\draw[thinline] (e) -- (l) -- (u) -- (r) -- (e) (u) -- (t);
+\node[right,font=\small,gr] at (.8,2.65) {true}; \node[right,font=\small,gr] at (.8,-.05) {false};
+\end{tikzpicture}}}

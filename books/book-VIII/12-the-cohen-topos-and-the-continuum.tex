@@ -1,0 +1,551 @@
+\gdef\seclabel{When needed}\sectionpage{12}{The Cohen topos and the continuum hypothesis}{after Mac Lane and Moerdijk, §VI.1--3\par\lab{You need} \xref{sec-VIII-5}{Sections 5} (the dense topology), \xref{sec-VIII-6}{6}
+(the associated sheaf functor) and \xref{sec-VIII-10}{10}
+(Lawvere--Tierney topologies); \xref{sec-VII-11}{Book VII, sections 11}
+(Boolean toposes), \xref{sec-VII-20}{20} (choice) and
+\xref{sec-VII-21}{21} (natural numbers objects)\par\lab{When needed:} for the independence of the continuum hypothesis;
+\xref{sec-VIII-13}{sections 13} and \xref{sec-VIII-14}{14} use only
+\xref{it-VIII-12.1}{Proposition 12.1},
+\xref{it-VIII-12.3}{Theorem 12.3}, \xref{it-VIII-12.6}{Definition 12.6}
+and \xref{it-VIII-12.7}{Lemma 12.7}.}
+
+\head{The question}
+
+The \emph{continuum hypothesis} says that no set is strictly between
+\(ℕ\) and its power set in size. We build a topos in which excluded
+middle and the axiom of choice hold, which has a natural numbers object,
+and in which the continuum hypothesis is false.
+
+\head{The idea}
+
+A large set \(B\) cannot be injected into \(𝒫(ℕ)\). Cohen's idea is to
+add the injection anyway. We cannot write it down, but we can write down
+finite pieces of information about it: ``\(n\) belongs to the \(b\)-th
+subset'', ``\(m\) does not''. These are the conditions. They form an
+ordered set \(P\), in which a condition with more information is
+smaller.
+
+\figVIIItwelveTable
+
+A presheaf on \(P\) is a set that changes as the information grows: new
+elements can appear, and different elements can become equal. The
+presheaf \(A\) of \xref{it-VIII-12.5}{Proposition 12.5} below records
+what is known so far.
+
+Presheaves on \(P\) have the wrong logic: a question that is still open
+counts as neither true nor false. Passing to \(¬¬\)-sheaves repairs
+this. Something is now true at \(p\) if it can never be refuted later,
+that is, if it becomes true on a dense set of extensions. The result is
+classical logic, and the partial descriptions glue to an actual arrow
+\(c(B) ↣ Ω^{N}\). (Here \(N\) is the object of natural numbers of the
+new topos, and \(c(B)\) is the set \(B\) carried over into it; both are
+defined below.)
+
+\figVIIItwelveDense
+
+There is a danger. The new universe might also contain a new surjection
+from \(N\) onto \(c(𝒫(ℕ))\). Then the big set would have become small,
+and nothing would be gained. The \emph{countable chain condition}
+excludes this: an element of the new universe has only countably many
+possible values in the old one. So the new topos can add subsets of
+\(ℕ\), but it cannot make uncountable sets countable.
+\xref{ex-VIII-12.14}{Exercise 12.14} shows a poset for which this goes
+wrong.
+
+\head{What we need from Book VII}
+
+\emph{Boolean toposes.} By \xref{it-VII-11.4}{Book VII, Theorem 11.4}, a
+topos \(ℰ\) is Boolean if and only if \(S ∨ ¬S = E\) for every subobject
+\(S\) of every object \(E\), if and only if {[}true, false{]} :
+\(1 + 1 → Ω\) is an isomorphism. By
+\xref{it-VI-11.4}{Book VI, Definition 11.4} and
+\xref{it-VI-11.5}{Proposition 11.5}, this is also equivalent to
+\(¬¬S = S\) for all \(S\).
+
+\emph{Recall.} Natural numbers objects (NNO) are defined in
+\xref{it-VII-21.1}{Book VII, Definition 21.1}. The \emph{axiom of
+choice} AC for \(ℰ\) says that every epic splits (ES in
+\xref{it-VII-20.1}{Book VII, Definition 20.1}).
+
+\head{The natural numbers and the constant sheaves}
+
+\nexttarget{it-\bookid-12.1}\statement{Proposition 12.1}{NNOs travel}{Mac Lane and Moerdijk, §VI.1}{Let \(g^{*}\;{:}\;ℰ → ℱ\) be left adjoint to \(g_{*}\;{:}\;ℱ → ℰ\), with
+\(g^{*}(1) ≅ 1\). If \(N\) is an NNO in \(ℰ\), then \(g^{*}(N)\) is one
+in \(ℱ\). So every Grothendieck topos has an NNO, the sheaf \(aΔ(ℕ)\),
+which is a coproduct of copies of 1 indexed by \(ℕ\).}
+
+\emph{Proof.} Let \(x\;{:}\;1 → X\) and \(f\;{:}\;X → X\) be arrows of
+\(ℱ\). Arrows \(h\;{:}\;g^{*}(N) → X\) with \(h ∘ g^{*}(0) = x\) and
+\(h ∘ g^{*}(s) = f ∘ h\) correspond under the adjunction to arrows
+\(N → g_{*}(X)\) that satisfy the recursion equations for the transpose
+of \(x\) and for \(g_{*}(f)\). There is exactly one of these.
+
+For \(\operatorname{Sh}(𝒞, J)\), use
+\(a ∘ Δ\;{:}\;\mathbf{Set} → \operatorname{Sh}(𝒞, J)\), which has a
+right adjoint and preserves 1 and coproducts. ∎
+
+\emph{Constant sheaves.} In a Grothendieck topos we write
+\(c(S) = aΔ(S)\), the coproduct of \(S\) copies of 1, for a set \(S\).
+The functor \(c\) preserves colimits and finite limits, so it preserves
+monics. Mac Lane and Moerdijk write a hat over \(S\).
+
+\head{Double negation makes a topos Boolean}
+
+\nexttarget{it-\bookid-12.2}\statement{Lemma 12.2}{Logic of closed subobjects}{Mac Lane and Moerdijk, Lemma VI.1.2}{Let \(j\) be a Lawvere--Tierney topology on \(ℰ\) with closure operator
+cl, and \(F\) a \(j\)-sheaf. The subobjects of \(F\) in
+\(\operatorname{Sh}_{j}(ℰ)\) are its closed subobjects in \(ℰ\)
+(\xref{sec-VIII-10}{section 10}). Among these, meets and implications
+are those of \(ℰ\), the least element is \(\operatorname{cl}(0)\), the
+join of \(S\) and \(T\) is \(\operatorname{cl}(S ∨ T)\), and the
+negation of \(S\) is \(S ⇒ \operatorname{cl}(0)\).}
+
+\emph{Proof.} A meet of closed subobjects is closed, since cl preserves
+meets. The statements on \(\operatorname{cl}(0)\) and joins hold because
+\(\operatorname{cl}(R)\) is the smallest closed subobject that contains
+\(R\).
+
+For \(S\) and \(T\) closed, let \(R ≤ (S ⇒ T)\), that is \(R ∧ S ≤ T\).
+Then \(\operatorname{cl}(R) ∧ S = \operatorname{cl}(R ∧ S) ≤ T\), so
+\(\operatorname{cl}(R) ≤ (S ⇒ T)\). Taking \(R = (S ⇒ T)\) shows that
+\(S ⇒ T\) is closed. It has the defining property of an implication
+among all subobjects, hence among the closed ones. ∎
+
+\nexttarget{it-\bookid-12.3}\statement{Theorem 12.3}{Double negation sheaves}{Mac Lane and Moerdijk, Theorem VI.1.3, Corollary VI.1.5}{(a) In every topos \(ℰ\), \(j = ¬¬\) is a Lawvere--Tierney topology, and
+\(\operatorname{Sh}_{j}(ℰ)\) is a Boolean topos.
+
+(b) On \(\operatorname{PSh}(𝒞)\), \(¬¬\) is the dense topology of
+\xref{sec-VIII-5}{section 5}: a sieve \(S\) covers \(C\) if and only if
+every \(f\;{:}\;D → C\) has some \(g\) with \(f ∘ g ∈ S\).}
+
+\head{Proof of Theorem 12.3}
+
+\begin{steps}
+\step{(a) \(¬¬\) is a topology.}{}{In a Heyting algebra \(S ≤ ¬¬S\), \(¬¬¬¬S = ¬¬S\) and
+\(¬¬(S ∧ T) = ¬¬S ∧ ¬¬T\) (\xref{ex-VIII-12.2}{exercise 12.2}). Inverse
+images preserve \(¬\) (\xref{it-VII-10.6}{Book VII, Proposition 10.6}).
+So \(¬¬\) is a natural closure operator on subobjects, and these
+correspond to the Lawvere--Tierney topologies
+(\xref{sec-VIII-10}{section 10}).}
+\step{(a) Its sheaves form a Boolean topos.}{}{Let \(F\) be a sheaf and \(S ⊆ F\) closed, so \(¬¬S = S\). Here
+\(\operatorname{cl}(0) = ¬¬0 = 0\), so by
+\xref{it-VIII-12.2}{Lemma 12.2} the negation of \(S\) in
+\(\operatorname{Sh}_{j}(ℰ)\) is \(¬S\), the same as in \(ℰ\). The join
+of \(S\) and \(¬S\) there is \(¬¬(S ∨ ¬S) = ¬(¬S ∧ ¬¬S) = ¬0 = F\). So
+\(\operatorname{Sh}_{j}(ℰ)\) is Boolean.}
+\step{(b) The covering sieves.}{}{For \(A ⊆ P\) in \(\operatorname{PSh}(𝒞)\) and \(x ∈ P(C)\), \(x\) lies
+in \((¬A)(C)\) if and only if \(x·f ∉ A\) for every \(f\) into \(C\)
+(\xref{sec-VIII-1}{section 1}). Applying this twice, \(x ∈ (¬¬A)(C)\) if
+and only if every \(f\) into \(C\) has some \(g\) with \(x·f·g ∈ A\).
+That is, the sieve \(\{f\;{:}\;x·f ∈ A\}\) covers \(C\) in the dense
+topology, which describes the closure for that topology
+(\xref{sec-VIII-10}{section 10}). ∎}
+\end{steps}
+
+For a poset \(P\) we write \(\operatorname{Sh}(P, ¬¬)\) for this topos.
+An arrow \(q → p\) of \(P\) means \(q ≤ p\), and a down-closed set \(D\)
+of elements below \(p\) covers \(p\) if it is \emph{dense below \(p\)}:
+for every \(q ≤ p\) there is \(r ≤ q\) with \(r ∈ D\).
+
+\head{Example: double negation sheaves on a small poset}
+
+Let \(P = \{a, b, t\}\) with \(a < t\), \(b < t\), and \(a\) and \(b\)
+incomparable.
+
+\emph{Dense sets.} Below \(a\), only \(\{a\}\) is dense, so \(a\) is
+covered only by the maximal sieve. Below \(t\), a down-set is dense if
+and only if it contains \(a\) and \(b\). So the only non-trivial
+covering sieve is \(\{a, b\}\) on \(t\).
+
+\emph{Sheaves.} A matching family for \(\{a, b\}\) is any pair of
+elements of \(F(a)\) and \(F(b)\), as nothing lies below both. So \(F\)
+is a sheaf if and only if \(F(t) → F(a) × F(b)\) is a bijection. Hence
+\(\operatorname{Sh}(P, ¬¬) ≃ \mathbf{Set}^{2}\), by
+\(F ↦ (F(a), F(b))\).
+
+\emph{Constant sheaves.} Here \(c(S)\) is \((S, S)\), so
+\(c(S)(t) = S × S\), although \(ΔS(t) = S\).
+
+\emph{Logic.} \(\operatorname{PSh}(P)\) has five truth values: \(∅\),
+\(\{a\}\), \(\{b\}\), \(\{a, b\}\) and \(P\). It is not Boolean, since
+for \(S = \{a\}\) we get \(¬S = \{b\}\) and \(S ∪ ¬S ≠ P\). In
+\(\operatorname{Sh}(P, ¬¬)\) the closed ones remain: \(∅\), \(\{a\}\),
+\(\{b\}\) and \(P\). This is a Boolean algebra with four elements. So
+this topos is Boolean but not two-valued.
+
+\figVIIItwelveSmall
+
+\head{Cohen's conditions}
+
+\nexttarget{it-\bookid-12.4}\statement{Definition 12.4}{Cohen's conditions}{Mac Lane and Moerdijk, §VI.2}{Let \(B\) be a set. A \emph{condition} is a function \(p\) with values
+in \(\{0, 1\}\) whose domain \(\operatorname{dom}(p)\) is a finite
+subset of \(B × ℕ\). Put \(q ≤ p\) if \(q\) extends \(p\). This gives a
+poset \(P\). Two conditions are \emph{compatible} if they have a common
+extension, that is, if they agree on the intersection of their domains.
+
+For \(B\) with \(| B| > | 𝒫(ℕ)|\), the \emph{Cohen topos} is
+\(\operatorname{Sh}(P, ¬¬)\).}
+
+The order is the same as in the example: smaller means more information,
+and an open question may be decided in different ways further down.
+
+\note{\textbf{Compare.} In the table of ``The idea'', a condition fills
+finitely many cells. An extension fills more cells and changes none.}
+
+\head{\(B\) new subsets of \(ℕ\)}
+
+\nexttarget{it-\bookid-12.5}\statement{Proposition 12.5}{\(B\) new subsets of \(ℕ\)}{Mac Lane and Moerdijk, VI.2.3--VI.2.5}{In \(\operatorname{Sh}(P, ¬¬)\), with \(N = c(ℕ)\) the NNO and \(Ω\) the
+subobject classifier, there is a monic \(c(B) ↣ Ω^{N}\).}
+
+\head{Proof of Proposition 12.5, step by step}
+
+\begin{steps}
+\step{What is known at stage \(p\).}{}{In \(\operatorname{PSh}(P)\) let \(A ⊆ Δ(B × ℕ)\) be the subpresheaf
+\(A(p) = \{(b, n)\;{:}\;p(b, n) = 1\}\). (Mac Lane and Moerdijk use the
+value 0.)}
+\step{\(A\) is closed.}{}{Suppose \(p(b, n) ≠ 1\). Then some \(q ≤ p\) has \(q(b, n) = 0\), and no
+\(r ≤ q\) has \((b, n) ∈ A(r)\). So \((b, n) ∉ (¬¬A)(p)\).}
+\step{The arrow.}{}{So the character of \(A\) is an arrow \(ΔB × Δℕ → Ω_{j}\), where
+\(j = ¬¬\) and \(Ω_{j}\) classifies closed subobjects. It is the
+subobject classifier of \(\operatorname{Sh}(P, ¬¬)\)
+(\xref{sec-VIII-10}{section 10}). Its transpose is
+\(g\;{:}\;ΔB → Ω_{j}^{Δℕ}\). An element \(b\) at stage \(p\) is sent to
+the subpresheaf \(A_{b}\) of \(Δℕ\), restricted to stages below \(p\),
+where \(n ∈ A_{b}(q)\) if and only if \(q(b, n) = 1\).}
+\step{\(g\) is monic.}{}{Let \(b ≠ b^{\prime}\) and let \(p\) be a condition. As
+\(\operatorname{dom}(p)\) is finite, some \(n\) has \((b, n)\) and
+\((b^{\prime}, n)\) outside \(\operatorname{dom}(p)\). Extend \(p\) to
+\(q\) with \(q(b, n) = 1\) and \(q(b^{\prime}, n) = 0\). Then
+\(n ∈ A_{b}(q)\) and \(n ∉ A_{b^{\prime}}(q)\). So \(b\) and
+\(b^{\prime}\) have different images at stage \(p\).
+
+\figVIIItwelveSeparate}
+\step{Sheafify.}{}{The functor \(a\) preserves monics, so
+\(a(g)\;{:}\;c(B) → a(Ω_{j}^{Δℕ})\) is monic. The exponential
+\(Ω_{j}^{Δℕ}\) is a sheaf (\xref{sec-VIII-6}{section 6}). It is
+isomorphic to \(Ω_{j}^{N}\), since for every presheaf \(X\)
+
+\display{\begin{aligned}
+\mathrm{Hom}(X \times \Delta\mathbb{N}, \Omega_j) &\cong \mathrm{Hom}(aX \times a\Delta\mathbb{N}, \Omega_j) \\ &\cong \mathrm{Hom}(aX, \Omega_j^{N}) \cong \mathrm{Hom}(X, \Omega_j^{N}).
+\end{aligned}}
+
+The middle terms are \(\operatorname{Hom}\)-sets of sheaves. ∎}
+\end{steps}
+
+\head{Strictly smaller, inside a topos}
+
+\nexttarget{it-\bookid-12.6}\statement{Definition 12.6}{Object of epics; strict inequality}{Mac Lane and Moerdijk, §VI.3}{For objects \(X\) and \(Y\) of a topos, let \(I ⊆ Y^{X} × Y\) be the
+image of ⟨\(π_{1}\), ev⟩ : \(Y^{X} × X → Y^{X} × Y\), and let
+\(\operatorname{Epi}(X, Y) = ∀_{π}(I) ⊆ Y^{X}\), where
+\(π\;{:}\;Y^{X} × Y → Y^{X}\) is the projection. We write \(X < Y\) if
+there is a monic \(X ↣ Y\) and \(\operatorname{Epi}(X, Y) ≅ 0\).}
+
+In \(\mathbf{Set}\), \(I\) is the set of pairs \((h, y)\) such that
+\(y\) is a value of \(h\). The functions \(h\) for which all \(y\) have
+this property are the surjections.
+
+\nexttarget{it-\bookid-12.7}\statement{Lemma 12.7}{}{Mac Lane and Moerdijk, Lemma VI.3.2 and Corollary VI.3.3}{An arrow \(f\;{:}\;E → Y^{X}\) with transpose
+\(f^{\prime}\;{:}\;E × X → Y\) factors through
+\(\operatorname{Epi}(X, Y)\) if and only if
+\(⟨π_{1}, f^{\prime}⟩\;{:}\;E × X → E × Y\) is epic. So if
+\(\operatorname{Epi}(X, Y) ≅ 0\) in a non-degenerate topos, there is no
+epic \(X → Y\).}
+
+\emph{Proof.} The image of \(f × 1_{Y}\) is
+\((\text{image of }f)\times Y\). So, by the adjunction
+\(π^{-1} ⊣ ∀_{π}\) (\xref{it-VII-27.4}{Book VII, Theorem 27.4}), \(f\)
+factors through \(∀_{π}(I)\) if and only if \(f × 1_{Y}\) factors
+through \(I\), that is \((f × 1_{Y})^{-1}(I) = E × Y\).
+
+Images are stable under pullback
+(\xref{it-VII-7.10}{Book VII, Theorem 7.10}), so \((f × 1_{Y})^{-1}(I)\)
+is the image of the pullback of ⟨\(π_{1}\), ev⟩ along \(f × 1_{Y}\),
+which is \(⟨π_{1}, f^{\prime}⟩\).
+
+\figVIIItwelveEpi
+
+For the last statement take \(E = 1\): an epic \(X → Y\) would give an
+arrow \(1 → 0\). ∎
+
+\head{Only countably many disjoint pieces}
+
+\nexttarget{it-\bookid-12.8}\statement{Definition 12.8}{Souslin property}{Mac Lane and Moerdijk, §VI.3}{An object \(X\) of a topos has the \emph{Souslin property} if every
+family of pairwise disjoint non-zero subobjects of \(X\) is countable. A
+Grothendieck topos has the Souslin property if its objects with this
+property \emph{generate}: whenever \(u ≠ v\;{:}\;Y → Z\), some arrow
+\(x\;{:}\;X → Y\) from such an object has \(u ∘ x ≠ v ∘ x\).}
+
+\head{The continuum hypothesis fails}
+
+\nexttarget{it-\bookid-12.9}\statement{Theorem 12.9}{The continuum hypothesis fails}{Mac Lane and Moerdijk, Theorem VI.2.1}{The Cohen topos is a Boolean topos with a natural numbers object \(N\).
+It satisfies the axiom of choice, and it has an object \(K\) with
+
+\display{N \;<\; K \;<\; \Omega^{N}.}}
+
+The object \(K\) is the old power set, \(c(𝒫(ℕ))\). It stays strictly
+larger than \(N\), but the new \(Ω^{N}\) now contains the still larger
+\(c(B)\).
+
+\figVIIItwelveTower
+
+\head{Proof, step by step: the continuum hypothesis fails (Theorem 12.9)}
+
+Let \(ℰ = \operatorname{Sh}(P, ¬¬)\) be the Cohen topos, with
+\(| B| > | 𝒫(ℕ)|\), and \(K = c(𝒫(ℕ))\).
+
+\begin{steps}
+\step{Classical logic and \(ℕ\).}{\xref{it-VIII-12.3}{Theorem 12.3} and
+\xref{it-VIII-12.1}{Proposition 12.1}.}{\(ℰ\) is Boolean and has the NNO \(N = c(ℕ)\).}
+\step{Choice.}{It is generated by the objects \(a(y(p))\), which are subobjects of 1
+(\xref{ex-VIII-12.5}{exercise 12.5}), and its lattices of subobjects are
+complete (\xref{sec-VIII-7}{section 7}).
+\xref{it-VIII-12.10}{Theorem 12.10} below applies.}{\(ℰ\) satisfies AC.}
+\step{The monics.}{\(ℕ\) injects into \(𝒫(ℕ)\) and \(𝒫(ℕ)\) into \(B\), and \(c\) preserves
+monics. The last one is \xref{it-VIII-12.5}{Proposition 12.5}.}{There are monics \(N ↣ K ↣ c(B) ↣ Ω^{N}\).}
+\step{Few disjoint pieces.}{The \(a(y(p))\) generate, and the property passes to subobjects, so it
+is enough that 1 has it. A subobject of 1 in \(ℰ\) is a closed down-set
+\(U ⊆ P\), and it is zero only if it is empty, since the empty presheaf
+is a sheaf here.
+
+Given pairwise disjoint non-zero \(U_{i}\), choose \(p_{i} ∈ U_{i}\). A
+common extension of \(p_{i}\) and \(p_{j}\) would lie in
+\(U_{i} ∩ U_{j}\), so the \(p_{i}\) are pairwise incompatible. By
+\xref{ex-VIII-12.15}{exercise 12.15} there are only countably many.}{\(ℰ\) has the Souslin property.}
+\step{The old strict inequalities survive.}{There is no surjection \(ℕ → 𝒫(ℕ)\), by Cantor's theorem
+(\xref{it-V-8.3}{Book V, Theorem 8.3}), and no surjection \(𝒫(ℕ) → B\),
+since \(| B| > | 𝒫(ℕ)|\). All these sets are infinite, so
+\xref{it-VIII-12.11}{Theorem 12.11} below applies.}{\(\operatorname{Epi}(N, K) ≅ 0\) and
+\(\operatorname{Epi}(K, c(B)) ≅ 0\).}
+\step{From \(c(B)\) up to \(Ω^{N}\).}{\(ℰ\) is Boolean, so \(Ω^{N} ≅ c(B) + Z\), with \(Z\) the complement of
+\(c(B)\). Since \(B ≠ ∅\), there is an arrow \(1 → c(B)\). The identity
+of \(c(B)\) and \(Z → 1 → c(B)\) give an epic \(r\;{:}\;Ω^{N} → c(B)\).
+By \xref{ex-VIII-12.11}{exercise 12.11}, \(r\) induces an arrow
+\(\operatorname{Epi}(K, Ω^{N}) → \operatorname{Epi}(K, c(B)) ≅ 0\), and
+in a topos every arrow into 0 is an isomorphism.}{\(\operatorname{Epi}(K, Ω^{N}) ≅ 0\).}
+\step{Conclusion.}{Steps 3, 5 and 6 are the definition of \(<\).}{So \(N < K < Ω^{N}\). \(ℰ\) is not degenerate, since \(∅\) and \(P\) are
+two different closed down-sets. By \xref{it-VIII-12.7}{Lemma 12.7} there
+are no epics \(N → K\) and \(K → Ω^{N}\). ∎}
+\end{steps}
+
+\head{What this proves, and what it does not}
+
+The theorem gives a universe of sets, with excluded middle, choice and
+an infinite object, in which there is an object strictly between \(N\)
+and its power object. So the continuum hypothesis cannot be deduced from
+these principles.
+
+The Cohen topos is not yet a model of set theory: it has many truth
+values, and its objects have no membership relation between them. A
+quotient by a maximal filter of subobjects of 1 makes it two-valued and
+well-pointed and keeps the other properties (Mac Lane and Moerdijk, §V.9
+and ch. VI, ex. 6 and 7). To reach set theory itself, one imitates the
+hierarchy \(V_{0} = ∅\), \(V_{α+1} = 𝒫(V_{α})\), \(\ldots\) inside the
+topos; this gives a model of Zermelo--Fraenkel set theory (Mac Lane and
+Moerdijk, §VI.2, who refer to Fourman for the details). We do not carry
+this out.
+
+So what is proved here is \xref{it-VIII-12.9}{Theorem 12.9}, a statement
+about toposes, and not yet Cohen's theorem on set theory, whose proof
+has the same mathematical content.
+
+\head{Choice from generators}
+
+\nexttarget{it-\bookid-12.10}\statement{Theorem 12.10}{Choice from generators}{Mac Lane and Moerdijk, VI.1.8 and VI.1.9}{Let \(ℰ\) be a Boolean topos that is generated by subobjects of 1 and in
+which every ordered set \(\operatorname{Sub}(E)\) is complete. Then
+every epic of \(ℰ\) splits.}
+
+The proof takes a partial section that cannot be made larger, and shows
+that it is defined everywhere.
+
+\head{Proof of Theorem 12.10, step by step}
+
+Let \(p\;{:}\;X → I\) be epic. Consider the set \(𝒮\) of subobjects
+\(S\) of \(X\) such that \(p|S\), the restriction of \(p\) to \(S\), is
+monic. It contains 0.
+
+\begin{steps}
+\step{Chains have upper bounds: the join.}{}{Let \((S_{i})\) be a chain in \(𝒮\) and \(S\) its join in
+\(\operatorname{Sub}(X)\). Let \(q_{1}\), \(q_{2}\;{:}\;X ×_{I} X → X\)
+be the projections. Inverse images preserve joins, since they have right
+adjoints, and meets distribute over joins. So the subobject
+\(S ×_{I} S = q_{1}^{-1}(S) ∧ q_{2}^{-1}(S)\) of \(X ×_{I} X\) is the
+join of the \(q_{1}^{-1}(S_{i}) ∧ q_{2}^{-1}(S_{j})\).}
+\step{Chains have upper bounds: the join lies in \(𝒮\).}{}{Each of these lies in \(S_{k} ×_{I} S_{k}\), where \(k\) is the index of
+the larger of \(S_{i}\) and \(S_{j}\). As \(p|S_{k}\) is monic,
+\(S_{k} ×_{I} S_{k}\) lies in the diagonal. Hence so does \(S ×_{I} S\),
+which means that \(p|S\) is monic.}
+\step{A maximal element.}{}{By Zorn's lemma (\xref{it-IV-10.4}{Book IV, Theorem 10.4}), \(𝒮\) has a
+maximal element \(S\). Let \(M\) be the image of \(S\) in \(I\), so
+\(p|S\;{:}\;S ≅ M\). We claim \(M = I\). If so, the inverse
+\(I → S ⊆ X\) is a section of \(p\).}
+\step{The claim: if not, something is left over.}{}{Suppose \(M ≠ I\). Then \(¬M ≠ 0\), since \(ℰ\) is Boolean. The pullback
+\(X^{\prime} = p^{-1}(¬M) → ¬M\) is epic. So \(X^{\prime}\) is not 0:
+otherwise this arrow would be epic and monic, and \(¬M ≅ 0\).
+
+\figVIIItwelveZorn
+
+Hence 0 and \(X^{\prime}\) are different subobjects of \(X^{\prime}\),
+with different characters \(X^{\prime} → Ω\). As subobjects of 1
+generate, there are \(W ⊆ 1\) and \(r\;{:}\;W → X^{\prime}\) that
+distinguish these characters. Then \(W\) is not 0.}
+\step{The claim: \(S\) can be enlarged.}{}{Every arrow out of \(W\) is monic, because its composite with the arrow
+to 1 is. So \(W\) is, via \(r\), a subobject \(T\) of \(X\), and \(p|T\)
+is monic with image inside \(¬M\). Then \(S\) and \(T\) are disjoint,
+and so are their images. So \(S ∨ T ≅ S + T\), and \(p\) restricted to
+it is monic (\xref{it-VII-8.8}{Book VII, Lemma 8.8}). As \(T\) is not 0
+and is disjoint from \(S\), \(S ∨ T\) is strictly larger than \(S\).
+This contradicts the maximality of \(S\). ∎}
+\end{steps}
+
+\head{No cardinal collapses}
+
+\nexttarget{it-\bookid-12.11}\statement{Theorem 12.11}{No cardinal collapses}{Mac Lane and Moerdijk, Proposition VI.3.6}{Let \(ℰ\) be a Grothendieck topos with the Souslin property, and \(S\)
+and \(T\) infinite sets. If there is no surjection \(S → T\), then
+\(\operatorname{Epi}(c(S), c(T)) ≅ 0\).}
+
+The idea of the proof: a new epic from \(c(S)\) to \(c(T)\) sends \(s\)
+to \(t\) only on a part \(U(s, t)\) of its stage. For fixed \(s\) these
+parts are disjoint, so only countably many values \(t\) are possible.
+
+\figVIIItwelveCount
+
+\head{Proof of Theorem 12.11, step by step}
+
+\begin{steps}
+\step{An epic at some stage.}{}{Suppose \(\operatorname{Epi}(c(S), c(T))\) is not 0. As in the previous
+proof, it has two different arrows into \(Ω\). So there is an arrow
+\(f\;{:}\;X → \operatorname{Epi}(c(S), c(T))\) with \(X\) non-zero and
+with the Souslin property. By \xref{it-VIII-12.7}{Lemma 12.7} it gives
+an epic \(g\;{:}\;X × c(S) → X × c(T)\) over \(X\).}
+\step{The pieces.}{}{For \(s ∈ S\) and \(t ∈ T\), write \(\hat{s}\;{:}\;1 → c(S)\) and
+\(\hat{t}\;{:}\;1 → c(T)\) for the corresponding arrows. Pull back
+twice:
+
+\figVIIItwelvePieces}
+\step{Every \(t\) is hit.}{}{Since \(c(S)\) is the coproduct of copies of 1, \(X × c(S)\) is the
+coproduct of the copies \(X × \hat{s}\) of \(X\). Pulling back preserves
+coproducts, so \(P_{t}\) is the coproduct of the \(U(s, t)\) for
+\(s ∈ S\). The arrow \(P_{t} → X\) is epic, being a pullback of \(g\).
+As \(X\) is not 0, \(P_{t}\) is not 0, so \(U(s, t)\) is not 0 for some
+\(s\).}
+\step{Each \(s\) has countably many values.}{}{For \(t ≠ t^{\prime}\) the points \(\hat{t}\) and \(\hat{t}^{\prime}\)
+of \(c(T)\) are disjoint, because \(c\) preserves pullbacks and 0. So
+for fixed \(s\) the subobjects \(U(s, t)\) of \(X\) are pairwise
+disjoint. By the Souslin property, the set \{\(t\;{:}\;U(s, t)\) is not
+0\} is countable.}
+\step{Counting.}{}{Let \(W\) be the set of pairs \((s, t)\) with \(U(s, t)\) not 0. The
+projection \(W → T\) is surjective, and \(W\) has at most
+\(| S| · | ℕ| = | S|\) elements, since \(S\) is infinite. So there is a
+surjection \(S → W\), hence a surjection \(S → T\). This is a
+contradiction. ∎}
+\end{steps}
+
+\head{Why the poset has to be infinite}
+
+\emph{No new sets.} In the example of the poset \(\{a, b, t\}\) we also
+have \(Ω^{N} = (𝒫(ℕ), 𝒫(ℕ)) = c(𝒫(ℕ))\), so \(N < K < Ω^{N}\) fails for
+\(K = c(𝒫(ℕ))\). In a finite poset the information is complete at the
+minimal elements, and nothing new appears. In Cohen's poset every
+condition has incompatible extensions, so the information is never
+complete.
+
+\begin{mistakes}
+\mistake{Calling the Cohen topos a model of ZF.}{It is a Boolean topos with an NNO and choice; a model of set theory is
+obtained from it by a further construction.}
+\mistake{Stopping at the monic \(c(B) ↣ Ω^{N}\).}{One must also show that there is still no epic from \(N\) onto
+\(c(𝒫(ℕ))\), and none from \(c(𝒫(ℕ))\) onto \(c(B)\). This is
+\xref{it-VIII-12.11}{Theorem 12.11}, which uses the countable chain
+condition.}
+\mistake{Confusing two-valued with Boolean.}{They are independent (\xref{ex-VIII-12.7}{exercise 12.7}). The Cohen
+topos is Boolean and not two-valued.}
+\mistake{Taking the constant presheaf for the constant sheaf.}{\(c(S) = aΔ(S)\) can have many more elements at a stage than \(S\)
+(Example).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VIII-14}{Section 14} translates truth in
+\(\operatorname{Sh}(P, ¬¬)\) into statements about conditions, and what
+comes out is Cohen's forcing. The same method, with other posets, gives
+many other independence results of set theory.
+\xref{sec-VIII-13}{Section 13} uses \(¬¬\)-sheaves on a category that is
+not a poset, where choice fails. Double negation returns in
+\xref{sec-VIII-22}{section 22}: Barr's theorem covers every Grothendieck
+topos by a Boolean one. J. L. Bell\textquotesingle{}\(s\) \emph{Set
+Theory: Boolean-Valued Models and Independence Proofs} presents the same
+construction with truth values in a complete Boolean algebra.
+
+\takeaway{Double negation sheaves always form a Boolean topos. On a poset they
+also satisfy choice. On Cohen's poset of finite conditions they contain
+\(c(B)\) as a subobject of \(Ω^{N}\), and the countable chain condition
+keeps the old strict inequalities, so the continuum hypothesis fails
+there.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-12.3}{12.3},
+\xref{ex-\bookid-12.6}{12.6}, \xref{ex-\bookid-12.9}{12.9},
+\xref{ex-\bookid-12.13}{12.13}, \xref{ex-\bookid-12.14}{12.14}.
+
+\exercise{12.1}{}{}{Show that in \(\mathbf{Set}\) the relation \(X < Y\) of
+\xref{it-VIII-12.6}{Definition 12.6} means \(| X| < | Y|\).}
+\exercise{12.2}{}{}{Show that in every Heyting algebra \(x ≤ ¬¬x\), \(¬¬¬x = ¬x\) and
+\(¬¬(x ∧ y) = ¬¬x ∧ ¬¬y\).}
+\exercise{12.3}{}{}{Let \(X\) be a space and \(j = ¬¬\) on \(\operatorname{Sh}(X)\). Show
+that the closed subobjects of 1 are the open sets \(U\) that equal the
+interior of their closure.}
+\exercise{12.4}{}{}{Let \(P\) be the Cohen poset, \(b ∈ B\) and \(k ∈ ℕ\). Show that
+\{\(q\;{:}\;q(b, n) = 1\) for some \(n > k\)\} and
+\{\(q\;{:}\;q(b, n) = 0\) for some \(n > k\)\} are dense below every
+condition. In words, what does this say about the new subset of \(ℕ\)
+with index \(b\)?}
+\exercise{12.5}{}{}{Let \(P\) be a poset. Show that each \(a(y(p))\) is a subobject of 1 in
+\(\operatorname{Sh}(P, ¬¬)\), and that these objects generate
+\(\operatorname{Sh}(P, ¬¬)\).}
+\exercise{12.6}{}{}{Let \(P\) be a finite poset. Show that \(\operatorname{Sh}(P, ¬¬)\) is
+equivalent to \(\mathbf{Set}^{M}\), where \(M\) is the set of minimal
+elements of \(P\).}
+\exercise{12.7}{}{}{Show that for a set \(I\) with at least two elements \(\mathbf{Set}/I\)
+is Boolean and not two-valued. Show that for a monoid \(M\) the topos
+\(\operatorname{PSh}(M)\) of right \(M\)-sets is two-valued, and that it
+is not Boolean if \(M\) is not a group.}
+\exercise{12.8}{}{}{Let \(ℰ\) be a Grothendieck topos and \(S\) a set. Show that
+\(Ω^{c(S)}\) is the product of \(S\) copies of \(Ω\).}
+\exercise{12.9}{◆}{cf. Mac Lane and Moerdijk, ch. VI, ex. 2}{Show that \(\operatorname{PSh}(𝒞)\) is Boolean if and only if \(𝒞\) is a
+groupoid.}
+\exercise{12.10}{◆}{}{Show that for every Cohen condition \(p\), the presheaf \(y(p)\) is
+already \(a\,¬¬\)-sheaf. (Mac Lane and Moerdijk, Lemma VI.2.2)}
+\exercise{12.11}{◆}{}{Let \(r\;{:}\;Y → Z\) be epic. Show that \(r^{X}\;{:}\;Y^{X} → Z^{X}\)
+restricts to an arrow
+\(\operatorname{Epi}(X, Y) → \operatorname{Epi}(X, Z)\). (Mac Lane and
+Moerdijk, Lemma VI.3.4)}
+\exercise{12.12}{◆}{cf. Mac Lane and Moerdijk, ch. VI, ex. 3}{Let \(X\) be a \(T_{1}\) space, that is, a space whose points are
+closed. Show that \(\operatorname{Sh}(X)\) is Boolean if and only if
+\(X\) is discrete.}
+\exercise{12.13}{◆}{}{Let \(B = \{∗\}\), so that a condition is a finite partial function from
+\(ℕ\) to \(\{0, 1\}\). Let \(G ↣ N\) be the subobject of \(N\) in
+\(\operatorname{Sh}(P, ¬¬)\) given by \(A\). For a set \(S ⊆ ℕ\), show
+that the subobject \{\(p\;{:}\;A\) and \(ΔS\) agree at all stages
+\(q ≤ p\)\} of 1 is 0. So \(G\) is a ``new'' subset of \(N\), different
+from all the old ones.}
+\exercise{12.14}{★}{}{Let \(T\) be an uncountable set, \(P\) the poset of finite partial
+functions from \(ℕ\) to \(T\), ordered by \(q ≤ p\) if \(q\) extends
+\(p\). Show that in \(\operatorname{Sh}(P, ¬¬)\) there is an epic
+\(c(ℕ) → c(T)\). So here a cardinal collapses.}
+\exercise{12.15}{★}{}{Prove that the Cohen poset satisfies the \emph{countable chain
+condition}: every set of pairwise incompatible conditions is countable.
+(Mac Lane and Moerdijk, Lemma VI.3.8)}
+
+\hinthead
+
+\hint{12.9}{For ``only if'', apply \(S ∨ ¬S = y(C)\) to the sieve generated by one
+arrow.}
+\hint{12.10}{A matching family for \(y(p)\) on a dense set \(D\) below \(q\) says
+only that every \(d ∈ D\) is below \(p\).}
+\hint{12.11}{Use \xref{it-VIII-12.7}{Lemma 12.7} with an arbitrary \(E\), and that
+\(E × r\) is epic.}
+\hint{12.12}{For ``only if'', apply Booleanness to the open set \(X ∖ \{x\}\).}
+\hint{12.13}{Given \(p\) and \(S\), extend \(p\) by one well-chosen value.}
+\hint{12.14}{Let \(A(p)\) be the graph of \(p\), a subpresheaf of \(Δ(ℕ × T)\). Which
+of its two projections is monic, and which have dense image?}
+\hint{12.15}{Use induction on the size of the domains. In an uncountable set of
+pairwise incompatible conditions with \(n\)-element domains, fix one
+condition and look at where the others meet its domain.}

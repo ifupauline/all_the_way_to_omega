@@ -1,0 +1,65 @@
+\answerhead{sec-\bookid-7}{7}{Quantifiers and their negation}
+
+\answer{7.1}{}{(a) true, take \(y = {−}x\);
+
+(b) false, no single \(y\) works for every \(x\);
+
+(c) false, \(x = 2\) has no integer \(y\);
+
+(d) true, take \(x = 0\).}
+\answer{7.2}{}{\(∃x ∈ ℝ\), \(x^{2} < 0\). (The original is true, so this is false.)}
+\answer{7.3}{}{The claim is \(∃x > 0\,∀y > 0\), \(x ≤ y\). Its negation is
+\(∀x > 0\,∃y > 0\), \(y < x\). Proof: given \(x > 0\), take \(y = x/2\);
+then \(0 < y < x\). ∎
+
+The \(y\) depends on \(x\), as the order \(∀x\,∃y\) allows.}
+\answer{7.4}{}{\(∃x\,(P(x) ∧ ∀y\,(P(y) ⇒ y = x))\). Existence: \(x = 3\) works, since
+\(2 · 3 + 1 = 7\). Uniqueness: if \(2y + 1 = 7\), then \(y = 3 = x\). ∎
+
+Existence and uniqueness are two separate proofs.}
+\answer{7.5}{}{\(∀n ∈ ℤ\), (\(n\) even \(⇒ ∃a\), \(b ∈ ℤ\) with \(a\), \(b\) odd and
+\(n = a + b\)). True: \(n = (n − 1) + 1\), and \(n − 1\) is odd.}
+\answer{7.6}{}{\(∃M ∈ ℕ\,∀n ∈ ℕ\), \(n ≤ M\). False: for any \(M\), the number
+\(n = M + 1\) is larger.}
+\answer{7.7}{}{\(∀M\,∃x\), \(| f(x)| > M\).}
+\answer{7.8}{}{False in \(ℚ\), since \(\sqrt{2}\) is irrational
+(\xref{sec-I-12}{section 12}); true in \(ℝ\).}
+\answer{7.9}{}{\(∀x\), \((P(x) ⇒ S(x))\). Negation: \(∃x\), \((P(x) ∧ ¬S(x))\): someone
+passed without studying.}
+\answer{7.10}{}{\(∃ε > 0\,∀δ > 0\,∃x\), (\(|x − a| < δ\) and \(| f(x) − f(a)| ≥ ε\)).}
+\answer{7.11}{}{(a) True: take \(y = x^{2}\).
+
+(b) False: \(y = {−}1\) is not the square of any real number.
+
+(c) True: \(n = 0\) (or \(n = 1\)).}
+\answer{7.12}{Write every hidden quantifier first (``no other student'' is ``for every
+other student, not''), then negate mechanically from left to right.}{\(∀s ∈ S\,∃b ∈ B\), \((R(s, b) ∧ ∀t ∈ S, (t ≠ s ⇒ ¬R(t, b)))\).
+Negation: \(∃s ∈ S\,∀b ∈ B\),
+\((¬R(s, b) ∨ ∃t ∈ S, (t ≠ s ∧ R(t, b)))\). In words: there is a student
+such that every book they have read has also been read by some other
+student.}
+\answer{7.13}{}{(a) \(∀U ∈ ℝ\,∃n ∈ ℕ\), \(n > U\): no real number is at least as large
+as every natural number. Proof: given \(U\), round \(| U|\) down to an
+integer and add 1. This gives \(n ∈ ℕ\) with \(n > | U| ≥ U\). ∎
+
+(We use the basic fact that every real number lies between two
+consecutive integers.)
+
+(b) It says that every element of \(S\) has some real number at least as
+large as itself. It is true for every \(S ⊆ ℝ\): given \(s\), take
+\(U = s\). In the definition of an upper bound, one \(U\) must work for
+all \(s\) at once; in the swapped version, \(U\) may depend on \(s\).}
+\answer{7.14}{Test the extreme case 0; when a choice is just too small, add 1.}{(a) \(x = 0\), \(y = 5\) gives \(z = 5\), which is not greater than
+\(y\). (The choice works when \(x\), \(y ≥ 1\), which is Houston's
+setting, where \(ℕ\) starts at 1.)
+
+(b) Take \(z = x + y + 1\). Then \(z − x = y + 1 ≥ 1\) and
+\(z − y = x + 1 ≥ 1\), so \(z > x\) and \(z > y\). ∎}
+\answer{7.15}{Work backwards from the goal \(2/n^{2} < ε\); replacing \(n^{2}\) by the
+smaller number \(n\) gives a simpler condition, \(2/n < ε\), that is
+still enough.}{First, \((5n^{2} + 2)/n^{2} − 5 = 2/n^{2}\), which is positive. Let
+\(ε > 0\), and choose an integer \(N ≥ 1\) with \(N > 2/ε\). For every
+\(n ≥ N\) we have \(n ≥ 1\), so \(n^{2} ≥ n\), and therefore
+\(2/n^{2} ≤ 2/n ≤ 2/N < ε\). ∎
+
+The \(N\) depends on \(ε\), as the order \(∀ε\,∃N\) allows.}

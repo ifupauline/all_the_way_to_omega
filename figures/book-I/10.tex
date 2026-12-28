@@ -1,0 +1,24 @@
+% Section I.10
+\tikzset{Istep/.style={draw=gr!60,fill=bg,rounded corners=3pt,line width=.6pt,font=\small,inner xsep=7pt,inner ysep=5pt,text height=1.5ex,text depth=.4ex}}
+\newcommand{\figItenPath}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[Istep,minimum width=4.1cm] (a) at (0,1.7) {$m$ and $n$ are odd}; \node[Istep,draw=bl,fill=bl!9,minimum width=4.1cm] (d) at (7.4,1.7) {$mn$ is odd};
+\node[Istep,minimum width=4.1cm] (b) at (0,0) {$m = 2k + 1,\ \ n = 2l + 1$}; \node[Istep,minimum width=4.1cm] (c) at (7.4,0) {$mn = 2(2kl + k + l) + 1$};
+\draw[go] (a) -- node[left,font=\small,text=black] {translate} (b); \draw[go] (b) -- node[above,font=\small,text=black] {calculate} (c); \draw[go] (c) -- node[right,font=\small,text=black] {translate back} (d);
+\node[font=\small,text=gr] at (3.7,1.7) {words}; \node[font=\small,text=gr] at (3.7,-.42) {formulas};
+\end{tikzpicture}}{\lab{Down, across, up.} There is no direct road from the words on the left to the words on the right. Go down to the formulas, calculate there, and come back up.}}
+
+\newcommand{\figItenSlope}{\drawing{\begin{tikzpicture}[x=1.15cm,y=1.05cm]
+\draw[thinline,->] (-.2,0) -- (4.9,0); \draw[thinline,->] (0,-.2) -- (0,2.9);
+\foreach \x in {1,...,4} \draw[thinline] (\x,-.06) -- (\x,.06); \foreach \y in {1,2} \draw[thinline] (-.06,\y) -- (.06,\y);
+\draw[gr,densely dashed,line width=.6pt] (0,0) -- (2.75,2.75) node[right,font=\small] {slope $1$};
+\draw[bl,line width=1pt] (0,0) -- (3,1); \draw[ac,line width=1pt] (0,0) -- (4,2); \draw[go,densely dashed] (3,1) -- (3.93,1.93);
+\node[circle,fill=bl,inner sep=1.7pt] at (3,1) {}; \node[hot] at (4,2) {};
+\node[font=\small,text=bl,below right] at (3,1) {$(3, 1)$: slope $\tfrac13$}; \node[font=\small,text=ac,right] at (4.1,2) {$(4, 2)$: slope $\tfrac24$};
+\end{tikzpicture}}{\lab{Why it should be true.} Draw $m/n$ as the slope of the line from $0$ to the point $(n, m)$, here $m = 1$ and $n = 3$. Adding $1$ to both numbers moves the point parallel to the dashed line, which is steeper, so the slope grows.}}
+
+\newcommand{\figItenScratch}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[Istep,draw=bl,fill=bl!9,minimum width=4.4cm,text height=2ex,text depth=1ex] (g) at (0,2.9) {goal: \ $\frac{m+1}{n+1} > \frac{m}{n}$}; \node[Istep,minimum width=4.4cm] (c) at (0,1.45) {$n(m+1) > m(n+1)$}; \node[Istep,minimum width=4.4cm] (k) at (0,0) {known: \ $n > m$};
+\draw[go,dashed] ([xshift=-1.2cm]g.south) -- node[left=2pt,font=\small,text=black] {multiply by $n(n+1)$} ([xshift=-1.2cm]c.north); \draw[go,dashed] ([xshift=-1.2cm]c.south) -- node[left=2pt,font=\small,text=black] {subtract $mn$} ([xshift=-1.2cm]k.north);
+\draw[act] ([xshift=1.2cm]c.north) -- node[right=2pt,font=\small,text=black] {divide by $n(n+1)$} ([xshift=1.2cm]g.south); \draw[act] ([xshift=1.2cm]k.north) -- node[right=2pt,font=\small,text=black] {add $mn$} ([xshift=1.2cm]c.south);
+\node[font=\small,text=ac] at (-4.3,2.9) {scratch paper}; \node[font=\small,text=bl] at (4.3,2.9) {the proof};
+\end{tikzpicture}}{\lab{Down to search, up to write.} The dashed arrows find the way from the goal to something known. The solid arrows are the proof: they start from what is known.}}

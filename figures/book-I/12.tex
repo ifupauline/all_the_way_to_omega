@@ -1,0 +1,24 @@
+% Section I.12
+\newcommand{\figItwelveOutside}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\small}]
+\draw[blob] (0,0) ellipse (2.5 and 1.2); \draw[draw=ac,fill=ac!12,line width=.7pt] (-.75,0) ellipse (1.2 and .68);
+\node at (-.75,.02) {$P$}; \node at (1.35,.02) {$Q$};
+\node[hot] (x) at (3.6,.55) {}; \node[right=2pt] at (x) {outside $Q$, so outside $P$};
+\end{tikzpicture}}{\lab{Two ways to say one thing.} “Every $P$ is a $Q$” means that the region $P$ lies inside the region $Q$. Seen from outside: whatever is not a $Q$ is not a $P$.}}
+
+\newcommand{\figItwelveDeadEnd}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\small}]
+\coordinate (o) at (0,0); \node[left=3pt] at (o) {$S$ is true or false};
+\draw[go,rounded corners=6pt,line width=1.1pt] (o) -- (1.2,.75) -- (6.4,.75) node[right,text=black] {so $S$ is true};
+\draw[bl,rounded corners=6pt,line width=.8pt] (o) -- (1.2,-.75) -- (6.25,-.75);
+\node[above] at (2.6,.75) {$S$}; \node[above] at (2.6,-.75) {suppose $\neg S$};
+\foreach \x in {4,4.75,5.5} \node[pt,fill=bl] at (\x,-.75) {};
+\draw[line width=2.4pt,black!80] (6.3,-1.12) -- (6.3,-.38); \node[right] at (6.45,-.75) {impossible: $R$ and $\neg R$};
+\node[pt] at (o) {};
+\end{tikzpicture}}{\lab{A road that ends at a wall.} One of the two roads must be the right one. If we follow the road $\neg S$ and meet an impossibility, only the other road is left.}}
+
+\newcommand{\figItwelveDiagonal}{\drawing{\begin{tikzpicture}[x=2.6cm,y=2.6cm,every node/.append style={font=\small}]
+\draw[thinline,->] (-.25,0) -- (2.4,0); \draw[blob] (0,0) rectangle (1,1);
+\draw[ac,line width=1.1pt] (0,0) -- (1,1); \draw[act] (1,1) arc[start angle=45,end angle=1.5,radius=1.41421];
+\foreach \x in {0,1,2} {\draw[thinline] (\x,-.03) -- (\x,.03); \node[below=2pt] at (\x,-.02) {$\x$};}
+\node[hot] at (1.41421,0) {}; \node[below=2pt] at (1.41421,0) {$\sqrt2$};
+\node[left=1pt] at (0,.5) {$1$}; \node[above=1pt] at (.5,1) {$1$}; \node[above left=-2pt] at (.52,.5) {$\sqrt2$};
+\end{tikzpicture}}{\lab{A length that is not a fraction.} The diagonal of a square with side $1$ has length $\sqrt2$. Swing it down to the number line: it ends at a real number, but at no fraction $p/q$.}}

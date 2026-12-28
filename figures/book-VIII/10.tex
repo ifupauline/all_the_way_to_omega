@@ -1,0 +1,46 @@
+% Section VIII.10
+\providecommand{\figVIIcorner}{\arrow[dr, phantom, start anchor=center, end anchor=center, "{\color{gr}\vrule width 5.5pt height .55pt depth 0pt\vrule width .55pt height 6pt depth 0pt}"{pos=.27,inner sep=0pt}]}
+\tikzcdset{VIIIten/.style={ampersand replacement=\&,labels={inner sep=.8ex},column sep=3.2em,row sep=2.6em}}
+\newcommand{\figVIIItenClosure}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (3 and 1.35); \draw[ac,fill=white,line width=.9pt,dashed] (-.55,0) ellipse (2.1 and 1); \draw[blob] (-1.15,0) ellipse (1.1 and .6);
+\node at (-1.15,0) {$A$}; \node at (.65,0) {$\mathrm{cl}(A)$}; \node at (2.25,0) {$E$};
+\node[right,font=\small] at (3.6,.75) {$A$: here the property holds}; \node[right,font=\small] at (3.6,0) {$\mathrm{cl}(A)$: here it holds locally}; \node[right,font=\small] at (3.6,-.75) {$A$ is dense in $\mathrm{cl}(A)$, and $\mathrm{cl}(A)$ is closed};
+\end{tikzpicture}}{\lab{Two extreme cases.} $A$ is dense in $E$ if the dashed line fills all of $E$. $A$ is closed if the dashed line is the border of $A$.}}
+
+\newcommand{\figVIIItenExtend}{\drawing{\begin{tikzcd}[VIIIten,column sep=4em]
+A \arrow[r, "f"] \arrow[d, tail, "\text{dense}"'] \& F \\ E \arrow[ur, dashed, "\exists!"'] \&
+\end{tikzcd}}{\lab{What a sheaf $F$ does.} An arrow that is defined on a dense part extends to the whole, in exactly one way. If there is always at most one extension, $F$ is called separated.}}
+
+\newcommand{\figVIIItenRetract}{\drawing{\begin{tikzcd}[VIIIten,column sep=4em]
+E \arrow[r, "\chi_A"] \arrow[dr, dashed, "\text{classifies }\mathrm{cl}(A)"'] \& \Omega \arrow[d, "r"] \arrow[dr, "j"] \& \\ \& \Omega_j \arrow[r, tail, "n"'] \& \Omega
+\end{tikzcd}}{\lab{The arrow $j$ passes through its fixed points.} $r$ replaces ``$p$'' by ``$p$ holds locally'', and $n$ includes the truth values that are already local. So $r\circ n=1$ and $n\circ r=j$.}}
+
+\newcommand{\figVIIItenClosed}{\inlinedrawing{\begin{tikzcd}[VIIIten,column sep=3.6em]
+D \arrow[r, "g"] \arrow[d, tail, "m"'] \& A \arrow[d, tail] \\ E \arrow[r, "h"'] \arrow[ur, dashed] \& F
+\end{tikzcd}}}
+
+\newcommand{\figVIIItenRepair}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\l in {0/E,4/{E'},8/{a(E)}} {\draw[blob] (\s,2) ellipse (1.05 and .45); \draw[blob] (\s,0) ellipse (1.05 and .45); \node at (\s,-.95) {$\l$};}
+\node[left] at (-1.3,2) {over $1$}; \node[left] at (-1.3,0) {over $0$};
+\node[hot,label={[label distance=-1pt]left:$1$}] (o) at (-.45,2) {}; \node[hot,label={[label distance=-1pt]right:$2$}] (t) at (.45,2) {}; \node[pt,label={[label distance=-1pt]left:$a$}] (a) at (-.45,0) {}; \node[pt,label={[label distance=-1pt]right:$b$}] (b) at (.45,0) {};
+\draw[->,gr,line width=.7pt] (o) -- (a); \draw[->,gr,line width=.7pt] (t) -- (a);
+\node[hot] (s) at (3.55,2) {}; \node[pt,label={[label distance=-1pt]left:$a$}] (aa) at (3.55,0) {}; \node[pt,label={[label distance=-1pt]right:$b$}] at (4.45,0) {}; \draw[->,gr,line width=.7pt] (s) -- (aa);
+\node[pt] (x) at (7.55,2) {}; \node[hot,fill=bl] (y) at (8.45,2) {}; \node[pt,label={[label distance=-1pt]left:$a$}] (xa) at (7.55,0) {}; \node[pt,label={[label distance=-1pt]right:$b$}] (yb) at (8.45,0) {}; \draw[->,gr,line width=.7pt] (x) -- (xa); \draw[->,bl,line width=.8pt] (y) -- (yb);
+\draw[go] (1.3,1) -- node[above,text=black] {divide} (2.7,1); \draw[go] (5.3,1) -- node[above,text=black] {close up} (6.7,1);
+\end{tikzpicture}}{\lab{The two steps on a small presheaf.} Here $E$ is a function $E(1)\to E(0)$, and it is a sheaf when this function is a bijection. The points $1$ and $2$ (red) are locally equal, so they become one. Then $b$ gets the element that was missing (blue). The example below explains this case.}}
+
+\newcommand{\figVIIItenDivide}{\drawing{\begin{tikzcd}[VIIIten]
+\mathrm{cl}(\Delta_E) \arrow[r, shift left=.6ex] \arrow[r, shift right=.6ex] \& E \arrow[r, "t"] \arrow[d, two heads, "\theta"'] \arrow[dr, "\eta_E"] \& I \\ \& E' \arrow[r, tail, "\text{dense}"'] \& a(E) \arrow[u, tail, "\text{closed}"']
+\end{tikzcd}}{\lab{From $E$ to $a(E)$.} Divide by local equality ($\theta$), then close up inside the sheaf $I$.}}
+
+\newcommand{\figVIIItenEqualiser}{\inlinedrawing{\begin{tikzcd}[VIIIten]
+A \arrow[r, tail] \arrow[d] \& Y \figVIIcorner \arrow[r, tail] \arrow[d] \& B \arrow[r, shift left=.6ex, "f"] \arrow[r, shift right=.6ex, "g"'] \arrow[d, "\eta_B"] \& C \arrow[d, "\eta_C"] \\ a(A) \arrow[r, tail] \& X \arrow[r, tail] \& a(B) \arrow[r, shift left=.6ex, "a(f)"] \arrow[r, shift right=.6ex, "a(g)"'] \& a(C)
+\end{tikzcd}}}
+
+\newcommand{\figVIIItenFour}{\drawing{\begin{tikzpicture}[x=1cm,y=.72cm]
+\foreach \s/\n/\l in {0/A/none,3.1/B/{$s$ covers $1$},6.2/C/{$\varnothing$ covers $0$},9.3/D/{every sieve covers}} {\draw[blob] (\s,1) ellipse (.8 and 1.6); \node[font=\small] at (\s,-1.05) {\l};
+\coordinate (e\n) at (\s-.1,0); \coordinate (s\n) at (\s-.1,1); \coordinate (t\n) at (\s-.1,2);}
+\foreach \p in {eA,sA,tA,eB,tB,sC,tC,tD} \node[hot] (n\p) at (\p) {}; \foreach \p in {sB,eC,eD,sD} \node[pt] (n\p) at (\p) {};
+\foreach \n/\s in {A/0,B/3.1,C/6.2,D/9.3} {\node[left,inner sep=3pt] at (e\n) {$\varnothing$}; \node[left,inner sep=3pt] at (s\n) {$s$}; \node[left,inner sep=3pt] at (t\n) {$t_1$};}
+\draw[act] (nsB) -- (ntB); \draw[act] (neC) -- (nsC); \draw[act] (nsD) -- (ntD); \draw[act] (neD) to[bend right=50] (ntD);
+\end{tikzpicture}}{\lab{The arrow $j_1$ in the four cases.} The arrows show where $j_1$ moves a sieve on $1$. The red points do not move: they form $\Omega_j(1)$.}}

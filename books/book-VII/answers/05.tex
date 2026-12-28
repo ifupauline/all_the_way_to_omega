@@ -1,0 +1,106 @@
+\answerhead{sec-\bookid-5}{5}{Monoid actions}
+
+\answer{5.1}{}{\(e \ast n = n\), and \(m \ast (p \ast n) = (m \ast p) \ast n\) by
+associativity. ∎}
+\answer{5.2}{}{If \(n \ast m ∈ B\) and \(k ∈ M\), then
+\((k \ast n) \ast m = k \ast (n \ast m) ∈ B\), so \(ω(m, B)\) is a left
+ideal. \(ω(e, B) = \{n\;{:}\;n \ast e ∈ B\} = B\), and
+\(ω(m, ω(p, B)) = \{n\;{:}\;n \ast m ∈ ω(p, B)\} = \{n\;{:}\;(n \ast m) \ast p ∈ B\} = ω(m \ast p, B)\).
+∎}
+\answer{5.3}{}{\(B ⊆ ℕ\) is a left ideal iff \(m + b ∈ B\) for all \(m ∈ ℕ\) and
+\(b ∈ B\). These are \(∅\) and the sets \(\{n\;{:}\;n ≥ k\}\) for
+\(k ∈ ℕ\) (a non-empty \(B\) contains its least element \(k\) and
+everything above it).}
+\answer{5.4}{}{The projections are equivariant. For equivariant \(f\;{:}\;Z → X\) and
+\(g\;{:}\;Z → Y\), \(z ↦ (f(z), g(z))\) is equivariant, since
+\((f(m·z), g(m·z)) = (m·f(z), m·g(z)) = m·(f(z), g(z))\), and it is the
+only function compatible with the projections, as in \(\mathbf{Set}\). ∎}
+\answer{5.5}{}{\(ω(m, B) = \{n\;{:}\;n + m ≥ k\} = \{n\;{:}\;n ≥ k − m\}\), which is
+all of \(ℕ\) when \(m ≥ k\). So \(B = \{n ≥ k\}\) with \(k ≥ 1\) is not
+fixed \((ω(1, B) = \{n ≥ k − 1\} ≠ B)\), while \(∅\) and
+\(ℕ = \{n ≥ 0\}\) are fixed. By \xref{ex-VII-5.3}{exercise 5.3} there
+are no other left ideals.}
+\answer{5.6}{}{A sub-\(M_{2}\)-set is a subset closed under \(0·{}\): if \(b\) is in
+it, so is \(a\). So the sub-\(M_{2}\)-sets are \(∅\), \(\{a\}\),
+\(\{c\}\), \(\{a, b\}\), \(\{a, c\}\) and \(X\). The character of
+\(\{a\}\) sends \(a\) to \(\{0, 1\}\), \(b\) to \(\{0\}\) (\(0·b = a\)
+but \(1·b = b\)), and \(c\) to \(∅\,(0·c = 1·c = c ∉ \{a\})\).}
+\answer{5.7}{}{\(B\) must satisfy \(\operatorname{max}(m, b) ∈ B\) for all \(m\) and
+\(b ∈ B\): the up-closed subsets \(∅\), \(\{2\}\), \(\{1, 2\}\) and
+\(\{0, 1, 2\}\).}
+\answer{5.8}{}{If each \(B_{j}\) is closed under left multiplication, so are their
+union and their intersection: if \(b\) lies in the union (or in every
+\(B_{j}\)), so does \(m \ast b\). ∎}
+\answer{5.9}{Equivariance under 0 links the value at \(h\) to the value at \(⊤\), and
+the fixed points can only go to fixed points; list the cases.}{Write \(⊥ = ∅\), \(h = \{0\}\), \(⊤ = \{0, 1\}\). The fixed points are
+\(⊥\) and \(⊤\), and 0 sends \(h\) and \(⊤\) to \(⊤\) and \(⊥\) to
+\(⊥\). An equivariant \(f\) sends fixed points to fixed points
+(\(f(x) = f(0·x) = 0·f(x)\) when \(x\) is fixed), and must satisfy
+\(0·f(h) = f(0·h) = f(⊤)\).
+
+If \(f(⊤) = ⊤\), then \(f(h)\) must satisfy \(0·f(h) = ⊤\), so
+\(f(h) ∈ \{h, ⊤\}\); if \(f(⊤) = ⊥\), then \(f(h) = ⊥\). Together with
+the free choice of \(f(⊥) ∈ \{⊥, ⊤\}\), this gives \(2 · (2 + 1) = 6\)
+arrows, all equivariant (1 acts trivially, and the conditions for 0 have
+been checked).
+
+Listing \((f(⊥), f(h), f(⊤))\), they are \((⊥, h, ⊤)\), \((⊥, ⊤, ⊤)\),
+\((⊥, ⊥, ⊥)\), \((⊤, h, ⊤)\), \((⊤, ⊤, ⊤)\) and \((⊤, ⊥, ⊥)\). The first
+is the identity. ∎}
+\answer{5.10}{0 is idempotent, so applying it twice is the same as once, which
+produces a fixed point.}{For any \(x\) in an \(M_{2}\)-set, \(y = 0·x\) satisfies
+\(0·y = (0 · 0)·x = y\) and \(1·y = y\): \(y\) is a fixed point. For
+\(ℕ\), let \(n·z = z + n\) on \(ℤ\); this is an action, and no \(z\)
+satisfies \(z + 1 = z\). So in \(M_{2}\)-\(\mathbf{Set}\) every
+non-empty object has an element, while in
+\((ℕ, + , 0)\)-\(\mathbf{Set}\) a non-empty object can have no elements
+at all, so elements are a poor test of non-emptiness there. ∎}
+\answer{5.11}{}{\(M\) acts on \(E × X\) by \(m·(f, x) = (m·f, m·x)\). Then
+\(\operatorname{ev}(m·f, m·x) = (m·f)(e, m·x) = f(e \ast m, m·x) = f(m, m·x) = f(m·(e, x)) = m·f(e, x) = m·\operatorname{ev}(f, x)\),
+using \(m·(e, x) = (m \ast e, m·x)\) and the equivariance of \(f\). ∎}
+\answer{5.12}{\(M\) acting on itself is the representable functor of the one-object
+category, and this is the Yoneda lemma in miniature
+(\xref{it-V-10.1}{Book V, Theorem 10.1}).}{If \(f\;{:}\;M → X\) is equivariant, \(f(m) = f(m \ast e) = m·f(e)\), so
+\(f\) is determined by \(f(e)\). Conversely, for \(x ∈ X\) the map
+\(m ↦ m·x\) is equivariant, since \((p \ast m)·x = p·(m·x)\).
+
+So the equivariant maps \(M → Ω\) correspond to the elements of
+\(L_{M}\). By \xref{it-VII-2.7}{Theorem 2.7}, \(\operatorname{Sub}(M)\)
+corresponds to the arrows \(M → Ω\), hence to \(L_{M}\).
+
+Directly: a sub-\(M\)-set of \(M\) is a subset \(B\) with
+\(m \ast b ∈ B\) for \(b ∈ B\), that is a left ideal. Its character is
+\(χ(m) = \{n\;{:}\;n \ast m ∈ B\} = ω(m, B)\), so
+\(χ(e) = ω(e, B) = B\), matching \(f ↦ f(e)\). ∎}
+\answer{5.13}{}{By \xref{ex-VII-5.12}{exercise 5.12}, the subobjects of \(M_{2}\) are
+its left ideals \(∅ ⊂ \{0\} ⊂ \{0, 1\}\), a chain. A complement \(x\) of
+\(\{0\}\) would need \(\operatorname{min}(\{0\}, x) = ∅\), so \(x = ∅\),
+and then \(\operatorname{max}(\{0\}, x) = \{0\} ≠ \{0, 1\}\). So
+\(\{0\}\) has no complement. (The set-theoretic complement \(\{1\}\) is
+not a sub-\(M_{2}\)-set, since \(0 · 1 = 0\).) ∎}
+\answer{5.14}{Complements fail for monoids because a point can enter \(A\) without
+being able to come back; in a group every move can be undone.}{\(X ∖ A\) is closed under the action: if \(x ∉ A\) but \(g·x ∈ A\), then
+\(x = g^{-1}·(g·x) ∈ A\), a contradiction. So \(X ∖ A\) is a
+sub-\(G\)-set. Intersections and unions of sub-\(G\)-sets are
+sub-\(G\)-sets, so meets and joins in \(\operatorname{Sub}(X)\) are
+intersections and unions, and \(A ∩ (X ∖ A) = ∅\) is the least and
+\(A ∪ (X ∖ A) = X\) the greatest element of \(\operatorname{Sub}(X)\). ∎}
+\answer{5.15}{In \(\mathbf{Set}\) the adjoint of \(g\) at \(z\) is \(x ↦ g(z, x)\);
+equivariance forces us to remember also what happens after each
+transformation \(n\), which is why \(E\) consists of maps on \(M × X\).}{\emph{\(E\) is an \(M\)-set.}
+\((e·f)(n, x) = f(n \ast e, x) = f(n, x)\), and
+\((m·(p·f))(n, x) = (p·f)(n \ast m, x) = f(n \ast m \ast p, x) = ((m \ast p)·f)(n, x)\).
+Also \(m·f\) is equivariant:
+\((m·f)(k \ast n, k·x) = f(k \ast n \ast m, k·x) = k·f(n \ast m, x) = k·(m·f)(n, x)\).
+
+\emph{Existence.} Given equivariant \(g\;{:}\;Z × X → Y\), let
+\(\hat{g}(z)(n, x) = g(n·z, x)\). Then \(\hat{g}(z)\) is equivariant:
+\(\hat{g}(z)(m \ast n, m·x) = g(m·(n·z), m·x) = m·g(n·z, x) = m·\hat{g}(z)(n, x)\).
+And \(\hat{g}\) is equivariant:
+\(\hat{g}(m·z)(n, x) = g((n \ast m)·z, x) = \hat{g}(z)(n \ast m, x) = (m·\hat{g}(z))(n, x)\).
+Finally \(\operatorname{ev}(\hat{g}(z), x) = g(e·z, x) = g(z, x)\).
+
+\emph{Uniqueness.} If \(h\;{:}\;Z → E\) is equivariant with
+\(h(z)(e, x) = g(z, x)\) for all \(z\), \(x\), then
+\(h(z)(n, x) = h(z)(e \ast n, x) = (n·h(z))(e, x) = h(n·z)(e, x) = g(n·z, x) = \hat{g}(z)(n, x)\).
+∎}

@@ -1,0 +1,56 @@
+% Section VI.9
+\newcommand{\figVInineIdea}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,h/.style={anchor=base}]
+\fill[bg] (0,0) rectangle (3.6,1.9); \draw[gr!60,line width=.6pt] (0,0) rectangle (3.6,1.9) (1.8,0) -- (1.8,1.9);
+\node[h] at (1.8,2.1) {classical}; \node[h] at (.9,1.45) {true}; \node[h] at (2.7,1.45) {false};
+\foreach \x/\y in {.35/.9,.85/.4,1.4/.95,2.2/.45,2.7/.95,3.2/.4} \node[pt] at (\x,\y) {};
+\begin{scope}[shift={(4.7,0)}]
+\fill[bg] (0,0) rectangle (1.7,1.9) (6.1,0) rectangle (7.8,1.9);
+\draw[gr!60,line width=.6pt,dashed] (1.7,0) -- (6.1,0) (1.7,1.9) -- (6.1,1.9); \draw[gr!60,line width=.6pt] (0,0) rectangle (1.7,1.9) (6.1,0) rectangle (7.8,1.9);
+\node[h] at (3.9,2.1) {constructive}; \node[h] at (.85,1.45) {proved}; \node[h] at (6.95,1.45) {refuted}; \node[h] at (3.9,1.45) {not decided yet};
+\node[pt] at (.4,1.05) {}; \node[pt] at (7.35,1) {}; \node[pt] at (6.8,.25) {}; \node[pt] at (2.3,1.2) {}; \node[pt] at (5.4,.2) {};
+\node[hot,label=below:$\varphi$] (p) at (3.9,.62) {};
+\draw[go] (p) -- (1.15,.62); \draw[act] (p) -- (6.65,.62);
+\node[h,font=\small] at (2.75,.75) {proof of $\varphi$}; \node[h,font=\small] at (5.05,.75) {proof of $\neg\varphi$};
+\end{scope}
+\end{tikzpicture}}{\lab{A world that is complete, and a world in progress.} On the left every statement has its place, known or not. On the right a statement moves to one side only when somebody finds a proof of $\varphi$ or a proof of $\neg\varphi$.}}
+
+\newcommand{\figVInineBHK}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,cell/.style={draw=gr!70,fill=bg,line width=.6pt,minimum height=.72cm,minimum width=.8cm,inner sep=2pt},tag/.style={cell,fill=ac,draw=ac,text=white,font=\small\sffamily}]
+\node[cell] at (0,0) {$a$}; \node[cell] at (.8,0) {$b$}; \node[below] at (.4,-.45) {$\varphi\wedge\psi$}; \node[font=\small,gr,anchor=base] at (.4,.65) {a pair};
+\begin{scope}[shift={(3.05,0)}]
+\node[tag,minimum width=.95cm] at (0,.02) {left}; \node[cell] at (.875,.02) {$a$}; \node[font=\small] at (1.62,0) {or};
+\node[tag,fill=bl,draw=bl,minimum width=.95cm] at (2.45,.02) {right}; \node[cell] at (3.325,.02) {$b$};
+\node[below] at (1.65,-.45) {$\varphi\vee\psi$}; \node[font=\small,gr,anchor=base] at (1.65,.65) {one proof, with a label};
+\end{scope}
+\begin{scope}[shift={(7.75,0)}]
+\node (a) at (0,0) {$a$}; \node[cell,minimum width=1.1cm] (m) at (1.15,0) {$m$}; \node (b) at (2.5,0) {$m(a)$};
+\draw[go] (a) -- (m); \draw[go] (m) -- (b); \node[below] at (1.15,-.45) {$\varphi\to\psi$}; \node[font=\small,gr,anchor=base] at (1.15,.65) {a method};
+\end{scope}
+\begin{scope}[shift={(11.8,0)}]
+\node[cell] at (0,0) {$d$}; \node[cell] at (.8,0) {$a$}; \node[below] at (.4,-.45) {$\exists x\,\varphi(x)$}; \node[font=\small,gr,anchor=base] at (.4,.65) {a witness, a proof};
+\end{scope}
+\end{tikzpicture}}{\lab{What a proof is made of.} Here $a$ stands for a proof of $\varphi$ (on the right, of $\varphi(d)$), and $b$ and $m(a)$ for proofs of $\psi$. A proof of $\forall x\,\varphi(x)$ is a method too: put $d$ in, get a proof of $\varphi(d)$ out.}}
+
+\newcommand{\figVInineTwoProofs}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\h/\c/\r/\t/\k in {0/{[\varphi]}/{\neg\varphi}/{{\to}\mathrm I}/{refutes $\varphi$: allowed}/bl,6.2/{[\neg\varphi]}/{\varphi}/{\mathrm{RAA}}/{claims $\varphi$: dropped}/ac} {
+\begin{scope}[shift={(\s,0)}]
+\node at (0,2.1) {$\h$}; \foreach \y in {1.45,1.6,1.75} \fill (0,\y) circle (.55pt);
+\node at (0,1.05) {$\bot$}; \draw[line width=.6pt] (-.6,.72) -- (.6,.72); \node[right] at (.65,.72) {$\r$}; \node at (0,.35) {$\c$};
+\node[text=\k] at (.1,-.4) {\t};
+\end{scope}}
+\draw[ac,line width=.9pt] (5.3,.05) -- (7.95,2.25);
+\end{tikzpicture}}{\lab{Two proofs by contradiction.} They look alike, but only the left one stays. On the left the conclusion is a negation, and a refutation is exactly what we have built. On the right nothing has been built that proves $\varphi$.}}
+
+\newcommand{\figVInineOneWay}{\drawing{\begin{tikzpicture}[x=1cm,y=.74cm]
+\foreach \y/\a/\b in {3/{\varphi}/{\neg\neg\varphi},2/{\neg\varphi\vee\neg\psi}/{\neg(\varphi\wedge\psi)},1/{\exists x\,\neg\varphi(x)}/{\neg\forall x\,\varphi(x)},0/{\neg\neg\forall x\,\varphi(x)}/{\forall x\,\neg\neg\varphi(x)}} {
+\node[left] at (0,\y) {$\a$}; \node[right] at (2.6,\y) {$\b$};
+\draw[act] (.15,\y+.12) -- (2.45,\y+.12); \draw[go,dashed] (2.45,\y-.14) -- (.15,\y-.14);}
+\end{tikzpicture}}{\lab{One-way streets.} The solid arrows are derivable for all $\varphi$ and $\psi$ (Propositions 9.3 and 9.4). The dashed ones are derivable classically, but not intuitionistically.}}
+
+\newcommand{\figVInineIrrational}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node[draw=gr!60,fill=bg,line width=.6pt,inner sep=6pt] (q) at (0,1.7) {is $r=\sqrt2^{\,\sqrt2}$ rational?};
+\node (l) at (-2.4,0) {$(a,b)=(\sqrt2,\sqrt2)$}; \node (r) at (2.4,0) {$(a,b)=(r,\sqrt2)$};
+\draw[go,dashed] (-.8,1.28) -- (l); \draw[go,dashed] (.8,1.28) -- (r); \node[left,font=\small] at (-1.6,.88) {yes}; \node[right,font=\small] at (1.6,.88) {no};
+\node[below,font=\small,gr] at (0,-.4) {classical: one of the two pairs};
+\draw[thinline] (4.6,-.7) -- (4.6,2.1);
+\node (c) at (6.9,.9) {$(a,b)=(\sqrt2,\log_2 9)$}; \node[below,font=\small,gr] at (6.9,-.4) {constructive: this pair};
+\end{tikzpicture}}{\lab{A proof that does not choose.} The classical proof works on both branches and never says which one is real. The constructive proof below names its pair.}}

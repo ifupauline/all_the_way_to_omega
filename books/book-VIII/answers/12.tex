@@ -1,0 +1,152 @@
+\answerhead{sec-\bookid-12}{12}{The Cohen topos and the continuum hypothesis}
+
+\answer{12.1}{}{In \(\mathbf{Set}\), \(\operatorname{Epi}(X, Y)\) is the set of
+surjections \(X → Y\), by \xref{it-VIII-12.7}{Lemma 12.7} with
+\(E = 1\). So \(X < Y\) means that there is an injection \(X → Y\) and
+no surjection \(X → Y\). Let \(| X| ≤ | Y|\). If \(X ≠ ∅\), a surjection
+\(X → Y\) exists if and only if \(| Y| ≤ | X|\): a surjection has a
+section by choice, and an injection \(Y → X\) has a left inverse because
+\(Y ≠ ∅\). So \(X < Y\) if and only if \(| X| < | Y|\). If \(X = ∅\),
+both conditions say \(Y ≠ ∅\). ∎}
+\answer{12.2}{}{\(x ∧ ¬x = 0\) gives \(x ≤ ¬¬x\). Applied to \(¬x\) it gives
+\(¬x ≤ ¬¬¬x\), and \(¬\) reverses the order, so \(x ≤ ¬¬x\) gives
+\(¬¬¬x ≤ ¬x\). The map \(¬¬\) is monotone, so \(¬¬(x ∧ y) ≤ ¬¬x ∧ ¬¬y\).
+For the converse put \(z = ¬(x ∧ y)\). Then \(z ∧ x ∧ y = 0\), so
+\(z ∧ x ≤ ¬y = ¬¬¬y\). Hence \(z ∧ x ∧ ¬¬y = 0\), so
+\(z ∧ ¬¬y ≤ ¬x = ¬¬¬x\), and \(z ∧ ¬¬y ∧ ¬¬x = 0\). So
+\(¬¬x ∧ ¬¬y ≤ ¬z\). ∎}
+\answer{12.3}{}{The subobjects of 1 are the open sets, and \(¬U\) is the largest open
+set disjoint from \(U\), the complement of the closure of \(U\). So
+\(¬¬U\) is the complement of the closure of
+\(X ∖ \operatorname{cl}(U)\), which is the interior of
+\(\operatorname{cl}(U)\). Closed means \(¬¬U = U\). ∎}
+\answer{12.4}{}{Let \(p\) be a condition. Its domain is finite, so there is \(n > k\)
+with \((b, n) ∉ \operatorname{dom}(p)\). Extending \(p\) by the value 1
+at \((b, n)\) gives an element of the first set below \(p\), and
+extending it by the value 0 gives an element of the second set. Since
+\(p\) was arbitrary, both sets are dense below every condition.
+
+In words: no condition can force the subset with index \(b\) to stop
+after \(k\), and none can force it to contain every number after \(k\).
+So the new subset is infinite, and so is its complement: a finite piece
+of information never decides more than finitely many of its members. ∎}
+\answer{12.5}{}{There is at most one arrow \(q → p\), so \(y(p) → 1\) is monic, and
+\(a\) preserves monics and 1. Let \(u ≠ v\;{:}\;Y → Z\) be arrows of
+sheaves. Then \(u\) and \(v\) differ on some \(y ∈ Y(p)\). The arrow
+\(y(p) → Y\) that corresponds to \(y\) factors through \(a(y(p))\),
+because \(Y\) is a sheaf, and \(u\) and \(v\) differ after composition
+with it. ∎}
+\answer{12.6}{}{Let \(M_{p}\) be the set of minimal elements below \(p\). Every element
+of \(P\) has a minimal one below it, so a down-set is dense below \(p\)
+if and only if it contains \(M_{p}\). So the down-set \(M_{p}\) is the
+smallest covering sieve on \(p\).
+
+It is enough to check the sheaf condition for the sieves \(M_{p}\).
+Suppose it holds for them, and let \((x_{s})\) be a matching family on a
+sieve \(S\) that covers \(p\). Then \(M_{p} ⊆ S\), so there is exactly
+one \(x ∈ F(p)\) with \(x·m = x_{m}\) for all \(m ∈ M_{p}\). For
+\(s ∈ S\) the elements \(x·s\) and \(x_{s}\) of \(F(s)\) have the same
+restrictions to \(M_{s} ⊆ M_{p}\), so they are equal. So \(x\) is the
+only amalgamation of \((x_{s})\).
+
+A matching family for \(M_{p}\) is an arbitrary family in \(∏F(m)\),
+\(m ∈ M_{p}\), as minimal elements have nothing strictly below them. So
+\(F\) is a sheaf if and only if \(F(p) ≅ ∏F(m)\) for all \(p\), by the
+restrictions. Hence \(F ↦ (F(m))\), \(m ∈ M\), is an equivalence; its
+inverse sends \((X_{m})\) to \(p ↦ ∏X_{m}\), \(m ∈ M_{p}\). ∎}
+\answer{12.7}{}{Subobjects of \(X → I\) in \(\mathbf{Set}/I\) are subsets of \(X\), so
+all lattices Sub are power sets, which are Boolean. The subobjects of 1
+are the subsets of \(I\), more than two. In \(\operatorname{PSh}(M)\), 1
+is a one-point set, which has only the subsets \(∅\) and 1. So
+\(\operatorname{PSh}(M)\) is two-valued. A monoid is a category with one
+object, and it is a groupoid if and only if \(M\) is a group, so the
+last statement is \xref{ex-VIII-12.9}{exercise 12.9}. ∎}
+\answer{12.8}{}{\(\operatorname{Hom}(X, Ω^{c(S)}) ≅ \operatorname{Hom}(X × c(S), Ω)\).
+Since \(c(S)\) is a coproduct of \(S\) copies of 1, and \(X × −\)
+preserves coproducts, \(X × c(S)\) is a coproduct of \(S\) copies of
+\(X\). So these arrows are the families \((X → Ω)\), one for each
+\(s ∈ S\), naturally in \(X\). This is the universal property of the
+product. ∎}
+\answer{12.9}{Booleanness says that every sieve or its negation contains the identity,
+so try the smallest sieve that contains \(f\).}{\emph{If.} Let \(𝒞\) be a groupoid and \(S ⊆ P\). If \(x ∈ P(C)\) is not
+in \(S\) and \(f\;{:}\;D → C\), then \(x·f ∉ S\), since
+\(x = (x·f)·f^{-1}\). So the complement of \(S\) is a subpresheaf, and
+it is \(¬S\). Hence \(S ∨ ¬S = P\).
+
+\emph{Only if.} Let \(f\;{:}\;D → C\) and let \(S ⊆ y(C)\) be the sieve
+of all \(f ∘ g\). Since \(S ∨ ¬S = y(C)\) is a pointwise union,
+\(1_{C} ∈ S\) or \(1_{C} ∈ ¬S\). The latter fails, because
+\(1_{C} ∘ f ∈ S\). So \(1_{C} = f ∘ g\) for some \(g\;{:}\;C → D\). The
+same argument for \(g\) gives \(k\) with \(g ∘ k = 1_{D}\). Then
+\(k = f ∘ g ∘ k = f\), so \(g ∘ f = 1_{D}\) and \(f\) is an isomorphism.
+∎}
+\answer{12.10}{}{Let \(D\) be dense below \(q\) and let a matching family of elements of
+\(y(p)\) on \(D\) be given. It says \(d ≤ p\) for all \(d ∈ D\). An
+amalgamation is unique if it exists, and it exists if and only if
+\(q ≤ p\). Suppose \(q\) does not extend \(p\). Then some
+\((b, n) ∈ \operatorname{dom}(p)\) has \(q(b, n)\) undefined or
+different from \(p(b, n)\). Choose \(q^{\prime} ≤ q\) with
+\(q^{\prime}(b, n)\) defined and different from \(p(b, n)\). By density
+there is \(d ∈ D\) with \(d ≤ q^{\prime}\). Then \(d(b, n) ≠ p(b, n)\),
+so \(d\) is not below \(p\), a contradiction. ∎}
+\answer{12.11}{}{Let \(f\;{:}\;E → Y^{X}\) have transpose \(f^{\prime}\). The transpose
+of \(r^{X} ∘ f\) is \(r ∘ f^{\prime}\), and
+\(⟨π_{1}, r ∘ f^{\prime}⟩ = (1_{E} × r) ∘ ⟨π_{1}, f^{\prime}⟩\). The
+arrow \(1_{E} × r\) is epic, being a pullback of \(r\). So if
+\(⟨π_{1}, f^{\prime}⟩\) is epic, so is \(⟨π_{1}, r ∘ f^{\prime}⟩\). By
+\xref{it-VIII-12.7}{Lemma 12.7}, if \(f\) factors through
+\(\operatorname{Epi}(X, Y)\), then \(r^{X} ∘ f\) factors through
+\(\operatorname{Epi}(X, Z)\). Take for \(f\) the inclusion
+\(\operatorname{Epi}(X, Y) ↣ Y^{X}\). ∎}
+\answer{12.12}{}{If \(X\) is discrete, then \(\operatorname{Sh}(X) ≃ \mathbf{Set}/X\)
+(\xref{sec-VIII-3}{section 3}), which is Boolean
+(\xref{ex-VIII-12.7}{exercise 12.7}). Conversely, let
+\(\operatorname{Sh}(X)\) be Boolean and \(x ∈ X\). The set
+\(U = X ∖ \{x\}\) is open, since \(X\) is \(T_{1}\). By Booleanness
+\(U ∪ ¬U = X\). So \(x ∈ ¬U\), an open set disjoint from \(U\), and
+hence \(¬U = \{x\}\) is open. So \(X\) is discrete. ∎}
+\answer{12.13}{Only finitely much is known at each stage, so no stage can decide that
+the new set is a given old one.}{Write \(A(q) = \{n\;{:}\;q(n) = 1\}\). Let \(p\) be a condition and
+\(S ⊆ ℕ\). Choose \(n ∉ \operatorname{dom}(p)\) and extend \(p\) to
+\(q\) with \(q(n) = 0\) if \(n ∈ S\) and \(q(n) = 1\) if \(n ∉ S\). Then
+\(n\) belongs to exactly one of \(A(q)\) and \(S\). So \(A\) and \(ΔS\)
+do not agree at all stages below \(p\). As \(p\) was arbitrary, the set
+in question is empty, which is the subobject 0 of 1. (Since \(ΔS\) is
+closed in \(Δℕ\) too, equality of the closed subobjects \(A\) and \(ΔS\)
+below \(p\) is the same as equality of the subobjects \(G\) and \(c(S)\)
+of \(N\) there.) ∎}
+\answer{12.14}{The conditions are finite pieces of a function from \(ℕ\) onto \(T\);
+density says that the pieces can always be extended to be defined at
+\(n\), and to hit \(t\).}{Let \(A(p) = \{(n, t)\;{:}\;p(n) = t\}\), a subpresheaf of
+\(Δ(ℕ × T) = Δℕ × ΔT\), with projections \(u\;{:}\;A → Δℕ\) and
+\(v\;{:}\;A → ΔT\).
+
+\emph{\(u\) is monic}, since \(p\) is a function. \emph{The image of
+\(u\) is dense:} for \(n ∈ ℕ\) and every \(q\) there is \(r ≤ q\) with
+\(n ∈ \operatorname{dom}(r)\). \emph{The image of \(v\) is dense:} for
+\(t ∈ T\) and every \(q\) there is \(r ≤ q\) with \(r(n) = t\), where
+\(n ∉ \operatorname{dom}(q)\).
+
+Now apply \(a\). It preserves monics and epics, and it sends a dense
+monic to an isomorphism. So \(a(u)\;{:}\;a(A) → c(ℕ)\) is monic and
+epic, hence an isomorphism, and \(a(v)\;{:}\;a(A) → c(T)\) is epic. The
+composite of \(a(u)^{-1}\) and \(a(v)\) is the epic we want. ∎}
+\answer{12.15}{Incompatible conditions must share a point of their domains; finiteness
+turns this into one point shared by many.}{A set of pairwise incompatible conditions is the union of its parts with
+\(n\)-element domains, \(n ∈ ℕ\). So it is enough to show by induction
+on \(n\) that a set \(𝒜\) of pairwise incompatible conditions with
+\(n\)-element domains is countable. For \(n = 0\) there is only the
+empty condition.
+
+Let \(n ≥ 1\) and suppose that \(𝒜\) is uncountable. Fix \(p_{0} ∈ 𝒜\).
+Every other \(p ∈ 𝒜\) is incompatible with \(p_{0}\), so
+\(\operatorname{dom}(p)\) meets \(\operatorname{dom}(p_{0})\). As
+\(\operatorname{dom}(p_{0})\) is finite, some \((b, k)\) lies in the
+domain of uncountably many \(p ∈ 𝒜\), and uncountably many of these have
+the same value at \((b, k)\).
+
+Remove \((b, k)\) from their domains. The resulting conditions are
+pairwise different and still pairwise incompatible, because the old ones
+agreed at \((b, k)\). They have \((n − 1)\)-element domains, and there
+are uncountably many of them. This contradicts the induction hypothesis.
+∎}

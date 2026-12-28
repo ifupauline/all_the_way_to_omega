@@ -1,0 +1,61 @@
+% Section VIII.20
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIItwentyWorlds}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ac!80,fill=ac!8,line width=.8pt] (-2,0) ellipse (3.9 and 1.6); \draw[bl!80,fill=bl!10,fill opacity=.6,line width=.8pt] (2,0) ellipse (3.9 and 1.6); \draw[ac!80,line width=.8pt] (-2,0) ellipse (3.9 and 1.6);
+\node at (-3.9,1.75) {spaces}; \node at (3.9,1.75) {locales}; \node[align=center,font=\small] at (0,0) {sober spaces\\$=$\\locales with\\enough points};
+\node[align=center,font=\small] at (-3.85,.05) {two points with the\\same neighbourhoods}; \node[align=center,font=\small] at (3.85,.05) {a locale\\without points};
+\draw[act] (-1.9,-2) -- node[below,text=black] {$\mathrm{Loc}$: forget the points} (1.9,-2); \draw[go] (1.9,2.1) -- node[above,text=black] {$\mathrm{pt}$: look for points} (-1.9,2.1);
+\end{tikzpicture}}{\lab{Two worlds with a common part.} In the middle, a space and its locale determine each other. On the left are spaces that have too many or too few points for their open sets. On the right are locales with more open sets than their points can explain.}}
+
+\newcommand{\figVIIItwentyImage}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em]
+Y \arrow[r, "f"] \& X
+\end{tikzcd}\hspace{4.5em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=6em]
+\mathcal{O}(Y) \arrow[r, bend right=20, "f_*"'] \arrow[r, phantom, "\bot"] \& \mathcal{O}(X) \arrow[l, bend right=20, "f^{-1}"']
+\end{tikzcd}}{\lab{One map, two maps of open sets.} The frame map $f^{-1}$ goes against $f$. Its right adjoint $f_*$ goes with $f$: it sends $U$ to the largest $V$ whose preimage lies in $U$. Compare $f^*\dashv f_*$ for toposes.}}
+
+\newcommand{\figVIIItwentyPoint}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (0) at (0,0); \coordinate (x) at (-2.2,1.1); \coordinate (y) at (0,1.1); \coordinate (z) at (2.2,1.1); \coordinate (xy) at (-2.2,2.3); \coordinate (xz) at (0,2.3); \coordinate (yz) at (2.2,2.3); \coordinate (t) at (0,3.4);
+\foreach \a/\b in {0/x,0/y,0/z,x/xy,x/xz,y/xy,y/yz,z/xz,z/yz,xy/t,xz/t,yz/t} \draw[thinline] (\a) -- (\b); \foreach \a/\b in {0/y,0/z,y/yz,z/yz} \draw[bl,line width=1.1pt] (\a) -- (\b); \foreach \a/\b in {x/xy,x/xz,xy/t,xz/t} \draw[ac,line width=1.1pt] (\a) -- (\b);
+\foreach \n in {x,xy,xz,t} \node[hot,inner sep=2pt] at (\n) {}; \foreach \n in {0,y,z,yz} \node[draw=bl,line width=.9pt,fill=white,inner sep=2.2pt] at (\n) {};
+\node[below] at (0,-.08) {$\varnothing$}; \node[left] at (-2.3,1.1) {$\{x\}$}; \node[right,inner sep=3pt] at (0,.8) {$\{y\}$}; \node[right] at (2.3,1.1) {$\{z\}$}; \node[left] at (-2.3,2.3) {$\{x,y\}$}; \node[right,inner sep=3pt] at (0,2.6) {$\{x,z\}$}; \node[right] at (2.3,2.3) {$P=\{y,z\}$}; \node[above] at (0,3.48) {$\{x,y,z\}$};
+\node[hot,inner sep=2pt] at (6.2,2.3) {}; \node[right] at (6.35,2.3) {$p^{-1}(U)=1$: yes}; \node[draw=bl,line width=.9pt,fill=white,inner sep=2.2pt] at (6.2,1.1) {}; \node[right] at (6.35,1.1) {$p^{-1}(U)=0$: no};
+\end{tikzpicture}}{\lab{A point cuts the frame in two.} The frame is that of the discrete space $\{x,y,z\}$, and $p$ is the point $x$. The open sets that contain $x$ get the answer yes (red dots). The others get the answer no (blue squares); they are exactly the elements below $P=\{y,z\}$.}}
+
+\newcommand{\figVIIItwentyTranspose}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em,row sep=2.8em]
+S \arrow[r, "\eta"] \arrow[dr, "g"'] \& \mathrm{pt}(\mathrm{Loc}(S)) \arrow[d, "\mathrm{pt}(f)"] \\ \& \mathrm{pt}(X)
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4em,row sep=2.8em]
+\mathrm{Loc}(S) \arrow[d, "\mathrm{Loc}(g)"'] \arrow[dr, "f"] \& \\ \mathrm{Loc}(\mathrm{pt}(X)) \arrow[r, "\varepsilon"'] \& X
+\end{tikzcd}}{\lab{Two forms of the same map.} Left: spaces and continuous maps. Right: locales. Each of $f$ and $g$ is made from the other. A map from a space into $X$ can only reach the part of $X$ that has points.}}
+
+\newcommand{\figVIIItwentyTrace}{\drawing{\begin{tikzpicture}[x=1cm,y=.8cm]
+\foreach \y/\l in {0/{$R$},-1/{$U$},-2/{$j(U)$}} {\draw[gr!45,line width=.5pt] (0,\y) -- (9,\y); \node[left] at (-.2,\y) {\l};} \draw[gr!60,dashed,line width=.5pt] (2.5,.35) -- (2.5,-2.35) (6.5,.35) -- (6.5,-2.35);
+\draw[line width=2.2pt] (2.5,0) -- (6.5,0); \fill (2.5,0) circle (.09cm) (6.5,0) circle (.09cm);
+\draw[ac,line width=2.2pt] (4,-1) -- (7.4,-1); \draw[ac,line width=2.2pt] (0,-2) -- (2.5,-2) (4,-2) -- (9,-2);
+\foreach \x/\y in {4/-1,7.4/-1,2.5/-2,4/-2} \draw[ac,fill=white,line width=.8pt] (\x,\y) circle (.09cm);
+\end{tikzpicture}}{\lab{The largest open set with the same trace.} On the line, $R$ is a closed interval (black) and $U$ an open one. Outside $R$ nothing can be seen from $R$, so $j(U)$ takes all of it. Inside $R$ nothing changes: $j(U)\cap R=U\cap R$.}}
+
+\newcommand{\figVIIItwentyOpenClosed}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,6} \draw[gr!60,fill=bg,line width=.6pt] (\s,0) -- (\s+1.7,1.6) -- (\s,3.2) -- (\s-1.7,1.6) -- cycle;
+\fill[ac!22] (0,0) -- (.65,.612) -- (.1,1.13) -- (-.55,.518) -- cycle; \draw[ac,line width=.8pt] (0,0) -- (.65,.612) -- (.1,1.13) -- (-.55,.518) -- cycle;
+\fill[bl!18] (6,3.2) -- (6.65,2.588) -- (5.1,1.13) -- (4.45,1.742) -- cycle;
+\begin{scope}[shift={(6,0)}]\fill[bg] (-1.68,1.6) -- (-.9,.8) -- (.1,1.13) -- (.7,2.52) -- (0,3.17) -- cycle; \fill[bl!18] (.1,1.13) -- (1.15,2.118) -- (0,3.2) -- (-1.05,2.212) -- cycle; \draw[bl,line width=.8pt] (.1,1.13) -- (1.15,2.118) -- (0,3.2) -- (-1.05,2.212) -- cycle; \draw[gr!60,line width=.6pt] (0,0) -- (1.7,1.6) -- (0,3.2) -- (-1.7,1.6) -- cycle; \end{scope}
+\foreach \s in {0,6} {\node[pt] at (\s+.1,1.13) {}; \node[below] at (\s,0) {$\bot$}; \node[above] at (\s,3.2) {$\top$};} \node[right] at (.15,1.2) {$U$}; \node[right] at (6.15,1) {$U$};
+\node at (0,-.75) {open: $\mathord{\downarrow}U$}; \node at (6,-.75) {closed: $\mathord{\uparrow}U$}; \node at (0,.57) {\small$W$}; \node at (6.03,2.17) {\small$W$};
+\end{tikzpicture}}{\lab{Two parts of a frame.} The lozenge is the frame of $X$. The sublocale $U$ has the open sets below $U$, and its closed complement has those above $U$. In a space these are the open subsets of $U$, and the open sets that contain $U$: they differ only outside $U$.}}
+
+\newcommand{\figVIIItwentyFactor}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3em,row sep=2.8em]
+Y \arrow[rr, "f"] \arrow[dr, two heads, "p"'] \& \& X \\ \& X_j \arrow[ur, hook, "i"'] \&
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.6em,row sep=2.8em]
+Y \arrow[r, "q"] \arrow[d, two heads, "p"'] \& B \arrow[d, hook, "v"] \\ A \arrow[r, "u"'] \arrow[ur, dashed, "g"] \& X
+\end{tikzcd}}{\lab{The image, and why there is only one.} Left: part (a), with $j=f_*\circ f^{-1}$. Right: part (c). The factorisation of a locale map is unique, because $g$ compares any two.}}
+
+\newcommand{\figVIIItwentyHole}{\drawing{\begin{tikzpicture}[x=1cm,y=.8cm]
+\draw[ac,line width=2pt] (0,0) -- (7,0); \draw[ac,fill=white,line width=.9pt] (3.5,0) circle (.1cm); \node[above] at (3.5,.1) {$t$}; \node[left] at (-.2,0) {$W=T\setminus\{t\}$};
+\node[left] at (-.2,-1) {$\neg W$}; \draw[gr!45,line width=.5pt] (0,-1) -- (7,-1); \node[right] at (7.2,-1) {empty: $\{t\}$ is not open}; \node[left] at (-.2,-2) {$\neg\neg W$}; \draw[ac,line width=2pt] (0,-2) -- (7,-2); \node[right] at (7.2,-2) {all of $T$};
+\end{tikzpicture}}{\lab{Double negation fills the hole.} An open set that misses only the point $t$ is changed into the whole space. So $X_{\neg\neg}$ cannot distinguish ``everything'' from ``everything but $t$''. This holds for every $t$, and no point survives.}}
+
+\newcommand{\figVIIItwentySierpinski}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\l in {0/{$\Sigma$},3/{$\{0\}$},6/{$\{1\}$},9/{$\varnothing$}} {\draw[thinline] (\s,0) -- (\s,2); \node[left,inner sep=6pt] at (\s,0) {$\bot$}; \node[left,inner sep=6pt] at (\s,1) {$a$}; \node[left,inner sep=6pt] at (\s,2) {$\top$}; \node at (\s,-.7) {\l};}
+\foreach \x/\y in {0/0,0/1,0/2,3/1,3/2,6/0,6/2,9/2} \node[hot,inner sep=2.1pt] (n\x\y) at (\x,\y) {}; \foreach \x/\y in {3/0,6/1,9/0,9/1} \draw[line width=.7pt,fill=white] (\x,\y) circle (.08cm);
+\draw[act] (3.12,.04) to[out=30,in=-30] (3.12,.94); \draw[act] (6.12,1.04) to[out=30,in=-30] (6.12,1.94); \draw[act] (9.12,1.04) to[out=30,in=-30] (9.12,1.92); \draw[act] (9.12,.02) to[out=20,in=-15] (9.14,1.99);
+\end{tikzpicture}}{\lab{The four nuclei on three open sets.} Red elements are fixed. The blue arrows show where $j$ sends the others: always to the next fixed element above. Below each chain is the subset of $\Sigma$ that it describes.}}

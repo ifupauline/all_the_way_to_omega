@@ -1,0 +1,303 @@
+\gdef\seclabel{Core}\sectionpage{1}{Categories}{after Leinster, section 1.1\par\lab{You need} \xref{sec-II-2}{Book II, sections 2} (groups) and \xref{sec-II-8}{8}
+(isomorphisms); \xref{sec-IV-1}{Book IV, sections 1} (preorders) and
+\xref{sec-IV-5}{5} (homeomorphisms)}
+
+\head{The question}
+
+Sets have functions, groups have homomorphisms, topological spaces have
+continuous maps. What do these worlds have in common, and how much can
+we say about an object without looking inside it?
+
+\head{The idea}
+
+A category is a world of objects together with the ways of going from
+one to another. We do not look inside the objects: everything is said
+through maps and their composites.
+
+\figVoneWorld
+
+The Looking ahead paragraphs of Books II--IV prepared this change of
+viewpoint: a structure is known by the maps that preserve it.
+
+\Needspace{17\baselineskip}
+
+\head{What a category is}
+
+\nexttarget{it-\bookid-1.1}\statement{Definition 1.1}{Category}{Leinster 1.1.1}{A \emph{category} \(𝒜\) consists of:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  a collection \(\operatorname{ob}(𝒜)\) of \emph{objects};
+\item
+  for each pair of objects \(A\), \(B\), a collection \(𝒜(A, B)\) of
+  \emph{maps} (or \emph{arrows}, or \emph{morphisms}) from \(A\) to
+  \(B\); we write \(f\;{:}\;A → B\) for \(f ∈ 𝒜(A, B)\), and call \(A\)
+  the \emph{domain} and \(B\) the \emph{codomain} of \(f\);
+\item
+  for each \(A\), \(B\), \(C\), a \emph{composition} function
+  \(𝒜(B, C) × 𝒜(A, B) → 𝒜(A, C)\), \((g, f) ↦ g ∘ f\), also written
+  \(gf\);
+\item
+  for each \(A\), an \emph{identity} map \(1_{A} ∈ 𝒜(A, A)\),
+\end{itemize}
+
+such that composition is associative and identities do nothing:
+
+\nopagebreak
+
+\display{h \circ (g \circ f) = (h \circ g) \circ f \qquad f \circ 1_A = f = 1_B \circ f \quad (f : A \to B)}}
+
+In words: two maps can be composed when the codomain of the first is the
+domain of the second, composition behaves like composition of functions,
+and every object has a \emph{do nothing} map. In all our examples the
+\(𝒜(A, B)\) are sets; \xref{sec-V-8}{section 8} comes back to the word
+``collection''.
+
+\head{Large examples}
+
+\emph{Examples (Leinster 1.1.3, 1.1.8).} Categories of structures:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(\mathbf{Set}\) (sets and functions),
+\item
+  \(\mathbf{Grp}\) (groups and homomorphisms), \(\mathbf{Ab}\) (abelian
+  groups),
+\item
+  \(\mathbf{Mon}\) (monoids, below, and the functions that preserve the
+  operation and the identity),
+\item
+  \(\mathbf{Ring}\) and \(\mathbf{CRing}\) (rings and commutative rings;
+  in this Book every ring has a unity 1 and ring homomorphisms send 1 to
+  1, unlike \xref{it-II-16.1}{Book II, Definition 16.1} and
+  \xref{it-II-17.4}{Definition 17.4}),
+\item
+  \(\mathbf{Vect}_{k}\) (vector spaces over a field \(k\) and linear
+  maps) and
+\item
+  \(\mathbf{Top}\) (topological spaces and continuous maps).
+\end{itemize}
+
+\head{Small examples}
+
+Small categories that you can draw:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  A \emph{monoid} is a set with an associative operation and an identity
+  element: a group without inverses, such as \((ℕ, + )\). A monoid \(M\)
+  is a category with one object \(⋆\), whose maps \(⋆ → ⋆\) are the
+  elements of \(M\) and whose composition is the operation. A
+  \emph{group} is a one-object category in which every map is an
+  isomorphism (\xref{it-V-1.2}{Definition 1.2} below).
+\item
+  A \emph{preordered set} \((P, ≤ )\)
+  (\xref{it-IV-1.8}{Book IV, Definition 1.8}) is a category whose
+  objects are the elements of \(P\), with exactly one map \(p → q\) when
+  \(p ≤ q\) and none otherwise. Reflexivity gives the identities and
+  transitivity the composites. An \emph{ordered set} is one in which
+  \(≤\) is also antisymmetric (a partial order in Book IV).
+\item
+  A \emph{discrete} category has only identity maps: it is just a
+  collection of objects.
+\item
+  \(\mathbf{1}\) has one object and one map; \(\mathbf{2}\) is the
+  ordered set \(\{0 < 1\}\): two objects, and one map \(0 → 1\) besides
+  the identities.
+\end{itemize}
+
+\figVoneSmall
+
+The definition is very permissive. A map need not be a function: in a
+preordered set it is just the fact \(p ≤ q\), and in a group seen as a
+category it is an element. Large categories like \(\mathbf{Grp}\) and
+tiny ones like \(\mathbf{2}\) obey the same axioms, so every theorem
+about all categories applies to both.
+
+\Needspace{8\baselineskip}
+
+\head{Isomorphisms: the same up to renaming}
+
+\nexttarget{it-\bookid-1.2}\statement{Definition 1.2}{Isomorphism}{Leinster 1.1.4}{A map \(f\;{:}\;A → B\) is an \emph{isomorphism} if some map
+\(g\;{:}\;B → A\) satisfies \(g ∘ f = 1_{A}\) and \(f ∘ g = 1_{B}\).
+Then \(A\) and \(B\) are \emph{isomorphic}, written \(A ≅ B\).}
+
+\figVoneIso
+
+Isomorphism is the categorical form of ``the same up to renaming''. In
+\(\mathbf{Set}\) the isomorphisms are the bijections, in
+\(\mathbf{Grp}\) the group isomorphisms
+(\xref{ex-V-1.11}{exercise 1.11}), and in \(\mathbf{Top}\) the
+homeomorphisms (\xref{it-IV-5.5}{Book IV, Definition 5.5}). A map that
+is a bijection need not be an isomorphism: in \(\mathbf{Top}\) its
+inverse must be continuous too.
+
+\nexttarget{it-\bookid-1.3}\statement{Proposition 1.3}{}{Leinster 1.1.13}{An isomorphism has exactly one inverse, written \(f^{-1}\). If
+\(f\;{:}\;A → B\) and \(g\;{:}\;B → C\) are isomorphisms, so is
+\(g ∘ f\), with \((g ∘ f)^{-1} = f^{-1} ∘ g^{-1}\)
+(\xref{ex-V-1.4}{exercise 1.4}).}
+
+\head{Proof, step by step: inverses are unique (Proposition 1.3)}
+
+\begin{steps}
+\step{Take two candidates.}{To prove uniqueness, take two candidates and show that they are equal.}{Suppose \(g\) and \(g^{\prime}\) are both inverses of \(f\;{:}\;A → B\).}
+\step{Go from one to the other.}{Only the identity laws, associativity, \(f ∘ g^{\prime} = 1_{B}\) and
+\(g ∘ f = 1_{A}\) are used, exactly as for groups in
+\xref{it-II-3.4}{Book II, Corollary 3.4}.}{Then
+
+\display{g = g \circ 1_B = g \circ (f \circ g') = (g \circ f) \circ g' = 1_A \circ g' = g'.}}
+\step{Give it a name.}{``The inverse'' needs exactly one inverse.}{So the inverse is unique, and the notation \(f^{-1}\) makes sense. ∎}
+\end{steps}
+
+Step 2 only used \(g ∘ f = 1_{A}\) and \(f ∘ g^{\prime} = 1_{B}\). So a
+left inverse and a right inverse of the same map are always equal
+(\xref{ex-V-1.14}{exercise 1.14}).
+
+\Needspace{10\baselineskip}
+
+\head{Turning the arrows round: duality}
+
+\nexttarget{it-\bookid-1.4}\statement{Definition 1.4}{Opposite category}{Leinster 1.1.9}{The \emph{opposite} \(𝒜^{\mathrm{op}}\) of a category \(𝒜\) has the same
+objects and identities, and the maps
+\(𝒜^{\mathrm{op}}(A, B) = 𝒜(B, A)\). The composite in
+\(𝒜^{\mathrm{op}}\) of \(f\;{:}\;A → B\) and \(g\;{:}\;B → C\) (that is,
+of \(f ∈ 𝒜(B, A)\) and \(g ∈ 𝒜(C, B)\)) is the map \(f ∘ g\) computed in
+\(𝒜\). So \(𝒜^{\mathrm{op}}\) is \(𝒜\) with every arrow turned round.}
+
+\figVoneOpposite
+
+\emph{The principle of duality (Leinster 1.1.10).} Every definition and
+theorem about categories has a \emph{dual}, obtained by reversing all
+the arrows, that is, by reading it in \(𝒜^{\mathrm{op}}\). A proof of a
+theorem, read in \(𝒜^{\mathrm{op}}\), is a proof of its dual.
+
+Duality halves the work. Once something is proved, in every category,
+about maps \emph{out of} an object, the same proof in
+\(𝒜^{\mathrm{op}}\) proves the corresponding statement about maps
+\emph{into} it.
+
+\Needspace{10\baselineskip}
+
+\head{Two categories side by side: products}
+
+\nexttarget{it-\bookid-1.5}\statement{Definition 1.5}{Product category}{Leinster 1.1.11}{For categories \(𝒜\) and \(ℬ\), the \emph{product} \(𝒜 × ℬ\) has as
+objects the pairs \((A, B)\), and as maps
+\((A, B) → (A^{\prime}, B^{\prime})\) the pairs \((f, g)\) with
+\(f\;{:}\;A → A^{\prime}\) in \(𝒜\) and \(g\;{:}\;B → B^{\prime}\) in
+\(ℬ\). Maps compose coordinate by coordinate,
+\((f^{\prime}, g^{\prime}) ∘ (f, g) = (f^{\prime} ∘ f, g^{\prime} ∘ g)\),
+and the identity of \((A, B)\) is \((1_{A}, 1_{B})\).}
+
+\head{Example: the symmetries of a square}
+
+The square \(D_{4}\) of \xref{sec-II-2}{Book II, section 2} is a
+category with a single object \(⋆\). Its maps \(⋆ → ⋆\) are the 8
+symmetries \(e\), \(r\), \(r^{2}\), \(r^{3}\), \(s\), \(rs\),
+\(r^{2}s\), \(r^{3}s\), composition is composition of symmetries, and
+\(1_{⋆} = e\). Every map is an isomorphism, since every symmetry can be
+undone: \(r^{k}\) has inverse \(r^{4-k}\) and each reflection is its own
+inverse.
+
+In the opposite category the same maps are composed in the other order:
+the composite of \(r\) and then \(s\) is \(s ∘ r = sr\) in \(D_{4}\),
+but in \(D_{4}^{\mathrm{op}}\) it is the element \(r ∘ s = rs\) of
+\(D_{4}\), a different reflection. Even so, \(D_{4}^{\mathrm{op}}\) is
+isomorphic to \(D_{4}\) as a group, by \(g ↦ g^{-1}\)
+(\xref{ex-V-1.9}{exercise 1.9}).
+
+\figVoneSquare
+
+\begin{mistakes}
+\mistake{Assuming maps must be functions.}{A map is whatever the category says it is; in a preordered set, a map
+\(p → q\) is just the fact \(p ≤ q\).}
+\mistake{Equating isomorphism with bijection.}{An isomorphism needs an inverse \emph{in the category}. In
+\(\mathbf{Top}\), the identity function from \(ℝ\) with the discrete
+topology to \(ℝ\) with its usual topology is a continuous bijection, but
+its inverse is not continuous.}
+\mistake{Writing composites in the wrong order.}{\(g ∘ f\) means ``\(f\) first, then \(g\)'', and it is defined only when
+the codomain of \(f\) is the domain of \(g\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Book VII defines a \emph{topos} as a category with some extra structure:
+finite limits (\xref{sec-V-12}{section 12}), exponentials
+(\xref{sec-V-17}{section 17}) and an object of truth values, the
+subobject classifier (\xref{sec-V-11}{section 11}). The whole of topos
+theory is written in the language set up in this section, and its first
+lesson is already here: the same axioms are satisfied by worlds as
+different as sets, sheaves on a space (Book VIII) and sets that change
+over time. Duality pays off at once in \xref{sec-V-13}{section 13},
+where colimits are limits in \(𝒜^{\mathrm{op}}\).
+
+\takeaway{A category is objects plus maps that compose associatively with
+identities; isomorphisms are maps with an inverse, and duality turns
+every statement into its dual.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-1.2}{1.2},
+\xref{ex-\bookid-1.4}{1.4}, \xref{ex-\bookid-1.5}{1.5},
+\xref{ex-\bookid-1.11}{1.11}, \xref{ex-\bookid-1.15}{1.15}.
+
+\exercise{1.1}{}{}{Show that a category with one object is the same thing as a monoid.}
+\exercise{1.2}{}{}{In the category given by the ordered set \((ℝ, ≤ )\), which maps are
+isomorphisms?}
+\exercise{1.3}{}{}{Let \(P = \{a, b, c, d\}\) be ordered by \(a < b < d\) and
+\(a < c < d\), with \(b\) and \(c\) incomparable. How many maps does the
+category given by \(P\) have? Which pairs of non-identity maps can be
+composed, and what are the composites?}
+\exercise{1.4}{}{}{Show that a composite of isomorphisms is an isomorphism, with
+\((g ∘ f)^{-1} = f^{-1} ∘ g^{-1}\).}
+\exercise{1.5}{◆}{}{For a monoid \(M\) seen as a one-object category, which maps are
+isomorphisms?}
+\exercise{1.6}{}{}{Find a continuous bijection between topological spaces that is not an
+isomorphism in \(\mathbf{Top}\).}
+\exercise{1.7}{}{}{Describe the opposite of the ordered set \((ℕ, ≤ )\) seen as a category.}
+\exercise{1.8}{◆}{}{For a monoid \(M\), describe the monoid corresponding to the opposite
+category.}
+\exercise{1.9}{◆}{cf. Leinster, 1.2}{For a group \(G\), let \(G^{\mathrm{op}}\) be the opposite group, as in
+\xref{ex-V-1.8}{exercise 1.8} (the same elements, with
+\(g \star h = hg\)). Show that \(g ↦ g^{-1}\) is an isomorphism of
+groups from \(G\) to \(G^{\mathrm{op}}\).}
+\exercise{1.10}{}{}{Describe the product category \(P × Q\) of two ordered sets.}
+\exercise{1.11}{◆}{}{Show that in \(\mathbf{Set}\) the isomorphisms are the bijections, and
+in \(\mathbf{Grp}\) the bijective homomorphisms.}
+\exercise{1.12}{◆}{}{For an object \(A\) of a category, show that \(𝒜(A, A)\) is a monoid
+under composition and that the isomorphisms \(A → A\) form a group,
+\(\operatorname{Aut}(A)\).}
+\exercise{1.13}{}{}{How many monoids with exactly two elements are there, up to isomorphism?
+(These are the categories with one object and exactly two maps.)}
+\exercise{1.14}{◆}{}{State the dual of the statement ``\(f\) has a left inverse'' (some \(g\)
+with \(g ∘ f = 1\)). Explain why a map that has a left inverse and a
+right inverse is an isomorphism.}
+\exercise{1.15}{★}{}{A \emph{groupoid} is a category in which every map is an isomorphism.
+Let \(f\;{:}\;A → B\) be a map in a groupoid.
+
+(a) Prove that the groups \(\operatorname{Aut}(A)\) and
+\(\operatorname{Aut}(B)\) are isomorphic.
+
+(b) Prove that \(φ ↦ f ∘ φ\) is a bijection from
+\(\operatorname{Aut}(A)\) to \(𝒜(A, B)\), so that every map \(A → B\) is
+\(f\) composed with an automorphism of \(A\).}
+
+\hinthead
+
+\hint{1.5}{Translate ``map with an inverse'' into the language of the monoid.}
+\hint{1.8}{Composition is reversed.}
+\hint{1.9}{Check that \(g ↦ g^{-1}\) turns a product into the product of the
+inverses in the other order.}
+\hint{1.11}{A homomorphism with an inverse function: is the inverse a homomorphism?}
+\hint{1.12}{Composites and inverses of isomorphisms \(A → A\).}
+\hint{1.14}{If \(gf = 1\) and \(fh = 1\), compute \(g(fh)\) in two ways.}
+\hint{1.15}{For (a), try \(φ ↦ f ∘ φ ∘ f^{-1}\). For (b), given \(h\;{:}\;A → B\),
+look at \(f^{-1} ∘ h\).}

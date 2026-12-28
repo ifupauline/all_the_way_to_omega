@@ -1,0 +1,50 @@
+\answerhead{sec-\bookid-14}{14}{Birkedal and others: recursion in the topos of trees}
+
+\answer{14.1}{}{The sieve \(m\) on \(n\) is \(\{1, \ldots, m\}\). \(¬m\) is the largest
+sieve that is disjoint from it. If \(m ≥ 1\), every non-empty sieve
+contains the stage 1, so \(¬m = 0\). And \(¬0 = n\). So \(¬¬m = n\) for
+\(m ≥ 1\) and \(¬¬0 = 0\). Here ``not not \(φ\)'' says that \(φ\) holds
+at stage 1, the crudest one. It has nothing to do with later stages. ∎}
+\answer{14.2}{}{Let \(φ\) have the truth value \(m\) at stage \(n\), that is, \(φ\)
+holds at the stages 1, \(\ldots\), \(m\). Then \(n ⊩ ▷ φ\) means
+\(\operatorname{min}(m + 1, n) = n\), that is, \(m ≥ n − 1\). For
+\(n = 1\) this is always so, and for \(n > 1\) it says \(n − 1 ⊩ φ\).
+For \(φ = ⊥\) we get \(1 ⊩ ▷ ⊥\), while \(1 ⊩ ⊥\) is false. ∎}
+\answer{14.3}{}{Let \(p = m\) at stage \(n\). If \(m = n\), then the last implication is
+true. Let \(m < n\). Then \(▷ p = m + 1\). The value of \(▷ p ⇒ p\) is
+the largest \(k ≤ n\) with \(\operatorname{min}(k, m + 1) ≤ m\), and
+this is \(k = m\). So \((▷p ⇒ p) = p\), and \(p ⇒ p\) is true. ∎}
+\answer{14.4}{}{A global element is a sequence \(x_{1}\), \(x_{2}\), \(\ldots\) with
+\(x_{n} ∈ X(n)\) and \(r_{n}(x_{n+1}) = x_{n}\). The equation
+\(f(x) = x\) says \(x_{1} = g_{1}(⋆)\) and \(x_{n+1} = g_{n+1}(x_{n})\),
+because next sends \(x\) to the sequence \(⋆\), \(x_{1}\), \(x_{2}\),
+\(\ldots\). So \(x\) is determined by recursion, and there is at most
+one.
+
+The sequence defined in this way is compatible:
+\(r_{1}(x_{2}) = r_{1}(g_{2}(x_{1})) = g_{1}(⋆) = x_{1}\), and if
+\(r(x_{n}) = x_{n−1}\), then
+\(r(x_{n+1}) = r(g_{n+1}(x_{n})) = g_{n}(r(x_{n})) = g_{n}(x_{n−1}) = x_{n}\),
+since \(g\) is natural. ∎
+
+This is Banach's fixed point theorem with ``one more step known'' in
+place of ``distance halved''.}
+\answer{14.5}{}{(\(ℕ ×{}\) ▶Str)\((1) = ℕ × \{⋆\} ≅ ℕ^{1}\), and (\(ℕ ×{}\)
+▶Str)\((n + 1) = ℕ × ℕ^{n} ≅ ℕ^{n+1}\): split off the first number. The
+restriction maps forget the last number on both sides, so this is an
+isomorphism of presheaves. ∎
+
+A global element is a compatible sequence of finite lists, that is, an
+infinite sequence of natural numbers.
+
+Let \(g : \blacktriangleright\mathrm{Str} \to \mathrm{Str}\) be
+\(xs ↦ (0, xs)\), through the isomorphism. The fixed point of
+\(g \circ \mathrm{next}\) is a stream \(x\) with first number 0 and with
+rest \(x\). It is 0, 0, 0, \(\ldots\).}
+\answer{14.6}{}{\(▷\) sends true to true: \(\operatorname{min}(n + 1, n) = n\). It
+preserves \(∧\), which is the minimum:
+\(\operatorname{min}(\operatorname{min}(a, b) + 1, n) = \operatorname{min}(\operatorname{min}(a + 1, n), \operatorname{min}(b + 1, n))\).
+
+It is not idempotent: for \(n ≥ 2\),
+\(▷ ▷0 = \operatorname{min}(2, n) = 2\) and \(▷ 0 = 1\). So \(▷\) is not
+a topology: ``two steps later'' is not ``later''.}

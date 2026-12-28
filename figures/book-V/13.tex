@@ -1,0 +1,67 @@
+% Section V.13
+\newcommand{\figVthirteenShapes}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (-.8,0) ellipse (.72 and .95); \draw[blob] (.8,0) ellipse (.72 and .95);
+\node at (-.8,.55) {$X$}; \node at (.8,.55) {$Y$};
+\node[pt] at (-1.05,-.1) {}; \node[pt] at (-.6,-.45) {}; \node[pt] at (.55,-.35) {}; \node[pt] at (1.05,.05) {}; \node[pt] at (.95,-.55) {};
+\node[below,text height=1.6ex,text depth=.4ex] at (0,-1.15) {sum};
+\begin{scope}[shift={(4.6,0)}]
+\draw[blob] (0,0) ellipse (1.45 and .95); \node at (0,.6) {$Y$};
+\node[hot] (s) at (-.65,-.12) {}; \node[hot] (t) at (.65,-.12) {}; \draw[ac,dashed,line width=.8pt] (s) -- (t);
+\node[below=1pt] at (s) {$s(x)$}; \node[below=1pt] at (t) {$t(x)$}; \node[pt] at (-1.05,.3) {}; \node[pt] at (1.0,.32) {};
+\node[below,text height=1.6ex,text depth=.4ex] at (0,-1.15) {coequaliser};
+\end{scope}
+\begin{scope}[shift={(9.2,0)}]
+\path[blob] (-.55,0) ellipse (1.15 and .95); \path[blob] (.55,0) ellipse (1.15 and .95);
+\begin{scope}\clip (-.55,0) ellipse (1.15 and .95); \fill[ac!22] (.55,0) ellipse (1.15 and .95);\end{scope}
+\draw[gr!60,line width=.6pt] (-.55,0) ellipse (1.15 and .95); \draw[gr!60,line width=.6pt] (.55,0) ellipse (1.15 and .95);
+\node at (-1.1,.35) {$Y$}; \node at (1.1,.35) {$Z$}; \node at (0,.35) {$X$};
+\node[pt] at (-1.15,-.3) {}; \node[pt] at (1.2,-.25) {}; \node[hot] at (-.1,-.15) {}; \node[hot] at (.15,-.45) {};
+\node[below,text height=1.6ex,text depth=.4ex] at (0,-1.15) {pushout};
+\end{scope}
+\end{tikzpicture}}{\lab{Three ways to put things together.} Side by side, nothing identified; one object with $s(x)$ and $t(x)$ made equal, for every $x$; two objects glued along a common part $X$, which is counted once.}}
+\newcommand{\figVthirteenColimit}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.2em,row sep=2.6em]
+D(I) \arrow[rr, "D(u)"] \arrow[dr, "q_I"] \arrow[ddr, bend right=28, "f_I"'] \& \& D(J) \arrow[dl, "q_J"'] \arrow[ddl, bend left=28, "f_J"] \\
+\& C \arrow[d, dashed, "\exists!\;\bar f"] \& \\ \& A \&
+\end{tikzcd}}{\lab{The colimit is the nearest cocone.} The maps $q_I$ form a cocone, and every other cocone $(A, f)$ is reached from it by exactly one map $\bar f$ out of $C$.}}
+\newcommand{\figVthirteenSum}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.8em]
+X \arrow[r, "i_1"] \arrow[dr, "f_1"'] \& X + Y \arrow[d, dashed, "\exists!\;\bar f"] \& Y \arrow[l, "i_2"'] \arrow[dl, "f_2"] \\ \& A \&
+\end{tikzcd}}{\lab{A map out of a sum is a pair of maps.} It is the drawing of a product (section 12) with every arrow turned round.}}
+\newcommand{\figVthirteenCoequaliser}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.8em]
+X \arrow[r, shift left, "s"] \arrow[r, shift right, "t"'] \& Y \arrow[r, "q"] \arrow[dr, "g"'] \& C \arrow[d, dashed, "\exists!\;\bar g"] \\ \& \& A
+\end{tikzcd}}{\lab{The first map that makes $s$ and $t$ agree.} Every other map $g$ with $g \circ s = g \circ t$ passes through $q$.}}
+\newcommand{\figVthirteenPushout}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.8em]
+X \arrow[r, "t"] \arrow[d, "s"'] \& Z \arrow[d, "q_2"] \arrow[ddr, bend left=30, "f_2"] \& \\
+Y \arrow[r, "q_1"'] \arrow[drr, bend right=30, "f_1"'] \& P \arrow[dr, dashed, "\exists!\;\bar f"' pos=.35] \& \\ \& \& A
+\end{tikzcd}}{\lab{The universal property of a pushout.} Two maps $f_1$ and $f_2$ that agree on $X$, $f_1 \circ s = f_2 \circ t$, come from exactly one map out of $P$.}}
+\newcommand{\figVthirteenCircle}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[bl,line width=1.1pt] (-1.1,.35) arc (180:0:1.1); \draw[gr,line width=1.1pt] (-1.1,-.35) arc (180:360:1.1);
+\foreach \x in {-1.1,1.1} {\draw[ac,dashed,line width=.8pt] (\x,.35) -- (\x,-.35); \node[hot] at (\x,.35) {}; \node[hot] at (\x,-.35) {};}
+\node[left] at (-1.2,0) {$0$}; \node[right] at (1.2,0) {$1$}; \node at (0,.95) {$[0,1]$}; \node at (0,-.95) {$[0,1]$};
+\draw[go] (2.4,0) -- node[above,text=black] {glue} (3.9,0);
+\draw[bl,line width=1.1pt] (5.2,0) arc (180:0:1.1); \draw[gr,line width=1.1pt] (5.2,0) arc (180:360:1.1);
+\node[hot] at (5.2,0) {}; \node[hot] at (7.4,0) {}; \node[left] at (5.1,0) {$0$}; \node[right] at (7.5,0) {$1$};
+\end{tikzpicture}}{\lab{Two intervals glued at both ends.} The dashed lines show which points the pushout identifies.}}
+\newcommand{\figVthirteenGenerated}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (.75 and 1.2); \draw[blob] (4,0) ellipse (.95 and 1.75); \draw[blob] (8,0) ellipse (.95 and 1.35);
+\node[above] at (0,1.75) {$X$}; \node[above] at (4,1.75) {$Y$}; \node[above] at (8,1.75) {$Y/{\sim}$};
+\node[pt,label=left:$1$] (x) at (0,.55) {}; \node[pt,label=left:$2$] (y) at (0,-.45) {};
+\node[pt,label=right:$a$] (a) at (4,1.2) {}; \node[pt,label=right:$b$] (b) at (4,.4) {}; \node[pt,label=right:$c$] (c) at (4,-.4) {}; \node[pt,label=right:$d$] (d) at (4,-1.2) {};
+\node[hot] (u) at (7.75,.4) {}; \node[pt] (v) at (7.75,-.7) {}; \node[right] at (7.8,.4) {$[b]$}; \node[right] at (7.8,-.7) {$[d]$};
+\draw[go] (x) to[bend left=6] node[above,text=black] {$s$} (a); \draw[act] (x) -- node[above,text=black,pos=.55] {$t$} (b);
+\draw[go] (y) -- node[above,text=black,pos=.45] {$s$} (b); \draw[act] (y) -- node[below,text=black] {$t$} (c);
+\draw[thinline,->] (4.45,1.2) -- (u); \draw[thinline,->] (4.45,.4) -- (u); \draw[thinline,->] (4.45,-.4) -- (u); \draw[thinline,->] (4.45,-1.2) -- node[below,text=black] {$q$} (v);
+\end{tikzpicture}}{\lab{Why ``generated''.} The pairs are only $a \sim b$ (from $1$) and $b \sim c$ (from $2$). But then $a \sim c$ is forced, so $a$, $b$, $c$ become one point.}}
+
+\newcommand{\figVouterRecords}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.1 and 2); \draw[blob] (5,0) ellipse (1.1 and 2); \node[above] at (0,2) {$C$: records now}; \node[above] at (5,2) {$D$: records later};
+\node[hot,label=left:$a_1$] (a) at (.1,1.35) {}; \node[pt,label=left:$a_2$] (e) at (.1,.6) {}; \node[pt,label=left:$b$] (b) at (.1,-.35) {}; \node[pt,label=left:$c$] (c) at (.1,-1.3) {};
+\node[hot,label=right:$a$] (A) at (4.9,1.1) {}; \node[hot,label=right:$b$] (B) at (4.9,.2) {}; \node[pt,label=right:$c$] (C) at (4.9,-.65) {}; \node[pt,label=right:$d$] (D) at (4.9,-1.45) {};
+\draw[act] (a) -- (A); \draw[act] (e) -- (A); \draw[act] (b) -- (B); \draw[act] (c) -- (C); \node at (2.5,1.6) {$g$};
+\end{tikzpicture}}{\lab{A set that changes once.} $a_1$ and $a_2$ are merged, $d$ is new. The red points are the confirmed records, which appear below.}}
+\newcommand{\figVouterOmega}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (.8 and 1.35); \draw[blob] (5,0) ellipse (.8 and 1.35); \node[above] at (0,1.35) {now}; \node[above] at (5,1.35) {later};
+\node[hot] (a) at (.1,.8) {}; \node[pt] (b) at (.1,0) {}; \node[pt] (c) at (.1,-.8) {};
+\node[left=8mm] at (0,.8) {yes: $1$}; \node[left=8mm] at (0,0) {not yet, but later: $\frac12$}; \node[left=8mm] at (0,-.8) {never: $0$};
+\node[hot] (p) at (4.9,.45) {}; \node[pt] (q) at (4.9,-.6) {}; \node[right=8mm] at (5,.45) {$1$: yes}; \node[right=8mm] at (5,-.6) {$0$: no};
+\draw[act] (a) -- (p); \draw[act] (b) -- (p); \draw[act] (c) -- (q); \node at (2.5,.98) {$t$};
+\end{tikzpicture}}{\lab{The object $\Omega$.} Three answers now, two answers later.}}

@@ -1,0 +1,74 @@
+% Section V.21 – Monadic functors, Beck's theorem and comonads
+\newcommand{\figVtwentyoneTwo}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,
+ bx/.style={draw=gr!60,fill=bg,line width=.6pt,rounded corners=4pt,align=center,font=\small,inner sep=5pt}]
+\node[bx] (g) at (0,2.2) {groups}; \node[bx] (w) at (4,2.2) {sets in which words\\can be evaluated}; \node[bx] (s) at (2,0) {sets};
+\draw[go] (g) -- node[above,text=black] {$K$} node[below,text=black] {$\simeq$} (w); \draw[act] (g) -- node[left=3pt,text=black,pos=.55] {$U$} (s); \draw[act] (w) -- node[right=3pt,text=black,pos=.55] {$U^T$} (s);
+\begin{scope}[xshift=7.6cm]
+\node[bx] (g) at (0,2.2) {spaces}; \node[bx] (w) at (4,2.2) {sets}; \node[bx] (s) at (2,0) {sets};
+\draw[go] (g) -- node[above,text=black] {$K$} node[below,text=black] {$\not\simeq$} (w); \draw[act] (g) -- node[left=3pt,text=black,pos=.55] {$U$} (s); \draw[act] (w) -- node[right=3pt,text=black,pos=.55] {$1$} (s);
+\end{scope}
+\end{tikzpicture}}{\lab{What does the monad remember?} For groups, everything: to evaluate words is to have a group. For spaces, nothing: the monad is the identity, its algebras are bare sets, and the topology is lost.}}
+\newcommand{\figVtwentyoneComparison}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4.2em,row sep=3.4em]
+\mathcal{D} \arrow[rr, dashed, "K"] \arrow[dr, shift left=.6ex, "G"] \& \& \mathcal{C}^T \arrow[dl, shift left=.6ex, "U^T"] \\
+ \& \mathcal{C} \arrow[ul, shift left=.6ex, "F"] \arrow[ur, shift left=.6ex, "F^T"] \&
+\end{tikzcd}}{\lab{Comparing $\mathcal{D}$ with the algebras.} The functor $K$ respects both ways down, $U^T \circ K = G$, and both ways up, $K \circ F = F^T$.}}
+\newcommand{\figVtwentyoneSplit}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob,rounded corners=9pt] (-3.3,1.5) rectangle (3.3,3.75); \draw[gr!60,line width=.6pt] (.55,1.5) -- (.55,3.75);
+\draw[blob,rounded corners=9pt] (-3.3,-.45) rectangle (3.3,.4);
+\node[left] at (-3.4,2.6) {$Y$}; \node[left] at (-3.4,0) {$Z$};
+\node[hot] (r1) at (-1.3,2) {}; \node[pt,label=above:$y$] (a) at (-2.5,3) {}; \node[pt] (b) at (-1.3,3.2) {}; \node[pt] (c) at (-.2,3) {};
+\node[hot] (r2) at (1.8,2) {}; \node[pt] (d) at (1.4,3.15) {}; \node[pt] (e) at (2.5,3) {};
+\node[pt,label=left:$z$] (z1) at (-1.3,0) {}; \node[pt] (z2) at (1.8,0) {};
+\draw[go] (a) -- node[below left=-3pt,text=black] {$t(y)$} (r1); \foreach \p/\q in {b/r1,c/r1,d/r2,e/r2} \draw[go] (\p) -- (\q);
+\draw[act,dashed] (z1) -- node[left,text=black,pos=.55] {$s$} (r1); \draw[act,dashed] (z2) -- node[right,text=black,pos=.55] {$s$} (r2);
+\draw[act] (4,2.6) -- node[right,text=black] {$h$} (4,0);
+\node[right] at (-1.2,1.78) {$s(z)$};
+\end{tikzpicture}}{\lab{A quotient with a chosen point in each class.} Read an element $x$ of $X$ as an arrow from $g(x)$ to $f(x)$ in $Y$. The map $h$ sends each point to its class. The pair splits when each class has a chosen point $s(z)$ and each point $y$ has an arrow $t(y)$ to the chosen point of its class (only these arrows are drawn, without the loops at the chosen points).}}
+\newcommand{\figVtwentyoneCanonical}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,
+ let/.style={draw=gr!60,fill=white,line width=.5pt,minimum width=.55cm,minimum height=.55cm,inner sep=0pt},
+ wd/.style={draw=ac,line width=.8pt,rounded corners=2pt}]
+\node at (.8,1.75) {$T(TA)$}; \node at (5.45,1.75) {$TA$}; \node at (9.2,1.75) {$A$};
+\node[let] at (0,.4) {$2$}; \node[let] at (.6,.4) {$3$}; \node[let] at (1.55,.4) {$5$};
+\draw[wd] (-.36,.04) rectangle (.96,.76); \draw[wd] (1.19,.04) rectangle (1.91,.76);
+\node[let] at (5.15,.95) {$5$}; \node[let] at (5.75,.95) {$5$};
+\node[let] at (4.85,-.15) {$2$}; \node[let] at (5.45,-.15) {$3$}; \node[let] at (6.05,-.15) {$5$};
+\node[let,draw=ac,fill=bg] at (9.2,.4) {$10$};
+\draw[go] (2.15,.6) -- node[above,text=black,pos=.45] {$T(a)$} (4.6,.95); \draw[go] (2.15,.2) -- node[below,text=black,pos=.45] {$\mu_A$} (4.35,-.15);
+\draw[act] (6.3,.95) -- (8.7,.55) node[above,text=black,pos=.55] {$a$}; \draw[act] (6.6,-.15) -- (8.7,.25) node[below,text=black,pos=.55] {$a$};
+\end{tikzpicture}}{\lab{A group as a quotient of a free group.} For $A = \mathbb{Z}$, the words 5\,5 and 2\,3\,5 come from the same word of words. Making all such pairs equal turns $TA$ into $A$.}}
+\newcommand{\figVtwentyoneOnlyIf}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.8em]
+TA \arrow[r, shift left=.55ex, "T(f)"] \arrow[r, shift right=.55ex, "T(g)"'] \arrow[d, "a"'] \& TB \arrow[r, "T(h)"] \arrow[d, "b"] \& TC \arrow[d, dashed, "c"] \\
+A \arrow[r, shift left=.55ex, "f"] \arrow[r, shift right=.55ex, "g"'] \& B \arrow[r, "h"'] \& C
+\end{tikzcd}}}
+\newcommand{\figVtwentyoneKey}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=5em]
+T(TA) \arrow[r, shift left=.55ex, "T(a)"] \arrow[r, shift right=.55ex, "\mu_A"'] \& TA \arrow[r, "a"] \arrow[l, dashed, bend left=48, "t\,=\,\eta_{TA}"] \& A \arrow[l, dashed, bend left=38, "s\,=\,\eta_A"]
+\end{tikzcd}}}
+\newcommand{\figVtwentyoneSpaces}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (1.35 and .85); \draw[draw=ac,line width=.8pt] (0,0) ellipse (1.2 and .7); \node[pt] at (-.5,0) {}; \node[pt] at (.5,0) {};
+\draw[blob] (6,0) ellipse (1.35 and .85); \draw[draw=ac,line width=.8pt] (6,0) ellipse (1.2 and .7); \draw[draw=ac,line width=.8pt] (5.5,0) circle (.32) (6.5,0) circle (.32); \node[pt] at (5.5,0) {}; \node[pt] at (6.5,0) {};
+\node[above] at (0,.85) {indiscrete}; \node[above] at (6,.85) {discrete};
+\draw[act] (4.5,.25) -- node[above,text=black] {continuous} (1.5,.25); \draw[go,dashed] (1.5,-.25) -- node[below,text=black] {not continuous} (4.5,-.25);
+\draw[blob] (3,-2.35) ellipse (1.35 and .6); \node[pt] at (2.5,-2.35) {}; \node[pt] at (3.5,-2.35) {}; \node[right] at (4.4,-2.35) {the set};
+\draw[act] (.6,-.98) -- node[left=5pt,text=black,pos=.6] {$U$} (1.9,-1.92); \draw[act] (5.4,-.98) -- node[right=5pt,text=black,pos=.6] {$U$} (4.1,-1.92);
+\end{tikzpicture}}{\lab{Two spaces on one set.} The outlines are the non-empty open sets. $U$ sends both horizontal maps to the identity function of the set, but only one of them is a map of spaces.}}
+\newcommand{\figVtwentyoneRelation}{\drawing{\begin{tikzpicture}[x=.95cm,y=.8cm]
+\fill[ac!14,rounded corners=5pt] (1.68,.55) rectangle (2.32,3.45); \fill[bl!12,rounded corners=5pt] (.6,1.62) rectangle (4.4,2.38);
+\foreach \x in {1,...,4} \foreach \y in {1,...,3} \node[circle,fill=gr!45,inner sep=.9pt] at (\x,\y) {};
+\foreach \p in {(1,1),(2,2),(2,3),(3,2),(4,1),(4,3)} \node[hot] at \p {};
+\draw[thinline] (.5,.4) -- (4.5,.4) (.4,.5) -- (.4,3.5);
+\node[right] at (4.6,.4) {$A$}; \node[above] at (.4,3.5) {$B$}; \node[below] at (2,.4) {$a$}; \node[left] at (.35,2) {$b$};
+\node[above] at (2,3.5) {$\varphi(a)$}; \node[right] at (4.5,2) {$\psi(b)$};
+\end{tikzpicture}}{\lab{One relation, two functions.} The large points form a subset $R$ of $A \times B$. Read by columns it is a function $\varphi : A \to \mathcal{P}(B)$, read by rows a function $\psi : B \to \mathcal{P}(A)$.}}
+\newcommand{\figVtwentyoneCoalgebra}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3em,row sep=2.3em]
+A \arrow[r, "\alpha"] \arrow[dr, "1"'] \& WA \arrow[d, "\varepsilon_A"] \\ \& A
+\end{tikzcd}\hspace{5em}\begin{tikzcd}[ampersand replacement=\&,column sep=3em,row sep=2.3em]
+A \arrow[r, "\alpha"] \arrow[d, "\alpha"'] \& WA \arrow[d, "\delta_A"] \\ WA \arrow[r, "W(\alpha)"'] \& W(WA)
+\end{tikzcd}}{\lab{The laws of a coalgebra.} The laws of an algebra, with every arrow turned round.}}
+\newcommand{\figVtwentyoneLimit}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.3em]
+TL \arrow[r, "T(\lambda_j)"] \arrow[d, dashed, "\ell"'] \& TD_j \arrow[d, "d_j"] \\ L \arrow[r, "\lambda_j"'] \& D_j
+\end{tikzcd}}}
+\newcommand{\figVtwentyoneColimits}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,
+ bx/.style={draw=gr!60,fill=bg,line width=.6pt,rounded corners=4pt,align=center,font=\small,inner sep=5pt}]
+\node[bx] (a) at (0,0) {$\mathcal{E}$ has\\finite limits}; \node[bx] (b) at (4.6,0) {$\mathcal{E}^{\mathrm{op}}$ has\\finite limits}; \node[bx] (c) at (8.8,0) {$\mathcal{E}$ has\\finite colimits};
+\draw[go] (a) -- node[above,text=black,font=\small] {$P$ is monadic} (b); \draw[act] (b) -- node[above,text=black,font=\small] {dualise} (c);
+\end{tikzpicture}}{\lab{Colimits from limits.} The first step is Proposition 21.11 for $P : \mathcal{E}^{\mathrm{op}} \to \mathcal{E}$.}}

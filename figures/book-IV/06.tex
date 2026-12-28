@@ -1,0 +1,68 @@
+% Section IV.6
+\newcommand{\figIVsixIdea}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,ball/.style={draw=bl,dashed,line width=.7pt,fill=bl!12}]
+\begin{scope}
+\draw[draw=ac,dashed,line width=.8pt,fill=bg] (0,0) circle (1.6);
+\draw[ball] (-.35,.1) circle (.95); \draw[ball] (40:1.15) circle (.4); \draw[ball] (-35:1.42) circle (.15);
+\node[pt] at (-.35,.1) {}; \node[pt] at (40:1.15) {}; \node[pt,inner sep=.9pt] at (-35:1.42) {};
+\node[font=\small] at (0,-2) {open: every point has room};
+\end{scope}
+\begin{scope}[shift={(6.5,0)}]
+\draw[draw=ac,line width=1pt,fill=bg] (0,0) circle (1.6);
+\draw[ball,fill=none] (30:1.6) circle (.55); \begin{scope}\clip (0,0) circle (1.6); \fill[bl!12] (30:1.6) circle (.55);\end{scope} \draw[ac,line width=1pt] (0,0) circle (1.6); \draw[draw=bl,dashed,line width=.7pt] (30:1.6) circle (.55);
+\node[hot] at (30:1.6) {}; \draw[ball] (-.35,-.2) circle (.75); \node[pt] at (-.35,-.2) {};
+\node[font=\small] at (0,-2) {not open: a point on the border has none};
+\end{scope}
+\end{tikzpicture}}{\lab{Room around every point.} Left, the disc without its border: the nearer a point is to the edge, the smaller its ball, but there always is one. Right, the disc with its border: every ball around a border point sticks out.}}
+
+\newcommand{\figIVsixNest}{\drawing{\begin{tikzpicture}[x=1.75cm,y=1.75cm]
+\draw[gr,densely dashed,line width=.9pt] (-1,-1) rectangle (1,1); \draw[bl,densely dashed,line width=1pt,fill=bl!6] (0,0) circle (1);
+\draw[ac,densely dashed,line width=1pt,fill=ac!9] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle; \draw[gr,densely dashed,line width=.9pt,fill=white] (-.5,-.5) rectangle (.5,.5); \node[pt] at (0,0) {};
+\node[right,font=\small] (a) at (1.65,.95) {large square: $\max(|x|,|y|)<1$}; \draw[thinline] (1.02,.9) -- (a);
+\node[right,font=\small] (b) at (1.65,.4) {disc: $x^2+y^2<1$}; \draw[thinline] (.94,.4) -- (b);
+\node[right,font=\small] (c) at (1.65,-.2) {diamond: $|x|+|y|<1$}; \draw[thinline] (.82,-.2) -- (c);
+\node[right,font=\small] (d) at (1.65,-.75) {small square: $\max(|x|,|y|)<\frac12$}; \draw[thinline] (.52,-.42) -- (d);
+\end{tikzpicture}}{\lab{Each shape fits inside the next.} The diamond, the disc and the large square are the unit balls of the three norms; the small square is half the large one. So a set that contains one of these shapes around a point also contains, after scaling, each of the others.}}
+
+\newcommand{\figIVsixInside}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[draw=ac,dashed,line width=.8pt,fill=ac!7] (0,0) circle (1.9); \coordinate (y) at (20:1.15); \draw[draw=bl,dashed,line width=.8pt,fill=bl!14] (y) circle (.75);
+\coordinate (z) at ($(y)+(95:.52)$); \draw[line width=.7pt] (0,0) -- (y) -- (z); \draw[line width=.7pt,densely dotted] (0,0) -- (z);
+\node[hot] at (0,0) {}; \node[left=1pt] at (0,0) {$x$}; \node[hot,fill=bl] at (y) {}; \node[below=1pt] at (y) {$y$}; \node[pt] at (z) {}; \node[right=1pt] at (z) {$z$};
+\draw[gr,<->] (0,0) -- node[left,text=black,font=\small,pos=.6] {$\varepsilon$} (235:1.9);
+\node[right] at (2.6,.95) {$B(y,\delta)$}; \draw[thinline] (2.6,.95) -- (1.72,.75); \node[right] at (2.6,-.75) {$B(x,\varepsilon)$}; \draw[thinline] (2.6,-.75) -- (1.76,-.75);
+\end{tikzpicture}}{\lab{A smaller ball fits inside.} The room left at $y$ is $\delta = \varepsilon - d(x,y)$. The way from $x$ to $z$ is no longer than the way through $y$, so $z$ stays inside the large ball.}}
+
+\newcommand{\figIVsixDistances}{\drawing{\begin{tikzpicture}[x=.85cm,y=.85cm]
+\draw[ln,line width=.5pt] (-.5,-.5) grid[step=1] (4.5,3.5);
+\draw[ac,line width=1.4pt] (0,0) -- (4,0) -- (4,3); \draw[bl,line width=1.2pt,densely dashed] (0,0) -- (4,3);
+\node[hot] at (0,0) {}; \node[above left=0pt] at (0,0) {$u$}; \node[hot] at (4,3) {}; \node[above=2pt] at (4,3) {$v$};
+\node[below=2pt,font=\small,fill=white,inner sep=1.5pt] at (2,-.05) {$4$}; \node[right=2pt,font=\small,fill=white,inner sep=1.5pt] at (4.05,1.5) {$3$}; \node[font=\small,fill=white,inner sep=1.5pt] at (1.7,1.75) {$5$};
+\node[right] at (5.6,2.5) {$d_1(u,v) = 4+3 = 7$}; \node[right] at (5.6,1.5) {$d_2(u,v) = 5$}; \node[right] at (5.6,.5) {$d_\infty(u,v) = \max(4,3) = 4$};
+\end{tikzpicture}}{\lab{Three answers to ``how far?''} Along the streets, in a straight line, or only the longer of the two sides. The numbers differ, but none is more than twice another.}}
+
+\newcommand{\figIVsixEpsilon}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[x=2cm,y=1.45cm]
+\fill[ac!10] (0,.25) rectangle (1.6,1.75); \fill[bl!12] (.7,0) rectangle (1.3,.25); \draw[ac,dashed,line width=.7pt] (0,.25) -- (1.6,.25) (0,1.75) -- (1.6,1.75);
+\draw[bl,dashed,line width=.7pt] (.7,0) -- (.7,1.75) (1.3,0) -- (1.3,1.75);
+\draw[thinline,->] (-.15,0) -- (1.75,0); \draw[thinline,->] (0,-.15) -- (0,2.1);
+\draw[line width=.8pt,domain=0:1.4,samples=50] plot (\x,{\x*\x}); \draw[line width=1.8pt,domain=.7:1.3,samples=40] plot (\x,{\x*\x});
+\node[hot] at (1,1) {}; \node[below=2pt,font=\small] at (1,0) {$x$}; \node[left=2pt,font=\small] at (0,1) {$f(x)$}; \draw[thinline] (.03,1) -- (-.03,1) (1,.03) -- (1,-.03);
+\node[left=2pt,font=\small] at (0,1.75) {$f(x)+\varepsilon$}; \node[left=2pt,font=\small] at (0,.25) {$f(x)-\varepsilon$};
+\node[font=\small] at (.8,-.7) {on the line};
+\draw[<->,bl] (.7,-.36) -- node[below=-1pt,font=\small,text=black] {} (1.3,-.36); \node[right,font=\small] at (1.33,-.36) {$2\delta$};
+\end{scope}
+\begin{scope}[shift={(5.5,1.35)}]
+\draw[bl,dashed,line width=.8pt,fill=bl!12] (0,0) circle (.75); \node[hot] at (0,0) {}; \node[below=1pt] at (0,0) {$x$}; \node[below] at (0,-.78) {$B(x,\delta)$};
+\draw[ac,dashed,line width=.8pt,fill=ac!7] (3.7,0) circle (1.3); \draw[bl,line width=.8pt,fill=bl!12] plot[smooth cycle,tension=.8] coordinates {(2.95,.05) (3.35,.75) (4,.55) (4.6,.35) (4.3,-.35) (3.55,-.7)};
+\node[hot] at (3.7,0) {}; \node[below=1pt] at (3.7,0) {$f(x)$}; \node[below] at (3.7,-1.33) {$B(f(x),\varepsilon)$}; \draw[go] (.12,.08) to[bend left=22] node[above,text=black] {$f$} (3.58,.08);
+\node[font=\small] at (1.85,-2.35) {in any metric space};
+\end{scope}
+\end{tikzpicture}}{\lab{First $\varepsilon$, then $\delta$.} Someone chooses the size $\varepsilon$ of the target; we must answer with a ball around $x$ whose whole image lies in it. On the line this says that the graph above the blue strip stays inside the red strip.}}
+
+\newcommand{\figIVsixHyperbola}{\drawing{\begin{tikzpicture}[x=1.15cm,y=.68cm]
+\draw[thinline,->] (0,-2.35) -- (0,2.5) node[above] {$y$};
+\draw[line width=1pt,domain=.43:3.6,samples=80] plot (\x,{1/\x}); \draw[line width=1pt,domain=-3.6:-.43,samples=80] plot (\x,{1/\x});
+\draw[ac,line width=1.8pt] (-3.7,0) -- (3.7,0); \node[right] at (3.75,0) {$x$}; \node[circle,draw=ac,fill=white,line width=.9pt,inner sep=1.7pt] at (0,0) {}; \node[below left=0pt,font=\small] at (0,0) {$0$};
+\foreach \t in {.5} \draw[act,shorten >=2pt,shorten <=2pt] (\t,{1/\t}) -- (\t,0); \foreach \t in {-.5,-1.2} \draw[act,shorten >=2pt,shorten <=2pt] (\t,{1/\t}) -- (\t,0);
+\foreach \n in {1,2,3,4,6,9} \node[pt] at ({1+1/\n},{\n/(\n+1)}) {};
+\node[hot] at (1,1) {}; \node[above right=1pt,font=\small] at (1,1) {$(1,1)$}; \node at (-.95,-2) {$H$}; \node at (.85,2) {$H$};
+\end{tikzpicture}}{\lab{A closed set with a shadow that is not closed.} The points $(1+1/n,\ n/(n+1))$ of $H$ converge to $(1,1)$, again a point of $H$. The projection onto the $x$-axis (arrows) reaches everything except $0$.}}

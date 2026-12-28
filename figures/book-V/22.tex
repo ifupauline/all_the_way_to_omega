@@ -1,0 +1,49 @@
+% Section V.22 – Kan extensions
+\newcommand{\figVtwentytwoSteps}{\drawing{\begin{tikzpicture}[x=1.45cm,y=.95cm]
+\draw[thinline,->] (-.5,0) -- (5.6,0) node[right,text=black] {$\mathbb{R}$};
+\foreach \n in {0,...,4} { \draw[gr] (\n,.07) -- (\n,-.07); \node[below] at (\n,-.05) {$\n$}; }
+\foreach \n/\v/\w in {0/.45/.8,1/.8/1.75,2/1.75/2.1,3/2.1/3.05} {
+ \draw[ac,line width=1.2pt] (\n,\v) -- (\n+.96,\v); \draw[bl,line width=1.1pt,dash pattern=on 4pt off 3pt] (\n+.04,\w) -- (\n+1,\w);
+ \draw[ac,fill=white,line width=.7pt] (\n+1,\v) circle (1.5pt); \draw[bl,fill=white,line width=.7pt] (\n,\w) circle (1.5pt); }
+\draw[ac,line width=1.2pt] (4,3.05) -- (5.1,3.05); \draw[bl,line width=1.1pt,dash pattern=on 4pt off 3pt] (-.5,.45) -- (0,.45);
+\foreach \n/\v in {0/.45,1/.8,2/1.75,3/2.1,4/3.05} \node[hot,fill=black] at (\n,\v) {};
+\node[above left=-1pt] at (4,3.05) {$F(4)$}; \node[right] at (5.15,3.05) {$\mathrm{Lan}_K F$}; \node[left] at (-.55,.45) {$\mathrm{Ran}_K F$};
+\end{tikzpicture}}{\lab{Two best extensions.} An increasing function $F$ is known at the integers only (black points); $K$ is the inclusion $\mathbb{Z} \to \mathbb{R}$. At $x$, the solid steps take the largest value reached so far, the dashed steps the smallest value still to come.}}
+\newcommand{\figVtwentytwoDefinition}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (C) at (0,0) {$\mathcal{C}$}; \node (E) at (4.2,0) {$\mathcal{E}$}; \node (D) at (2.1,-1.9) {$\mathcal{D}$};
+\draw[go] (C) -- node[above,text=black] {$F$} (E); \draw[go] (C) -- node[below left=-2pt,text=black] {$K$} (D); \draw[go,dashed] (D) -- node[below right=-2pt,text=black] {$\mathrm{Lan}_K F$} (E);
+\draw[-{Implies},double,double distance=1.4pt,bl,line width=.6pt] (2.1,-.25) -- node[right,text=black] {$\eta$} (2.1,-1.05);
+\node (F) at (7.3,-.1) {$F$}; \node (L) at (11,-.1) {$(\mathrm{Lan}_K F)\circ K$}; \node (G) at (11,-1.9) {$G \circ K$};
+\draw[-{Implies},double,double distance=1.4pt,bl,line width=.6pt] (F) -- node[above,text=black] {$\eta$} (L);
+\draw[-{Implies},double,double distance=1.4pt,bl,line width=.6pt] (F) -- node[below left=-2pt,text=black] {$\gamma$} (G);
+\draw[-{Implies},double,double distance=1.4pt,ac,line width=.6pt,dashed] (L) -- node[right,text=black] {$\alpha_K$} (G);
+\end{tikzpicture}}{\lab{The nearest functor on the right of $F$.} The left triangle need not commute: it is filled by $\eta$. Every other attempt $(G, \gamma)$ passes through $\eta$; the components of $\alpha_K$ are the $\alpha_{KC}$.}}
+\newcommand{\figVtwentytwoGlue}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=1.7em,row sep=2.5em]
+K(C) \arrow[rr, "K(h)"] \arrow[dr, "f"'] \& \& K(C') \arrow[dl, "f'"] \\ \& D \&
+\end{tikzcd}\hspace{5em}\begin{tikzcd}[ampersand replacement=\&,column sep=1.7em,row sep=2.5em]
+F(C) \arrow[rr, "F(h)"] \arrow[dr, dashed] \& \& F(C') \arrow[dl, dashed] \\ \& (\mathrm{Lan}_K F)(D) \&
+\end{tikzcd}}{\lab{From approaches to values.} Left, in $\mathcal{D}$: two approaches to $D$ and a map between them. Right, in $\mathcal{E}$: the values of $F$, glued along $F(h)$.}}
+\newcommand{\figVtwentytwoAlpha}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4.4em,row sep=2.6em]
+F(C) \arrow[r, "{c_D(C,\,f)}"] \arrow[d, "\gamma_C"'] \& L(D) \arrow[d, dashed, "\alpha_D"] \\ G(K(C)) \arrow[r, "G(f)"'] \& G(D)
+\end{tikzcd}}}
+\newcommand{\figVtwentytwoFree}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,0) ellipse (.5 and 1); \node[above] at (0,1.05) {$X$}; \foreach \y in {.5,0,-.5} \node[pt] at (0,\y) {};
+\foreach \c/\n in {3.2/e,5.4/k,7.6/k^2} { \draw[blob] (\c,0) ellipse (.5 and 1); \node[above] at (\c,1.05) {$\{\n\} \times X$}; }
+\foreach \y in {.5,0,-.5} { \node[hot] at (3.2,\y) {}; \node[pt] at (5.4,\y) {}; \node[pt] at (7.6,\y) {}; \draw[act] (3.3,\y) -- (5.3,\y); \draw[act] (5.5,\y) -- (7.5,\y); \draw[go] (.1,\y) -- (3.08,\y); }
+\draw[act] (7.6,-1.08) to[out=-150,in=-30] (3.2,-1.08);
+\node[above] at (1.6,.55) {$\eta$}; \node[above] at (4.3,.55) {$k$}; \node[above] at (6.5,.55) {$k$}; \node[below] at (5.4,-1.72) {$k$};
+\end{tikzpicture}}{\lab{The free $G$-set, for $G = \{e, k, k^2\}$.} One copy of $X$ for each element of $G$. The element $k$ moves each copy to the next one, and $\eta$ sends $x$ to $(e, x)$: a map of $G$-sets is decided on the copy of $e$.}}
+\newcommand{\figVtwentytwoConcepts}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=1.9em,row sep=2.8em]
+\mathcal{C} \arrow[rr, "F"] \arrow[dr, "!"'] \& \& \mathcal{E} \\ \& \mathbf{1} \arrow[ur, dashed, "\operatorname{colim} F"'] \&
+\end{tikzcd}\hspace{4.5em}\begin{tikzcd}[ampersand replacement=\&,column sep=1.9em,row sep=2.8em]
+\mathcal{C} \arrow[rr, "1"] \arrow[dr, "L"'] \& \& \mathcal{C} \\ \& \mathcal{D} \arrow[ur, dashed, "R"'] \&
+\end{tikzcd}}{\lab{Two left Kan extensions.} Left: a functor from $\mathbf{1}$ is an object, and the best one is the colimit of $F$. Right: the best extension of the identity along $L$ is the right adjoint of $L$.}}
+\newcommand{\figVtwentytwoYoneda}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=5.5em,row sep=3.4em]
+\mathcal{C} \arrow[r, "H_\bullet"] \arrow[dr, "F"'] \& {[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]} \arrow[d, dashed, shift right=.7ex, "L_F"'] \\ \& \mathcal{E} \arrow[u, shift right=.7ex, "N_F"']
+\end{tikzcd}}{\lab{From $\mathcal{C}$ to all presheaves.} The functor $L_F$ is $F$ on the representables, up to isomorphism, and sends colimits to colimits. It is left adjoint to $N_F$.}}
+\newcommand{\figVtwentytwoCocone}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=2em,row sep=2.6em]
+F(A') \arrow[rr, "F(f)"] \arrow[dr, "\tau_{A'}(x')"'] \& \& F(A) \arrow[dl, "\tau_A(x)"] \\ \& E \&
+\end{tikzcd}}}
+\newcommand{\figVtwentytwoEssential}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=8em]
+{[\mathcal{C}^{\mathrm{op}}, \mathbf{Set}]} \arrow[r, shift left=2.2ex, "\text{left Kan extension}"] \arrow[r, shift right=2.2ex, "\text{right Kan extension}"'] \& {[\mathcal{D}^{\mathrm{op}}, \mathbf{Set}]} \arrow[l, "\text{restriction}"' description]
+\end{tikzcd}}{}}

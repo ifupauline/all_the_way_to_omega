@@ -1,0 +1,28 @@
+% Section I.11
+\newcommand{\figIelevenRoads}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\small}]
+\tikzset{cs/.style={draw=gr!60,fill=bg,rounded corners=3pt,minimum width=2.7cm,minimum height=.68cm,line width=.6pt}}
+\node[draw=gr!60,fill=bg,rounded corners=3pt,minimum height=.8cm,inner xsep=9pt,line width=.6pt] (p) at (0,0) {an integer $n$};
+\node[cs] (a) at (4.3,1.15) {$n = 3k$}; \node[cs] (b) at (4.3,0) {$n = 3k+1$}; \node[cs] (c) at (4.3,-1.15) {$n = 3k+2$};
+\node[draw=ac,fill=ac!9,rounded corners=3pt,minimum height=.8cm,inner xsep=9pt,line width=.8pt] (q) at (8.6,0) {the claim};
+\foreach \x in {a,b,c} {\draw[act] (p.east) -- (\x.west); \draw[go] (\x.east) -- (q.west);}
+\node[text=gr,anchor=base] at (2,-2.05) {these are all the roads}; \node[text=gr,anchor=base] at (6.65,-2.05) {every road arrives};
+\end{tikzpicture}}{\lab{Two things to check.} The roads on the left must cover every integer, and each of them must lead to the claim.}}
+
+\newcommand{\figIelevenModulus}{\drawing{\begin{tikzpicture}[x=1.05cm,y=1.05cm,every node/.append style={font=\small}]
+\draw[thinline,->] (-3,0) -- (3.2,0) node[right,text=black] {$x$}; \draw[thinline,->] (0,-.3) -- (0,2.75);
+\draw[bl,line width=1.3pt] (-2.4,2.4) -- (0,0); \draw[ac,line width=1.3pt] (0,0) -- (2.4,2.4);
+\node[hot] at (0,0) {};
+\node[anchor=east] at (-1.75,1.3) {$x < 0$: use $-x$}; \node[anchor=west] at (1.75,1.3) {$x \ge 0$: use $x$};
+\end{tikzpicture}}{\lab{One graph, two formulas.} The graph of $|x|$ is made of two half-lines that meet at $0$. A proof about $|x|$ usually treats the two sides one after the other.}}
+
+\newcommand{\figIelevenCircle}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,every node/.append style={font=\small}]
+\coordinate (X) at (205:1.75); \coordinate (Y) at (320:1.75); \coordinate (Z) at (70:1.75);
+\draw[bl,line width=.9pt] (0,0) circle (1.75);
+\draw[black!75,line width=.7pt] (X) -- (Y) -- (Z);
+\draw[ac,line width=.9pt] (262.5:2.45) -- (82.5:1) (15:2.45) -- (195:1);
+\begin{scope}[shift={(262.5:{1.75*cos(57.5)})},rotate=262.5] \draw[gr,line width=.5pt] (-.17,0) -- (-.17,.17) -- (0,.17);\end{scope}
+\begin{scope}[shift={(15:{1.75*cos(55)})},rotate=15] \draw[gr,line width=.5pt] (-.17,0) -- (-.17,.17) -- (0,.17);\end{scope}
+\foreach \p in {X,Y,Z} \node[pt] at (\p) {}; \node[hot] at (0,0) {};
+\node[left] at (X) {$X$}; \node[below right=-1pt] at (Y) {$Y$}; \node[above right=-1pt] at (Z) {$Z$}; \node at (-.32,.24) {$W$};
+\node[right] at (262.5:2.4) {$L$}; \node[above] at (15:2.4) {$M$};
+\end{tikzpicture}}{\lab{The main case.} The line $L$ is the set of points equally far from $X$ and $Y$, and $M$ the set of points equally far from $Y$ and $Z$. Their common point $W$ is equally far from all three.}}

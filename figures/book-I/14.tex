@@ -1,0 +1,22 @@
+% Section I.14
+\newcommand{\figIfourteenJumps}{\drawing{\begin{tikzpicture}[x=.5cm,y=1cm,every node/.append style={font=\small}]
+\draw[thinline,->] (-1,0) -- (22.5,0); \foreach \x in {0,...,21} \draw[thinline] (\x,-.05) -- (\x,.05);
+\foreach \x in {0,5,10,15,20} {\draw[thinline,line width=.9pt] (\x,-.1) -- (\x,.1); \node[anchor=base] at (\x,-.5) {$\x$};}
+\foreach \x in {0,5,10} \draw[act] (\x,.12) to[bend left=50] (\x+4.93,.14);
+\node[hot] at (17,0) {}; \node[anchor=base,text=ac] at (17,-.5) {$17$};
+\draw[ac,line width=1.6pt] (15,0) -- (17,0); \draw[thinline] (16,.12) -- (16.4,.75); \node[anchor=south west,inner sep=1pt] at (16.3,.78) {remainder $2$};
+\node[anchor=south] at (7.5,1.08) {$3$ jumps of length $5$};
+\end{tikzpicture}}{\lab{Jump, then look at what is left.} Three jumps of length $5$ bring us from $0$ to $15$, and one more would go too far. So $17 = 3\cdot 5 + 2$: quotient $3$, remainder $2$.}}
+
+\newcommand{\figIfourteenTree}{\drawing{\begin{tikzpicture}[x=1cm,y=.95cm,every node/.append style={font=\small,inner sep=2.5pt},P/.style={circle,draw=ac,fill=ac!12,line width=.7pt,minimum size=.58cm,inner sep=0pt}]
+\begin{scope}
+\node (n) at (0,0) {$60$}; \node (a) at (-1.1,-1) {$6$}; \node (b) at (1.1,-1) {$10$};
+\node[P] (c) at (-1.65,-2) {$2$}; \node[P] (d) at (-.55,-2) {$3$}; \node[P] (e) at (.55,-2) {$2$}; \node[P] (f) at (1.65,-2) {$5$};
+\draw[thinline] (n) -- (a) (n) -- (b) (a) -- (c) (a) -- (d) (b) -- (e) (b) -- (f);
+\end{scope}
+\begin{scope}[shift={(5.6,0)}]
+\node (n) at (0,0) {$60$}; \node (a) at (-1.1,-1) {$4$}; \node (b) at (1.1,-1) {$15$};
+\node[P] (c) at (-1.65,-2) {$2$}; \node[P] (d) at (-.55,-2) {$2$}; \node[P] (e) at (.55,-2) {$3$}; \node[P] (f) at (1.65,-2) {$5$};
+\draw[thinline] (n) -- (a) (n) -- (b) (a) -- (c) (a) -- (d) (b) -- (e) (b) -- (f);
+\end{scope}
+\end{tikzpicture}}{\lab{Two ways down, the same primes.} Split $60$ into factors until only primes are left. Whatever the first split is, the same primes appear at the end: $2, 2, 3, 5$.}}

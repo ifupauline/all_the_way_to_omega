@@ -1,0 +1,537 @@
+\gdef\seclabel{When needed}\sectionpage{28}{Internal categories, descent and stacks}{after Vistoli, ``Notes on Grothendieck topologies, fibered categories and
+descent theory'', ch. 4; Johnstone, Sketches of an Elephant, B1.5, B2.3
+and C5; Joyal and Tierney, An Extension of the Galois Theory of
+Grothendieck\par\lab{You need} \xref{sec-VIII-2}{Sections 2} (gluing sheaves), \xref{sec-VIII-11}{11}
+(internal categories and actions), \xref{sec-VIII-18}{18} (torsors) and
+\xref{sec-VIII-27}{27} (indexed categories)\par\lab{When needed:} when a paper uses descent or stacks.}
+
+\head{The question}
+
+Sheaves on the members of a cover glue to a sheaf, if they are
+identified on the overlaps in a compatible way
+(\xref{ex-VIII-2.15}{exercise 2.15}). This section puts this fact in its
+general form. \emph{Descent} is gluing of objects. A \emph{stack} is an
+indexed category in which gluing works.
+
+\head{The idea}
+
+A sheaf assigns a \emph{set} to every open set, and compatible elements
+glue. For objects such as sheaves, bundles or torsors, ``compatible''
+cannot mean ``equal on overlaps'', because two objects are rarely equal.
+One has to \emph{choose} identifications \(θ_{ij}\) on the overlaps.
+Then a new question appears. Going from \(A_{i}\) to \(A_{j}\) and on to
+\(A_{k}\) must be the same as going directly from \(A_{i}\) to
+\(A_{k}\). That is the cocycle condition, and it lives on triple
+overlaps.
+
+\figVIIItwentyeightTriple
+
+The choice of the \(θ_{ij}\) is real information. With the same pieces
+and different \(θ_{ij}\), one can get different objects. A Möbius band
+and a cylinder are glued from the same two strips.
+
+\figVIIItwentyeightMoebius
+
+\head{Internal categories and groupoids}
+
+The bookkeeping is done by internal groupoids, so we begin there.
+
+\xref{it-VIII-11.4}{Definition 11.4} uses only pullbacks, so it makes
+sense in any category \(ℰ\) with pullbacks. An internal category has
+\(C_{0}\), \(C_{1}\), \(d_{0}\), \(d_{1}\), \(e\) and \(m\). An
+\emph{internal groupoid} has in addition an arrow
+\(i\;{:}\;C_{1} → C_{1}\) that gives inverses.
+
+\nexttarget{it-\bookid-28.1}\statement{Definition 28.1}{Internal functor; internal natural transformation}{Johnstone, B2.3}{Let \(C\) and \(D\) be internal categories in \(ℰ\).
+
+\begin{itemize}
+\tightlist
+\item
+  An \emph{internal functor} \(F\;{:}\;C → D\) is a pair of arrows
+  \(F_{0}\;{:}\;C_{0} → D_{0}\) and \(F_{1}\;{:}\;C_{1} → D_{1}\) that
+  commute with \(d_{0}\), \(d_{1}\), \(e\) and \(m\).
+\item
+  An \emph{internal natural transformation} \(F ⇒ G\) is an arrow
+  \(t\;{:}\;C_{0} → D_{1}\) with \(d_{0} ∘ t = F_{0}\) and
+  \(d_{1} ∘ t = G_{0}\), such that
+  \(G_{1}(f) ∘ t(c) = t(c^{\prime}) ∘ F_{1}(f)\) for all generalised
+  elements \(f\;{:}\;c → c^{\prime}\) of \(C_{1}\).
+\end{itemize}}
+
+They form a 2-category \(\mathbf{Cat}(ℰ)\). For \(ℰ = \mathbf{Set}\) it
+is \(\mathbf{Cat}\). An internal category of \(\operatorname{Sh}(X)\) is
+a sheaf of small categories on \(X\).
+
+The \emph{internal presheaves} on \(C\) are the left
+\(C^{\mathrm{op}}\)-objects of \xref{it-VIII-11.5}{Definition 11.5}. If
+\(ℰ\) is a topos, they form a topos
+(\xref{it-VIII-11.8}{Corollary 11.8}).
+
+\head{Two examples: kernel groupoid and action groupoid}
+
+(1) For \(e\;{:}\;V → U\), the \emph{kernel groupoid} has \(C_{0} = V\)
+and \(C_{1} = V ×_{U} V\). Its elements are the pairs
+\((v, v^{\prime})\) with \(e(v) = e(v^{\prime})\), read as an arrow
+\(v → v^{\prime}\). So any two elements over the same point are joined
+by exactly one arrow.
+
+(2) Let a group object \(G\) act on \(X\). The \emph{action groupoid}
+has \(C_{0} = X\) and \(C_{1} = G × X\), where \((g, x)\) is an arrow
+\(x → g·x\).
+
+\figVIIItwentyeightGroupoids
+
+An internal groupoid is a space of points together with a space of
+identifications between them. The kernel groupoid of an epic
+\(e\;{:}\;V → U\) is the special case where the points of \(V\) are
+identified as prescribed by \(U\), and each identification is unique.
+
+\head{An internal category seen from outside}
+
+\nexttarget{it-\bookid-28.2}\statement{Definition 28.2}{Externalisation}{}{The \emph{externalisation} of \(C\) is the functor
+\([C]\;{:}\;ℰ^{\mathrm{op}} → \mathbf{Cat}\) that sends \(I\) to the
+category with objects \(ℰ(I, C_{0})\) and arrows \(ℰ(I, C_{1})\), and
+acts by composition. An indexed category equivalent to some \([C]\) is
+called \emph{small}.}
+
+So \([C]\) is a strict functor, and gives a split fibration over \(ℰ\).
+
+\nexttarget{it-\bookid-28.3}\statement{Proposition 28.3}{}{}{Internal functors \(C → D\) correspond to natural transformations
+\([C] ⇒ [D]\), and internal natural transformations to modifications.}
+
+\emph{Proof.} A natural transformation consists of natural functions
+\(ℰ(I, C_{0}) → ℰ(I, D_{0})\) and \(ℰ(I, C_{1}) → ℰ(I, D_{1})\) that
+respect domains, codomains, identities and composition. By the Yoneda
+lemma they are given by arrows \(F_{0}\) and \(F_{1}\). The equations
+are equations between generalised elements, where \(C_{2}\) represents
+the composable pairs. So they say that \(F\) is an internal functor. The
+same argument, for an arrow \(C_{0} → D_{1}\), gives the second part. ∎
+
+\head{Descent data}
+
+Let \(𝒞\) have pullbacks, and let \(𝔸\) be a \(𝒞\)-indexed category
+(\xref{sec-VIII-27}{section 27}). For a family \(\{U_{i} → U\}\) write
+\(U_{ij} = U_{i} ×_{U} U_{j}\) and \(U_{ijk}\) for the triple pullback.
+For \(A\) in \(𝔸(U_{i})\) write \(A|U_{ij}\) for its image under the
+projection \(U_{ij} → U_{i}\).
+
+We suppress the canonical isomorphisms
+(\xref{it-VIII-26.8}{Theorem 26.8}).
+
+\nexttarget{it-\bookid-28.4}\statement{Definition 28.4}{Descent data}{Vistoli, 4.2}{An \emph{object with descent data} on \(\{U_{i} → U\}\) consists of
+objects \(A_{i}\) of \(𝔸(U_{i})\) and isomorphisms
+
+\display{\theta_{ij} : A_i|U_{ij} \to A_j|U_{ij} \quad\text{in } \mathbb{A}(U_{ij}), \qquad \theta_{jk}\circ\theta_{ij} = \theta_{ik} \quad\text{on } U_{ijk}.}}
+
+The second condition is the \emph{cocycle condition}:
+
+\nopagebreak
+
+\drawing{\begin{tikzcd}[ampersand replacement=\&]
+A_i|U_{ijk} \arrow[rr, "\theta_{ik}"] \arrow[dr, "\theta_{ij}"'] \& \& A_k|U_{ijk} \\
+\& A_j|U_{ijk} \arrow[ur, "\theta_{jk}"'] \&
+\end{tikzcd}}{\lab{The cocycle condition on a triple overlap.} The way from $A_i$ to $A_k$ does not depend on whether one passes through $A_j$.}
+
+An arrow \((A_{i}, θ_{ij}) → (B_{i}, κ_{ij})\) is a family of arrows
+\(f_{i}\;{:}\;A_{i} → B_{i}\) with \(κ_{ij} ∘ f_{i} = f_{j} ∘ θ_{ij}\)
+on \(U_{ij}\). This gives a category \(\mathrm{Des}(\{U_i\to U\})\).
+
+Every \(A\) in \(𝔸(U)\) gives the object \((A|U_{i})\) with canonical
+isomorphisms. This is the \emph{comparison functor} \(𝔸(U) →\)
+\(\mathrm{Des}(\{U_i\to U\})\).
+
+\figVIIItwentyeightTower
+
+Many authors, Vistoli included, write \(φ_{ij}\) for an isomorphism from
+the \(j\)-th object to the \(i\)-th. Then the cocycle condition reads
+\(φ_{ij} ∘ φ_{jk} = φ_{ik}\).
+
+\head{Stacks}
+
+\nexttarget{it-\bookid-28.5}\statement{Definition 28.5}{Prestack; stack}{Vistoli, 4.6}{Let \(𝒞\) carry a basis of covers (\xref{it-VIII-5.2}{Definition 5.2}).
+\(𝔸\) is a \emph{prestack} if the comparison functor is full and
+faithful for every basic cover, and a \emph{stack} if it is an
+equivalence for every basic cover.
+
+A stack whose values are groupoids is a \emph{stack of groupoids}. Many
+papers say just ``stack'' for this.}
+
+\nexttarget{it-\bookid-28.6}\statement{Proposition 28.6}{Sheaves are stacks of sets}{}{Let \(P\) be a presheaf of sets on \(𝒞\), regarded as an indexed
+category with discrete values. \(P\) is a prestack if and only if it is
+separated, and a stack if and only if it is a sheaf.}
+
+\emph{Proof.} In a discrete category the only isomorphisms are
+identities. So descent data are families \(x_{i} ∈ P(U_{i})\) with
+\(x_{i} = x_{j}\) on \(U_{ij}\), and the cocycle condition holds
+automatically. The comparison functor is the function \(P(U) →\)
+\{matching families\}. Between discrete categories, ``full and
+faithful'' means injective and ``equivalence'' means bijective. Now use
+\xref{it-VIII-6.3}{Proposition 6.3}. ∎
+
+\head{Descent along an epic}
+
+\nexttarget{it-\bookid-28.7}\statement{Theorem 28.7}{Descent along an epic}{}{Let \(ℰ\) be a topos and \(e\;{:}\;V → U\) epic. Then \(e^{*}\) gives an
+equivalence of \(ℰ/U\) with the category of descent data on
+\(\{e\;{:}\;V → U\}\) for the self-indexing \(I ↦ ℰ/I\). Descent data
+are the same as \(C\)-objects for the kernel groupoid \(C\) of \(e\)
+(\xref{it-VIII-11.5}{Definition 11.5}), so
+
+\display{\mathcal{E}/U \;\simeq\; \mathcal{E}^{C}, \qquad C = \big(V\times_U V \rightrightarrows V\big).}}
+
+\xref{it-VIII-28.7}{Theorem 28.7} says that nothing is lost: from \(V\)
+and the identifications one gets back \(U\), and all objects over it.
+
+\head{Proof, step by step: descent along an epic (Theorem 28.7)}
+
+Let \(π\;{:}\;A → V\) be an object over \(V\).
+
+\begin{steps}
+\step{Descent data are actions.}{Use generalised elements (\xref{it-VIII-11.2}{Proposition 11.2}).}{An isomorphism \(θ\) between the two pullbacks of \(A\) to \(V ×_{U} V\)
+sends \((v, v^{\prime}, a)\) with \(π(a) = v\) to an element over
+\(v^{\prime}\). Write it \((v, v^{\prime})·a\). The cocycle condition is
+
+\display{(v', v'')\cdot\big((v, v')\cdot a\big) = (v, v'')\cdot a .}}
+\step{The unit law follows.}{Put \(v = v^{\prime} = v^{\prime\prime}\) in the cocycle condition.}{\((v, v)·((v, v)·a) = (v, v)·a\), and \(θ\) is invertible, so
+\((v, v)·a = a\). Conversely, an action gives an invertible \(θ\), with
+inverse given by \((v^{\prime}, v)\). So descent data are the
+\(C\)-objects of \xref{it-VIII-11.5}{Definition 11.5}.}
+\step{The comparison functor}{}{sends \(q\;{:}\;E → U\) to \(V ×_{U} E\), with
+\((v, v^{\prime})·(v, x) = (v^{\prime}, x)\).}
+\step{It is full and faithful.}{A pair of elements of \(V ×_{U} E\) over the same \(x\) is
+\(((v, x), (v^{\prime}, x))\).}{Let \(h\;{:}\;V ×_{U} E → V ×_{U} E^{\prime}\) respect the actions. Then
+\(h(v, x) = (v, k(v, x))\) with \(k(v^{\prime}, x) = k(v, x)\). So
+\(k\;{:}\;V ×_{U} E → E^{\prime}\) has equal composites with the two
+projections of the kernel pair of \(V ×_{U} E → E\).}
+\step{\(k\) comes from an arrow \(E → E^{\prime}\).}{Epics are stable under pullback, and every epic is the coequaliser of
+its kernel pair (\xref{it-VIII-9.9}{Theorem 9.9}).}{The projection \(V ×_{U} E → E\) is epic, so \(k\) factors through
+exactly one arrow \(E → E^{\prime}\), which is over \(U\).}
+\step{Essentially surjective: the quotient.}{Reflexive, symmetric and transitive by the laws of an action.}{Given an action on \(A\), let \(R\) be the subobject of \(A × A\) of the
+pairs \((a, a^{\prime})\) with \(e(π(a)) = e(π(a^{\prime}))\) and
+\((π(a), π(a^{\prime}))·a = a^{\prime}\). It is an equivalence relation.
+Let \(A → Q\) be its quotient. The arrow \(e ∘ π\) induces
+\(q\;{:}\;Q → U\).}
+\step{The comparison.}{}{Let \(c\;{:}\;A → V ×_{U} Q\), \(a ↦ (π(a), [a])\). It respects the
+actions, since \((v, v^{\prime})·a\) is related to \(a\), so it has the
+same class. We claim that \(c\) is an isomorphism, that is, that the
+square is a pullback.
+
+\drawing{\begin{tikzcd}[ampersand replacement=\&]
+A \figVIIcorner \arrow[r, "{[-]}"] \arrow[d, "\pi"'] \& Q \arrow[d, "q"] \\
+V \arrow[r, "e"'] \& U
+\end{tikzcd}}{\lab{The object $A$ descends to its quotient $Q$.} The points of $A$ over different $v$ with the same $e(v)$ are identified by the action.}}
+\step{\(c\) is monic.}{\(R\) is the kernel pair of its quotient, since equivalence relations in
+a topos are effective (\xref{it-VIII-9.11}{Theorem 9.11}).}{If \(π(a) = π(a^{\prime})\) and \([a] = [a^{\prime}]\), then
+\(a^{\prime} = (π(a), π(a))·a = a\).}
+\step{\(c\) is epic.}{\(A → Q\) is epic, so elements of \(Q\) lift along an epic; and
+\(e(π(a)) = q(z) = e(v)\), so \((π(a), v)\) is an element of
+\(V ×_{U} V\).}{Let \((v, z)\) be an element of \(V ×_{U} Q\). After passing to an epic,
+\(z = [a]\) for some \(a\). Then \((π(a), v)·a\) lies over \(v\) and has
+the class \(z\).}
+\step{Conclusion.}{An arrow of a topos that is monic and epic is an isomorphism.}{So \(c\) is an isomorphism, and every descent datum comes from an object
+\(Q\) over \(U\). ∎}
+\end{steps}
+
+So the self-indexing of a topos is a stack for the topology in which the
+covers are the single epics. In a Grothendieck topos the same holds for
+small epimorphic families: put \(V = ∐V_{i}\) and use
+\(ℰ/V ≃ ∏_{i}ℰ/V_{i}\). An arrow along which the comparison functor is
+an equivalence is called an \emph{effective descent morphism}.
+
+\head{Groupoids with a topology}
+
+In \(\mathbf{Set}\), groupoids give only the toposes of actions
+\([C, \mathbf{Set}]\). More toposes arise if \(C_{0}\) and \(C_{1}\) are
+spaces or locales.
+
+\nexttarget{it-\bookid-28.8}\statement{Definition 28.8}{Equivariant sheaf}{}{Let \(G\) be an internal groupoid in the category \(\mathbf{Loc}\) of
+locales, or in the category of spaces, with structure maps \(d_{0}\),
+\(d_{1}\;{:}\;G_{1} → G_{0}\), \(e\) and \(m\).
+
+A \emph{\(G\)-equivariant sheaf} is a sheaf \(E\) on \(G_{0}\) with an
+isomorphism \(θ\;{:}\;d_{0}^{*}(E) → d_{1}^{*}(E)\) in
+\(\operatorname{Sh}(G_{1})\) such that \(e^{*}(θ) = 1_{E}\), and ``\(θ\)
+at \(g ∘ f\) equals (\(θ\) at \(g\)) \(∘\) (\(θ\) at \(f\))'' on the
+object of composable pairs. (Both equations are read up to the canonical
+isomorphisms.)
+
+With the arrows of \(\operatorname{Sh}(G_{0})\) that respect \(θ\), the
+equivariant sheaves form the category \(B(G)\). Papers also write
+\(\operatorname{Sh}(G)\) or \(BG\).}
+
+At a point \(g\;{:}\;x → y\) of \(G_{1}\), \(θ\) is a bijection
+\(E_{x} → E_{y}\). So \(E\) is a family of sets with an action of \(G\)
+that is continuous in \(g\).
+
+\figVIIItwentyeightEquivariant
+
+\nexttarget{it-\bookid-28.9}\statement{Theorem 28.9}{}{Joyal and Tierney, 1984}{For every Grothendieck topos \(ℰ\) there is a localic groupoid \(G\)
+with \(ℰ ≃ B(G)\). One can choose \(G\) \emph{open}, that is, with
+\(d_{0}\) and \(d_{1}\) open maps.}
+
+In \xref{it-VIII-28.9}{Theorem 28.9} a point may have non-trivial
+identifications with itself. That is why the topos need not be a space.
+Its points can have symmetries, as \(BG\) shows, which has one point
+with the group \(G\) of symmetries.
+
+We do not prove this. \emph{The idea.} By
+\xref{it-VIII-22.8}{Theorem 22.8} there are a locale \(G_{0}\) and an
+open surjection \(s\;{:}\;\operatorname{Sh}(G_{0}) → ℰ\). The pullback
+of \(s\) along itself, in the 2-category of Grothendieck toposes, is
+again localic, say \(\operatorname{Sh}(G_{1})\). Its projections and
+diagonal make \(G_{1} ⇉ G_{0}\) a localic groupoid, the kernel groupoid
+of \(s\).
+
+\figVIIItwentyeightPresentation
+
+The main theorem says that open surjections are effective descent
+morphisms for sheaves. So objects of \(ℰ\) are objects of
+\(\operatorname{Sh}(G_{0})\) with descent data. These are the
+equivariant sheaves. Compare \xref{it-VIII-28.7}{Theorem 28.7}: there
+\(ℰ/U\) is recovered from \(ℰ/V\), here \(ℰ\) from
+\(\operatorname{Sh}(G_{0})\).
+
+\head{Sheaves form a stack}
+
+\nexttarget{it-\bookid-28.10}\statement{Theorem 28.10}{Sheaves form a stack}{}{Let \(X\) be a space. The indexed category \(U ↦ \operatorname{Sh}(U)\)
+on \(𝒪(X)\), with restriction to open subsets, is a stack for open
+covers.}
+
+\emph{Proof.} Let \((U_{i})\) be an open cover of \(U\).
+
+\emph{Full and faithful.} Let \(F\) and \(H\) be sheaves on \(U\), and
+let \(f_{i}\;{:}\;F|U_{i} → H|U_{i}\) be arrows that agree on the
+\(U_{ij}\). For \(V ⊆ U\) open and \(x ∈ F(V)\), the elements
+\(f_{i}(x|V ∩ U_{i}) ∈ H(V ∩ U_{i})\) are compatible. So they have a
+unique amalgamation \(f(x) ∈ H(V)\). The function \(f\) commutes with
+restriction, by uniqueness. It is the only arrow \(F → H\) that
+restricts to the \(f_{i}\).
+
+\emph{Essentially surjective.} Let \((F_{i}, θ_{ij})\) be descent data.
+By \xref{ex-VIII-2.15}{exercise 2.15} there are a sheaf \(F\) on \(U\)
+and isomorphisms \(φ_{i}\;{:}\;F|U_{i} → F_{i}\) with
+\(φ_{j} = θ_{ij} ∘ φ_{i}\) on \(U_{ij}\). This says that the \(φ_{i}\)
+form an isomorphism from the comparison object of \(F\) to
+\((F_{i}, θ_{ij})\). ∎
+
+\head{Torsors form a stack, and are given by cocycles}
+
+\nexttarget{it-\bookid-28.11}\statement{Theorem 28.11}{Torsors form a stack, and are given by cocycles}{}{Let \(G\) be a sheaf of groups on a space \(X\). For \(U\) open, let
+\(\mathrm{Tor}(U,G)\) be the category of \emph{\(G\)-torsors} on \(U\).
+These are the sheaves \(T\) on \(U\) with a left action of \(G|U\) such
+that \(T → 1\) is epic and \((g, x) ↦ (g·x, x)\) is an isomorphism
+\(G|U × T → T × T\).
+
+(a) \(U ↦\) \(\mathrm{Tor}(U,G)\) is a stack of groupoids on \(X\).
+
+(b) Let \((U_{i})\) be an open cover of \(X\). The isomorphism classes
+of \(G\)-torsors on \(X\) that have a section over every \(U_{i}\)
+correspond to families \(g_{ij} ∈ G(U_{ij})\) with
+\(g_{ik} = g_{ij} · g_{jk}\) on \(U_{ijk}\), where \((g_{ij})\) and
+\((h_{i} · g_{ij} · h_{j}^{-1})\) are identified, for
+\(h_{i} ∈ G(U_{i})\).}
+
+\emph{Proof.} (a) \emph{Groupoids.} Let \(f\;{:}\;T → T^{\prime}\) be an
+arrow of torsors. \(X\) has a cover on whose members \(T\) has a section
+\(t\). There every element of \(T\) is \(g·t\) for exactly one \(g\),
+and every element of \(T^{\prime}\) is \(g·f(t)\) for exactly one \(g\).
+So \(f\) is locally bijective, hence an isomorphism.
+
+\emph{Gluing.} By \xref{it-VIII-28.10}{Theorem 28.10} the sheaves glue.
+The actions are arrows \(G × T_{i} → T_{i}\), compatible with the
+\(θ_{ij}\), so they glue as well. The laws of an action, and the two
+conditions on a torsor, can be checked on a cover. Arrows glue by
+\xref{it-VIII-28.10}{Theorem 28.10}, and respecting the action is a
+local condition.
+
+\figVIIItwentyeightSections
+
+(b) \emph{From \(T\) to a cocycle.} Choose sections
+\(s_{i} ∈ T(U_{i})\). On \(U_{ij}\) there is exactly one \(g_{ij}\) with
+\(s_{i} = g_{ij}·s_{j}\). Then \(s_{i} = g_{ij}·g_{jk}·s_{k}\) on
+\(U_{ijk}\), so \(g_{ik} = g_{ij} · g_{jk}\). Other sections are
+\(s_{i}^{\prime} = h_{i}·s_{i}\), and
+\(s_{i}^{\prime} = h_{i} · g_{ij} · h_{j}^{-1} · s_{j}^{\prime}\). An
+isomorphism \(T → T^{\prime}\) carries the \(s_{i}\) to sections of
+\(T^{\prime}\) with the same \(g_{ij}\).
+
+\emph{From a cocycle to \(T\).} Let \(T_{i} = G|U_{i}\) with left
+multiplication, and let \(θ_{ij}\;{:}\;T_{i} → T_{j}\) be
+\(x ↦ x · g_{ij}\) on \(U_{ij}\). It commutes with left multiplication,
+and \(θ_{jk} ∘ θ_{ij}\) is \(x ↦ x · g_{ij} · g_{jk} = x · g_{ik}\). So
+by (a) we get a torsor \(T\). Let \(s_{i}\) be the section that
+corresponds to \(1 ∈ T_{i}\). In \(T_{j}\) it is
+\(θ_{ij}(1) = g_{ij} = g_{ij}·1\), so \(s_{i} = g_{ij}·s_{j}\).
+
+\emph{Injective.} Let \(T\) and \(T^{\prime}\) have identified cocycles.
+After a change of sections they have the same cocycle. On \(U_{i}\) let
+\(f\) be \(g·s_{i} ↦ g·s_{i}^{\prime}\). On \(U_{ij}\) these agree:
+\(g·s_{i} = g·g_{ij}·s_{j}\) goes to
+\(g·g_{ij}·s_{j}^{\prime} = g·s_{i}^{\prime}\). So they glue to an
+isomorphism \(T → T^{\prime}\). ∎
+
+The set of classes in (b), for all covers together, is written
+\(H^{1}(X, G)\). For a discrete group \(G\),
+\xref{it-VIII-18.3}{Theorem 18.3} gives
+\(\mathrm{Tor}(U,G)\simeq\mathrm{Hom}(\mathrm{Sh}(U),BG)\). So \(BG\) is
+used both for the topos and for the stack \(U ↦\) \(\mathrm{Tor}(U,G)\).
+
+\head{Example: double covers of the circle}
+
+Let \(X = S^{1}\), and \(G = \{1, {−}1\}\) as a constant sheaf. Let
+\(U_{1} = S^{1} ∖ \{1\}\) and \(U_{2} = S^{1} ∖ \{{−}1\}\). Their
+intersection has two components, the open upper and lower half circles.
+
+\emph{Cocycles.} As \(U_{11} = U_{1}\), the cocycle condition gives
+\(g_{11} = g_{22} = 1\) and \(g_{21} = g_{12}^{-1}\). So a cocycle is
+one element \(g_{12} ∈ G(U_{12})\), a pair \((a, b)\) of signs: \(a\) on
+the upper part and \(b\) on the lower part. There are 4.
+
+\emph{Equivalence.} \(U_{1}\) and \(U_{2}\) are connected, so \(h_{1}\)
+and \(h_{2}\) are single signs. They change \((a, b)\) into
+\((h_{1}ah_{2}, h_{1}bh_{2})\), that is, into itself or into
+\(({−}a, {−}b)\). So there are two classes: \(\{(1, 1), ({−}1, {−}1)\}\)
+and \(\{(1, {−}1), ({−}1, 1)\}\).
+
+\emph{The torsors.} The first class is the trivial torsor, two copies of
+the circle. For the second, take \(p(z) = z^{2}\) of
+\xref{sec-VIII-18}{section 18}. Write \(w =\) \(\exp(it)\), with \(t\)
+real. A section over \(U_{1}\) is \(s_{1}(w) =\) \(\exp(it/2)\) with
+\(0 < t < 2π\), and one over \(U_{2}\) is \(s_{2}(w) =\) \(\exp(it/2)\)
+with \({−}π < t < π\). On the upper half circle the two values of \(t\)
+agree, so \(s_{1} = s_{2}\). On the lower half circle they differ by
+\(2π\), so \(s_{1} = {−}s_{2}\). So the cocycle is \((1, {−}1)\).
+
+\figVIIItwentyeightCircle
+
+\emph{Conclusion.} Up to isomorphism there are exactly two torsors that
+have sections over \(U_{1}\) and \(U_{2}\).
+
+(These are in fact all \(G\)-torsors on \(S^{1}\): \(U_{1}\) and
+\(U_{2}\) are homeomorphic to open intervals, and over an interval every
+torsor of a constant group has a section. We do not prove this.)
+
+The pieces are always the same, \(T_{i} = U_{i} × G\). Only the gluing
+differs. This also proves again that \(z ↦ z^{2}\) has no global
+section: a torsor with a global section has a cocycle in the first
+class.
+
+\begin{mistakes}
+\mistake{Gluing objects that are isomorphic on overlaps.}{Isomorphisms must be chosen, and the choices must satisfy the cocycle
+condition on triple overlaps.}
+\mistake{Believing that objects that are locally isomorphic are isomorphic.}{The two torsors of the Example are isomorphic over \(U_{1}\) and over
+\(U_{2}\), but not over \(S^{1}\).}
+\mistake{Mixing the conventions for \(θ_{ij}\).}{Here \(θ_{ij}\) goes from the \(i\)-th object to the \(j\)-th, and
+\(θ_{jk} ∘ θ_{ij} = θ_{ik}\). Check the direction before you copy a
+formula.}
+\mistake{Reading \xref{it-VIII-28.9}{Theorem 28.9} with a groupoid of sets.}{The groupoid is localic. Groupoids in \(\mathbf{Set}\) give only the
+toposes \([C, \mathbf{Set}]\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Stacks of groupoids are the language of moduli problems. ``All elliptic
+curves'' do not form a sheaf, because curves have automorphisms, but
+they form a stack.
+
+The standard source is the \emph{Stacks project}. J. Giraud's
+\emph{Cohomologie non abélienne} (1971) is the classical treatment of
+stacks and gerbes. C. Butz and I. Moerdijk, ``Representing topoi by
+topological groupoids'' (1998), show that for toposes with enough points
+one can take a topological groupoid in
+\xref{it-VIII-28.9}{Theorem 28.9}.
+
+The self-indexing as a stack is also the reason why the internal
+language of \(ℰ\) can speak about \emph{all objects} of \(ℰ\)
+(\xref{it-VIII-29.4}{Definition 29.4}).
+
+\takeaway{Objects glue when they come with identifications on overlaps that
+satisfy the cocycle condition; an indexed category in which this always
+works is a stack. Sheaves are the stacks of sets, and the self-indexing
+of a topos is a stack. Every Grothendieck topos consists of the
+equivariant sheaves on a localic groupoid.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-28.1}{28.1},
+\xref{ex-\bookid-28.5}{28.5}, \xref{ex-\bookid-28.7}{28.7},
+\xref{ex-\bookid-28.9}{28.9}, \xref{ex-\bookid-28.10}{28.10}.
+
+\exercise{28.1}{}{}{Check that the kernel groupoid of \(e\;{:}\;V → U\) is an internal
+groupoid. What is it if \(e\) is monic, and if \(U = 1\)?}
+\exercise{28.2}{}{}{Let \(G\) be an internal group of a topos \(ℰ\), \(X\) a left
+\(G\)-object and \(C\) its action groupoid. Show that \(ℰ^{C}\) is
+isomorphic to the slice of \(ℰ^{G}\) over \(X\).}
+\exercise{28.3}{}{}{Describe the externalisation of (a) the discrete internal category on an
+object \(X\,(C_{0} = C_{1} = X)\), and (b) an internal group \(G\). What
+are the objects of the fibration in case (b)?}
+\exercise{28.4}{}{}{Let \((A_{i}, θ_{ij})\) be descent data. Show that \(θ_{ii}\) restricted
+along the diagonal \(U_{i} → U_{ii}\) is the identity, and that
+\(θ_{ji}\) is the inverse of \(θ_{ij}\), up to exchanging the factors.}
+\exercise{28.5}{}{}{Suppose that the empty family covers an object 0 of \(𝒞\). What does the
+stack condition say for this cover? Check it for
+\(U ↦ \operatorname{Sh}(U)\) and \(U = ∅\).}
+\exercise{28.6}{}{}{Let \(X\) be the disjoint union of open sets \(U_{1}\) and \(U_{2}\).
+Deduce from \xref{it-VIII-28.10}{Theorem 28.10} that
+\(\operatorname{Sh}(X) ≃ \operatorname{Sh}(U_{1}) × \operatorname{Sh}(U_{2})\).}
+\exercise{28.7}{}{}{Let \(X = U_{1} ∪ U_{2}\) with \(U_{1}\), \(U_{2}\) connected and open,
+such that \(U_{1} ∩ U_{2}\) has \(n ≥ 1\) components, all open. Let
+\(G\) be a finite abelian group, as a constant sheaf. How many
+isomorphism classes of \(G\)-torsors have sections over \(U_{1}\) and
+\(U_{2}\)? Check the Example.}
+\exercise{28.8}{}{}{Let \(G\) be a groupoid in \(\mathbf{Set}\), regarded as a groupoid of
+discrete spaces. Show that \(B(G) ≃ [G, \mathbf{Set}]\).}
+\exercise{28.9}{◆}{}{Let \(𝔸\) be a \(𝒞\)-indexed category, and \(A\), \(B\) objects of
+\(𝔸(U)\). For \(V → U\) let \(H(V)\) be the set of arrows \(A|V → B|V\)
+of \(𝔸(V)\). Show that \(H\) is a presheaf on \(𝒞/U\), and that \(𝔸\) is
+a prestack if and only if all these presheaves are sheaves for the
+covers induced on \(𝒞/U\).}
+\exercise{28.10}{◆}{}{For \(U\) open in \(X\) let \(K(U)\) be the full subcategory of
+\(\operatorname{Sh}(U)\) on the sheaves isomorphic to constant ones.
+Show that \(K\) is a prestack. Show that for \(X = S^{1}\) it is not a
+stack.}
+\exercise{28.11}{◆}{}{Let \(G\) be a sheaf of groups on \(X\), and \([G]\) the functor that
+sends \(U\) to the group \(G(U)\), regarded as a category with one
+object. Show that \([G]\) is a prestack, and that it is a stack if and
+only if for every open \(U\) every \(G\)-torsor on \(U\) is trivial.}
+\exercise{28.12}{◆}{}{Let \(G\) be an internal group of a topos \(ℰ\) and \(P\) a
+\emph{\(G\)-torsor}: a left \(G\)-object with \(P → 1\) epic and
+\((g, x) ↦ (g·x, x)\) an isomorphism \(G × P → P × P\). Show that \(ℰ\)
+is equivalent to the slice of \(ℰ^{G}\) over \(P\). Which exercise of
+\xref{sec-VIII-11}{section 11} is the case \(P = G\)?}
+\exercise{28.13}{◆}{}{Let \(G\) be a topological group, regarded as a groupoid in the category
+of spaces with \(G_{0}\) a point and \(G_{1} = G\). Show that \(B(G)\)
+is the category of sets with a continuous left action of \(G\), for the
+discrete topology on the set. (Compare \xref{sec-VIII-7}{section 7}.)}
+\exercise{28.14}{★}{}{Let \(ℬ\) be a Grothendieck topos and \(X\) a space. Show that
+\(U ↦ \operatorname{Hom}(\operatorname{Sh}(U), ℬ)\) is a stack on \(X\).
+So for every classifying topos, ``structures of kind \(𝕋\) in
+\(\operatorname{Sh}(U)\)'' glue.}
+\exercise{28.15}{★}{}{Let \(C\) and \(D\) be internal groupoids of a topos \(ℰ\), and
+\(F\;{:}\;C → D\) an internal functor such that (i)
+\(f ↦ (d_{0}(f), d_{1}(f), F_{1}(f))\) is an isomorphism from \(C_{1}\)
+to the object of triples \((c, c^{\prime}, g)\) with
+\(g\;{:}\;F_{0}(c) → F_{0}(c^{\prime})\), and (ii) \((c, g) ↦ d_{1}(g)\)
+is an epic from the object of pairs \((c, g)\) with
+\(d_{0}(g) = F_{0}(c)\) to \(D_{0}\). Show that the functor
+\(F^{*}\;{:}\;ℰ^{D} → ℰ^{C}\), pulling back along \(F_{0}\), is full and
+faithful. (Such an \(F\) is called a \emph{weak equivalence}. In fact
+\(F^{*}\) is an equivalence.)}
+
+\hinthead
+
+\hint{28.9}{A family of arrows \(A|U_{i} → B|U_{i}\) that agree on the \(U_{ij}\) is
+an arrow of descent data.}
+\hint{28.10}{For the second part, look for a sheaf on \(S^{1}\) that is constant on
+two arcs but has too few global sections.}
+\hint{28.11}{The automorphisms of the trivial torsor are the right multiplications.
+Compare descent data for \([G]\) with
+\xref{it-VIII-28.11}{Theorem 28.11} (b).}
+\hint{28.12}{Compare the action groupoid of \(P\) with the kernel groupoid of
+\(P → 1\).}
+\hint{28.13}{A sheaf on a point is a set \(E\), and \(d_{0}^{*}(E)\) has the étale
+space \(G × E\).}
+\hint{28.14}{Glue the sheaves \(f_{i}^{*}(B)\) for each object \(B\). To get a direct
+image use \xref{ex-VIII-25.15}{exercise 25.15}.}
+\hint{28.15}{An element \(x\) over \(d\) is locally \(g·y\) with \(y\) over some
+\(F_{0}(c)\). Define the new map on \(x\) by means of \(y\), and show
+that the choice does not matter.}

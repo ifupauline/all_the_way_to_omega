@@ -1,0 +1,36 @@
+% Section VII.21
+\newcommand{\figVIItwentyoneRepeat}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (3.4,2.6) ellipse (5 and .75); \draw[blob] (3.4,0) ellipse (5 and 1);
+\node[left] at (-1.7,2.6) {$N$}; \node[left] at (-1.7,0) {$a$};
+\foreach \n/\x in {0/0,1/1.8,2/3.6,3/5.4} {\node[pt] (n\n) at (\x,2.5) {};}
+\node[hot] at (n0) {}; \foreach \n/\x in {0/0,1/1.8,2/3.6,3/5.4} \node[above] at (\x,2.5) {$\n$};
+\node (n4) at (7.2,2.5) {$\cdots$};
+\foreach \u/\v in {n0/n1,n1/n2,n2/n3,n3/n4} \draw[act,shorten <=3pt,shorten >=3pt] (\u) -- (\v);
+\node[above] at (.9,2.5) {$s$};
+\node[hot] (a0) at (0,.1) {}; \node[pt] (a1) at (1.8,.1) {}; \node[pt] (a2) at (3.6,.1) {}; \node[pt] (a3) at (5.4,.1) {};
+\node[below] at (0,.05) {$x$}; \node[below] at (1.8,.05) {$f(x)$}; \node[below] at (3.6,.05) {$f(f(x))$};
+\foreach \u/\v in {a0/a1,a1/a2,a2/a3} \draw[act,shorten <=3pt,shorten >=3pt] (\u) -- (\v);
+\draw[act,shorten <=3pt,shorten >=3pt] (a3) .. controls (6.6,-.75) and (6.6,.75) .. (a3); \node[above] at (.9,.1) {$f$}; \node[right] at (6.3,.1) {$f$};
+\foreach \n in {0,1,2,3} \draw[go,dashed,shorten <=4pt,shorten >=4pt] (n\n) -- (a\n); \draw[go,dashed,shorten <=4pt,shorten >=4pt] (n4) -- (a3);
+\node[left] at (0,1.3) {$h$};
+\end{tikzpicture}}{\lab{Start somewhere and repeat a step.} In $a$ we choose a start $x$ and a step $f$. Then $0$ must go to $x$, and one step in $N$ must become one step in $a$, so all values of $h$ are forced. In $a$ the steps may come to a halt, as here; in $N$ they never do.}}
+
+\newcommand{\figVIItwentyoneRecursion}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4em,row sep=1.1em]
+\& N \arrow[r, "s"] \arrow[dd, dashed, "h"] \& N \arrow[dd, dashed, "h"] \\ 1 \arrow[ur, "0"] \arrow[dr, "x"'] \& \& \\ \& a \arrow[r, "f"'] \& a
+\end{tikzcd}}{\lab{The two recursion equations.} The triangle says $h \circ 0 = x$: where to start. The square says $h \circ s = f \circ h$: how to go on. For given $x$ and $f$ there is exactly one $h$ (dashed) that makes both commute.}}
+
+\newcommand{\figVIItwentyoneNatural}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4em,row sep=2.4em]
+\mathbb{N} \arrow[r, "h_c"] \arrow[d, "{N(g)\,=\,1}"'] \& F(c) \arrow[d, "F(g)"] \\ \mathbb{N} \arrow[r, "h_{c'}"'] \& F(c')
+\end{tikzcd}}}
+
+\newcommand{\figVIItwentyoneInduction}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4em,row sep=2.8em]
+\& N \arrow[r, "s"] \arrow[d, dashed, "h"] \& N \arrow[d, dashed, "h"] \\ 1 \arrow[ur, "0"] \arrow[r, "x" description] \arrow[dr, "0"'] \& a \arrow[r, "g" description] \arrow[d, tail, "f"] \& a \arrow[d, tail, "f"] \\ \& N \arrow[r, "s"'] \& N
+\end{tikzcd}}{\lab{Down to $a$ and back into $N$.} The upper half is recursion in $a$; the lower half says that $a$ contains $0$ and is closed under $s$. Read from top to bottom, $f \circ h$ takes $0$ to $0$ and commutes with $s$, so it is $1_N$: every number was already in $a$.}}
+
+\newcommand{\figVIItwentyoneVarying}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\w in {0/3.2,3.8/2.2,8.2/3.6} {\foreach \n in {0,1,2,3} \draw[gr!55,line width=.7pt] (\s,.62*\n) -- (\s+\w,.62*\n); \draw[line width=1pt] (\s,-1) -- (\s+\w,-1); \node at (\s+.5*\w,2.4) {$\vdots$};}
+\foreach \n in {0,1,2,3} {\node[left,font=\small] at (-.15,.62*\n) {$\n$}; \node[left,font=\small] at (8.05,.62*\n) {$\n$};}
+\draw[ac,line width=1.7pt] (0,1.24) -- (3.2,1.24); \draw[ac,line width=1.7pt] (3.8,.62) -- (6,.62); \draw[ac,line width=1.7pt] (8.2,1.24) -- (11.8,1.24);
+\draw[act] (3,-.2) -- node[right,text=black] {$p$} (3,-.85); \draw[act] (11.6,-.2) -- node[right,text=black] {$p$} (11.6,-.85);
+\node[below] at (3,-1.15) {$I$ in two pieces}; \node[below] at (10,-1.15) {$I$ connected};
+\end{tikzpicture}}{\lab{A natural number over a space.} The sheaf $I \times \mathbb{N}$ is a pile of copies of $I$, one for each number. A continuous section (red) can only change its height where $I$ is broken. Left: the number that is $2$ on one piece and $1$ on the other. Right: only the constants $0, 1, 2, \ldots$}}

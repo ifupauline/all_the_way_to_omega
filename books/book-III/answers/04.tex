@@ -1,0 +1,86 @@
+\answerhead{sec-\bookid-4}{4}{Span and linear independence}
+
+\answer{4.1}{}{No: \((2, 4, 6) = 2(1, 2, 3)\), so \(2(1, 2, 3) − (2, 4, 6) = 0\).}
+\answer{4.2}{}{\(t = 2\), and no other value. The first two vectors are not multiples
+of each other, so the list is dependent exactly when \((5, 9, t)\) is a
+combination of them (\xref{it-III-4.7}{Lemma 4.7}). From
+\(a(3, 1, 4) + b(2, {−}3, 5) = (5, 9, t)\): \(3a + 2b = 5\) and
+\(a − 3b = 9\) give \(a = 3\), \(b = {−}2\), and then
+\(t = 4a + 5b = 12 − 10 = 2\).}
+\answer{4.3}{}{\(a(1, 1, 0) + b(0, 1, 1) + c(1, 0, 1) = 0\) gives \(a + c = 0\),
+\(a + b = 0\) and \(b + c = 0\). So \(b = c = {−}a\), and \(b + c = 0\)
+gives \(2c = 0\): \(a = b = c = 0\). ∎}
+\answer{4.4}{}{Suppose \(a_{1}v_{1} + \cdots + a_{m}v_{m} + bw = 0\). If \(b ≠ 0\),
+then
+\(w = {−}(a_{1}/b)v_{1} − \cdots − (a_{m}/b)v_{m} ∈ \operatorname{span}(v_{1}, \ldots, v_{m})\),
+a contradiction. So \(b = 0\), and then the independence of \(v_{1}\),
+\(\ldots\), \(v_{m}\) gives all \(a_{k} = 0\). ∎}
+\answer{4.5}{}{\(v_{4}\) is in the new list; \(v_{3} = (v_{3} − v_{4}) + v_{4}\),
+\(v_{2} = (v_{2} − v_{3}) + v_{3}\) and
+\(v_{1} = (v_{1} − v_{2}) + v_{2}\) are in its span, in this order. So
+the span of the new list is a subspace containing \(v_{1}\), \(\ldots\),
+\(v_{4}\), hence it contains
+\(\operatorname{span}(v_{1}, \ldots, v_{4}) = V\)
+(\xref{it-III-4.3}{Proposition 4.3}). ∎}
+\answer{4.6}{}{\(a(v_{1} − v_{2}) + b(v_{2} − v_{3}) + c(v_{3} − v_{4}) + dv_{4} = av_{1} + (b − a)v_{2} + (c − b)v_{3} + (d − c)v_{4}\).
+If this is 0, independence gives \(a = 0\), \(b − a = 0\), \(c − b = 0\)
+and \(d − c = 0\), so \(a = b = c = d = 0\). ∎}
+\answer{4.7}{}{Let \(e_{k} ∈ 𝐅^{∞}\) have a 1 in place \(k\) and 0 elsewhere. For every
+\(m\), \(e_{1}\), \(\ldots\), \(e_{m}\) is independent:
+\(a_{1}e_{1} + \cdots + a_{m}e_{m} = (a_{1}, \ldots, a_{m}, 0, 0, \ldots)\)
+is 0 only if all \(a_{k} = 0\). If a list of length \(n\) spanned
+\(𝐅^{∞}\), the independent list \(e_{1}\), \(\ldots\), \(e_{n+1}\) would
+contradict \xref{it-III-4.8}{Theorem 4.8}. ∎}
+\answer{4.8}{}{Every \(p ∈ 𝒫_{m}(𝐅)\) is
+\(p(z) = a_{0} · 1 + a_{1}z + \cdots + a_{m}z^{m}\) for some
+coefficients, which is a linear combination of 1, \(z\), \(\ldots\),
+\(z^{m}\). ∎}
+\answer{4.9}{}{Over \(ℂ\): \({−}i(1 + i) = {−}i − i^{2} = 1 − i\), so
+\(i(1 + i) + (1 − i) = 0\) is a relation with non-zero coefficients.
+Over \(ℝ\): \(a(1 + i) + b(1 − i) = (a + b) + (a − b)i = 0\) with \(a\),
+\(b\) real forces \(a + b = 0\) and \(a − b = 0\), so \(a = b = 0\). ∎}
+\answer{4.10}{}{Let \(V\) be finite-dimensional, spanned by a list of length \(n\), and
+\(U\) a subspace. Start with the empty list, which is independent. As
+long as the list \(u_{1}\), \(\ldots\), \(u_{k}\) chosen so far does not
+span \(U\), choose \(u_{k+1} ∈ U\) outside its span; the longer list is
+independent by \xref{ex-III-4.4}{exercise 4.4}. Each of these lists is
+independent in \(V\), so its length is at most \(n\) by
+\xref{it-III-4.8}{Theorem 4.8}. So the process stops after at most \(n\)
+choices, and it can only stop at a list that spans \(U\). Hence \(U\) is
+finite-dimensional. ∎}
+\answer{4.11}{In a polynomial identity, the highest power is the one place where only
+one term can contribute.}{Suppose \(a_{0}p_{0} + \cdots + a_{m}p_{m} = 0\) with not all
+\(a_{k} = 0\), and let \(j\) be the largest index with \(a_{j} ≠ 0\).
+Then \(a_{0}p_{0} + \cdots + a_{j}p_{j} = 0\). Here \(a_{j}p_{j}\) has
+degree \(j\), while \(p_{0}\), \(\ldots\), \(p_{j-1}\) have degree less
+than \(j\), so the coefficient of \(z^{j}\) in the sum is \(a_{j}\)
+times the leading coefficient of \(p_{j}\), which is not 0. So the sum
+has degree \(j ≥ 0\) and is not the zero polynomial
+(\xref{it-III-4.5}{Definition 4.5}). Contradiction. ∎}
+\answer{4.12}{}{\(Σ\,a_{k}(λv_{k}) = 0\) means \(Σ(λa_{k})v_{k} = 0\), so every
+\(λa_{k} = 0\) by independence, and \(a_{k} = 0\) because \(λ ≠ 0\). ∎}
+\answer{4.13}{Expand the relation; \(w\) appears once, with coefficient \(s\), and you
+can solve for \(w\) only when \(s ≠ 0\), so that case split is forced.}{Take \(a_{1}(v_{1} + w) + \cdots + a_{m}(v_{m} + w) = 0\) with not all
+\(a_{k} = 0\), and let \(s = a_{1} + \cdots + a_{m}\). Then
+\(a_{1}v_{1} + \cdots + a_{m}v_{m} = {−}sw\). If \(s = 0\), the left
+side is 0, and independence forces all \(a_{k} = 0\), a contradiction.
+So \(s ≠ 0\), and
+\(w = {−}(a_{1}v_{1} + \cdots + a_{m}v_{m})/s ∈ \operatorname{span}(v_{1}, \ldots, v_{m})\).
+∎}
+\answer{4.14}{}{For example 1, \(z\), \(z^{3}\), \(z^{2} + z^{3}\), where
+\(z^{2} + z^{3}\) has degree 3. Since
+\(z^{2} = (z^{2} + z^{3}) − z^{3}\), the span contains 1, \(z\),
+\(z^{2}\), \(z^{3}\), so it is \(𝒫_{3}(𝐅)\)
+(\xref{ex-III-4.8}{exercise 4.8}).}
+\answer{4.15}{``Infinite-dimensional'' is a negative statement (no list spans), and
+the only way to use it is to say that the list you have so far does not
+span, so there is a vector outside it.}{Suppose \(V\) is infinite-dimensional. Then \(V ≠ \{0\}\) (the empty
+list spans \(\{0\}\)), so choose \(v_{1} ≠ 0\); the list \(v_{1}\) is
+independent. Given an independent list \(v_{1}\), \(\ldots\), \(v_{m}\),
+it does not span \(V\), so some \(v_{m+1} ∈ V\) lies outside its span,
+and \(v_{1}\), \(\ldots\), \(v_{m+1}\) is independent
+(\xref{ex-III-4.4}{exercise 4.4}). This builds the sequence.
+
+Conversely, if such a sequence exists and some list of length \(n\)
+spanned \(V\), the independent list \(v_{1}\), \(\ldots\), \(v_{n+1}\)
+would contradict \xref{it-III-4.8}{Theorem 4.8}. ∎}

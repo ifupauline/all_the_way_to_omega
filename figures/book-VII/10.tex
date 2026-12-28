@@ -1,0 +1,43 @@
+% Section VII.10
+\providecommand{\VIIpb}{\tikz[baseline=0pt]{\draw[-,gr,line width=.6pt] (0,0) -- (.17,0) -- (.17,.17);}}
+\tikzcdset{VIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\VIIsix}[6]{\draw[blob,rounded corners=5pt] (#1-.3,#2-.5) rectangle (#1+.3,#2+.5); \node[#3] at (#1,#2+.3) {}; \node[#4] at (#1,#2) {}; \node[#5] at (#1,#2-.3) {}; #6}
+\newcommand{\figVIItenVenn}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,cp/.style={align=center,text=black,anchor=north,font=\small}]
+\foreach \s in {0,4,8} \draw[blob,rounded corners=6pt] (\s-1.5,-1) rectangle (\s+1.5,1);
+\begin{scope} \clip (-.42,0) circle (.72); \fill[ac!30] (.42,0) circle (.72); \end{scope}
+\begin{scope}[shift={(4,0)}] \fill[ac!30] (-.42,0) circle (.72); \fill[ac!30] (.42,0) circle (.72); \end{scope}
+\begin{scope}[shift={(8,0)}] \fill[ac!30,rounded corners=6pt,even odd rule] (-1.5,-1) rectangle (1.5,1) (0,0) circle (.72); \draw[gr!60,line width=.6pt,rounded corners=6pt] (-1.5,-1) rectangle (1.5,1); \draw[black!75,line width=.6pt] (0,0) circle (.72); \node at (0,0) {$f$}; \end{scope}
+\foreach \s in {0,4} {\draw[black!75,line width=.6pt] (\s-.42,0) circle (.72); \draw[black!75,line width=.6pt] (\s+.42,0) circle (.72); \node at (\s-.8,0) {$f$}; \node at (\s+.8,0) {$g$};}
+\node[cp] at (0,-1.1) {$f \cap g$\\[1pt] character $\wedge \circ \langle \chi_f, \chi_g\rangle$}; \node[cp] at (4,-1.1) {$f \cup g$\\[1pt] character $\vee \circ \langle \chi_f, \chi_g\rangle$}; \node[cp] at (8,-1.1) {$-f$\\[1pt] character $\neg \circ \chi_f$};
+\end{tikzpicture}}{\lab{Three operations, three truth arrows.} The frame is $d$. In $\mathbf{Set}$ a point is in the shaded part when the truth table of $\wedge$, $\vee$ or $\neg$ gives true.}}
+
+\newcommand{\figVIItenDescriptions}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3.4em,row sep=2.7em]
+c \arrow[r, "f'"] \arrow[d, "g'"'] \arrow[dr, "f\, \cap\, g" description] \& b \arrow[d, tail, "g"] \\ a \arrow[r, tail, "f"'] \& d
+\end{tikzcd}\hspace{4.5em}\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=2.6em,row sep=2.7em]
+a + b \arrow[rr, "{[f,\,g]}"] \arrow[dr, two heads] \& \& d \\ \& \bullet \arrow[ur, tail, "f\, \cup\, g"'] \&
+\end{tikzcd}}{\lab{Intersection and union, as constructions.} On the left, the square is a pullback, and its diagonal is the intersection (Theorem 10.2). On the right, the union is the image of the two parts taken together (Theorem 10.3).}}
+
+\newcommand{\figVIItenUnion}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=4.4em,row sep=2.8em]
+a + b \arrow[r, two heads] \arrow[d] \arrow[rr, bend left=36, "{[f,\,g]}"] \arrow[dr, phantom, "\VIIpb", pos=.16] \& \bullet \arrow[r, tail, "f\, \cup\, g"] \arrow[d] \arrow[dr, phantom, "\VIIpb", pos=.16] \& d \arrow[d, "k"] \\
+\Omega + \Omega \arrow[r, two heads, "e"'] \arrow[rr, bend right=34, "q"'] \& I \arrow[r, tail, "i"'] \& \Omega \times \Omega
+\end{tikzcd}}}
+
+\newcommand{\figVIItenComplement}{\drawing{\begin{minipage}{.43\linewidth}\centering\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob,rounded corners=6pt] (-2.2,-1.1) rectangle (2.2,1.1); \node[above right] at (-2.2,1.1) {$d$};
+\draw[draw=ac,fill=ac!15,line width=.6pt] (-1.15,0) ellipse (.75 and .8); \node at (-1.15,0) {$f$};
+\draw[draw=bl,fill=bl!10,line width=.6pt,rounded corners=6pt] (-.1,-.95) rectangle (2.05,.95); \node[text=black] at (1.45,.6) {$-f$};
+\draw[draw=bl,densely dashed,fill=white,line width=.6pt] (.65,-.25) ellipse (.5 and .42); \node at (.65,-.25) {$g$};
+\end{tikzpicture}\end{minipage}\begin{minipage}{.56\linewidth}\centering\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3.4em,row sep=2.6em]
+\bullet \arrow[r] \arrow[d, tail, "-f"'] \arrow[dr, phantom, "\VIIpb", pos=.16] \& 1 \arrow[r] \arrow[d, tail, "\mathrm{false}"] \arrow[dr, phantom, "\VIIpb", pos=.2, xshift=3pt] \& 1 \arrow[d, "\mathrm{true}"] \\
+d \arrow[r, "\chi_f"'] \& \Omega \arrow[r, "\neg"'] \& \Omega
+\end{tikzcd}\end{minipage}}{\lab{The largest part that avoids $f$.} Every $g$ disjoint from $f$ lies inside $-f$, but $f$ and $-f$ together need not fill $d$. On the right, the two squares of part (a).}}
+
+\newcommand{\figVIItenSix}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,on/.style={circle,fill=ac,inner sep=1.7pt},of/.style={circle,draw=gr!70,fill=white,line width=.6pt,inner sep=1.6pt}]
+\foreach \a/\b/\c/\d in {0/0/-1.5/1.5,0/0/1.5/1.5,-1.5/1.5/0/3,1.5/1.5/0/3,1.5/1.5/3/3,0/3/1.5/4.5,3/3/1.5/4.5} \draw[thinline] (\a,\b) -- (\c,\d);
+\VIIsix{0}{0}{of}{of}{of}{\node[left] at (-.35,0) {$\emptyset$};}
+\VIIsix{-1.5}{1.5}{of}{of}{on}{\node[left] at (-1.85,1.5) {$\bot = -\top$};}
+\VIIsix{1.5}{1.5}{on}{of}{of}{\node[right] at (1.85,1.5) {$\top$};}
+\VIIsix{0}{3}{on}{of}{on}{\node[left] at (-.35,3) {$\top \cup -\top$};}
+\VIIsix{3}{3}{on}{on}{of}{\node[right] at (3.35,3) {$\{\{0\}, \{0,1\}\}$};}
+\VIIsix{1.5}{4.5}{on}{on}{on}{\node[right] at (1.85,4.5) {$L = 1_\Omega$};}
+\end{tikzpicture}}{\lab{The six subobjects of $\Omega$ in $M_2$.} In each box the points of $\Omega$ are, from top to bottom, $\{0,1\}$, $\{0\}$ and $\emptyset$; the filled ones belong to the subobject. The union of $\top$ and $-\top$ stops one step below $L$.}}

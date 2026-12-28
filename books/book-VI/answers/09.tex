@@ -1,0 +1,214 @@
+\answerhead{sec-\bookid-9}{9}{Constructive reasoning and intuitionistic logic}
+
+\answer{9.1}{}{Assume \(φ → ψ\) (label 1), \(¬¬φ\) (2) and \(¬ψ\) (3). Assume also
+\(φ\) (4): \({→}\mathrm{E}\) with 1 gives \(ψ\), and \({→}\mathrm{E}\)
+with 3 gives \(⊥\). By \({→}\mathrm{I}\), cancelling 4, \(¬φ\), and
+\({→}\mathrm{E}\) with 2 gives \(⊥\). By \({→}\mathrm{I}\), cancelling
+3, \(¬¬ψ\); then \({→}\mathrm{I}\) cancelling 2, and \({→}\mathrm{I}\)
+cancelling 1. ∎
+
+Compare the walkthrough: there the hypothesis \(φ → ψ\) was only known
+up to double negation, which costs one more step.}
+\answer{9.2}{}{\emph{``\(→\)''.} Assume \((φ ∧ ψ) → σ\) (1), \(φ\) (2) and \(ψ\) (3).
+By \({∧}\mathrm{I}\), \(φ ∧ ψ\), and \({→}\mathrm{E}\) with 1 gives
+\(σ\). By \({→}\mathrm{I}\) three times, cancelling 3, 2 and 1, we get
+the formula.
+
+\emph{``\(←\)''.} Assume \(φ → (ψ → σ)\) (1) and \(φ ∧ ψ\) (2). By
+\({∧}\mathrm{E}\), \(φ\) and \(ψ\); \({→}\mathrm{E}\) twice gives
+\(ψ → σ\) and then \(σ\). By \({→}\mathrm{I}\), cancelling 2 and then 1,
+the formula. \({∧}\mathrm{I}\) gives the equivalence. ∎
+
+In BHK terms this is currying: a method on pairs is the same as a method
+that takes the two components one at a time
+(\xref{it-V-4.4}{Book V, Proposition 4.4}).}
+\answer{9.3}{}{Assume \(¬¬(φ → ψ)\) (1), \(φ\) (2) and \(¬ψ\) (3). Assume also
+\(φ → ψ\) (4): \({→}\mathrm{E}\) with 2 gives \(ψ\), and
+\({→}\mathrm{E}\) with 3 gives \(⊥\). By \({→}\mathrm{I}\), cancelling
+4, \(¬(φ → ψ)\), and \({→}\mathrm{E}\) with 1 gives \(⊥\). By
+\({→}\mathrm{I}\), cancelling 3, \(¬¬ψ\); then \({→}\mathrm{I}\)
+cancelling 2, and \({→}\mathrm{I}\) cancelling 1. ∎}
+\answer{9.4}{}{\emph{First.} Assume \(¬φ ∨ ¬ψ\) (1) and \(φ ∧ ψ\) (2). Apply
+\({∨}\mathrm{E}\) to 1. In the case \(¬φ\) (3), \({∧}\mathrm{E}\) gives
+\(φ\) from 2, and \({→}\mathrm{E}\) gives \(⊥\). In the case \(¬ψ\) (4),
+\({∧}\mathrm{E}\) gives \(ψ\), and \({→}\mathrm{E}\) gives \(⊥\). So
+\(⊥\), cancelling 3 and 4; then \({→}\mathrm{I}\) twice, cancelling 2
+and 1.
+
+\emph{Second.} Assume \(¬φ ∨ ψ\) (1) and \(φ\) (2). Apply
+\({∨}\mathrm{E}\) to 1. In the case \(¬φ\) (3), \({→}\mathrm{E}\) with 2
+gives \(⊥\), and ex falso gives \(ψ\). In the case \(ψ\) (4), we have
+\(ψ\). So \(ψ\), cancelling 3 and 4; by \({→}\mathrm{I}\), cancelling 2,
+\(φ → ψ\); by \({→}\mathrm{I}\), cancelling 1, the formula. ∎
+
+The second derivation is one place where ex falso is really needed.}
+\answer{9.5}{}{\emph{First.} Assume \(¬(φ → ψ)\) (1) and \(ψ\) (2). By
+\({→}\mathrm{I}\), cancelling a hypothesis \(φ\) that does not occur,
+\(φ → ψ\); \({→}\mathrm{E}\) with 1 gives \(⊥\). By \({→}\mathrm{I}\),
+cancelling 2, \(¬ψ\); then \({→}\mathrm{I}\), cancelling 1.
+\emph{Second.} Assume \(¬(φ → ψ)\) (1) and \(¬φ\) (2). Assume also \(φ\)
+(3): \({→}\mathrm{E}\) with 2 gives \(⊥\), and ex falso gives \(ψ\);
+\({→}\mathrm{I}\), cancelling 3, gives \(φ → ψ\), and \({→}\mathrm{E}\)
+with 1 gives \(⊥\). By \({→}\mathrm{I}\), cancelling 2, \(¬¬φ\); then
+\({→}\mathrm{I}\), cancelling 1. ∎
+
+Classically \(¬(φ → ψ)\) gives \(φ ∧ ¬ψ\); intuitionistically we only
+get \(¬¬φ ∧ ¬ψ\).}
+\answer{9.6}{}{\emph{First.} Assume \(¬∃x\,φ(x)\) (1) and \(φ(x)\) (2). By
+\({∃}\mathrm{I}\), \(∃x\,φ(x)\); by \({→}\mathrm{E}\) with 1, \(⊥\); by
+\({→}\mathrm{I}\), cancelling 2, \(¬φ(x)\). Now \({∀}\mathrm{I}\) gives
+\(∀x\,¬φ(x)\): this is allowed because \(x\) is not free in the only
+uncancelled hypothesis \(¬∃x\,φ(x)\). Then \({→}\mathrm{I}\), cancelling
+1.
+
+\emph{Second.} Assume \(∀x\,¬φ(x)\) (1) and \(∃x\,φ(x)\) (2). Apply
+\({∃}\mathrm{E}\) to 2 with a variable \(y\) that occurs nowhere else,
+and the hypothesis \(φ(y)\) (3): by \({∀}\mathrm{E}\), \(¬φ(y)\), and by
+\({→}\mathrm{E}\), \(⊥\). Since \(y\) is not free in \(⊥\), in
+\(∃x\,φ(x)\) or in hypothesis 1, \({∃}\mathrm{E}\) gives \(⊥\),
+cancelling 3. Then \({→}\mathrm{I}\) twice, cancelling 2 and 1.
+
+\emph{Third.} Assume \(∃x\,¬φ(x)\) (1) and \(∀x\,φ(x)\) (2). Apply
+\({∃}\mathrm{E}\) to 1 with a new variable \(y\) and the hypothesis
+\(¬φ(y)\) (3): \({∀}\mathrm{E}\) on 2 gives \(φ(y)\), and
+\({→}\mathrm{E}\) gives \(⊥\). As before, \(y\) is not free in \(⊥\), in
+1 or in 2, so \({∃}\mathrm{E}\) gives \(⊥\), cancelling 3. Then
+\({→}\mathrm{I}\) twice. ∎}
+\answer{9.7}{}{Let \(m\) be a proof of \((φ ∧ ψ) → σ\): a method turning each pair
+\((a, b)\) of proofs of \(φ\) and of \(ψ\) into a proof \(m(a, b)\) of
+\(σ\). The required proof is the method that takes \(m\) and returns the
+method ``given a proof \(a\) of \(φ\), return the method: given a proof
+\(b\) of \(ψ\), return \(m(a, b)\)''.
+
+For \(φ → ¬¬φ\): given a proof \(a\) of \(φ\), return the method that
+takes any proof \(f\) of \(¬φ\), that is a method from proofs of \(φ\)
+to proofs of \(⊥\), and returns \(f(a)\), a proof of \(⊥\).
+
+For \(¬¬φ → φ\) we would need a method that turns any proof of \(¬¬φ\)
+into a proof of \(φ\). But a proof of \(¬¬φ\) only shows that \(φ\) can
+never be refuted; it contains no proof of \(φ\), and there is no general
+way to build one from it. So BHK does not justify the law (it does not
+refute it either).}
+\answer{9.8}{}{\(p^{∘} = ¬¬p\) and \((¬p)^{∘} = (p → ⊥)^{∘} = ¬¬p → ⊥ = ¬¬¬p\). So
+\((p ∨ ¬p)^{∘} = ¬(¬p^{∘} ∧ ¬(¬p)^{∘}) = ¬(¬¬¬p ∧ ¬¬¬¬p)\), and
+\((∃x\,P(x))^{∘} = ¬∀x\,¬¬¬P(x)\). To derive the first: assume
+\(¬¬¬p ∧ ¬¬¬¬p\) (1). By \({∧}\mathrm{E}\), \(¬¬¬p\) and \(¬¬¬¬p\), and
+\({→}\mathrm{E}\) (the second applied to the first) gives \(⊥\). By
+\({→}\mathrm{I}\), cancelling 1, \(¬(¬¬¬p ∧ ¬¬¬¬p)\). ∎
+
+So the translation of excluded middle is derivable: it has the form
+\(¬(χ ∧ ¬χ)\).}
+\answer{9.9}{}{\emph{First.} Assume \(φ ∨ ψ\) (1) and \(¬φ ∧ ¬ψ\) (2). By
+\({∨}\mathrm{E}\) on 1: from \(φ\) (3), \({∧}\mathrm{E}\) on 2 gives
+\(¬φ\) and \({→}\mathrm{E}\) gives \(⊥\); from \(ψ\) (4), likewise
+\(⊥\). So \(⊥\); then \({→}\mathrm{I}\) twice, cancelling 2 and 1.
+
+\emph{Second.} Assume \(∃x\,φ(x)\) (1) and \(∀x\,¬φ(x)\) (2). By
+\({∃}\mathrm{E}\) on 1 with a new variable \(y\) and \(φ(y)\) (3):
+\({∀}\mathrm{E}\) on 2 gives \(¬φ(y)\), and \({→}\mathrm{E}\) gives
+\(⊥\); so \(⊥\), cancelling 3. Then \({→}\mathrm{I}\) twice.
+
+\emph{Third.} Take \(ψ = ¬φ\). The formula \(¬(¬φ ∧ ¬¬φ)\) is derivable:
+from \(¬φ ∧ ¬¬φ\), \({∧}\mathrm{E}\) and \({→}\mathrm{E}\) give \(⊥\).
+If \(¬(¬φ ∧ ¬¬φ) → (φ ∨ ¬φ)\) were derivable, \({→}\mathrm{E}\) would
+give \(φ ∨ ¬φ\). ∎}
+\answer{9.10}{The goal \(¬¬(φ → ψ)\) asks for \(⊥\) from \(¬(φ → ψ)\), so first see
+what \(¬(φ → ψ)\) gives: refuting \(φ → ψ\) refutes \(ψ\) and refutes
+\(¬φ\), and those are exactly the inputs that the hypothesis
+\(¬¬φ → ¬¬ψ\) and its output need.}{Assume \(¬¬φ → ¬¬ψ\) (1) and \(¬(φ → ψ)\) (2). By the two derivations of
+\xref{ex-VI-9.5}{exercise 9.5}, from 2 we get \(¬ψ\) and \(¬¬φ\).
+\({→}\mathrm{E}\) with 1 gives \(¬¬ψ\), and \({→}\mathrm{E}\) with
+\(¬ψ\) gives \(⊥\). By \({→}\mathrm{I}\), cancelling 2, \(¬¬(φ → ψ)\);
+by \({→}\mathrm{I}\), cancelling 1, the formula. ∎}
+\answer{9.11}{This is the pattern of the walkthrough of \xref{sec-VI-3}{section 3}.
+Hypothesis 1 forbids \(¬¬φ → φ\); that formula would follow from \(φ\),
+so \(φ\) is refuted; and with \(φ\) refuted, \(¬¬φ\) is absurd, so
+\(¬¬φ → φ\) follows after all.}{Assume \(¬(¬¬φ → φ)\) (1). Assume \(φ\) (2). From \(φ\),
+\({→}\mathrm{I}\) (cancelling nothing) gives \(¬¬φ → φ\), and
+\({→}\mathrm{E}\) with 1 gives \(⊥\). By \({→}\mathrm{I}\), cancelling
+2, \(¬φ\). Now assume \(¬¬φ\) (3). With \(¬φ\), \({→}\mathrm{E}\) gives
+\(⊥\), and ex falso gives \(φ\). By \({→}\mathrm{I}\), cancelling 3,
+\(¬¬φ → φ\), and \({→}\mathrm{E}\) with 1 gives \(⊥\). By
+\({→}\mathrm{I}\), cancelling 1, \(¬¬(¬¬φ → φ)\). ∎}
+\answer{9.12}{The instance with \(ψ = ⊥\) has a negation inside, and negations are
+where the classical rules show up.}{\emph{Peirce's law is classical:} \xref{ex-VI-3.12}{exercise 3.12}
+derives it, with RAA.
+
+\emph{Double negation from Peirce.} Take \(ψ = ⊥\): the instance is
+\((¬φ → φ) → φ\). Assume \(¬¬φ\) (1) and \(¬φ\) (2): \({→}\mathrm{E}\)
+gives \(⊥\), ex falso gives \(φ\), and \({→}\mathrm{I}\), cancelling 2,
+gives \(¬φ → φ\). \({→}\mathrm{E}\) with the instance gives \(φ\), and
+\({→}\mathrm{I}\), cancelling 1, gives \(¬¬φ → φ\). If there are free
+variables, remove the quantifiers in front of the instance by
+\({∀}\mathrm{E}\) at the start, and put them back by \({∀}\mathrm{I}\)
+at the end.
+
+So every formula of DN is derivable from Peirce's law, and Peirce's law
+is classically derivable. Hence \(Γ\) plus all instances of Peirce
+derives intuitionistically exactly what \(Γ ∪ \mathrm{DN}\) derives
+intuitionistically, which by \xref{it-VI-9.8}{Proposition 9.8} is what
+\(Γ\) derives classically. ∎
+
+In particular Peirce's law is not intuitionistically derivable (else so
+would be \(¬¬p → p\)). Directly: in the model of
+\xref{sec-VI-10}{section 10} with two nodes \(k_{0} ≤ k_{1}\) and \(p\)
+forced at \(k_{1}\) only, with \(q\) never forced, no node forces
+\(p → q\), so \(k_{0}\) forces \((p → q) → p\) but not \(p\).}
+\answer{9.13}{Glivenko gives two extra negations in front, and three negations
+collapse to one.}{If \(⊢_{i} ¬φ\), then \(⊢ ¬φ\), since every intuitionistic derivation is
+classical. Conversely, if \(⊢ ¬φ\), Glivenko's theorem
+(\xref{it-VI-9.7}{Theorem 9.7}) gives \(⊢_{i} ¬¬¬φ\), and
+\xref{it-VI-9.4}{Proposition 9.4} (a) gives \(⊢_{i} ¬¬¬φ → ¬φ\), so
+\({→}\mathrm{E}\) gives \(⊢_{i} ¬φ\). ∎
+
+So for negated propositional formulas the two logics agree.}
+\answer{9.14}{For ``\(←\)'', the goal \(¬¬(φ ∧ ψ)\) means: refute \(¬(φ ∧ ψ)\). The
+available refuters are \(¬¬φ\) and \(¬¬ψ\), so derive \(¬φ\), and to get
+it, derive \(¬ψ\) from \(φ\) first.}{\emph{``\(→\)''.} Assume \(¬¬(φ ∧ ψ)\) (1) and \(¬φ\) (2). Assume
+\(φ ∧ ψ\) (3): \({∧}\mathrm{E}\) gives \(φ\), and with 2, \(⊥\);
+\({→}\mathrm{I}\), cancelling 3, gives \(¬(φ ∧ ψ)\), and with 1, \(⊥\).
+So \({→}\mathrm{I}\), cancelling 2, gives \(¬¬φ\). In the same way we
+get \(¬¬ψ\); \({∧}\mathrm{I}\) and \({→}\mathrm{I}\), cancelling 1.
+
+\emph{``\(←\)''.} Assume \(¬¬φ ∧ ¬¬ψ\) (4) and \(¬(φ ∧ ψ)\) (3). Assume
+\(φ\) (1) and \(ψ\) (2): \({∧}\mathrm{I}\) gives \(φ ∧ ψ\), and with 3,
+\(⊥\); \({→}\mathrm{I}\), cancelling 2, gives \(¬ψ\). \({∧}\mathrm{E}\)
+on 4 gives \(¬¬ψ\), and \({→}\mathrm{E}\) gives \(⊥\);
+\({→}\mathrm{I}\), cancelling 1, gives \(¬φ\). \({∧}\mathrm{E}\) on 4
+gives \(¬¬φ\), and \({→}\mathrm{E}\) gives \(⊥\). By \({→}\mathrm{I}\),
+cancelling 3, \(¬¬(φ ∧ ψ)\); by \({→}\mathrm{I}\), cancelling 4, the
+formula. ∎}
+\answer{9.15}{Stability is a statement about \(¬¬\), so each case needs a law that
+moves \(¬¬\) inward past the connective:
+\xref{ex-VI-9.14}{exercise 9.14} for \(∧\),
+\xref{it-VI-9.4}{Proposition 9.4} (c) for \(→\),
+\xref{it-VI-9.4}{Proposition 9.4} (e) for \(∀\). There is no such law
+for \(∨\) or \(∃\), which is why the translation hides them under a
+negation.}{\emph{\(⊥\).} \(¬¬⊥ → ⊥\): assume \(¬¬⊥\); from the hypothesis \(⊥\)
+(1), \({→}\mathrm{I}\) cancelling 1 gives \(¬⊥\), and \({→}\mathrm{E}\)
+gives \(⊥\); then \({→}\mathrm{I}\). \emph{\(¬ψ\).} \(¬¬¬ψ → ¬ψ\) is
+\xref{it-VI-9.4}{Proposition 9.4} (a)
+(\xref{ex-VI-3.11}{exercise 3.11}).
+
+\emph{\(φ ∧ ψ\).} From \(¬¬(φ ∧ ψ)\), \xref{ex-VI-9.14}{exercise 9.14}
+gives \(¬¬φ\) and \(¬¬ψ\); stability of \(φ\) and \(ψ\) gives \(φ\) and
+\(ψ\); \({∧}\mathrm{I}\) gives \(φ ∧ ψ\).
+
+\emph{\(σ → φ\).} Assume \(¬¬(σ → φ)\) and \(σ\).
+\xref{it-VI-9.3}{Proposition 9.3} (a) gives \(¬¬σ\),
+\xref{it-VI-9.4}{Proposition 9.4} (c) gives \(¬¬σ → ¬¬φ\), so \(¬¬φ\),
+and stability of \(φ\) gives \(φ\). Then \({→}\mathrm{I}\), cancelling
+\(σ\), gives \(σ → φ\), and \({→}\mathrm{I}\) gives the stability of
+\(σ → φ\).
+
+\emph{\(∀x\,φ(x)\).} Assume \(¬¬∀x\,φ(x)\).
+\xref{it-VI-9.4}{Proposition 9.4} (e) gives \(∀x\,¬¬φ(x)\);
+\({∀}\mathrm{E}\) gives \(¬¬φ(x)\); stability gives \(φ(x)\). The only
+uncancelled hypothesis, \(¬¬∀x\,φ(x)\), has no free \(x\), so
+\({∀}\mathrm{I}\) gives \(∀x\,φ(x)\).
+
+\emph{Translations.} By induction on \(φ\): \(⊥^{∘} = ⊥\) is stable; for
+an atom, \(φ^{∘} = ¬¬φ\) is a negation; \((φ ∧ ψ)^{∘}\) and
+\((φ → ψ)^{∘}\) are stable by the cases \(∧\) and \(→\) and the
+induction hypothesis; \((φ ∨ ψ)^{∘}\) and \((∃x\,φ)^{∘}\) are negations;
+\((∀x\,φ)^{∘} = ∀x\,φ^{∘}\) is stable by the case \(∀\). ∎}

@@ -1,0 +1,32 @@
+% Section VI.6
+\newcommand{\figVIsixGrid}{\drawing{\begin{tikzpicture}[x=.68cm,y=.68cm]
+\foreach \s/\t in {0/{$\forall x\exists y\,R(x,y)$ only},8.2/{$\exists y\forall x\,R(x,y)$}} {\begin{scope}[shift={(\s,0)}]
+\foreach \i in {1,...,4} {\draw[thinline,gr!45] (\i,.5) -- (\i,4.5) (.5,\i) -- (4.5,\i); \node[font=\small,gr] at (\i,.1) {$\i$}; \node[font=\small,gr] at (.1,\i) {$\i$};}
+\node at (5,.1) {$x$}; \node at (.1,5) {$y$}; \node at (2.5,-.95) {\t};
+\end{scope}}
+\foreach \p in {(1,2),(2,4),(3,1),(4,3),(1,4)} \node[pt,inner sep=2pt] at \p {};
+\foreach \i in {1,...,4} \draw[bl,line width=.7pt,dashed,rounded corners=4pt] (\i-.3,.6) rectangle (\i+.3,4.4);
+\begin{scope}[shift={(8.2,0)}]
+\fill[ac!14,rounded corners=4pt] (.6,2.7) rectangle (4.4,3.3); \draw[ac,line width=.8pt,rounded corners=4pt] (.6,2.7) rectangle (4.4,3.3);
+\foreach \p in {(1,3),(2,3),(3,3),(4,3)} \node[hot] at \p {}; \foreach \p in {(2,1),(3,4)} \node[pt,inner sep=2pt] at \p {};
+\end{scope}
+\end{tikzpicture}}{\lab{A point in every column, or a full row.} A dot at $(x,y)$ means that $R(x,y)$ is true. $\forall x\exists y$ asks for a dot in every column, at a height that may change with $x$. $\exists y\forall x$ asks for one row that is full. A full row meets every column, but not conversely.}}
+
+\newcommand{\figVIsixEval}{\drawing{\begin{tikzpicture}[x=1cm,y=1.05cm,every node/.style={inner sep=2.5pt},v/.style={font=\bfseries\small,text=ac}]
+\node (r) at (0,0) {$\forall x\exists y\,(x<y)$}; \node[v,right=1pt of r] {$0$};
+\foreach \a/\x/\v in {0/-4.2/1,1/0/1,2/4.2/0} {
+\node (e\a) at (\x,-1.25) {$\exists y\,(\bar\a<y)$}; \node[v,right=1pt of e\a] {$\v$}; \draw[thinline] (r) -- (e\a);
+\foreach \b/\d in {0/-1.25,1/0,2/1.25} {\node (l\a\b) at (\x+\d,-2.5) {$\bar\a<\bar\b$}; \draw[thinline] (e\a) -- (l\a\b); \pgfmathtruncatemacro{\w}{\a<\b} \node[v,below=-1pt of l\a\b] {$\w$};}}
+\node[font=\small,gr,anchor=east] at (-2.2,-.45) {$\min$}; \node[font=\small,gr,anchor=east] at (-5.1,-1.8) {$\max$};
+\end{tikzpicture}}{\lab{Truth is computed from the leaves up.} The sentence $\forall x\exists y\,(x<y)$ in the structure $\langle\{0,1,2\},<\rangle$. At $\exists$ take the maximum of the values below, at $\forall$ the minimum. Nothing lies above $2$, so the sentence is false here.}}
+
+\newcommand{\figVIsixShadow}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thinline] (0,0) rectangle (6,2.8);
+\fill[ac!14] (.7,1.2) .. controls (1,2.3) and (1.7,2.8) .. (2.4,2.8) -- (4,2.8) .. controls (4.6,2.6) and (5.1,2.2) .. (5.3,1.7) .. controls (5.1,1) and (4.6,.3) .. (4,0) -- (2.4,0) .. controls (1.6,0) and (.9,.5) .. (.7,1.2);
+\draw[ac,line width=.7pt] (.7,1.2) .. controls (1,2.3) and (1.7,2.8) .. (2.4,2.8) -- (4,2.8) .. controls (4.6,2.6) and (5.1,2.2) .. (5.3,1.7) .. controls (5.1,1) and (4.6,.3) .. (4,0) -- (2.4,0) .. controls (1.6,0) and (.9,.5) .. (.7,1.2);
+\node at (3.2,1.5) {$S$}; \node[right] at (6.05,2.6) {$A\times A$}; \node[font=\small,gr] at (-.25,1.4) {$y$};
+\draw[gr,dashed,line width=.5pt] (.7,1.2) -- (.7,-1.05) (5.3,1.7) -- (5.3,-1.05); \draw[bl,dashed,line width=.6pt] (2.4,2.8) -- (2.4,-1.75) (4,2.8) -- (4,-1.75);
+\draw[thinline] (0,-.5) -- (6,-.5); \node[right] at (6.05,-.5) {$A$}; \node[font=\small,gr] at (-.25,-.5) {$x$};
+\draw[ac,line width=2pt] (.7,-1.05) -- (5.3,-1.05); \draw[bl,line width=2pt] (2.4,-1.75) -- (4,-1.75);
+\node[right,font=\small] at (5.45,-1.05) {$\exists y\,\varphi(x,y)$: the shadow of $S$}; \node[right,font=\small] at (5.45,-1.75) {$\forall y\,\varphi(x,y)$: the full columns};
+\end{tikzpicture}}{\lab{Two shadows of one set.} The formula $\varphi(x,y)$ defines $S$. An $x$ satisfies $\exists y\,\varphi$ when the column above it meets $S$, and $\forall y\,\varphi$ when the whole column lies in $S$.}}

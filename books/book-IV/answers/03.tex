@@ -1,0 +1,129 @@
+\answerhead{sec-\bookid-3}{3}{Subspaces and products}
+
+\answer{3.1}{}{\(A = Y ∩ (1/2, 2)\) is open in \(Y\); it is not open in \(ℝ\), since
+every interval around 1 contains numbers greater than 1.
+\(B = Y ∩ ({−}2, 0)\) is open in \(Y\), not in \(ℝ\) (look at \({−}1\)).
+\(C\) is open in \(ℝ\), hence in \(Y\,(C = Y ∩ C)\).
+
+\(D\) is open in neither: every set \(Y ∩ (a, b)\) containing 0 contains
+negative numbers of \(Y\). \(E = Y ∩ (ℝ ∖ \{0\})\) is open in \(Y\),
+since \(ℝ ∖ \{0\} = ({−}∞, 0) ∪ (0, + ∞)\) is open; it is not open in
+\(ℝ\) (look at \({−}1\)).}
+\answer{3.2}{}{On \(\{a, c\}\) the traces are \(∅\), \(∅\), \(\{a\}\), \(\{c\}\),
+\(\{a, c\}\): the discrete topology. On \(\{a, b\}\) they are \(∅\),
+\(\{b\}\), \(\{a, b\}\), \(\{b\}\), \(\{a, b\}\): the open sets \(∅\),
+\(\{b\}\), \(\{a, b\}\), a copy of the Sierpiński space with \(b\) in
+the role of 1.}
+\answer{3.3}{}{A set open in \(A\) as a subspace of \(Y\) has the form \(A ∩ V\) with
+\(V\) open in \(Y\), so \(V = Y ∩ U\) with \(U\) open in \(X\), and
+\(A ∩ V = A ∩ Y ∩ U = A ∩ U\) because \(A ⊆ Y\). Conversely
+\(A ∩ U = A ∩ (Y ∩ U)\), with \(Y ∩ U\) open in \(Y\). So the two
+collections are equal. ∎}
+\answer{3.4}{}{\(\{n\} = ℤ ∩ (n − 1/2, n + 1/2)\), so every one-point set is open in
+\(ℤ\), and every subset, a union of one-point sets, is open. In
+\(K_{0}\): \(\{1\} = K_{0} ∩ (1/2, 2)\) and
+\(\{1/n\} = K_{0} ∩ (1/(n + 1), 1/(n − 1))\) for \(n ≥ 2\). But every
+open set of \(ℝ\) containing 0 contains an interval \((a, b)\) with
+\(a < 0 < b\), which contains \(1/n\) for every \(n > 1/b\); so it meets
+\(K_{0}\) in more than \(\{0\}\). ∎}
+\answer{3.5}{}{By \xref{ex-IV-2.2}{exercise 2.2}, the rational intervals form a basis
+of \(ℝ\); by \xref{it-IV-3.6}{Theorem 3.6}, their products form a basis
+of \(ℝ × ℝ\). ∎}
+\answer{3.6}{}{The smallest open sets are \({↑}(1, 1) = \{(1, 1)\}\),
+\({↑}(1, 0) = \{1\} × S\), \({↑}(0, 1) = S × \{1\}\) and
+\({↑}(0, 0) = S × S\). So \((p, q) ≤ (p^{\prime}, q^{\prime})\) exactly
+when \((p^{\prime}, q^{\prime}) ∈ {↑}(p, q)\); checking the four cases,
+this happens exactly when \(p^{\prime} = 1\) or \(p = 0\), and
+\(q^{\prime} = 1\) or \(q = 0\), that is, when \(p ≤ p^{\prime}\) and
+\(q ≤ q^{\prime}\) in \(S\).}
+\answer{3.7}{}{(a) \(\{(x, y)\} = \{x\} × \{y\}\) is a basis element, so every
+one-point set is open.
+
+(b) The open sets of \(P\) are \(∅\) and \(P\), so the basis elements
+are \(U × P\) and \(∅\). A union of sets \(U_{i} × P\) is
+\((⋃U_{i}) × P\). So the open sets are exactly the sets \(U × P\) with
+\(U\) open. ∎}
+\answer{3.8}{}{If \(V\) is open in \(U\), then \(V\) is open in \(X\) by
+\xref{it-IV-3.3}{Lemma 3.3}, and \(V ⊆ U\). Conversely, if \(V ⊆ U\) is
+open in \(X\), then \(V = U ∩ V\) is open in \(U\). ∎}
+\answer{3.9}{Images behave badly with intersections but well with unions, and open
+sets are unions of boxes.}{\(W\) is a union of basis elements \(U_{i} × V_{i}\)
+(\xref{it-IV-2.3}{Lemma 2.3}), and the image of a union is the union of
+the images (\xref{sec-I-2}{Book I, section 2}). Now
+\(π_{1}(U_{i} × V_{i}) = U_{i}\) if \(V_{i} ≠ ∅\), and \(∅\) if
+\(V_{i} = ∅\). So \(π_{1}(W)\) is a union of open sets of \(X\). ∎}
+\answer{3.10}{A subset can be too sparse to notice the extra open sets; try a subset
+whose points are already isolated.}{Every set \(Y ∩ U\) with \(U ∈ 𝒯\) has \(U ∈ 𝒯^{\prime}\), so the
+subspace topology from \(𝒯^{\prime}\) is finer.
+
+It need not be strictly finer. \(ℝ_{l}\) is strictly finer than \(ℝ\),
+but both give \(ℤ\) the discrete topology:
+\(ℤ ∩ (n − 1/2, n + 1/2) = ℤ ∩ [n, n + 1) = \{n\}\). ∎}
+\answer{3.11}{Draw a basic square with its lower left corner on each line; the
+antidiagonal touches the square only at the corner.}{By \xref{it-IV-3.6}{Theorem 3.6}, the sets \([a, b) × [c, d)\) form a
+basis of \(ℝ_{l} × ℝ_{l}\). A point \((t, {−}t)\) lies in
+\([x, x + 1) × [{−}x, {−}x + 1)\) exactly when \(t ≥ x\) and
+\({−}t ≥ {−}x\), that is, \(t = x\). So \(\{(x, {−}x)\}\) is open in
+\(L\), for every \(x\), and \(L\) is discrete.
+
+A point \((t, t)\) lies in \([a, b) × [c, d)\) exactly when
+\(\operatorname{max}(a, c) ≤ t < \operatorname{min}(b, d)\). So the
+basis of \(Δ\) given by \xref{it-IV-3.2}{Lemma 3.2} consists of the sets
+\(\{(t, t)\;{:}\;t ∈ [p, q)\}\), and every half-open interval \([p, q)\)
+occurs (take \(a = c = p\) and \(b = d = q\)).
+
+Under \((t, t) ↦ t\), the basis of \(Δ\) is the basis of \(ℝ_{l}\), so
+the open sets correspond. ∎}
+\answer{3.12}{Write the open sets of \(Y\) as preimages under \(i\); then both sides
+of the equivalence talk about the same sets.}{For \(U\) open in \(X\), \(i^{-1}(U) = Y ∩ U\). These sets are exactly
+the open sets of the subspace topology, so it makes all of them open;
+and any topology on \(Y\) making all of them open contains \(𝒯_{Y}\). So
+\(𝒯_{Y}\) is the coarsest such topology.
+
+For \(g\;{:}\;A → Y\),
+\((i ∘ g)^{-1}(U) = g^{-1}(i^{-1}(U)) = g^{-1}(Y ∩ U)\). Since the open
+sets of \(Y\) are exactly the sets \(Y ∩ U\), the statement
+``\(g^{-1}(V)\) is open for every \(V\) open in \(Y\)'' says the same as
+``\((i ∘ g)^{-1}(U)\) is open for every \(U\) open in \(X\)''. ∎}
+\answer{3.13}{In a finite space the preorder is read off from the smallest open sets,
+so find the smallest open set of the product.}{The set \({↑}x × {↑}y\) is open (a basis element) and contains
+\((x, y)\). If \(W\) is open and \((x, y) ∈ W\), there is a basis
+element \(U × V\) with \((x, y) ∈ U × V ⊆ W\); since \(U\) is open and
+contains \(x\), \({↑}x ⊆ U\), and likewise \({↑}y ⊆ V\). So
+\({↑}x × {↑}y ⊆ W\), and \({↑}(x, y) = {↑}x × {↑}y\).
+
+Hence \((x, y) ≤ (x^{\prime}, y^{\prime})\) iff
+\((x^{\prime}, y^{\prime}) ∈ {↑}x × {↑}y\) iff \(x ≤ x^{\prime}\) and
+\(y ≤ y^{\prime}\). ∎}
+\answer{3.14}{\(f\) puts the same number in every coordinate, and the box \(B\) asks
+every coordinate to be smaller than ever smaller bounds.}{(a) Each component \(π_{n} ∘ f\) is the identity of \(ℝ\), whose
+preimages of open sets are open. Apply \xref{it-IV-3.9}{Theorem 3.9}(b).
+
+(b) \(B\) is a product of open sets, so it is open in the box topology.
+A number \(t\) lies in \(f^{-1}(B)\) when \(| t| < 1/(n + 1)\) for every
+\(n ∈ ℕ\), that is, \(t = 0\); and \(\{0\}\) is not open in \(ℝ\). \(B\)
+is not open in the product topology: it contains (0, 0, \(\ldots\)), and
+a basic open set \(∏U_{n}\) containing this point has \(U_{n} = ℝ\) for
+some \(n\), so it contains the sequence with \(n\)-th coordinate 1 and
+all others 0, which is not in \(B\). ∎}
+\answer{3.15}{Two topologies given by subbases are compared member by member; the only
+trouble is a ray of \(X\) whose endpoint is not in \(Y\), and convexity
+says such an endpoint lies entirely to one side of \(Y\).}{Write \(𝒯_{o}\) for the order topology on \(Y\) and \(𝒯_{s}\) for the
+subspace topology. By \xref{it-IV-2.11}{Proposition 2.11}, the open rays
+of \(X\) form a subbasis of \(X\), so the sets \(Y ∩ R\), for open rays
+\(R\) of \(X\), form a subbasis of \(𝒯_{s}\) (taking traces commutes
+with finite intersections and unions).
+
+Take \(R = (a, + ∞)\). If \(a ∈ Y\), then
+\(Y ∩ R = \{y ∈ Y\;{:}\;y > a\}\) is an open ray of \(Y\). If \(a ∉ Y\),
+then \(a\) is below all of \(Y\) or above all of \(Y\): if there were
+\(y_{1} < a < y_{2}\) in \(Y\), convexity would put \(a\) in
+\((y_{1}, y_{2}) ⊆ Y\). So \(Y ∩ R\) is \(Y\) or \(∅\). In every case
+\(Y ∩ R ∈ 𝒯_{o}\), and the same holds for rays \(({−}∞, a)\). By
+\xref{it-IV-2.7}{Proposition 2.7}, \(𝒯_{s} ⊆ 𝒯_{o}\).
+
+Conversely, an open ray of \(Y\), \(\{y ∈ Y\;{:}\;y > a\}\) with
+\(a ∈ Y\), equals \(Y ∩ (a, + ∞)\), which is in \(𝒯_{s}\), and likewise
+for the other rays. By \xref{it-IV-2.11}{Proposition 2.11} for \(Y\),
+the open rays of \(Y\) form a subbasis of \(𝒯_{o}\), so
+\(𝒯_{o} ⊆ 𝒯_{s}\). ∎}

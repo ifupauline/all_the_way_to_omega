@@ -1,0 +1,55 @@
+\answerhead{sec-\bookid-6}{6}{Groups of permutations}
+
+\answer{6.1}{}{\(| S_{4}| = 4! = 24\) and \(| D_{6}| = 12\).}
+\answer{6.2}{}{\(αβ =\) $(2\;3)$ and \(βα =\) $(1\;3)$. They differ, so \(S_{3}\) is
+not abelian.}
+\answer{6.3}{}{For \(n ≥ 3\), \(S_{n}\) contains $(1\;2)$ and $(1\;3)$, and
+$(1\;2)(1\;3)$ \(=\) $(1\;3\;2)$ while $(1\;3)(1\;2)$ \(=\) $(1\;2\;3)$.
+∎}
+\answer{6.4}{}{\(r^{3} =\) $(1\;4\;3\;2)$. Then \(sr =\) $(2\;4)$, and \(r^{3}s =\)
+$(1\;4\;3\;2)(1\;2)(3\;4)$ \(=\) $(2\;4)$ as well.}
+\answer{6.5}{}{The 3 rotations give the identity and the two 3-cycles; the 3
+reflections each fix one vertex and swap the other two, giving the three
+transpositions. These are all 6 elements of \(S_{3}\).}
+\answer{6.6}{}{$(1\;2)$ fixes 3 and 4 and swaps 1 and 2. Vertices 1 and 4 are adjacent,
+but their images 2 and 4 are not, so $(1\;2)$ is not a symmetry. A
+symmetry must preserve adjacency, and only 8 of the 24 permutations do
+(\xref{it-II-6.4}{Theorem 6.4}).}
+\answer{6.7}{}{Each map \(x ↦ ax + b\) {}\((a ≠ 0)\) is a bijection of \(ℝ\), with
+inverse \(x ↦ (x − b)/a = (1/a)x − b/a\), again of this form. The
+composite of \(x ↦ ax + b\) and then \(x ↦ cx + d\) is
+\(x ↦ cax + (cb + d)\), with \(ca ≠ 0\). The identity is \(x ↦ 1x + 0\).
+So the set is a subgroup. ∎}
+\answer{6.8}{}{The identity fixes \(a_{0}\). If \(f(a_{0}) = g(a_{0}) = a_{0}\), then
+\((f ∘ g)(a_{0}) = a_{0}\), and \(f^{-1}(a_{0}) = a_{0}\) because
+\(f(a_{0}) = a_{0}\). ∎}
+\answer{6.9}{}{The identity, the rotation by 180°, and the reflections in the two axes
+of symmetry. Each element \(x\) satisfies \(x^{2} = e\), so the powers
+of \(x\) are only \(e\) and \(x\), and no element generates the group:
+it is not cyclic (it is \(ℤ_{2} × ℤ_{2}\)).}
+\answer{6.10}{}{\(s(rs) = (sr)s = r^{3}s^{2} = r^{3}\) and \((rs)s = rs^{2} = r\). A
+product of two reflections is a rotation.}
+\answer{6.11}{}{$(1\;2\;3)(1\;2)$ \(=\) $(1\;3)$ and $(1\;2)(1\;2\;3)$ \(=\) $(2\;3)$.}
+\answer{6.12}{}{If \(| A| ≤ 2\), then \(S_{A}\) has 1 or 2 elements and is abelian. If
+\(A\) has three distinct elements \(a\), \(b\), \(c\), then
+$(a\;b)(a\;c)$ \(=\) $(a\;c\;b)$ and $(a\;c)(a\;b)$ \(=\) $(a\;b\;c)$
+differ. ∎}
+\answer{6.13}{}{Each translation is a bijection (its inverse \(x ↦ x − b\) is a
+translation), the composite of \(x ↦ x + b\) and \(x ↦ x + b^{\prime}\)
+is \(x ↦ x + b + b^{\prime}\) in either order, and \(b = 0\) gives the
+identity. ∎}
+\answer{6.14}{}{\(2 · 5 = 10\) symmetries, of which 5 are rotations (including the
+identity).}
+\answer{6.15}{Conjugating renames points (\xref{it-II-7.8}{Theorem 7.8}). Conjugating
+$(1\;2)$ by powers of \(c\) moves the pair of points around the circle,
+and that produces all the adjacent transpositions.}{By \xref{it-II-7.8}{Theorem 7.8}, $c(1\;2)c^{-1}$ \(=\) $(c(1)\;c(2))$
+\(=\) $(2\;3)$, and in general $c^{k}(1\;2)c^{-k}$ \(=\)
+$(k{+}1\;k{+}2)$ for \(0 ≤ k ≤ n − 2\). So the subgroup \(H\) generated
+by $(1\;2)$ and \(c\) contains every adjacent transposition
+$(i\;i{+}1)$.
+
+Every transposition $(i\;j)$ with \(i < j\) lies in \(H\), by induction
+on \(j − i\): if \(j − i ≥ 2\), then $(i\;j)$ \(=\)
+$(j{-}1\;j)(i\;j{-}1)(j{-}1\;j)$ by \xref{it-II-7.8}{Theorem 7.8}, and
+$(i\;j{-}1)$ \(∈ H\) by induction. By \xref{it-II-7.3}{Proposition 7.3},
+transpositions generate \(S_{n}\), so \(H = S_{n}\). ∎}

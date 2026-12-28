@@ -1,0 +1,114 @@
+\answerhead{sec-\bookid-10}{10}{Products and quotients of vector spaces}
+
+\answer{10.1}{}{(1, \((0, 0)\)), \((x, (0, 0))\), \((x^{2}, (0, 0))\), (0, \((1, 0)\)),
+(0, \((0, 1)\)); dimension \(5 = 3 + 2\), as
+\xref{it-III-10.3}{Theorem 10.3} predicts.}
+\answer{10.2}{We look for one \(v\) that agrees with a up to \(U\) and with \(b\) up
+to \(W\). The two conditions \(v = a − u\) and \(v = b + w\) can be met
+together exactly when \(a − b = u + w\).}{\(T\) is linear because the two quotient maps are. \(T(v) = 0\) means
+\(v + U = U\) and \(v + W = W\), that is, \(v ∈ U\) and \(v ∈ W\). So
+null \(T = U ∩ W\).
+
+Suppose \(U + W = V\), and let \((a + U, b + W)\) be given. Write
+\(a − b = u + w\) with \(u ∈ U\) and \(w ∈ W\), and let \(v = a − u\).
+Then \(v = b + w\) too. So \(v + U = a + U\) and \(v + W = b + W\), that
+is, \(T(v) = (a + U, b + W)\).
+
+Conversely, let \(T\) be surjective and \(x ∈ V\). Then
+\(T(v) = (x + U, 0 + W)\) for some \(v\). So \(x − v ∈ U\) and
+\(v ∈ W\), and \(x = (x − v) + v ∈ U + W\). ∎}
+\answer{10.3}{}{The translate \((a, b, c) + U\) is the line
+\(\{(t, b, c)\;{:}\;t ∈ ℝ\}\), parallel to the \(x\)-axis, so
+\(ℝ^{3}/U\) is the set of lines parallel to the \(x\)-axis.
+\(T(x, y, z) = (y, z)\) is onto \(ℝ^{2}\) with null space \(U\), so
+\((x, y, z) + U ↦ (y, z)\) is an isomorphism
+(\xref{it-III-10.14}{Theorem 10.14}).}
+\answer{10.4}{}{If \(v + U\) is a subspace, it contains 0, so \(0 = v + u\) for some
+\(u ∈ U\), and \(v = {−}u ∈ U\). Conversely, if \(v ∈ U\), then
+\(v − 0 ∈ U\), so \(v + U = 0 + U = U\) by
+\xref{it-III-10.8}{Lemma 10.8}, a subspace. ∎}
+\answer{10.5}{}{\(v − v = 0 ∈ U\); if \(v − w ∈ U\), then \(w − v = {−}(v − w) ∈ U\); if
+\(v − w ∈ U\) and \(w − x ∈ U\), then \(v − x = (v − w) + (w − x) ∈ U\).
+So \(∼\) is an equivalence relation. The class of \(v\) is
+\(\{w\;{:}\;w − v ∈ U\} = \{v + u\;{:}\;u ∈ U\} = v + U\). The classes
+of an equivalence relation partition \(V\). ∎}
+\answer{10.6}{}{\(U\) is spanned by \(e_{3}\), \(e_{4}\), \(e_{5}\), so
+\(\operatorname{dim}U = 3\) and
+\(\operatorname{dim}ℝ^{5}/U = 5 − 3 = 2\)
+(\xref{it-III-10.12}{Theorem 10.12}).}
+\answer{10.7}{}{range \(φ\) is a subspace of \(𝐅\) that contains a non-zero number, so
+range \(φ = 𝐅\) (a non-zero subspace of the 1-dimensional \(𝐅\) is all
+of \(𝐅\)). \xref{it-III-10.14}{Theorem 10.14} gives \(V/\)(null \(φ\))
+\(≅ 𝐅\). ∎}
+\answer{10.8}{}{\(S(w) = w + U\) is linear, since it is the quotient map restricted to
+\(W\). If \(S(w) = 0 + U\), then \(w ∈ U\)
+(\xref{it-III-10.8}{Lemma 10.8}), so \(w ∈ U ∩ W = \{0\}\): \(S\) is
+injective. Every \(v ∈ V\) is \(u + w\) with \(u ∈ U\) and \(w ∈ W\),
+and \(v − w = u ∈ U\), so \(v + U = w + U = S(w)\): \(S\) is onto. ∎}
+\answer{10.9}{}{null \(T\) is the \(z\)-axis. \(ℝ^{3}/\)(null \(T\)) is the set of
+vertical lines \(\{(x, y, t)\;{:}\;t ∈ ℝ\}\), one for each point
+\((x, y)\). \(\tilde{T}\) sends the vertical line through \((x, y, 0)\)
+to \((x, y)\); it is an isomorphism onto \(ℝ^{2}\).}
+\answer{10.10}{To get a spanning list of \(V\), take one for \(U\) and one for \(V/U\),
+and bring the second back into \(V\) by choosing a vector in each
+translate.}{Let \(u_{1}\), \(\ldots\), \(u_{m}\) be a basis of \(U\) and
+\(v_{1} + U\), \(\ldots\), \(v_{n} + U\) a basis of \(V/U\). For
+\(v ∈ V\), write
+\(v + U = a_{1}(v_{1} + U) + \cdots + a_{n}(v_{n} + U) = (a_{1}v_{1} + \cdots + a_{n}v_{n}) + U\).
+By \xref{it-III-10.8}{Lemma 10.8},
+\(v − (a_{1}v_{1} + \cdots + a_{n}v_{n}) ∈ U\), so it is a combination
+of \(u_{1}\), \(\ldots\), \(u_{m}\). Hence \(v\) is a combination of
+\(u_{1}\), \(\ldots\), \(u_{m}\), \(v_{1}\), \(\ldots\), \(v_{n}\): this
+finite list spans \(V\). ∎}
+\answer{10.11}{}{\(((x_{1}, \ldots, x_{m}), (y_{1}, \ldots, y_{n})) ↦ (x_{1}, \ldots, x_{m}, y_{1}, \ldots, y_{n})\)
+is linear, and it is a bijection: its inverse cuts a list of length
+\(m + n\) after the \(m\)-th entry. ∎}
+\answer{10.12}{\xref{it-III-10.14}{Theorem 10.14} already supplies the isomorphism, so
+only a way to count dimensions of quotients is missing, and the natural
+count splits a basis of \(V\) into a part inside \(U\) and the rest.}{\emph{Spanning.} Every \(v ∈ V\) is
+\(a_{1}u_{1} + \cdots + a_{m}u_{m} + b_{1}v_{1} + \cdots + b_{n}v_{n}\).
+Since each \(u_{i} + U = 0 + U\), we get
+\(v + U = b_{1}(v_{1} + U) + \cdots + b_{n}(v_{n} + U)\).
+
+\emph{Independence.} If
+\(b_{1}(v_{1} + U) + \cdots + b_{n}(v_{n} + U) = 0 + U\), then
+\(b_{1}v_{1} + \cdots + b_{n}v_{n} ∈ U\) by
+\xref{it-III-10.8}{Lemma 10.8}, so
+\(b_{1}v_{1} + \cdots + b_{n}v_{n} = a_{1}u_{1} + \cdots + a_{m}u_{m}\)
+for some \(a_{i}\). Moving everything to one side gives a linear
+relation among the basis vectors of \(V\), so all \(b_{k}\) (and
+\(a_{i}\)) are 0. Hence
+\(\operatorname{dim}V/U = n = \operatorname{dim}V − \operatorname{dim}U\).
+
+\emph{The fundamental theorem.} Let \(V\) be finite-dimensional and
+\(T ∈ ℒ(V, W)\). Then null \(T\) is finite-dimensional
+(\xref{it-III-4.9}{Theorem 4.9}), and by
+\xref{it-III-10.14}{Theorem 10.14}, \(\tilde{T}\) is an isomorphism from
+\(V/\)(null \(T\)) onto range \(T\). An isomorphism sends a basis to a
+basis (it keeps independence because it is injective, and spanning
+because it is onto), so range \(T\) is finite-dimensional and dim range
+\(T = \operatorname{dim}V/\)(null \(T\))
+\(= \operatorname{dim}V − \operatorname{dim}\) null \(T\). ∎}
+\answer{10.13}{}{Yes: \((1, 2) − (3, 4) = ({−}2, {−}2) ∈ U\), so the two translates are
+equal by \xref{it-III-10.8}{Lemma 10.8}.}
+\answer{10.14}{An isomorphism \(V → V × V\) must turn one infinite list of coordinates
+into two; the odd and the even places are the simplest way to split it.}{\((a_{1}, a_{2}, a_{3}, a_{4}, \ldots) ↦ ((a_{1}, a_{3}, a_{5}, \ldots), (a_{2}, a_{4}, a_{6}, \ldots))\)
+is linear, and it is a bijection: its inverse interleaves two sequences.
+So \(V ≅ V × V\) can happen with \(V ≠ \{0\}\). In finite dimensions
+this is impossible, since \(\operatorname{dim}(V × V) = 2\)
+\(\operatorname{dim}V\) by \xref{it-III-10.3}{Theorem 10.3}. In infinite
+dimensions there is no cancellation: ``\(∞ + ∞ = ∞\)''.}
+\answer{10.15}{If \(A\) is a translate of \(U\), it is \(a + U\) for any \(a ∈ A\), so
+the only candidate is \(U = A − a\). The condition gives scalar
+multiples at once, and sums only through midpoints.}{If \(A = a + U\), then for \(v = a + u\) and \(w = a + u^{\prime}\) in
+\(A\), \(λv + (1 − λ)w = a + (λu + (1 − λ)u^{\prime}) ∈ A\). Conversely,
+fix \(a ∈ A\) and let \(U = \{x − a\;{:}\;x ∈ A\}\). Then
+\(0 = a − a ∈ U\).
+
+For \(x ∈ A\) and \(λ ∈ 𝐅\), \(λx + (1 − λ)a ∈ A\), so
+\(λ(x − a) = (λx + (1 − λ)a) − a ∈ U\).
+
+For \(x\), \(y ∈ A\), \(\tfrac12x + \tfrac12y ∈ A\), so
+\(\tfrac12(x − a) + \tfrac12(y − a) = (\tfrac12x + \tfrac12y) − a ∈ U\),
+and multiplying by 2 (closure under scalars, just shown) gives
+\((x − a) + (y − a) ∈ U\). So \(U\) is a subspace, and \(A = a + U\). ∎}

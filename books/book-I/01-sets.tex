@@ -1,0 +1,249 @@
+\gdef\seclabel{Core}\sectionpage{1}{Sets}{after Houston, chapter 1}
+
+\head{The question}
+
+How do we say exactly which objects we are talking about? And how do we
+prove that two collections of objects are the same?
+
+\head{The idea}
+
+A set is a collection of objects, treated as one thing. It is completely
+determined by its elements (\xref{it-I-1.1}{Definition 1.1}): order and
+repetition do not matter, so \(\{1, 2, 2\} = \{2, 1\}\).
+
+\figIoneInside
+
+To prove two sets are equal, prove two inclusions: every element of the
+first is in the second, and conversely. This ``double inclusion'' is the
+main proof pattern of this section. To prove one inclusion \(A ⊆ B\),
+take an arbitrary element of \(A\) and show that it lies in \(B\).
+
+\head{Sets and their elements}
+
+\nexttarget{it-\bookid-1.1}\statement{Definition 1.1}{Set}{}{A \emph{set} is a collection of objects, called its \emph{elements} or
+\emph{members}. We write \(x ∈ X\) if \(x\) is an element of \(X\), and
+\(x ∉ X\) if it is not. Two sets are \emph{equal} if they have exactly
+the same elements.}
+
+You can describe a set by listing it, or in set-builder notation, such
+as \(\{x ∈ ℤ\;{:}\;x^{2} < 10\}\), read ``the integers \(x\) such that
+\(x^{2} < 10\)''. In set-builder notation, \(\{x ∈ X\;{:}\;P(x)\}\) is
+the set of elements \(x\) of \(X\) for which \(P(x)\) holds.
+
+\nexttarget{it-\bookid-1.2}\statement{Definition 1.2}{Empty set, cardinality}{}{The \emph{empty set} \(∅\) is the set with no elements. A set is
+\emph{finite} if it has finitely many elements, and then its number of
+elements is its \emph{cardinality}, written \(| X|\).}
+
+\head{Subsets}
+
+\nexttarget{it-\bookid-1.3}\statement{Definition 1.3}{Subset}{}{A set \(Y\) is a \emph{subset} of a set \(X\), written \(Y ⊆ X\), if
+every element of \(Y\) is an element of \(X\). It is a \emph{proper
+subset}, written \(Y ⊂ X\), if \(Y ⊆ X\) and \(Y ≠ X\).
+
+\display{Y \subseteq X \iff \text{for all } x,\ (x \in Y \Rightarrow x \in X)}}
+
+Keep two relations apart: \(1 ∈ \{1, 2\}\) (an element), but
+\(\{1\} ⊆ \{1, 2\}\) (a subset). There is no simple rule separating
+elements from subsets. In \(X = \{x, \{x\}\}\), the object \(\{x\}\) is
+both an element of \(X\) and a subset of \(X\). Edge cases like this are
+why mathematics insists on precise definitions.
+
+The symbols \(⊆\) and \(⊂\) mirror \(≤\) and \(<\). For finite sets
+there is a direct link: if \(X ⊆ Y\) then \(| X| ≤ | Y|\), and if
+\(X ⊂ Y\) then \(| X| < | Y|\).
+
+\emph{Notation.} \(ℕ = \{0, 1, 2, \ldots\} ⊂ ℤ ⊂ ℚ ⊂ ℝ\), and the
+\emph{irrational numbers} are the elements of \(ℝ ∖ ℚ\), the real
+numbers that are not in \(ℚ\). Intervals: {[}\(a\), \(b\){]}
+\(= \{x ∈ ℝ\;{:}\;a ≤ x ≤ b\}\), \((a, b) = \{x ∈ ℝ\;{:}\;a < x < b\}\)
+and {[}\(a\), \(∞\)) \(= \{x ∈ ℝ\;{:}\;x ≥ a\}\).
+
+\head{Equality is two inclusions}
+
+\nexttarget{it-\bookid-1.4}\statement{Proposition 1.4}{}{}{For all sets \(A\), \(B\) and \(C\):
+
+\nopagebreak
+
+(a) \(∅ ⊆ A\) and \(A ⊆ A\);
+
+(b) if \(A ⊆ B\) and \(B ⊆ C\), then \(A ⊆ C\);
+
+(c) \(A = B\) if and only if \(A ⊆ B\) and \(B ⊆ A\).}
+
+\xref{it-I-1.4}{Proposition 1.4} needs only the definitions. Part (b),
+for instance, is one line: an element of \(A\) is in \(B\), and hence in
+\(C\). The central working rule is part (c), which is
+\xref{it-I-1.1}{Definition 1.1} in other words.
+
+The empty set is a subset of every set
+(\xref{it-I-1.4}{Proposition 1.4}(a)), because it has no element that
+could fail to be in \(A\); \xref{sec-I-6}{section 6} explains why this
+kind of reasoning is valid.
+
+\head{Union, intersection, difference}
+
+\nexttarget{it-\bookid-1.5}\statement{Definition 1.5}{Three operations: union, intersection, difference}{}{For sets \(A\) and \(B\), the \emph{union} \(A ∪ B\), the
+\emph{intersection} \(A ∩ B\) and the \emph{difference} \(A ∖ B\) are
+the sets below. When all the sets in a discussion are subsets of one
+fixed set \(X\), the \emph{complement} of \(A\) is \(A^{c} = X ∖ A\).
+
+\display{\begin{aligned} A \cup B &= \{x : x \in A \text{ or } x \in B\} \\ A \cap B &= \{x : x \in A \text{ and } x \in B\} \\ A \setminus B &= \{x : x \in A \text{ and } x \notin B\} \end{aligned}}}
+
+\figIoneOperations
+
+Whenever a set identity is in doubt, draw a Venn diagram first, and then
+prove it by double inclusion.
+
+\head{Power sets and products}
+
+\nexttarget{it-\bookid-1.6}\statement{Definition 1.6}{Power set, product}{}{The \emph{power set} \(𝒫(A)\) is the set of all subsets of \(A\). The
+\emph{Cartesian product} \(A × B\) is the set of all ordered pairs
+\((a, b)\) with \(a ∈ A\) and \(b ∈ B\). Two pairs are equal,
+\((a, b) = (c, d)\), exactly when \(a = c\) and \(b = d\).
+
+\display{\mathcal{P}(A) = \{S : S \subseteq A\} \qquad A \times B = \{(a, b) : a \in A,\ b \in B\}}}
+
+For example, \(𝒫(\{1, 2\}) = \{∅, \{1\}, \{2\}, \{1, 2\}\}\).
+
+In a pair the order matters: \((1, 2) ≠ (2, 1)\), although
+\(\{1, 2\} = \{2, 1\}\).
+
+\figIoneProduct
+
+\head{The distributive laws}
+
+\nexttarget{it-\bookid-1.7}\statement{Theorem 1.7}{Distributive laws}{}{For all sets \(A\), \(B\) and \(C\):
+
+\nopagebreak
+
+\display{\begin{aligned} A \cap (B \cup C) &= (A \cap B) \cup (A \cap C) \\ A \cup (B \cap C) &= (A \cup B) \cap (A \cup C) \end{aligned}}}
+
+\figIoneDistributive
+
+\head{Proof, step by step: the first distributive law (Theorem 1.7)}
+
+\emph{Claim:} \(A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)\).
+
+\begin{steps}
+\step{The plan.}{By \xref{it-I-1.4}{Proposition 1.4}(c), that is what equality of sets
+means.}{We prove two inclusions.}
+\step{Take an element of the left side.}{The definitions of \(∩\) and \(∪\). An arbitrary element stands for all
+of them at once.}{Let \(x ∈ A ∩ (B ∪ C)\) be arbitrary. Then \(x ∈ A\), and \(x ∈ B\) or
+\(x ∈ C\).}
+\step{It lies in the right side.}{An ``or'' is used by treating each case in turn
+(\xref{sec-I-11}{section 11}).}{If \(x ∈ B\), then \(x ∈ A ∩ B\); if \(x ∈ C\), then \(x ∈ A ∩ C\).
+Either way \(x ∈ (A ∩ B) ∪ (A ∩ C)\).}
+\step{Take an element of the right side.}{The same definitions, read in the other direction.}{Now let \(x ∈ (A ∩ B) ∪ (A ∩ C)\). Then \(x ∈ A ∩ B\) or \(x ∈ A ∩ C\).
+In both cases \(x ∈ A\), and \(x\) lies in \(B\) or in \(C\), so
+\(x ∈ B ∪ C\).}
+\step{It lies in the left side.}{Each inclusion was proved for an arbitrary element.}{Hence \(x ∈ A ∩ (B ∪ C)\), and both inclusions hold. ∎}
+\end{steps}
+
+Check on numbers: with \(A = \{1, 2, 3\}\), \(B = \{2, 4\}\),
+\(C = \{3, 5\}\), both sides equal \(\{2, 3\}\). The second distributive
+law is \xref{ex-I-1.11}{exercise 1.11}.
+
+\head{Example: the multiples of 4 inside the even numbers}
+
+Let \(A =\) \{\(n ∈ ℤ\;{:}\;n = 4k\) for some integer \(k\)\} and
+\(B =\) \{\(n ∈ ℤ\;{:}\;n = 2k\) for some integer \(k\)\}, the multiples
+of 4 and the even numbers. We show that \(A\) is a proper subset of
+\(B\).
+
+\emph{\(A ⊆ B\).} Let \(n ∈ A\), so \(n = 4k\) for some integer \(k\).
+Then \(n = 2(2k)\), and \(2k\) is an integer, so \(n ∈ B\).
+
+\emph{\(A ≠ B\).} The number 2 is in \(B\), since \(2 = 2 · 1\). It is
+not in \(A\): \(2 = 4k\) gives \(k = 1/2\), which is not an integer.
+
+So \(A ⊆ B\) and \(A ≠ B\), that is, \(A ⊂ B\). To show two sets are
+\emph{not} equal, one element in one set and not in the other is enough.
+
+\begin{mistakes}
+\mistake{Mixing up \(∈\) and \(⊆\).}{We have \(2 ∈ \{1, 2\}\) and \(\{2\} ⊆ \{1, 2\}\); but
+``\(2 ⊆ \{1, 2\}\)'' and ``\(\{2\} ∈ \{1, 2\}\)'' are both wrong.}
+\mistake{Treating \(∅\) and \(\{∅\}\) as the same set.}{The set \(∅\) has no elements; \(\{∅\}\) has exactly one element, namely
+\(∅\).}
+\mistake{Proving only one inclusion.}{\(A = B\) needs \(A ⊆ B\) and \(B ⊆ A\); one inclusion alone proves only
+a subset relation.}
+\mistake{Checking an identity on one example and calling it proved.}{An example can disprove a general claim
+(\xref{ex-I-1.10}{exercise 1.10}), but a proof must work with an
+arbitrary element.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+A group is a set with extra structure
+(\xref{sec-II-1}{Book II, sections 1}--\xref{sec-II-2}{2}). Its
+operation is a function from \(G × G\) to \(G\): it takes an ordered
+pair and returns an element. The symmetries of a square form a set of 8
+elements (\xref{sec-II-2}{Book II, section 2}), and a subgroup
+(\xref{sec-II-4}{Book II, section 4}) is first of all a subset of it.
+
+The symmetric difference of \xref{ex-I-1.12}{exercise 1.12} turns the
+subsets of a set into a group (\xref{sec-II-2}{Book II, section 2}).
+
+\takeaway{A set is defined by its elements, and two sets are proved equal by two
+inclusions.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-1.4}{1.4},
+\xref{ex-\bookid-1.10}{1.10}, \xref{ex-\bookid-1.12}{1.12},
+\xref{ex-\bookid-1.13}{1.13}, \xref{ex-\bookid-1.14}{1.14}.
+
+\exercise{1.1}{}{}{Let \(A = \{1, 2, 3, 4\}\) and \(B = \{3, 4, 5\}\). Compute \(A ∪ B\),
+\(A ∩ B\), \(A ∖ B\) and \(B ∖ A\).}
+\exercise{1.2}{}{}{List the elements of \(\{x ∈ ℤ\;{:}\;x^{2} < 10\}\).}
+\exercise{1.3}{}{cf. Houston, ch. 1}{What is the cardinality of (a) \(\{∅, \{∅, \{∅\}\}\}\);
+
+(b) \(\{π, 6, \{π, 5\}\}\);
+
+(c) \(∅\);
+
+(d) \(\{∅\}\)?}
+\exercise{1.4}{}{}{True or false:
+
+(a) \(1 ∈ \{1, \{1\}\}\);
+
+(b) \(\{1\} ∈ \{1, \{1\}\}\);
+
+(c) \(\{1\} ⊆ \{1, \{1\}\}\);
+
+(d) \(\{\{1\}\} ⊆ \{1, \{1\}\}\);
+
+(e) \(∅ ∈ \{1, \{1\}\}\).}
+\exercise{1.5}{}{}{List the elements of \(𝒫(\{a, b, c\})\). How many are there?}
+\exercise{1.6}{}{}{Let \(A = \{0, 1\}\) and \(B = \{x, y, z\}\). List \(A × B\). How many
+elements does it have?}
+\exercise{1.7}{◆}{cf. Houston, ch. 5}{Experiment with small finite sets to find a formula relating \(| A|\),
+\(| B|\), \(| A ∪ B|\) and \(| A ∩ B|\). Explain why it holds.}
+\exercise{1.8}{}{}{Prove that \(A ∩ B ⊆ A ∪ B\).}
+\exercise{1.9}{}{}{Prove that \(A ∖ (B ∪ C) = (A ∖ B) ∩ (A ∖ C)\).}
+\exercise{1.10}{◆}{}{Prove or disprove: if \(A ∪ B = A ∪ C\), then \(B = C\).}
+\exercise{1.11}{◆}{}{Prove the second distributive law of \xref{it-I-1.7}{Theorem 1.7}:
+\(A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)\).}
+\exercise{1.12}{◆}{}{The \emph{symmetric difference} of \(A\) and \(B\) is
+\(A\,Δ\,B = (A ∖ B) ∪ (B ∖ A)\). Compute \(\{1, 2, 3\}\,Δ\,\{3, 4\}\),
+and prove that \(A\,Δ\,B = (A ∪ B) ∖ (A ∩ B)\).}
+\exercise{1.13}{◆}{}{Prove that \(A ⊆ B\) if and only if \(A ∩ B = A\).}
+\exercise{1.14}{◆}{}{Prove that \(𝒫(A ∩ B) = 𝒫(A) ∩ 𝒫(B)\). Then prove or disprove:
+\(𝒫(A ∪ B) = 𝒫(A) ∪ 𝒫(B)\).}
+\exercise{1.15}{★}{}{Prove that \(A × B = B × A\) if and only if \(A = B\), or \(A = ∅\), or
+\(B = ∅\).}
+
+\hinthead
+
+\hint{1.7}{Draw two overlapping circles. Which elements does \(| A| + | B|\) count
+twice?}
+\hint{1.10}{Try a set \(A\) so large that it swallows \(B\) and \(C\).}
+\hint{1.11}{For \(⊇\), take \(x\) in the right side and split into the cases
+\(x ∈ A\) and \(x ∉ A\).}
+\hint{1.12}{For the identity, prove two inclusions. For \(⊆\), treat the cases
+\(x ∈ A ∖ B\) and \(x ∈ B ∖ A\) separately.}
+\hint{1.13}{There are two directions. For ``if'', take \(x ∈ A\) and use
+\(A = A ∩ B\).}
+\hint{1.14}{An element of \(𝒫(A)\) is a set \(S\) with \(S ⊆ A\). For the union, try
+\(A = \{1\}\) and \(B = \{2\}\).}
+\hint{1.15}{Suppose \(A\) and \(B\) are both non-empty. Take \(a ∈ A\) and
+\(b ∈ B\), and look at the pair \((a, b)\).}

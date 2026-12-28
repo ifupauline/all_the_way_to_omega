@@ -1,0 +1,139 @@
+\answerhead{sec-\bookid-12}{12}{Implication and extensionality}
+
+\answer{12.1}{}{\(C ⊆ (D ∖ A) ∪ B\) if and only if every \(c ∈ C\) is outside \(A\) or
+in \(B\), if and only if every \(c ∈ C ∩ A\) is in \(B\), that is,
+\(A ∩ C ⊆ B\). ∎}
+\answer{12.2}{}{(2) If \(f ⊆ g\), then \(f ∩ 1_{d} ≃ f ⊆ g\), so \(1_{d} ⊆ f ⇛ g\) by
+(1), and \(f ⇛ g ≃ 1_{d}\). Conversely, if \(f ⇛ g ≃ 1_{d}\), then
+\(f ⊆ f ⇛ g\), so \(f ≃ f ∩ f ⊆ g\) by (1).
+
+(3) \(f ⇛ g ≃ 1_{d}\) if and only if the two subobjects have the same
+character, that is, \({⇒} ∘ ⟨χ_{f}, χ_{g}⟩ = \operatorname{true}_{d}\);
+combine with (2). ∎}
+\answer{12.3}{}{By \xref{it-VII-12.3}{Theorem 12.3} (1), \(h ⊆ 1_{d} ⇛ 0_{d}\) if and
+only if \(h ≃ 1_{d} ∩ h ⊆ 0_{d}\), if and only if \(h ≃ 0_{d}\); so
+\(1_{d} ⇛ 0_{d} ≃ 0_{d}\). Since \(0_{d} ⊆ f\) and \(f ⊆ 1_{d}\),
+\xref{it-VII-12.3}{Theorem 12.3} (2) gives \(0_{d} ⇛ f ≃ 1_{d}\) and
+\(f ⇛ 1_{d} ≃ 1_{d}\). ∎}
+\answer{12.4}{}{Suppose \(m\) and \(n\) both satisfy the condition. Since \(m ≤ m\),
+\(a ∧ m ≤ b\), so \(m ≤ n\) by the condition for \(n\). Symmetrically
+\(n ≤ m\). So \(m = n\). ∎}
+\answer{12.5}{}{An element of \(d\) is a pair \((x_{1}, x_{2})\) with \(x_{1} ∈ D_{1}\)
+and \(x_{2} ∈ D_{2}\). It is in \(f\) when \(x_{1} ∈ A_{1}\) and
+\(x_{2} ∈ A_{2}\). The pseudo-complement \({−}f\) is
+\((D_{1} ∖ A_{1}, D_{2} ∖ A_{2})\), so \((x_{1}, x_{2})\) is in \({−}f\)
+when \(x_{1} ∉ A_{1}\) and \(x_{2} ∉ A_{2}\). And \(f ∪ {−}f\) is all of
+\(d\), so it contains every element.
+
+So the elements in neither \(f\) nor \({−}f\) are those with exactly one
+coordinate in \(f\). There are none only for \(f ≃ 0_{d}\) and
+\(f ≃ 1_{d}\). For \(f ≃ 1_{d}\) every element is in \(f\), and for
+\(f ≃ 0_{d}\) every element is in \({−}f\). Conversely, suppose that
+there are none. If \(A_{1} ≠ ∅\), choose \(x_{1} ∈ A_{1}\); then no
+\(x_{2}\) is outside \(A_{2}\), so \(A_{2} = D_{2}\). Now choose
+\(x_{2} ∈ A_{2}\); then no \(x_{1}\) is outside \(A_{1}\), so
+\(A_{1} = D_{1}\). If \(A_{1} = ∅\), then every \(x_{1}\) is outside
+\(A_{1}\), so no \(x_{2}\) is in \(A_{2}\), and \(A_{2} = ∅\). ∎}
+\answer{12.6}{}{A well-pointed topos is extensional
+(\xref{it-VII-12.10}{Theorem 12.10}). If \(f\) and \(g\) have the same
+elements, then every element of \(f\) is in \(g\), so \(f ⊆ g\), and
+likewise \(g ⊆ f\). So \(f ≃ g\). ∎}
+\answer{12.7}{}{The elements of \(Ω\) are the fixed points of the action, \(\{0, 1\}\)
+and \(∅\) (\xref{sec-VII-8}{section 8}). An element \(x\) lies in a
+sub-\(M_{2}\)-set exactly when the point it picks lies in it. The
+subobjects \(\{\{0, 1\}\}\) and \(\{\{0\}, \{0, 1\}\}\) of \(Ω\)
+(\xref{sec-VII-10}{section 10}, Example) both contain the fixed point
+\(\{0, 1\}\) and not \(∅\), so they have the same elements, but they are
+different. This does not contradict \xref{it-VII-12.10}{Theorem 12.10}:
+\(M_{2}\) is not well-pointed (\xref{sec-VII-8}{section 8}), so the
+theorem predicts that it is not extensional.}
+\answer{12.8}{}{By \xref{ex-VII-10.5}{exercise 10.5}, \(\operatorname{Sub}(1)\) in
+\(\mathbf{Set}^{→}\) is a chain \(0 < s < 1\), and the truth values
+correspond to these three subobjects. By
+\xref{it-VII-10.1}{Definition 10.1}, \(y ∨ z\) corresponds to the union,
+which is the join in the chain, the larger of the two. The larger of two
+elements of a chain is 1, which corresponds to true, only if one of them
+is 1. So \(y ∨ z = \operatorname{true}\) if and only if
+\(y = \operatorname{true}\) or \(z = \operatorname{true}\). ∎}
+\answer{12.9}{}{\(⊤ ⊆ ⊤\), so \(⊤ ⇛ ⊤ ≃ 1_{Ω}\) by \xref{it-VII-12.3}{Theorem 12.3} (2).
+But \({−}⊤ ∪ ⊤ ≃ ⊥ ∪ ⊤\) is the subset \(\{∅, \{0, 1\}\}\) of \(L\),
+which is not all of \(L\) (\xref{sec-VII-10}{section 10}, Example). So
+(d) of \xref{it-VII-12.5}{Theorem 12.5} fails, and \(M_{2}\) is not
+Boolean, as we already knew. ∎}
+\answer{12.10}{}{For every subobject \(m\): \(f ∩ (g ∪ k) ⊆ m\) if and only if
+\(g ∪ k ⊆ f ⇛ m\) (\xref{it-VII-12.3}{Theorem 12.3} (1)), if and only if
+\(g ⊆ f ⇛ m\) and \(k ⊆ f ⇛ m\) (\(∪\) is the join), if and only if
+\(f ∩ g ⊆ m\) and \(f ∩ k ⊆ m\) (\xref{it-VII-12.3}{Theorem 12.3} (1)
+again), if and only if \((f ∩ g) ∪ (f ∩ k) ⊆ m\). Two elements with the
+same upper bounds are equal. ∎
+
+This is the general fact that a left adjoint preserves joins
+(\xref{it-V-17.1}{Book V, Theorem 17.1}).}
+\answer{12.11}{}{The subobject \(⊤\) of \(Ω\) has character \(1_{Ω}\), and \(0_{Ω}\) has
+character \(\operatorname{false}_{Ω}\)
+(\xref{it-VII-8.6}{Proposition 8.6}). So \(⊤ ⇛ 0_{Ω}\) has character
+\({⇒} ∘ ⟨1_{Ω}, \operatorname{false}_{Ω}⟩\). By
+\xref{it-VII-12.4}{Corollary 12.4}, \(⊤ ⇛ 0_{Ω} ≃ {−}⊤\), whose
+character is \(¬ ∘ 1_{Ω} = ¬\). Equal subobjects have equal characters.
+∎}
+\answer{12.12}{}{Take \(f = s\), the subobject \(∅ → \{0\}\) of 1. The element \(1_{1}\)
+lies in \(s\) only if \(s ≃ 1\), which is false; and \({−}s = 0\)
+(\xref{ex-VII-10.11}{exercise 10.11}), so \(1_{1} ∉ {−}s\). So (a)
+fails, and \(\mathbf{Set}^{→}\) is not bivalent
+(\xref{it-VII-12.14}{Theorem 12.14}; it has the third truth value
+\(m\)). It is disjunctive by \xref{ex-VII-12.8}{exercise 12.8}.
+\xref{it-VII-12.13}{Theorem 12.13} says that disjunctive and bivalent
+agree for non-degenerate Boolean toposes; \(\mathbf{Set}^{→}\) is not
+Boolean (\xref{ex-VII-11.6}{exercise 11.6}), so there is no
+contradiction.}
+\answer{12.13}{}{Let \(i_{0} ∈ I\) and \(S = \{i_{0}\}\). \(\operatorname{Sub}(1)\) in
+\(\mathbf{Bn}(I)\) is the set of subsets of \(I\) (sub-bundles of the
+identity of \(I\)), with union as join; the truth values correspond to
+them, with \(I\) for true and \(∅\) for false. Let \(f ↔ S\) and
+\(g ↔ I ∖ S\). Neither is \(I\), since \(I\) has a second point and
+\(S ≠ ∅\); so neither truth value is true.
+
+But \(f ∪ g ↔ S ∪ (I ∖ S) = I\), so their join is true. So
+\(\mathbf{Bn}(I)\) is not disjunctive. The element \(x = 1_{1}\) of 1
+lies in \(f ∪ g ≃ 1_{1}\), but not in \(f\) or \(g\), since \(x ∈ f\)
+would mean \(f ≃ 1_{1}\). ∎}
+\answer{12.14}{``\(f\) is monic'' is a statement about all arrows into \(a\); the
+kernel relation \(r\) packages all pairs \((u, v)\) with
+\(f ∘ u = f ∘ v\) into one subobject, and extensionality lets us compare
+that subobject with the diagonal using elements only.}{By the universal property of \(a × a\), every element of \(a × a\) is
+\(⟨x, x^{\prime}⟩\) with \(x\), \(x^{\prime}\) elements of \(a\). By the
+equaliser property, \(⟨x, x^{\prime}⟩ ∈ r\) if and only if
+\(f ∘ x = f ∘ x^{\prime}\), which by injectivity holds if and only if
+\(x = x^{\prime}\). And \(⟨x, x^{\prime}⟩ ∈ δ\) if and only if
+\(⟨x, x^{\prime}⟩ = ⟨z, z⟩\) for some element \(z\), that is, if and
+only if \(x = x^{\prime}\).
+
+So \(r\) and \(δ\) have the same elements, and \(r ⊆ δ\) by
+\xref{it-VII-12.10}{Theorem 12.10} (a well-pointed topos is
+extensional).
+
+Now let \(u\), \(v\;{:}\;c → a\) with \(f ∘ u = f ∘ v\). Then \(⟨u, v⟩\)
+is a fork on \(f ∘ \operatorname{pr}_{1}\) and
+\(f ∘ \operatorname{pr}_{2}\), so it factors through \(r\), hence
+through \(δ\): \(⟨u, v⟩ = ⟨w, w⟩\) for some \(w\). So \(u = w = v\), and
+\(f\) is monic. ∎}
+\answer{12.15}{The internal equation \(¬ ∘ ¬ = 1_{Ω}\), composed with characters,
+becomes the external law \({−}{−}f ≃ f\) in every
+\(\operatorname{Sub}(d)\) at once; and the Heyting algebra structure of
+\xref{it-VII-12.4}{Corollary 12.4} is exactly what is needed to know
+that ``\(¬¬a = a\) for all \(a\)'' forces a Boolean algebra. Since the
+character of \({−}{−}⊤\) is \(¬ ∘ ¬\) and that of \(⊤\) is \(1_{Ω}\),
+the hypothesis can also be stated as the single law \({−}{−}⊤ ≃ ⊤\) in
+\(\operatorname{Sub}(Ω)\): the generic subobject \(⊤\) controls all the
+others.}{If \(ℰ\) is Boolean, then \(¬ ∘ ¬ = 1_{Ω}\) by
+\xref{ex-VII-11.10}{exercise 11.10}. Conversely, suppose
+\(¬ ∘ ¬ = 1_{Ω}\). For every object \(d\) and every
+\(f ∈ \operatorname{Sub}(d)\), \({−}{−}f\) has character
+\(¬ ∘ ¬ ∘ χ_{f} = χ_{f}\), so \({−}{−}f ≃ f\). By
+\xref{it-VII-12.4}{Corollary 12.4}, \(\operatorname{Sub}(d)\) is a
+Heyting algebra whose negation is \(−\), and now \(¬¬a = a\) for every
+element \(a\). So \(\operatorname{Sub}(d)\) is a Boolean algebra in the
+sense of \xref{it-VI-11.4}{Book VI, Definition 11.4}, and therefore in
+the sense of \xref{it-VII-9.3}{Definition 9.3}
+(\xref{it-VII-9.4}{Proposition 9.4}). This holds for every \(d\), so
+\(ℰ\) is Boolean. ∎}

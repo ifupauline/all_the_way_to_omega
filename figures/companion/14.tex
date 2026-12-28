@@ -1,0 +1,13 @@
+% Companion 14
+\newcommand{\figCfourteenTime}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[ac!14,rounded corners=4pt] (4.05,-.42) rectangle (9.6,.42); \fill[ac!14,rounded corners=4pt] (-.65,-2.22) rectangle (3.05,-1.38);
+\foreach \i in {0,...,3} \node (x\i) at (2.4*\i,0) {$X(\i)$}; \node (x4) at (9.15,0) {$\cdots$};
+\foreach \i/\j in {0/1,1/2,2/3,3/4} \draw[act] (x\i) -- (x\j);
+\foreach \i in {1,...,4} \node (y\i) at (2.4*\i-2.4,-1.8) {$X(\i)$}; \node (y5) at (9.15,-1.8) {$\cdots$};
+\foreach \i/\j in {1/2,2/3,3/4,4/5} \draw[act] (y\j) -- (y\i);
+\node[left] at (-.9,0) {$\mathbf{Set}^{\omega}$}; \node[left] at (-.9,-1.8) {$\mathcal{S}$};
+\end{tikzpicture}}{\lab{Two directions of time.} The coloured stages are those where a statement with the truth value 2 holds. In $\mathbf{Set}^{\omega}$ it is true from stage 2 on, and it stays true. In $\mathcal{S}$ it is true up to stage 2: it holds as long as we do not look more closely.}}
+\newcommand{\figCfourteenLater}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.4em,row sep=2.6em]
+X \arrow[d, "\mathrm{next}"'] \&[-1.6em] X(1) \arrow[d] \& X(2) \arrow[l, "r_1"'] \arrow[d, "r_1"] \& X(3) \arrow[l, "r_2"'] \arrow[d, "r_2"] \& \cdots \arrow[l] \\
+\blacktriangleright X \& \{\star\} \& X(1) \arrow[l] \& X(2) \arrow[l, "r_1"] \& \cdots \arrow[l]
+\end{tikzcd}}{\lab{Later means: one place to the right.} The lower row is the upper row, moved by one stage, with a one-point set put in front. The arrow $\mathrm{next}$ forgets the last step.}}

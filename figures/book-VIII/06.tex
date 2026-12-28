@@ -1,0 +1,61 @@
+% Section VIII.6
+\providecommand{\figVIIcorner}{\arrow[dr, phantom, start anchor=center, end anchor=center, "{\color{gr}\vrule width 5.5pt height .55pt depth 0pt\vrule width .55pt height 6pt depth 0pt}"{pos=.27,inner sep=0pt}]}
+\newcommand{\figVIIIsixMatch}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (C) at (0,0) {$C$}; \node (D) at (-1.8,1.5) {$D$}; \node (Dp) at (1.8,1.5) {$D'$}; \node (E) at (0,3) {$E$};
+\draw[act] (D) -- node[below left,inner sep=2pt] {$f$} (C); \draw[act] (Dp) -- node[below right,inner sep=2pt] {$f'$} (C);
+\draw[->,gr,line width=.8pt] (E) -- node[above left,inner sep=2pt] {$g$} (D); \draw[->,gr,line width=.8pt] (E) -- node[above right,inner sep=2pt] {$g'$} (Dp); \draw[act] (E) -- node[fill=white,inner sep=2pt] {\small$fg=f'g'$} (C);
+\node[font=\small,gr] at (0,-.75) {arrows of the sieve $S$ (blue)};
+\begin{scope}[shift={(6.6,0)}]
+\node (x) at (0,0) {$x\in P(C)$}; \node (xf) at (-1.9,1.5) {$x_f\in P(D)$}; \node (xg) at (1.9,1.5) {$x_{f'}\in P(D')$}; \node (e) at (0,3) {$x_{fg}=x_{f'g'}\in P(E)$};
+\draw[|->,ac,dashed,line width=.8pt] (x) -- (xf); \draw[|->,ac,dashed,line width=.8pt] (x) -- (xg); \draw[|->,gr,line width=.8pt] (xf) -- (e); \draw[|->,gr,line width=.8pt] (xg) -- (e);
+\node[font=\small,gr] at (0,-.75) {one element for each arrow};
+\end{scope}
+\end{tikzpicture}}{\lab{Data on a covering sieve.} Left: some arrows of a sieve $S$ on $C$. Right: an element $x_f$ for each arrow $f$ of $S$, and these elements agree when we restrict them (arrows go up). In a sheaf there is then exactly one $x$ over $C$ (dashed) that restricts to all of them.}}
+
+\newcommand{\figVIIIsixExtend}{\drawing{\begin{tikzcd}[ampersand replacement=\&,labels={inner sep=.8ex},column sep=4em,row sep=2.8em]
+S \arrow[r, "(x_f)"] \arrow[d, tail, "\text{covers}"'] \& P \\ y(C) \arrow[ur, dashed, "\exists!\,x"'] \&
+\end{tikzcd}}{\lab{The sheaf condition in one picture.} A sheaf cannot tell a covering sieve $S$ from the whole of $y(C)$: every map from $S$ extends in exactly one way.}}
+
+\newcommand{\figVIIIsixAtomic}{\drawing{\begin{tikzcd}[ampersand replacement=\&,labels={inner sep=.8ex},column sep=3.6em,row sep=2.8em]
+y(E) \arrow[r, shift left=.7ex, "g"] \arrow[r, shift right=.7ex, "h"'] \& y(D) \arrow[r, "f"] \arrow[d, "y"'] \& y(C) \arrow[dl, dashed, "\exists!\,x"] \\ \& P \&
+\end{tikzcd}}{\lab{Descend along one arrow.} If $y$ cannot tell apart any two arrows $g$, $h$ that $f$ makes equal, then $y$ comes from exactly one $x$ over $C$. (An element of $P(D)$ is drawn as an arrow $y(D)\to P$.)}}
+
+\newcommand{\figVIIIsixRefine}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=.8pt] (-4.2,0) -- (4.2,0); \node[left] at (-4.3,0) {$C$};
+\foreach \a/\b/\y in {-4.2/-1/2.4,-1.6/1.6/2.55,1/4.2/2.4} \draw[ac,line width=1.4pt] (\a,\y) -- (\b,\y); \node[left] at (-4.3,2.45) {$R$}; \node[right] at (4.3,2.45) {$(x_f)$};
+\foreach \a/\b/\y in {-4.2/.3/1.6,-.3/4.2/1.75} \draw[bl,line width=1.4pt] (\a,\y) -- (\b,\y); \node[left] at (-4.3,1.65) {$S$}; \node[right] at (4.3,1.65) {$(y_f)$};
+\foreach \a/\b/\y in {-4.2/-2.6/.85,-2.9/-1.1/.97,-1.5/.2/.85,-.2/1.5/.97,1.1/3/.85,2.7/4.2/.97} \draw[line width=1.4pt] (\a,\y) -- (\b,\y); \node[left] at (-4.3,.9) {$T$}; \node[right] at (4.3,.9) {equal here};
+\end{tikzpicture}}{\lab{Equal on a smaller cover.} Two covers $R$ and $S$ of $C$, each with its family. Every piece of $T$ lies in a piece of $R$ and in a piece of $S$. If the two families agree on the pieces of $T$, they are the same element of $P^{+}(C)$.}}
+
+\newcommand{\figVIIIsixFactor}{\drawing{\begin{tikzcd}[ampersand replacement=\&,labels={inner sep=.8ex},column sep=4.2em,row sep=3em]
+P \arrow[r, "\eta"] \arrow[dr, "\varphi"'] \& P^{+} \arrow[r, "\eta"] \arrow[d, dashed, "\exists!" description] \& P^{++}=a(P) \arrow[dl, dashed, "\exists!"] \\ \& F \&
+\end{tikzcd}}{\lab{Two steps to the best sheaf.} $P^{+}$ is separated and $P^{++}$ is a sheaf. Every map from $P$ to a sheaf $F$ passes through both, in exactly one way.}}
+
+\newcommand{\figVIIIsixTree}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (C) at (0,0) {$C$}; \node (D) at (-2.3,1.35) {$D$}; \node (Dp) at (2.3,1.35) {$D'$};
+\foreach \n/\x in {a/-3.3,b/-1.5} {\node[pt] (\n) at (\x,2.75) {}; \draw[->,gr,line width=.8pt] (\n) -- (D);}
+\foreach \n/\x in {c/1.5,e/3.3} {\node[pt] (\n) at (\x,2.75) {}; \draw[->,gr,line width=.8pt] (\n) -- (Dp);}
+\draw[act] (D) -- node[below left,inner sep=2pt] {$f$} (C); \draw[act] (Dp) -- node[below right,inner sep=2pt] {$f'$} (C); \node[left,inner sep=3pt] at (-2.85,2.05) {$g$};
+\node[above] at (-3.3,2.8) {$x(f,g)$}; \node[above] at (3.3,2.8) {$x(f',g')$}; \node[right,inner sep=3pt] at (2.88,2.05) {$g'$};
+\draw[go,dashed] (b) to[bend left=16] (C); \draw[go,dashed] (c) to[bend right=16] (C);
+\node[right,font=\small] at (4.8,2.75) {elements of $P$ (old)}; \node[right,font=\small] at (4.8,1.35) {$\mathbf{x}_f,\ \mathbf{x}_{f'}\in P^{+}$}; \node[right,font=\small] at (4.8,0) {wanted: $\mathbf{y}\in P^{+}(C)$};
+\end{tikzpicture}}{\lab{A cover of covers.} The arrows $f$ of $R$ are blue. Each $\mathbf{x}_f$ is itself given by old elements on a cover $S_f$ (grey). The composites $fg$ (dashed) form one cover $Q$ of $C$, and the old elements at the top are a family on it.}}
+
+\newcommand{\figVIIIsixExp}{\drawing{\begin{tikzcd}[ampersand replacement=\&,labels={inner sep=.8ex},column sep=4em,row sep=2.8em]
+S \arrow[r, "(\tau_f)"] \arrow[d, tail] \& F^P \\ y(C) \arrow[ur, dashed, "\tau"'] \&
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,labels={inner sep=.8ex},column sep=4em,row sep=2.8em]
+S\times P \arrow[r] \arrow[d, tail] \& F \\ y(C)\times P \arrow[ur, dashed, "\tau"'] \&
+\end{tikzcd}}{\lab{The same problem, twice.} On the left we extend a map into $F^P$. By the definition of the exponential this means the problem on the right, where only $F$ is used, and $F$ is a sheaf.}}
+
+\newcommand{\figVIIIsixTwo}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\t in {0/A,3.8/B,7.6/C} {\draw[blob] (\s,2.8) ellipse (1.35 and .42); \draw[blob] (\s-1.05,1.3) ellipse (.62 and .36); \draw[blob] (\s+1.05,1.3) ellipse (.62 and .36); \draw[blob] (\s,-.2) ellipse (.7 and .36);
+\foreach \k/\x in {pa/-1.3,pb/-.8,qa/.8,qb/1.3} \node[pt] (\k\t) at (\s+\x,1.3) {};}
+\foreach \s/\t in {0/A,3.8/B} {\node[pt] (xa\t) at (\s-.4,2.8) {}; \node[pt] (xb\t) at (\s+.4,2.8) {}; \foreach \l/\c in {a/ac,b/bl} \foreach \m in {p,q} \draw[\c,line width=.7pt] (x\l\t) -- (\m\l\t);}
+\foreach \k/\x in {aa/-.9,ab/-.3,ba/.3,bb/.9} \node[pt] (x\k) at (7.6+\x,2.8) {};
+\foreach \u/\v in {a/a,a/b,b/a,b/b} {\draw[gr,line width=.55pt] (x\u\v) -- (p\u C) (x\u\v) -- (q\v C);}
+\draw[ac,line width=1.2pt] (xab) -- (paC) (xab) -- (qbC); \node[hot] at (xab) {};
+\node[pt] (ea) at (-.22,-.2) {}; \node[pt] (eb) at (.22,-.2) {}; \foreach \m in {p,q} {\draw[ac,line width=.7pt] (\m aA) -- (ea); \draw[bl,line width=.7pt] (\m bA) -- (eb);}
+\foreach \s/\t in {3.8/B,7.6/C} {\node[pt] (e\t) at (\s,-.2) {}; \foreach \k in {pa,pb,qa,qb} \draw[gr,line width=.55pt] (\k\t) -- (e\t);}
+\node[left] at (-2.05,2.8) {$X$}; \node[left] at (-2.05,1.3) {$\{p\},\{q\}$}; \node[left] at (-2.05,-.2) {$\varnothing$};
+\node at (0,-1) {$P$}; \node at (3.8,-1) {$P^{+}$}; \node at (7.6,-1) {$P^{++}$};
+\end{tikzpicture}}{\lab{The presheaf after no step, one step, two steps.} Lines are restrictions; in $\{p\}$ and in $\{q\}$ the left point is $a$ and the right point is $b$. The first step makes the two points over $\varnothing$ equal. Then $a$ over $\{p\}$ and $b$ over $\{q\}$ match, and the second step adds a gluing (red).}}

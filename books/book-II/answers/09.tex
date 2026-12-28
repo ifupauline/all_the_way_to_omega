@@ -1,0 +1,79 @@
+\answerhead{sec-\bookid-9}{9}{Order of group elements}
+
+\answer{9.1}{}{0: order 1. 1, 5, 7, 11: order 12. 2, 10: order 6. 3, 9: order 4. 4, 8:
+order 3. 6: order 2.}
+\answer{9.2}{}{\(f(f(x)) = x\) and \(g(g(x)) = 1 − (1 − x) = x\), so \(f\) and \(g\)
+have order 2. But \(f(g(x)) = x − 1\), and applying it \(n\) times gives
+\(x − n\). So \(f ∘ g\) has infinite order: a product of two elements of
+finite order can have infinite order.
+
+In general let \(h(x) = ax + b\). In the composite \(h^{n}\) of \(n\)
+copies of \(h\), the coefficient of \(x\) is \(a^{n}\). If
+\(h^{n} = \operatorname{id}\) with \(n ≥ 1\), then \(a^{n} = 1\), so
+\(a = 1\) or \(a = {−}1\). If \(a = 1\), then \(h^{n}(x) = x + nb\), so
+\(h\) is the identity or has infinite order. If \(a = {−}1\), then
+\(h(h(x)) = {−}({−}x + b) + b = x\), so \(h\) has order 2. So the
+possible orders are 1, 2 and infinity.}
+\answer{9.3}{}{For \(n ≥ 1\), \((a^{-1})^{n} = (a^{n})^{-1}\)
+(\xref{it-II-9.2}{Theorem 9.2}), which equals \(e\) exactly when
+\(a^{n} = e\). So the same exponents \(n\) work for both, and the orders
+agree. ∎}
+\answer{9.4}{}{\((xax^{-1})^{n} = xa^{n}x^{-1}\) (the inner \(x^{-1}x\) cancel), which
+equals \(e\) exactly when \(a^{n} = e\). So the same exponents \(n ≥ 1\)
+work for both. ∎}
+\answer{9.5}{}{\(ba = a^{-1}(ab)a\) is a conjugate of $ab$ (take \(x = a^{-1}\) in
+\xref{ex-II-9.4}{exercise 9.4}), so it has the same order. ∎}
+\answer{9.6}{}{\(\operatorname{ord}(a^{k}) = 12/\operatorname{gcd}(12, k)\)
+(\xref{it-II-9.7}{Theorem 9.7}): \(a^{2}\) has order 6, \(a^{3}\) order
+4, \(a^{5}\) order 12, \(a^{8}\) order 3.}
+\answer{9.7}{}{Write \(k = nq + r\) with \(0 ≤ r < n\). Then
+\(e = a^{k} = (a^{n})^{q}\,a^{r} = a^{r}\). If \(r ≥ 1\), this
+contradicts the minimality of \(n\), so \(r = 0\) and \(n \mid k\).
+Conversely, if \(k = nq\), then \(a^{k} = (a^{n})^{q} = e\). ∎}
+\answer{9.8}{}{The powers \(a\), \(a^{2}\), \(a^{3}\), \(\ldots\) lie in a finite set,
+so \(a^{i} = a^{j}\) for some \(i < j\), and \(a^{j−i} = e\) with
+\(j − i ≥ 1\). ∎}
+\answer{9.9}{}{2 has infinite order in \(ℝ^{*}\), since \(2^{n} ≠ 1\) for \(n ≥ 1\).
+\(i\) has order 4: \(i^{2} = {−}1\), \(i^{3} = {−}i\), \(i^{4} = 1\).}
+\answer{9.10}{}{\(s\) and \(rs\) have order 2, and \(s(rs) = r^{3}\) has order 4.}
+\answer{9.11}{}{\((0, 0)\): 1. \((1, 0)\), \((0, 2)\), \((1, 2)\): 2. \((0, 1)\),
+\((0, 3)\), \((1, 1)\), \((1, 3)\): 4.}
+\answer{9.12}{The obstacle is that \(a^{t}b^{t} = e\) does not obviously force
+\(a^{t} = e\). Move \(b^{t}\) to the other side; the element
+\(a^{t} = b^{-t}\) is a power of both, and coprime orders leave it no
+room.}{\((ab)^{mn} = (a^{m})^{n}(b^{n})^{m} = e\), using \(ab = ba\). Now let
+\((ab)^{t} = e\) with \(t ≥ 1\). Then \(a^{t}b^{t} = e\), so
+\(c = a^{t} = b^{-t}\).
+
+Since \(c^{m} = (a^{m})^{t} = e\) and \(c^{n} = (b^{n})^{-t} = e\), the
+order of \(c\) divides both \(m\) and \(n\)
+(\xref{it-II-9.6}{Theorem 9.6}), so it is 1: \(a^{t} = e\) and
+\(b^{t} = e\). Hence \(m \mid t\) and \(n \mid t\), and \(mn \mid t\)
+because \(\operatorname{gcd}(m, n) = 1\). So the least such \(t\) is
+\(mn\). ∎}
+\answer{9.13}{}{\(a^{k}\) generates \(⟨a⟩ ⟺ \operatorname{ord}(a^{k}) = n\) (both groups
+are finite, and \(⟨a^{k}⟩ ⊆ ⟨a⟩\) has \(\operatorname{ord}(a^{k})\)
+elements by \xref{it-II-9.4}{Theorem 9.4})
+\(⟺ n/\operatorname{gcd}(n, k) = n ⟺ \operatorname{gcd}(n, k) = 1\). ∎}
+\answer{9.14}{}{\(e\) has order 1. If \(a^{m} = e\) and \(b^{n} = e\) with \(m\),
+\(n ≥ 1\), then \((ab)^{mn} = (a^{m})^{n}(b^{n})^{m} = e\) and
+\((a^{-1})^{m} = (a^{m})^{-1} = e\). ∎}
+\answer{9.15}{Sort by the largest order that occurs. Order 4 gives the cyclic group at
+once; for the other cases, try to fill in the table and see where the
+rule ``each element once per row'' forces your hand.}{Let \(G = \{e, a, b, c\}\) with four distinct elements. Every order is
+at most 4, since the powers \(e\), \(a\), \(\ldots\), \(a^{n-1}\) of an
+element of order \(n\) are distinct (\xref{it-II-9.4}{Theorem 9.4}). If
+some element has order 4, its powers fill \(G\), so \(G\) is cyclic and
+\(G ≅ ℤ_{4}\) (by \(a^{k} ↦ k\)).
+
+No element has order 3: if \(a^{3} = e\), then
+\(G = \{e, a, a^{2}, b\}\), and $ab$ can equal none of \(e\) (\(b\)
+would be \(a^{-1} = a^{2}\)), \(a\) {}\((b = e)\), \(a^{2}\)
+{}\((b = a)\), \(b\) {}\((a = e)\). So otherwise every non-identity
+element has order 2.
+
+Then \(G\) is abelian (\xref{ex-II-3.2}{exercise 3.2}), and
+\(ab ∉ \{e, a, b\}\) gives \(ab = c\); likewise the product of any two
+distinct non-identity elements is the third. The whole table is forced,
+and it is that of \(ℤ_{2} × ℤ_{2}\). These two groups are not isomorphic
+(\xref{ex-II-8.1}{exercise 8.1}). ∎}

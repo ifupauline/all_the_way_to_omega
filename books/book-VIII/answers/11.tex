@@ -1,0 +1,180 @@
+\answerhead{sec-\bookid-11}{11}{Internal actions and coalgebras}
+
+\answer{11.1}{}{Arrows \(X → A × B\) correspond to pairs of arrows by the universal
+property of the product. If \(m\) is an isomorphism,
+\(y = m ∘ (m^{-1} ∘ y)\). Conversely, if \(1_{B} = m ∘ r\), then
+\(m ∘ r ∘ m = m = m ∘ 1_{A}\), so \(r ∘ m = 1_{A}\), since \(m\) is
+monic. ∎}
+\answer{11.2}{}{Given \(e\), \(m\) and \(i\), the operations of
+\xref{it-VIII-11.3}{Definition 11.3} make each
+\(\operatorname{Hom}(X, G)\) a group, and
+\((gh) ∘ p = m ∘ ⟨g, h⟩ ∘ p = (g ∘ p)(h ∘ p)\). Conversely, let natural
+group structures be given. By \xref{it-VIII-11.2}{Proposition 11.2} (a),
+applied to \(G × G\), 1 and \(G\), the rules \((g, h) ↦ gh\), the unit,
+and \(g ↦ g^{-1}\) come from arrows \(m\), \(e\) and \(i\); the unit and
+inverses are natural because homomorphisms preserve them. The group laws
+hold for all generalised elements by hypothesis. ∎}
+\answer{11.3}{}{\(C_{0}\) and \(C_{1}\) are sets, \(d_{0}\) and \(d_{1}\) give each
+arrow a domain and a codomain, \(C_{2}\) is the set of composable pairs,
+and the axioms, tested on global elements, are those of a category.
+\mbox{A} \(C\)-object is a family of sets \(F(c) = π^{-1}(c)\). For
+\(f\;{:}\;c → c^{\prime}\) the action is a function
+\(F(c) → F(c^{\prime})\), \(a ↦ f·a\), and the laws say that identities
+and composites are respected. So it is a functor \(C → \mathbf{Set}\),
+and maps over \(C_{0}\) that respect the action are natural
+transformations. Conversely, a functor \(F\) gives the disjoint union of
+the \(F(c)\). A left \(C^{\mathrm{op}}\)-object is a functor
+\(C^{\mathrm{op}} → \mathbf{Set}\). ∎}
+\answer{11.4}{}{Finite products of sheaves are computed over each open set. So an
+internal group is a sheaf \(G\) with a group structure on each \(G(U)\)
+for which the restriction maps are homomorphisms: a sheaf of groups.
+\mbox{A} \(G\)-object is a sheaf \(A\) with an action of \(G(U)\) on
+\(A(U)\) for each \(U\), such that \((g·a)|V = (g|V)·(a|V)\) for
+\(V ⊆ U\).}
+\answer{11.5}{}{The laws are trivial, and \(C_{2} = I\). An action on \(π\;{:}\;F → I\)
+is an arrow \(F ≅ I ×_{0} F → F\), and the unit law forces it to be the
+identity. So \(C\)-objects are objects over \(I\), and every map over
+\(I\) respects the action. ∎}
+\answer{11.6}{}{The transpose of \(h\;{:}\;M × A → B\) is
+\(h^{\prime}(a)(m) = h(m, a)\), and \(β(m, φ) = φ(m)\). So
+\(ε(φ) = β(1, φ) = φ(1)\). Next, \((β ∘ μ)(m, (n, φ)) = φ(mn)\).
+Transposing over \(m\), then over \(n\), gives \(δ(φ)(n)(m) = φ(mn)\). ∎}
+\answer{11.7}{}{\(V ⊣ R\) by \xref{it-V-21.9}{Book V, Definition 21.9}, and \(V\) is
+left exact, since finite limits in \(ℰ_{W}\) are built on those of
+\(ℰ\). So \(V\) is an inverse image and \(R\) a direct image of a
+geometric morphism \(ℰ → ℰ_{W}\). A coalgebra map is an arrow of \(ℰ\)
+with a property, so \(V\) is faithful, which is the definition of
+surjective. ∎}
+\answer{11.8}{}{By the counit law a structure map is \(A → A × E\), \(a ↦ (a, q(a))\),
+for an arrow \(q\;{:}\;A → E\). Coassociativity holds automatically:
+both sides send \(a\) to \(((a, q(a)), q(a))\). A map \(f\) respects the
+structures if and only if \(q^{\prime} ∘ f = q\). So \(ℰ_{W} ≅ ℰ/E\),
+which is a topos (\xref{sec-VIII-9}{section 9}). If \(W\) is left exact,
+then \(E ≅ 1 × E = W(1) ≅ 1\); and if \(E ≅ 1\), then \(W\) is
+isomorphic to the identity functor, which is left exact. ∎}
+\answer{11.9}{The proof of \xref{it-VIII-11.9}{Theorem 11.9} is a recipe with three
+ingredients, \(W(Ω)\), \(τ\) and \(δ\); for \(\mathbf{Set}\) each can be
+written down.}{\(WΩ = 2^{M}\) is the set of subsets \(S\) of \(M\), and \(W\)(true) is
+the point \(S = M\), so \(τ(S) = 1\) if and only if \(S = M\). By
+\xref{ex-VIII-11.6}{exercise 11.6}, \(δ(S)(n) = \{m\;{:}\;mn ∈ S\}\). So
+\(n ∈ W(τ)(δ(S))\) if and only if \(mn ∈ S\) for all \(m ∈ M\), that is
+\(Mn ⊆ S\). Hence \(Ω_{W} =\) \{\(S\;{:}\;n ∈ S\) if and only if
+\(Mn ⊆ S\)\}, and this is the set of left ideals, since \(n ∈ Mn\). The
+action comes from the structure map \(δ\): \(n·S = \{m\;{:}\;mn ∈ S\}\).
+This is the \(Ω\) of \xref{it-VII-5.3}{Book VII, Theorem 5.3}. ∎}
+\answer{11.10}{Continuity is a property of \(G\)-sets, not a structure; properties that
+can be ``cut down to'' are coalgebras of comonads with \(δ\) invertible.}{\emph{\(W\) is a functor.} The isotropy subgroup of \(x·g\) is
+\(g^{-1}Hg\), where \(H\) is that of \(x\). Conjugation is a
+homeomorphism, so \(W(X)\) is a sub-\(G\)-set of \(X\). For a map \(f\),
+the isotropy subgroup of \(f(x)\) contains that of \(x\), and a subgroup
+that contains an open subgroup is open, being a union of its cosets. So
+\(f\) maps \(W(X)\) into \(W(Y)\).
+
+\emph{Comonad.} Let \(ε\) be the inclusion. Since \(W(W(X)) = W(X)\),
+let \(δ\) be the identity. The laws are trivial.
+
+\emph{Left exact.} \(W(1) = 1\). In \(X × Y\) the isotropy subgroup of
+\((x, y)\) is the intersection of those of \(x\) and \(y\), which is
+open if and only if both are, since each contains the intersection. So
+\(W(X × Y) = W(X) × W(Y)\). If \(E ⊆ X\) is an equaliser of maps
+\(X → Y\), then \(W(E) = E ∩ W(X)\) is the equaliser of the restricted
+maps.
+
+\emph{Coalgebras.} A structure map \(s\;{:}\;X → W(X)\) satisfies
+\(ε ∘ s = 1\), so the inclusion \(ε\) is onto: \(W(X) = X\) and
+\(s = 1\). So a coalgebra is a \(G\)-set with all isotropy subgroups
+open, that is, a continuous one (\xref{sec-VIII-7}{section 7}). By
+\xref{it-VIII-11.9}{Theorem 11.9} these form a topos. ∎}
+\answer{11.11}{A \(C\)-object is a family over \(E\) together with identifications
+between the fibres over points with the same image; such a family should
+come from a family over \(I\).}{For \(q\;{:}\;X → I\) let
+\(Φ(X, q) = \{(x, z) ∈ E × X\;{:}\;p(x) = q(z)\} → E\), with
+\((x, y)·(x, z) = (y, z)\). This is a functor
+\(\mathbf{Set}/I → \mathbf{Set}^{C}\).
+
+\emph{Essentially surjective.} Let \(π\;{:}\;F → E\) be a \(C\)-object.
+Write \(a ∼ b\) if \(p(π(a)) = p(π(b))\) and \(b = (π(a), π(b))·a\). By
+the laws of an action this is an equivalence relation. Let
+\(X = F/{∼}\), with \(q([a]) = p(π(a))\). The map \(F → Φ(X, q)\),
+\(a ↦ (π(a), [a])\), is a map of \(C\)-objects. It is injective: if
+\(π(a) = π(b)\) and \(a ∼ b\), then \(b = (π(a), π(a))·a = a\). It is
+surjective: given \((x, [a])\) with \(p(x) = p(π(a))\), the element
+\((π(a), x)·a\) lies over \(x\) and is in the class \([a]\).
+
+\emph{Full and faithful.} A map \(Φ(X, q) → Φ(X^{\prime}, q^{\prime})\)
+sends \((x, z)\) to \((x, k(x, z))\), and respecting the action means
+\(k(y, z) = k(x, z)\) whenever \(p(x) = p(y) = q(z)\). Since \(p\) is
+surjective, \(k\) is a well-defined function of \(z ∈ X\) alone, over
+\(I\). ∎}
+\answer{11.12}{}{A map \(F → Δ(S)\) over \(C_{0}\) has the form \(a ↦ (π(a), k(a))\) with
+\(k\;{:}\;F → S\). It respects the action if and only if
+\((d_{1}(f), k(f·a)) = (d_{1}(f), k(a))\), that is \(k(f·a) = k(a)\) for
+all \((f, a)\) in \(C_{1} ×_{0} F\). So \(k\) coequalises the action and
+the projection, and such \(k\) correspond to arrows from the coequaliser
+to \(S\), naturally in \(S\). (Coequalisers exist by
+\xref{sec-VIII-8}{section 8}.) ∎}
+\answer{11.13}{Over \(G\) every orbit has exactly one point above \(e\), so nothing is
+left of the action except the choice of that point.}{Send an object \(S\) of \(ℰ\) to \(G × S\), with \(g·(h, x) = (gh, x)\),
+over \(G\) by the first projection.
+
+\emph{Essentially surjective.} Let \(p\;{:}\;A → G\) be a \(G\)-map, and
+\(A_{0}\) the pullback of \(e\;{:}\;1 → G\) along \(p\). The \(G\)-map
+\(G × A_{0} → A\), \((g, a) ↦ g·a\), is over \(G\), since
+\(p(g·a) = g\,p(a) = g\). Its inverse is \(a ↦ (p(a), p(a)^{-1}·a)\),
+because \(p(p(a)^{-1}·a) = p(a)^{-1}p(a) = e\).
+
+\emph{Full and faithful.} A map \(G × S → G × S^{\prime}\) over \(G\)
+has the form \((g, x) ↦ (g, k(g, x))\), and it is a \(G\)-map if and
+only if \(k(gh, x) = k(h, x)\). Taking \(h = e\) gives
+\(k(g, x) = k(e, x)\), so \(k\) is given by one arrow
+\(S → S^{\prime}\). ∎}
+\answer{11.14}{An object of \(\operatorname{Gl}(\varphi)\) is a pair with an extra
+arrow out of \(Y\); an extra arrow out of an object is what a coalgebra
+structure adds.}{The product category \(ℰ × ℱ\) is a topos, with everything computed in
+each component. Let \(W(X, Y) = (X, Y × φ(X))\), with \(ε = (1, π_{1})\)
+and \(δ = (1, (y, z) ↦ ((y, z), z))\). The comonad laws are checked as
+in \xref{ex-VIII-11.8}{exercise 11.8}. Since \(φ\) preserves finite
+limits, and limits commute with products, \(W\) is left exact.
+
+A coalgebra structure on \((X, Y)\) is by the counit law the identity on
+\(X\) and an arrow \(y ↦ (y, a(y))\) for some \(a\;{:}\;Y → φ(X)\);
+coassociativity then holds. A map \((f, g)\) respects the structures if
+and only if \(a^{\prime} ∘ g = φ(f) ∘ a\). So
+\(\operatorname{Gl}(\varphi)\) \(≅ (ℰ × ℱ)_{W}\), and
+\xref{it-VIII-11.9}{Theorem 11.9} applies. ∎}
+\answer{11.15}{\(𝒬\) has too few quotients, because quotients of a class are again
+single classes; products, on the other hand, produce many classes. The
+conflict appears when one multiplies a quotient by an object.}{\emph{The comonad.} For \(f\;{:}\;A → B\) put
+\(W(f)(a, S) = (f(a), f(S))\). Let \(ε(a, S) = a\) and
+\(δ(a, S) = ((a, S), \{(b, S)\;{:}\;b ∈ S\})\). These are natural, and
+the laws are immediate. A coalgebra structure on \(A\) is by the counit
+law \(a ↦ (a, S_{a})\) with \(a ∈ S_{a}\). Coassociativity says
+\(\{(b, S_{b})\;{:}\;b ∈ S_{a}\} = \{(b, S_{a})\;{:}\;b ∈ S_{a}\}\),
+that is \(S_{b} = S_{a}\) for \(b ∈ S_{a}\). So the sets \(S_{a}\) are
+the classes of an equivalence relation. A map \(f\) is a coalgebra map
+if and only if, for every \(a\), \(f(S_{a})\) is the class of \(f(a)\).
+So the category is \(𝒬\).
+
+\emph{Not a topos.} Let \(E = \{0, 1\}\) with one class, and \(σ\) its
+swap. A map \(g\) from \(E\) with \(g ∘ σ = g\) is constant, so it sends
+\(E\) onto a class with one point. Hence the coequaliser of \(σ\) and 1
+is \(E → 1\), where 1 is the one-point object. It is terminal in \(𝒬\).
+
+In a topos the functor \({−} × E\) preserves coequalisers. So in the
+product \(E × E\) the coequaliser of \(σ × 1\) and 1 would be
+\(E × E → 1 × E ≅ E\), which has one class.
+
+We compute the product. A pair of maps from an object \(X\) to \(E\)
+sends each class \(K\) of \(X\) onto a subset \(S\) of
+\(\{0, 1\} × \{0, 1\}\) that projects onto \(\{0, 1\}\) in both
+coordinates. So \(E × E\) is the disjoint union of these sets \(S\),
+each with one class. There are seven: the diagonal, the antidiagonal,
+four sets with three elements, and the whole.
+
+The map \(σ × 1\) permutes these classes. It exchanges the first two,
+permutes the four, and fixes the last. So the function that is constant
+on \{diagonal, antidiagonal\}, on the four, and on the last, with three
+different values, is a map to the object with three one-point classes.
+It coequalises \(σ × 1\) and 1. It does not factor through an object
+with one class. So \({−} × E\) does not preserve this coequaliser, and
+\(𝒬\) is not a topos. ∎}

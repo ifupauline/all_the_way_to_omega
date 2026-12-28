@@ -1,0 +1,91 @@
+\answerhead{sec-\bookid-14}{14}{Interactions between functors and limits}
+
+\answer{14.1}{}{The product \(G × H\) in \(\mathbf{Grp}\) has underlying set
+\(U(G) × U(H)\) and the two projections as maps
+(\xref{ex-V-12.4}{exercise 12.4}), which is a product in
+\(\mathbf{Set}\). ∎}
+\answer{14.2}{}{The sum of \(ℤ\) and \(ℤ\) in \(\mathbf{Grp}\) is the free group on
+\(\{a, b\}\) (\xref{ex-V-13.12}{exercise 13.12}), with inclusions
+sending 1 to \(a\) and to \(b\). If \(U\) preserved this sum, every
+element would be in the image of exactly one inclusion. But \(ab\) is
+neither a power of a nor a power of \(b\). ∎}
+\answer{14.3}{}{The product in \(\mathbf{Top}\) is \(X × Y\) with the product topology
+and the projections; its underlying set and projections form the product
+in \(\mathbf{Set}\). ∎}
+\answer{14.4}{}{For \(X = Y = ℝ\), both the product topology and the discrete topology
+on the set \(ℝ × ℝ\) make the projections continuous, so at least two
+cones in \(\mathbf{Top}\) are sent to the product cone in
+\(\mathbf{Set}\). Creation requires exactly one. ∎}
+\answer{14.5}{}{By \xref{it-V-12.9}{Lemma 12.9}, \(m\) is monic exactly when the square
+with sides 1, 1, \(m\), \(m\) is a pullback. \(F\) sends this square to
+the square with sides 1, 1, \(F(m)\), \(F(m)\), since \(F(1) = 1\). That
+square is a pullback because \(F\) preserves pullbacks, so \(F(m)\) is
+monic, again by \xref{it-V-12.9}{Lemma 12.9}. ∎}
+\answer{14.6}{}{The product \(A × B\) of abelian groups, with its projections, is
+abelian, and it is a product in \(\mathbf{Grp}\) by
+\xref{ex-V-12.4}{exercise 12.4}. ∎}
+\answer{14.7}{}{The sum of \(ℤ\) and \(ℤ\) in \(\mathbf{Ab}\) is \(ℤ ⊕ ℤ = ℤ × ℤ\) (as
+for vector spaces, \xref{it-V-13.8}{Proposition 13.8}), which is not a
+sum in \(\mathbf{Grp}\) by \xref{ex-V-13.12}{exercise 13.12}. ∎}
+\answer{14.8}{}{\(f ↦ (p_{1} ∘ f, p_{2} ∘ f)\) is a bijection
+\(𝒜(A, X × Y) → 𝒜(A, X) × 𝒜(A, Y)\): surjective because every pair
+factors through the product, injective because the factorisation is
+unique. This says that \(H^{A}\) sends the product cone to a product
+cone in \(\mathbf{Set}\). ∎}
+\answer{14.9}{}{The product cone \((X × Y, p_{1}, p_{2})\) is sent to 1 with two
+identity maps, which is a product of 1 and 1, so binary products are
+preserved. But \(∅\) is sent to 1, which is not initial: there are two
+maps \(1 → 2\). ∎}
+\answer{14.10}{}{The product \(V ⊕ W\) has underlying set \(V × W\) with the projections,
+which is a product in \(\mathbf{Set}\). The sum \(V ⊕ W\) is not a sum
+of underlying sets (\xref{ex-V-13.4}{exercise 13.4}). ∎}
+\answer{14.11}{}{Let \(s\), \(t\;{:}\;G → H\) be homomorphisms, and let
+\(i\;{:}\;E → U(G)\) be an equaliser of \(U(s)\) and \(U(t)\) in
+\(\mathbf{Set}\). Since \(i\) is injective and its image is the subgroup
+\(\{g\;{:}\;s(g) = t(g)\}\), there is exactly one group structure on
+\(E\) making \(i\) a homomorphism, namely the one copied from that
+subgroup.
+
+With it, \(i\) is an equaliser in \(\mathbf{Grp}\): a homomorphism
+\(f\;{:}\;A → G\) with \(s ∘ f = t ∘ f\) factors through \(i\) as a
+function, and the factorisation is a homomorphism because \(i\) is an
+injective homomorphism. So \(U\) creates equalisers, and by the
+walkthrough it creates products.
+
+\(\mathbf{Set}\) has all products and equalisers, so by
+\xref{it-V-14.4}{Lemma 14.4} \(\mathbf{Grp}\) has them too, and hence
+all limits by \xref{it-V-12.7}{Theorem 12.7}. ∎}
+\answer{14.12}{}{A terminal object is a limit of the empty diagram
+(\xref{ex-V-12.3}{exercise 12.3}), and \(F\) preserves limits of that
+shape. ∎}
+\answer{14.13}{}{\(𝒫(A + B) ≅ \mathbf{Set}(A + B, 2) ≅ \mathbf{Set}(A, 2) × \mathbf{Set}(B, 2) ≅ 𝒫(A) × 𝒫(B)\),
+by \xref{it-V-7.6}{Proposition 7.6} and the sum property. Explicitly,
+\(U ↦ (U ∩ A, U ∩ B)\), with \(A\) and \(B\) viewed as parts of
+\(A + B\). A sum in \(\mathbf{Set}\) is a product in
+\(\mathbf{Set}^{\mathrm{op}}\), so this says that \(𝒫\) preserves binary
+products. ∎}
+\answer{14.14}{Objects of \(ℬ\) need not be of the form \(F(A)\), so first replace
+\(B\) by an isomorphic \(F(A)\); after that, fullness turns maps of
+\(ℬ\) into maps of \(𝒜\), where the product property can be used.}{Let \(F\;{:}\;𝒜 → ℬ\) be full, faithful and essentially surjective
+(\xref{it-V-3.7}{Proposition 3.7}), and \((P, p_{1}, p_{2})\) a product
+of \(X\) and \(Y\). Given \(g_{1}\;{:}\;B → F(X)\) and
+\(g_{2}\;{:}\;B → F(Y)\), choose an isomorphism \(φ\;{:}\;F(A) → B\). By
+fullness, \(g_{1} ∘ φ = F(f_{1})\) and \(g_{2} ∘ φ = F(f_{2})\) for some
+\(f_{1}\), \(f_{2}\).
+
+Let \(\bar{f}\;{:}\;A → P\) be their factorisation; then
+\(h = F(\bar{f}) ∘ φ^{-1}\) satisfies
+\(F(p_{i}) ∘ h = F(f_{i}) ∘ φ^{-1} = g_{i}\). If \(h^{\prime}\) also
+does, write \(h^{\prime} ∘ φ = F(k)\) by fullness; then
+\(F(p_{i} ∘ k) = g_{i} ∘ φ = F(f_{i})\), so \(p_{i} ∘ k = f_{i}\) by
+faithfulness, \(k = \bar{f}\), and \(h^{\prime} = h\). ∎}
+\answer{14.15}{``Reflects'' asks for a universal property in \(𝒜\) when one is known in
+\(ℬ\). Go to \(ℬ\) with \(F\), use the property there, and come back:
+fullness brings maps back, and faithfulness brings equations back.}{Let \((L, p)\) be a cone on \(D\) whose image \((F(L), F(p))\) is a
+limit cone. For a cone \((A, f)\) on \(D\), \((F(A), F(f))\) is a cone
+on \(F ∘ D\), so there is a unique \(g\;{:}\;F(A) → F(L)\) with
+\(F(p_{I}) ∘ g = F(f_{I})\). By fullness \(g = F(h)\), and by
+faithfulness \(p_{I} ∘ h = f_{I}\): so \((A, f)\) factors through
+\((L, p)\). If also \(p_{I} ∘ h^{\prime} = f_{I}\) for all \(I\), then
+\(F(h^{\prime})\) is a factorisation of \((F(A), F(f))\), so
+\(F(h^{\prime}) = g = F(h)\), and \(h^{\prime} = h\) by faithfulness. ∎}

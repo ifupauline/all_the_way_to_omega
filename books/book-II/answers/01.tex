@@ -1,0 +1,81 @@
+\answerhead{sec-\bookid-1}{1}{Why abstract algebra? Operations}
+
+\answer{1.1}{}{(a) No: \(1 − 2 ∉ ℕ\).
+
+(b) Yes.
+
+(c) Yes: \(\sqrt{ab}\) is a unique positive real.
+
+(d) No: \(a/0\) is undefined.
+
+(e) Yes.}
+\answer{1.2}{}{Not commutative \((1 − 2 ≠ 2 − 1)\). Not associative:
+\((1 − 2) − 3 = {−}4\) but \(1 − (2 − 3) = 2\). No identity:
+\(a − 0 = a\), but \(0 − a ≠ a\) for \(a ≠ 0\), and no other \(e\)
+satisfies \(a − e = a\).}
+\answer{1.3}{}{Commutative, since \(| a − b| = | b − a|\). Not associative:
+\((1 \ast 2) \ast 3 = | 1 − 3| = 2\) but
+\(1 \ast (2 \ast 3) = | 1 − 1| = 0\). No identity on \(ℝ\):
+\(e \ast a = | e − a| ≥ 0\), so \(e \ast a = a\) fails for every
+negative \(a\). (On \([0, ∞)\), 0 is an identity.)}
+\answer{1.4}{}{A table has \(n^{2}\) entries, each with \(n\) choices: \(2^{4} = 16\)
+operations on 2 elements, \(3^{9} = 19\) 683 on 3 elements.}
+\answer{1.5}{}{Choose \(a \ast a\), \(b \ast b\) and \(a \ast b\) freely; then
+\(b \ast a\) is forced to equal \(a \ast b\). That gives \(2^{3} = 8\)
+commutative operations.}
+\answer{1.6}{}{Commutative by symmetry. Associative: both \((a \ast b) \ast c\) and
+\(a \ast (b \ast c)\) equal \(a + b + c − 6\). Identity 3, since
+\(a + 3 − 3 = a\). Inverse of \(a\): \(6 − a\), since
+\(a + (6 − a) − 3 = 3\).}
+\answer{1.7}{}{If \(e\) and \(e^{\prime}\) are identities, then
+\(e \ast e^{\prime} = e\), because \(e^{\prime}\) is an identity, and
+\(e \ast e^{\prime} = e^{\prime}\), because \(e\) is. So
+\(e = e^{\prime}\). ∎}
+\answer{1.8}{}{It is commutative and associative: both \((A ∩ B) ∩ C\) and
+\(A ∩ (B ∩ C)\) consist of the elements that lie in all three sets. The
+identity is \(X\), since \(A ∩ X = X ∩ A = A\). If \(A ∩ B = X\), then
+\(X ⊆ A\), so \(A = X\). So only \(X\) has an inverse, namely \(X\)
+itself.}
+\answer{1.9}{}{\(a \ast b = a\) (``keep the left element''). Both \((a \ast b) \ast c\)
+and \(a \ast (b \ast c)\) equal \(a\), but for \(a ≠ b\),
+\(a \ast b = a ≠ b = b \ast a\). Multiplication of \(2 × 2\) matrices is
+another example.}
+\answer{1.10}{}{Yes: the composite of two functions \(ℝ → ℝ\) is a unique function
+\(ℝ → ℝ\). It is associative but not commutative (\(x ↦ x + 1\) and
+\(x ↦ 2x\) composed in the two orders give \(2x + 2\) and \(2x + 1\)).
+The identity is \(\operatorname{id}(x) = x\), and exactly the bijections
+have inverses.}
+\answer{1.11}{}{\(1 \ast 2 = 5\) but \(2 \ast 1 = 4\).
+\((1 \ast 1) \ast 1 = 3 \ast 1 = 5\), but
+\(1 \ast (1 \ast 1) = 1 \ast 3 = 7\). \(a \ast 0 = a\), while
+\(0 \ast a = 2a ≠ a\) for \(a ≠ 0\).}
+\answer{1.12}{The only tools are associativity and \(e\). Start from \(b\), insert
+\(e\) in the one form you know, \(a \ast c\), and regroup.}{\(b = b \ast e = b \ast (a \ast c) = (b \ast a) \ast c = e \ast c = c\).
+∎
+
+If \(b\) and \(c\) are both inverses of \(a\), then \(ba = e\) and
+\(ac = e\), so \(b = c\).}
+\answer{1.13}{}{If \(x\) is the identity, the cells \(x \ast x\), \(x \ast y\),
+\(y \ast x\) are forced \((x, y, y)\) and \(y \ast y\) is free: 2
+operations. The same for \(y\). An operation has at most one identity
+(\xref{ex-II-1.7}{exercise 1.7}), so there is no overlap: 4 operations.}
+\answer{1.14}{}{Commutative and associative (both sides of the associative law equal the
+largest of \(a\), \(b\), \(c\)). On \(ℤ\) there is no identity, since
+\(e\) would have to satisfy \(\operatorname{max}(e, a) = a\), that is
+\(e ≤ a\), for every integer \(a\). On \(ℕ\), 0 is the identity, and
+only 0 has an inverse: \(\operatorname{max}(a, b) = 0\) forces
+\(a = b = 0\).}
+\answer{1.15}{On a finite set, injective implies surjective, and surjectivity is what
+produces solutions of equations such as \(a \ast x = a\). Find an
+element that acts as identity on one element, then spread this to all
+elements with associativity and cancellation.}{Fix \(a ∈ A\). The map \(x ↦ a \ast x\) is injective by left
+cancellation, hence surjective because \(A\) is finite; so
+\(a \ast e = a\) for some \(e\).
+
+For any \(y\): \(a \ast (e \ast y) = (a \ast e) \ast y = a \ast y\), so
+\(e \ast y = y\) by left cancellation. Then
+\((y \ast e) \ast y = y \ast (e \ast y) = y \ast y\), so
+\(y \ast e = y\) by right cancellation. So \(e\) is an identity. ∎
+
+(A similar argument gives inverses: a non-empty finite set with an
+associative operation and both cancellation laws is a group.)}

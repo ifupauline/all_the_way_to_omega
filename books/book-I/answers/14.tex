@@ -1,0 +1,87 @@
+\answerhead{sec-\bookid-14}{14}{Divisors and primes}
+
+\answer{14.1}{}{If \(b = ak\), then \(b^{2} = a(kb)\). The converse is false: 4 divides
+\(36 = 6^{2}\), but 4 does not divide 6.}
+\answer{14.2}{}{\(360 = 2^{3} · 3^{2} · 5\); \(1001 = 7 · 11 · 13\).}
+\answer{14.3}{}{\(100 = 14 · 7 + 2\). \({−}17 = ({−}4) · 5 + 3\): the remainder must be
+non-negative, so \(q = {−}4\), not \({−}3\).}
+\answer{14.4}{}{\(b = ak\) and \(c = al\), so \(bx + cy = a(kx + ly)\). ∎}
+\answer{14.5}{}{Write \(b = ak\) and \(a = bl\) with \(k\), \(l ∈ ℤ\). If \(a = 0\),
+then \(b = ak = 0 = a\). Otherwise \(a = bl = akl\), so \(kl = 1\), and
+\(k = l = 1\) or \(k = l = {−}1\). Hence \(b = a\) or \(b = {−}a\). ∎
+
+For \(a\), \(b ∈ ℕ\) this gives \(a = b\), the antisymmetry used in
+\xref{ex-I-9.9}{exercise 9.9}.}
+\answer{14.6}{}{No: \(221 = 13 × 17\). If \(n = ab\) with \(1 < a ≤ b\), then
+\(a^{2} ≤ ab = n\), so \(a ≤ \sqrt{n}\), and a prime divisor of \(a\) is
+also at most \(\sqrt{n}\). Since \(\sqrt{221} ≈ 14.9\), testing 2, 3, 5,
+7, 11, 13 suffices.}
+\answer{14.7}{}{If \(d \mid n\) and \(d \mid n + 1\), then \(d\) divides their
+difference, 1. So \(d ≤ 1\). ∎}
+\answer{14.8}{}{A divisor has the form \(2^{i}3^{j}5^{k}\) with \(0 ≤ i ≤ 3\),
+\(0 ≤ j ≤ 2\), \(0 ≤ k ≤ 1\), each choice giving a different divisor by
+uniqueness: \(4 × 3 × 2 = 24\).}
+\answer{14.9}{}{Write \(p = 6k + r\) with \(0 ≤ r ≤ 5\). If \(r = 0\), 2 or 4, \(p\) is
+even; if \(r = 3\), \(p\) is divisible by 3. A prime above 3 is neither,
+so \(r = 1\) or 5. ∎}
+\answer{14.10}{You need numbers with a known small divisor. The factorial \((n + 1)!\)
+is divisible by every \(j\) from 2 to \(n + 1\), and adding \(j\) keeps
+\(j\) as a divisor.}{For \(n = 0\) there is nothing to prove. For \(n ≥ 1\), take
+\((n + 1)! + j\) for \(j = 2\), \(\ldots\), \(n + 1\). Each such \(j\)
+divides both \((n + 1)!\) and \(j\), so it divides their sum, which is
+larger than \(j\). So each of these \(n\) consecutive numbers has a
+divisor strictly between 1 and itself, and is composite. ∎}
+\answer{14.11}{}{If \(b > 0\), this is \xref{it-I-14.3}{Theorem 14.3}. If \(b < 0\), then
+\({−}b ≥ 1\), so \(a = q^{\prime}({−}b) + r\) with
+\(0 ≤ r < {−}b = | b|\); put \(q = {−}q^{\prime}\) to get
+\(a = qb + r\). Uniqueness: if \(a = qb + r = q^{\prime}b + r^{\prime}\)
+with \(0 ≤ r\), \(r^{\prime} < | b|\), then
+\((q − q^{\prime})b = r^{\prime} − r\) and \(| r^{\prime} − r| < | b|\).
+A multiple of \(b\) of absolute value less than \(| b|\) is 0, so
+\(r = r^{\prime}\), and since \(b ≠ 0\), \(q = q^{\prime}\). ∎}
+\answer{14.12}{Test \(n = 6\), 8, 9. For \(9 = 3 · 3\) the factor 3 occurs only once in
+the list 1, \(\ldots\), 8, but \(6 = 2 · 3\) supplies a second 3.}{Write \(n = ab\) with \(1 < a ≤ b < n\). If \(a < b\), then \(a\) and
+\(b\) are two different factors of \((n − 1)! = 1 · 2\cdots(n − 1)\), so
+\(ab = n\) divides it. If \(a = b\), then \(n = a^{2}\), and \(a ≥ 3\)
+because \(n ≠ 4\). Then \(a\) and \(2a\) are different numbers, and
+\(2a ≤ a^{2} − 1 = n − 1\) because
+\(a^{2} − 2a − 1 = (a − 1)^{2} − 2 > 0\). So \(a · 2a = 2n\) divides
+\((n − 1)!\), and so does \(n\). ∎
+
+For \(n = 4\) it fails: \(4 ∤ 3! = 6\).}
+\answer{14.13}{}{\(x^{3} − x = (x − 1)x(x + 1)\). Write \(x = 3k + r\) with
+\(r ∈ \{0, 1, 2\}\). If \(r = 0\), then \(3 \mid x\); if \(r = 1\), then
+\(3 \mid x − 1\); if \(r = 2\), then \(3 \mid x + 1 = 3(k + 1)\). In
+each case 3 divides one factor, hence the product
+(\xref{it-I-14.2}{Proposition 14.2}). ∎}
+\answer{14.14}{Small cases. \(2^{4} − 1 = 15\) is divisible by \(2^{2} − 1 = 3\), and
+\(2^{6} − 1 = 63\) by \(2^{2} − 1 = 3\) and \(2^{3} − 1 = 7\). This
+suggests that \(2^{a} − 1\) divides \(2^{ab} − 1\).}{No for the converse. We prove the statement by contrapositive. Suppose
+\(n ≥ 2\) is composite, \(n = ab\) with \(1 < a\), \(b < n\). Put
+\(x = 2^{a}\). Then \(x^{b} − 1 = (x − 1)(x^{b-1} + \cdots + x + 1)\);
+expanding the right side, all terms cancel except \(x^{b}\) and
+\({−}1\). So \(2^{a} − 1\) divides \(2^{ab} − 1 = 2^{n} − 1\). Since
+\(1 < a < n\), we have \(1 < 2^{a} − 1 < 2^{n} − 1\), so \(2^{n} − 1\)
+is composite. ∎
+
+The converse fails: 11 is prime, but \(2^{11} − 1 = 2047 = 23 · 89\).}
+\answer{14.15}{Euclid's number \(p_{1}\cdots p_{k} + 1\) does not work: it is even, and
+it need not have a prime factor of the form \(4m + 3\), for example
+\(3 + 1 = 2 · 2\). Choose \(N\) so that it has remainder 3 itself; then
+a factor with remainder 3 is forced.}{First, \((4a + 1)(4b + 1) = 4(4ab + a + b) + 1\), so by induction on the
+number of factors, every product of numbers of the form \(4m + 1\) has
+that form.
+
+Now suppose \(p_{1}\), \(\ldots\), \(p_{k}\) are all the primes of the
+form \(4m + 3\); the list is not empty, since it contains 3. Let
+\(N = 4p_{1}\cdots p_{k} − 1 = 4(p_{1}\cdots p_{k} − 1) + 3\). Then
+\(N ≥ 11\) and \(N\) is odd, so every prime factor of \(N\) is odd and
+leaves remainder 1 or 3 on division by 4.
+
+If all of them left remainder 1, then \(N\), their product
+(\xref{it-I-14.6}{Theorem 14.6}), would have the form \(4m + 1\). But
+\(N\) leaves remainder 3, and remainders are unique
+(\xref{it-I-14.3}{Theorem 14.3}). So some prime factor \(p\) of \(N\)
+has the form \(4m + 3\), and \(p\) is one of the \(p_{i}\). Then \(p\)
+divides \(4p_{1}\cdots p_{k}\) and \(N\), so it divides their
+difference, 1. Contradiction. ∎}

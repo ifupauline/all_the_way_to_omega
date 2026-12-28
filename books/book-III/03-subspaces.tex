@@ -1,0 +1,228 @@
+\gdef\seclabel{When needed}\sectionpage{3}{Subspaces}{after Axler, section 1C\par\lab{You need} \xref{sec-III-2}{Section 2} (vector spaces,
+\xref{it-III-2.5}{Theorem 2.5}) and \xref{sec-II-4}{Book II, section 4}
+(subgroups)\par\lab{When needed:} for subspaces and direct sums.}
+
+\head{The question}
+
+Which subsets of a vector space are vector spaces themselves, and how
+can small ones be put together into a larger one?
+
+\head{The idea}
+
+Subspaces are the vector-space analogue of subgroups
+(\xref{sec-II-4}{Book II, section 4}): three closure conditions, and the
+axioms come for free. A subspace must contain 0, so a line not through
+the origin is not one.
+
+\figIIIthreeTests
+
+Geometrically, the subspaces of \(ℝ^{3}\) are \(\{0\}\), the lines and
+planes through the origin, and \(ℝ^{3}\) itself (that there are no
+others follows from dimension, \xref{sec-III-6}{section 6}).
+
+\head{Subspaces}
+
+\nexttarget{it-\bookid-3.1}\statement{Definition 3.1}{Subspace}{Axler 1.33}{A subset \(U\) of \(V\) is a \emph{subspace} of \(V\) if \(U\) is itself
+a vector space with the same additive identity, addition and scalar
+multiplication as \(V\).}
+
+\nexttarget{it-\bookid-3.2}\statement{Theorem 3.2}{Conditions for a subspace}{Axler 1.34}{A subset \(U\) of \(V\) is a subspace if and only if
+
+\display{0 \in U \qquad u, w \in U \Rightarrow u + w \in U \qquad a \in \mathbf{F},\ u \in U \Rightarrow au \in U}}
+
+\emph{Proof.} If \(U\) is a subspace, it contains the additive identity
+of \(V\), and the sum and scalar multiples of its elements lie in \(U\),
+because the operations of the vector space \(U\) are those of \(V\).
+
+Conversely, suppose the three conditions hold. The second and third say
+that addition and scalar multiplication of \(V\) give operations on
+\(U\), and the first gives \(U\) the additive identity 0. If \(u ∈ U\),
+then \({−}u = ({−}1)u\) (\xref{it-III-2.5}{Theorem 2.5}) lies in \(U\)
+by the third condition, so inverses exist in \(U\).
+
+The remaining axioms (commutativity, associativity, \(1u = u\), the
+distributive laws) are equations that hold for all vectors of \(V\), so
+in particular for those of \(U\). ∎
+
+\head{Sums of subspaces}
+
+\nexttarget{it-\bookid-3.3}\statement{Definition 3.3}{Sum of subspaces}{Axler 1.36}{The \emph{sum} of subspaces \(U_{1}\), \(\ldots\), \(U_{m}\) of \(V\) is
+the set of all sums of one element from each:
+
+\nopagebreak
+
+\display{U_1 + \cdots + U_m = \{u_1 + \cdots + u_m : u_1 \in U_1, \ldots, u_m \in U_m\}}}
+
+\nexttarget{it-\bookid-3.4}\statement{Proposition 3.4}{}{Axler 1.40}{\(U_{1} + \cdots + U_{m}\) is the smallest subspace of \(V\) containing
+\(U_{1}\), \(\ldots\), \(U_{m}\): it is a subspace, it contains each
+\(U_{k}\), and every subspace containing all the \(U_{k}\) contains it.
+The proof is \xref{ex-III-3.14}{exercise 3.14}.}
+
+\head{Direct sums}
+
+A direct sum is a sum without redundancy.
+
+\nexttarget{it-\bookid-3.5}\statement{Definition 3.5}{Direct sum}{Axler 1.41}{The sum \(U_{1} + \cdots + U_{m}\) is a \emph{direct sum} if every
+element of it can be written in \emph{only one way} as
+\(u_{1} + \cdots + u_{m}\) with each \(u_{k} ∈ U_{k}\). We then write it
+\(U_{1} ⊕ \cdots ⊕ U_{m}\).}
+
+\figIIIthreeSum
+
+To check that a sum is direct, it is enough to look at the vector 0: if
+0 can only be written as \(0 + \cdots + 0\), then every vector has only
+one decomposition, because two decompositions of \(v\) subtract to a
+decomposition of 0.
+
+\nexttarget{it-\bookid-3.6}\statement{Theorem 3.6}{Condition for a direct sum}{Axler 1.45}{\(U_{1} + \cdots + U_{m}\) is a direct sum if and only if the only way
+to write 0 as \(u_{1} + \cdots + u_{m}\) with each \(u_{k} ∈ U_{k}\) is
+to take every \(u_{k} = 0\).}
+
+For \emph{two} subspaces this reduces to \(U ∩ W = \{0\}\); for three or
+more it does not (see the example).
+
+\nexttarget{it-\bookid-3.7}\statement{Theorem 3.7}{Direct sum of two subspaces}{Axler 1.46}{For subspaces \(U\) and \(W\) of \(V\):
+
+\nopagebreak
+
+\display{U + W \text{ is a direct sum} \iff U \cap W = \{0\}}}
+
+\head{Proof, step by step: the direct sum test (Theorems 3.6 and 3.7)}
+
+\begin{steps}
+\step{Direct implies that 0 has one decomposition.}{This is the definition applied to the vector 0.}{If the sum is direct, then \(0 = 0 + \cdots + 0\) is the only
+decomposition of 0.}
+\step{One decomposition of 0 is enough.}{Each \(U_{k}\) is a subspace, so it is closed under subtraction; this
+proves \xref{it-III-3.6}{Theorem 3.6}.}{Conversely, suppose 0 has only the trivial decomposition, and
+\(v = u_{1} + \cdots + u_{m} = w_{1} + \cdots + w_{m}\) with \(u_{k}\),
+\(w_{k} ∈ U_{k}\). Subtracting,
+\(0 = (u_{1} − w_{1}) + \cdots + (u_{m} − w_{m})\) with
+\(u_{k} − w_{k} ∈ U_{k}\), so every \(u_{k} − w_{k} = 0\), that is,
+\(u_{k} = w_{k}\).}
+\step{Two subspaces: direct implies \(U ∩ W = \{0\}\).}{\(v\) lies in both, so it can be used on either side of the sum.}{For two subspaces, suppose \(U + W\) is direct and \(v ∈ U ∩ W\). Then
+\(0 = v + ({−}v)\) with \(v ∈ U\) and \({−}v ∈ W\), so \(v = 0\) by step
+1.}
+\step{Two subspaces: \(U ∩ W = \{0\}\) implies direct.}{The equation \(0 = u + w\) moves \(u\) into \(W\); the intersection
+condition does the rest.}{Conversely, suppose \(U ∩ W = \{0\}\) and \(0 = u + w\) with \(u ∈ U\),
+\(w ∈ W\). Then \(u = {−}w ∈ W\), so \(u ∈ U ∩ W\) and \(u = 0\), hence
+\(w = 0\). By \xref{it-III-3.6}{Theorem 3.6} the sum is direct. ∎}
+\end{steps}
+
+\head{Example: three subspaces that meet only in 0}
+
+In \(𝐅^{3}\) take \(U_{1} = \{(x, y, 0)\}\), \(U_{2} = \{(0, 0, z)\}\)
+and \(U_{3} = \{(0, y, y)\}\). Their sum is \(𝐅^{3}\), since
+\((x, y, z) = (x, y, 0) + (0, 0, z) + (0, 0, 0)\), and any two of them
+meet only in \(\{0\}\). Yet the sum is not direct:
+\((0, 1, 0) + (0, 0, 1) + (0, {−}1, {−}1) = 0\) is a non-trivial
+decomposition of 0. Pairwise intersections are not enough for three
+subspaces. (This is Axler 1.44.)
+
+\figIIIthreeTriangle
+
+\begin{mistakes}
+\mistake{Checking closure under addition and scalars but forgetting that \(U\)
+must contain 0.}{Check \(0 ∈ U\) first; the empty set is closed under everything but is
+not a subspace.}
+\mistake{Taking a union instead of a sum.}{\(U ∪ W\) is a subspace only when one contains the other
+(\xref{ex-III-3.15}{exercise 3.15}); \(U + W\) is always a subspace.}
+\mistake{Concluding that a sum of three subspaces is direct because the pairwise
+intersections are \(\{0\}\).}{Use \xref{it-III-3.6}{Theorem 3.6}, as in the example.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+The subspaces of \(V\), ordered by inclusion, form a \emph{lattice}:
+\(U ∩ W\) is the largest subspace inside both, and \(U + W\) the
+smallest containing both. A poset is a category
+(\xref{sec-V-1}{Book V, section 1}), and in it \(∩\) is the product and
+\(+\) the coproduct (\xref{sec-V-12}{Book V, sections 12} and
+\xref{sec-V-13}{13}), just as gcd and lcm are for the divisibility order
+on the positive integers.
+
+The test of \xref{it-III-3.6}{Theorem 3.6}, ``0 can only be written
+trivially'', returns in \xref{sec-III-4}{section 4} as the definition of
+linear independence.
+
+And a subspace is a \emph{subobject}: what matters is the injective
+linear map \(U → V\) (linear maps arrive in \xref{sec-III-7}{section 7};
+subobjects are central in Book VII).
+
+\takeaway{A subspace contains 0 and is closed under addition and scalars; a sum is
+direct when 0 has only the trivial decomposition, which for two
+subspaces means \(U ∩ W = \{0\}\).}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-3.1}{3.1},
+\xref{ex-\bookid-3.6}{3.6}, \xref{ex-\bookid-3.7}{3.7},
+\xref{ex-\bookid-3.8}{3.8}, \xref{ex-\bookid-3.11}{3.11}.
+
+\exercise{3.1}{}{cf. Axler, 1C}{Which are subspaces of \(𝐅^{3}\)?
+
+(a) \(x_{1} + 2x_{2} + 3x_{3} = 0\).
+
+(b) \(x_{1} + 2x_{2} + 3x_{3} = 4\).
+
+(c) \(x_{1}x_{2}x_{3} = 0\).
+
+(d) \(x_{1} = 5x_{3}\).}
+\exercise{3.2}{}{}{Is \(\{(x, y) ∈ ℝ^{2}\;{:}\;y = x^{2}\}\) a subspace of \(ℝ^{2}\)?}
+\exercise{3.3}{}{cf. Axler, 1C}{For which \(b ∈ ℝ\) is \{\(f ∈ ℝ^{ℝ}\;{:}\;f\) differentiable and
+\(f^{\prime}(2) = b\)\} a subspace of \(ℝ^{ℝ}\)?}
+\exercise{3.4}{}{cf. Axler, 1C}{Is \(ℝ^{2}\) a subspace of the complex vector space \(ℂ^{2}\)?}
+\exercise{3.5}{}{cf. Axler, 1C}{Prove that the intersection of any non-empty collection of subspaces of
+\(V\) is a subspace.}
+\exercise{3.6}{}{cf. Axler, 1C}{Find a subspace \(W\) of \(𝐅^{4}\) with \(𝐅^{4} = U ⊕ W\), where
+\(U = \{(x, x, y, y)\;{:}\;x, y ∈ 𝐅\}\).}
+\exercise{3.7}{◆}{cf. Axler, 1C}{Prove that \(U + U = U\) for every subspace \(U\). Is it true that
+\(U + W_{1} = U + W_{2}\) implies \(W_{1} = W_{2}\)?}
+\exercise{3.8}{◆}{cf. Axler, 1C}{Let \(U_{e}\) and \(U_{o}\) be the even and the odd functions in
+\(ℝ^{ℝ}\) (\(f({−}x) = f(x)\), respectively \(f({−}x) = {−}f(x)\), for
+all \(x\)). Prove that \(ℝ^{ℝ} = U_{e} ⊕ U_{o}\).}
+\exercise{3.9}{}{}{Show that \(U = \{f ∈ ℝ^{ℝ}\;{:}\;f(3) = 0\}\) is a subspace, and find a
+subspace \(W\) with \(ℝ^{ℝ} = U ⊕ W\).}
+\exercise{3.10}{}{}{Show that the sequences in \(𝐅^{∞}\) with only finitely many non-zero
+terms form a subspace.}
+\exercise{3.11}{◆}{cf. Axler, 1C}{Give a non-empty subset of \(ℝ^{2}\) closed under addition and under
+taking additive inverses, but not a subspace.}
+\exercise{3.12}{◆}{cf. Axler, 1C}{Give a non-empty subset of \(ℝ^{2}\) closed under scalar multiplication,
+but not a subspace.}
+\exercise{3.13}{}{}{Show that the sum of \(U_{1} = \{(x, 0, 0)\}\) and
+\(U_{2} = \{(0, y, y)\}\) in \(𝐅^{3}\) is direct, and describe
+\(U_{1} ⊕ U_{2}\).}
+\exercise{3.14}{◆}{}{Prove \xref{it-III-3.4}{Proposition 3.4}: \(U_{1} + \cdots + U_{m}\) is
+the smallest subspace containing \(U_{1}\), \(\ldots\), \(U_{m}\).}
+\exercise{3.15}{★}{cf. Axler, 1C}{Prove that, for subspaces \(U\) and \(W\) of \(V\), \(U ∪ W\) is a
+subspace if and only if \(U ⊆ W\) or \(W ⊆ U\).}
+
+\hinthead
+
+\hint{3.7}{For the second question, try \(V = U = 𝐅^{2}\).}
+\hint{3.8}{\(f(x) = (f(x) + f({−}x))/2 + (f(x) − f({−}x))/2\).}
+\hint{3.11}{Think of points with integer coordinates.}
+\hint{3.12}{Think of two lines.}
+\hint{3.14}{Show it is a subspace containing every \(U_{k}\), then that any such
+subspace contains all the sums.}
+\hint{3.15}{If neither contains the other, take \(u ∈ U ∖ W\) and \(w ∈ W ∖ U\), and
+ask where \(u + w\) lies.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  Every non-zero complex number has exactly one multiplicative inverse
+  (\xref{it-III-1.2}{Theorem 1.2}).
+\item
+  In a vector space, the additive identity and additive inverses are
+  unique (\xref{it-III-2.4}{Proposition 2.4}).
+\item
+  In a vector space, \(0v = 0\), $a0 = 0$ and \(({−}1)v = {−}v\)
+  (\xref{it-III-2.5}{Theorem 2.5}).
+\item
+  The conditions for a subspace (\xref{it-III-3.2}{Theorem 3.2}).
+\item
+  The direct sum tests (\xref{it-III-3.6}{Theorems 3.6} and
+  \xref{it-III-3.7}{3.7}).
+\end{enumerate}}

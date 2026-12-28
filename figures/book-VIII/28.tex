@@ -1,0 +1,59 @@
+% Section VIII.28
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIItwentyeightTriple}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}\clip (0,0) circle (1.55); \clip (1.9,0) circle (1.55); \fill[ac!22] (.95,1.65) circle (1.55);\end{scope}
+\draw[gr!80,line width=.6pt] (0,0) circle (1.55) (1.9,0) circle (1.55) (.95,1.65) circle (1.55);
+\node at (-1.75,-.6) {$U_i$}; \node at (3.7,-.6) {$U_k$}; \node at (2.75,2.6) {$U_j$};
+\node (i) at (-.75,-.35) {$A_i$}; \node (k) at (2.65,-.35) {$A_k$}; \node (j) at (.95,2.45) {$A_j$};
+\draw[go] (i) -- node[left,text=black,pos=.55] {$\theta_{ij}$} (j); \draw[go] (j) -- node[right,text=black,pos=.45] {$\theta_{jk}$} (k); \draw[act] (i) -- node[below,text=black] {$\theta_{ik}$} (k);
+\end{tikzpicture}}{\lab{Three pieces and three choices.} On each overlap of two pieces an isomorphism is chosen. On the overlap of all three (shaded) there are two ways from $A_i$ to $A_k$, and they have to agree.}}
+
+\newcommand{\figVIIItwentyeightMoebius}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s in {0,6.4} {\begin{scope}[shift={(\s,0)}] \fill[ac!14] (0,0) rectangle (2.1,1); \fill[bl!12] (2.7,0) rectangle (4.8,1); \draw[gr,line width=.5pt] (0,0) -- (2.1,0) (0,1) -- (2.1,1) (2.7,0) -- (4.8,0) (2.7,1) -- (4.8,1);
+\node at (1.05,.5) {$A_1$}; \node at (3.75,.5) {$A_2$}; \draw[->,line width=1pt] (2.1,0) -- (2.1,1); \draw[->,line width=1pt] (2.7,0) -- (2.7,1); \draw[->,line width=1pt] (0,0) -- (0,1); \draw[thinline,<->] (2.17,.5) -- (2.63,.5); \draw[thinline,<->] (4.8,-.12) to[out=-155,in=-25] (0,-.12); \end{scope}}
+\draw[->,line width=1pt] (4.8,0) -- (4.8,1); \draw[->,ac,line width=1.3pt] (11.2,1) -- (11.2,0);
+\node at (2.4,-1.15) {cylinder}; \node at (8.8,-1.15) {M\"obius band};
+\end{tikzpicture}}{\lab{The same pieces, two results.} Ends that are joined by a thin arrow are glued so that the thick arrows match. The only difference is the last end on the right: there the gluing turns the strip over.}}
+
+\newcommand{\figVIIItwentyeightGroupoids}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,1.7,3.4} \draw[blob] (\x,1.7) ellipse (.62 and 1.15);
+\node[pt] (a1) at (0,2.4) {}; \node[pt] (a2) at (0,1.7) {}; \node[pt] (a3) at (0,1) {}; \node[pt] (b1) at (1.7,2.1) {}; \node[pt] (b2) at (1.7,1.3) {}; \node[pt] (c1) at (3.4,1.7) {};
+\draw[thinline,<->] (a1) -- (a2); \draw[thinline,<->] (a2) -- (a3); \draw[thinline,<->] (a1) to[bend left=45] (a3); \draw[thinline,<->] (b1) -- (b2);
+\foreach \x in {0,1.7,3.4} {\node[hot] at (\x,-.3) {}; \draw[act] (\x,.45) -- (\x,-.1);} \node[left] at (-.8,1.7) {$V$}; \node[left] at (-.8,-.3) {$U$}; \node[right] at (3.45,.2) {$e$};
+\node[pt] (p) at (7.2,2.2) {}; \node[pt] (q) at (8.6,2.2) {}; \draw[thinline,<->] (p) -- node[above] {$g$} (q); \node[hot,label=left:$x$] (z) at (7.9,.8) {}; \draw[go] (z) to[out=-40,in=40,looseness=18] node[right,text=black] {$g$} (z); \draw[gr!60,line width=.6pt] (7.95,1.35) ellipse (1.75 and 1.6); \node[right] at (9.6,2.3) {$X$};
+\end{tikzpicture}}{\lab{Two groupoids.} Left, the kernel groupoid of $e$: exactly one arrow between any two points over the same point of $U$. Right, the action groupoid for a group $\{1,g\}$: $g$ exchanges two points and fixes $x$. So $x$ has a symmetry, an arrow $g:x\to x$ that is not the identity. Identities are not drawn.}}
+
+\newcommand{\figVIIItwentyeightTower}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.6em]
+\mathbb{A}(U) \arrow[r] \& \prod_i \mathbb{A}(U_i) \arrow[r, shift left=.6ex] \arrow[r, shift right=.6ex] \& \prod_{i,j} \mathbb{A}(U_{ij}) \arrow[r, shift left=1.2ex] \arrow[r] \arrow[r, shift right=1.2ex] \& \prod_{i,j,k} \mathbb{A}(U_{ijk})
+\end{tikzcd}\par\vspace{2pt}{\small\begin{tabular}{@{}c@{\hspace{2.6em}}c@{\hspace{2.6em}}c@{\hspace{2.6em}}c@{}} the object $A$ & the pieces $A_i$ & the gluing $\theta_{ij}$ & the cocycle condition\end{tabular}}}{\lab{Where each part of the data lives.} The arrows restrict to smaller pieces. For sets the first two steps are enough: this is the equaliser of the sheaf condition. For categories one more step is needed.}}
+
+\newcommand{\figVIIItwentyeightEquivariant}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,2) ellipse (.55 and 1); \draw[blob] (4.4,2) ellipse (.55 and 1);
+\foreach \y/\i in {2.6/1,2/2,1.4/3} {\node[pt] (a\i) at (0,\y) {}; \node[pt] (b\i) at (4.4,\y) {};} \draw[act] (a1) -- (b2); \draw[act] (a2) -- (b1); \draw[act] (a3) -- (b3); \node[above] at (2.2,2.65) {$\theta_g$};
+\node[above] at (0,3) {$E_x$}; \node[above] at (4.4,3) {$E_y$}; \node[hot,label=below:$x$] (x) at (0,.2) {}; \node[hot,label=below:$y$] (y) at (4.4,.2) {}; \draw[go] (x) -- node[below,text=black] {$g$} (y);
+\draw[gr!80,line width=.8pt] (-1.3,.2) -- (-.15,.2) (4.55,.2) -- (6,.2); \node[right] at (6.05,.2) {$G_0$}; \node[right] at (6.05,2) {$E$};
+\end{tikzpicture}}{\lab{A sheaf that respects identifications.} An arrow $g:x\to y$ of the groupoid identifies the points $x$ and $y$. Then $E$ has to say how the stalks over them are identified. For a loop $g:x\to x$ this is a permutation of the stalk $E_x$.}}
+
+\newcommand{\figVIIItwentyeightPresentation}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.6em]
+V\times_U V \arrow[r, shift left=.6ex] \arrow[r, shift right=.6ex] \& V \arrow[r, two heads, "e"] \& U
+\end{tikzcd}\hspace{3.6em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.6em]
+\mathrm{Sh}(G_1) \arrow[r, shift left=.6ex, "d_0"] \arrow[r, shift right=.6ex, "d_1"'] \& \mathrm{Sh}(G_0) \arrow[r, two heads, "s"] \& \mathcal{E}
+\end{tikzcd}}{\lab{The same pattern twice.} On the left inside a topos, on the right one level higher, with toposes instead of objects. The middle object covers the right one, and the left object says which points of the cover are identified, and how.}}
+
+\newcommand{\figVIIItwentyeightSections}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[bl,line width=1.2pt] (0,1.7) .. controls (1.5,2) and (3.4,1.6) .. (4.6,1.8); \draw[ac,line width=1.2pt] (2.7,.9) .. controls (4,.6) and (5.8,1.1) .. (7.3,.9);
+\node[left] at (0,1.7) {$s_i$}; \node[right] at (7.3,.9) {$s_j$}; \fill[ac!12] (2.7,-.12) rectangle (4.6,.12);
+\draw[bl,line width=.9pt] (0,.07) -- (4.6,.07); \draw[ac,line width=.9pt] (2.7,-.07) -- (7.3,-.07); \node[below] at (1.2,-.05) {$U_i$}; \node[below] at (6.2,-.1) {$U_j$}; \node[below] at (3.65,-.1) {$U_{ij}$};
+\foreach \x/\a/\b in {3.05/.83/1.74,3.65/.8/1.73,4.25/.8/1.75} \draw[->,line width=.7pt] (\x,\a+.05) -- (\x,\b-.05); \node[right] at (4.75,1.32) {multiply by $g_{ij}$};
+\draw[gr!60,densely dashed,line width=.5pt] (2.7,.1) -- (2.7,2.1) (4.6,.1) -- (4.6,2.1);
+\end{tikzpicture}}{\lab{How a cocycle arises.} Over $U_i$ and $U_j$ the torsor has sections $s_i$ and $s_j$. On the overlap they differ by exactly one element of $G(U_{ij})$: $s_i=g_{ij}\cdot s_j$.}}
+
+\newcommand{\figVIIItwentyeightCircle}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \s/\n in {0/{cocycle $(1,1)$},5.6/{cocycle $(1,-1)$}} {\begin{scope}[shift={(\s,0)}] \draw[gr,line width=.8pt] (0,0) circle (.95); \node[pt] at (.95,0) {}; \node[pt] at (-.95,0) {}; \node[font=\small] at (.68,0) {$1$}; \node[font=\small] at (-.6,0) {$-1$}; \node[font=\small] at (0,.62) {$a=1$}; \node at (0,-2.55) {\n}; \end{scope}}
+\node[font=\small] at (0,-.62) {$b=1$}; \node[font=\small] at (5.6,-.62) {$b=-1$};
+\draw[ac,line width=1.2pt] (0,0) circle (1.45); \draw[bl,line width=1.2pt] (0,0) circle (1.95);
+\begin{scope}[shift={(5.6,0)}]
+\draw[bl,line width=1.2pt] plot[domain=-90:270,samples=121,variable=\t] ({(1.7+.25*sin(90*max(-1,min(1,2.6*cos((\t-90)/2)))))*cos(\t)},{(1.7+.25*sin(90*max(-1,min(1,2.6*cos((\t-90)/2)))))*sin(\t)});
+\draw[ac,line width=1.2pt] plot[domain=270:630,samples=121,variable=\t] ({(1.7+.25*sin(90*max(-1,min(1,2.6*cos((\t-90)/2)))))*cos(\t)},{(1.7+.25*sin(90*max(-1,min(1,2.6*cos((\t-90)/2)))))*sin(\t)});
+\end{scope}
+\end{tikzpicture}}{\lab{The two torsors.} The inner circle is $S^1$. Over it, at each point, lie two points of the torsor. On the left they form two separate circles. On the right the two sheets change places at the bottom: after one turn one arrives at the other point, so there is only one closed curve.}}

@@ -1,0 +1,254 @@
+\gdef\seclabel{Optional}\sectionpage{7}{Permutations of a finite set}{after Pinter, chapter 8\par\lab{You need} \xref{sec-II-6}{Section 6} (\(S_{n}\) and cycle notation)\par\lab{What you miss:} cycles, and even and odd permutations.}
+
+\head{The question}
+
+A permutation can look like a mess. Can we take it apart into simple
+pieces, and read off its properties from the pieces?
+
+\head{The idea}
+
+Cycles are the atoms of permutations: follow 1 until you come back, then
+start again from the first unused number (see the Example). Disjoint
+cycles commute, because they move different points.
+
+\figIIsevenCycles
+
+Transpositions, which only swap two points, are even simpler, but
+factorisations into transpositions are not unique: $(1\;2\;3\;4\;5)$ can
+be written with 4 transpositions or, adding $(1\;2)(1\;2)$, with 6. What
+\emph{is} unique is parity.
+
+\head{Cycles}
+
+Throughout, permutations are elements of \(S_{n}\).
+
+\nexttarget{it-\bookid-7.1}\statement{Definition 7.1}{Cycle; transposition}{}{Let \(a_{1}\), \(\ldots\), \(a_{k}\) be distinct elements of
+\(\{1, \ldots, n\}\), with \(k ≥ 2\). The \emph{cycle}
+$(a_{1}\;a_{2}\;\ldots\;a_{k})$ is the permutation that sends
+\(a_{1} ↦ a_{2} ↦ \cdots ↦ a_{k} ↦ a_{1}\) and fixes every other point.
+\(k\) is its \emph{length}, and a cycle of length 2 is a
+\emph{transposition}. Cycles are \emph{disjoint} if no point appears in
+both.}
+
+\nexttarget{it-\bookid-7.2}\statement{Theorem 7.2}{Disjoint cycles}{Pinter, ch. 8, Theorem 1}{Every permutation other than the identity \(ε\) is a cycle or a product
+of disjoint cycles. Disjoint cycles commute, and the factorisation is
+unique up to the order of the factors.
+
+\display{\text{every permutation is a product of disjoint cycles, unique up to order}}}
+
+Uniqueness holds because, in any such factorisation, the cycle that
+moves an element \(x\) must be $(x\;π(x)\;π^{2}(x)\;\ldots)$: the cycles
+are determined by \(π\) itself.
+
+\head{Example: taking a permutation apart}
+
+Take \(f\;{:}\;1 ↦ 3\), \(2 ↦ 4\), \(3 ↦ 5\), \(4 ↦ 2\), \(5 ↦ 1\),
+\(6 ↦ 6\).
+
+\begin{itemize}
+\tightlist
+\item
+  Following 1: \(1 → 3 → 5 → 1\) gives the cycle $(1\;3\;5)$.
+\item
+  The first unused number is 2: \(2 → 4 → 2\) gives $(2\;4)$.
+\item
+  And 6 is fixed.
+\end{itemize}
+
+So \(f =\) $(1\;3\;5)(2\;4)$. Its order is
+\(\operatorname{lcm}(3, 2) = 6\) (\xref{it-II-7.7}{Proposition 7.7}
+below). Parity: $(1\;3\;5)$ \(=\) $(1\;5)(1\;3)$ is even and $(2\;4)$ is
+odd, so \(f\) is odd (see the next definitions).
+
+\head{Transpositions and parity}
+
+\nexttarget{it-\bookid-7.3}\statement{Proposition 7.3}{Cycles into transpositions}{}{For a cycle of length \(k\),
+
+\display{(a_1\; a_2\; \ldots\; a_k) = (a_1\; a_k)(a_1\; a_{k-1}) \cdots (a_1\; a_2)}}
+
+Hence every permutation in \(S_{n}\) \((n ≥ 2)\) is a product of
+transpositions; the identity is $(1\;2)(1\;2)$.
+
+\nexttarget{it-\bookid-7.4}\statement{Definition 7.4}{Even and odd}{}{A permutation is \emph{even} if it is a product of an even number of
+transpositions, and \emph{odd} if it is a product of an odd number of
+transpositions.}
+
+\nexttarget{it-\bookid-7.5}\statement{Theorem 7.5}{Parity}{Pinter, ch. 8, Theorem 3}{No permutation is both even and odd.}
+
+This little invariant underlies the sign in the formula for a
+determinant.
+
+Pinter proves Theorem 7.5 by first showing that the identity is only
+ever a product of an even number of transpositions (Pinter, ch. 8,
+Theorem 2); the walkthrough below uses a different argument.
+
+\head{Proof, step by step: parity is well defined (Theorem 7.5)}
+
+\begin{steps}
+\step{Count the cycles.}{We need a number that can be read off \(π\) alone, without any
+factorisation.}{For \(π ∈ S_{n}\), let \(c(π)\) be the number of cycles of \(π\),
+\emph{counting fixed points as cycles of length 1}. So \(c(ε) = n\).}
+\step{Key lemma: multiplying by a transposition changes \(c\) by exactly 1.}{Check the identity by following each point; the other cycles are
+untouched.}{If \(a\) and \(b\) lie in the same cycle of \(π\), the cycle splits:
+$(a\;b)(a\;x_{1}\;\cdots\;x_{k}\;b\;y_{1}\;\cdots\;y_{l})$ \(=\)
+$(a\;x_{1}\;\cdots\;x_{k})(b\;y_{1}\;\cdots\;y_{l})$, so \(c\) goes up
+by 1. If they lie in different cycles, the same identity read backwards
+merges them, and \(c\) goes down by 1.
+
+\figIIsevenSplit}
+\step{Build \(π\) one transposition at a time.}{Adding or subtracting 1 always changes the parity of a number.}{If \(π = t_{1}t_{2}\cdots t_{m}\) with transpositions \(t_{i}\), build
+\(π\) from \(ε\) by multiplying on the left by \(t_{m}\), then
+\(t_{m−1}\), and so on. Each step changes \(c\) by \(± 1\), so
+\(c(π) ≡ n − m\) (mod 2).}
+\step{The parity of \(m\) is forced.}{Two factorisations of lengths \(m\) and \(m^{\prime}\) give
+\(m ≡ m^{\prime}\) (mod 2).}{Hence \(m ≡ n − c(π)\) (mod 2). The right side depends only on \(π\), so
+every factorisation of \(π\) has the same parity. ∎}
+\end{steps}
+
+A useful by-product: \(π\) is even exactly when \(n − c(π)\) is even.
+
+\head{The alternating group}
+
+\nexttarget{it-\bookid-7.6}\statement{Proposition 7.6}{Alternating group}{}{The product of two even or of two odd permutations is even; the product
+of an even and an odd permutation is odd. For \(n ≥ 2\), the even
+permutations form a subgroup \(A_{n}\) of \(S_{n}\), the
+\emph{alternating group}, with \(n!/2\) elements.}
+
+\emph{Proof.} Joining two factorisations into transpositions adds their
+lengths. \(A_{n}\) is a subgroup by \xref{ex-II-7.8}{exercise 7.8}.
+
+The map \(π ↦\) $(1\;2)π$ sends even permutations to odd ones and odd to
+even, and it is its own inverse. So it is a bijection between the even
+and the odd permutations, and each set has \(n!/2\) elements. ∎
+
+\head{The order of a permutation}
+
+\nexttarget{it-\bookid-7.7}\statement{Proposition 7.7}{Order of a permutation}{}{The \emph{order} of \(π\) is the least \(t ≥ 1\) with \(π^{t} = ε\)
+(\xref{sec-II-9}{section 9} studies orders in every group). A cycle of
+length \(k\) has order \(k\), and a product of disjoint cycles has order
+equal to the least common multiple of their lengths.}
+
+\emph{Proof.} A \(k\)-cycle moves each of its points one step around a
+circle of \(k\) points, so its \(t\)-th power fixes them all exactly
+when \(k \mid t\).
+
+If \(π = γ_{1}\cdotsγ_{m}\) with disjoint cycles, then
+\(π^{t} = γ_{1}^{t}\cdotsγ_{m}^{t}\), because disjoint cycles commute,
+and the \(γ_{i}^{t}\) move disjoint sets of points. So \(π^{t} = ε\)
+exactly when every \(γ_{i}^{t} = ε\), that is, when every length divides
+\(t\). The least such \(t ≥ 1\) is the lcm of the lengths. ∎
+
+\head{Conjugating a cycle}
+
+The \emph{cycle type} of a permutation is the list of the lengths of its
+disjoint cycles. \emph{Conjugating} a permutation \(π\) by \(σ\) means
+passing from \(π\) to \(σπσ^{-1}\).
+
+\nexttarget{it-\bookid-7.8}\statement{Theorem 7.8}{Conjugating a cycle}{}{For \(σ ∈ S_{n}\), $σ(a_{1}\;a_{2}\;\cdots\;a_{k})σ^{-1}$ \(=\)
+$(σ(a_{1})\;σ(a_{2})\;\cdots\;σ(a_{k}))$. So conjugation keeps the cycle
+type and only renames the points.}
+
+\figIIsevenRename
+
+\emph{Proof.} Apply both sides to \(σ(a_{i})\): the left side gives
+\(σ(a_{i+1})\) (indices modulo \(k\)), as does the right. For a point
+\(σ(x)\) with \(x\) not among the \(a_{i}\), the left side gives
+\(σ(x)\), which the right side also fixes. Every point of
+\(\{1, \ldots, n\}\) is \(σ(a_{i})\) or such a \(σ(x)\), so the two
+sides agree. ∎
+
+For a product of disjoint cycles,
+$\sigma(\gamma_1\cdots\gamma_m)\sigma^{-1} = (\sigma\gamma_1\sigma^{-1})\cdots(\sigma\gamma_m\sigma^{-1})$,
+and the renamed cycles are again disjoint. So conjugate permutations
+have the same cycle type.
+
+\head{In practice: the Rubik's cube}
+
+Look only at where the pieces of a Rubik's cube are, not at how they are
+turned. A quarter turn of one face moves four corner pieces in a 4-cycle
+and four edge pieces in another 4-cycle.
+
+\figIIsevenCube
+
+Each 4-cycle is odd, so as a permutation of the 20 movable pieces (8
+corners and 12 edges) every quarter turn is even, and so is every
+sequence of turns (\xref{it-II-7.6}{Proposition 7.6}).
+
+Hence no sequence of moves swaps two pieces and leaves every other piece
+in place: that would be a single transposition, an odd permutation. If a
+cube shows exactly two pieces swapped, it was taken apart and put back
+together wrongly.
+
+\begin{mistakes}
+\mistake{Computing a product left to right.}{With the convention ``apply the right factor first'', follow each point
+through the cycles from right to left.}
+\mistake{Reading parity from the length.}{A cycle of odd length is not odd. A \(k\)-cycle is a product of
+\(k − 1\) transpositions, so a 3-cycle is even and a 4-cycle is odd.}
+\mistake{Expecting factorisations into transpositions to be unique.}{Only their parity is unique (\xref{it-II-7.5}{Theorem 7.5}); the
+factorisation into disjoint cycles is the unique one
+(\xref{it-II-7.2}{Theorem 7.2}).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Parity gives a map sgn : \(S_{n} → \{1, {−}1\}\), with sgn \(π = 1\) for
+even \(π\) and \({−}1\) for odd \(π\). By
+\xref{it-II-7.6}{Proposition 7.6},
+\(\operatorname{sgn}(στ) = \operatorname{sgn}(σ)\,\operatorname{sgn}(τ)\),
+and \(A_{n}\) is exactly the set of permutations sent to 1.
+
+This is your first \emph{homomorphism} and your first \emph{kernel}, two
+notions that \xref{sec-II-13}{section 13} makes official
+(\xref{ex-II-13.9}{exercise 13.9}). In category theory, invariants that
+respect composition in this way are functors
+(\xref{sec-V-2}{Book V, section 2}).
+
+\takeaway{Factor into disjoint cycles to read off the order (lcm of lengths) and
+the parity (a \(k\)-cycle has parity \(k − 1\)).}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-7.1}{7.1},
+\xref{ex-\bookid-7.2}{7.2}, \xref{ex-\bookid-7.10}{7.10},
+\xref{ex-\bookid-7.12}{7.12}, \xref{ex-\bookid-7.14}{7.14}.
+
+\exercise{7.1}{}{cf. Pinter, ch. 8}{Compute $(1\;2\;3)(2\;3\;4)$ in \(S_{4}\) and write it as a product of
+disjoint cycles.}
+\exercise{7.2}{}{cf. Pinter, ch. 8}{Write \(f\;{:}\;1 ↦ 4\), \(2 ↦ 6\), \(3 ↦ 1\), \(4 ↦ 3\), \(5 ↦ 5\),
+\(6 ↦ 2\) as disjoint cycles, and find its order and parity.}
+\exercise{7.3}{}{cf. Pinter, ch. 8}{Write $(1\;2\;3\;4\;5)$ as a product of transpositions. Is it even or
+odd?}
+\exercise{7.4}{}{}{Let \(σ =\) $(1\;2\;3\;4\;5\;6\;7)(8\;9\;10)$ in \(S_{10}\). Find
+\(σ^{100}\) and the parity of \(σ\).}
+\exercise{7.5}{}{}{Find the inverse of $(1\;3\;5\;2)$.}
+\exercise{7.6}{◆}{cf. Pinter, ch. 8}{What is the order of $(1\;2)(3\;4\;5)$? What is the largest order of an
+element of \(S_{5}\)?}
+\exercise{7.7}{}{}{How many elements does \(A_{4}\) have? Describe them by cycle type.}
+\exercise{7.8}{◆}{cf. Pinter, ch. 8}{Prove that \(A_{n}\) is a subgroup of \(S_{n}\).}
+\exercise{7.9}{}{}{For \(σ =\) $(1\;2)(3\;4)$, compute $σ(1\;3\;5)σ^{-1}$. What do you
+notice?}
+\exercise{7.10}{◆}{cf. Pinter, ch. 8}{Show that \(S_{n}\) is generated by the transpositions $(1\;2)$,
+$(1\;3)$, \(\ldots\), $(1\;n)$.}
+\exercise{7.11}{}{}{Write $(1\;2\;3\;4\;5\;6)$ as a product of transpositions. Is it even or
+odd?}
+\exercise{7.12}{}{}{Count the elements of \(S_{4}\) of each cycle type, and check that the
+total is 24.}
+\exercise{7.13}{◆}{cf. Pinter, ch. 8}{Prove that for \(n ≥ 3\), \(A_{n}\) is generated by 3-cycles.}
+\exercise{7.14}{◆}{cf. Pinter, ch. 8}{Prove that two permutations of \(S_{n}\) are conjugate if and only if
+they have the same cycle type.}
+\exercise{7.15}{★}{}{What is the largest order of an element of \(S_{7}\)?}
+
+\hinthead
+
+\hint{7.6}{The order is the lcm of the cycle lengths; list the cycle types of
+\(S_{5}\).}
+\hint{7.8}{Use \xref{it-II-7.6}{Proposition 7.6}, and the parity of the inverse of
+a product.}
+\hint{7.10}{First reduce to transpositions; then express $(a\;b)$ using
+transpositions through 1.}
+\hint{7.13}{An even permutation is a product of pairs of transpositions. Write
+$(a\;b)(a\;c)$ and $(a\;b)(c\;d)$ as products of 3-cycles.}
+\hint{7.14}{One direction is \xref{it-II-7.8}{Theorem 7.8}. For the other, write the
+two permutations one above the other, cycle by cycle, and let \(σ\) map
+each point to the point below it.}
+\hint{7.15}{Split 7 into cycle lengths and maximize their lcm.}

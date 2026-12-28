@@ -1,0 +1,150 @@
+\answerhead{sec-\bookid-1}{1}{Categories without elements}
+
+\answer{1.1}{}{An element (\(\{0\}\), \(\{0\}\)) \(→ (A, B)\) is a pair of functions,
+that is a pair \((a, b)\) with \(a ∈ A\) and \(b ∈ B\). An element of
+\((∅, \{0\})\) would include a function \(\{0\} → ∅\), which does not
+exist. The object is not initial: there is no arrow from it to
+\((∅, ∅)\), again because there is no function \(\{0\} → ∅\).
+
+Given \((f, g)\;{:}\;(X, Y) → (A, B)\) and
+\((f^{\prime}, g^{\prime})\;{:}\;(X, Y) → (C, D)\), the pair
+\((⟨f, f^{\prime}⟩, ⟨g, g^{\prime}⟩)\) is the unique arrow into
+\((A × C, B × D)\) compatible with the pairs of projections, since each
+component is unique in \(\mathbf{Set}\).}
+\answer{1.2}{}{The pairs \((\operatorname{pr}_{A}, \operatorname{pr}_{B})\) and
+\((\operatorname{pr}_{A^{\prime}}, \operatorname{pr}_{B^{\prime}})\) are
+arrows of \(\mathbf{Set}^{→}\), since
+\({\operatorname{pr}_{B}} ∘ (f × f^{\prime}) = f ∘ \operatorname{pr}_{A}\),
+and likewise for the other.
+
+Given arrows \((h, k)\) from \(e\;{:}\;X → Y\) to \(f\) and
+\((h^{\prime}, k^{\prime})\) from \(e\) to \(f^{\prime}\), the pair
+\((⟨h, h^{\prime}⟩, ⟨k, k^{\prime}⟩)\) is an arrow from \(e\) to
+\(f × f^{\prime}\):
+\((f × f^{\prime}) ∘ ⟨h, h^{\prime}⟩ = ⟨f ∘ h, f^{\prime} ∘ h^{\prime}⟩ = ⟨k ∘ e, k^{\prime} ∘ e⟩ = ⟨k, k^{\prime}⟩ ∘ e\).
+It has the right composites with the projections, and it is the only
+such pair, since each component is the unique arrow into a product of
+sets. ∎}
+\answer{1.3}{}{In \(n\): initial 0, terminal \(n − 1\). In \(𝒫(D)\): initial \(∅\),
+terminal \(D\). In \(\mathbf{Mon}\): the trivial monoid \(\{e\}\) is
+both initial (a homomorphism must send \(e\) to the identity) and
+terminal.}
+\answer{1.4}{}{Every set \(A\) has exactly one function to \(\{0\}\), and every
+function \(k\;{:}\;A → B\) commutes with these functions. So sending
+\(A\) to its function \(A → \{0\}\) and \(k\) to \(k\) is a functor
+\(\mathbf{Set} → \mathbf{Set}↓\{0\}\); forgetting the function to
+\(\{0\}\) is its inverse. ∎}
+\answer{1.5}{}{Arrows are inclusions. The product of \(A\) and \(B\) is \(A ∩ B\) and
+the coproduct is \(A ∪ B\). The pullback of \(A ⊆ C\) and \(B ⊆ C\) is
+\(A ∩ B\). Two parallel arrows \(A → B\) are equal, so the equaliser of
+the pair is \(1_{A}\).}
+\answer{1.6}{}{\(𝒫(D)\) has a terminal object \(D\) and pullbacks
+(\xref{ex-VII-1.5}{exercise 1.5}), so it is finitely complete.
+
+We need \(C ∩ A ⊆ B\) if and only if \(C ⊆ (D ∖ A) ∪ B\). If
+\(C ∩ A ⊆ B\), each element of \(C\) is either outside \(A\), or in
+\(A\) and then in \(B\). Conversely, if \(C ⊆ (D ∖ A) ∪ B\), an element
+of \(C ∩ A\) is not in \(D ∖ A\), so it is in \(B\). In a poset the
+exponential adjoint is unique automatically. The evaluation is the only
+arrow \(((D ∖ A) ∪ B) ∩ A → B\), that is the inclusion
+\(((D ∖ A) ∪ B) ∩ A = A ∩ B ⊆ B\). ∎}
+\answer{1.7}{}{The product of \(p\) and \(q\) is \(\operatorname{min}(p, q)\), \(⊤\) is
+terminal, and the pullback of \(p → r ← q\) is
+\(\operatorname{min}(p, q)\); so \(P\) is finitely complete.
+
+We need \(\operatorname{min}(r, p) ≤ q\) if and only if \(r ≤ q^{p}\).
+If \(p ≤ q\), then \(q^{p} = ⊤\) and both sides always hold. If
+\(q < p\), then \(q^{p} = q\); and \(\operatorname{min}(r, p) ≤ q\)
+holds iff \(r ≤ q\), because \(\operatorname{min}(r, p) = p > q\) when
+\(r ≥ p\), and \(\operatorname{min}(r, p) = r\) when \(r < p\). In
+\(\mathbf{3}\): \(0^{0} = 2\), \(0^{1} = 0\), \(0^{2} = 0\). ∎}
+\answer{1.8}{}{In a preorder two parallel arrows are equal, so every cancellation law
+holds trivially. An iso \(p → q\) needs an arrow \(q → p\), so \(p ≤ q\)
+and \(q ≤ p\), and \(p = q\) in a poset; the iso is then the only arrow
+\(p → p\), the identity. In \(\mathbf{2}\), \(0 → 1\) is monic and epic,
+but it is not an identity, so it is not an iso. ∎}
+\answer{1.9}{}{The square of \(m^{\prime\prime}\) (over \(f\)) sits to the left of the
+square of \(m^{\prime}\) (over \(g\)), sharing the side \(m^{\prime}\).
+The right square is a pullback, and so is the left one; by the pullback
+lemma (\xref{it-VII-1.5}{Lemma 1.5}) the outer rectangle, whose bottom
+is \(g ∘ f\), is a pullback. So \(m^{\prime\prime}\) is a pullback of
+\(m\) along \(g ∘ f\). ∎}
+\answer{1.10}{}{The arrows of \(\mathbf{2}\) are \(1_{0}\), \(u\;{:}\;0 → 1\) and
+\(1_{1}\). An arrow from \(s\;{:}\;i → j\) to
+\(t\;{:}\;i^{\prime} → j^{\prime}\) is a pair of arrows
+\(i → i^{\prime}\), \(j → j^{\prime}\) of \(\mathbf{2}\); every square
+commutes in a preorder, so it exists exactly when \(i ≤ i^{\prime}\) and
+\(j ≤ j^{\prime}\), and it is then unique. So the arrow category is a
+preorder in which \(1_{0} → u → 1_{1}\) and no arrow goes backwards. It
+is the chain of three elements, \(\mathbf{3}\). ∎}
+\answer{1.11}{}{The trivial group 1 is terminal, and there is exactly one homomorphism
+from it to any group \(G\). So \(G\) has exactly one element. The
+identity and the zero homomorphism \(ℤ → ℤ\) are different, but they
+agree on the only element of \(ℤ\). In \(\mathbf{Grp}\) one tests
+homomorphisms with homomorphisms from \(ℤ\) instead
+(\xref{ex-V-12.11}{Book V, exercise 12.11}). ∎}
+\answer{1.12}{Elements of \(f\) only see \(A\); to see the points of \(B\) one needs
+an object that exists only ``later'', and \(∅ → \{0\}\) is the simplest.}{If \(h\) and \(k\) are injective and
+\((h, k) ∘ (s, t) = (h, k) ∘ (s^{\prime}, t^{\prime})\), then
+\(h ∘ s = h ∘ s^{\prime}\) and \(k ∘ t = k ∘ t^{\prime}\), so
+\(s = s^{\prime}\) and \(t = t^{\prime}\).
+
+Conversely, let \((h, k)\) from \(f\;{:}\;A → B\) to \(g\) be monic. The
+arrows from the terminal object (the identity of \(\{0\}\)) to \(f\) are
+the pairs \((x, f(x))\) with \(x ∈ A\), and composing with \((h, k)\)
+gives \((h(x), k(f(x)))\). If \(h(x) = h(x^{\prime})\), these composites
+agree, so \(x = x^{\prime}\): \(h\) is injective.
+
+The arrows from the object \(z\;{:}\;∅ → \{0\}\) to \(f\) are the pairs
+\((∅ → A, y)\) with \(y ∈ B\), and composing gives \((∅ → C, k(y))\). If
+\(k(y) = k(y^{\prime})\), the composites agree, so \(y = y^{\prime}\):
+\(k\) is injective. ∎}
+\answer{1.13}{A homomorphism out of \(ℤ\) is fixed by its values on \(ℕ\) because the
+values on negatives are forced inverses.}{The inclusion \(i\) is injective, so it is monic. Let \(g\),
+\(h\;{:}\;ℤ → M\) be homomorphisms with \(g ∘ i = h ∘ i\), that is
+\(g(n) = h(n)\) for \(n ≥ 0\).
+
+For \(n ≥ 0\), \(g({−}n) \ast g(n) = g(0) = e\) and
+\(g(n) \ast g({−}n) = e\), so \(g({−}n)\) is an inverse of \(g(n)\) in
+\(M\); likewise \(h({−}n)\) is an inverse of \(h(n) = g(n)\). Inverses
+in a monoid are unique (if \(y\) and \(z\) are inverses of \(x\), then
+\(y = y \ast (x \ast z) = (y \ast x) \ast z = z\)), so
+\(g({−}n) = h({−}n)\), and \(g = h\). So \(i\) is epic. It is not an
+iso, since an iso of monoids is a bijection and \(i\) is not surjective.
+∎}
+\answer{1.14}{}{In \(\mathbf{Mon}\) the trivial monoid is both initial and terminal
+(\xref{ex-VII-1.3}{exercise 1.3}), so \(0 ≅ 1\). If \(\mathbf{Mon}\)
+were cartesian closed, \xref{it-VII-1.7}{Theorem 1.7} (c) would make all
+monoids isomorphic, but \((ℕ, + , 0)\) is not isomorphic to the trivial
+monoid. For the second claim, an element \(x\;{:}\;1 → 0\) is an arrow
+into 0, so \(1 ≅ 0\) by \xref{it-VII-1.7}{Theorem 1.7} (b), and the
+category is degenerate by (c). ∎}
+\answer{1.15}{The second component of an arrow into \(g^{f}\) lives ``later'', where
+only functions \(B → D\) are available; the first component must be a
+whole arrow \(f → g\), whose later part is forced to match.}{\emph{ev is an arrow.} The product \(π × f\) is the function
+\(E × A → D^{B} × B\), \(((h, k), a) ↦ (k, f(a))\)
+(\xref{ex-VII-1.2}{exercise 1.2}). For ev to be an arrow from \(π × f\)
+to \(g\) we need \(g(h(a)) = k(f(a))\), which holds because \((h, k)\)
+is an arrow from \(f\) to \(g\).
+
+\emph{Existence.} Let \(e\;{:}\;X → Y\) be an object and \((u, v)\) an
+arrow from \(e × f\) to \(g\): \(u\;{:}\;X × A → C\),
+\(v\;{:}\;Y × B → D\) with \(g(u(x, a)) = v(e(x), f(a))\). Put
+\(s(x) = (u(x, {−}), v(e(x), {−}))\); this pair is an arrow from \(f\)
+to \(g\) by the equation just written, so \(s\;{:}\;X → E\). Put
+\(t(y) = v(y, {−})\), so \(t\;{:}\;Y → D^{B}\). Then
+\(π(s(x)) = v(e(x), {−}) = t(e(x))\), so \((s, t)\) is an arrow from
+\(e\) to \(π\). Finally \({\operatorname{ev}} ∘ ((s, t) × 1_{f})\) sends
+\((x, a)\) to \(u(x, a)\) and \((y, b)\) to \(v(y, b)\): it is
+\((u, v)\).
+
+\emph{Uniqueness.} Let \((s^{\prime}, t^{\prime})\) be an arrow from
+\(e\) to \(π\) with
+\({\operatorname{ev}} ∘ ((s^{\prime}, t^{\prime}) × 1_{f}) = (u, v)\).
+The second component gives \(t^{\prime}(y)(b) = v(y, b)\), so
+\(t^{\prime} = t\). Write \(s^{\prime}(x) = (h_{x}, k_{x})\). The first
+component gives \(h_{x}(a) = u(x, a)\), and
+\(π ∘ s^{\prime} = t^{\prime} ∘ e\) gives
+\(k_{x} = t(e(x)) = v(e(x), {−})\). So \(s^{\prime} = s\). Hence
+\(\mathbf{Set}^{→}\) has exponentiation, and with its finite limits it
+is cartesian closed. ∎}

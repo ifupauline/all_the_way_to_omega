@@ -1,0 +1,79 @@
+\answerhead{special-\bookid-ready}{}{Am I ready?}
+
+\answer{R1}{}{(a) To the elements of \(P(C)\). The transformation \(τ\) corresponds to
+\(τ_{C}(1_{C})\), and \(x ∈ P(C)\) to the transformation that sends
+\(f\;{:}\;D → C\) to \(P(f)(x)\).
+
+(b) Take \(P = 𝒞({−}, D)\). Its value at \(C\) is the set \(𝒞(C, D)\),
+and \(f\;{:}\;C → D\) corresponds to composition with \(f\).
+
+(c) Over the category of elements of \(P\): its objects are the pairs
+\((C, x)\) with \(x ∈ P(C)\). Reread
+\xref{sec-V-10}{Book V, sections 10} and \xref{sec-V-16}{16}.}
+\answer{R2}{}{(a) The unit \(C → (C × A)^{A}\) sends \(c\) to the function
+\(a ↦ (c, a)\). The counit \(B^{A} × A → B\) is evaluation,
+\((h, a) ↦ h(a)\).
+
+(b) An arrow \(e\;{:}\;X → Y\) is epic if and only if the square with
+sides \(e\), \(e\), \(1_{Y}\), \(1_{Y}\) is a pushout. A left adjoint
+preserves pushouts, so it preserves this property. (Directly: let
+\(F ⊣ G\), and \(s ∘ F(e) = t ∘ F(e)\). The transposes satisfy
+\(\hat{s} ∘ e = \hat{t} ∘ e\), so \(\hat{s} = \hat{t}\) and \(s = t\).)
+Reread \xref{sec-V-5}{Book V, sections 5} and \xref{sec-V-17}{17}.}
+\answer{R3}{}{(a) \(Σ_{u}(X) = X\) has \(2 + 3 = 5\) elements. \(Π_{u}(X)\) is the set
+of sections, with \(2 · 3 = 6\) elements.
+
+(b) \(u^{*}(S)\) has the fibre \(S\) over \(a\) and over \(b\). A map
+over \(\{a, b\}\) is a pair of functions \(S → X_{a}\) and
+\(S → X_{b}\), and there are \(2^{2} · 3^{2} = 36\) of them. By the
+adjunction they correspond to functions \(S → Π_{u}(X)\), and there are
+\(6^{2} = 36\) of these. Reread \xref{sec-V-18}{Book V, section 18}.}
+\answer{R4}{}{(a) For diagrams \(D\) and \(E\) of sets over the same filtered category
+\(I\), the canonical map
+\(\operatorname{colim}(D(i) × E(i)) → \operatorname{colim}D × \operatorname{colim}E\)
+is a bijection.
+
+(b) \(X\) has one orbit. \(X × X\) has four elements and two orbits,
+\(\{(x, x), (y, y)\}\) and \(\{(x, y), (y, x)\}\). So orbits of
+\(X × X\) are not pairs of orbits. The category with one object and the
+arrows 1, \(g\) is not filtered: no arrow \(w\) satisfies
+\(w ∘ g = w ∘ 1\), as we see by cancelling \(w\). Reread
+\xref{sec-V-19}{Book V, section 19}.}
+\answer{R5}{}{(a) The terminal object is \(\{∗\} → \{∗\}\). Its subobjects are
+\(0 = (∅ → ∅)\), \(m = (∅ → \{∗\})\) and \(1 = (\{∗\} → \{∗\})\). The
+function \(\{∗\} → ∅\) does not exist.
+
+(b) \(¬m\) is the largest subobject disjoint from \(m\), so it is empty
+at stage 1, hence also at stage 0. So \(¬m = 0\) and \(¬¬m = 1\).
+
+(c) \(¬¬m\) is not contained in \(m\), so double negation cannot be
+cancelled, and \(m ∪ ¬m = m ≠ 1\), so excluded middle fails. Reread
+\xref{sec-VII-13}{Book VII, sections 13} and \xref{sec-VII-14}{14}.}
+\answer{R6}{}{The first and the last are sheaves: continuity and local constancy are
+checked near each point. The bounded functions are not a sheaf: the
+functions \(x\) on \(({−}n, n)\) are bounded and compatible, but \(x\)
+on \(ℝ\) is not bounded. The constant functions are not a sheaf: 0 on
+\((0, 1)\) and 1 on \((2, 3)\) are compatible, and there is no constant
+function on the union that restricts to both. The constant and the
+locally constant functions have the same stalks, namely \(ℝ\) at every
+point. Also the continuous and the bounded continuous functions have the
+same stalks, since a continuous function is bounded near every point.
+Reread \xref{sec-VII-23}{Book VII, section 23}.}
+\answer{R7}{}{(a) \(ℝ ∖ \{0\}\), where \(1/t\) is continuous.
+
+(b) \(∅\).
+
+(c) \(ℝ\): no non-empty open set forces \(t = 0\).
+
+(d) \(ℝ\), by (c). Reread \xref{sec-VII-25}{Book VII, section 25}.}
+\answer{R8}{}{(a) A pair of functors \(f^{*}\;{:}\;ℰ → ℱ\) and \(f_{*}\;{:}\;ℱ → ℰ\)
+with \(f^{*} ⊣ f_{*}\) and \(f^{*}\) left exact. A point is a geometric
+morphism \(\mathbf{Set} → ℰ\).
+
+(b) The first is an equation. The second is
+\(⊤ ⇒ x = 0 ∨ ∃y\,(xy = 1)\), which is geometric. The third has a
+negation in its hypothesis, and as it stands it is not geometric; a
+formula with \(¬\) is not built from \(∧\), \(∨\) and \(∃\).
+
+(c) It holds in \(ℱ\) for the image of the model under \(f^{*}\). Reread
+\xref{sec-VII-28}{Book VII, sections 28} and \xref{sec-VII-29}{29}.}

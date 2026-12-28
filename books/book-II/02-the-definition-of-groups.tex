@@ -1,0 +1,208 @@
+\gdef\seclabel{Core}\sectionpage{2}{The definition of groups}{after Pinter, chapter 3\par\lab{You need} \xref{sec-II-1}{Section 1} (operations, identity, inverses)}
+
+\head{The question}
+
+Many calculations can be undone: adding 3 is undone by subtracting 3, a
+quarter turn by turning back. Which few rules describe all these
+situations at once?
+
+\head{The idea}
+
+A group captures the structure of reversible transformations: doing one
+move after another (the operation), doing nothing (the identity) and
+undoing a move (the inverse).
+
+\figIItwoUndo
+
+Associativity is automatic for transformations, because composition of
+functions is always associative.
+
+\head{What a group is}
+
+\nexttarget{it-\bookid-2.1}\statement{Definition 2.1}{Group}{}{A \emph{group} \(⟨G, ∗⟩\) is a set \(G\) with an operation \(∗\) on
+\(G\) such that (G1) \(∗\) is associative, (G2) there is an identity
+element \(e ∈ G\), and (G3) every \(a ∈ G\) has an inverse
+\(a^{-1} ∈ G\).
+
+\display{\begin{array}{ll}
+\text{(G1)} & (a \ast b) \ast c = a \ast (b \ast c) \\[3pt]
+\text{(G2)} & \exists\, e:\ a \ast e = e \ast a = a \\[3pt]
+\text{(G3)} & \forall a\ \exists\, a^{-1}:\ a \ast a^{-1} = a^{-1} \ast a = e
+\end{array}}}
+
+Usually we write $ab$ for \(a \ast b\) and call it the \emph{product} of
+\(a\) and \(b\).
+
+Standard examples:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(ℤ\), \(ℚ\), \(ℝ\) under addition;
+\item
+  \(ℚ^{*}\) and \(ℝ^{*}\) (non-zero numbers) under multiplication;
+\item
+  \(ℤ_{n}\) under addition modulo \(n\);
+\item
+  the subsets of a set under symmetric difference;
+\item
+  functions \(ℝ → ℝ\) under addition;
+\item
+  invertible \(n × n\) matrices under multiplication;
+\item
+  and the symmetries of a figure under composition.
+\end{itemize}
+
+\head{Two words: abelian and finite}
+
+\nexttarget{it-\bookid-2.2}\statement{Definition 2.2}{Abelian group}{}{A group \(G\) is \emph{abelian} if \(ab = ba\) for all \(a\), \(b ∈ G\).}
+
+Commutativity is \emph{not} an axiom: many important groups are
+non-abelian.
+
+\nexttarget{it-\bookid-2.3}\statement{Definition 2.3}{Finite group; operation table}{}{A group is \emph{finite} if it has finitely many elements. Its
+\emph{operation table} has a row and a column for each element; the
+entry in row \(a\) and column \(b\) is $ab$.}
+
+\head{Example: the symmetries of the square}
+
+The square \(D_{4}\) has 8 elements: four rotations \(e\), \(r\),
+\(r^{2}\), \(r^{3}\) and four reflections \(s\), \(rs\), \(r^{2}s\),
+\(r^{3}s\).
+
+\figIItwoEight
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Operation.} Composition of two symmetries is a symmetry, so it
+  is an operation;
+\item
+  \emph{(G1)} it is associative because composition is;
+\item
+  \emph{(G2)} \(e\) is the identity;
+\item
+  \emph{(G3)} each rotation \(r^{k}\) has inverse \(r^{4-k}\), and each
+  reflection is its own inverse.
+\end{itemize}
+
+So \(D_{4}\) is a group. It is not abelian: \(rs\) is the reflection in
+the line \(y = {−}x\), while \(sr\) is the reflection in \(y = x\).
+
+\figIItwoOrder
+
+Every product can be computed from the three rules \(r^{4} = e\),
+\(s^{2} = e\) and \(sr = r^{3}s\).
+
+\head{In practice: error patterns in binary codes}
+
+Digital messages are sent as binary words of length \(n\), the elements
+of the group \(ℤ_{2}^{n}\) (\xref{ex-II-2.9}{exercise 2.9}). If the word
+\(a\) is sent and \(b\) is received, the \emph{error pattern} \(a + b\)
+has a 1 exactly where a bit was flipped. Every word is its own inverse,
+so \(b = a + (a + b)\): the received word is the sent word plus the
+error pattern.
+
+The simplest code sends only words with an even number of 1s, adding a
+\emph{parity bit} at the end to make it so. One flipped bit makes the
+number of 1s odd, so the receiver detects the error, though it cannot
+tell which bit flipped.
+
+\figIItwoCode
+
+Some codes also correct errors: the Hamming codes, for example, are
+subgroups of \(ℤ_{2}^{n}\) chosen so that any two different code words
+differ in at least 3 places. (Subgroups are defined in
+\xref{sec-II-4}{section 4}. Pinter develops this in the exercises of
+chapters 3 and 5.)
+
+\begin{mistakes}
+\mistake{Checking the identity on one side only.}{On \(ℚ ∖ \{0\}\) with division, \(a/1 = a\) for every \(a\), but
+\(1/2 ≠ 2\): 1 is only a right identity. Check both \(e \ast a = a\) and
+\(a \ast e = a\), for every \(a\).}
+\mistake{Finding an ``inverse'' that works with a different element than the
+identity.}{The inverse of \(a\) must give \(a \ast a^{-1} = a^{-1} \ast a = e\) for
+the \emph{same} \(e\) that is the identity of the whole group.}
+\mistake{Assuming commutativity because the familiar examples are abelian.}{In \(D_{4}\), \(rs ≠ sr\). Keep the factors of a product in their order,
+and swap two of them only when they commute; in an abelian group they
+always do.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+A group is exactly a category with one object in which every arrow is
+invertible (\xref{sec-V-1}{Book V, section 1}). The elements are the
+arrows, the operation is composition, and \(e\) is the identity arrow.
+
+Dropping axiom (G3) gives a \emph{monoid}, which is just a one-object
+category. This is one of the first examples in most category theory
+books.
+
+\takeaway{A group is a set with an associative operation, an identity and
+inverses; commutativity is an extra property, not part of the
+definition.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-2.6}{2.6},
+\xref{ex-\bookid-2.7}{2.7}, \xref{ex-\bookid-2.8}{2.8},
+\xref{ex-\bookid-2.12}{2.12}, \xref{ex-\bookid-2.14}{2.14}.
+
+\exercise{2.1}{}{}{Which are groups?
+
+(a) \(ℤ\) under subtraction.
+
+(b) \(ℚ ∖ \{0\}\) under division.
+
+(c) \(\{1, {−}1\}\) under multiplication.
+
+(d) \(ℕ\) under addition.
+
+(e) The positive reals under multiplication.}
+\exercise{2.2}{}{cf. Pinter, ch. 3}{Show that \(a \ast b = a + b + ab\) makes \(ℝ ∖ \{{−}1\}\) a group. Use
+the identity \(1 + a \ast b = (1 + a)(1 + b)\) from the example of
+\xref{sec-II-1}{section 1}.}
+\exercise{2.3}{}{}{Write the operation table of \(ℤ_{4}\). Which elements are their own
+inverses?}
+\exercise{2.4}{}{cf. Pinter, ch. 3}{For subsets \(A\), \(B\) of a set \(X\), let
+\(A\,Δ\,B = (A ∖ B) ∪ (B ∖ A)\). Assuming \(Δ\) is associative, show
+that the subsets of \(X\) form an abelian group under \(Δ\): find the
+identity and the inverse of each subset.}
+\exercise{2.5}{◆}{cf. Pinter, ch. 4}{Explain why, in the operation table of a finite group, every element
+appears exactly once in each row and each column.}
+\exercise{2.6}{◆}{cf. Pinter, ch. 4}{Let \(G = \{e, a, b\}\) be a group with identity \(e\) and three
+distinct elements. Show that its table is completely forced, and write
+it down.}
+\exercise{2.7}{◆}{cf. Pinter, ch. 3}{On \(ℝ^{*} × ℝ\) define \((a, b) \ast (c, d) = (ac, bc + d)\). Show that
+this is a group, and that it is not abelian.}
+\exercise{2.8}{}{}{In \(D_{4}\), compute \(r^{2}s\) and \(sr^{2}\). Does \(r^{2}\) commute
+with every element of \(D_{4}\)?}
+\exercise{2.9}{}{cf. Pinter, ch. 3}{Binary words of length 3 (such as 101) form a group \(ℤ_{2}^{3}\) under
+addition modulo 2 in each position. How many elements does it have? What
+are the identity and the inverse of 101?}
+\exercise{2.10}{}{}{Show that the \(2 × 2\) real matrices with determinant 1 form a group
+under multiplication, and find two of them that do not commute.}
+\exercise{2.11}{}{}{Show that \(\{1, 2, 3, 4\}\) is a group under multiplication modulo 5,
+and write its table.}
+\exercise{2.12}{}{}{Show that \(\{1, 2, 3, 4, 5\}\) under multiplication modulo 6 is not a
+group. Which requirement fails first?}
+\exercise{2.13}{◆}{}{Show that the four rotations of the square form a group, but the four
+reflections do not.}
+\exercise{2.14}{◆}{}{The subsets of \(\{1, 2, 3\}\) under union: which group axioms hold and
+which fail?}
+\exercise{2.15}{★}{}{Let \(G\) have an associative operation, an element \(e\) with
+\(ea = a\) for all \(a\), and for each a an element \(b\) with
+\(ba = e\). Prove that \(G\) is a group. (One-sided axioms are enough.)}
+
+\hinthead
+
+\hint{2.5}{If \(ax = ay\), multiply both sides on the left by \(a^{-1}\).}
+\hint{2.6}{$ab$ cannot equal \(a\) or \(b\). Then decide \(a^{2}\).}
+\hint{2.7}{The pair \((a, b)\) stands for the map \(x ↦ ax + b\). Compose
+\(x ↦ ax + b\) and then \(x ↦ cx + d\).}
+\hint{2.13}{Compute \(s · (rs)\).}
+\hint{2.14}{Is there a set \(A\) with \(\{1\} ∪ A = ∅\)?}
+\hint{2.15}{Let \(ba = e\) and \(cb = e\). Compute \(ab = e(ab) = (cb)(ab)\), and
+regroup. Then show \(ae = a\).}

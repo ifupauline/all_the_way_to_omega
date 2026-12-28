@@ -1,0 +1,157 @@
+\answerhead{sec-\bookid-25}{25}{Geometric modality and Kripke–Joyal semantics}
+
+\answer{25.1}{}{On \((ℰ, 1_{Ω})\), \(V(∇α) = V(α)\), so \(∇α\) is valid exactly when
+\(α\) is valid on \((ℰ, 1_{Ω})\). On
+\((ℰ, {\operatorname{true}} ∘ {!})\),
+\(V(∇α) = {\operatorname{true}} ∘ {!} ∘ V(α) = \operatorname{true}\) for
+every \(α\), so every \(∇α\) is valid.}
+\answer{25.2}{}{With \(p = V(α)\), \(q = V(β)\): \(V(α) = p ≤ j(p) = V(∇α)\), and
+\(V(∇(α ∧ β)) = j(p ∧ q) = j(p) ∧ j(q) = V(∇α ∧ ∇β)\). By the remark
+after \xref{it-VII-25.1}{Definition 25.1}, both sentences are valid. ∎}
+\answer{25.3}{}{On \((ℰ, 1_{Ω})\), \(V(∇α ⊃ α) = p ⇒ p = \operatorname{true}\). On
+\((ℰ, {\operatorname{true}} ∘ {!})\),
+\(V(∇(π_{0} ∧ {∼}π_{0})) = \operatorname{true}\), as in
+\xref{ex-VII-25.1}{exercise 25.1}. On \((ℰ, 1_{Ω})\),
+\(V(∇(π_{0} ∧ {∼}π_{0})) = p ∧ ¬p = \operatorname{false}\) for
+\(p = V(π_{0})\), and \({\operatorname{false}} ≠ \operatorname{true}\),
+so the sentence is not valid. ∎}
+\answer{25.4}{}{A hereditary subset of \(ω\) is \(∅\) or \([n) = \{n, n + 1, \ldots\}\)
+for some \(n\). If \(M(π_{0}) = [n)\), then for every \(m\) and every
+\(q ≥ m\), \(r = \operatorname{max}(q, n)\) lies above \(q\) and in
+\(M(π_{0})\); so \(M(π_{0})\) is cofinal in \([m)\) and
+\(m ∈ M(∇π_{0})\) by \xref{it-VII-25.5}{Proposition 25.5} (b). If
+\(M(π_{0}) = ∅\), it is cofinal in no \([m)\). ∎}
+\answer{25.5}{}{The formula \(v_{1} ≈ v_{2}\) is interpreted by the diagonal of \(F\),
+so \(W ⊩ (v_{1} ≈ v_{2})(s, t)\) means \(s = t\) over \(W\). Here
+\(V_{x} ⊩ (v_{1} ≈ v_{2})(s|V_{x}, t|V_{x})\) for all \(x\), so
+\(V ⊩ (v_{1} ≈ v_{2})(s, t)\) by \xref{it-VII-25.7}{Proposition 25.7}
+(b), that is \(s = t\). ∎}
+\answer{25.6}{}{If a non-empty open \(U\) lies in \((0, ∞)\), then \(t|U ≠ 0\); so
+\((0, ∞)\) forces \({∼}(t ≈ 0)\) by \xref{it-VII-25.8}{Theorem 25.8}
+(e). If \(V\) forces \({∼}(t ≈ 0)\), the open set \(V ∩ ({−}∞, 0)\), on
+which \(t = 0\), must be empty, so \(V ⊆ [0, ∞)\) and, \(V\) being open,
+\(V ⊆ (0, ∞)\). So \((0, ∞)\) is the largest open set forcing
+\({∼}(t ≈ 0)\). ∎}
+\answer{25.7}{}{\(u|U = 0\) only for \(U = ∅\), so the truth value of \(u ≈ 0\) is
+\(∅\). Then every \(V\) forces \({∼}(u ≈ 0)\), whose truth value is
+\(ℝ\). Finally \(V\) forces \({∼}{∼}(u ≈ 0)\) only if every open
+\(U ⊆ V\) forcing \({∼}(u ≈ 0)\) is empty; all of them force it, so
+\(V = ∅\), and the truth value is \(∅\).}
+\answer{25.8}{}{\emph{Validity.} With \(p = V(α)\), \(q = V(β)\):
+\(j(p ⇒ q) ∧ j(p) = j((p ⇒ q) ∧ p) ≤ j(q)\), since \((p ⇒ q) ∧ p ≤ q\)
+and \(j\) is monotone. So \(j(p ⇒ q) ≤ j(p) ⇒ j(q)\), and the sentence
+has value true.
+
+\emph{Derivation.} By \xref{it-VII-25.3}{Proposition 25.3} (c),
+\(𝒥 ⊢ (∇(α ⊃ β) ∧ ∇α) ⊃ ∇((α ⊃ β) ∧ α)\). \(J1\) applied to the
+IL-theorem \(((α ⊃ β) ∧ α) ⊃ β\) gives \(∇((α ⊃ β) ∧ α) ⊃ ∇β\). Chaining
+gives \((∇(α ⊃ β) ∧ ∇α) ⊃ ∇β\), and the IL-theorem
+\(((γ ∧ δ) ⊃ ε) ⊃ (γ ⊃ (δ ⊃ ε))\) turns this into
+\(∇(α ⊃ β) ⊃ (∇α ⊃ ∇β)\). ∎}
+\answer{25.9}{\(∇\) is double negation here, so look for the standard Kripke
+counter-model to \({∼}{∼}π ⊃ π\)
+(\xref{it-VI-10.8}{Book VI, Proposition 10.8}, Model A).}{\(V(∇α) = ¬ ∘ ¬ ∘ V(α) = V({∼}{∼}α)\), so \(∇α ≡ {∼}{∼}α\) has value
+true. \(\mathbf{Set}^{→}\) is \(\mathbf{Set}^{P}\) for \(P = \{0 ≤ 1\}\)
+(\xref{sec-VII-14}{section 14}). Let \(M(π_{0}) = \{1\}\), which is
+hereditary. It is cofinal in \([0)\) and in \([1)\), so
+\(M(∇π_{0}) = \{0, 1\}\) by \xref{it-VII-25.5}{Proposition 25.5} (b).
+The stage 0 lies in \(M(∇π_{0})\) but not in \(M(π_{0})\), so
+\(0 ∉ M(∇π_{0} ⊃ π_{0})\), and the value of \(∇π_{0} ⊃ π_{0}\) is not
+true. ∎}
+\answer{25.10}{\(∇\) distributes over \(∨\) only if one disjunct must be cofinal on its
+own; two branches that each make one disjunct true break this.}{Let \(M(π_{1}) = \{1\}\) and \(M(π_{2}) = \{2\}\); both are hereditary,
+as 1 and 2 are maximal. Then \(M(π_{1} ∨ π_{2}) = \{1, 2\}\), which is
+cofinal in \([0) = \{0, 1, 2\}\): above 0 lie 1 and 2, above 1 lies 1,
+above 2 lies 2. So \(0 ∈ M(∇(π_{1} ∨ π_{2}))\). But \(\{1\}\) is not
+cofinal in \([0)\), since nothing above 2 lies in it; so
+\(0 ∉ M(∇π_{1})\), and likewise \(0 ∉ M(∇π_{2})\). Hence
+\(0 ∉ M(∇π_{1} ∨ ∇π_{2}) = M(∇π_{1}) ∪ M(∇π_{2})\). ∎}
+\answer{25.11}{}{If \(U\) is open and \(s ∈ C(U)\) has \(s(x)^{2} = x\) on \(U\), then
+\(x ≥ 0\) on \(U\), so \(U ⊆ [0, ∞)\), and \(U ⊆ (0, ∞)\) because \(U\)
+is open. Conversely \(\sqrt{x}\) is a witness on \((0, ∞)\). By
+\xref{it-VII-25.8}{Theorem 25.8} (f), \(V\) forces \(∃w\,(w · w ≈ u)\)
+if and only if \(V\) is covered by open sets carrying witnesses, which
+all lie in \((0, ∞)\). So the truth value is \((0, ∞)\). ∎}
+\answer{25.12}{}{(a) Let \(V ⊩ ∃w\,φ(s, w)\), with cover \(\{V_{x}\}\) and witnesses
+\(t_{x}\), and let \(U ⊆ V\) be open. The sets \(U ∩ V_{x}\) cover
+\(U\), and by monotonicity of \(φ\),
+\(U ∩ V_{x} ⊩ φ(s|(U ∩ V_{x}), t_{x}|(U ∩ V_{x}))\). So
+\(U ⊩ ∃w\,φ(s|U, w)\) by (f).
+
+(b) Let \(V = ⋃_{k}W_{k}\) with \(W_{k} ⊩ ∃w\,φ(s|W_{k}, w)\) for each
+\(k\). By (f), each \(W_{k}\) has an open cover by sets \(U\), for \(U\)
+in a family \(𝒰_{k}\), with witnesses \(t_{U}\) such that
+\(U ⊩ φ((s|W_{k})|U, t_{U})\). All these sets \(U\), for all \(k\),
+together cover \(V\), and \((s|W_{k})|U = s|U\). So \(V ⊩ ∃w\,φ(s, w)\)
+by (f). ∎}
+\answer{25.13}{A pointwise union of subsheaves is a subpresheaf but need not be a
+sheaf; the smallest sheaf containing it adds exactly the elements that
+are locally in it.}{Let \(S(V)\) be the set described. \(S\) is a subpresheaf: if \(U ⊆ V\),
+the sets \(U ∩ V_{x}\) cover \(U\) and \(A\), \(B\) are subpresheaves.
+\(S\) is local in the sense of the proof of
+\xref{it-VII-25.9}{Theorem 25.9}: covers of the pieces of a cover
+combine into one cover. So \(S\) is a subsheaf. It contains \(A\) and
+\(B\) (use the cover \(\{V\}\)).
+
+If \(T\) is a subsheaf containing \(A\) and \(B\), and \(s ∈ S(V)\) by
+the cover \(\{V_{x}\}\), then every \(s|V_{x}\) lies in \(T(V_{x})\), so
+\(s ∈ T(V)\) because subsheaves are local. So \(S\) is the least
+subsheaf containing \(A\) and \(B\), the join in
+\(\operatorname{Sub}(F)\). Since \(𝔄(φ ∨ ψ) = 𝔄(φ) ∪ 𝔄(ψ)\)
+(\xref{sec-VII-17}{section 17}), this is clause (d). ∎}
+\answer{25.14}{Decidability fails where a function starts to be non-zero; a function
+that is zero on one side of a point and non-zero on the other is the
+simplest such place, and translating it puts one inside any open set.}{\emph{The first sentence.} Let \(V ≠ ∅\) be open and \(a ∈ V\); let
+\(w ∈ C(V)\) be \(w(x) = \operatorname{max}(x − a, 0)\). Suppose
+\(V ⊩ (w ≈ 0 ∨ {∼}(w ≈ 0))\). By (d), some open \(W ∋ a\) with \(W ⊆ V\)
+forces \(w ≈ 0\) or \({∼}(w ≈ 0)\). The first fails, because \(W\)
+contains points \(x > a\), where \(w(x) ≠ 0\). The second fails, because
+\(W ∩ ({−}∞, a)\) is a non-empty open subset of \(W\) on which
+\(w = 0\). So \(V\) does not force the disjunction, and by (g) \(V\)
+does not force \(∀w\) (\(\ldots\)). Only \(∅\) forces it: the truth
+value is \(∅\).
+
+\emph{The second sentence.} By (e) twice, \(U ⊩ {∼}{∼}χ\) if and only if
+every non-empty open \(U^{\prime} ⊆ U\) contains a non-empty open
+\(U^{\prime\prime}\) with \(U^{\prime\prime} ⊩ χ\).
+
+Let \(U\) be open, \(w ∈ C(U)\) and \(U^{\prime} ⊆ U\) non-empty open.
+If \(w\) vanishes on some non-empty open
+\(U^{\prime\prime} ⊆ U^{\prime}\), then \(U^{\prime\prime} ⊩ w ≈ 0\).
+Otherwise no non-empty open subset of \(U^{\prime}\) forces \(w ≈ 0\),
+so \(U^{\prime} ⊩ {∼}(w ≈ 0)\). Either way \(U^{\prime}\) contains a
+non-empty open set forcing the disjunction (take
+\(U^{\prime\prime} = U^{\prime}\) in the second case). So
+\(U ⊩ {∼}{∼}(w ≈ 0 ∨ {∼}(w ≈ 0))\) for all \(U\) and \(w\), and by (g)
+\(ℝ\) forces the second sentence. ∎}
+\answer{25.15}{Every rule of \(𝒥^{\prime}\) treats \(∇α\) as a new atom attached to
+\(α\), and nothing forces two sentences with the same value to get the
+same \(∇\)-value; so look for an evaluation where \(∇\) sees more than
+the value of \(α\). Making the contradiction \(δ\) ``locally true''
+while \(π_{1}\) is not does it.}{For a sentence \(α\), let its \emph{conjuncts} be: the conjuncts of
+\(β\) together with those of \(γ\) if \(α = β ∧ γ\), and \(α\) itself
+otherwise. For a map \(v\) from the atoms to \(\{0, 1\}\), define \(v\)
+on all modal sentences by the classical truth tables for \(∼\), \(∧\),
+\(∨\), \(⊃\) and \(v(∇α) =\) the least of the numbers \(g(γ)\), \(γ\) a
+conjunct of \(α\), where \(g(γ) = 1\) if \(γ = δ\) and \(g(γ) = v(γ)\)
+otherwise. This is a definition by induction on the length of \(α\).
+Call \(α\) \emph{good} if \(v(α) = 1\) for every \(v\).
+
+\emph{Every theorem of \(𝒥^{\prime}\) is good.} An intuitionistic axiom
+is a classical tautology in which some subsentences \(∇γ\) play the role
+of atoms, so it is good. Detachment preserves goodness.
+
+Since \(v(α)\) is the least of the \(v(γ)\), \(γ\) a conjunct of \(α\),
+and \(g(γ) ≥ v(γ)\), we get \(v(α) ≤ v(∇α)\): \(α ⊃ ∇α\) is good. The
+sentence \(∇α\) is not a conjunction and differs from \(δ\), so
+\(v(∇∇α) = g(∇α) = v(∇α)\): \(∇∇α ⊃ ∇α\) is good. The conjuncts of
+\(α ∧ β\) are those of \(α\) together with those of \(β\), so
+\(v(∇(α ∧ β)) = \operatorname{min}(v(∇α), v(∇β)) = v(∇α ∧ ∇β)\): the
+third schema is good.
+
+\emph{The instance is not good.} Let \(v(π_{1}) = 0\). Then
+\(v(δ) = 0\), so \(v(δ ⊃ π_{1}) = 1\); \(v(∇δ) = g(δ) = 1\); and
+\(v(∇π_{1}) = g(π_{1}) = 0\). So \(v\) gives the instance the value 0,
+and it is not a theorem of \(𝒥^{\prime}\). It is valid on every
+elementary site, because it is an instance of \(J1\) and \(𝒥\) is sound
+(\xref{it-VII-25.4}{Theorem 25.4}). ∎}

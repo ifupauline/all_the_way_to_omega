@@ -1,0 +1,345 @@
+\gdef\seclabel{Core}\sectionpage{18}{Slices, comma categories and locally cartesian closed categories}{after Riehl, ex. 1.3.vi--vii, and sections 2.4 and 4.6\par\lab{You need} \xref{sec-V-6}{Sections 6} (comma categories), \xref{sec-V-12}{12}
+(pullbacks), \xref{sec-V-16}{16} (category of elements) and
+\xref{sec-V-17}{17} (adjoints and limits, cartesian closed categories)}
+
+\head{The question}
+
+In what category do \emph{families} of objects live, one object for each
+point of a base \(B\)? And what happens to a family when the base is
+changed along a map \(f\;{:}\;A → B\)?
+
+\head{The idea}
+
+The \emph{slice category} \(𝒞/B\) has as objects the maps into \(B\). An
+object \(p\;{:}\;X → B\) of the slice \(𝒞/B\) is best read as a family
+of objects indexed by \(B\).
+
+\figVeighteenFibres
+
+In \(\mathbf{Set}\), it is the family of fibres \(X_{b} = p^{-1}(b)\),
+\(b ∈ B\), and a map over \(B\) is a family of functions
+\(X_{b} → Y_{b}\): \(\mathbf{Set}/B\) is the category of \(B\)-indexed
+families of sets (\xref{ex-V-18.5}{exercise 18.5}). Read this way, the
+three functors attached to \(f\;{:}\;A → B\) are the three basic
+operations on families:
+
+\nopagebreak
+
+\display{f^*(X)_a = X_{f(a)}, \qquad \Sigma_f(Y)_b = \coprod_{a \in f^{-1}(b)} Y_a, \qquad \Pi_f(Y)_b = \prod_{a \in f^{-1}(b)} Y_a}
+
+Pulling back \emph{reindexes} a family along \(f\); \(Σ_{f}\) adds up
+the fibres over each point; \(Π_{f}\) multiplies them.
+
+\figVeighteenOperations
+
+For \(f\;{:}\;A → 1\) these are the sum and the product of a family,
+which explains the letters \(Σ\) and \(Π\)
+(\xref{ex-V-18.7}{exercise 18.7}).
+
+\head{Comma categories}
+
+\nexttarget{it-\bookid-18.1}\statement{Definition 18.1}{Comma category}{Riehl, ex. 1.3.vi}{Let \(F\;{:}\;𝒜 → 𝒞\) and \(G\;{:}\;ℬ → 𝒞\) be functors with the same
+codomain. The \emph{comma category} \(F ↓ G\) has as objects the triples
+\((A, B, h)\) with \(A ∈ 𝒜\), \(B ∈ ℬ\) and \(h\;{:}\;F(A) → G(B)\) a
+map of \(𝒞\). A map \((A, B, h) → (A^{\prime}, B^{\prime}, h^{\prime})\)
+is a pair of maps \(a\;{:}\;A → A^{\prime}\) and
+\(b\;{:}\;B → B^{\prime}\) such that
+
+\display{h' \circ F(a) = G(b) \circ h}}
+
+Composition and identities are taken coordinate by coordinate.
+Forgetting \(h\) gives two \emph{projection} functors \(F ↓ G → 𝒜\) and
+\(F ↓ G → ℬ\). When \(F\) or \(G\) is a functor \(\mathbf{1} → 𝒞\) that
+picks out an object \(C\), we write \(C\) instead of the functor.
+
+An object of \(F ↓ G\) is a way of going from an \(F\)-object to a
+\(G\)-object, and many constructions are statements about them:
+universal arrows are initial objects of \(A ↓ G\)
+(\xref{it-V-6.2}{Theorem 6.2}), the category of elements of a presheaf
+is \(H_{•} ↓ X\), and \xref{sec-V-22}{section 22} computes left Kan
+extensions as colimits, and right ones as limits, over comma categories.
+Comma categories also generalise slices.
+
+\Needspace{20\baselineskip}
+
+\head{Slices}
+
+\nexttarget{it-\bookid-18.2}\statement{Definition 18.2}{Slice and coslice}{}{For an object \(B\) of \(𝒞\), the \emph{slice category} \(𝒞/B\) is
+\(1_{𝒞} ↓ B\). Its objects are pairs \((X, p)\) with \(p\;{:}\;X → B\),
+and a map \((X, p) → (Y, q)\) is a map \(f\;{:}\;X → Y\) with
+\(q ∘ f = p\), a \emph{map over \(B\)}.
+
+Dually, the \emph{coslice} \(B/𝒞 = B ↓ 1_{𝒞}\) has as objects the maps
+\(B → X\), and as maps the maps \(g\;{:}\;X → Y\) with \(g ∘ i = j\) for
+\(i\;{:}\;B → X\) and \(j\;{:}\;B → Y\).
+
+The comma category \((A ⇒ G)\) of \xref{it-V-6.1}{Definition 6.1} is
+\(A ↓ G\) (\xref{ex-V-18.3}{exercise 18.3}).}
+
+\figVeighteenMaps
+
+\head{The category of elements as a comma category}
+
+\nexttarget{it-\bookid-18.3}\statement{Proposition 18.3}{Elements as a comma category}{Riehl 2.4.7}{Let \(X\) be a presheaf on \(𝒞\). The category of elements \(E(X)\) of
+\xref{it-V-16.8}{Definition 16.8} is isomorphic to the comma category
+\(H_{•} ↓ X\), formed from the Yoneda embedding
+\(H_{•}\;{:}\;𝒞 → [𝒞^{\mathrm{op}}, \mathbf{Set}]\) and the object \(X\)
+of \([𝒞^{\mathrm{op}}, \mathbf{Set}]\). The isomorphism sends \((A, x)\)
+to the natural transformation \(\tilde{x}\;{:}\;H_{A} ⇒ X\) that
+corresponds to \(x\) under the Yoneda lemma
+(\xref{ex-V-18.9}{exercise 18.9}).}
+
+\head{Composing and pulling back}
+
+There are two easy ways to move between the slices over \(A\) and over
+\(B\).
+
+\nexttarget{it-\bookid-18.4}\statement{Definition 18.4}{Composing and pulling back}{}{Let \(f\;{:}\;A → B\) be a map of \(𝒞\). \emph{Composing with \(f\)} is
+the functor \(Σ_{f}\;{:}\;𝒞/A → 𝒞/B\), \((Y, q) ↦ (Y, f ∘ q)\), which
+leaves maps unchanged. If \(𝒞\) has pullbacks, choose for each
+\((X, p)\) in \(𝒞/B\) a pullback of \(p\) along \(f\),
+
+\display{\pi_A : A \times_B X \to A, \qquad \pi_X : A \times_B X \to X, \qquad f \circ \pi_A = p \circ \pi_X}
+
+and put \(f^{*}(X, p) = (A ×_{B} X, π_{A})\). A map
+\(h\;{:}\;(X, p) → (X^{\prime}, p^{\prime})\) over \(B\) goes to the
+unique map \(f^{*}(h)\;{:}\;A ×_{B} X → A ×_{B} X^{\prime}\) over \(A\)
+with \(π_{X^{\prime}} ∘ f^{*}(h) = h ∘ π_{X}\). This is the
+\emph{pullback functor} \(f^{*}\;{:}\;𝒞/B → 𝒞/A\). In \(\mathbf{Set}\),
+\(A ×_{B} X = \{(a, x)\;{:}\;f(a) = p(x)\}\).}
+
+\figVeighteenPullback
+
+\nexttarget{it-\bookid-18.5}\statement{Theorem 18.5}{}{Riehl, section 4.6}{If \(𝒞\) has pullbacks, then \(Σ_{f} ⊣ f^{*}\) for every map \(f\) of
+\(𝒞\).}
+
+\head{Proof, step by step: composing is left adjoint to pulling back (Theorem 18.5)}
+
+Fix \((Y, q)\) in \(𝒞/A\) and \((X, p)\) in \(𝒞/B\). We need a
+bijection, natural in both, between maps \(Σ_{f}(Y, q) → (X, p)\) over
+\(B\) and maps \((Y, q) → f^{*}(X, p)\) over \(A\).
+
+\begin{steps}
+\step{What a map over \(B\) is.}{\(Σ_{f}(Y, q) = (Y, f ∘ q)\), and this is the definition of a map over
+\(B\).}{A map \(Σ_{f}(Y, q) → (X, p)\) over \(B\) is a map \(g\;{:}\;Y → X\)
+with \(p ∘ g = f ∘ q\).}
+\step{From \(g\) to a map over \(A\).}{The universal property of the pullback
+(\xref{it-V-12.3}{Definition 12.3}).}{Such a \(g\) gives a commuting square \(p ∘ g = f ∘ q\), so there is
+exactly one \(\hat{g}\;{:}\;Y → A ×_{B} X\) with \(π_{A} ∘ \hat{g} = q\)
+and \(π_{X} ∘ \hat{g} = g\).
+
+\figVeighteenHat
+
+The first equation says that \(\hat{g}\) is a map over \(A\).}
+\step{And back.}{The pullback square commutes.}{Conversely, a map \(k\;{:}\;Y → A ×_{B} X\) over \(A\), so with
+\(π_{A} ∘ k = q\), gives \(g = π_{X} ∘ k\), and
+\(p ∘ g = p ∘ π_{X} ∘ k = f ∘ π_{A} ∘ k = f ∘ q\): \(g\) is a map over
+\(B\).}
+\step{A bijection.}{}{The two constructions are inverse: \(π_{X} ∘ \hat{g} = g\) by step 2,
+and \(k\) is the map that step 2 attaches to \(π_{X} ∘ k\), by the
+uniqueness in step 2.}
+\step{Naturality.}{This is how \(f^{*}\) was defined on maps.}{The bijection is natural: in \((Y, q)\) both sides change by composing
+on the right with a map over \(A\); in \((X, p)\), a map \(h\) over
+\(B\) acts by \(h\) on the left side and by \(f^{*}(h)\) on the right,
+and \(π_{X^{\prime}} ∘ f^{*}(h) = h ∘ π_{X}\). ∎}
+\end{steps}
+
+\head{Locally cartesian closed categories}
+
+A locally cartesian closed category is one that is ``cartesian closed in
+families''.
+
+\nexttarget{it-\bookid-18.6}\statement{Definition 18.6}{Locally cartesian closed category}{Riehl 4.6.2}{A category \(𝒞\) is \emph{locally cartesian closed} if every slice
+\(𝒞/B\) is cartesian closed (\xref{it-V-17.4}{Definition 17.4}).}
+
+By \xref{it-V-18.7}{Theorem 18.7}, this happens exactly when pulling
+back has a right adjoint.
+
+\nexttarget{it-\bookid-18.7}\statement{Theorem 18.7}{}{Riehl 4.6.6}{Let \(𝒞\) have pullbacks. Then \(𝒞\) is locally cartesian closed if and
+only if every pullback functor \(f^{*}\) has a right adjoint, written
+\(Π_{f}\). In that case every map \(f\;{:}\;A → B\) gives three adjoint
+functors between \(𝒞/A\) and \(𝒞/B\):
+
+\nopagebreak
+
+\display{\Sigma_f \;\dashv\; f^* \;\dashv\; \Pi_f}}
+
+\figVeighteenTriple
+
+Pulling back is then also a left adjoint, so it preserves colimits: sums
+and quotients are \emph{stable under pullback}
+(\xref{ex-V-18.12}{exercise 18.12}). Restricted to subsets, \(Σ_{f}\),
+followed by an image, and \(Π_{f}\) give the quantifiers \(∃_{f}\) and
+\(∀_{f}\) of \xref{ex-V-15.15}{exercise 15.15}
+(\xref{ex-V-18.11}{exercise 18.11}).
+
+The ``if'' part is \xref{it-V-18.9}{Proposition 18.9} below, with its
+proof. We only sketch the ``only if'' part. For \((Y, q)\) in \(𝒞/A\),
+the map \(q\) is also a map \(Σ_{f}(Y, q) → (A, f)\) in \(𝒞/B\).
+Composing with it maps the exponential of \(Σ_{f}(Y, q)\) by \((A, f)\)
+to the exponential of \((A, f)\) by itself, both taken in \(𝒞/B\);
+\(Π_{f}(Y, q)\) is the pullback of this map along the map from the
+terminal object \((B, 1_{B})\) that names the identity of \((A, f)\).
+
+In \(\mathbf{Set}\), this cuts out, over each \(b ∈ B\), the functions
+\(s\;{:}\;f^{-1}(b) → Y\) with \(q ∘ s = 1\): the sections of \(q\) over
+\(f^{-1}(b)\). The details are in Riehl 4.6.6.
+
+\nexttarget{it-\bookid-18.8}\statement{Proposition 18.8}{Presheaves}{Riehl 4.6.9 and 4.6.10}{Let \(𝒞\) be small and \(X\) a presheaf on \(𝒞\). Then
+\([𝒞^{\mathrm{op}}, \mathbf{Set}]/X ≃ [E(X)^{\mathrm{op}}, \mathbf{Set}]\)
+(\xref{ex-V-18.15}{exercise 18.15}). Since presheaf categories are
+cartesian closed (\xref{it-V-17.5}{Theorem 17.5}), every slice of a
+presheaf category is cartesian closed: presheaf categories are locally
+cartesian closed.}
+
+\head{Exponentials in a slice}
+
+\nexttarget{it-\bookid-18.9}\statement{Proposition 18.9}{Exponentials in a slice}{}{Let \(𝒞\) have pullbacks, and suppose that every pullback functor
+\(a^{*}\) has a right adjoint \(Π_{a}\). Then every slice \(𝒞/B\) is
+cartesian closed, and the exponential of \((X, p)\) by \((A, a)\) is
+\(Π_{a}\,a^{*}(X, p)\). In particular \(𝒞\) is locally cartesian closed.}
+
+\emph{Proof.} The slice \(𝒞/B\) has finite products: \((B, 1_{B})\) is
+terminal (\xref{ex-V-18.2}{exercise 18.2}), and the product of
+\((A, a)\) and \((Y, q)\) is the pullback \(A ×_{B} Y\) with the map
+\(a ∘ π_{A}\) to \(B\) (\xref{ex-V-18.4}{exercise 18.4}).
+
+That object is \(Σ_{a}\,a^{*}(Y, q)\): pull \((Y, q)\) back along \(a\),
+then compose with \(a\). So taking the product with \((A, a)\) is the
+functor \(Σ_{a} ∘ a^{*}\). Since \(Σ_{a} ⊣ a^{*}\)
+(\xref{it-V-18.5}{Theorem 18.5}) and \(a^{*} ⊣ Π_{a}\), we get,
+naturally in \((Y, q)\) and \((X, p)\),
+
+\display{\begin{aligned} (\mathcal{C}/B)\big(\Sigma_a a^*(Y, q), (X, p)\big) &\cong (\mathcal{C}/A)\big(a^*(Y, q), a^*(X, p)\big) \\ &\cong (\mathcal{C}/B)\big((Y, q), \Pi_a a^*(X, p)\big) \end{aligned}}
+
+So the product with \((A, a)\) has the right adjoint \(Π_{a} ∘ a^{*}\),
+which is what an exponential by \((A, a)\) means. ∎
+
+\head{Example: families of sets}
+
+This is the example of the second drawing. Let \(A = \{1, 2, 3\}\),
+\(B = \{x, y\}\), and \(f(1) = f(2) = x\), \(f(3) = y\). By
+\xref{ex-V-18.5}{exercise 18.5}, an object of \(\mathbf{Set}/A\) is a
+family \((Y_{1}, Y_{2}, Y_{3})\) of sets, and an object of
+\(\mathbf{Set}/B\) a pair \((X_{x}, X_{y})\). Then
+
+\display{\begin{aligned} f^*(X_x, X_y) &= (X_x, X_x, X_y) \\ \Sigma_f(Y_1, Y_2, Y_3) &= (Y_1 + Y_2,\ Y_3) \\ \Pi_f(Y_1, Y_2, Y_3) &= (Y_1 \times Y_2,\ Y_3) \end{aligned}}
+
+Check \(Σ_{f} ⊣ f^{*}\): a map
+\((Y_{1} + Y_{2}, Y_{3}) → (X_{x}, X_{y})\) over \(B\) is a triple of
+functions \(Y_{1} → X_{x}\), \(Y_{2} → X_{x}\), \(Y_{3} → X_{y}\), that
+is, a map \((Y_{1}, Y_{2}, Y_{3}) → (X_{x}, X_{x}, X_{y})\) over \(A\).
+
+Check \(f^{*} ⊣ Π_{f}\): a map
+\((X_{x}, X_{x}, X_{y}) → (Y_{1}, Y_{2}, Y_{3})\) is a triple
+\(X_{x} → Y_{1}\), \(X_{x} → Y_{2}\), \(X_{y} → Y_{3}\), that is, a pair
+\(X_{x} → Y_{1} × Y_{2}\), \(X_{y} → Y_{3}\), a map
+\((X_{x}, X_{y}) → Π_{f}(Y_{1}, Y_{2}, Y_{3})\).
+
+The first check uses that maps out of a sum are pairs, the second that
+maps into a product are pairs: \(Σ_{f} ⊣ f^{*} ⊣ Π_{f}\) is
+``\(+ ⊣ Δ ⊣ ×\)'' of \xref{it-V-15.6}{Proposition 15.6}, done over each
+point of \(B\).
+
+The exponential in \(\mathbf{Set}/A\) is also computed fibre by fibre:
+the exponential of \((Z_{1}, Z_{2}, Z_{3})\) by
+\((Y_{1}, Y_{2}, Y_{3})\) has as fibre over \(a\) the set of functions
+\(Y_{a} → Z_{a}\).
+
+\begin{mistakes}
+\mistake{Taking the product in \(𝒞/B\) to be the product \(X × Y\) of \(𝒞\).}{It is the pullback \(X ×_{B} Y\), with its map to \(B\)
+(\xref{ex-V-18.4}{exercise 18.4}).}
+\mistake{Taking the terminal object of \(𝒞/B\) to be built from the terminal
+object of \(𝒞\).}{It is \((B, 1_{B})\); the only map from \((X, p)\) to it is \(p\).}
+\mistake{Getting the order of the adjoints wrong.}{Composing is on the left and \(Π_{f}\) on the right,
+\(Σ_{f} ⊣ f^{*} ⊣ Π_{f}\); in \(\mathbf{Set}\), \(Σ\) is a sum and \(Π\)
+a product of fibres.}
+\mistake{Thinking that a locally cartesian closed category is cartesian closed.}{It is when it has a terminal object 1, since \(𝒞 ≅ 𝒞/1\)
+(\xref{ex-V-18.2}{exercises 18.2} and \xref{ex-V-18.13}{18.13}); sets
+with injective functions form a locally cartesian closed category
+without a terminal object (Riehl 4.6.5).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+Toposes are locally cartesian closed. Book VIII proves that for every
+object \(B\) of a topos \(ℰ\) the slice \(ℰ/B\) is again a topos, and
+that every pullback functor has both adjoints,
+\(Σ_{f} ⊣ f^{*} ⊣ Π_{f}\). Because \(f^{*}\) is then a left adjoint, it
+preserves colimits, and Book VIII deduces that epimorphisms are stable
+under pullback and that every map into the initial object is an
+isomorphism.
+
+Restricted to subobjects, \(Σ_{f}\) (followed by an image) and \(Π_{f}\)
+become the quantifiers \(∃_{f}\) and \(∀_{f}\) of the internal logic, as
+\xref{ex-V-18.11}{exercise 18.11} shows in \(\mathbf{Set}\). Book VII
+meets \(\mathbf{Set}/I\) as the topos of ``bundles over \(I\)''. Comma
+categories return in \xref{sec-V-22}{section 22}.
+
+\takeaway{A slice \(𝒞/B\) is the category of families indexed by \(B\). Pulling
+back along \(f\) reindexes; its left adjoint \(Σ_{f}\) is the sum over
+fibres, and its right adjoint \(Π_{f}\), which exists for every \(f\)
+exactly when \(𝒞\) is locally cartesian closed, is the product over
+fibres.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-18.1}{18.1},
+\xref{ex-\bookid-18.4}{18.4}, \xref{ex-\bookid-18.5}{18.5},
+\xref{ex-\bookid-18.11}{18.11}, \xref{ex-\bookid-18.12}{18.12}.
+
+\exercise{18.1}{}{}{Let \(P\) be an ordered set, seen as a category, and \(b ∈ P\). Describe
+the slice \(P/b\) and the coslice \(b/P\).}
+\exercise{18.2}{}{}{Show that \((B, 1_{B})\) is a terminal object of \(𝒞/B\), and that if
+\(𝒞\) has a terminal object 1, then \(𝒞/1 ≅ 𝒞\).}
+\exercise{18.3}{}{cf. Riehl, 1.3, ex. 1.3.vii}{Check that the comma category \((A ⇒ G)\) of
+\xref{it-V-6.1}{Definition 6.1} is \(A ↓ G\), that \(𝒞/B\) is
+\(1_{𝒞} ↓ B\) and that \(B/𝒞\) is \(B ↓ 1_{𝒞}\). What are the projection
+functors in each case?}
+\exercise{18.4}{}{cf. Riehl 4.6.4}{Let \(𝒞\) have pullbacks. Show that the product of \((X, p)\) and
+\((Y, q)\) in \(𝒞/B\) is the pullback \(X ×_{B} Y\) of \(p\) and \(q\),
+with the map \(p ∘ π_{X}\) to \(B\).}
+\exercise{18.5}{}{cf. Riehl 4.6.7}{Show that \(\mathbf{Set}/B\) is equivalent to the functor category
+\([B, \mathbf{Set}]\), where \(B\) is seen as a discrete category.}
+\exercise{18.6}{}{}{In \(\mathbf{Set}\), let \(f\;{:}\;A → B\) be the inclusion of a subset.
+Show that \(f^{*}(X, p)\) is isomorphic to \(p^{-1}(A)\), with the
+restriction of \(p\).}
+\exercise{18.7}{}{}{For the unique map \(f\;{:}\;A → 1\) in \(\mathbf{Set}\), describe
+\(f^{*}\), \(Σ_{f}\) and \(Π_{f}\).}
+\exercise{18.8}{}{}{Show that the coslice \(1/\mathbf{Set}\) is the category of pointed
+sets: sets with a chosen element, and functions that preserve it.}
+\exercise{18.9}{◆}{cf. Riehl 2.4.7}{Prove \xref{it-V-18.3}{Proposition 18.3}.}
+\exercise{18.10}{◆}{}{Let \(K\;{:}\;𝒞 → 𝒟\) be a functor and \(D\) an object of \(𝒟\). Show
+that \(K ↓ D\) is the category of elements of the presheaf
+\(𝒟(K({−}), D)\) on \(𝒞\).}
+\exercise{18.11}{◆}{}{Let \(f\;{:}\;A → B\) be a function and \(U ⊆ A\), seen as the object
+(\(U\), inclusion) of \(\mathbf{Set}/A\). Compute \(Σ_{f}(U)\) and
+\(Π_{f}(U)\), and compare them with the sets \(∃_{f}U\) and \(∀_{f}U\)
+of \xref{ex-V-15.15}{exercise 15.15}.}
+\exercise{18.12}{◆}{}{Show that in a locally cartesian closed category every pullback functor
+preserves all colimits that exist. Deduce that in \(\mathbf{Set}\),
+\(A ×_{B} (X + Y) ≅ (A ×_{B} X) + (A ×_{B} Y)\) for maps
+\(f\;{:}\;A → B\), \(p\;{:}\;X → B\) and \(q\;{:}\;Y → B\).}
+\exercise{18.13}{◆}{cf. Riehl 4.6.3 and 4.6.4}{Show that a locally cartesian closed category has pullbacks, and that if
+it also has a terminal object, it is cartesian closed and has all finite
+limits.}
+\exercise{18.14}{◆}{}{Show that \(\mathbf{Grp}\) and \(\mathbf{Vect}_{k}\) are not locally
+cartesian closed.}
+\exercise{18.15}{★}{cf. Riehl 4.6.9}{Prove \xref{it-V-18.8}{Proposition 18.8}: for a presheaf \(X\) on a
+small category \(𝒞\),
+\([𝒞^{\mathrm{op}}, \mathbf{Set}]/X ≃ [E(X)^{\mathrm{op}}, \mathbf{Set}]\).}
+
+\hinthead
+
+\hint{18.9}{By the Yoneda lemma, \(\tilde{x} ∘ H_{f}\) corresponds to the element
+\(X(f)(x)\).}
+\hint{18.10}{Write out both definitions; the condition on maps is the same equation.}
+\hint{18.11}{Work fibre by fibre: the fibre of \(U\) over \(a\) has one element if
+\(a ∈ U\) and none otherwise.}
+\hint{18.12}{\(f^{*}\) is a left adjoint.}
+\hint{18.13}{A pullback of \(X → C ← Y\) is a product in \(𝒞/C\).}
+\hint{18.14}{Use \xref{ex-V-18.13}{exercises 18.13} and \xref{ex-V-17.5}{17.5}, and
+look at the trivial group.}
+\hint{18.15}{Send \(a\;{:}\;Y ⇒ X\) to the presheaf \((A, x) ↦ a_{A}^{-1}(x)\) on
+\(E(X)\); in the other direction, take disjoint unions of fibres, as in
+\xref{ex-V-18.5}{exercise 18.5}.}

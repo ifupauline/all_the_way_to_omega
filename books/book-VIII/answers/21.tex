@@ -1,0 +1,136 @@
+\answerhead{sec-\bookid-21}{21}{Localic toposes and open maps}
+
+\answer{21.1}{}{\(y(U)(V)\) has one element if \(V ≤ U\) and is empty otherwise. Let
+\(⋁_{i}V_{i} = V\). A matching family on the \(V_{i}\) exists iff all
+\(V_{i} ≤ U\), iff \(V ≤ U\), and then the gluing exists and is unique;
+so \(y(U)\) is a sheaf, and \(y(U) → 1\) is monic. Conversely let \(A\)
+be a subsheaf of 1, and let \(U\) be the join of all \(V\) with
+\(A(V) ≠ ∅\). These \(V\) cover \(U\) and their elements match, so
+\(A(U) ≠ ∅\). Hence \(A(V) ≠ ∅\) iff \(V ≤ U\), that is, \(A = y(U)\).
+Clearly \(U ≤ U^{\prime}\) iff \(y(U) ⊆ y(U^{\prime})\). ∎}
+\answer{21.2}{}{If \(x ∈ f(V ∩ f^{-1}(U))\), then \(x = f(v)\) with \(v ∈ V\) and
+\(f(v) ∈ U\), so \(x ∈ f(V) ∩ U\). If \(x ∈ f(V) ∩ U\), then
+\(x = f(v)\) with \(v ∈ V\), and \(f(v) = x ∈ U\) gives
+\(v ∈ f^{-1}(U)\). ∎}
+\answer{21.3}{}{An open set of \(X × Y\) is a union of boxes \(U × V\) with \(U\), \(V\)
+open. The image of a box is \(U\) if \(V ≠ ∅\), and \(∅\) otherwise.
+Images commute with unions, so the image of an open set is open. ∎}
+\answer{21.4}{}{\(\operatorname{PSh}(P) = \operatorname{Sh}(P, J)\) for the trivial
+topology \(J\), and \(P\) is a poset, so \(\operatorname{PSh}(P)\) is
+localic by \xref{it-VIII-21.2}{Theorem 21.2}. Its locale has frame
+\(\operatorname{Sub}(1)\). A subpresheaf \(A\) of 1 is given by the set
+\(\{p\;{:}\;A(p) ≠ ∅\}\), which is closed downwards because of
+restriction, and every down-closed set occurs. So the frame is the set
+of down-sets of \(P\), ordered by inclusion. ∎}
+\answer{21.5}{}{\(\operatorname{Sh}(X)\) is cocomplete, and
+\(\operatorname{Sub}(1) ≅ 𝒪(X)\) by \xref{ex-VIII-21.1}{exercise 21.1}.
+So \(\mathrm{Loc}(\mathrm{Sh}(X))\) \(= X\), and
+\xref{it-VIII-21.3}{Theorem 21.3} gives
+\(\operatorname{Hom}(\operatorname{Sh}(X), \operatorname{Sh}(Y)) ≃\)
+Maps\((X, Y)\). ∎}
+\answer{21.6}{}{Let \(f\;{:}\;Y → X\) and \(g\;{:}\;X → Z\) be open. Then
+\((g ∘ f)^{-1} = f^{-1} ∘ g^{-1}\) has the left adjoint
+\(g_{!} ∘ f_{!}\). Moreover
+\(g_{!}(f_{!}(V ∧ f^{-1}(g^{-1}(U)))) = g_{!}(f_{!}(V) ∧ g^{-1}(U)) = g_{!}(f_{!}(V)) ∧ U\),
+by the Frobenius identities of \(f\) and of \(g\). ∎}
+\answer{21.7}{}{\(f^{-1}\) is a right adjoint, so it preserves all meets. For
+implication, \(W ≤ f^{-1}(U ⇒ U^{\prime})\) iff
+\(f_{!}(W) ≤ (U ⇒ U^{\prime})\) iff \(f_{!}(W) ∧ U ≤ U^{\prime}\) iff
+\(f_{!}(W ∧ f^{-1}(U)) ≤ U^{\prime}\) iff
+\(W ∧ f^{-1}(U) ≤ f^{-1}(U^{\prime})\) iff
+\(W ≤ (f^{-1}(U) ⇒ f^{-1}(U^{\prime}))\). This holds for all \(W\), so
+the two elements are equal. ∎}
+\answer{21.8}{}{\(ℝ\) is \(T_{1}\). If the locale map were open,
+\xref{it-VIII-21.8}{Proposition 21.8} (c) would make the inclusion an
+open map, so its image \(F\) would be open. Then \(F\) is open and
+closed in \(ℝ\), so \(F = ∅\) or \(F = ℝ\), since \(ℝ\) is connected: a
+contradiction. If \(G ⊆ ℝ\) is open, then an open subset of \(G\) is
+open in \(ℝ\), so the inclusion is an open continuous map and hence an
+open locale map. ∎}
+\answer{21.9}{}{By \xref{ex-VIII-21.1}{exercise 21.1}, \(\operatorname{Sub}(1)\) in
+\(\operatorname{Sh}(X)\) is \(𝒪(X)\), and \(\operatorname{Sub}(1)\) in
+\(\operatorname{Sh}(Y)\) is \(𝒪(Y)\). On these,
+\(\operatorname{Sh}(f)^{*}\) is \(f^{-1}\). So \(∃_{f}\) at \(E = 1\) is
+a left adjoint of \(f^{-1}\), and left adjoints between posets are
+unique. ∎}
+\answer{21.10}{\xref{it-VIII-21.2}{Theorem 21.2} (iii) says what localic toposes have:
+enough arrows out of subterminals. Test it on the \(G\)-set with the
+fewest fixed points.}{The subobjects of 1 in \(BG\) are \(∅\) and 1. An arrow \(1 → G\), for
+\(G\) acting on itself by right multiplication, is a fixed point of this
+action, and there is none because \(G\) has more than one element. So
+the only arrow from a subterminal into the \(G\)-set \(G\) is \(∅ → G\).
+This is not epic. By \xref{it-VIII-21.2}{Theorem 21.2} the topos \(BG\)
+is not localic. ∎}
+\answer{21.11}{}{The \(G\)-set 1 has only the subobjects \(∅\) and 1, so
+\(\mathcal{O}(\mathrm{Loc}\,BG)=\{0,1\}\) and \(\mathrm{Loc}(BG)\)
+\(= 1\), the one-point locale. By \xref{it-VIII-21.3}{Theorem 21.3},
+\(\operatorname{Hom}(BG, \operatorname{Sh}(Y)) ≃\) Maps\((1, Y)\), the
+set of points of \(Y\) with the order \(p ≤ q\) iff
+\(p^{-1}(V) ≤ q^{-1}(V)\) for all \(V\). So localic toposes do not see
+the group at all. ∎}
+\answer{21.12}{Everything is an adjunction, so unfold each symbol by its defining
+equivalence until \(U\) and \(U^{\prime}\) stand alone.}{Let \(f\) be open and \(V ∈ 𝒪(Y)\). For \(U\), \(U^{\prime} ∈ 𝒪(X)\):
+\(U^{\prime} ≤ f_{*}(V ⇒ f^{-1}(U))\) iff
+\(f^{-1}(U^{\prime}) ≤ (V ⇒ f^{-1}(U))\) iff
+\(V ∧ f^{-1}(U^{\prime}) ≤ f^{-1}(U)\) iff
+\(f_{!}(V ∧ f^{-1}(U^{\prime})) ≤ U\) iff \(f_{!}(V) ∧ U^{\prime} ≤ U\)
+iff \(U^{\prime} ≤ (f_{!}(V) ⇒ U)\). So the image of the open sublocale
+\(V\) is the open sublocale \(f_{!}(V)\).
+
+Conversely, suppose that for each \(V\) the image nucleus is
+\(W ↦ (f_{!}(V) ⇒ W)\) for some element which we call \(f_{!}(V)\). The
+first two equivalences above did not use that \(f\) is open, and they
+give: \(f_{!}(V) ∧ U^{\prime} ≤ U\) iff
+\(V ∧ f^{-1}(U^{\prime}) ≤ f^{-1}(U)\). For \(U^{\prime} = 1\) this says
+\(f_{!} ⊣ f^{-1}\). Using the adjunction on the right side,
+\(f_{!}(V) ∧ U^{\prime} ≤ U\) iff \(f_{!}(V ∧ f^{-1}(U^{\prime})) ≤ U\),
+for all \(U\). So
+\(f_{!}(V) ∧ U^{\prime} = f_{!}(V ∧ f^{-1}(U^{\prime}))\). ∎}
+\answer{21.13}{}{Let \(S = \{a, b\}\) with the indiscrete topology and
+\(f\;{:}\;\{a\} → S\) the inclusion. Its image \(\{a\}\) is not open in
+\(S\), so \(f\) is not open. But
+\(f^{-1}\;{:}\;\{∅, S\} → \{∅, \{a\}\}\) is an isomorphism of frames, so
+the locale map is an isomorphism, hence open. The codomain \(S\) is not
+\(T_{1}\): the point \(a\) is not closed. ∎}
+\answer{21.14}{For surjective continuous maps, \(f(C) = (f ∘ g)(g^{-1}(C))\).}{Put \(h = f ∘ g\), so \(h^{*} = g^{*} ∘ f^{*}\), and for
+\(C ∈ \operatorname{Sub}(f^{*}E)\) let \(∃_{f}(C) = ∃_{h}(g^{*}C)\). As
+\(g\) is a surjection, \(g^{*}\) is faithful, so \(C ⊆ C^{\prime}\) iff
+\(g^{*}C ⊆ g^{*}C^{\prime}\) (\xref{sec-VIII-16}{section 16}).
+
+\emph{Adjunction.} For \(A ∈ \operatorname{Sub}(E)\):
+\(∃_{h}(g^{*}C) ⊆ A\) iff \(g^{*}C ⊆ g^{*}(f^{*}A)\) iff \(C ⊆ f^{*}A\).
+So \(∃_{f}\) is left adjoint to \(f^{*}\).
+
+\emph{Naturality.} For \(α\;{:}\;E^{\prime} → E\), with
+\(β = f^{*}(α)\):
+\(∃_{f}(β^{-1}(C)) = ∃_{h}(g^{*}(β^{-1}(C))) = ∃_{h}(g^{*}(β)^{-1}(g^{*}C)) = α^{-1}(∃_{h}(g^{*}C)) = α^{-1}(∃_{f}(C))\),
+since \(g^{*}\) preserves pullbacks and \(h\) is open. So \(f\) is open.
+∎}
+\answer{21.15}{\(L\) was built to have the same subterminals as \(ℰ\). Sub is
+represented by \(Ω\), and a sheaf on \(L\) is determined by its values
+at subterminals, so agreement on subterminals spreads to all objects.}{Write \(L=\mathrm{Loc}\,\mathcal{E}\). The morphism \(η\) corresponds to
+the inclusion functor \(𝒪(L) = \operatorname{Sub}(1) → ℰ\), so
+\(η^{*}(y(U)) = U\). Hence
+\(η_{*}(E)(U) ≅ \operatorname{Hom}(y(U), η_{*}E) ≅ ℰ(U, E)\).
+
+\emph{The object \(Ω\).} So
+\(η_{*}(Ω_{ℰ})(U) ≅ ℰ(U, Ω_{ℰ}) ≅ \operatorname{Sub}(U) = {↓}U\), the
+subobjects of 1 contained in \(U\). This is \(Ω(U)\) for the subobject
+classifier \(Ω\) of \(\operatorname{Sh}(L)\). As in the proof of
+\xref{it-VIII-21.8}{Proposition 21.8} (a), the action of \(η^{*}\) on
+subobjects is composition with an arrow \(λ\;{:}\;Ω → η_{*}(Ω_{ℰ})\),
+and \(λ_{U}\) sends \(U^{\prime} ≤ U\) to
+\(η^{*}(y(U^{\prime})) = U^{\prime}\). So \(λ\) is an isomorphism.
+
+\emph{All \(F\).} Hence
+\(η^{*}\;{:}\;\operatorname{Sub}(F) → \operatorname{Sub}(η^{*}F)\) is
+the composite
+\(\operatorname{Sub}(F) ≅ \operatorname{Hom}(F, Ω) ≅ \operatorname{Hom}(F, η_{*}Ω_{ℰ}) ≅ ℰ(η^{*}F, Ω_{ℰ}) ≅ \operatorname{Sub}(η^{*}F)\),
+a bijection. It preserves and reflects order, because it preserves
+meets.
+
+\emph{Conclusion.} The inverse of an isomorphism is a left adjoint, and
+the inverses are natural in \(F\) because \(η^{*}\) commutes with
+pullback. So \(η\) is open. As \(η^{*}\) is injective on subobjects, it
+is faithful, by the argument of \xref{it-VIII-21.10}{Theorem 21.10},
+step 6. ∎}

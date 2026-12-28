@@ -1,0 +1,449 @@
+\gdef\seclabel{When needed}\sectionpage{8}{Connected spaces}{after Munkres, §23--§25\par\lab{You need} \xref{sec-IV-3}{Sections 3} (subspaces), \xref{sec-IV-4}{4} (closure)
+and \xref{sec-IV-5}{5} (continuous maps, the pasting lemma);
+\xref{sec-I-18}{Book I, section 18} (equivalence relations)\par\lab{When needed:} for connected spaces, before \xref{sec-VII-25}{Book VII, section 25}.}
+
+\head{The question}
+
+When is a space in one piece? We need a definition that uses only the
+open sets, and a way to prove that a whole line, or a whole disc, is in
+one piece.
+
+\head{The idea}
+
+A connected space is one that comes in one piece: it cannot be cut into
+two parts that are each open, that is, each a union of
+``neighbourhoods'' of its points. Such a cut is called a
+\emph{separation}.
+
+\figIVeightIdea
+
+The word ``open'' is essential. The interval \([{−}1, 1]\) is the union
+of the disjoint non-empty sets \([{−}1, 0]\) and \((0, 1]\), but this is
+not a separation, since \([{−}1, 0]\) is not open in \([{−}1, 1]\):
+every interval around 0 reaches into \((0, 1]\). On the other hand, in
+the subspace \(Y = [{−}1, 0) ∪ (0, 1]\) both \([{−}1, 0)\) and
+\((0, 1]\) are open in \(Y\), though not in \(ℝ\), and \(Y\) is not
+connected.
+
+\figIVeightCut
+
+\head{What connected means}
+
+\nexttarget{it-\bookid-8.1}\statement{Definition 8.1}{Connected space}{Munkres, §23}{Let \(X\) be a topological space. A \emph{separation} of \(X\) is a pair
+\(U\), \(V\) of disjoint non-empty open subsets of \(X\) with
+\(U ∪ V = X\). The space \(X\) is \emph{connected} if it has no
+separation. A subset of \(X\) is \emph{connected} if it is connected as
+a subspace (\xref{sec-IV-3}{section 3}). By this definition the empty
+space and every one-point space are connected.}
+
+\nexttarget{it-\bookid-8.2}\statement{Proposition 8.2}{}{}{A space \(X\) is connected if and only if the only subsets of \(X\) that
+are both open and closed (\emph{clopen}) are \(∅\) and \(X\).}
+
+\emph{Proof.} If \(U\), \(V\) is a separation, then \(U\) is open, it is
+closed because its complement \(V\) is open, and \(U ≠ ∅\), \(X\).
+Conversely, if \(A\) is clopen and \(A ≠ ∅\), \(X\), then \(A\),
+\(X ∖ A\) is a separation. ∎
+
+\xref{it-IV-8.2}{Proposition 8.2} puts it another way. A clopen set
+describes a property that holds on an open region and fails on an open
+region, a switch that is either on or off with no transition zone. A
+space is connected exactly when every such switch is constantly on or
+constantly off. Equivalently, every continuous map from \(X\) to the
+two-point discrete space \(\{0, 1\}\) is constant
+(\xref{ex-IV-8.4}{exercise 8.4}): you cannot colour a connected space
+with two colours continuously.
+
+The theorems of this section give the standard method for proving that
+something holds everywhere on a connected space \(X\): show that the set
+of points where it holds is non-empty, open and closed. Then it is all
+of \(X\). \xref{ex-IV-8.15}{Exercise 8.15} uses this method.
+
+\head{Building connected sets}
+
+\nexttarget{it-\bookid-8.3}\statement{Lemma 8.3}{}{Munkres, Lemma 23.2}{If \(U\), \(V\) is a separation of \(X\) and \(Y ⊆ X\) is connected,
+then \(Y ⊆ U\) or \(Y ⊆ V\).}
+
+\emph{Proof.} \(Y ∩ U\) and \(Y ∩ V\) are open in \(Y\), disjoint, and
+their union is \(Y\). As \(Y\) is connected, they cannot both be
+non-empty. ∎
+
+\nexttarget{it-\bookid-8.4}\statement{Theorem 8.4}{}{Munkres, Theorem 23.3}{Let $A_i$ \((i ∈ I)\) be connected subsets of \(X\) that have a point
+\(p\) in common. Then their union is connected.}
+
+\emph{Proof.} Let \(Y = ⋃A_{i}\) and suppose \(U\), \(V\) is a
+separation of \(Y\), with \(p ∈ U\) say. Each \(A_{i}\) is a connected
+subset of \(Y\) (its topology as a subspace of \(Y\) is the same as its
+topology as a subspace of \(X\), \xref{it-IV-3.4}{Proposition 3.4}), so
+by \xref{it-IV-8.3}{Lemma 8.3} it lies in \(U\) or in \(V\). It contains
+\(p ∈ U\), so \(A_{i} ⊆ U\). Hence \(Y ⊆ U\) and \(V = ∅\), a
+contradiction. ∎
+
+\nexttarget{it-\bookid-8.5}\statement{Theorem 8.5}{}{Munkres, Theorem 23.4}{If \(A ⊆ X\) is connected and \(A ⊆ B ⊆ \overline{A}\), then \(B\) is
+connected. In particular, the closure of a connected set is connected.}
+
+\emph{Proof.} Let \(U\), \(V\) be a separation of \(B\). By
+\xref{it-IV-8.3}{Lemma 8.3}, \(A\) lies in one of them, say \(A ⊆ U\).
+The set \(U = B ∖ V\) is closed in \(B\), and the closure of \(A\) in
+the subspace \(B\) is \(\overline{A} ∩ B\)
+(\xref{it-IV-4.7}{Theorem 4.7}), so \(\overline{A} ∩ B ⊆ U\). But
+\(B ⊆ \overline{A}\), so \(B = \overline{A} ∩ B ⊆ U\), and \(V = ∅\), a
+contradiction. ∎
+
+\nexttarget{it-\bookid-8.6}\statement{Theorem 8.6}{}{Munkres, Theorem 23.5}{If \(f\;{:}\;X → Y\) is continuous and \(X\) is connected, then \(f(X)\)
+is connected.}
+
+\emph{Proof.} Suppose \(U\), \(V\) is a separation of \(f(X)\). Then
+\(U = U^{\prime} ∩ f(X)\) and \(V = V^{\prime} ∩ f(X)\) for open sets
+\(U^{\prime}\), \(V^{\prime}\) of \(Y\), and
+\(f^{-1}(U) = f^{-1}(U^{\prime})\), \(f^{-1}(V) = f^{-1}(V^{\prime})\)
+are open in \(X\). They are disjoint, their union is \(X\), and they are
+non-empty because \(U\) and \(V\) are non-empty subsets of \(f(X)\). So
+they form a separation of \(X\), a contradiction. ∎
+
+Finite products of connected spaces are connected
+(\xref{it-IV-8.14}{Theorem 8.14} below). To find connected spaces to
+start from, we need one property of the real numbers.
+
+\head{Suprema: \(ℝ\) has no holes}
+
+Connectedness of \(ℝ\) is where the least upper bound property shows
+itself. In \(ℚ\) the irrational number \(\sqrt{2}\) splits \(ℚ\) into
+the open pieces of rationals below and above it, so \(ℚ\) is not
+connected. In \(ℝ\) there is no hole to cut through, and the supremum is
+the tool that finds the place where a supposed cut would have to be.
+
+\nexttarget{it-\bookid-8.7}\statement{Definition 8.7}{Upper bound, supremum}{}{Let \(A ⊆ ℝ\). An \emph{upper bound} of \(A\) is a number \(b\) with
+\(a ≤ b\) for every \(a ∈ A\), and \(A\) is \emph{bounded above} if it
+has one. A \emph{supremum} (or \emph{least upper bound}) of \(A\) is an
+upper bound \(c\) of \(A\) with \(c ≤ b\) for every upper bound \(b\) of
+\(A\). It is unique if it exists, and is written sup \(A\).}
+
+\emph{The least upper bound property of \(ℝ\).} Every non-empty subset
+of \(ℝ\) that is bounded above has a supremum. We take this as an axiom
+about the real numbers, alongside the rules of arithmetic and order of
+Book 0. It is exactly what \(ℚ\) lacks: the set of rationals \(x\) with
+\(x^{2} < 2\) is bounded above but has no rational supremum.
+
+We use it in this form: if \(c = \operatorname{sup}A\) and \(d < c\),
+then some \(a ∈ A\) has \(a > d\), since otherwise \(d\) would be a
+smaller upper bound.
+
+\Needspace{16\baselineskip}
+
+\head{The connected subsets of \(ℝ\)}
+
+\nexttarget{it-\bookid-8.8}\statement{Definition 8.8}{Interval}{}{A subset \(I ⊆ ℝ\) is an \emph{interval} if \(a\), \(b ∈ I\) and
+\(a < c < b\) imply \(c ∈ I\). Besides the intervals of the notation,
+this includes \(ℝ\), rays such as \((a, ∞)\) and \(({−}∞, a]\),
+one-point sets and \(∅\).}
+
+\nexttarget{it-\bookid-8.9}\statement{Theorem 8.9}{}{Munkres, Theorem 24.1 and Corollary 24.2}{A subset of \(ℝ\) is connected if and only if it is an interval. In
+particular \(ℝ\), every interval and every ray are connected.}
+
+The ``only if'' half is easy: if \(I\) is not an interval, there are
+\(a\), \(b ∈ I\) and \(c ∉ I\) with \(a < c < b\), and then
+\(I ∩ ({−}∞, c)\), \(I ∩ (c, ∞)\) is a separation of \(I\). The ``if''
+half is the proof walkthrough below. (Munkres proves it for every
+ordered set with the least upper bound property and no gaps; we only
+need \(ℝ\).)
+
+\head{Proof, step by step: intervals are connected (Theorem 8.9)}
+
+Let \(I ⊆ ℝ\) be an interval, and suppose that \(A\), \(B\) is a
+separation of \(I\). We derive a contradiction.
+
+\begin{steps}
+\step{Choose a point in each part.}{\(A\) and \(B\) are non-empty and disjoint, and \(I\) is an interval.}{Choose \(a ∈ A\) and \(b ∈ B\); renaming \(A\) and \(B\) if necessary,
+\(a < b\). Then \([a, b] ⊆ I\).}
+\step{Restrict to \([a, b]\).}{Open sets of \(I\) intersected with \([a, b]\) are open in the subspace
+\([a, b]\) (\xref{sec-IV-3}{section 3}).}{Let \(A_{0} = A ∩ [a, b]\) and \(B_{0} = B ∩ [a, b]\). They are open in
+\([a, b]\), disjoint, cover \([a, b]\), and \(a ∈ A_{0}\),
+\(b ∈ B_{0}\).}
+\step{Find the place of the cut.}{The least upper bound property.}{\(A_{0}\) is non-empty and bounded above by \(b\), so
+\(c = \operatorname{sup}A_{0}\) exists, and \(a ≤ c ≤ b\). So \(c\) lies
+in \(A_{0}\) or in \(B_{0}\).}
+\step{The point \(c\) is not in \(B_{0}\).}{\(B_{0} = W ∩ [a, b]\) for an open \(W ⊆ ℝ\), and \(W\) contains an open
+interval around \(c\) (\xref{it-IV-2.5}{Definition 2.5}); shrinking
+\(δ\) keeps the interval inside \([a, b]\).}{Suppose \(c ∈ B_{0}\). Then \(c ≠ a\). As \(B_{0}\) is open in
+\([a, b]\), there is \(δ > 0\) with \(δ ≤ c − a\) such that
+\((c − δ, c] ⊆ B_{0}\). This interval misses \(A_{0}\), and \(A_{0}\)
+has no element above \(c\), so \(c − δ\) is an upper bound of \(A_{0}\)
+smaller than \(c\): a contradiction.
+
+\figIVeightSup}
+\step{The point \(c\) is not in \(A_{0}\).}{The same argument on the right of \(c\). Here we use that between \(c\)
+and \(c + δ\) there are always more real numbers, the second order
+property Munkres asks of a ``linear continuum''.}{Suppose \(c ∈ A_{0}\). Then \(c ≠ b\), and as \(A_{0}\) is open in
+\([a, b]\) there is \(δ > 0\) with \(δ ≤ b − c\) and
+\([c, c + δ) ⊆ A_{0}\). Then \(c + δ/2 ∈ A_{0}\) is larger than sup
+\(A_{0}\): a contradiction. ∎}
+\end{steps}
+
+Apart from convenient names such as \(c − δ\) and \(c + δ/2\), the proof
+uses only the order of \(ℝ\): suprema exist, and between two numbers
+there is always a third.
+
+\head{The intermediate value theorem}
+
+\nexttarget{it-\bookid-8.10}\statement{Theorem 8.10}{Intermediate value theorem}{Munkres, Theorem 24.3}{Let \(X\) be connected and \(f\;{:}\;X → ℝ\) continuous. If \(a\),
+\(b ∈ X\) and \(r\) is a real number with \(f(a) ≤ r ≤ f(b)\), then
+\(f(c) = r\) for some \(c ∈ X\).}
+
+\emph{Proof.} \(f(X)\) is connected (\xref{it-IV-8.6}{Theorem 8.6}), so
+it is an interval (\xref{it-IV-8.9}{Theorem 8.9}). It contains \(f(a)\)
+and \(f(b)\), so it contains \(r\). ∎
+
+\head{Paths}
+
+\nexttarget{it-\bookid-8.11}\statement{Definition 8.11}{Path}{Munkres, §24}{A \emph{path} in \(X\) from \(x\) to \(y\) is a continuous map
+\(γ\;{:}\;[a, b] → X\) with \(γ(a) = x\) and \(γ(b) = y\). The space
+\(X\) is \emph{path connected} if any two of its points are joined by a
+path.}
+
+\nexttarget{it-\bookid-8.12}\statement{Proposition 8.12}{}{}{Every path-connected space is connected.}
+
+\emph{Proof.} Let \(U\), \(V\) be a separation of \(X\), with \(x ∈ U\)
+and \(y ∈ V\), and let \(γ\) be a path from \(x\) to \(y\). Its image
+\(γ([a, b])\) is connected (\xref{it-IV-8.9}{Theorems 8.9} and
+\xref{it-IV-8.6}{8.6}), so by \xref{it-IV-8.3}{Lemma 8.3} it lies in
+\(U\) or in \(V\). But it contains \(x\) and \(y\). ∎
+
+The converse is false. The \emph{topologist's sine curve}, the closure
+in \(ℝ^{2}\) of \(\{(x, \operatorname{sin}(1/x))\;{:}\;0 < x ≤ 1\}\), is
+connected, being the closure of a continuous image of \((0, 1]\)
+(\xref{it-IV-8.5}{Theorems 8.5} and \xref{it-IV-8.6}{8.6}), but it is
+not path connected; we do not prove the second half (Munkres, §24,
+Example 7).
+
+\figIVeightSine
+
+\head{Components: the pieces of a space}
+
+\nexttarget{it-\bookid-8.13}\statement{Definition 8.13}{Components}{Munkres, §25}{On a space \(X\), put \(x ∼ y\) when some connected subset of \(X\)
+contains both \(x\) and \(y\). This is an equivalence relation
+(\xref{it-IV-8.15}{Theorem 8.15}), and its classes are the
+\emph{components} of $X$. Putting \(x ≈ y\) when there is a path from
+\(x\) to \(y\) gives another equivalence relation, whose classes are the
+\emph{path components}. (For \(≈\), reverse a path by
+\(t ↦ γ(a + b − t)\), and join two paths end to end with the pasting
+lemma, \xref{it-IV-5.9}{Theorem 5.9}.)}
+
+\head{Finite products of connected spaces}
+
+\nexttarget{it-\bookid-8.14}\statement{Theorem 8.14}{Finite products of connected spaces}{Munkres, Theorem 23.6}{If \(X\) and \(Y\) are connected, so is \(X × Y\). By induction, every
+finite product \(X_{1} × \cdots × X_{n}\) of connected spaces is
+connected.}
+
+\figIVeightTee
+
+\emph{Proof.} If \(X\) or \(Y\) is empty, \(X × Y = ∅\) is connected.
+Otherwise fix \(a ∈ X\) and \(b ∈ Y\). For \(x ∈ X\) let
+\(T_{x} = (X × \{b\}) ∪ (\{x\} × Y)\), a ``\(T\)-shaped'' set.
+
+\emph{Each \(T_{x}\) is connected.} The map
+\(x^{\prime} ↦ (x^{\prime}, b)\) is a homeomorphism from \(X\) onto
+\(X × \{b\}\): it is continuous because its two components are
+(\xref{it-IV-3.9}{Theorem 3.9}), and its inverse is the restriction of
+the first projection. So \(X × \{b\}\) is connected by
+\xref{it-IV-8.6}{Theorem 8.6}, and likewise \(\{x\} × Y\). These two
+sets share the point \((x, b)\), so \(T_{x}\) is connected by
+\xref{it-IV-8.4}{Theorem 8.4}.
+
+\emph{Their union is connected.} All the sets \(T_{x}\) contain the
+point \((a, b)\), and their union is \(X × Y\), because
+\((x, y) ∈ \{x\} × Y ⊆ T_{x}\). By \xref{it-IV-8.4}{Theorem 8.4} again,
+\(X × Y\) is connected. For \(n\) factors, use that
+\(X_{1} × \cdots × X_{n}\) is homeomorphic to
+\((X_{1} × \cdots × X_{n-1}) × X_{n}\). ∎
+
+In fact every product of connected spaces is connected in the product
+topology (Munkres, §23, ex. 10); we do not need this.
+
+\head{Components are connected and closed}
+
+\nexttarget{it-\bookid-8.15}\statement{Theorem 8.15}{Components}{Munkres, Theorem 25.1}{The relation \(∼\) of \xref{it-IV-8.13}{Definition 8.13} is an
+equivalence relation. Its classes, the components of \(X\), are
+connected and closed, pairwise disjoint, and they cover \(X\). Every
+non-empty connected subset of \(X\) lies in exactly one component.}
+
+\emph{Proof.} \emph{Equivalence relation.} \(x ∼ x\) because \(\{x\}\)
+is connected, and \(∼\) is clearly symmetric. If \(A\) is connected and
+contains \(x\) and \(y\), and \(B\) is connected and contains \(y\) and
+\(z\), then \(A ∪ B\) is connected by \xref{it-IV-8.4}{Theorem 8.4}
+(common point \(y\)) and contains \(x\) and \(z\). So \(∼\) is an
+equivalence relation, and its classes are disjoint and cover \(X\)
+(\xref{sec-I-18}{Book I, section 18}).
+
+\emph{Connected sets lie in one class.} If \(A\) is connected and
+non-empty, any two of its points are related, so \(A\) lies in a single
+class.
+
+\emph{Each class is connected.} Now let \(C\) be the class of a point
+\(x_{0}\). For each \(x ∈ C\) choose a connected set \(A_{x}\)
+containing \(x_{0}\) and \(x\); by what we just proved, \(A_{x} ⊆ C\).
+So \(C\) is the union of the sets \(A_{x}\), which all contain
+\(x_{0}\), and \(C\) is connected by \xref{it-IV-8.4}{Theorem 8.4}.
+
+\emph{Each class is closed.} Finally, the closure of \(C\) is connected
+(\xref{it-IV-8.5}{Theorem 8.5}) and contains \(x_{0}\), so it lies in
+\(C\): \(C\) is closed. ∎
+
+\head{Example: \(ℝ\) and \(ℝ^{2}\) are not homeomorphic}
+
+Suppose \(h\;{:}\;ℝ^{2} → ℝ\) were a homeomorphism, and let
+\(c = h(0, 0)\). Then \(h\) restricts to a homeomorphism from
+$\mathbb R^2\setminus\{(0,0)\}$ onto \(ℝ ∖ \{c\}\) (restrictions of
+continuous maps are continuous, \xref{it-IV-5.8}{Theorem 5.8}). The
+target is not connected: \(({−}∞, c)\) and \((c, ∞)\) separate it. We
+show that the source is path connected, so connected
+(\xref{it-IV-8.12}{Proposition 8.12}), which contradicts
+\xref{it-IV-8.6}{Theorem 8.6}.
+
+\figIVeightAvoid
+
+Let \(p\), \(q ≠ (0, 0)\). If the segment \(γ(t) = (1 − t)p + tq\),
+\(t ∈ [0, 1]\), misses the origin, it is a path from \(p\) to \(q\) in
+$\mathbb R^2\setminus\{(0,0)\}$; it is continuous because both
+coordinates are polynomials in \(t\) (\xref{it-IV-3.9}{Theorems 3.9} and
+\xref{it-IV-6.13}{6.13}).
+
+Otherwise \(p\), \(q\) and the origin lie on one line \(L\). Choose a
+point \(r\) not on \(L\). The segment from \(p\) to \(r\) misses the
+origin, because a segment through \(p\) and the origin lies on \(L\),
+and \(r\) does not; likewise the segment from \(r\) to \(q\). Joining
+the two segments (pasting lemma, \xref{it-IV-5.9}{Theorem 5.9}) gives a
+path from \(p\) to \(q\).
+
+The same argument shows that \(ℝ^{n}\) is not homeomorphic to \(ℝ\) for
+\(n ≥ 2\). Telling \(ℝ^{2}\) from \(ℝ^{3}\) needs a finer tool than
+connectedness, the subject of algebraic topology.
+
+\head{In practice: clusters in data}
+
+A data set is often a finite set of points \(x_{1}\), \(\ldots\),
+\(x_{N}\) in \(ℝ^{n}\), such as measurements of \(N\) patients.
+\emph{Single-linkage clustering} at scale \(ε\) puts two data points in
+the same cluster when a chain of data points leads from one to the other
+with each step shorter than \(ε\).
+
+\figIVeightClusters
+
+Topologically, the clusters are the components of the union of the open
+balls of radius \(ε/2\) around the data points: two such balls meet
+exactly when their centres are less than \(ε\) apart, so chains of
+overlapping balls are chains of short steps, and each component of the
+union contains the points of exactly one cluster (compare the chains of
+\xref{ex-IV-8.15}{exercise 8.15}).
+
+As \(ε\) grows, components merge. Topological data analysis records the
+scales at which they merge, and treats clusters that survive over a long
+range of scales as structure in the data rather than noise; this is the
+simplest case of what is called \emph{persistent homology}.
+
+\begin{mistakes}
+\mistake{Separating a space into pieces that are disjoint and non-empty but not
+open.}{Both pieces must be open in the space being separated; \([{−}1, 0]\) and
+\((0, 1]\) do not separate \([{−}1, 1]\).}
+\mistake{Taking the union of connected sets without a common point.}{\(\{0\}\) and \(\{1\}\) are connected but \(\{0, 1\}\) is not.
+\xref{it-IV-8.4}{Theorem 8.4} needs a common point, or a chain of
+overlaps as in \xref{ex-IV-8.6}{exercise 8.6}.}
+\mistake{Treating ``connected'' and ``path connected'' as the same.}{Path connected implies connected (\xref{it-IV-8.12}{Proposition 8.12}),
+but not conversely: the topologist's sine curve is connected and not
+path connected.}
+\mistake{Expecting components to be open.}{They are always closed, but in \(ℚ\) every component is a single point,
+which is not open in \(ℚ\).}
+\end{mistakes}
+
+\head{Looking ahead}
+
+A continuous map \(f\;{:}\;X → Y\) sends each component of \(X\) into a
+component of \(Y\) (\xref{it-IV-8.6}{Theorems 8.6} and
+\xref{it-IV-8.15}{8.15}), so ``the set of components'' is a construction
+on spaces that carries continuous maps to functions: a \emph{functor}
+from spaces to sets (\xref{sec-V-2}{Book V, section 2}).
+
+In \xref{sec-IV-11}{section 11}, the clopen sets reappear as the open
+sets \(U\) with \(U ∪ ¬U = X\) (\xref{ex-IV-11.11}{exercise 11.11}), the
+places where the law of excluded middle holds; a connected space is one
+where this happens only for \(∅\) and \(X\).
+\xref{ex-IV-8.4}{Exercise 8.4} says that \(X\) is connected exactly when
+the only continuous maps \(X → \{0, 1\}\) are the constant ones.
+
+The same idea returns for toposes: a Grothendieck topos is connected
+exactly when 1 is not initial and is not a sum (coproduct) of two
+non-initial objects, and for non-empty \(X\) the sheaves on \(X\) form a
+connected topos exactly when \(X\) is connected
+(\xref{ex-VIII-B1}{Book VIII, bridge problem B1}).
+
+\takeaway{A space is connected when it cannot be split into two disjoint non-empty
+open pieces. Continuous images, unions with a common point, closures and
+finite products of connected spaces are connected, and the connected
+subsets of \(ℝ\) are exactly the intervals.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-8.3}{8.3},
+\xref{ex-\bookid-8.4}{8.4}, \xref{ex-\bookid-8.9}{8.9},
+\xref{ex-\bookid-8.10}{8.10}, \xref{ex-\bookid-8.15}{8.15}.
+
+\exercise{8.1}{}{}{Which of these subsets of \(ℝ\) are connected: \([0, 1) ∪ \{2\}\),
+\(ℚ\), \((0, ∞)\), \(\{5\}\), \(ℝ ∖ ℤ\)?}
+\exercise{8.2}{}{cf. Munkres, §23}{Show that every space with the indiscrete topology is connected, and
+that a space with the discrete topology and at least two points is not.}
+\exercise{8.3}{}{}{Which of the four topologies on the set \(\{a, b\}\)
+(\xref{ex-IV-1.1}{exercise 1.1}) are connected? Show that the Sierpiński
+space \(S\) (\xref{it-IV-1.3}{Definition 1.3}) is path connected, by
+writing down a path from 0 to 1 and a path from 1 to 0.}
+\exercise{8.4}{}{}{Let \(\{0, 1\}\) have the discrete topology. Prove that a space \(X\) is
+connected if and only if every continuous map \(X → \{0, 1\}\) is
+constant.}
+\exercise{8.5}{}{cf. Munkres, §23, ex. 1}{Let \(𝒯 ⊆ 𝒯^{\prime}\) be two topologies on a set \(X\). If \(X\) is
+connected in \(𝒯^{\prime}\), is it connected in \(𝒯\)? And conversely?}
+\exercise{8.6}{◆}{cf. Munkres, §23, ex. 2}{Let \(A_{1}\), \(A_{2}\), \(\ldots\) be connected subsets of \(X\) with
+\(A_{n} ∩ A_{n+1} ≠ ∅\) for every \(n ≥ 1\). Prove that their union is
+connected.}
+\exercise{8.7}{}{cf. Munkres, §23, ex. 4}{Show that \(ℝ\) with the countable complement topology of
+\xref{ex-IV-1.5}{exercise 1.5} is connected.}
+\exercise{8.8}{}{}{Show that the closed disc
+\(D = \{(x, y) ∈ ℝ^{2}\;{:}\;x^{2} + y^{2} ≤ 1\}\) is path connected and
+that the circle \(S^{1} = \{(x, y) ∈ ℝ^{2}\;{:}\;x^{2} + y^{2} = 1\}\)
+is connected.}
+\exercise{8.9}{◆}{cf. Munkres, §24, ex. 3}{Prove that every continuous map \(f\;{:}\;[0, 1] → [0, 1]\) has a
+\emph{fixed point}, a point \(x\) with \(f(x) = x\). Is the same true
+for maps \((0, 1) → (0, 1)\), or \([0, 1) → [0, 1)\)?}
+\exercise{8.10}{◆}{cf. Munkres, §24, ex. 1}{Show that no two of the spaces \((0, 1)\), \([0, 1)\) and \([0, 1]\) are
+homeomorphic.}
+\exercise{8.11}{◆}{cf. Munkres, §24, ex. 2}{Let \(f\;{:}\;S^{1} → ℝ\) be continuous. Prove that some point \(x\) of
+the circle has \(f(x) = f({−}x)\).}
+\exercise{8.12}{}{}{Find the components and the path components of \(ℚ\), and of the
+subspace \([0, 1] ∪ [2, 3] ∪ \{5\}\) of \(ℝ\).}
+\exercise{8.13}{◆}{cf. Munkres, §23, ex. 6}{Let \(A ⊆ X\), and let \(C\) be a connected subset of \(X\) that meets
+both \(A\) and \(X ∖ A\). Prove that \(C\) meets the boundary
+\(∂A = \overline{A} ∖ A\)° (\xref{it-IV-4.5}{Proposition 4.5}).}
+\exercise{8.14}{◆}{}{Suppose every point of \(X\) has a connected open neighbourhood. Prove
+that every component of \(X\) is open. Find the components of \(ℝ ∖ ℤ\),
+and explain why the components of \(ℚ\) are not open.}
+\exercise{8.15}{★}{}{Let \(X\) be a finite space, and recall that \({↑}x\) is the smallest
+open set containing \(x\) (\xref{it-IV-1.10}{Theorem 1.10}).
+
+(a) Show that \({↑}x\) is connected.
+
+(b) Show that \(X\) is connected if and only if for any \(x\), \(y ∈ X\)
+there is a chain \(x = x_{0}\), \(x_{1}\), \(\ldots\), \(x_{n} = y\) of
+points with \({↑}x_{i-1} ∩ {↑}x_{i} ≠ ∅\) for \(i = 1\), \(\ldots\),
+\(n\).}
+
+\hinthead
+
+\hint{8.6}{First show by induction that \(A_{1} ∪ \cdots ∪ A_{n}\) is connected;
+then all these finite unions share a point.}
+\hint{8.9}{Apply the intermediate value theorem to \(g(x) = f(x) − x\).}
+\hint{8.10}{Remove one point. Which points of each space can be removed without
+disconnecting it?}
+\hint{8.11}{Look at \(g(x) = f(x) − f({−}x)\), and compare \(g(x)\) with
+\(g({−}x)\).}
+\hint{8.13}{If \(C\) misses \(∂A\), then \(C ∩ A\)° and \(C ∖ \overline{A}\)
+separate \(C\).}
+\hint{8.14}{A connected open neighbourhood of \(x\) lies in the component of \(x\).}
+\hint{8.15}{For (b), fix \(x\) and show that the set of points that can be reached
+from \(x\) by such a chain is open and closed.}

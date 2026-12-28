@@ -1,0 +1,82 @@
+\answerhead{sec-\bookid-3}{3}{Subspaces}
+
+\answer{3.1}{}{(a) Yes: 0 satisfies the equation, and if \(x\) and \(y\) do, so do
+\(x + y\) and $ax$, because
+\((x_{1} + y_{1}) + 2(x_{2} + y_{2}) + 3(x_{3} + y_{3}) = (x_{1} + 2x_{2} + 3x_{3}) + (y_{1} + 2y_{2} + 3y_{3}) = 0\)
+and \(ax_{1} + 2ax_{2} + 3ax_{3} = a(x_{1} + 2x_{2} + 3x_{3}) = 0\).
+
+(b) No: 0 is not in it.
+
+(c) No: \((1, 0, 0)\) and \((0, 1, 1)\) are in it, but their sum
+\((1, 1, 1)\) is not.
+
+(d) Yes, by the same argument as (a).}
+\answer{3.2}{}{No: \((1, 1)\) is in it but \(2(1, 1) = (2, 2)\) is not, since
+\(2 ≠ 2^{2}\).}
+\answer{3.3}{}{Only \(b = 0\). The zero function must belong, and its derivative at 2
+is 0, which forces \(b = 0\). When \(b = 0\),
+\((f + g)^{\prime}(2) = f^{\prime}(2) + g^{\prime}(2) = 0\) and
+\((af)^{\prime}(2) = af^{\prime}(2) = 0\), so the set is closed under
+both operations.}
+\answer{3.4}{}{No: \((1, 0) ∈ ℝ^{2}\), but \(i(1, 0) = (i, 0) ∉ ℝ^{2}\). So \(ℝ^{2}\)
+is not closed under complex scalar multiplication.}
+\answer{3.5}{}{0 lies in every subspace of the collection, so in the intersection. If
+\(u\), \(w\) lie in all of them, then so do \(u + w\) and $au$, by
+closure in each one. By \xref{it-III-3.2}{Theorem 3.2} the intersection
+is a subspace. ∎}
+\answer{3.6}{}{\(W = \{(x, 0, y, 0)\;{:}\;x, y ∈ 𝐅\}\), a subspace by
+\xref{it-III-3.2}{Theorem 3.2}. Every vector splits:
+\((a, b, c, d) = (b, b, d, d) + (a − b, 0, c − d, 0)\). If
+\((x, x, y, y) = (s, 0, t, 0)\), then \(x = 0\) and \(y = 0\), so
+\(U ∩ W = \{0\}\), and the sum is direct by
+\xref{it-III-3.7}{Theorem 3.7}.}
+\answer{3.7}{}{\(U + U ⊆ U\) by closure under addition, and \(u = u + 0 ∈ U + U\), so
+\(U + U = U\). ∎
+
+Second question: no. With \(V = U = 𝐅^{2}\), \(W_{1} = \{0\}\) and
+\(W_{2} = 𝐅^{2}\), we get \(U + W_{1} = 𝐅^{2} = U + W_{2}\) but
+\(W_{1} ≠ W_{2}\).}
+\answer{3.8}{If \(f = e + o\) with \(e\) even and \(o\) odd, then
+\(f({−}x) = e(x) − o(x)\). Solving the two equations for \(e\) and \(o\)
+gives the formulas.}{\(U_{e}\) and \(U_{o}\) are subspaces: they contain 0, and the
+conditions \(f({−}x) = ± f(x)\) survive sums and scalar multiples. Every
+\(f\) is \(f_{e} + f_{o}\) with \(f_{e}(x) = (f(x) + f({−}x))/2\), which
+is even, and \(f_{o}(x) = (f(x) − f({−}x))/2\), which is odd. If \(f\)
+is both even and odd, then \(f(x) = f({−}x) = {−}f(x)\), so \(f(x) = 0\)
+for all \(x\). By \xref{it-III-3.7}{Theorem 3.7} the sum is direct. ∎}
+\answer{3.9}{}{\(U\) contains 0, and \(f(3) = g(3) = 0\) gives \((f + g)(3) = 0\) and
+\((af)(3) = 0\). Take \(W =\) the constant functions, a subspace. Every
+\(f\) is \((f − f(3)) + f(3)\), where \(f − f(3)\) means
+\(x ↦ f(x) − f(3)\), which lies in \(U\), and \(f(3)\) is a constant
+function. A constant function in \(U\) is 0 at 3, hence 0, so
+\(U ∩ W = \{0\}\) and \(ℝ^{ℝ} = U ⊕ W\)
+(\xref{it-III-3.7}{Theorem 3.7}).}
+\answer{3.10}{}{The zero sequence has no non-zero terms. The sum of two such sequences
+is non-zero only where one of them is non-zero, so in finitely many
+places. A scalar multiple $ax$ is non-zero only where \(x\) is. By
+\xref{it-III-3.2}{Theorem 3.2} this is a subspace. ∎}
+\answer{3.11}{}{\(ℤ^{2} = \{(m, n)\;{:}\;m, n ∈ ℤ\}\). It is closed under addition and
+negation, but \((1/2)(1, 0) = (1/2, 0)\) is not in it.}
+\answer{3.12}{}{The union of the two coordinate axes, \{\((x, y)\;{:}\;x = 0\) or
+\(y = 0\)\}. A scalar multiple of a point on an axis stays on that axis,
+but \((1, 0) + (0, 1) = (1, 1)\) is on neither.}
+\answer{3.13}{}{If \((x, 0, 0) = (0, y, y)\), then \(x = 0\) and \(y = 0\), so
+\(U_{1} ∩ U_{2} = \{0\}\) and the sum is direct
+(\xref{it-III-3.7}{Theorem 3.7}).
+\(U_{1} ⊕ U_{2} = \{(x, y, y)\;{:}\;x, y ∈ 𝐅\}\), the vectors whose last
+two coordinates are equal.}
+\answer{3.14}{}{\emph{Subspace:} \(0 = 0 + \cdots + 0\);
+\((u_{1} + \cdots + u_{m}) + (w_{1} + \cdots + w_{m}) = (u_{1} + w_{1}) + \cdots + (u_{m} + w_{m})\)
+and \(a(u_{1} + \cdots + u_{m}) = au_{1} + \cdots + au_{m}\) are again
+sums of the required form. \emph{Contains each \(U_{k}\):} write
+\(u_{k} ∈ U_{k}\) as the sum with all other terms 0. \emph{Smallest:} a
+subspace containing every \(U_{k}\) contains each \(u_{k}\), hence every
+sum \(u_{1} + \cdots + u_{m}\), by closure under addition. ∎}
+\answer{3.15}{Draw two different lines through 0 in \(ℝ^{2}\). The sum of a non-zero
+point on each lies on neither line; the proof says why this always
+happens.}{If \(U ⊆ W\), then \(U ∪ W = W\), a subspace; likewise if \(W ⊆ U\).
+Conversely, suppose neither contains the other, and take \(u ∈ U ∖ W\)
+and \(w ∈ W ∖ U\). If \(u + w ∈ U\), then \(w = (u + w) − u ∈ U\); if
+\(u + w ∈ W\), then \(u = (u + w) − w ∈ W\). Both are impossible, so
+\(u + w ∉ U ∪ W\), and \(U ∪ W\) is not closed under addition, hence not
+a subspace. ∎}

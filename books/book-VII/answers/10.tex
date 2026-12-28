@@ -1,0 +1,124 @@
+\answerhead{sec-\bookid-10}{10}{$\operatorname{Sub}(d)$ as a lattice}
+
+\answer{10.1}{}{\(¬(χ_{A}(x)) = 1\) if and only if \(χ_{A}(x) = 0\), if and only if
+\(x ∈ D ∖ A\). ∎}
+\answer{10.2}{}{\({}∨ (χ_{A}(x), χ_{B}(x)) = 1\) if and only if \(χ_{A}(x) = 1\) or
+\(χ_{B}(x) = 1\), if and only if \(x ∈ A ∪ B\). ∎}
+\answer{10.3}{}{By \xref{it-VII-10.2}{Theorem 10.2},
+\(f ∩ g ≃ f ∘ g^{\prime} = g ∘ f^{\prime}\), which factors through \(f\)
+and through \(g\). ∎}
+\answer{10.4}{}{\(f = 1_{d} ∘ f\), so \(f ⊆ 1_{d}\). The composite of \(0 → a\) with
+\(f\) is an arrow \(0 → d\), and there is only one, so
+\(0_{d} = f ∘ (0 → a)\) and \(0_{d} ⊆ f\). ∎}
+\answer{10.5}{}{\(\mathbf{Set}^{2}\): \(1 =\) (\(\{0\}\), \(\{0\}\)), whose subobjects
+are the four pairs \((S, T)\) with \(S\), \(T ⊆ \{0\}\); ordered
+coordinatewise, they form a square, the Boolean algebra with four
+elements. \(\mathbf{Set}^{→}\): 1 is the identity of \(\{0\}\), and its
+subobjects are \(∅ → ∅\), \(∅ → \{0\}\) and \(\{0\} → \{0\}\) (a
+subobject of the identity of \(\{0\}\) is a pair of subsets
+\(A^{\prime} ⊆ B^{\prime} ⊆ \{0\}\)); they form a chain \(0 < s < 1\) of
+three elements. \(M_{2}\): 1 is a one-point set, with sub-\(M_{2}\)-sets
+\(∅\) and the whole; a chain of two elements.}
+\answer{10.6}{}{A monic into \((A, p)\) is an injective map over \(I\), so a subobject
+is a subset \(A^{\prime} ⊆ A\), with \(p\) restricted to \(A^{\prime}\),
+and every subset gives one. Factoring through each other is inclusion,
+so \(\operatorname{Sub}(A, p) ≅ 𝒫(A)\) as ordered sets. Since meets,
+joins and complements are determined by the order,
+\(\operatorname{Sub}(A, p)\) is a Boolean algebra
+(\xref{it-VI-11.5}{Book VI, Proposition 11.5} (c)). ∎}
+\answer{10.7}{}{If \(x ≤ y\), then \(x\) is a lower bound of \(x\) and \(y\), and it is
+the greatest, since every lower bound is \(≤ x\); so \(x ∧ y = x\).
+Conversely \(x = x ∧ y ≤ y\). Dually \(x ≤ y\) if and only if
+\(x ∨ y = y\). \xref{it-VII-10.4}{Theorem 10.4} says that
+\(\operatorname{Sub}(d)\) is a lattice with meet \(∩\) and join \(∪\),
+so this applies. ∎}
+\answer{10.8}{}{If \(f ≃ 1_{d}\), there is an isomorphism \(k\) with \(1_{d} ∘ k = f\),
+so \(f = k\) is an isomorphism. Conversely, if \(f\) is an isomorphism,
+then \(1_{d} = f ∘ f^{-1}\), so \(1_{d} ⊆ f\), and \(f ⊆ 1_{d}\) always.
+∎}
+\answer{10.9}{}{\(f ⊆ g\) if and only if \(f ∩ g ≃ f\)
+(\xref{ex-VII-10.7}{exercise 10.7}), if and only if \(f ∩ g\) and \(f\)
+have the same character (\xref{sec-VII-2}{section 2}), that is,
+\({∧} ∘ ⟨χ_{f}, χ_{g}⟩ = χ_{f}\). ∎}
+\answer{10.10}{}{If \(g\) is a complement of \(f\), then \(g ∩ f ≃ 0\), so \(g ⊆ {−}f\)
+by \xref{it-VII-10.10}{Theorem 10.10} (b), and \(f ∪ {−}f ⊇ f ∪ g = L\);
+so \(f\) has a complement exactly when \(f ∪ {−}f = L\), and then
+\({−}f\) is one (and the only one, by \xref{it-VII-10.7}{Theorem 10.7}
+and \xref{it-VII-9.4}{Proposition 9.4} (a)). By
+\xref{it-VII-10.10}{Theorem 10.10} (b), \({−}f\) is the largest closed
+subset disjoint from \(f\). \(∅\) and \(L\) are complements of each
+other.
+
+For \(f = \{∅\}\): the closed subsets not containing \(∅\) are \(∅\),
+\(\{\{0, 1\}\}\) and \(\{\{0\}, \{0, 1\}\}\), so
+\({−}f = \{\{0\}, \{0, 1\}\}\), and \(f ∪ {−}f = L\): complemented. For
+\(f = \{\{0\}, \{0, 1\}\}\): \({−}f = \{∅\}\), and \(f ∪ {−}f = L\):
+complemented.
+
+For \(f = ⊤ = \{\{0, 1\}\}\): \({−}f = \{∅\}\), and
+\(f ∪ {−}f = \{∅, \{0, 1\}\} ≠ L\): no complement (as in the Example).
+For \(f = \{∅, \{0, 1\}\}\): a closed subset avoiding both \(∅\) and
+\(\{0, 1\}\) cannot contain \(\{0\}\) either, so \({−}f = ∅\), and
+\(f ∪ {−}f = f ≠ L\): no complement. So exactly four of the six
+subobjects are complemented.}
+\answer{10.11}{}{Intersections in \(\mathbf{Set}^{→}\) are pullbacks, computed in each
+coordinate, so in the chain \(0 < s < 1\) the meet of two elements is
+the smaller one. The elements \(x\) with \(s ∩ x ≃ 0\) are just 0, so
+\({−}s = 0\) by \xref{it-VII-10.10}{Theorem 10.10} (b). A complement
+\(y\) of \(s\) needs \(s ∩ y = 0\), so \(y = 0\), and then
+\(s ∪ y = s ≠ 1\). So \(s\) has no complement. ∎}
+\answer{10.12}{}{By \xref{it-VII-10.2}{Theorem 10.2}, \(f ∩ g ≃ 0_{d}\) says that the
+pullback of \(f\) and \(g\) is 0: \(f\) and \(g\) are disjoint monics.
+By \xref{it-VII-8.8}{Lemma 8.8}, \([f, g]\) is monic. By
+\xref{it-VII-10.3}{Theorem 10.3}, its image is \(f ∪ g ≃ 1_{d}\), an
+isomorphism, so \([f, g]\) is epic (\xref{ex-VII-7.12}{exercise 7.12}).
+By \xref{it-VII-7.3}{Corollary 7.3}, \([f, g]\) is an isomorphism. ∎}
+\answer{10.13}{}{For every subobject \(h\): \(h ⊆ {−}(f ∪ g)\) if and only if
+\(h ∩ (f ∪ g) ≃ 0_{d}\) (\xref{it-VII-10.10}{Theorem 10.10} (b)), if and
+only if \((h ∩ f) ∪ (h ∩ g) ≃ 0_{d}\)
+(\xref{it-VII-10.7}{Theorem 10.7}), if and only if \(h ∩ f ≃ 0_{d}\) and
+\(h ∩ g ≃ 0_{d}\) (a join is the least element exactly when both parts
+are), if and only if \(h ⊆ {−}f\) and \(h ⊆ {−}g\), if and only if
+\(h ⊆ {−}f ∩ {−}g\). Two elements of a partially ordered set with the
+same elements below them are equal. ∎}
+\answer{10.14}{}{By \xref{it-VII-10.10}{Theorem 10.10} (b) applied to \({−}f\),
+\(f ⊆ {−}({−}f)\) if and only if \({−}f ∩ f ≃ 0_{d}\), which is
+\xref{it-VII-10.10}{Theorem 10.10} (c).
+
+Now suppose \(f ∪ {−}f ≃ 1_{d}\). By \xref{it-VII-10.7}{Theorem 10.7},
+${−}{−}f ≃ {−}{−}f ∩ (f ∪ {−}f)$ $≃ ({−}{−}f ∩ f) ∪ ({−}{−}f ∩ {−}f)$.
+The first part is \(f\), since $f ⊆ {−}{−}f$, and the second is
+\(0_{d}\), by \xref{it-VII-10.10}{Theorem 10.10} (c) applied to
+\({−}f\). So ${−}{−}f ≃ f$. ∎}
+\answer{10.15}{In \(\mathbf{Set}\), a subset is complemented because its characteristic
+function takes only the values true and false; ``factors through
+{[}true, false{]}'' is the element-free way to say this, and Fact 2
+turns such a factorisation into a splitting \(d ≅ d_{1} + d_{2}\).}{\emph{Only if.} Let \(g\;{:}\;b ↣ d\) be a complement of
+\(f\;{:}\;a ↣ d\). By \xref{ex-VII-10.12}{exercise 10.12}, \([f, g]\) is
+an isomorphism. Now \(χ_{f} ∘ f = {\operatorname{true}} ∘ {!}_{a}\), and
+\(χ_{f} ∘ g\) is the character of \(g^{*}(f)\), whose domain is the
+domain of \(f ∩ g ≃ 0_{d}\) (\xref{it-VII-10.2}{Theorem 10.2}), so
+\(χ_{f} ∘ g = {\operatorname{false}} ∘ {!}_{b}\)
+(\xref{it-VII-8.6}{Proposition 8.6}). Hence
+\(χ_{f} ∘ [f, g] = [{\operatorname{true}} ∘ {!}_{a}, {\operatorname{false}} ∘ {!}_{b}] =\)
+{[}true, false{]} \({}∘ ({!}_{a} + {!}_{b})\), and \(χ_{f} =\) {[}true,
+false{]} \({}∘ ({!}_{a} + {!}_{b}) ∘ [f, g]^{-1}\).
+
+\emph{If.} Let \(χ_{f} =\) {[}true, false{]} \({}∘ u\) with
+\(u\;{:}\;d → 1 + 1\), and let \(g_{1}\;{:}\;d_{1} ↣ d\) and
+\(g_{2}\;{:}\;d_{2} ↣ d\) be the pullbacks of the injections \(ι_{1}\)
+and \(ι_{2}\) along \(u\) (monic, as pullbacks of arrows with domain 1).
+By Fact 2, applied to \([ι_{1}, ι_{2}] = 1\) and the base \(u\),
+\([g_{1}, g_{2}]\;{:}\;d_{1} + d_{2} → d\) is a pullback of an identity,
+hence an isomorphism.
+
+Next, \(χ_{f} ∘ g_{1} =\) {[}true, false{]}
+\({}∘ ι_{1} ∘ {!} = {\operatorname{true}} ∘ {!}\), so \(g_{1} ⊆ f\) by
+\xref{it-VII-7.1}{Lemma 7.1}; and
+\(χ_{f} ∘ g_{2} = {\operatorname{false}} ∘ {!}\), so \(g_{2} ⊆ {−}f\) by
+\xref{it-VII-10.10}{Theorem 10.10} (a). By
+\xref{it-VII-10.3}{Theorem 10.3},
+\(g_{1} ∪ g_{2} ≃ \operatorname{im}[g_{1}, g_{2}] ≃ 1_{d}\), so
+\(1_{d} ≃ g_{1} ∪ g_{2} ⊆ f ∪ {−}f\), and \(f ∪ {−}f ≃ 1_{d}\). With
+\(f ∩ {−}f ≃ 0_{d}\) (\xref{it-VII-10.10}{Theorem 10.10} (c)), \({−}f\)
+is a complement of \(f\). ∎}

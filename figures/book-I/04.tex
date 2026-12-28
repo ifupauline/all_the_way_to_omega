@@ -1,0 +1,22 @@
+% Section I.4
+\tikzset{Istep/.style={draw=gr!60,fill=bg,rounded corners=3pt,line width=.6pt,font=\small,inner xsep=7pt,inner ysep=5pt,text height=1.5ex,text depth=.4ex}}
+\newcommand{\figIfourPlan}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\n/\w/\h in {0/a/understand/{what is asked?},3.3/b/plan/{try small cases},6.6/c/{carry out}/{check each step},9.9/d/{look back}/{is it right?}} {\node[Istep,minimum width=2.1cm] (\n) at (\x,0) {\w}; \node[font=\footnotesize,text=gr] at (\x,-.62) {\h};}
+\draw[act] (a) -- (b); \draw[act] (b) -- (c); \draw[act] (c) -- (d);
+\draw[go,dashed] (c.north) to[bend right=32] node[above,font=\small,text=black] {stuck? change the plan} (b.north);
+\draw[go,dashed] (d.south) ++(0,-.55) to[bend left=16] node[below,font=\small,text=black] {a second solution, a new question} (.0,-.88);
+\end{tikzpicture}}{\lab{Four steps, not a straight road.} The solid arrows show the plan. The dashed arrows show what really happens: you go back, with more information each time.}}
+
+\newcommand{\figIfourSquares}{\drawing{\begin{tikzpicture}[x=.62cm,y=.62cm]
+\foreach \k/\c in {1/ac,2/bl,3/ac,4/bl} {\foreach \i in {1,...,\k} {\fill[\c] (\i,\k) circle (3.1pt); \fill[\c] (\k,\i) circle (3.1pt);}}
+\foreach \k in {2,3,4} \draw[gr!80,line width=.6pt] (.5,\k-.5) -- (\k-.5,\k-.5) -- (\k-.5,.5);
+\foreach \k/\n in {1/1,2/3,3/5,4/7} \node[font=\small,left] at (.4,\k) {$\n$};
+\draw[gr!80,line width=.6pt] (.5,.5) rectangle (4.5,4.5);
+\end{tikzpicture}}{\lab{Odd numbers build squares.} Each L-shaped border has two dots more than the one before: 1, 3, 5, 7. Together they fill a square, here $1 + 3 + 5 + 7 = 4^2$.}}
+
+\newcommand{\figIfourLadder}{\par{\centering\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\n/\m/\r/\t/\p/\q in {0/1/3/5/{(1,1,2)}/{(2,2,2)}/{(4,4,2)},-1.1/2/4/6/{(3,4,5)}/{(15,20,5)}/{(75,100,5)}} {
+\node[font=\small] (a) at (0,\y) {$n=\n$: $\t$}; \node[font=\small] (b) at (4,\y) {$n=\m$: $\p$}; \node[font=\small] (c) at (8,\y) {$n=\r$: $\q$}; \node (d) at (10.6,\y) {$\cdots$};
+\draw[go] (a) -- (b); \draw[go] (b) -- (c); \draw[go] (c) -- (d);}
+\node[font=\footnotesize,text=ac] at (1.95,.3) {$\times 2$}; \node[font=\footnotesize,text=ac] at (6.0,.3) {$\times 2$}; \node[font=\footnotesize,text=ac] at (1.95,-.8) {$\times 5$}; \node[font=\footnotesize,text=ac] at (5.9,-.8) {$\times 5$};
+\end{tikzpicture}\par}}

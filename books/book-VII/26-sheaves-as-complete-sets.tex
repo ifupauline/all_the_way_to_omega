@@ -1,0 +1,515 @@
+\gdef\bmplain{26 – Sheaves as complete Ω-sets}\gdef\seclabel{Optional}\sectionpage{26}{Sheaves as complete $Ω$-sets}{after Goldblatt, §14.7 (and §11.9)\par\lab{You need} \xref{sec-VII-19}{Sections 19} (\(Ω\)-sets and extents),
+\xref{sec-VII-23}{23} (sheaves on a space) and \xref{sec-VII-24}{24}
+(sites and the condition COM); \xref{sec-IV-11}{Book IV, section 11}
+(frames)\par\lab{What you miss:} sheaves described as sets with an equality in \(Ω\);
+\xref{sec-VII-28}{section 28} uses only
+\xref{it-VII-26.7}{Definition 26.7}.}
+
+\head{The question}
+
+\xref{sec-VII-19}{Section 19} described sets whose elements exist and
+are equal only to a degree. \xref{sec-VII-23}{Sections 23} and
+\xref{sec-VII-24}{24} described sheaves, whose elements live over a part
+of the space and can be glued. Are these two ways to speak about the
+same thing?
+
+\head{The idea}
+
+An \(Ω\)-set is a set whose elements exist only to a degree $Ex$, and
+are equal to each other only to a degree \([x ≈ y]\).
+
+\figVIItwentysixDegrees
+
+A singleton is anything that behaves like ``one element, given by its
+degrees of equality with all the others''. Completeness says that every
+such thing \emph{is} an element, and only one.
+
+This is the gluing property in disguise:
+\xref{it-VII-26.6}{Proposition 26.6} (b) says that compatible elements,
+pieces that agree wherever both exist, glue to exactly one element whose
+extent is the union of theirs. That is COM, stated with no mention of
+open covers.
+
+\head{\(Ω\)-sets, once more}
+
+Throughout, \(Ω\) is a complete Heyting algebra, that is, a frame
+(\xref{it-IV-11.3}{Book IV, Definition 11.3}): every subset has a join
+\(⋁\), and \(p ∧ ⋁_{i}q_{i} = ⋁_{i}(p ∧ q_{i})\). We write 0 and 1 for
+its least and greatest elements (\(⊥\) and \(⊤\) in
+\xref{sec-VII-19}{section 19}).
+
+\((A, [· ≈ · ])\) is an \(Ω\)-set (\xref{sec-VII-19}{section 19}):
+\([x ≈ y] = [y ≈ x]\) and \([x ≈ y] ∧ [y ≈ z] ≤ [x ≈ z]\). The
+\emph{extent} of \(x\) is $Ex = [x ≈ x]$, and equality implies
+existence: $[x ≈ y] ≤ Ex ∧ Ey$ (\xref{sec-VII-19}{section 19}).
+
+\head{Singletons and completeness}
+
+\nexttarget{it-\bookid-26.1}\statement{Definition 26.1}{Singleton}{Goldblatt, §11.9}{A \emph{singleton} of \(A\) is a function \(s\;{:}\;A → Ω\) such that,
+for all \(x\), \(y ∈ A\),
+
+\begin{itemize}
+\tightlist
+\item
+  (S1) \(s(x) ∧ [x ≈ y] ≤ s(y)\);
+\item
+  (S2) \(s(x) ∧ s(y) ≤ [x ≈ y]\).
+\end{itemize}}
+
+Read \(s(x)\) as ``the degree to which \(x\) belongs to \(s\)''. For
+\(a ∈ A\) the function \(\{a\}(x) = [x ≈ a]\) is a singleton
+(\xref{ex-VII-26.1}{exercise 26.1}). Taking \(y = x\) in (S2) gives
+$s(x) ≤ Ex$.
+
+\nexttarget{it-\bookid-26.2}\statement{Definition 26.2}{Complete \(Ω\)-set}{Goldblatt, §14.7}{\(A\) is \emph{complete} if every singleton of \(A\) is \(\{a\}\) for
+exactly one \(a ∈ A\).}
+
+\nexttarget{it-\bookid-26.3}\statement{Lemma 26.3}{Equal elements}{}{In any \(Ω\)-set, \(\{a\} = \{b\}\) if and only if
+\([a ≈ b] = Ea = Eb\). So in a complete \(Ω\)-set, \(a = b\) if and only
+if \([a ≈ b] = Ea = Eb\).}
+
+\emph{Proof.} If \(\{a\} = \{b\}\), then
+\(Ea = \{a\}(a) = \{b\}(a) = [a ≈ b]\), and
+\(Eb = \{b\}(b) = \{a\}(b) = [b ≈ a] = [a ≈ b]\).
+
+Conversely, if \([a ≈ b] = Ea = Eb\), then
+\([x ≈ a] = [x ≈ a] ∧ Ea = [x ≈ a] ∧ [a ≈ b] ≤ [x ≈ b]\), using
+\([x ≈ a] ≤ Ea\); by symmetry \([x ≈ b] ≤ [x ≈ a]\).
+
+In a complete \(Ω\)-set, \(\{a\} = \{b\}\) implies \(a = b\), by the
+uniqueness in \xref{it-VII-26.2}{Definition 26.2}. ∎
+
+\head{Restriction: cutting an element down}
+
+Restriction is the other half of a sheaf. In a complete \(Ω\)-set every
+element can be cut down to any degree \(p\), and \(a↾p\) is \(a\) with
+its extent shrunk to \(Ea ∧ p\).
+
+\nexttarget{it-\bookid-26.4}\statement{Proposition 26.4}{Restriction}{Goldblatt, §14.7}{Let \(A\) be complete, \(a ∈ A\) and \(p ∈ Ω\). There is exactly one
+element \(a↾p ∈ A\), the \emph{restriction} of \(a\) to \(p\), with
+\([x ≈ a↾p] = [x ≈ a] ∧ p\) for all \(x ∈ A\). Moreover, for all \(p\),
+\(q ∈ Ω\) and \(b ∈ A\):
+
+\nopagebreak
+
+(a) \(E(a↾p) = Ea ∧ p\), and \([a↾p ≈ b] = [a ≈ b] ∧ p\);
+
+(b) \((a↾p)↾q = a↾(p ∧ q)\);
+
+(c) \(a↾p = a\) whenever \(Ea ≤ p\); in particular \(a↾Ea = a\).}
+
+\emph{Proof.} The function \(s(x) = [x ≈ a] ∧ p\) is a singleton:
+\(s(x) ∧ [x ≈ y] ≤ [y ≈ a] ∧ p = s(y)\), and
+\(s(x) ∧ s(y) ≤ [x ≈ a] ∧ [a ≈ y] ≤ [x ≈ y]\). By completeness
+\(s = \{a↾p\}\) for exactly one \(a↾p\).
+
+(a) Taking \(x = b\) in the defining equation gives
+\([a↾p ≈ b] = [a ≈ b] ∧ p\); with \(b = a↾p\) and then \(b = a\),
+\(E(a↾p) = [a ≈ a↾p] ∧ p = ([a ≈ a] ∧ p) ∧ p = Ea ∧ p\).
+
+(b)
+\([x ≈ (a↾p)↾q] = [x ≈ a↾p] ∧ q = [x ≈ a] ∧ p ∧ q = [x ≈ a↾(p ∧ q)]\)
+for all \(x\), so the two elements have the same singleton and are
+equal.
+
+(c) If \(Ea ≤ p\), then \([x ≈ a] ∧ p = [x ≈ a]\), since
+\([x ≈ a] ≤ Ea\); so \(\{a↾p\} = \{a\}\) and \(a↾p = a\). ∎
+
+\head{Gluing compatible elements}
+
+\nexttarget{it-\bookid-26.5}\statement{Definition 26.5}{Compatible; join}{Goldblatt, §14.7}{In a complete \(Ω\)-set, elements \(a\) and \(b\) are \emph{compatible}
+if \(a↾Eb = b↾Ea\): they agree where both exist. A \emph{join} of a
+subset \(B ⊆ A\) is an element \(a\) with \(Ea =\)
+$\bigvee\{Eb : b ∈ B\}$ and \(a↾Eb = b\) for every \(b ∈ B\).}
+
+\figVIItwentysixGlue
+
+\nexttarget{it-\bookid-26.6}\statement{Proposition 26.6}{Compatible families glue}{Goldblatt, §14.7}{Let \(A\) be complete.
+
+(a) Elements \(a\) and \(b\) are compatible if and only if
+\(Ea ∧ Eb ≤ [a ≈ b]\), that is, \([a ≈ b] = Ea ∧ Eb\).
+
+(b) Every subset \(B ⊆ A\) whose elements are pairwise compatible has
+exactly one join \(a\), and \(\{a\}(x) = ⋁\{[x ≈ b]\;{:}\;b ∈ B\}\).}
+
+\emph{Proof of (a).} Let \(c = a↾Eb\) and \(d = b↾Ea\). By
+\xref{it-VII-26.4}{Proposition 26.4} (a), $Ec = Ea ∧ Eb = Ed$ and
+\([c ≈ d] = [a ≈ b↾Ea] ∧ Eb = [a ≈ b] ∧ Ea ∧ Eb = [a ≈ b]\).
+
+If \([a ≈ b] = Ea ∧ Eb\), then $[c ≈ d] = Ec = Ed$, so \(c = d\) by
+\xref{it-VII-26.3}{Lemma 26.3}. Conversely, if \(c = d\), then
+\([a ≈ b] = [c ≈ d] = Ec = Ea ∧ Eb\). ∎
+
+\head{Proof of (b), step by step: compatible elements have one join}
+
+Put \(s(x) = ⋁_{b}[x ≈ b]\), the join over \(b ∈ B\).
+
+\begin{steps}
+\step{\(s\) satisfies (S1).}{Each term satisfies the inequality, by symmetry and transitivity.}{By the frame law,
+\(s(x) ∧ [x ≈ y] = ⋁_{b}([x ≈ b] ∧ [x ≈ y]) ≤ ⋁_{b}[y ≈ b] = s(y)\),
+which is (S1).}
+\step{\(s\) satisfies (S2).}{Compatibility is used here, and only here: where \(b\) and
+\(b^{\prime}\) both exist, they are equal.}{By the frame law twice, \(s(x) ∧ s(y)\) is the join of the elements
+\([x ≈ b] ∧ [y ≈ b^{\prime}]\) for \(b\), \(b^{\prime} ∈ B\), and each
+of them satisfies
+
+\display{\begin{aligned} [x \approx b] \wedge [y \approx b'] &\le [x \approx b] \wedge Eb \wedge Eb' \wedge [b' \approx y] \\ &\le [x \approx b] \wedge [b \approx b'] \wedge [b' \approx y] \\ &\le [x \approx y] \end{aligned}}
+
+by (a) and transitivity; this is (S2). So \(s = \{a\}\) for exactly one
+\(a\).}
+\step{The extent of \(a\).}{}{For \(b ∈ B\), \([b ≈ a] = s(b) ≥ [b ≈ b] = Eb\), and \([b ≈ a] ≤ Eb\);
+so \([a ≈ b] = Eb\). Hence \(Ea = s(a) = ⋁_{b}[a ≈ b] = ⋁_{b}Eb\).}
+\step{The join $a$ restricts to every \(b\).}{}{Also \(E(a↾Eb) = Ea ∧ Eb = Eb\) and \([a↾Eb ≈ b] = [a ≈ b] ∧ Eb = Eb\),
+so \(a↾Eb = b\) by \xref{it-VII-26.3}{Lemma 26.3}. So \(a\) is a join.}
+\step{There is only one join.}{\([x ≈ a^{\prime}] ≤ Ea^{\prime} = ⋁_{b}Eb\), which gives the first
+equality.}{If \(a^{\prime}\) is another join, then
+
+\display{\begin{aligned} [x \approx a'] &= [x \approx a'] \wedge \textstyle\bigvee_b Eb = \bigvee_b \,([x \approx a'] \wedge Eb) \\ &= \textstyle\bigvee_b\, [x \approx a'{\upharpoonright}Eb] = \bigvee_b\, [x \approx b] = s(x) \end{aligned}}
+
+so \(\{a^{\prime}\} = \{a\}\) and \(a^{\prime} = a\). ∎}
+\end{steps}
+
+For \(B = ∅\) the join is the unique element of extent 0: every complete
+\(Ω\)-set has exactly one ``non-existent'' element.
+
+\head{The site \(Ω\)}
+
+\nexttarget{it-\bookid-26.7}\statement{Definition 26.7}{The site \(Ω\) and the presheaf of a complete \(Ω\)-set}{Goldblatt, §14.7}{View \(Ω\) as a category with one arrow \(q → p\) when \(q ≤ p\). A
+presheaf \(F\) on \(Ω\) assigns a set \(F(p)\) to each \(p\) and a
+\emph{restriction} \(F(p) → F(q)\), \(x ↦ x|q\), to each \(q ≤ p\), with
+\(x|p = x\) and \((x|q)|r = x|r\).
+
+Make \(Ω\) a site (\xref{sec-VII-24}{section 24}): a set \(C ⊆ {↓}p\)
+\emph{covers} \(p\) if \(⋁C = p\).
+
+The overlap of \(q\) and \(q^{\prime}\) is \(q ∧ q^{\prime}\), so \(F\)
+is a \emph{sheaf} (satisfies COM) if for every cover \(\{p_{k}\}\) of
+\(p\) and every family \(x_{k} ∈ F(p_{k})\) with
+\(x_{k}|(p_{k} ∧ p_{l}) = x_{l}|(p_{k} ∧ p_{l})\) for all \(k\), \(l\),
+there is exactly one \(x ∈ F(p)\) with \(x|p_{k} = x_{k}\) for all
+\(k\). The sheaves on \(Ω\) form a topos \(\operatorname{Sh}(Ω)\).}
+
+For a complete \(Ω\)-set \(A\) put
+\(F_{A}(p) = \{a ∈ A\;{:}\;Ea = p\}\), with restriction \(a ↦ a↾q\) for
+\(q ≤ p\).
+
+Grouping the elements by extent, \(F_{A}(p)\) is ``the elements defined
+exactly on \(p\)'', and restriction makes this a presheaf, which COM
+turns into a sheaf (\xref{it-VII-26.8}{Theorem 26.8}).
+
+\figVIItwentysixSorted
+
+\head{From complete \(Ω\)-sets to sheaves}
+
+\nexttarget{it-\bookid-26.8}\statement{Theorem 26.8}{A complete \(Ω\)-set is a sheaf}{Goldblatt, §14.7}{For every complete \(Ω\)-set \(A\), \(F_{A}\) is a sheaf on \(Ω\).}
+
+\head{Proof, step by step: a complete $Ω$-set is a sheaf (Theorem 26.8)}
+
+Let \(A\) be complete.
+
+\begin{steps}
+\step{\(F_{A}\) is a presheaf.}{\xref{it-VII-26.4}{Proposition 26.4} (a), (c) and (b).}{For \(a ∈ F_{A}(p)\) and \(q ≤ p\), \(E(a↾q) = Ea ∧ q = p ∧ q = q\), so
+\(a↾q ∈ F_{A}(q)\). Also \(a↾p = a\), and \((a↾q)↾r = a↾(q ∧ r) = a↾r\)
+for \(r ≤ q\).}
+\step{A family that is compatible in the sense of COM is pairwise compatible.}{\xref{it-VII-26.4}{Proposition 26.4} (b) and (c); the overlap
+\(p_{k} ∧ p_{l}\) is exactly where both exist.}{Let \(\{p_{k}\}\) cover \(p\) and \(a_{k} ∈ F_{A}(p_{k})\) with
+\(a_{k}↾(p_{k} ∧ p_{l}) = a_{l}↾(p_{k} ∧ p_{l})\). Since
+\(Ea_{l} = p_{l}\) and \(a_{k} = a_{k}↾p_{k}\), we get
+\(a_{k}↾Ea_{l} = (a_{k}↾p_{k})↾p_{l} = a_{k}↾(p_{k} ∧ p_{l})\), and
+likewise \(a_{l}↾Ea_{k} = a_{l}↾(p_{k} ∧ p_{l})\). So
+\(a_{k}↾Ea_{l} = a_{l}↾Ea_{k}\).}
+\step{Existence of a gluing.}{The join has the union of the extents as its extent, and ``covers
+\(p\)'' means exactly that this union is \(p\).}{By \xref{it-VII-26.6}{Proposition 26.6} (b) the family has a join \(a\).
+Then \(Ea = ⋁_{k}Ea_{k} = ⋁_{k}p_{k} = p\), so \(a ∈ F_{A}(p)\), and
+\(a↾p_{k} = a↾Ea_{k} = a_{k}\) for every \(k\).}
+\step{Uniqueness of the gluing.}{The conditions defining a join are exactly the conditions defining a
+gluing.}{If \(a^{\prime} ∈ F_{A}(p)\) and \(a^{\prime}↾p_{k} = a_{k}\) for all
+\(k\), then \(Ea^{\prime} = p = ⋁_{k}Ea_{k}\) and
+\(a^{\prime}↾Ea_{k} = a_{k}\), so \(a^{\prime}\) is also a join of the
+family. By the uniqueness in \xref{it-VII-26.6}{Proposition 26.6} (b),
+\(a^{\prime} = a\).}
+\step{The empty cover.}{Steps 3 and 4 include the empty family, but it is worth seeing what they
+say there.}{For \(p = 0\) the empty family covers \(p\), and COM asks that
+\(F_{A}(0)\) have exactly one element. This is the case \(B = ∅\) of
+\xref{it-VII-26.6}{Proposition 26.6} (b): there is exactly one element
+of extent 0. ∎}
+\end{steps}
+
+\head{From sheaves to complete \(Ω\)-sets}
+
+Conversely a sheaf \(F\) becomes an \(Ω\)-set by throwing all its
+sections, over all \(p\), into one set and measuring equality by the
+largest \(r\) on which two sections agree.
+
+\nexttarget{it-\bookid-26.9}\statement{Definition 26.9}{The \(Ω\)-set of a sheaf}{Goldblatt, §14.7}{For a sheaf \(F\) on \(Ω\), let \(A_{F}\) be the set of pairs \((x, p)\)
+with \(p ∈ Ω\) and \(x ∈ F(p)\), and put
+
+\display{[(x, p) \approx (y, q)] = \textstyle\bigvee \{ r \in \Omega : r \le p \wedge q \text{ and } x|r = y|r \}}}
+
+A \emph{strong arrow} \(g\;{:}\;A → B\) between \(Ω\)-sets is a function
+with \(E(g(a)) = Ea\) and \([a ≈ a^{\prime}] ≤ [g(a) ≈ g(a^{\prime})]\)
+for all \(a\), \(a^{\prime} ∈ A\). Complete \(Ω\)-sets and strong arrows
+form a category \(CΩ\)-\(\mathbf{Set}\).
+
+\nexttarget{it-\bookid-26.10}\statement{Theorem 26.10}{Sheaves are complete \(Ω\)-sets}{Goldblatt, §14.7, after Higgs}{(a) For every sheaf \(F\) on \(Ω\), \(A_{F}\) is a complete \(Ω\)-set,
+with \(E(x, p) = p\) and \((x, p)↾r = (x|(p ∧ r), p ∧ r)\).
+
+(b) If \(F\) is a sheaf and \(B = A_{F}\), then the sheaf \(F_{B}\) is
+isomorphic to \(F\). If \(A\) is a complete \(Ω\)-set and \(G = F_{A}\),
+then \(A_{G}\) is isomorphic to \(A\), by a bijection preserving
+\([· ≈ · ]\).
+
+(c) The constructions extend to functors that form an equivalence
+\(CΩ\)-\(\mathbf{Set} ≃ \operatorname{Sh}(Ω)\); a strong arrow
+\(g\;{:}\;A → B\) gives the natural transformation \(F_{A} → F_{B}\)
+with components \(a ↦ g(a)\).
+
+(d) Every \(Ω\)-set \(A\) has a \emph{completion} \(A^{*}\), its set of
+singletons, with \([s ≈ t] = ⋁_{x}(s(x) ∧ t(x))\). With \(Ω\)-valued
+functional relations as arrows (Goldblatt, §11.9), \(Ω\)-sets form a
+category \(Ω\)-\(\mathbf{Set}\), and \(A ↦ A^{*}\) is an equivalence
+\(Ω\)-\(\mathbf{Set} ≃ CΩ\)-\(\mathbf{Set}\). So
+\(Ω\)-\(\mathbf{Set} ≃ \operatorname{Sh}(Ω)\).}
+
+\xref{it-VII-26.8}{Theorem 26.8} is proved in the walkthrough, (a) is
+\xref{ex-VII-26.15}{exercise 26.15}, and the second half of (b) is
+\xref{ex-VII-26.12}{exercise 26.12}. We do not prove the rest; Goldblatt
+develops it in the exercises of §14.7, and (d) is due to Higgs (1973).
+
+\figVIItwentysixThree
+
+So ``sheaf on \(Ω\)'' and ``complete \(Ω\)-set'' are two descriptions of
+the same thing: one organised by stages, one by degrees. And since every
+\(Ω\)-set can be completed by adding all its singletons, \(Ω\)-sets with
+a suitable notion of arrow give the same topos again. This is how
+Goldblatt connects the logic of partial elements of section 19 with the
+sheaves of \xref{sec-VII-23}{sections 23} and \xref{sec-VII-24}{24}.
+
+\head{Continuous partial functions form a complete \(Ω\)-set}
+
+\nexttarget{it-\bookid-26.11}\statement{Theorem 26.11}{The \(Ω\)-set of continuous partial functions is complete}{Goldblatt, §14.7, Example 1}{Let \(I\) and \(X\) be spaces and \(Ω = 𝒪(I)\), the open sets of \(I\).
+Let \(C_{X}\) be the set of continuous functions \(f\;{:}\;V → X\)
+defined on open sets \(V = \operatorname{dom}f\) of \(I\), with
+
+\display{[f \approx g] = \text{the interior of } \{ i \in \operatorname{dom} f \cap \operatorname{dom} g : f(i) = g(i) \}}
+
+Then \(C_{X}\) is a complete \(Ω\)-set, with
+\(Ef = \operatorname{dom}f\).}
+
+\head{Proof, step by step: every singleton is a function (Theorem 26.11)}
+
+\begin{steps}
+\step{An \(Ω\)-set.}{}{Symmetry is clear. The agreement set of \(f\) and \(g\), intersected
+with that of \(g\) and \(h\), lies in the agreement set of \(f\) and
+\(h\); taking interiors, \([f ≈ g] ∩ [g ≈ h] ⊆ [f ≈ h]\). The agreement
+set of \(f\) with itself is the open set \(\operatorname{dom}f\), so
+\(Ef = \operatorname{dom}f\).}
+\step{Every singleton glues to a function \(a\).}{}{Let \(s\) be a singleton. For each \(f ∈ C_{X}\),
+\(s(f) ⊆ Ef = \operatorname{dom}f\); let \(f_{s}\) be the restriction of
+\(f\) to the open set \(s(f)\). If \(i ∈ s(f) ∩ s(g)\), then
+\(i ∈ [f ≈ g]\) by (S2), so \(f(i) = g(i)\). So the functions \(f_{s}\)
+agree where their domains overlap, and they define one function \(a\) on
+\(W = ⋃_{f}s(f)\). It is continuous, because it agrees with a continuous
+function near each point.}
+\step{Every singleton is of the form \(\{a\}\): first inclusion.}{}{We show \([f ≈ a] = s(f)\) for every \(f\). If \(i ∈ s(f)\), then
+\(a = f\) on the open set \(s(f) ∋ i\), so \(i ∈ [f ≈ a]\).}
+\step{Every singleton is of the form \(\{a\}\): second inclusion.}{}{Conversely, let \(i ∈ [f ≈ a]\). Then \(i ∈ \operatorname{dom}a\), so
+\(i ∈ s(g)\) for some \(g\), and \(f = a\) on an open neighbourhood
+\(N\) of \(i\), while \(a = g\) on \(s(g)\). So \(f = g\) on the open
+set \(N ∩ s(g) ∋ i\), and \(i ∈ [f ≈ g]\). By (S1),
+\(i ∈ s(g) ∩ [g ≈ f] ⊆ s(f)\). Hence \(s = \{a\}\).}
+\step{Uniqueness.}{}{If \(\{a\} = \{b\}\), then by \xref{it-VII-26.3}{Lemma 26.3}
+\([a ≈ b] = Ea = Eb\). So dom \(a = \operatorname{dom}b\), and the
+interior of the agreement set is all of dom \(a\): \(a\) and \(b\) agree
+everywhere on their common domain, so \(a = b\). ∎}
+\end{steps}
+
+The restriction of \(f\) to \(p\) is \(f\) restricted to
+\(\operatorname{dom}f ∩ p\), compatible elements are functions that
+agree on the overlap of their domains, and the join of a compatible
+family is the union of the functions
+(\xref{ex-VII-26.4}{exercises 26.4}--\xref{ex-VII-26.6}{26.6}). So, for
+\(A = C_{X}\), \(F_{A}(V)\) is the set of continuous functions \(V → X\)
+with ordinary restriction: the sheaf of continuous \(X\)-valued
+functions on \(I\).
+
+\head{Example: completing a crisp set}
+
+Let \(I = ℝ\) and \(Ω = 𝒪(ℝ)\). Let \(N\) be the \(Ω\)-set with elements
+the natural numbers, \([m ≈ n] = ℝ\) if \(m = n\) and \([m ≈ n] = ∅\) if
+\(m ≠ n\). Every number exists everywhere: \(En = ℝ\).
+
+\emph{Singletons.} For \(s\;{:}\;ℕ → 𝒪(ℝ)\), condition (S1) holds
+automatically, since \([m ≈ n] = ∅\) for \(m ≠ n\). Condition (S2) says
+\(s(m) ∩ s(n) = ∅\) for \(m ≠ n\). So a singleton is a family of
+pairwise disjoint open sets, one for each \(n\).
+
+\emph{\(N\) is not complete.} Take \(s(0) = ({−}∞, 0)\),
+\(s(1) = (0, ∞)\) and \(s(n) = ∅\) for \(n ≥ 2\). Every \(\{a\}\) takes
+only the values \(ℝ\) and \(∅\), so \(s\) is not of the form \(\{a\}\).
+The singleton \(s\) describes ``the number that is 0 on the left and 1
+on the right'', and \(N\) has no such element.
+
+\figVIItwentysixStep
+
+\emph{The completion.} A singleton \(s\) gives the function \(f_{s}\) on
+the open set \(W = ⋃_{n}s(n)\), with \(f_{s} = n\) on \(s(n)\). It is
+well defined because the \(s(n)\) are disjoint, and locally constant
+because it is constant on each open set \(s(n)\).
+
+Conversely, a locally constant \(f\;{:}\;W → ℕ\) on an open \(W\) gives
+the singleton \(n ↦ f^{-1}(\{n\})\), whose values are open because \(f\)
+is locally constant. In this way the completion \(N^{*}\) is the set of
+locally constant \(ℕ\)-valued functions on open subsets of \(ℝ\), with
+\([s ≈ t] = ⋃_{n}(s(n) ∩ t(n))\), the set where the two functions are
+both defined and equal.
+
+That set is already open, so this is the \(Ω\)-set \(C_{X}\) of
+\xref{it-VII-26.11}{Theorem 26.11} for \(X = ℕ\) with the discrete
+topology, and it is complete.
+
+\emph{The sheaf.} For \(A = N^{*}\), \(F_{A}(V)\) is the set of locally
+constant functions \(V → ℕ\): the natural numbers object of
+\(\operatorname{Sh}(ℝ)\) (\xref{sec-VII-23}{section 23}).
+
+The singleton \(s\) above is the element of extent \(ℝ ∖ \{0\}\) that is
+0 on \(({−}∞, 0)\) and 1 on \((0, ∞)\): the join of the compatible
+elements \(0↾({−}∞, 0)\) and \(1↾(0, ∞)\). Completing \(N\) added
+exactly the gluings of local pieces of numbers, which is what turning
+the constant presheaf into a sheaf does.
+
+\begin{mistakes}
+\mistake{Reading ``complete'' as completeness of a metric space.}{It is the gluing property; every singleton, in particular every
+compatible family, comes from exactly one element.}
+\mistake{Forgetting the element of extent 0.}{Every complete \(Ω\)-set has exactly one element of extent 0, the join
+of the empty family, just as every sheaf has one element over the empty
+open set.}
+\mistake{Assuming that a ``crisp'' \(Ω\)-set, with \([x ≈ x] = 1\) and
+\([x ≈ y] = 0\) for \(x ≠ y\), is complete.}{If \(0 ≠ 1\) it is not, since it has no element of extent 0; its
+singletons are the families of pairwise disjoint degrees, and for
+\(Ω = 𝒪(I)\) its completion consists of the locally constant partial
+functions, as in the Example.}
+\mistake{Thinking compatible elements must be equal to degree 1.}{\(a\) and \(b\) are compatible when \([a ≈ b] = Ea ∧ Eb\), so they agree
+wherever both exist; they may exist in quite different places.}
+\end{mistakes}
+
+\head{Looking ahead}
+
+\xref{sec-VII-28}{Section 28} meets the points of
+\(\operatorname{Sh}(Ω)\): for a complete Boolean algebra \(Ω\) with
+\(0 ≠ 1\) and without atoms there are none, although
+\(\operatorname{Sh}(Ω)\) is far from trivial.
+
+Goldblatt, §14.8, uses complete \(Ω\)-sets to build the real numbers of
+\(\operatorname{Sh}(I)\); they turn out to be the continuous real-valued
+functions. Mac Lane and Moerdijk, chapter VI, do the same in their own
+language; Book VIII leaves this out. Sheaves on a frame, without any
+space behind it, are the subject of locale theory (Mac Lane and
+Moerdijk, chapter IX).
+
+When \(Ω\) is a complete Boolean algebra, \(Ω\)-valued sets are closely
+related to the Boolean-valued models of set theory, the other standard
+way of presenting Cohen's forcing
+(\xref{sec-VI-12}{Book VI, section 12}).
+
+\takeaway{A complete \(Ω\)-set is a set of partial elements in which every
+singleton, and so every compatible family, comes from exactly one
+element; grouping elements by extent turns it into a sheaf on \(Ω\), and
+every sheaf arises this way. \(\operatorname{Sh}(Ω)\), complete
+\(Ω\)-sets and (by completion) all \(Ω\)-sets are three descriptions of
+one topos.}
+
+\exercisehead{Exercises}
+
+Do these five first: \xref{ex-\bookid-26.2}{26.2},
+\xref{ex-\bookid-26.7}{26.7}, \xref{ex-\bookid-26.10}{26.10},
+\xref{ex-\bookid-26.13}{26.13}, \xref{ex-\bookid-26.15}{26.15}.
+
+\exercise{26.1}{}{}{Show that \(\{a\}\) is a singleton for every element \(a\) of an
+\(Ω\)-set.}
+\exercise{26.2}{}{}{In \(C_{ℝ}\) on \(I = ℝ\) (\xref{it-VII-26.11}{Theorem 26.11}), let
+\(f(x) = \operatorname{max}(x, 0)\) on \(ℝ\) and \(g(x) = 0\) on
+\(({−}2, 2)\). Compute \(Ef\), $Eg$ and \([f ≈ g]\), and decide whether
+\(f\) and \(g\) are compatible.}
+\exercise{26.3}{}{}{In a complete \(Ω\)-set, show that \((a↾p)↾q = (a↾q)↾p\), and that
+\(a↾0 = b↾0\) for all elements \(a\), \(b\).}
+\exercise{26.4}{}{cf. Goldblatt, §14.7}{In \(C_{X}\), show that \(f↾p\) is the restriction of \(f\) to
+\(\operatorname{dom}f ∩ p\).}
+\exercise{26.5}{}{}{In \(C_{X}\), show that \(f\) and \(g\) are compatible if and only if
+they agree on \(\operatorname{dom}f ∩ \operatorname{dom}g\).}
+\exercise{26.6}{}{}{In \(C_{X}\), show that a pairwise compatible family has as its join the
+union of the functions.}
+\exercise{26.7}{}{}{In a complete \(Ω\)-set, let \(a\) be an element and \(\{p_{k}\}\) a
+family with \(⋁_{k}p_{k} = Ea\). Show that the elements \(a↾p_{k}\) are
+pairwise compatible and that \(a\) is their join.}
+\exercise{26.8}{}{}{For an \(Ω\)-set \(A\), let \([s ≈ t] = ⋁_{x}(s(x) ∧ t(x))\) for
+singletons \(s\), \(t\), as in \xref{it-VII-26.10}{Theorem 26.10} (d).
+Show that \([\{a\} ≈ \{b\}] = [a ≈ b]\) for all \(a\), \(b ∈ A\).}
+\exercise{26.9}{}{cf. Goldblatt, §14.7}{Let \(I = \{0, 1\}\) with the discrete topology, \(Ω = 𝒪(I)\), and \(N\)
+the crisp \(Ω\)-set of natural numbers, as in the Example:
+\([m ≈ n] = I\) if \(m = n\), and \(∅\) if \(m ≠ n\). Show that
+\(s(0) = \{0\}\), \(s(1) = \{1\}\) and \(s(n) = ∅\) for \(n ≥ 2\) is a
+singleton not of the form \(\{a\}\), and describe all singletons of
+\(N\).}
+\exercise{26.10}{◆}{}{Let \(Ω = \{0, 1\}\). Show that an \(Ω\)-set \(A\) is complete if and
+only if it has exactly one element of extent 0 and \([a ≈ b] = 1\)
+implies \(a = b\). Deduce that complete \(\{0, 1\}\)-sets are, up to
+isomorphism, sets with one extra non-existent element, and that
+\(\operatorname{Sh}(\{0, 1\}) ≃ \mathbf{Set}\).}
+\exercise{26.11}{◆}{cf. Goldblatt, §14.7}{Let \(g\;{:}\;A → B\) be a strong arrow between complete \(Ω\)-sets.
+Show that \(g(a↾p) = g(a)↾p\) for all \(a\) and \(p\), and deduce that
+the maps \(a ↦ g(a)\) form a natural transformation \(F_{A} → F_{B}\).}
+\exercise{26.12}{◆}{}{Let \(A\) be complete. Show that \(a ↦ (a, Ea)\) is a bijection from
+\(A\) to \(A_{G}\), where \(G = F_{A}\), with
+\([(a, Ea) ≈ (b, Eb)] = [a ≈ b]\).}
+\exercise{26.13}{◆}{}{Let \(F\) be a sheaf on \(Ω\). Show that \([(x, p) ≈ (y, q)]\) is the
+largest \(r ≤ p ∧ q\) with \(x|r = y|r\), and that \(A_{F}\) is an
+\(Ω\)-set with \(E(x, p) = p\).}
+\exercise{26.14}{◆}{}{Let \(F\) be the sheaf on \(Ω\) with \(F(p) = {↓}p = \{r\;{:}\;r ≤ p\}\)
+and restriction \(r ↦ r ∧ q\) (the subobject classifier of
+\(\operatorname{Sh}(Ω)\), \xref{sec-VII-24}{section 24}). Show that in
+\(A_{F}\),
+\([(r, p) ≈ (r^{\prime}, p^{\prime})] = p ∧ p^{\prime} ∧ (r ⇔ r^{\prime})\),
+where \(r ⇔ r^{\prime} = (r ⇒ r^{\prime}) ∧ (r^{\prime} ⇒ r)\).}
+\exercise{26.15}{★}{}{Let \(F\) be a sheaf on \(Ω\). Show that \(A_{F}\) is complete
+(\xref{it-VII-26.10}{Theorem 26.10} (a)).}
+
+\hinthead
+
+\hint{26.10}{Over \(\{0, 1\}\) a singleton is a set \(S\) of elements with
+``\(x ∈ S\) and \([x ≈ y] = 1\) imply \(y ∈ S\)'' and ``\(x\), \(y ∈ S\)
+imply \([x ≈ y] = 1\)''.}
+\hint{26.11}{Use \xref{it-VII-26.3}{Lemma 26.3} on \(g(a↾p)\) and \(g(a)↾p\): compute
+their extents and a lower bound for their equality.}
+\hint{26.12}{If \(r ≤ Ea ∧ Eb\) and \(a↾r = b↾r\), compute \([a↾r ≈ b↾r]\) in two
+ways.}
+\hint{26.13}{The set of such \(r\) is closed under joins, by COM.}
+\hint{26.14}{In a Heyting algebra, \(u ≤ r ⇔ r^{\prime}\) if and only if
+\(r ∧ u = r^{\prime} ∧ u\).}
+\hint{26.15}{Given a singleton \(σ\), restrict each \(x\) to \(σ(x, p)\), glue, and
+copy the proof of \xref{it-VII-26.11}{Theorem 26.11}.}
+
+\framed{Prove it from memory}{Close the book and write complete proofs of:
+
+\begin{enumerate}
+\tightlist
+\item
+  The open subsets of a space \(I\) form a sheaf \(Ω_{j}\) on \(I\),
+  with restriction \(W ↦ W ∩ U\) (\xref{sec-VII-23}{section 23}).
+\item
+  For an arrow \(j\;{:}\;Ω → Ω\),
+  \(j ∘ {\operatorname{true}} = \operatorname{true}\) if and only if
+  \(p ≤ j(p)\) for every truth value \(p\)
+  (\xref{sec-VII-24}{section 24}).
+\item
+  Every theorem of the system \(𝒥\) is valid on every elementary site
+  (\xref{it-VII-25.4}{Theorem 25.4}, soundness).
+\item
+  In a complete \(Ω\)-set, pairwise compatible elements have exactly one
+  join, and \(F_{A}\) is a sheaf on \(Ω\)
+  (\xref{it-VII-26.6}{Proposition 26.6} and
+  \xref{it-VII-26.8}{Theorem 26.8}).
+\item
+  The \(Ω\)-set \(C_{X}\) of continuous partial functions is complete
+  (\xref{it-VII-26.11}{Theorem 26.11}).
+\end{enumerate}}

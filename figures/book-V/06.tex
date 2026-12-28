@@ -1,0 +1,32 @@
+% Section V.6
+\newcommand{\figVsixIdea}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (A) at (0,0) {$A$}; \node (U) at (3.4,0) {$G(F(A))$};
+\node (B1) at (8,1.1) {$G(B)$}; \node (B2) at (8,-1.1) {$G(B')$};
+\draw[go,line width=1.2pt] (A) -- node[above,text=black] {$\eta_A$} (U);
+\draw[go,dashed] (U) -- node[above,text=black,font=\small,pos=.42] {one} (B1); \draw[go,dashed] (U) -- node[below,text=black,font=\small,pos=.42] {one} (B2);
+\draw[act] (A) to[out=55,in=180,looseness=.8] node[above,text=black,pos=.5] {$f$} (B1);
+\draw[act] (A) to[out=-55,in=180,looseness=.8] node[below,text=black,pos=.5] {$f'$} (B2);
+\end{tikzpicture}}{\lab{One way through which all the others pass.} Among all the ways of mapping $A$ into some $G(B)$, the universal one, $\eta_A$, comes first: each of the others ($f$, $f'$, \ldots) is $\eta_A$ followed by exactly one dashed map.}}
+
+\newcommand{\figVsixComma}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=1.1em]
+ \& G(B) \arrow[dd, "G(h)"] \&[1.2em] B \arrow[dd, act, "h"] \\ A \arrow[ur, "f"] \arrow[dr, "f'"'] \& \& \\ \& G(B') \& B'
+\end{tikzcd}}{\lab{A map from $(B,f)$ to $(B',f')$} is an arrow $h$ of $\mathcal B$ (right) whose image under $G$ closes the triangle in $\mathcal A$ (left).}}
+
+\newcommand{\figVsixUniversal}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.9em]
+A \arrow[r, "\eta_A"] \arrow[dr, "f"'] \& G(F(A)) \arrow[d, dashed, "G(g)"] \&[1.2em] F(A) \arrow[d, dashed, "g"] \\ \& G(B) \& B
+\end{tikzcd}}{\lab{The universal arrow.} Given $f$, there is exactly one $g$ in $\mathcal B$ (right) whose image under $G$ makes the triangle in $\mathcal A$ commute (left).}}
+
+\newcommand{\figVsixForced}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.8em,row sep=2.7em]
+A \arrow[r, "\eta_A"] \arrow[d, "a"'] \& G(F(A)) \arrow[d, dashed, "G(F(a))"] \&[1.6em] F(A) \arrow[d, dashed, "F(a)"] \\ A' \arrow[r, "\eta_{A'}"'] \& G(F(A')) \& F(A')
+\end{tikzcd}}}
+
+\newcommand{\figVsixWords}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,tile/.style={draw=gr!60,fill=bg,line width=.6pt,minimum width=.85cm,minimum height=.62cm,inner sep=1pt}]
+\node (S) at (0,.85) {$S$}; \node (W) at (2.5,.85) {$W(S)$}; \node (M) at (2.5,-.95) {$M$};
+\draw[go] (S) -- node[above,text=black] {$\eta_S$} (W); \draw[go] (S) -- node[below left=-1pt,text=black] {$f$} (M); \draw[go,dashed] (W) -- node[right,text=black] {$g$} (M);
+\begin{scope}[shift={(5.2,0)}]
+\node[tile] (a) at (0,.85) {$s_1$}; \node[tile] (b) at (.85,.85) {$s_2$}; \node[tile] (c) at (1.7,.85) {$s_3$};
+\node (x) at (-.45,-.95) {$f(s_1)$}; \node (y) at (.85,-.95) {$f(s_2)$}; \node (z) at (2.15,-.95) {$f(s_3)$}; \node at (.2,-.95) {$\cdot$}; \node at (1.5,-.95) {$\cdot$};
+\draw[act] (a) -- (x); \draw[act] (b) -- (y); \draw[act] (c) -- (z);
+\node[right,font=\small] at (2.9,.85) {a word in $W(S)$}; \node[right,font=\small] at (2.9,-.95) {a product in $M$};
+\end{scope}
+\end{tikzpicture}}{\lab{Letter by letter.} Once $f$ is known on the letters, a homomorphism has no choice on longer words: it sends each letter to its image and multiplies.}}

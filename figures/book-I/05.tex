@@ -1,0 +1,28 @@
+% Section I.5
+\newcommand{\Ibox}{(-1.65,-1.1) rectangle (1.65,1.1)}\newcommand{\Ileft}{(-.5,0) circle (.8)}\newcommand{\Iright}{(.5,0) circle (.8)}
+\newcommand{\Iframe}{\draw[gr,line width=.7pt] \Ibox; \draw[gr,line width=.7pt] \Ileft; \draw[gr,line width=.7pt] \Iright; \node[font=\small] at (-.92,0) {$P$}; \node[font=\small] at (.92,0) {$Q$};}
+\newcommand{\figIfiveConnectives}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}\begin{scope}\clip \Ileft; \fill[ac!30] \Iright;\end{scope} \Iframe \node at (0,-1.42) {$P$ and $Q$};\end{scope}
+\begin{scope}[xshift=4.2cm]\fill[ac!30] \Ileft; \fill[ac!30] \Iright; \Iframe \node at (0,-1.42) {$P$ or $Q$};\end{scope}
+\begin{scope}[xshift=8.4cm]\fill[ac!30] \Ibox; \fill[white] \Ileft; \draw[gr,line width=.7pt] \Ibox; \draw[gr,line width=.7pt] \Ileft; \node[font=\small] at (-.5,0) {$P$}; \node at (0,-1.42) {not $P$};\end{scope}
+\end{tikzpicture}}{\lab{Where is it true?} In each picture the coloured region shows the situations in which the statement below it is true. Notice that ``$P$ or $Q$'' includes the overlap.}}
+
+\newcommand{\figIfiveMorgan}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}\fill[ac!30] \Ibox; \fill[white] \Ileft; \Iframe \node at (0,-1.42) {$\neg P$};\end{scope}
+\node at (2.1,-1.42) {or};
+\begin{scope}[xshift=4.2cm]\fill[ac!30] \Ibox; \fill[white] \Iright; \Iframe \node at (0,-1.42) {$\neg Q$};\end{scope}
+\node at (6.3,-1.42) {is};
+\begin{scope}[xshift=8.4cm]\fill[ac!30] \Ibox; \begin{scope}\clip \Ileft; \fill[white] \Iright;\end{scope} \Iframe \node at (0,-1.42) {$\neg(P \wedge Q)$};\end{scope}
+\end{tikzpicture}}{\lab{De Morgan's first law.} Put the first two coloured regions together: only the overlap of $P$ and $Q$ stays white. That is exactly the third picture.}}
+
+\tikzset{Inand/.pic={\draw[line width=.8pt,fill=bg] (0,-.32) -- (0,.32) -- (.3,.32) arc (90:-90:.32) -- cycle; \draw[line width=.8pt,fill=white] (.69,0) circle (.065);}}
+\newcommand{\figIfiveNand}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,line width=.6pt]
+\draw (-.75,0) node[left] {$P$} -- (-.35,0); \draw (0,.16) -- (-.35,.16) -- (-.35,-.16) -- (0,-.16); \fill (-.35,0) circle (1.1pt); \pic at (0,0) {Inand}; \draw (.755,0) -- (1.1,0) node[right] {$\neg P$};
+\begin{scope}[xshift=3.6cm]
+\draw (-.6,.38) node[left] {$P$} -- (-.25,.38) -- (-.25,.16) -- (0,.16); \draw (-.6,-.38) node[left] {$Q$} -- (-.25,-.38) -- (-.25,-.16) -- (0,-.16); \pic at (0,0) {Inand}; \draw (.755,0) -- (1.1,0); \draw (1.4,.16) -- (1.1,.16) -- (1.1,-.16) -- (1.4,-.16); \fill (1.1,0) circle (1.1pt); \pic at (1.4,0) {Inand}; \draw (2.155,0) -- (2.45,0) node[right] {$P \wedge Q$};
+\end{scope}
+\begin{scope}[xshift=8.9cm]
+\foreach \y/\n in {.5/P,-.5/Q} {\draw (-.7,\y) node[left] {$\n$} -- (-.3,\y); \draw (0,\y+.16) -- (-.3,\y+.16) -- (-.3,\y-.16) -- (0,\y-.16); \fill (-.3,\y) circle (1.1pt); \pic at (0,\y) {Inand};}
+\draw (.755,.5) -- (1.1,.5) -- (1.1,.16) -- (1.5,.16); \draw (.755,-.5) -- (1.1,-.5) -- (1.1,-.16) -- (1.5,-.16); \pic at (1.5,0) {Inand}; \draw (2.255,0) -- (2.55,0) node[right] {$P \vee Q$};
+\end{scope}
+\end{tikzpicture}}{\lab{Everything from one gate.} Signals run from left to right. Each shape is a NAND gate: its output is false only when both inputs are true.}}

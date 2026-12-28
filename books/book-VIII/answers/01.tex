@@ -1,0 +1,153 @@
+\answerhead{sec-\bookid-1}{1}{Presheaf toposes}
+
+\answer{1.1}{}{A presheaf \(P\) on \(𝟐\) is a function \(P(1) → P(0)\), restriction
+along \(0 → 1\), and an arrow is a commuting square:
+\(\operatorname{PSh}(𝟐)\) is the category of functions. The sieves on 1
+are \(∅\), \(\{0 → 1\}\) and \(t_{1}\); those on 0 are \(∅\) and
+\(t_{0} = \{1_{0}\}\).
+
+Restriction along \(0 → 1\) sends \(t_{1}\) and \(\{0 → 1\}\) to
+\(t_{0}\), and \(∅\) to \(∅\). So \(Ω\) is the function
+\(\{0, \tfrac12, 1\} → \{0, 1\}\) with \(0 ↦ 0\) and \(\tfrac12\),
+\(1 ↦ 1\). This is the \(Ω\) of \(\mathbf{Set}^{→}\) in
+\xref{sec-VII-14}{Book VII, section 14}. There the domain of the
+function is stage 0 of \(𝟐\), here it is stage 1: the order of stages is
+reversed, the topos is the same.}
+\answer{1.2}{}{A sieve is a set \(S ⊆ G\) with \(g ∈ S ⇒ gh ∈ S\) for all \(h\). If
+\(S\) contains some \(g\), it contains \(g(g^{-1}h) = h\) for every
+\(h\). So \(S = ∅\) or \(S = G\), and \(h^{*}(∅) = ∅\),
+\(h^{*}(G) = G\): the action is trivial. By
+\xref{it-VIII-1.6}{Proposition 1.6}, \(¬S =\) \{\(x\;{:}\;x·g ∉ S\) for
+all \(g\)\}. If \(x ∉ S\), then \(x·g ∉ S\) for every \(g\), since
+otherwise \(x = (x·g)·g^{-1} ∈ S\). If \(x ∈ S\), then \(x·1 ∈ S\). So
+\(¬S = X ∖ S\). ∎}
+\answer{1.3}{}{The objects of \(∫1\) are the pairs \((C, ∗)\), one for each \(C\), and
+every \(f\;{:}\;D → C\) is an arrow, since \(∗·f = ∗\). So \(∫1 ≅ 𝒞\).
+The objects of \(∫y(C)\) are the arrows \(j\;{:}\;D → C\), and an arrow
+from \(j^{\prime}\;{:}\;D^{\prime} → C\) to \(j\;{:}\;D → C\) is an
+\(f\;{:}\;D^{\prime} → D\) with \(j ∘ f = j^{\prime}\). So \(∫y(C)\) is
+the slice \(𝒞/C\).}
+\answer{1.4}{}{An element of \(y(C)(D)\) is an arrow \(f\;{:}\;D → C\), and its
+restriction along \(g\) is \(f ∘ g\). So \(S ⇒ T =\) \{\(f\) : for all
+\(g\), \(f ∘ g ∈ S\) implies \(f ∘ g ∈ T\)\} and \(¬S =\)
+\{\(f\;{:}\;f ∘ g ∉ S\) for all \(g\)\}, where \(f\) has codomain \(C\)
+and \(g\) is composable with \(f\).}
+\answer{1.5}{}{If \(h ∈ S\), then \(h ∘ g ∈ S\) for every \(g\) with codomain \(D\), so
+\(h^{*}(S) = t_{D}\). If \(h^{*}(S) = t_{D}\), then
+\(1_{D} ∈ h^{*}(S)\), that is \(h = h ∘ 1_{D} ∈ S\). For \(g\) with
+codomain \(E\): \(g ∈ (h ∘ k)^{*}(S)\) iff \(h ∘ k ∘ g ∈ S\) iff
+\(k ∘ g ∈ h^{*}(S)\) iff \(g ∈ k^{*}(h^{*}(S))\). ∎}
+\answer{1.6}{}{An arrow into \(p\) is an element \(q ≤ p\), and composing with
+\(r → q\) gives \(r ≤ q\). So a sieve on \(p\) is a set of elements
+below \(p\) that contains \(r\) whenever \(r ≤ q\) and \(q\) is in the
+set. For the chain, \(Ω(0) = \{∅, \{0\}\}\),
+\(Ω(1) = \{∅, \{0\}, \{0, 1\}\}\),
+\(Ω(2) = \{∅, \{0\}, \{0, 1\}, \{0, 1, 2\}\}\). Restriction to \(p\)
+intersects with \(\{q\;{:}\;q ≤ p\}\).}
+\answer{1.7}{}{\(t(c) = t(d) = c ∈ T\), so \(T\) is a subpresheaf.
+\(χ(c) = χ(d) = [0, ∞)\), and \(χ(a) = [1, ∞)\) since \(a ∉ T\) and
+\(a·1 = c ∈ T\). Every element enters \(T\), so \(¬T = ∅\).
+
+For \(S ⇒ T\): \(a ∈ S\) but \(a ∉ T\), so \(a\) is excluded (take
+\(n = 0\)); \(c ∈ T\), and all restrictions of \(c\) are \(c\), so \(c\)
+is included; \(d ∈ T\) and \(d·n = c ∈ T\) for \(n ≥ 1\), so \(d\) is
+included. So \(S ⇒ T = \{c, d\} = T\).
+
+For \(∀_{f}T\): the fibre over \(v\) is \(\{c, d\} ⊆ T\) and
+\(v·n = v\), so \(v ∈ ∀_{f}T\); the fibre over \(u\) contains \(a ∉ T\),
+so \(u ∉ ∀_{f}T\). So \(∀_{f}T = \{v\}\).}
+\answer{1.8}{}{An arrow \(γ\;{:}\;1 → P\) has components with values \(γ_{C} ∈ P(C)\),
+and naturality says \(γ_{C}·f = γ_{D}\). By
+\xref{it-V-12.5}{Book V, Proposition 12.5}, these compatible families
+are the elements of the limit of the diagram
+\(P\;{:}\;𝒞^{\mathrm{op}} → \mathbf{Set}\). An arrow \(τ\;{:}\;ΔS → P\)
+has components \(τ_{C}\;{:}\;S → P(C)\) with \(τ_{C}(s)·f = τ_{D}(s)\).
+So each \(s\) gives the global section \((τ_{C}(s))_{C}\), and \(τ\)
+corresponds to a function \(S → Γ(P)\). This is a bijection, natural in
+\(S\) and \(P\), so \(Δ ⊣ Γ\).
+
+Limits in \(\operatorname{PSh}(𝒞)\) are pointwise. The limit of constant
+presheaves \(ΔS_{i}\) has at every \(C\) the value lim \(S_{i}\), with
+identities as restrictions, so it is \(Δ\)(lim \(S_{i}\)). ∎}
+\answer{1.9}{Translate each ingredient of \xref{it-VIII-1.5}{Theorem 1.5} for a
+category with one object.}{By \xref{it-VIII-1.5}{Theorem 1.5} the underlying set of \(Y^{X}\) is
+\(\operatorname{Hom}(y(∗) × X, Y)\). The arrows \(∗ → ∗\) are the
+elements of \(M\), with composite \(g ∘ h = gh\), and restriction along
+\(m\) sends \(g\) to \(gm\). So \(y(∗)\) is \(M\) with right
+multiplication, the product \(y(∗) × X\) has the action
+\((g, x)·m = (gm, x·m)\), and natural transformations are equivariant
+maps. The formula for restriction in \xref{it-VIII-1.5}{Theorem 1.5}
+reads \((θ·k)(g, x) = θ(k ∘ g, x) = θ(kg, x)\). ∎}
+\answer{1.10}{In a group every \(g\) can be moved back to 1, so the values at
+\(g = 1\) decide everything.}{Let \(θ\;{:}\;G × X → Y\) be equivariant, and \(φ(x) = θ(1, x)\). Since
+\((g, x) = (1, x·g^{-1})·g\), we get \(θ(g, x) = φ(x·g^{-1})·g\). So
+\(θ\) is determined by \(φ\).
+
+Conversely, for any function \(φ\;{:}\;X → Y\) the formula
+\(θ(g, x) = φ(x·g^{-1})·g\) defines an equivariant map:
+\(θ(gm, x·m) = φ(x·m·m^{-1}·g^{-1})·(gm) = (φ(x·g^{-1})·g)·m\). By
+\xref{ex-VIII-1.9}{exercise 1.9},
+\((θ·k)(1, x) = θ(k, x) = φ(x·k^{-1})·k\). ∎}
+\answer{1.11}{``Everything that happens after stage \(C\)'' is indexed by the arrows
+into \(C\), which are the objects of \(𝒞/C\).}{An element of \((y(C) × P)(D)\) is a pair \((j, x)\) with
+\(j\;{:}\;D → C\) and \(x ∈ P(D) = P_{C}(j)\). So a family of functions
+\(θ_{D}\;{:}\;𝒞(D, C) × P(D) → Q(D)\) is the same as a family of
+functions \(σ_{j}\;{:}\;P_{C}(j) → Q_{C}(j)\), one for each object \(j\)
+of \(𝒞/C\), by \(σ_{j}(x) = θ_{D}(j, x)\).
+
+Let \(i = j ∘ k\) with \(k\;{:}\;E → D\), so that \(k\) is an arrow from
+\(i\) to \(j\) in \(𝒞/C\). Naturality of \(σ\) along \(k\) says
+\(σ_{i}(x·k) = σ_{j}(x)·k\). This is
+\(θ_{E}(j ∘ k, x·k) = θ_{D}(j, x)·k\), the naturality of \(θ\) along
+\(k\). So the two sets correspond. ∎}
+\answer{1.12}{In \(\mathbf{Set}^{ℕ}\) the classifier has infinitely many truth values
+at each stage, ``true from \(m\) on'', so finite sets have no room for
+it.}{Let \(F_{n} = ℕ(n, {−})\) be the functor with \(F_{n}(m) = \{∗\}\) for
+\(m ≥ n\) and \(∅\) for \(m < n\). It lies in \(ℰ\). By the covariant
+Yoneda lemma, arrows \(F_{n} → Ω\) correspond to elements of the finite
+set \(Ω(n)\). If \(Ω\) classified subobjects, \(F_{n}\) would have
+finitely many subobjects. But for each \(m ≥ n\), the functor \(F_{m}\)
+is a subobject of \(F_{n}\), and these are pairwise different:
+infinitely many. Contradiction. ∎}
+\answer{1.13}{An up-closed set of rationals is a cut; a cut at a rational point can
+contain the point or not.}{No. Covariant functors on \(ℚ\) are presheaves on \(ℚ^{\mathrm{op}}\),
+and the arrows out of \(q\) are the \(r ≥ q\). So the sieves are the
+up-closed subsets of \(\{r ∈ ℚ\;{:}\;r ≥ q\}\). \emph{Surjective:} for a
+real \(r ≥ q\), the set \(\{s ∈ ℚ\;{:}\;s ≥ r\}\) is up-closed with
+infimum \(r\), and \(∅ ↦ ∞\). \emph{Not injective:} for a rational
+\(r ≥ q\), the sets \(\{s\;{:}\;s ≥ r\}\) and \(\{s\;{:}\;s > r\}\) are
+different and both have infimum \(r\). So the exact description of
+\(Ω(q)\) needs, for each rational \(r\), a choice between ``from \(r\)
+on'' and ``after \(r\)''. ∎}
+\answer{1.14}{The value of the exponential is a \(\operatorname{Hom}\)-set between
+representables, and those are \(\operatorname{Hom}\)-sets of \(𝒞\).}{The functor \(y\) preserves limits
+(\xref{it-V-16.7}{Book V, Corollary 16.7}), so
+\(y(C) × y(X) ≅ y(C × X)\). By \xref{it-VIII-1.5}{Theorem 1.5} the
+exponential has at \(C\) the value
+\(\operatorname{Hom}(y(C) × y(X), y(Z)) ≅ \operatorname{Hom}(y(C × X), y(Z)) ≅ 𝒞(C × X, Z) ≅ 𝒞(C, Z^{X})\),
+and the last set is the value of \(y(Z^{X})\) at \(C\). The second
+bijection holds because \(y\) is full and faithful, the third is the
+exponential adjunction of \(𝒞\). All are natural in \(C\), so the two
+presheaves are isomorphic. ∎}
+\answer{1.15}{A natural bijection with a \(\operatorname{Hom}\)-functor is known once
+we know what corresponds to the identity (Yoneda). Then only the word
+``terminal'' is missing, and the only subobject available on every \(X\)
+is \(X\) itself.}{Write \(θ_{X}\;{:}\;\operatorname{Sub}(X) → 𝒞(X, Ω)\) for the
+bijections, and let \(t\;{:}\;Ω_{0} ↣ Ω\) represent the subobject with
+\(θ_{Ω}(t) = 1_{Ω}\).
+
+\emph{Every subobject is a pullback of \(t\).} Let \(m\) be a subobject
+of \(X\) and \(φ = θ_{X}(m)\). By naturality along \(φ\), the pullback
+of \(t\) along \(φ\) is sent to \(1_{Ω} ∘ φ = φ\), so it is \(m\). If
+also \(ψ\;{:}\;X → Ω\) pulls \(t\) back to \(m\), then
+\(ψ = θ_{X}(m) = φ\) by the same argument. So \(φ\) is unique.
+
+\emph{\(Ω_{0}\) is terminal.} Let \(X\) be an object, and let \(φ\) be
+the arrow that pulls \(t\) back to \(1_{X}\). The pullback square gives
+an arrow \(g\;{:}\;X → Ω_{0}\) with \(t ∘ g = φ\). Let
+\(g^{\prime}\;{:}\;X → Ω_{0}\) be any arrow. Since \(t\) is monic, the
+pullback of \(t\) along \(t ∘ g^{\prime}\) is \(1_{X}\). By uniqueness
+\(t ∘ g^{\prime} = φ = t ∘ g\), so \(g^{\prime} = g\). Hence there is
+exactly one arrow \(X → Ω_{0}\), so \(Ω_{0} ≅ 1\). So \(t\) is an arrow
+\(1 → Ω\), and every subobject is a pullback of \(t\) along exactly one
+arrow. ∎}

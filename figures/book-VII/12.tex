@@ -1,0 +1,53 @@
+% Section VII.12
+\tikzcdset{VIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIItwelveLargest}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[ac!15,rounded corners=8pt] (-3.6,-1.7) rectangle (3.6,1.7);
+\fill[white] (-.9,0) ellipse (1.55 and 1.05);
+\begin{scope}\clip (-.9,0) ellipse (1.55 and 1.05); \fill[ac!15] (.9,0) ellipse (1.55 and 1.05); \end{scope}
+\draw[gr,line width=.7pt] (-.9,0) ellipse (1.55 and 1.05); \draw[gr,line width=.7pt] (.9,0) ellipse (1.55 and 1.05);
+\draw[gr!60,line width=.6pt,rounded corners=8pt] (-3.6,-1.7) rectangle (3.6,1.7);
+\node at (-1.95,1.12) {$A$}; \node at (1.95,1.12) {$B$}; \node at (-3.25,1.35) {$D$};
+\node[font=\small,align=center] at (-1.45,0) {in $A$, not\\in $B$};
+\draw[bl,dashed,line width=.8pt] (1.6,-.55) ellipse (1.5 and .72); \node at (2.75,-.55) {$C$};
+\end{tikzpicture}}{\lab{Implication in $\mathcal{P}(D)$.} The shaded part is $(D \setminus A) \cup B$. A set $C$ (dashed) lies in the shaded part exactly when it avoids the white part, that is, when $A \cap C \subseteq B$.}}
+
+\newcommand{\figVIItwelveAdjoint}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3.8em,row sep=2.8em]
+c \arrow[dr, "h"'] \arrow[r, dashed] \& \bullet \arrow[r] \arrow[d, tail, "f \Rrightarrow g"] \arrow[dr, phantom, "\scalebox{1.5}{$\lrcorner$}", pos=.14] \& \bullet \arrow[d, tail, "e"] \& \\ \& d \arrow[r, "k"'] \& \Omega \times \Omega \arrow[r, shift left=.6ex, "\wedge"] \arrow[r, shift right=.6ex, "\mathrm{pr}_1"'] \& \Omega
+\end{tikzcd}}}
+
+\newcommand{\figVIItwelveNested}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[gr!60,line width=.6pt,rounded corners=10pt] (0,0) rectangle (12.6,4.3);
+\draw[blob,rounded corners=10pt] (.25,.25) rectangle (9.7,3.55);
+\draw[gr!60,line width=.6pt,fill=white,rounded corners=10pt] (.5,.5) rectangle (6.6,2.8);
+\draw[ac!60,line width=.8pt,fill=ac!10,rounded corners=10pt] (.75,.75) rectangle (3.5,2.05);
+\node[anchor=west] at (.85,1.72) {\lab{well-pointed}}; \node[anchor=west] at (.85,1.15) {inclusions};
+\node[anchor=west] at (.65,2.45) {\lab{bivalent}}; \node[anchor=west] at (3.7,1.15) {complements};
+\node[anchor=west] at (.4,3.2) {\lab{disjunctive}}; \node[anchor=west] at (7,1.15) {unions};
+\node[anchor=west] at (.15,3.95) {\lab{non-degenerate}}; \node[anchor=west] at (9.95,1.15) {intersections};
+\node[anchor=west] at (2.45,1.15) {}; \node at (2.85,1.15) {}; 
+\node[anchor=west,text=bl] at (.85,-.4) {$\mathbf{Set}$}; \node[anchor=west,text=bl] at (3.7,-.4) {$M_2$}; \node[anchor=west,text=bl] at (7,-.4) {$\mathbf{Set}^{\to}$}; \node[anchor=west,text=bl] at (9.95,-.4) {$\mathbf{Set}^2$};
+\foreach \x in {1.15,3.95,7.35,10.3} \draw[thinline] (\x,-.15) -- (\x,.9);
+\end{tikzpicture}}{\lab{What elements can detect.} All toposes in the picture are non-degenerate. In each region, elements detect what is written there and in all larger regions. Below: a topos that lies in no smaller region.}}
+
+\newcommand{\figVIItwelveHole}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIcd,column sep=3em,row sep=2.4em]
+\& c \arrow[d, tail, "h"] \& \\ c' \arrow[r, tail, "-h"] \& a \arrow[r, shift left=.6ex, "f"] \arrow[r, shift right=.6ex, "g"'] \& b \\ 1 \arrow[u, dashed, "y"] \arrow[ur, "x"'] \& \&
+\end{tikzcd}}}
+
+\newcommand{\figVIItwelvePair}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\n in {0/first coordinate,3.6/second coordinate} {\draw[blob] (\x,0) ellipse (.95 and 1.3); \node[font=\small] at (\x,-1.65) {\n}; \node[hot] at (\x,.65) {}; \node[hot,fill=bl] at (\x,-.65) {};}
+\node[left] at (-1.05,.65) {$\top$}; \node[left] at (-1.05,-.65) {$\bot \simeq -\top$};
+\draw[thinline] (-1.05,.65) -- (-.12,.65); \draw[thinline] (-1.05,-.65) -- (-.12,-.65);
+\draw[line width=.8pt] (0,.65) circle (.17); \draw[line width=.8pt] (3.6,-.65) circle (.17);
+\draw[line width=.8pt,dashed] (.17,.59) -- node[above right,inner sep=1pt] {$x$} (3.43,-.59);
+\node[right] at (4.75,.65) {true}; \node[right] at (4.75,-.65) {false};
+\end{tikzpicture}}{\lab{In the union, but in neither part.} In $\mathbf{Set}^2$ the element $x = (\mathrm{true}, \mathrm{false})$ takes one point from $\top$ and one from $\bot$. Together $\top$ and $\bot$ cover all of $\Omega$, but $x$ is in neither.}}
+
+\newcommand{\figVIItwelveChain}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\n in {0/0,1.2/s,2.4/1} {\node (n\n) at (0,\y) {$\n$}; \draw[blob,rounded corners=8pt] (.7,\y-.3) rectangle (3.1,\y+.3);
+\draw[->,gr,line width=.6pt,shorten <=5pt,shorten >=5pt] (1.2,\y) -- (2.6,\y);}
+\draw[gr,line width=.6pt] (n0) -- (ns) -- (n1);
+\foreach \x/\y in {1.2/0,2.6/0,1.2/1.2} \draw[gr,line width=.6pt,fill=white] (\x,\y) circle (.07);
+\foreach \x/\y in {2.6/1.2,1.2/2.4,2.6/2.4} \node[hot] at (\x,\y) {};
+\node[font=\small] at (1.2,-.6) {now}; \node[font=\small] at (2.6,-.6) {later};
+\node[right] at (3.5,2.4) {$s \Rrightarrow s \;\simeq\; 1$}; \node[right] at (3.5,1.2) {$-s \cup s \;\simeq\; 0 \cup s \;\simeq\; s$}; \node[right] at (3.5,0) {$-s \;\simeq\; 0$};
+\end{tikzpicture}}{\lab{The three subobjects of $1$ in $\mathbf{Set}^{\to}$.} A full point is in the subobject. The union $-s \cup s$ misses the point ``now'', but $s \Rrightarrow s$ is everything.}}

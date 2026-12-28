@@ -1,0 +1,62 @@
+% Section V.12
+\newcommand{\figVtwelveIdea}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob] (0,-.1) ellipse (2.6 and .75); \node[right,font=\small,text=gr] at (2.75,-.1) {the diagram};
+\node[pt] (x) at (-1.7,0) {}; \node[pt] (z) at (0,-.4) {}; \node[pt] (y) at (1.7,0) {};
+\draw[act] (x) -- (z); \draw[act] (y) -- (z);
+\node[hot,label=left:$L$] (L) at (0,1.6) {}; \node[pt,label=left:$A$] (A) at (0,3) {};
+\draw[thinline,->] (A) to[bend right=28] (x); \draw[thinline,->] (A) to[bend left=28] (y); \draw[thinline,->] (A) to[bend left=24] (z);
+\draw[go] (L) -- (x); \draw[go] (L) -- (y); \draw[go] (L) -- (z); \draw[go,dashed] (A) -- (L);
+\end{tikzpicture}}{\lab{The best vertex.} $L$ maps to every part of the diagram, consistently. Any other object $A$ that does so (thin arrows) goes through $L$, in exactly one way (dashed).}}
+\newcommand{\figVtwelveProduct}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=5em,row sep=2.8em]
+ \& A \arrow[dl, "f_1"'] \arrow[d, dashed, "\exists!\,\bar f"] \arrow[dr, "f_2"] \& \\
+X \& P \arrow[l, "p_1"] \arrow[r, "p_2"'] \& Y
+\end{tikzcd}}{\lab{A product of $X$ and $Y$.} Every pair of maps from $A$ to $X$ and to $Y$ comes from exactly one map $A \to P$.}}
+\newcommand{\figVtwelveEqualiser}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.6em,row sep=2.6em]
+E \arrow[r, "i"] \& X \arrow[r, shift left, "s"] \arrow[r, shift right, "t"'] \& Y \\
+A \arrow[u, dashed, "\exists!\,\bar f"] \arrow[ur, "f"'] \& \&
+\end{tikzcd}}{\lab{An equaliser of $s$ and $t$.} Every $f$ with $s \circ f = t \circ f$ factors through $i$ in exactly one way. In $\mathbf{Set}$, $E = \{x : s(x) = t(x)\}$.}}
+\newcommand{\figVtwelvePullback}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.4em,row sep=2.6em]
+A \arrow[drr, bend left=20, "f_1"] \arrow[ddr, bend right=20, "f_2"'] \arrow[dr, dashed, "\exists!\,\bar f"] \&  \& \\
+ \& P \arrow[r, "p_1"] \arrow[d, "p_2"'] \& X \arrow[d, "s"] \\
+ \& Y \arrow[r, "t"'] \& Z
+\end{tikzcd}}{\lab{A pullback of $s$ and $t$.} Every commuting square with corner $A$ factors through $P$ in exactly one way. In $\mathbf{Set}$, $P = \{(x, y) : s(x) = t(y)\}$.}}
+\newcommand{\figVtwelveFamiliar}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.2em,row sep=2.6em]
+\ker\theta \arrow[r, hook] \& G \arrow[r, shift left, "\theta"] \arrow[r, shift right, "\text{trivial}"'] \& H \\
+A \arrow[u, dashed] \arrow[ur, "\varphi"'] \& \&
+\end{tikzcd}\hspace{4.5em}\begin{tikzcd}[ampersand replacement=\&,column sep=3.4em,row sep=2.6em]
+s^{-1}(U) \arrow[r] \arrow[d, hook] \& U \arrow[d, hook] \\ X \arrow[r, "s"'] \& Z
+\end{tikzcd}}{\lab{Two old friends.} Left, a kernel is an equaliser. Right, an inverse image is a pullback. The hooked arrows are inclusions.}}
+\newcommand{\figVtwelveCone}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.4em,row sep=2.6em]
+ \& A \arrow[ddl, bend right=26, "f_I"'] \arrow[d, dashed, "\exists!\,\bar f"] \arrow[ddr, bend left=26, "f_J"] \& \\
+ \& L \arrow[dl, "p_I"] \arrow[dr, "p_J"'] \& \\
+D(I) \arrow[rr, "D(u)"'] \& \& D(J)
+\end{tikzcd}}{\lab{Two cones on one diagram.} In each cone the triangle over $D(u)$ commutes, for every map $u$ of the shape. The cone with vertex $L$ is the limit: the other one factors through it.}}
+\newcommand{\figVtwelveShapes}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\t in {0/product,3.2/equaliser,6.4/pullback,9.6/terminal object} {\draw[blob,rounded corners=8pt] (\x-1.3,-.6) rectangle (\x+1.3,.6); \node[font=\small] at (\x,-.95) {\t};}
+\node[pt] at (-.5,0) {}; \node[pt] at (.5,0) {};
+\node[pt] (a) at (2.6,0) {}; \node[pt] (b) at (3.8,0) {}; \draw[act] ([yshift=2.4pt]a.east) -- ([yshift=2.4pt]b.west); \draw[act] ([yshift=-2.4pt]a.east) -- ([yshift=-2.4pt]b.west);
+\node[pt] (c) at (5.5,0) {}; \node[pt] (d) at (6.4,0) {}; \node[pt] (e) at (7.3,0) {}; \draw[act] (c) -- (d); \draw[act] (e) -- (d);
+\node[font=\small\itshape,text=gr] at (9.6,0) {empty};
+\end{tikzpicture}}{\lab{The shape decides.} Four small categories $\mathbf{I}$ (identities not drawn), and below each one the name of a limit of that shape.}}
+\newcommand{\figVtwelveFamily}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\t in {0/D(I),4/D(K),8/D(J)} {\draw[blob] (\x,0) ellipse (.95 and 1.15); \node[above] at (\x,1.2) {$\t$};}
+\node[hot,label=left:$x_I$] (x1) at (.1,.6) {}; \node[pt] (x2) at (.1,0) {}; \node[pt] (x3) at (.1,-.6) {};
+\node[hot,label=above:$x_K$] (z1) at (4,.35) {}; \node[pt] (z2) at (4,-.5) {};
+\node[hot,label=right:$x_J$] (y1) at (7.9,.35) {}; \node[pt] (y2) at (7.9,-.5) {};
+\draw[go] (x1) -- (z1); \draw[go] (y1) -- (z1); \draw[thinline,->] (x2) -- (z1); \draw[thinline,->] (x3) -- (z2); \draw[thinline,->] (y2) -- (z2);
+\node[above] at (2.1,1.2) {$D(u)$}; \draw[act] (1.3,1.15) -- (2.9,1.15); \node[above] at (6,1.2) {$D(v)$}; \draw[act] (6.7,1.15) -- (5.3,1.15);
+\end{tikzpicture}}{\lab{One element of a limit.} The three coloured points form one compatible family: $x_I$ and $x_J$ are both sent to $x_K$. This limit has three elements, one for each point of $D(I)$.}}
+\newcommand{\figVtwelveComponents}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.2em,row sep=2.4em]
+P \arrow[r, "s"] \arrow[d, "\mathrm{pr}_I"'] \& Q \arrow[d, "\mathrm{pr}_u"] \\ D(I) \arrow[r, "D(u)"'] \& D(J)
+\end{tikzcd}\hspace{4em}\begin{tikzcd}[ampersand replacement=\&,column sep=3.2em,row sep=2.4em]
+P \arrow[r, "t"] \arrow[dr, "\mathrm{pr}_J"'] \& Q \arrow[d, "\mathrm{pr}_u"] \\ \& D(J)
+\end{tikzcd}}}
+\newcommand{\figVtwelveForkCone}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.2em,row sep=2.4em]
+L \arrow[r, "i"] \& P \arrow[r, shift left, "s"] \arrow[r, shift right, "t"'] \& Q \\
+A \arrow[u, dashed, "\exists!"] \arrow[ur, "f"'] \& \&
+\end{tikzcd}}}
+\newcommand{\figVtwelveMonic}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=3.2em,row sep=2.4em]
+C \arrow[drr, bend left=20, "x"] \arrow[ddr, bend right=20, "y"'] \arrow[dr, dashed, "z"] \&  \& \\
+ \& A \arrow[r, "1_A"] \arrow[d, "1_A"'] \& A \arrow[d, "m"] \\
+ \& A \arrow[r, "m"'] \& B
+\end{tikzcd}}{\lab{The square of a monic.} A map $z$ with $1_A \circ z = x$ and $1_A \circ z = y$ can exist only if $x = y$.}}

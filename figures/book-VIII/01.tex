@@ -1,0 +1,67 @@
+% Section VIII.1
+\tikzcdset{VIIIcd/.style={labels={inner sep=.8ex}}}
+\newcommand{\figVIIIonePresheaf}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,4.4,8.8} \draw[blob] (\x,0) ellipse (1.15 and 1.25);
+\node[above] at (0,1.3) {$P(C)$}; \node[above] at (4.4,1.3) {$P(D)$}; \node[above] at (8.8,1.3) {$P(E)$};
+\node[hot] (x) at (0,.55) {}; \node[pt] (x2) at (0,-.1) {}; \node[pt] (x3) at (0,-.75) {};
+\node[hot] (y) at (4.4,.55) {}; \node[pt] (y2) at (4.4,-.35) {}; \node[pt] (y3) at (4.4,-.85) {};
+\node[hot] (z) at (8.8,.4) {}; \node[pt] (z2) at (8.8,-.5) {};
+\node[above,inner sep=4pt] at (0,.55) {$x$}; \node[above,inner sep=4pt] at (4.4,.55) {$x\cdot f$}; \node[above,inner sep=4pt] at (8.8,.4) {$x\cdot f\cdot g$};
+\begin{scope}[shorten <=3pt,shorten >=3pt]\draw[go] (x) -- (y); \draw[go] (y) -- (z); \draw[thinline,->] (x2) -- (y2); \draw[thinline,->] (x3) -- (y2); \draw[thinline,->] (y2) -- (z2); \draw[thinline,->] (y3) -- (z2);\end{scope}
+\node (C) at (0,-2.1) {$C$}; \node (D) at (4.4,-2.1) {$D$}; \node (E) at (8.8,-2.1) {$E$};
+\draw[act] (D) -- node[above,text=black] {$f$} (C); \draw[act] (E) -- node[above,text=black] {$g$} (D);
+\node[font=\small,gr] at (0,-2.6) {now}; \node[font=\small,gr] at (4.4,-2.6) {later}; \node[font=\small,gr] at (8.8,-2.6) {later still};
+\end{tikzpicture}}{\lab{A set at every stage.} The arrows of the category (blue) point from the later stage to the earlier one. The elements travel the other way: $x$ is restricted along $f$, then along $g$. On the way, elements can become equal, and new ones can appear.}}
+
+\newcommand{\figVIIIoneSieve}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\node (C) at (0,0) {$C$}; \node (D) at (-2,1) {$D$}; \node (E) at (-4.1,1) {$E$}; \node (F) at (-2,-1) {$F$};
+\draw[go] (D) -- node[above right,text=black,inner sep=1pt] {$f$} (C); \draw[act] (E) -- node[above,text=black] {$g$} (D);
+\draw[go,dashed] (E) to[bend right=16] node[below left,text=black,inner sep=1pt,pos=.45] {$f\circ g$} (C);
+\draw[->,gr,line width=.8pt] (F) -- node[below right,text=black,inner sep=1pt] {$k$} (C);
+\draw[->,gr,line width=.8pt] (C) to[out=35,in=-35,looseness=6] node[right,text=black] {$1_C$} (C);
+\node[font=\small] at (-1.6,-2) {a sieve $S$ on $C$ (red)};
+\begin{scope}[shift={(7.6,0)}]
+\node (C) at (0,0) {$C$}; \node (D) at (-2.4,0) {$D$}; \node (E) at (-4.4,1) {$E$};
+\draw[act] (D) -- node[below,text=black] {$h$} (C); \draw[go] (E) -- node[below left,text=black,inner sep=1pt] {$g$} (D);
+\draw[go,dashed] (E) to[bend left=16] node[above right,text=black,inner sep=2pt] {$h\circ g\in S$} (C);
+\node[font=\small] at (-2.2,-2) {$g\in h^{*}(S)$};
+\end{scope}
+\end{tikzpicture}}{\lab{Sets of arrows into $C$.} Left: if $f$ is in $S$, then $f \circ g$ is in $S$ too (dashed). The grey arrows are not in $S$. Right: an arrow $g$ into $D$ belongs to $h^{*}(S)$ when $h$ carries it into $S$.}}
+
+\newcommand{\figVIIIoneClassifier}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.4em,row sep=2.8em]
+Q \figVIIcorner \arrow[r] \arrow[d, hook] \& 1 \arrow[d, "\mathrm{true}"] \\ P \arrow[r, dashed, "\chi"'] \& \Omega
+\end{tikzcd}}{\lab{A subpresheaf is the pullback of true along exactly one character.} At stage $C$, an element $x$ of $P$ lies in $Q$ exactly when $\chi_C(x)$ is the maximal sieve $t_C$.}}
+
+\newcommand{\figVIIIoneExponential}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\n in {0/D,2.5/C,-2.2/D'} {\node (P\n) at (0,\y) {$P(\n)$}; \node (Q\n) at (4.6,\y) {$Q(\n)$};}
+\draw[go] (PC) -- node[above,text=black] {$\theta_C(1_C,-)$} (QC); \draw[go] (PD) -- node[above,text=black] {$\theta_D(j,-)$} (QD); \draw[go] (PD') -- node[above,text=black] {$\theta_{D'}(j',-)$} (QD');
+\draw[act] (PC) -- node[left,text=black] {$(-)\cdot j$} (PD); \draw[act] (QC) -- node[right,text=black] {$(-)\cdot j$} (QD);
+\draw[act] (PC) to[out=205,in=155] node[left,text=black] {$(-)\cdot j'$} (PD'); \draw[act] (QC) to[out=-25,in=25] node[right,text=black] {$(-)\cdot j'$} (QD');
+\end{tikzpicture}}{\lab{One ``function at stage $C$''.} An arrow $\theta$ from $y(C) \times P$ to $Q$ contains one function (red) for every arrow into $C$, here $1_C$, $j : D \to C$ and $j' : D' \to C$. Every square commutes: restrict and then apply, or apply and then restrict.}}
+
+\newcommand{\figVIIIoneTranspose}{\inlinedrawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=4.4em,row sep=2.6em]
+R\times P \arrow[d, dashed, "\hat\varphi\times 1_P"'] \arrow[dr, "\varphi"] \& \\ Q^P\times P \arrow[r, "\mathrm{ev}"'] \& Q
+\end{tikzcd}}}
+
+\newcommand{\figVIIIoneAdjoints}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=5.4em]
+\operatorname{Sub}(Z) \arrow[r, shift left=3.2ex, "\exists_f"] \arrow[r, shift right=3.2ex, "\forall_f"'] \arrow[r, phantom, shift left=1.7ex, "\scriptstyle\bot"{description,inner sep=0pt,pos=.2}] \arrow[r, phantom, shift right=1.7ex, "\scriptstyle\bot"{description,inner sep=0pt,pos=.2}] \& \operatorname{Sub}(Y) \arrow[l, "f^{-1}" description]
+\end{tikzcd}\hspace{1.6em}\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=5.4em]
+\operatorname{PSh}(\mathcal C)/Z \arrow[r, shift left=3.2ex, "\Sigma_f"] \arrow[r, shift right=3.2ex, "\Pi_f"'] \arrow[r, phantom, shift left=1.7ex, "\scriptstyle\bot"{description,inner sep=0pt,pos=.2}] \arrow[r, phantom, shift right=1.7ex, "\scriptstyle\bot"{description,inner sep=0pt,pos=.2}] \& \operatorname{PSh}(\mathcal C)/Y \arrow[l, "f^{*}" description]
+\end{tikzcd}}{\lab{Two adjoint strings for $f : Z \to Y$.} In each string an arrow is left adjoint to the arrow below it. Left: subobjects. Right: whole objects over a base.}}
+
+\newcommand{\figVIIIonePi}{\drawing{\begin{tikzcd}[ampersand replacement=\&,VIIIcd,column sep=3.6em,row sep=2.8em]
+X \arrow[drr, bend left=18, "\hat t"] \arrow[ddr, bend right=22] \arrow[dr, dashed] \& \& \\
+\& \Pi(h) \figVIIcorner \arrow[r] \arrow[d] \& Y^{A} \arrow[d, "h^{A}"] \\
+\& 1 \arrow[r, "\ulcorner 1_A \urcorner"'] \& A^{A}
+\end{tikzcd}}{\lab{The object of cross-sections of $h$.} It is the part of $Y^A$ that $h^A$ sends to the identity of $A$. An arrow from $X$ into it is an arrow $\hat t$ that makes the outer square commute.}}
+
+\newcommand{\figVIIIoneClock}{\drawing{\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[blob,rounded corners=9pt] (-1.6,1.1) rectangle (6.3,3.5); \draw[blob,rounded corners=9pt] (-1.6,-1.45) rectangle (6.3,-.25); \node[left] at (-1.75,2.3) {$Z$}; \node[left] at (-1.75,-.8) {$Y$};
+\path[fill=ac!16,draw=ac!70,line width=.7pt] (-.5,1.45) .. controls (-.75,2.1) and (-.4,2.3) .. (.4,2.25) -- (4.2,2.25) .. controls (5.8,2.3) and (5.9,1.35) .. (4.4,1.35) -- (.3,1.35) .. controls (-.2,1.3) .. (-.5,1.45);
+\node[pt] (a) at (0,1.75) {}; \node[pt] (c) at (4,1.75) {}; \node[pt] (d) at (4,3) {}; \node[left,inner sep=5pt] at (0,1.78) {$a$}; \node[below,inner sep=4pt] at (4,1.75) {$c$}; \node[left,inner sep=5pt] at (4,3) {$d$};
+\node[pt] (u) at (0,-.85) {}; \node[pt] (v) at (4,-.85) {}; \node[left,inner sep=5pt] at (0,-.85) {$u$}; \node[below,inner sep=4pt] at (4,-.85) {$v$}; \node at (2,1.62) {};
+\begin{scope}[shorten <=3pt,shorten >=3pt]\draw[act] (a) -- node[above,text=black] {$t$} (c); \draw[act] (d) -- (c); \draw[act] (c) .. controls +(.95,.55) and +(.95,-.55) .. (c); \draw[act] (u) -- node[above,text=black] {$t$} (v); \draw[act] (v) .. controls +(.95,.55) and +(.95,-.55) .. (v);\end{scope}
+\draw[thinline,->] (0,.95) -- (0,-.15); \draw[thinline,->] (4,.95) -- (4,-.15); \node[left] at (-.1,.4) {$f$};
+\node[ac] at (1.2,1.55) {$S$};
+\node[right,font=\small] at (6.5,3) {$\chi(d)=[1,\infty)$}; \node[right,font=\small] at (6.5,1.75) {$\chi(a)=\chi(c)=[0,\infty)$};
+\end{tikzpicture}}{\lab{One tick at a time.} Blue arrows are the clock $t$. The points of $Z$ stand above their images in $Y$, and $S$ is shaded. The point $d$ is outside $S$ and enters it after one tick.}}

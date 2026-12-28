@@ -1,0 +1,123 @@
+\answerhead{sec-\bookid-13}{13}{The axiom of choice and the Mitchell–Bénabou language}
+
+\answer{13.1}{}{It is \(δ_{X} ∘ ⟨1_{X}, 1_{X}⟩\). The arrow \(⟨1_{X}, 1_{X}⟩\) is the
+diagonal, and \(δ_{X}\) is its character, so the composite is
+\({\operatorname{true}} ∘ {!}\). ∎}
+\answer{13.2}{}{By \xref{it-VIII-13.6}{Proposition 13.6} (a), validity means
+\(\{x \mid φ\} ⊆ \{x \mid ψ\}\) and \(\{x \mid ψ\} ⊆ \{x \mid φ\}\), so
+the two subobjects are equal, which means that their characters are
+equal. ∎}
+\answer{13.3}{}{The centre is \(\{g ∈ G \mid ∀h ∈ G\,(gh = hg)\}\), and the fixed points
+are \(\{a ∈ A \mid ∀g ∈ G\,(g·a = a)\}\). In \(\operatorname{PSh}(𝒞)\),
+\(g ∈ G(C)\) lies in \(∀_{π}(R)\) if and only if \((g·f, h) ∈ R(D)\) for
+every \(f\;{:}\;D → C\) and every \(h ∈ G(D)\)
+(\xref{sec-VIII-1}{section 1}). So the centre at \(C\) is the set of
+\(g ∈ G(C)\) such that \(g·f\) is central in the group \(G(D)\) for
+every \(f\;{:}\;D → C\). It can be smaller than the centre of \(G(C)\).}
+\answer{13.4}{}{\(\{(x, y) \mid f(x) = y\}\) is the graph \(⟨1, f⟩\;{:}\;X ↣ X × Y\).
+Its image under the projection to \(X\) is all of \(X\). So
+\(\{x \mid ∃y\,(f(x) = y)\} = X\). ∎}
+\answer{13.5}{}{\(\{(x, x^{\prime}) \mid f(x) = f(x^{\prime})\}\) is the pullback
+\(X ×_{Y} X\), and \(\{(x, x^{\prime}) \mid x = x^{\prime}\}\) is the
+diagonal. By \xref{it-VIII-13.6}{Proposition 13.6}, the sentence is
+valid if and only if \(X ×_{Y} X\) is contained in the diagonal. That
+means that \(f ∘ u = f ∘ v\) implies \(u = v\) for all \(u\),
+\(v\;{:}\;Z → X\), so \(f\) is monic. ∎}
+\answer{13.6}{}{\(\{(y, x) \mid f(x) = y\}\) is the subobject
+\(⟨f, 1⟩\;{:}\;X ↣ Y × X\). Its image under the projection to \(Y\) is
+the image of \(f\). So the sentence is valid if and only if
+\(\operatorname{im}f = Y\), that is, \(f\) is epic. ∎}
+\answer{13.7}{}{In the notation of \xref{it-VIII-12.6}{Definition 12.6},
+\(\{(f, y, x) \mid f(x) = y\}\) is the graph of ev, seen as a subobject
+of \(Y^{X} × Y × X\) with domain \(Y^{X} × X\). Its image under the
+projection to \(Y^{X} × Y\) is the image \(I\) of ⟨\(π_{1}\), ev⟩. So
+\(\{(f, y) \mid ∃x\,(f(x) = y)\} = I\), and
+\(\{f \mid ∀y\,∃x\,(f(x) = y)\} = ∀_{π}(I) = \operatorname{Epi}(X, Y)\).
+∎}
+\answer{13.8}{}{Let \(i ≤ n\). Then \(h(i) = i = k(i)\). So
+\(f(i) = f(h(i)) = g(k(i)) = g(i)\). ∎}
+\answer{13.9}{}{\(\{x \mid x = x\} = X\), and its image under \(X → 1\) is the
+interpretation of \(∃x\,(x = x)\). It equals 1 if and only if \(X → 1\)
+is epic. Let \(G\) be a group with more than one element and \(X = G\)
+with left multiplication, in the topos of left \(G\)-sets. Then
+\(G → 1\) is surjective, hence epic. A global element is a fixed point,
+and \(G\) has none. ∎}
+\answer{13.10}{Quantifying over \(Ω\) means testing the universal truth value, and the
+subobject \({\operatorname{true}} ↣ Ω\) is the universal subobject.}{\(\{p \mid p\}\) is the subobject with character \(1_{Ω}\), that is true
+: \(1 ↣ Ω\). So by \xref{it-VIII-13.6}{Proposition 13.6},
+\(\{p \mid ¬p\}\) is its negation, false, and the sentence is valid if
+and only if \({\operatorname{true}} ∨ {\operatorname{false}} = Ω\). This
+is condition (5) of \xref{it-VII-11.4}{Book VII, Theorem 11.4}, which is
+equivalent to \(ℰ\) being Boolean. ∎}
+\answer{13.11}{}{Let \(¬¬a = 1\). If \(a ∧ b = 0\), then \(b ≤ ¬a\), so
+\(b = b ∧ ¬¬a ≤ ¬a ∧ ¬¬a = 0\). Conversely, let $a$ meet every non-zero
+element. As \(a ∧ ¬a = 0\), we get \(¬a = 0\), and \(¬¬a = 1\). Now take
+\(H = \operatorname{Sub}(C)\). ∎}
+\answer{13.12}{Excluded middle may fail to be true, but it is never false.}{The subobject \(S = (∅ → 1)\) of 1, true only at stage 1, is the
+interpretation of a sentence: for its character \(s\;{:}\;1 → Ω\), the
+sentence is \(s\) itself, a constant of type \(Ω\). Then \(¬S = 0\),
+since \(S\) is true later. So \(¬¬S = 1\), and \(¬¬σ ⇒ σ\) has the
+interpretation \(S ≠ 1\).
+
+For the second part, in \(\operatorname{Sub}(Ω)\) we have
+\(¬(S ∨ ¬S) = ¬S ∧ ¬¬S = 0\) for \(S = \{p \mid p\}\). So
+\(\{p \mid ¬(p ∨ ¬p)\} = 0\), its image in 1 is 0, and \(0 ≠ 1\). ∎}
+\answer{13.13}{Internally, ``a section exists'' need not be witnessed by a
+\(G\)-invariant section.}{The exponential \(X^{E}\) is the set of all functions \(E → X\), with
+\((g·t)(e) = g·t(g^{-1}·e)\) (\xref{it-VIII-11.10}{Theorem 11.10}).
+Epics are the surjective \(G\)-maps. If \(f\;{:}\;X → Y\) is one, then
+\(f^{E}\) sends \(t\) to \(f ∘ t\). It is surjective, since in
+\(\mathbf{Set}\) every function \(E → Y\) lifts along a surjection. So
+IAC holds. The epic \(G → 1\) has no section, because a section would be
+a fixed point of \(G\). So AC fails. ∎}
+\answer{13.14}{A subobject of a power of 2 is an object whose elements are separated by
+maps to 2; property (B) of the site, \xref{ex-VIII-13.8}{exercise 13.8},
+says that different elements stay different, so the maps exist.}{Let \(m ≥ 1\); for \(m = 0\) we have \(F_{0} = 1\), since there is
+exactly one arrow \([n] →\) {[}0{]} for each \(n\), and 1 is a subobject
+of \(Ω^{N}\) by any arrow \(1 → Ω^{N}\).
+
+\emph{Separating maps.} Since \(ℱ\) is Boolean, its subobject classifier
+\(Ω_{j}\) is \(1 + 1 = c(2)\). In \(\operatorname{PSh}(𝒜)\), \(Ω_{j}\)
+is a retract of \(Ω\), so it is injective (\xref{sec-VIII-9}{sections 9}
+and \xref{sec-VIII-10}{10}). Let \(f ≠ g\) be two arrows \([n] → [m]\).
+Let \(I_{f}\) and \(I_{g} ⊆ H_{m}\) be the images of the arrows
+\(H_{n} → H_{m}\) given by \(f\) and \(g\), so
+\(I_{f}([p]) = \{f ∘ h\;{:}\;h\;{:}\;[p] → [n]\}\). By
+\xref{ex-VIII-13.8}{exercise 13.8} they are disjoint.
+
+So there is an arrow \(I_{f} ∪ I_{g} → Δ2\) with value 0 on \(I_{f}\)
+and 1 on \(I_{g}\). Compose it with \(Δ2 → c(2)\) and extend to
+\(t_{fg}\;{:}\;H_{m} → c(2)\) by injectivity. The arrow \(Δ2 → c(2)\) is
+monic, because \(Δ2\) is separated: covering sieves are not empty. So at
+stage \([n]\), \(t_{fg}\) takes different values at \(f\) and \(g\).
+
+\emph{Combining them.} There are countably many triples \((n, f, g)\),
+as each set \(H_{m}([n])\) is finite. So the \(t_{fg}\) together give an
+arrow \(t\) from \(H_{m}\) to a product of countably many copies of
+\(c(2)\). It is injective at every stage, hence monic. This product is a
+sheaf, and it is \(Ω^{N}\) by \xref{ex-VIII-12.8}{exercise 12.8}, since
+the set of triples is countably infinite for \(m ≥ 1\). Applying \(a\),
+which preserves monics, we get a monic \(F_{m} ↣ Ω^{N}\). ∎}
+\answer{13.15}{IAC gives sections that exist only locally, over a cover \(U → 1\);
+being Boolean can be checked on such a cover.}{\emph{Local splitting.} Let \(q\;{:}\;D → B\) be epic. By IAC,
+\(q^{B}\;{:}\;D^{B} → B^{B}\) is epic. Let \(U\) be its pullback along
+the name of \(1_{B}\). Then \(U → 1\) is epic, and the projection
+\(U → D^{B}\) has a transpose \(k\;{:}\;U × B → D\) with
+\(q ∘ k = π_{2}\). So \(⟨π_{1}, k⟩\;{:}\;U × B → U × D\) is a section of
+\(1_{U} × q\), over \(U\).
+
+\emph{Diaconescu over \(U\).} Let \(m\;{:}\;A ↣ E\) be a subobject, and
+\(q\;{:}\;E + E → B\) the coequaliser of \(i_{1} ∘ m\) and
+\(i_{2} ∘ m\). In the proof of
+\xref{it-VII-20.10}{Book VII, Theorem 20.10}, choice is used only to
+split \(q\), and the conclusion is that \(A\) has a complement. Take
+\(U\) as above for this \(q\). The functor \(U × {−}\;{:}\;ℰ → ℰ/U\) has
+a left and a right adjoint (\xref{sec-VIII-9}{section 9}), so it
+preserves coproducts, coequalisers and monics. So \(1_{U} × q\) is the
+arrow constructed in the same way from \(U × A ↣ U × E\) in the topos
+\(ℰ/U\). It splits there. Hence \(U × A\) has a complement:
+\((U × A) ∨ ¬(U × A) = U × E\).
+
+\emph{Descent.} The left side is the inverse image of \(A ∨ ¬A\) along
+\(π_{2}\;{:}\;U × E → E\). So \(π_{2}\) factors through \(A ∨ ¬A\). As
+\(π_{2}\) is epic, being a pullback of \(U → 1\), \(A ∨ ¬A = E\). ∎}

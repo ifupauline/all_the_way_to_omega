@@ -1,0 +1,23 @@
+% Section 0.3
+\newcommand{\figOthreeLadder}{\drawing{\begin{tikzpicture}[x=1.75cm,y=1cm]
+\foreach \i/\e/\v in {0/3/8,1/2/4,2/1/2} {\node at (\i,.75) {$2^{\e}$}; \node (n\i) at (\i,0) {$\v$};}
+\foreach \i/\e/\v in {3/0/1,4/-1/\frac12,5/-2/\frac14} {\node[text=ac] at (\i,.75) {$2^{\e}$}; \node[text=ac] (n\i) at (\i,0) {$\v$};}
+\foreach \i in {0,1,2,3,4} {\pgfmathtruncatemacro{\j}{\i+1} \draw[act] (n\i) -- node[below,font=\small,text=black] {$\div 2$} (n\j);}
+\end{tikzpicture}}{\lab{Keep dividing by 2.} Each time the exponent goes down by 1, the value is divided by 2. The step does not stop at $2^1$: it leads to $2^0 = 1$ and on to the fractions.}}
+
+\newcommand{\figOthreeRoot}{\drawing{\begin{tikzpicture}[x=.85cm,y=.85cm]
+\fill[ac!18] (0,0) rectangle (3,3); \draw[ln,line width=.6pt,step=1] (0,0) grid (3,3); \draw[ac,line width=.9pt] (0,0) rectangle (3,3);
+\node at (1.5,1.5) {area 9}; \node[left] at (0,1.5) {$\sqrt 9 = 3$};
+\begin{scope}[shift={(7.6,.5)}]
+\draw[ln,line width=.6pt,step=1] (0,0) grid (2,2); \fill[ac!18] (1,0) -- (2,1) -- (1,2) -- (0,1) -- cycle; \draw[ln,line width=.6pt] (0,1) -- (2,1) (1,0) -- (1,2); \draw[ac,line width=.9pt] (1,0) -- (2,1) -- (1,2) -- (0,1) -- cycle;
+\node[fill=ac!18,inner sep=1pt] at (1,1) {area 2}; \node[above right,inner sep=1.5pt] at (1.55,1.5) {$\sqrt 2$};
+\end{scope}
+\end{tikzpicture}}{\lab{The root is the side of the square.} Left: nine unit squares, so the side is 3. Right: the tilted square covers half of each of four unit squares. Its area is 2, so its side, the diagonal of a unit square, is $\sqrt 2$.}}
+
+\newcommand{\figOthreeSum}{\drawing{\begin{tikzpicture}[x=.55cm,y=.55cm]
+\fill[ac!18] (0,0) rectangle (3,3); \draw[line width=.7pt] (0,0) rectangle (3,3); \node at (1.5,1.5) {area 9};
+\fill[bl!12] (3,0) rectangle (7,4); \draw[line width=.7pt] (3,0) rectangle (7,4); \node at (5,2) {area 16};
+\fill[bg] (11,0) rectangle (16,5); \draw[line width=.7pt] (11,0) rectangle (16,5); \node at (13.5,2.5) {area 25};
+\draw[thinline,<->] (0,-.5) -- (7,-.5); \draw[thinline,<->] (11,-.5) -- (16,-.5);
+\node[below] at (3.5,-.55) {$\sqrt 9 + \sqrt{16} = 3 + 4 = 7$}; \node[below] at (13.5,-.55) {$\sqrt{9 + 16} = \sqrt{25} = 5$};
+\end{tikzpicture}}{\lab{Areas add, sides do not.} The square on the right has the area of the other two together. But its side is 5, shorter than the two sides laid end to end.}}

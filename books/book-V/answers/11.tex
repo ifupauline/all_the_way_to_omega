@@ -1,0 +1,112 @@
+\answerhead{sec-\bookid-11}{11}{Consequences of the Yoneda lemma}
+
+\answer{11.1}{}{\((ℤ, 1)\): for every abelian group \(B\) and \(b ∈ B\), there is
+exactly one homomorphism \(ℤ → B\) sending 1 to \(b\), namely
+\(n ↦ nb\).}
+\answer{11.2}{}{For a set \(B\) and \(x ⊆ B\), a function \(h\;{:}\;B → 2\) satisfies
+\(h^{-1}\)(\{false\}) \(= x\) exactly when \(h\) is false on \(x\) and
+true outside \(x\). There is exactly one such \(h\), so (2, \{false\})
+is universal.
+
+For a function \(h\;{:}\;B → \{0, 1, 2\}\), the condition
+\(h^{-1}(\{0\}) = x\) says that \(h\) is 0 on \(x\) and is 1 or 2 at
+each point outside \(x\). Such an \(h\) always exists. But if \(x ≠ B\),
+there are at least two, so uniqueness fails. (This agrees with
+\xref{it-V-11.5}{Corollary 11.5}: the sets 2 and \(\{0, 1, 2\}\) are not
+isomorphic, so they cannot represent the same functor.) ∎}
+\answer{11.3}{}{\((ℤ_{2}, 1)\): for every group \(G\) and \(g ∈ G\) with \(g^{2} = e\),
+there is exactly one homomorphism \(ℤ_{2} → G\) sending 1 to \(g\)
+(\xref{ex-V-9.5}{exercise 9.5}).}
+\answer{11.4}{The defining property of \(P\) is already a statement about the sets
+\(𝒜(C, P)\) for all \(C\), so it is a statement about \(H_{P}\);
+uniqueness is then a matter of quoting \xref{it-V-11.5}{Corollary 11.5}.}{The bijection \(f ↦ (p_{1} ∘ f, p_{2} ∘ f)\) is natural in \(C\): for
+\(c\;{:}\;C^{\prime} → C\), both ways give
+\((p_{1} ∘ f ∘ c, p_{2} ∘ f ∘ c)\). So it is a natural isomorphism from
+\(H_{P}\) to the presheaf \(C ↦ 𝒜(C, A) × 𝒜(C, B)\), and \(P\)
+represents it. If \(P^{\prime}\) is another such object, then \(H_{P}\)
+and \(H_{P^{\prime}}\) are both isomorphic to this presheaf, so
+\(H_{P} ≅ H_{P^{\prime}}\), and \(P ≅ P^{\prime}\) by
+\xref{it-V-11.5}{Corollary 11.5}. ∎}
+\answer{11.5}{}{\(H_{p}(p)\) contains \(1_{p}\), so \(H_{q}(p)\) is non-empty:
+\(p ≤ q\). Symmetrically, \(q ≤ p\), so \(p = q\). ∎}
+\answer{11.6}{Fullness produces maps, faithfulness turns equations in \(ℬ\) into
+equations in \(𝒜\); the equations to transport are the two that say
+``inverse''.}{Let \(φ\;{:}\;J(A) → J(A^{\prime})\) be an isomorphism with inverse
+\(ψ\). By fullness, \(φ = J(f)\) and \(ψ = J(g)\) for some
+\(f\;{:}\;A → A^{\prime}\) and \(g\;{:}\;A^{\prime} → A\). Then
+\(J(g ∘ f) = ψ ∘ φ = 1 = J(1_{A})\), so \(g ∘ f = 1_{A}\) by
+faithfulness; likewise \(J(f ∘ g) = φ ∘ ψ = J(1_{A^{\prime}})\) gives
+\(f ∘ g = 1_{A^{\prime}}\). So \(f\) is an isomorphism. If also
+\(φ = J(f^{\prime})\), then \(f^{\prime} = f\) by faithfulness. ∎}
+\answer{11.7}{}{In \(\mathbf{Set}\), take \(x\;{:}\;1 → A\) with value \(a\): then
+\(f(a) = (f ∘ x)(⋆) = (g ∘ x)(⋆) = g(a)\) for all \(a\), so \(f = g\).
+In any category, take the generalised element \(x = 1_{A}\):
+\(f = f ∘ 1_{A} = g ∘ 1_{A} = g\). So generalised elements always
+separate maps; elements (maps from 1) do in \(\mathbf{Set}\), but not in
+every category. ∎}
+\answer{11.8}{\xref{it-V-11.5}{Corollary 11.5} gives the isomorphisms object by
+object; naturality in \(A\) of the adjunction bijections is the only
+remaining information, and evaluating it at the identity of \(F(A)\)
+turns it into an equation between maps, as in step 5 of the Yoneda
+walkthrough.}{By the adjunctions, \(ℬ(F(A), B) ≅ 𝒜(A, G(B)) ≅ ℬ(F^{\prime}(A), B)\),
+naturally in \(A\) and \(B\). For fixed \(A\), write \(φ^{A}(p)\) for
+the image of \(p\;{:}\;F(A) → B\) under the composite bijection. These
+bijections form a natural isomorphism \(H^{F(A)} ⇒ H^{F^{\prime}(A)}\).
+By \xref{it-V-11.5}{Corollary 11.5} applied to \(ℬ^{\mathrm{op}}\) (with
+\xref{ex-V-10.1}{exercise 10.1}), it is the transformation
+\(p ↦ p ∘ θ_{A}\) for exactly one isomorphism
+\(θ_{A}\;{:}\;F^{\prime}(A) → F(A)\); that is, \(φ^{A}(p) = p ∘ θ_{A}\)
+for every \(p\;{:}\;F(A) → B\).
+
+Naturality in \(A\): for \(a\;{:}\;A^{\prime} → A\) and
+\(p\;{:}\;F(A) → B\),
+\(φ^{A^{\prime}}(p ∘ F(a)) = φ^{A}(p) ∘ F^{\prime}(a)\), that is
+\(p ∘ F(a) ∘ θ_{A^{\prime}} = p ∘ θ_{A} ∘ F^{\prime}(a)\). With
+\(B = F(A)\) and \(p = 1\),
+\(F(a) ∘ θ_{A^{\prime}} = θ_{A} ∘ F^{\prime}(a)\). So
+\(θ\;{:}\;F^{\prime} ⇒ F\) is a natural isomorphism, and
+\(F ≅ F^{\prime}\). ∎}
+\answer{11.9}{}{For \(D_{4}\) as a one-object category, \(H_{⋆}\) is the set \(D_{4}\)
+with \(D_{4}\) acting on the right, and the Yoneda embedding sends \(g\)
+to \(H_{g}\), whose component is \(x ↦ gx\). Each \(H_{g}\) is
+invertible, its inverse being the transformation for \(g^{-1}\), so it
+is a permutation of the 8 elements. The map \(g ↦ H_{g}\) is a
+homomorphism, since the transformation for \(gh\) is \(H_{g} ∘ H_{h}\)
+(\xref{it-V-9.7}{Proposition 9.7}), and it is injective by faithfulness
+(\xref{it-V-11.3}{Corollary 11.3}). This is Cayley's embedding of
+\(D_{4}\) into the permutations of its elements
+(\xref{it-II-8.2}{Book II, Theorem 8.2}). ∎}
+\answer{11.10}{}{For \(x ∈ H^{A}(B) = 𝒜(A, B)\), the maps \(\bar{x}\;{:}\;A → B\) with
+\(H^{A}(\bar{x})(1_{A}) = \bar{x} ∘ 1_{A} = x\) are exactly
+\(\bar{x} = x\): there is one. ∎}
+\answer{11.11}{Unwind ``isomorphism of functors'' into ``each component is a
+bijection'', and ``bijection'' into ``exactly one preimage''; the
+formula for \(\tilde{u}_{B}\) then turns the condition into the
+definition of universal.}{By \xref{sec-V-3}{section 3}, \(\tilde{u}\) is an isomorphism if and
+only if each component \(\tilde{u}_{B}\;{:}\;𝒜(B, A) → X(B)\) is a
+bijection. Since \(\tilde{u}_{B}(\bar{x}) = (X\,\bar{x})(u)\),
+\(\tilde{u}_{B}\) is a bijection exactly when for each \(x ∈ X(B)\)
+there is exactly one \(\bar{x}\;{:}\;B → A\) with
+\((X\,\bar{x})(u) = x\). Asking this for every \(B\) is the definition
+of a universal element. Finally, by \xref{it-V-10.1}{Theorem 10.1} every
+natural transformation \(α\;{:}\;H_{A} ⇒ X\) is \(\tilde{u}\) for
+\(u = α_{A}(1_{A})\), so representations \((A, α)\) correspond to pairs
+\((A, u)\) with \(u\) universal. ∎}
+\answer{11.12}{}{If \(X ≅ H^{A}\) and \(T\) is terminal, then \(X(T) ≅ 𝒜(A, T)\), which
+has exactly one element. ∎}
+\answer{11.13}{Representable functors turn products into products (they preserve
+limits, \xref{sec-V-16}{section 16}), so look for a functor that does
+not; counting subgroups of a small product is the quickest test.}{Suppose the functor \(X\) were \(≅ H^{A}\). Then
+\(X(ℤ_{2} × ℤ_{2}) ≅ \mathbf{Grp}(A, ℤ_{2} × ℤ_{2}) ≅ \mathbf{Grp}(A, ℤ_{2}) × \mathbf{Grp}(A, ℤ_{2}) ≅ X(ℤ_{2}) × X(ℤ_{2})\),
+since a homomorphism into a product is a pair of homomorphisms. But
+\(ℤ_{2} × ℤ_{2}\) has 5 subgroups (the trivial one, three of order 2 and
+the whole group), and \(ℤ_{2}\) has 2, and \(5 ≠ 2 × 2\). ∎}
+\answer{11.14}{}{If \(X ≅ H_{A}\) and 0 is initial, then \(X(0) ≅ 𝒜(0, A)\), which has
+exactly one element. ∎}
+\answer{11.15}{A contravariant representable turns sums into products
+(\xref{it-V-7.3}{Proposition 7.3}), so test the smallest sum, \(1 + 1\);
+for a functor given by counting, one comparison of sizes is enough.}{Suppose \(E ≅ \mathbf{Set}({−}, A)\). Then
+\(E(1 + 1) ≅ \mathbf{Set}(1 + 1, A) ≅ \mathbf{Set}(1, A) × \mathbf{Set}(1, A) ≅ E(1) × E(1)\),
+using \xref{it-V-7.3}{Proposition 7.3}. A one-element set has one
+equivalence relation, and a two-element set has two (equality and the
+relation that relates everything). So \(2 = 1 × 1\), a contradiction. ∎}

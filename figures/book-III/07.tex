@@ -1,0 +1,19 @@
+% Section III.7
+\newcommand{\figIIIsevenGrid}{\drawing{\begin{tikzpicture}[x=1.05cm,y=1.05cm]
+\begin{scope}\draw[IIIgrid] (-.6,-.6) grid (2.6,1.6); \fill[ac!10] (0,0) rectangle (1,1);
+\draw[act] (0,0) -- (1,0); \draw[act] (0,0) -- (0,1); \draw[go,line width=1.1pt] (0,0) -- (2,1); \node[pt] at (0,0) {};
+\node[below,fill=white,inner sep=1.5pt] at (.95,-.07) {$v_1$}; \node[left,fill=white,inner sep=1.5pt] at (-.05,.95) {$v_2$}; \node[above,fill=white,inner sep=1.5pt] at (2,1.1) {$2v_1+v_2$}; \node at (1,-1.15) {$V$};\end{scope}
+\draw[->,line width=.9pt] (3.3,.5) -- node[above] {$T$} (4.7,.5);
+\begin{scope}[xshift=6.6cm]\begin{scope}[cm={1,.35,-.4,.9,(0,0)}]\draw[IIIgrid] (-.6,-.6) grid (2.6,1.6); \fill[ac!10] (0,0) rectangle (1,1);\end{scope}
+\draw[act] (0,0) -- (1,.35); \draw[act] (0,0) -- (-.4,.9); \draw[go,line width=1.1pt] (0,0) -- (1.6,1.6); \node[pt] at (0,0) {};
+\node[below right,fill=white,inner sep=1.5pt] at (1,.27) {$w_1$}; \node[left,fill=white,inner sep=1.5pt] at (-.45,.95) {$w_2$}; \node[above,fill=white,inner sep=1.5pt] at (1.6,1.7) {$2w_1+w_2$}; \node at (.8,-1.15) {$W$};\end{scope}
+\end{tikzpicture}}{\lab{Two arrows decide everything.} You choose where $v_1$ and $v_2$ go. Then the whole grid follows, and $2v_1+v_2$ must go to $2w_1+w_2$.}}
+
+\newcommand{\figIIIsevenCompose}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=4em,row sep=2.2em]
+U \arrow[r, "T"] \arrow[rr, bend right=28, "ST"'] \& V \arrow[r, "S"] \& W
+\end{tikzcd}}{\lab{First $T$, then $S$.} We write the product $ST$ from right to left, because $(ST)(u) = S(Tu)$: the map next to $u$ acts first.}}
+
+\newcommand{\figIIIsevenOrder}{\drawing{\begin{tikzcd}[ampersand replacement=\&,column sep=5em,row sep=.9em]
+1 \arrow[r, mapsto, "\text{times }x^2"] \& x^2 \arrow[r, mapsto, "\text{derivative}"] \& 2x \\
+1 \arrow[r, mapsto, "\text{derivative}"'] \& 0 \arrow[r, mapsto, "\text{times }x^2"'] \& 0
+\end{tikzcd}}{\lab{Same two maps, other order.} The first row is $DM$ and the second is $MD$, both applied to the polynomial $1$. The results are different.}}
