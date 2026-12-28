@@ -7,10 +7,10 @@
 \usetikzlibrary{arrows.meta,calc,positioning,fit,backgrounds,decorations.pathreplacing,decorations.pathmorphing,patterns}
 \usepackage{needspace}\usepackage{fancyhdr}\usepackage{newunicodechar}\usepackage{microtype}\usepackage[hidelinks,bookmarksnumbered=false,bookmarksopenlevel=0]{hyperref}
 \newcommand{\FD}{fonts/}\newif\ifwhole
-\setmainfont{XCharter}[Path=\FD,Extension=.otf,UprightFont=*-Roman,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Scale=0.945]
-\setsansfont{FiraSans}[Path=\FD,Extension=.ttf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Scale=0.88]
+\setmainfont{XCharter}[IgnoreFontspecFile,Path=\FD,Extension=.otf,UprightFont=*-Roman,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Scale=0.945]
+\setsansfont{FiraSans}[IgnoreFontspecFile,Path=\FD,Extension=.ttf,UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic,Scale=0.88]
 \setmathfont{XCharter-Math.otf}[Path=\FD,Scale=0.945]
-\newfontfamily\sym{DejaVuSans}[Path=\FD,Extension=.ttf,UprightFont=*,BoldFont=*-Bold,Scale=0.72]
+\newfontfamily\sym{DejaVuSans}[IgnoreFontspecFile,Path=\FD,Extension=.ttf,UprightFont=*,BoldFont=*-Bold,Scale=0.72]
 \newunicodechar{∎}{\leavevmode\unskip\nobreak\hfill\penalty50\hskip1em\null\nobreak\hfill\ensuremath{\mdlgblksquare}}
 \newunicodechar{✓}{{\sym ✓}}\newunicodechar{✕}{{\sym ✕}}\newunicodechar{◆}{{\sym ◆}}\newunicodechar{★}{{\sym ★}}\newunicodechar{▶}{{\sym ▶}}
 \providecommand{\blacksquare}{\mdlgblksquare}\providecommand{\square}{\mdlgwhtsquare}
