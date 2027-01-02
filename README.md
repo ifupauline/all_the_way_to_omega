@@ -12,13 +12,15 @@ Many good books cover one part of this road. This one tries to cover the whole r
 
 In every topos there is an object called **Ω**, the object of truth values. For ordinary sets it has two elements, true and false; in other toposes it can have more. Ω is also the last letter of the Greek alphabet. So the title means: all the way to the end.
 
-- nine Books, numbered 0 to VIII, and a Companion: 1,944 pages
+- nine Books, numbered 0 to VIII, and a Companion: 1,947 pages
 - about 875 drawings
 - each section goes from the question and the idea to the definitions, a proof step by step, an example and the common mistakes
 - 15 exercises in most sections, with hints and with all the answers
 - one route through all the Books, in thirteen stages; every section is marked *core*, *when needed* or *optional*
 
 **[Read the PDF](All_the_Way_to_Omega.pdf)** (10 MB). Download it to use the links and the bookmarks.
+
+**[See it move](https://ifupauline.github.io/all_the_way_to_omega/)**: 76 small interactive pages for the ideas of the book that are easier to understand when you can move them. Guess first, then click or drag; "Show me" does it for you. 99 sections of the book have a link to their page. The pages are in the folder `docs/`.
 
 You do not have to start at the beginning. Every Book after Book 0 opens with a short self-test, "Am I ready?".
 

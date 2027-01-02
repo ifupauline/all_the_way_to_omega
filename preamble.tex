@@ -46,6 +46,10 @@
 \newcommand{\subhead}[1]{\par\Needspace{4\baselineskip}\vspace{3pt}{\bfseries #1\par}\nobreak\vspace{-2pt}}
 % ---------- blocks
 \newcommand{\note}[1]{\par\nobreak\vspace{-1pt}\noindent\begin{minipage}{\linewidth}\soft\small\color{gr}\setlength{\parskip}{3pt}#1\end{minipage}\par\vspace{3pt}}
+% See it move: links to the interactive pages (folder docs/, shown as a website)
+\newcommand{\seeurl}{https://ifupauline.github.io/all_the_way_to_omega/}
+\newcommand{\seelink}[2]{\href{\seeurl#1.html}{\color{bl}#2}}
+\newcommand{\seeit}[1]{\par\addvspace{5pt plus 2pt}{\small\noindent\lab{See it move:} #1\par}\addvspace{2pt}}
 \newcommand{\pendingtarget}{}\newcommand{\nexttarget}[1]{\gdef\pendingtarget{\target{#1}}}
 \newcommand{\statement}[4]{\par\begin{tcolorbox}[enhanced,frame hidden,colback=bg,sharp corners,boxrule=0pt,borderline west={2pt}{0pt}{ac},left=11pt,right=10pt,top=7pt,bottom=8pt,before skip=11pt,after skip=11pt,parbox=false,before upper={\soft\setlength{\parskip}{6pt}}]{\pendingtarget\gdef\pendingtarget{}\sffamily\small\lab{#1}\if\relax\detokenize{#2}\relax\else\enspace\textbf{#2}\fi\if\relax\detokenize{#3}\relax\else\hspace{1em plus 1fill}{\color{gr}\itshape #3}\fi\par}\nobreak #4\end{tcolorbox}\par}
 \newcommand{\reason}[2]{\par\vspace{1pt}\noindent\setbox0=\hbox{\begin{minipage}[t]{\dimexpr\linewidth-10pt\relax}\leavevmode\soft\setlength{\parskip}{3pt}\small\color{gr}\strut\textit{\color{ac}#1}\enspace #2\strut\end{minipage}}{\color{ln}\vrule width 1.5pt height\ht0 depth\dp0}\hskip 8pt\box0}
