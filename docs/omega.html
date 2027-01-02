@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ω, the object of truth values</title>
+<meta name="claude:search" content="An interactive mathematics page about the subobject classifier of a topos. You choose a part of a set, of a set that changes in time, of a set with two possible futures, and of a directed graph, and you see the truth value of every element. Four short steps, each with a guess and things to try.">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><a href="index.html">See it move · All the Way to Ω</a>
+<h1>Ω, the object of truth values</h1>
+<p><span>“Is this element in the part?” For a set the answer is yes or no. In another world there can be more answers, and Ω collects them all.</span></p>
+<div class="tabs" id="tabs" role="tablist" aria-label="Steps"></div></header>
+<main><section class="say" id="say"></section>
+<section class="more" id="more" aria-live="polite"></section>
+<section class="stage"><svg id="pic" viewBox="0 0 400 400" role="group" aria-label="An object, a part of it, and Ω below"></svg>
+<div class="live" id="live" aria-live="polite"></div>
+<div class="row"><button class="go alt" id="clear">Empty the part</button><p class="hint" style="flex:1 1 220px">Orange is the part that you choose. Blue shows the truth value of the element under your mouse, or of the last one that you touched.</p></div></section></main>
+<footer><p>In the book: <b>Book VII, sections 2, 3 and 14</b>: Definition 2.4 (the Ω-axiom), Theorem 3.6 (now and later), Theorem 14.4 (Ω for every category of this kind), and mixed problem M8 (graphs). Book VIII uses the same pictures with the arrows turned round.</p>
+<p><a href="index.html">All the pages</a> · <a href="https://github.com/ifupauline/all_the_way_to_omega">The book</a></p></footer>
+<script src="assets/steps.js"></script>
+<script>{
+/* A world: stages, arrows out of each stage, elements, and how elements move.
+   Truth value of x at stage a = the arrows out of a (with "1", staying) after which x is in the part. */
+const W = {
+  set: { st: ['D'], arr: { D: [] }, el: { D: ['x₁', 'x₂', 'x₃', 'x₄'] }, map: {} },
+  time: { st: ['now', 'later'], arr: { now: [['f', 'later']], later: [] }, el: { now: ['x₁', 'x₂', 'x₃', 'x₄'], later: ['y₁', 'y₂', 'y₃'] },
+    map: { f: { 'x₁': 'y₁', 'x₂': 'y₁', 'x₃': 'y₂', 'x₄': 'y₃' } }, X: { now: 105, later: 300 } },
+  fork: { st: ['A', 'now', 'B'], arr: { now: [['f', 'A'], ['g', 'B']], A: [], B: [] }, el: { A: ['a₁', 'a₂'], now: ['x₁', 'x₂', 'x₃', 'x₄'], B: ['b₁', 'b₂'] },
+    map: { f: { 'x₁': 'a₁', 'x₂': 'a₁', 'x₃': 'a₂', 'x₄': 'a₂' }, g: { 'x₁': 'b₁', 'x₂': 'b₂', 'x₃': 'b₁', 'x₄': 'b₂' } }, X: { A: 48, now: 200, B: 352 } },
+  graph: { st: ['edge', 'vertex'], arr: { edge: [['s', 'vertex'], ['t', 'vertex']], vertex: [] }, el: { edge: ['a', 'b', 'c', 'd', 'e', 'h'], vertex: ['u', 'v', 'w', 'x', 'y'] },
+    map: { s: { a: 'u', b: 'v', c: 'w', d: 'v', e: 'x', h: 'y' }, t: { a: 'v', b: 'w', c: 'u', d: 'x', e: 'y', h: 'v' } } } };
+let w = 'time', part = new Set(), last = null, note = '', update;
+const seen = { fork: new Set(), graph: new Set() };
+const stage = x => W[w].st.find(s => W[w].el[s].includes(x)), arrows = s => W[w].arr[s];
+const chi = x => (part.has(x) ? '1' : '') + arrows(stage(x)).filter(([f]) => part.has(W[w].map[f][x])).map(([f]) => f).join('');
+const values = s => s === 'now' && w === 'time' ? ['', 'f', '1f'] : s === 'now' ? ['', 'f', 'g', 'fg', '1fg'] : s === 'edge' ? ['', 's', 't', 'st', '1st'] : ['', '1'];
+function toggle(x) { /* keep a part closed under the arrows */
+  note = '';
+  if (part.has(x)) { const gone = W[w].st.flatMap(s => W[w].el[s]).filter(y => part.has(y) && arrows(stage(y)).some(([f]) => W[w].map[f][y] === x)); part.delete(x); gone.forEach(y => part.delete(y));
+    if (gone.length) note = w === 'graph' ? `The edges at <i>${x}</i> had to leave too: an edge needs its ends.` : `${gone.map(y => `<i>${y}</i>`).join(', ')} had to leave too: they arrive at <i>${x}</i>.`; }
+  else { const more = [...new Set(arrows(stage(x)).map(([f]) => W[w].map[f][x]))].filter(y => !part.has(y)); part.add(x); more.forEach(y => part.add(y));
+    if (more.length) note = w === 'graph' ? `${more.map(y => `<i>${y}</i>`).join(' and ')} came in too: a part of a graph that has an edge has its ends.` : `${more.map(y => `<i>${y}</i>`).join(' and ')} came in too: what is in the part stays in it.`; }
+  last = x;
+}
+const txt = (x, y, t, o = {}) => S('text', { x, y, 'text-anchor': 'middle', 'font-size': 15, ...o }, t);
+const box = (x, y, wd, h, r = 22) => S('rect', { x, y, width: wd, height: h, rx: r, fill: 'var(--paper)', stroke: 'var(--line)', 'stroke-width': 1.5 });
+/* small picture of a truth value: one dot for each stage that can be reached, full = in the part */
+function icon(x, y, s, v, r = 5, d = 15) {
+  const on = w === 'fork' && s === 'now' ? ['f', '1', 'g'] : s === 'now' ? ['1', 'f'] : ['1'], x0 = x - (on.length - 1) * d / 2;
+  return S('path', { d: `M${x0} ${y}H${x0 + (on.length - 1) * d}`, stroke: 'var(--soft)', 'stroke-width': 1.5 }) +
+    on.map((a, i) => S('circle', { cx: x0 + i * d, cy: y, r, fill: v.includes(a) ? 'var(--you)' : 'var(--card)', stroke: v.includes(a) ? 'var(--you)' : 'var(--soft)', 'stroke-width': 1.5 })).join('');
+}
+const point = (x, cx, cy, r = 17) => S('g', { role: 'button', tabindex: 0, 'data-k': x, 'aria-label': x, 'aria-pressed': part.has(x) },
+  S('circle', { class: 'f', cx, cy, r, fill: part.has(x) ? 'var(--you)' : 'var(--card)', stroke: last === x ? 'var(--math)' : part.has(x) ? 'var(--you)' : 'var(--soft)', 'stroke-width': last === x ? 4 : 1.8 }) +
+  S('text', { x: cx, y: cy + 5.5, 'text-anchor': 'middle', 'font-size': 17, 'font-style': 'italic', style: part.has(x) ? 'fill:var(--on)' : '' }, x));
+function arrow(x1, y1, x2, y2, c, wd, extra = {}) { const t = Math.atan2(y2 - y1, x2 - x1), h = s => `${x2 - 9 * Math.cos(t + s)} ${y2 - 9 * Math.sin(t + s)}`;
+  return S('path', { d: `M${x1} ${y1}L${x2} ${y2}M${h(.45)}L${x2} ${y2}L${h(-.45)}`, fill: 'none', stroke: c, 'stroke-width': wd, 'stroke-linecap': 'round', ...extra }); }
+const words = { '': 'never', f: w0 => w0 === 'time' ? 'later' : 'only in A', g: 'only in B', fg: 'in A, in B', '1fg': 'now', '1f': 'now', 1: 'yes' };
+const word = (s, v) => s === 'now' ? (typeof words[v] === 'function' ? words[v](w) : words[v]) : v ? 'yes' : 'no';
+
+function drawSet() {
+  const X = [65, 155, 245, 335], V = { '': 130, 1: 270 }; let o = box(20, 40, 360, 90, 45) + box(70, 240, 260, 96, 45) + txt(40, 30, 'D', { 'font-style': 'italic', 'font-size': 19 }) + txt(90, 362, 'Ω', { 'font-size': 20 });
+  W.set.el.D.forEach((x, i) => { const v = chi(x), hot = last === x; o += arrow(X[i], 108, V[v] + (X[i] - 200) * .12, 262, hot ? 'var(--math)' : 'var(--soft)', hot ? 3.5 : 1.4); });
+  W.set.el.D.forEach((x, i) => o += point(x, X[i], 85, 22));
+  for (const v of ['', '1']) o += S('circle', { cx: V[v], cy: 286, r: 20, fill: v ? 'var(--you)' : 'var(--card)', stroke: last && chi(last) === v ? 'var(--math)' : 'var(--soft)', 'stroke-width': last && chi(last) === v ? 4 : 1.8 }) + txt(V[v], 292, v || '0', { 'font-size': 18, style: v ? 'fill:var(--on)' : '' }) + txt(V[v] + (v ? 42 : -42), 292, v ? 'yes' : 'no');
+  return [o, 372];
+}
+function drawTime() {
+  const c = W[w], fork = w === 'fork', H = 236, YO = 300, pos = {}, vp = {}; let o = '', top = '';
+  for (const s of c.st) { const n = c.el[s].length; c.el[s].forEach((x, i) => pos[x] = [c.X[s], 30 + (H - 12) * (i + .5) / n]); o += box(c.X[s] - 38, 26, 76, H, 30) + txt(c.X[s], 17, s === 'A' || s === 'B' ? 'future ' + s : s, { 'font-size': 16 }); }
+  const wide = s => s === 'now' ? (fork ? 226 : 196) : fork ? 68 : 124;
+  for (const s of c.st) { const vs = values(s), cx = s === 'now' ? (fork ? 200 : 105) : fork ? c.X[s] : 300, W1 = wide(s);
+    o += box(cx - W1 / 2, YO, W1, 74, 20);
+    vs.forEach((v, i) => { const st = fork && s !== 'now'; vp[s + v] = st ? [cx - 15, YO + 54 - 34 * i] : [cx - W1 / 2 + W1 * (i + .5) / vs.length, YO + 26]; const [x, y] = vp[s + v], me = last && (stage(last) === s && chi(last) === v || arrows(stage(last)).some(([f, b]) => b === s && chi(c.map[f][last]) === v));
+      const bw = st ? 60 : W1 / vs.length - 4; if (me) o += S('rect', { x: st ? cx - 30 : x - bw / 2, y: st ? y - 14 : YO + 7, width: bw, height: st ? 28 : 60, rx: 10, fill: 'var(--mathbg)', stroke: 'var(--math)', 'stroke-width': 2 });
+      o += icon(x, y, s, v, fork ? 4 : 5, fork ? 11 : 15) + (st ? txt(x + 27, y + 5, word(s, v), { 'font-size': 14 }) : fork ? word(s, v).split(/(?<=^only|,) /).map((t, k, a) => txt(x, YO + (a.length > 1 ? 45 : 52) + 14 * k, t, { 'font-size': 13.5 })).join('') : txt(x, YO + 52, word(s, v), { 'font-size': 15 })); }); }
+  o += txt(14, 394, 'Ω', { 'font-size': 20, 'text-anchor': 'start' });
+  for (const s of c.st) for (const [f, b] of arrows(s)) for (const x of c.el[s]) { const [x1, y1] = pos[x], [x2, y2] = pos[c.map[f][x]], d = Math.sign(x2 - x1), hot = last === x; o += arrow(x1 + d * 19, y1, x2 - d * 21, y2 + (y1 - y2) * .1, hot ? 'var(--math)' : 'var(--soft)', hot ? 3.5 : 1.4); }
+  if (last) { const down = (x, side) => { const B = fork && stage(x) !== 'now' ? 52 : 64; const [x1, y1] = pos[x], [x2, y2] = vp[stage(x) + chi(x)]; return S('path', { d: `M${x1 + side * 17} ${y1 + 6}C${x1 + side * B} ${y1 + 30} ${x1 + side * B} ${YO - 50} ${x2} ${YO + (fork && stage(x) !== 'now' ? 2 : 6)}`, fill: 'none', stroke: 'var(--math)', 'stroke-width': 2.5, 'stroke-dasharray': '6 5' }); };
+    top += down(last, stage(last) === 'B' || stage(last) === 'later' ? 1 : -1);
+    for (const [f, b] of arrows(stage(last))) { const y = c.map[f][last]; top += down(y, b === 'A' ? -1 : 1); const [x1] = vp[stage(last) + chi(last)], [x2] = vp[b + chi(y)], d = Math.sign(x2 - x1); top += S('path', { d: `M${x1} ${YO + 70}C${x1 + d * 20} ${YO + 102} ${x2 - d * 20} ${YO + 102} ${x2} ${YO + 72}`, fill: 'none', stroke: 'var(--math)', 'stroke-width': 2.5 }); } }
+  o += top; for (const s of c.st) for (const x of c.el[s]) o += point(x, ...pos[x]) + icon(pos[x][0], pos[x][1] + 25, s, chi(x), 4, 12);
+  return [o, 402];
+}
+const look = { '': ['soft', '', 2], s: ['math', '', 3.5], t: ['math', '2 6', 3.5], st: ['you', '9 6', 3.5], '1st': ['you', '', 5.5] };
+const gname = { '': 'not at all', s: 'its start only', t: 'its end only', st: 'both ends, not the edge', '1st': 'the whole edge' };
+function drawGraph() {
+  const P = { u: [55, 50], w: [55, 170], v: [165, 110], x: [335, 50], y: [335, 170] }, c = W.graph; let o = box(8, 8, 384, 208, 26);
+  const edge = (x1, y1, x2, y2, v, r1 = 20, r2 = 23) => { const t = Math.atan2(y2 - y1, x2 - x1), [col, dash, wd] = look[v], ax = x2 - r2 * Math.cos(t), ay = y2 - r2 * Math.sin(t), h = s => `${ax - 11 * Math.cos(t + s)} ${ay - 11 * Math.sin(t + s)}`;
+    return S('path', { class: 'f', d: `M${x1 + r1 * Math.cos(t)} ${y1 + r1 * Math.sin(t)}L${ax} ${ay}`, fill: 'none', stroke: `var(--${col})`, 'stroke-width': wd, 'stroke-dasharray': dash || 'none', 'stroke-linecap': 'round' }) + S('path', { d: `M${h(.5)}L${ax} ${ay}L${h(-.5)}`, fill: 'none', stroke: `var(--${col})`, 'stroke-width': Math.max(2.5, wd * .8), 'stroke-linecap': 'round' }); };
+  for (const e of c.el.edge) { const [x1, y1] = P[c.map.s[e]], [x2, y2] = P[c.map.t[e]], mx = (x1 + x2) / 2, my = (y1 + y2) / 2, t = Math.atan2(y2 - y1, x2 - x1);
+    const nx = mx - 15 * Math.sin(t) , ny = my + 15 * Math.cos(t), sg = e === 'a' || e === 'd' ? -1 : 1;
+    o += S('g', { role: 'button', tabindex: 0, 'data-k': e, 'aria-label': 'edge ' + e, 'aria-pressed': part.has(e) }, S('path', { d: `M${x1} ${y1}L${x2} ${y2}`, stroke: last === e ? 'var(--mathbg)' : 'transparent', 'stroke-width': 30, 'stroke-linecap': 'round' }) + edge(x1, y1, x2, y2, chi(e)) + txt(mx + (nx - mx) * sg, my + (ny - my) * sg + 5, e, { 'font-size': 17, 'font-style': 'italic' })); }
+  for (const x of c.el.vertex) o += point(x, ...P[x], 18);
+  o += box(8, 236, 384, 196, 26) + txt(30, 262, 'Ω', { 'font-size': 21 });
+  const O = [110, 342], I = [265, 342], hl = v => last && stage(last) === 'edge' && chi(last) === v, hv = v => last && stage(last) === 'vertex' && chi(last) === v;
+  const loop = (v, d, head, lx, ly, a = 'middle') => { const [col, dash, wd] = look[v]; return (hl(v) ? S('path', { d, fill: 'none', stroke: 'var(--mathbg)', 'stroke-width': 24, 'stroke-linecap': 'round' }) : '') + S('path', { d, fill: 'none', stroke: `var(--${col})`, 'stroke-width': wd, 'stroke-dasharray': dash || 'none', 'stroke-linecap': 'round' }) + S('path', { d: head, fill: 'none', stroke: `var(--${col})`, 'stroke-width': Math.max(2.5, wd * .8), 'stroke-linecap': 'round' }) + gname[v].split(', ').map((t, i, L) => txt(lx, ly + 17 * i, t + (i + 1 < L.length ? ',' : ''), { 'text-anchor': a, 'font-size': 14.5, 'font-weight': hl(v) ? 700 : 400 })).join(''); };
+  o += loop('', `M95 356C45 400 20 330 88 336`, 'M79 329L89 336L78 342', 62, 404) +
+    loop('1st', `M252 322C230 262 300 262 279 320`, 'M276 308L278 321L289 313', 265, 262) +
+    loop('st', `M285 332C345 300 345 384 286 353`, 'M298 352L286 352L293 363', 338, 318, 'middle').replace(/y="318"/, 'y="302"').replace(/y="335"/, 'y="319"').replace('M285 332C345 300 345 384 286 353', 'M285 336C340 322 345 384 286 353') +
+    loop('s', `M249 356Q188 392 128 357`, 'M141 358L128 357L134 369', 188, 396) + loop('t', `M128 328Q188 292 246 327`, 'M240 316L247 328L234 328', 180, 300);
+  for (const [v, [x, y], t] of [['', O, 'out'], ['1', I, 'in']]) o += S('circle', { cx: x, cy: y, r: 20, fill: v ? 'var(--you)' : 'var(--card)', stroke: hv(v) ? 'var(--math)' : v ? 'var(--you)' : 'var(--soft)', 'stroke-width': hv(v) ? 4.5 : 1.8 }) + txt(x, y + 5, t, { style: v ? 'fill:var(--on)' : '', 'font-size': 15 });
+  return [o, 440];
+}
+function draw() {
+  const [o, h] = w === 'set' ? drawSet() : w === 'graph' ? drawGraph() : drawTime();
+  $('pic').setAttribute('viewBox', `0 0 400 ${h}`); $('pic').style.maxWidth = w === 'set' ? '560px' : '600px'; $('pic').innerHTML = o;
+  const it = x => `<i>${x}</i>`, inn = s => `<span class="y">${set(W[w].el[s].filter(x => part.has(x)).map(it))}</span>`;
+  if (seen[w]) W[w].el[w === 'fork' ? 'now' : 'edge'].forEach(x => seen[w].add(chi(x)));
+  let t = '';
+  if (w === 'set') t = `<p>Part <i>A</i> = ${inn('D')}</p><p>List of answers: <span class="b">${W.set.el.D.map(x => chi(x) ? 'yes' : 'no').join(', ')}</span></p>`;
+  else {
+    t = '<p>Part: ' + W[w].st.map(s => `${s === 'vertex' ? 'vertices' : s === 'edge' ? 'edges' : s} ${inn(s)}`).join(', ') + '</p>';
+    if (last) { const v = chi(last), s = stage(last); let say;
+      if (w === 'graph') say = s === 'vertex' ? (v ? 'in the part' : 'not in the part') : ({ '': 'neither the edge nor its ends are in the part', s: 'only the start of the edge is in the part', t: 'only the end of the edge is in the part', st: 'both ends are in the part, but not the edge', '1st': 'the edge is in the part' })[v];
+      else if (s !== 'now') say = v ? 'in the part' : 'not in the part';
+      else if (w === 'time') say = ({ '': 'not now, and not later: value 0', f: 'not now, but later: value ½', '1f': 'in the part now, and so also later: value 1' })[v];
+      else say = ({ '': 'in neither future', f: 'not now; yes if A comes, no if B comes', g: 'not now; yes if B comes, no if A comes', fg: 'not now, but yes in both futures', '1fg': 'in the part now, and so in both futures' })[v];
+      t += `<p>${it(last)}: <span class="b">${say}</span>.</p>`; }
+    else t += '<p class="hint">Click an element to put it into the part, or to take it out.</p>';
+    if (w !== 'graph') t += `<p>Values now: ${W[w].el.now.map(x => `<span class="m">${it(x)} <span class="b">${word('now', chi(x))}</span></span>`).join('; ')}</p>`;
+    if (note) t += `<p class="hint">${note}</p>`;
+  }
+  $('live').innerHTML = t;
+}
+const to = (k, p) => { w = k; part = new Set(p); last = null; note = ''; }, all = (s, n) => new Set(W[w].el[s].map(chi)).size >= n;
+const steps = [
+ { name: 'A set', title: 'An ordinary set: yes or no', enter() { to('set', ['x₂']); },
+   ask: 'Here is a set <i>D</i> with 4 elements. You can choose a part of it (a subset; later in the book, a <i>subobject</i>), or you can write a list of answers, “yes” or “no”, one for each element. Are there more parts, or more lists?',
+   options: ['More parts', 'More lists', 'The same number'], right: 2, hint: 'Click the elements.',
+   tasks: [{ t: 'Make the part with the list: yes, no, no, yes.', ok: () => w === 'set' && same([...part], ['x₁', 'x₄']), show() { part = new Set(['x₁', 'x₄']); last = 'x₄'; } },
+           { t: 'Find the part with the list: no, no, no, no.', ok: () => w === 'set' && !part.size, show() { part = new Set(); last = 'x₁'; } }],
+   found: 'Every part gives one list, and every list comes from exactly one part: there are 16 of each. The list is a map from <i>D</i> to the set Ω = {0, 1}, called the <b>character</b> of the part. You find the part again as the inverse image of “yes”.',
+   remember: 'A part of <i>D</i> is the same thing as a map <i>D</i> → Ω.' },
+ { name: 'Now and later', title: 'A set that is seen twice', enter() { to('time', []); },
+   ask: 'Now each object has two stages. An element that you see now becomes an element later (the arrows). A part must respect this: who is in it now, is in it later. Suppose <i>x</i> is <b>not</b> in the part now, but <b>will be</b> later. What is the value of “<i>x</i> is in the part”?',
+   options: ['False', 'True', 'Neither: a new value'], right: 2,
+   hint: 'Click elements on both sides. The two small dots under an element say: now, later.',
+   tasks: [{ t: 'Give an element of “now” the value “later”.', ok: () => w === 'time' && W.time.el.now.some(x => chi(x) === 'f'), show() { part = new Set(['y₂']); last = 'x₃'; } },
+           { t: 'Make all three values appear at the same time.', ok: () => w === 'time' && all('now', 3), show() { part = new Set(['x₁', 'y₁', 'y₂']); last = 'x₃'; } }],
+   found: 'With only “yes” and “no”, a “no” of today would have to become “no” for some elements and “yes” for others, and a map cannot do that. So we need a third value, ½: “not yet, but later”. Look at the blue lines: first move the element and then ask, or first ask and then move the answer. Both ways end at the same value.',
+   remember: 'A truth value is not only “yes” or “no”. It says <i>when</i> it becomes “yes”.' },
+ { name: 'Two futures', title: 'Two possible futures', enter() { to('fork', []); },
+   ask: 'Now there are two arrows out of “now”: to future A and to future B. In each future the answer is yes or no. How many truth values are there <b>now</b>?',
+   options: ['3', '4', '5'], right: 2,
+   hint: 'Click elements. The three small dots say: future A, now, future B.',
+   tasks: [{ t: () => `Collect all the values that an element of “now” can have (${seen.fork.size} of 5).`, ok: () => w === 'fork' && seen.fork.size >= 5, show() { part = new Set(['a₁', 'b₁', 'x₁']); last = 'x₂'; ['', 'f', 'g', 'fg', '1fg'].forEach(v => seen.fork.add(v)); } }],
+   found: 'The value of <i>x</i> is the set of all arrows after which <i>x</i> is in the part. If you are in the part now, you are in it after every arrow, so “now” brings everything with it. Such a set of arrows is called a <b>sieve</b>. Here there are 5 sieves: ∅, {to A}, {to B}, {to A, to B}, and all arrows with “stay here”.',
+   remember: 'The truth value of <i>x</i> = the arrows that bring <i>x</i> into the part.' },
+ { name: 'A graph', title: 'A graph: the same idea, without time', enter() { to('graph', ['u', 'v']); },
+   ask: 'In a graph, every edge has two arrows: to its start and to its end. A part with an edge must have both ends. Look at an edge that is not in the part. Is its value always the same, “false”?',
+   options: ['Yes: an edge is in the part or not', 'No: it also matters which of its ends are in the part'], right: 1,
+   hint: 'Click edges and vertices. Below is Ω: it is a graph too.',
+   tasks: [{ t: () => `Collect all the values that an edge can have (${seen.graph.size} of 5).`, ok: () => w === 'graph' && seen.graph.size >= 5, show() { part = new Set(['u', 'v', 'w', 'a']); last = 'd'; ['', 's', 't', 'st', '1st'].forEach(v => seen.graph.add(v)); } }],
+   found: 'Ω has 2 vertices, “in” and “out”, and 5 edges. Your graph is sent to Ω: each vertex to “in” or “out”, each edge to the edge with the same look. An edge with both ends inside has two possible values, because the edge itself may be missing. The part is everything that goes to “in” and to “the whole edge”.',
+   remember: 'In every topos, one object Ω describes all the parts of all the objects.' }];
+update = runSteps(steps, draw);
+onPick($('pic'), x => { toggle(x); update(); });
+$('pic').addEventListener('pointerover', e => { const g = e.pointerType === 'mouse' && e.target.closest('[data-k]'); if (g && g.dataset.k !== last) { last = g.dataset.k; note = ''; draw(); } });
+$('clear').onclick = () => { part = new Set(); last = null; note = ''; update(); };
+}</script></body></html>

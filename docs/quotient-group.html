@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quotient group</title>
+<meta name="claude:search" content="An interactive mathematics page about cosets and quotient groups. You cut a small group into coloured cosets, reorder its multiplication table so that it falls into clean blocks or into a mess, and step back until the blocks become a smaller table. Four short steps with the square, the triangle and the clock.">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+#table{position:relative;width:100%;max-width:600px;aspect-ratio:1;margin-inline:auto}
+#table div,#table button{position:absolute;left:0;top:0;display:grid;place-items:center;font:inherit;border:0;padding:0;border-radius:3px;transition:transform .7s ease,background-color .5s;font-size:clamp(13px,2.1vw,17px);color:var(--ink);overflow:hidden}
+#table .h{font-weight:700;background:transparent}
+#table button{background:transparent;border-radius:6px;z-index:2;cursor:pointer;font-size:0}
+#table button:hover,#table button[aria-pressed=true]{box-shadow:inset 0 0 0 3.5px var(--ink)}
+#table .big{z-index:3;font-size:clamp(14px,2.4vw,20px);font-weight:700;transition:opacity .2s}
+input[type=range]{width:100%;height:44px;accent-color:var(--you)}
+</style></head><body>
+<header class="top"><a href="index.html">See it move · All the Way to Ω</a>
+<h1>Quotient group</h1>
+<p><span>Cut a group into pieces, then treat each piece as one element. When does that give a group again?</span></p>
+<div class="tabs" id="tabs" role="tablist" aria-label="Steps"></div></header>
+<main><section class="say" id="say"></section>
+<section class="more" id="more" aria-live="polite"></section>
+<section class="stage"><div class="pick" id="groups" aria-label="Group"></div><div><p class="hint" id="sublab"></p><div class="pick" id="subs"></div></div>
+<svg id="ring" viewBox="0 0 440 200" role="group" aria-label="The elements of the group"></svg>
+<div id="table" role="group" aria-label="Multiplication table"></div>
+<label id="zoom">Look from far away<input type="range" id="far" min="0" max="100" value="0"></label>
+<div class="live" id="live" aria-live="polite"></div></section></main>
+<footer><p>In the book: <b>Book II, sections 12 to 14</b>: Definition 12.1 (coset), Proposition 13.8 (normal subgroup), Theorems 14.3 and 14.4 (quotient group). In Book V, section 13, the quotient becomes a colimit.</p>
+<p><a href="index.html">All the pages</a> · <a href="https://github.com/ifupauline/all_the_way_to_omega">The book</a></p></footer>
+<script src="assets/steps.js"></script>
+<script>{
+const pw = ['', 'r', 'r²', 'r³'];
+/* rotations and reflections: element [i, a] is r^i s^a, and s r^j = r^(-j) s */
+const dihedral = n => { const E = []; for (let a = 0; a < 2; a++) for (let i = 0; i < n; i++) E.push((pw[i] + (a ? 's' : '')) || 'e');
+  return { E, n, mul: (x, y) => { const i = x % n, a = x >= n, j = y % n, b = y >= n; return ((i + (a ? n - j : j)) % n) + (a !== b ? n : 0); } }; };
+const G = [{ name: 'Square: 8 motions', ...dihedral(4) }, { name: 'Triangle: 6 motions', ...dihedral(3) },
+  { name: 'Clock with 6 hours', plus: true, n: 6, E: ['0', '1', '2', '3', '4', '5'], mul: (x, y) => (x + y) % 6 }];
+for (const g of G) { /* all subgroups, found by closing every pair of elements */
+  const N = g.E.length, all = new Map();
+  for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) { let s = new Set([0, x, y]), k = 0; while (k !== s.size) { k = s.size; for (const a of [...s]) for (const b of [...s]) s.add(g.mul(a, b)); } const v = [...s].sort((a, b) => a - b); all.set(v.join(), v); }
+  g.subs = [...all.values()].sort((a, b) => a.length - b.length || (a.join() < b.join() ? -1 : 1));
+}
+let gi = 0, N = [0, 2], mode = 'cut', got = [], last = null, block = null, far = 0, one = null, update, cells = [], sizeKey = '';
+const hist = { full: new Set(), clean: false, mixed: false, farOk: new Set(), farBad: false, lr: false, abel: new Set() };
+const g = () => G[gi], it = s => /[a-z]/.test(s) ? `<i>${s}</i>` : s;
+const up = s => s.sort((a, b) => a - b), right = a => up(N.map(h => g().mul(h, a))), left = a => up(N.map(h => g().mul(a, h)));
+const H = () => normal() ? 'N' : 'H';
+function cosets() { const done = [], of = []; g().E.forEach((_, a) => { if (of[a] === undefined) { const c = right(a); c.forEach(x => of[x] = done.length); done.push(c); } }); return { list: done, of }; }
+const normal = () => g().E.every((_, a) => same(right(a), left(a)));
+const name = (a, h = H()) => g().plus ? (a ? `${h} + ${a}` : h) : a ? h + g().E[a] : h;
+const els = s => set(s.map(x => it(g().E[x]))), nm = (a, h) => `<i>${name(a, h)}</i>`, lnm = a => g().plus ? `<i>${a} + ${H()}</i>` : `<i>${a ? g().E[a] : ''}${H()}</i>`;
+const isN = s => same(N, s), proper = () => N.length > 1 && N.length < g().E.length;
+
+function drawRing() {
+  const E = g().E, n = g().n, { of } = cosets(), rows = g().plus ? 1 : 2, w = 440 / n;
+  $('ring').setAttribute('viewBox', `0 0 440 ${rows * 92 + 8}`);
+  $('ring').innerHTML = E.map((e, x) => {
+    const cx = w * (x % n + .5), cy = 50 + 92 * Math.floor(x / n), lr = mode === 'why';
+    const L = lr && one !== null && right(one).includes(x), R = lr && one !== null && left(one).includes(x);
+    const fill = mode === 'cut' && got.includes(x) ? `var(--c${of[x]})` : 'var(--paper)';
+    return S('g', { role: 'button', tabindex: 0, 'data-k': x, 'aria-label': e, 'aria-pressed': mode === 'cut' ? got.includes(x) : L || R },
+      S('circle', { class: 'f', cx, cy, r: 31, fill, stroke: `var(--${last === x && mode === 'cut' || one === x && lr ? 'you' : 'soft'})`, 'stroke-width': last === x && mode === 'cut' || one === x && lr ? 4.5 : 1.5 }) +
+      (L ? S('path', { d: `M${cx} ${cy - 28}a28 28 0 0 0 0 56z`, fill: 'var(--c0)' }) : '') + (R ? S('path', { d: `M${cx} ${cy - 28}a28 28 0 0 1 0 56z`, fill: 'var(--c1)' }) : '') +
+      S('text', { x: cx, y: cy + 7, 'text-anchor': 'middle', 'font-size': 21, 'font-style': g().plus ? 'normal' : 'italic' }, e));
+  }).join('');
+}
+function build() { /* one div for each cell; they move when the order changes */
+  const n = g().E.length; $('table').innerHTML = ''; cells = [];
+  const add = (r, c, t, cls) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = t; $('table').append(d); cells.push({ r, c, d }); };
+  add(-1, -1, g().plus ? '+' : '·', 'h');
+  for (let x = 0; x < n; x++) { add(-1, x, it(g().E[x]), 'h'); add(x, -1, it(g().E[x]), 'h'); }
+  for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) add(x, y, it(g().E[g().mul(x, y)]), 'c');
+  sizeKey = gi + '';
+}
+function drawTable() {
+  if (sizeKey !== gi + '') build();
+  const { list, of } = cosets(), n = g().E.length, k = list.length, order = list.flat(), pos = order.map(() => 0); order.forEach((x, i) => pos[x] = i);
+  const W = $('table').clientWidth || 600, gap = k > 1 && k < n ? Math.min(10, W / 60) : 2, head = W / (n + 1.15), cell = (W - head - gap * k) / n, m = N.length;
+  const t = mode === 'far' ? far / 100 : 0, B = m * cell, at = (i, s) => head + Math.floor(i / m) * (B + gap) + gap + (B - B * (1)) / 2 + (i % m) * cell;
+  const fade = 1 - Math.min(1, t * 1.6);
+  for (const { r, c, d } of cells) {
+    const y = r < 0 ? 0 : at(pos[r]), x = c < 0 ? 0 : at(pos[c]);
+    d.style.width = (c < 0 ? head : cell - 1.5 * (1 - t) + 1.2 * t) + 'px'; d.style.height = (r < 0 ? head : cell - 1.5 * (1 - t) + 1.2 * t) + 'px';
+    d.style.transform = `translate(${x}px,${y}px)`; d.style.borderRadius = 3 * (1 - t) + 'px';
+    if (r >= 0 && c >= 0) { d.style.backgroundColor = `var(--c${of[g().mul(r, c)]})`; d.style.color = `color-mix(in srgb,var(--ink) ${fade * 100}%,transparent)`; }
+    else if (r >= 0 || c >= 0) { d.style.opacity = mode === 'far' ? fade : 1; d.style.backgroundColor = mode === 'far' ? 'transparent' : `color-mix(in srgb,var(--c${of[Math.max(r, c)]}) 45%,transparent)`; }
+  }
+  document.querySelectorAll('#table button,#table .big').forEach(b => b.remove());
+  const put = (tag, x, y, w, h, html, cls) => { const e = document.createElement(tag); e.style.cssText = `width:${w}px;height:${h}px;transform:translate(${x}px,${y}px);transition:none`; e.innerHTML = html; if (cls) e.className = cls; $('table').append(e); return e; };
+  for (let i = 0; i < k; i++) {
+    if (t > .55) { const p = head + i * (B + gap) + gap, s = nm(list[i][0]); put('div', p, 0, B, head, s, 'big'); put('div', 0, p, head, B, s, 'big'); }
+    for (let j = 0; j < k; j++) {
+      const x = head + j * (B + gap) + gap, y = head + i * (B + gap) + gap, hit = [...new Set(list[i].flatMap(a => list[j].map(b => of[g().mul(a, b)])))];
+      if (t > .55) put('div', x, y, B, B, hit.length === 1 ? nm(list[hit[0]][0]) : '?', 'big');
+      if (mode === 'mult') { const b = put('button', x, y, B, B, `${name(list[i][0])} times ${name(list[j][0])}`); b.dataset.k = i + ',' + j; b.setAttribute('aria-pressed', !!block && block[0] === i && block[1] === j); }
+    }
+  }
+}
+function draw() {
+  const { list, of } = cosets(), ok = normal(), dotS = g().plus ? '+' : '·';
+  $('groups').innerHTML = G.map((x, i) => `<button data-k="${i}" aria-pressed="${i === gi}">${x.name}</button>`).join('');
+  $('sublab').textContent = 'Choose the subgroup:';
+  $('subs').innerHTML = g().subs.map((s, i) => `<button data-k="${i}" aria-pressed="${isN(s)}">${els(s)}</button>`).join('');
+  const ring = mode === 'cut' || mode === 'why';
+  $('ring').style.display = ring ? '' : 'none'; $('table').style.display = ring ? 'none' : ''; $('zoom').style.display = mode === 'far' ? '' : 'none';
+  ring ? drawRing() : drawTable();
+  const sub = `<i>${H()}</i> = <span class="y">${els(N)}</span>`; let t = '';
+  if (mode === 'cut') {
+    if (got.length === g().E.length) { hist.full.add(gi + ':' + N.join()); }
+    t = `<p>${sub}</p><p>${last === null ? 'Click an element to colour its piece.' : `Piece of ${it(g().E[last])}: ${g().plus ? `<i>${H()} + ${last}</i>` : `<i>${H()}${last ? g().E[last] : ''}</i>`} = <span class="b">${els(right(last))}</span>`}</p>` + (got.length === g().E.length ? `<p>${list.length} × ${N.length} = ${g().E.length}</p>` : '');
+  }
+  if (mode === 'mult') {
+    if (proper() && !g().plus) { if (ok) hist.clean = true; else hist.mixed = true; }
+    t = `<p>${sub}: ${ok ? '<span class="b">clean blocks</span>, each has one colour' : '<span class="y">mixed blocks</span>'}</p>`;
+    if (block) { const [i, j] = block, p = list[i].flatMap(a => list[j].map(b => g().mul(a, b))), hit = [...new Set(p.map(x => of[x]))];
+      t += `<p>${nm(list[i][0])} ${dotS} ${nm(list[j][0])}: the results are ${els([...new Set(p)])}. ${hit.length === 1 ? `All in one piece: the answer is <span class="b">${nm(list[hit[0]][0])}</span>.` : `They lie in ${hit.length} pieces (${hit.map(h => nm(list[h][0])).join(', ')}), so there is <b>no answer</b>.`}</p>`; }
+    else t += '<p class="hint">Click a block to multiply two pieces.</p>';
+  }
+  if (mode === 'far') {
+    if (far > 90 && proper()) { if (ok) hist.farOk.add(N.length); else hist.farBad = true; }
+    t = `<p>${sub}</p><p>${far < 56 ? 'Move the slider: the elements fade, the pieces stay.' : ok ? `<b>A group with ${list.length} element${list.length > 1 ? 's' : ''}</b>: the quotient group. Its neutral element is <i>N</i>.` : '<b>No table:</b> where you see “?”, a block has more than one colour.'}</p>`;
+  }
+  if (mode === 'why') {
+    const bad = g().E.map((_, a) => a).filter(a => !same(right(a), left(a)));
+    if (one !== null) { if (!same(right(one), left(one))) hist.lr = true; if (g().plus && proper()) hist.abel.add(one); }
+    t = `<p>${sub}</p>` + (one === null ? '<p class="hint">Click an element <i>a</i>.</p>' : `<p>Orange halves: ${g().plus ? `<i>${H()} + ${one}</i>` : `<i>${H()}${one ? g().E[one] : ''}</i>`} = ${els(right(one))}. Blue halves: ${lnm(one)} = ${els(left(one))}. ${same(right(one), left(one)) ? '<span class="b">The same piece.</span>' : '<span class="y">Two different pieces.</span>'}</p>`) +
+      `<p>${bad.length ? `They differ for ${bad.length} elements. Blocks: mixed.` : 'They agree for every element. Blocks: clean.'}</p>`;
+  }
+  $('live').innerHTML = t;
+}
+const reset = () => { got = []; last = null; block = null; one = null; }, sq = s => { gi = 0; N = s; reset(); };
+const fill = s => { sq(s); got = G[0].E.map((_, i) => i); last = 1; };
+const steps = [
+ { name: 'Cut', title: 'Cut the group into pieces', enter() { mode = 'cut'; sq([0, 2]); },
+   ask: 'Take the 8 motions of a square: turns <i>e, r, r², r³</i> and flips <i>s, rs, r²s, r³s</i>. Choose a subgroup <i>N</i>. The <b>piece</b> of an element <i>a</i> is the set <i>Na</i>: every element of <i>N</i>, multiplied by <i>a</i>. Its usual name is <b>coset</b>. Can two different pieces share an element?',
+   options: ['Yes, they can overlap a little', 'No, never'], right: 1,
+   hint: 'Click an element: its whole piece gets a colour. Try to make two colours meet.',
+   tasks: [{ t: 'Colour the whole group with a subgroup of 2 elements.', ok: () => mode === 'cut' && [...hist.full].some(k => k.startsWith('0:') && k.split(',').length === 2), show() { fill([0, 2]); } },
+           { t: 'Do it again with a subgroup of 4 elements.', ok: () => [...hist.full].some(k => k.startsWith('0:') && k.split(',').length === 4), show() { fill([0, 1, 2, 3]); } }],
+   found: 'Each click gives either a colour that you already have, or a completely new piece. And all pieces have the same size. So the number of elements of a subgroup always divides the number of elements of the group: this is Lagrange’s theorem (Theorem 12.6).',
+   remember: 'A subgroup cuts its group into equal pieces that do not overlap.' },
+ { name: 'Multiply', title: 'Multiply two pieces', enter() { mode = 'mult'; sq([0]); },
+   ask: 'Here is the multiplication table (row · column), sorted by pieces. The colour of a cell is the piece of the <i>result</i>. We would like to multiply pieces: all results of one piece times another should lie in <b>one</b> piece. So every block should have one colour. Does that happen?',
+   options: ['For every subgroup', 'Only for some subgroups', 'Only for the whole group'], right: 1,
+   hint: 'Change the subgroup and watch the table reorder itself. Click a block to read it.',
+   tasks: [{ t: 'Find clean blocks (with 2 or 4 elements in the subgroup).', ok: () => hist.clean, show() { sq([0, 2]); block = [1, 1]; } },
+           { t: 'Find a subgroup that gives mixed blocks.', ok: () => hist.mixed, show() { sq([0, 4]); block = [1, 0]; } }],
+   found: 'With clean blocks you may choose any element of each piece: the result always lies in the same piece. With mixed blocks the answer depends on which elements you choose, so “piece times piece” has no meaning.',
+   remember: 'Pieces can be multiplied exactly when the choice of elements does not matter.' },
+ { name: 'Step back', title: 'Look at the table from far away', enter() { mode = 'far'; sq([0, 2]); far = 0; $('far').value = 0; },
+   ask: 'With <i>N</i> = {<i>e, r²</i>} there are 4 clean pieces. Step back until you no longer see the elements, only the pieces. What do you see?',
+   options: ['The table of a group with 4 elements', 'The old table with 8 elements', 'Something that is not a group'], right: 0,
+   hint: 'Move the slider under the table.',
+   tasks: [{ t: 'Step back with <i>N</i> = {<i>e, r²</i>}.', ok: () => mode === 'far' && hist.farOk.has(2), show() { sq([0, 2]); far = 100; $('far').value = 100; } },
+           { t: 'Now try the subgroup {<i>e, s</i>} from far away.', ok: () => hist.farBad, show() { sq([0, 4]); far = 100; $('far').value = 100; } }],
+   found: 'The pieces are the elements of a new, smaller group: the <b>quotient group</b> <i>G</i>/<i>N</i>. Everything in <i>N</i> now counts as “nothing”. In {<i>e, r²</i>} a half turn counts as nothing, and then every piece multiplied by itself gives <i>N</i>. With {<i>e, s</i>} there is no new group.',
+   remember: 'In <i>G</i>/<i>N</i>, one element is one whole piece.' },
+ { name: 'Why', title: 'What makes the blocks clean?', enter() { mode = 'why'; sq([0, 4]); },
+   ask: 'You can multiply by <i>a</i> on the right, <i>Na</i>, or on the left, <i>aN</i>. What do you need for clean blocks?',
+   options: ['<i>N</i> has half of the elements', '<i>aN</i> = <i>Na</i> for every <i>a</i>', '<i>ab</i> = <i>ba</i> for all elements'], right: 1,
+   hint: 'Click an element <i>a</i>. Orange halves show <i>Na</i>, blue halves show <i>aN</i>.',
+   tasks: [{ t: 'For the square, find a subgroup and an <i>a</i> where the two pieces are different.', ok: () => mode === 'why' && hist.lr, show() { sq([0, 4]); one = 1; } },
+           { t: () => `Go to the clock, where the order does not matter. Try to do the same: click three elements (${Math.min(3, hist.abel.size)} of 3).`, ok: () => hist.abel.size >= 3, show() { gi = 2; N = [0, 3]; one = 1; hist.abel = new Set([1, 2, 4]); } }],
+   found: 'When <i>aN</i> = <i>Na</i> for every <i>a</i>, the subgroup is called <b>normal</b>. In a product <i>n₁a · n₂b</i> the element <i>n₂</i> stands in the wrong place; normality lets it pass over <i>a</i>, and everything from <i>N</i> is collected on the left. On the clock this is always true. But the order does not have to be free: in the square, {<i>e, r²</i>} is normal although <i>rs</i> and <i>sr</i> are different.',
+   remember: 'Normal means: left pieces = right pieces. Exactly these subgroups give a quotient group.' }];
+update = runSteps(steps, draw);
+onPick($('groups'), k => { gi = +k; N = g().subs.find(s => s.length === 2); reset(); update(); });
+onPick($('subs'), k => { N = g().subs[+k]; reset(); update(); });
+onPick($('ring'), k => { const x = +k; if (mode === 'cut') { last = x; got = [...new Set([...got, ...right(x)])]; } else one = x; update(); });
+onPick($('table'), k => { block = k.split(',').map(Number); update(); });
+$('far').oninput = e => { far = +e.target.value; draw(); }; $('far').onchange = () => update();
+const ro = new ResizeObserver(() => { if (mode === 'mult' || mode === 'far') drawTable(); }); ro.observe($('table'));
+}</script></body></html>

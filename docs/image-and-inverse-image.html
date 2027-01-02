@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image and inverse image</title>
+<meta name="claude:search" content="An interactive mathematics page about a map between two finite sets. You click points on one side and see the image or the inverse image on the other side, drag the ends of the arrows to change the map, and compare what happens with intersections. Four short steps, each with a guess and things to try.">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><a href="index.html">See it move · All the Way to Ω</a>
+<h1>Image and inverse image</h1>
+<p><span>A map sends points. What does it make of a whole set of points, in one direction and in the other?</span></p>
+<div class="tabs" id="tabs" role="tablist" aria-label="Steps"></div></header>
+<main><section class="say" id="say"></section>
+<section class="more" id="more" aria-live="polite"></section>
+<section class="stage"><div class="row" id="tools"></div><svg id="pic" viewBox="0 0 440 330" role="group" aria-label="Two sets A and B with arrows from A to B"></svg>
+<div class="live" id="live" aria-live="polite"></div>
+<p class="hint">Orange is what you choose, blue is what the map makes of it. You can also drag the end of an arrow to another point of B.</p></section></main>
+<footer><p>In the book: <b>Book I, section 2</b>, Definition 2.3 and Theorem 2.6. The same picture comes back in Book VII, section 27, where it becomes “there is” and “for all”.</p>
+<p><a href="index.html">All the pages</a> · <a href="https://github.com/ifupauline/all_the_way_to_omega">The book</a></p></footer>
+<script src="assets/steps.js"></script>
+<script>{
+const A = [1, 2, 3, 4, 5], B = ['p', 'q', 'r', 's', 't', 'u'];
+const start = { 1: 'p', 2: 'p', 3: 'q', 4: 's', 5: 's' };
+let f = { ...start }, mode = 'img', side = 'A', brush = 0, drag = null, update;
+let X = [1, 3], V = ['p'], P = [[1, 3], [3, 4]], Q = [['p', 'q'], ['q', 's']];
+const seen = { empty: false, many: false, pairs: new Set() };
+const ax = i => 60 + i * 80, bx = i => 40 + i * 72, AY = 88, BY = 248;
+const img = s => B.filter(b => s.some(a => f[a] === b)), pre = t => A.filter(a => t.includes(f[a]));
+const cap = (s, t) => s.filter(x => t.includes(x)), flip = (s, x) => s.includes(x) ? s.filter(y => y !== x) : [...s, x];
+const inj = () => new Set(A.map(a => f[a])).size === A.length;
+const ord = (s, all) => all.filter(x => s.includes(x));
+
+function dot(x, y, name, o, pick) {
+  const fill = o.fill ? `var(--${o.fill})` : 'var(--card)', str = o.ring || o.fill || 'soft';
+  let g = S('circle', { class: 'f', cx: x, cy: y, r: 19, fill, stroke: `var(--${str})`, 'stroke-width': o.ring ? 4 : 2, ...(o.dash ? { 'stroke-dasharray': '5 4' } : {}) });
+  if (o.l) g += S('path', { d: `M${x} ${y - 17}a17 17 0 0 0 0 34z`, fill: 'var(--c0)' });
+  if (o.r) g += S('path', { d: `M${x} ${y - 17}a17 17 0 0 1 0 34z`, fill: 'var(--c2)' });
+  g += S('text', { x, y: y + 6, 'text-anchor': 'middle', 'font-size': 18, 'font-style': isNaN(name) ? 'italic' : 'normal', style: o.fill ? 'fill:var(--on)' : '' }, name);
+  return S('g', pick ? { role: 'button', tabindex: 0, 'data-k': pick, 'aria-label': name, 'aria-pressed': !!(o.fill || o.l || o.r) } : {}, g);
+}
+function draw(step) {
+  const two = mode === 'two', onA = two ? side === 'A' : mode !== 'pre', onB = two ? side === 'B' : mode === 'pre';
+  const fX = img(X), back = pre(fX), iV = pre(V);
+  let o = S('rect', { x: 14, y: AY - 42, width: 412, height: 84, rx: 42, fill: 'var(--paper)', stroke: 'var(--line)', 'stroke-width': 1.5 }) +
+          S('rect', { x: 6, y: BY - 42, width: 428, height: 84, rx: 42, fill: 'var(--paper)', stroke: 'var(--line)', 'stroke-width': 1.5 }) +
+          S('text', { x: 26, y: AY - 52, 'font-size': 20, 'font-style': 'italic' }, 'A') + S('text', { x: 26, y: BY + 66, 'font-size': 20, 'font-style': 'italic' }, 'B');
+  const many = {};
+  A.forEach((a, i) => {
+    const j = B.indexOf(f[a]), k = many[j] = (many[j] || 0) + 1, n = A.filter(x => f[x] === f[a]).length;
+    const ex = drag && drag.a === a ? drag.x : bx(j) + (k - (n + 1) / 2) * 11, ey = drag && drag.a === a ? drag.y : BY - 24;
+    const hot = mode === 'img' || mode === 'back' ? X.includes(a) : mode === 'pre' ? V.includes(f[a]) : false;
+    const c = hot ? 'var(--ink)' : 'var(--soft)', t = Math.atan2(ey - AY - 21, ex - ax(i)), h = s => `${ex - 11 * Math.cos(t + s)} ${ey - 11 * Math.sin(t + s)}`;
+    o += S('path', { d: `M${ax(i)} ${AY + 21}L${ex} ${ey}M${h(.42)}L${ex} ${ey}L${h(-.42)}`, fill: 'none', stroke: c, 'stroke-width': hot ? 3 : 1.6, 'stroke-linecap': 'round', opacity: hot || two ? 1 : .6 });
+    o += S('circle', { cx: ex, cy: ey - 6, r: 15, fill: 'transparent', 'data-end': a, style: 'cursor:grab;touch-action:none' });
+  });
+  A.forEach((a, i) => {
+    let s = {};
+    if (two) { const [p, q] = side === 'A' ? P : Q.map(pre); s = { l: p.includes(a), r: q.includes(a), ring: side === 'B' && pre(cap(Q[0], Q[1])).includes(a) ? 'math' : '' }; }
+    else if (mode === 'pre') s = { fill: iV.includes(a) ? 'math' : '' };
+    else s = { fill: X.includes(a) ? 'you' : '', ring: mode === 'back' && back.includes(a) ? 'math' : '', dash: mode === 'back' && back.includes(a) && !X.includes(a) };
+    o += dot(ax(i), AY, a, s, onA ? 'A' + a : '');
+  });
+  B.forEach((b, i) => {
+    let s = {};
+    if (two) { const [p, q] = side === 'B' ? Q : P.map(img), l = p.includes(b), r = q.includes(b); s = { l, r, ring: side === 'A' && img(cap(P[0], P[1])).includes(b) ? 'math' : side === 'A' && l && r ? 'you' : '', dash: side === 'A' && l && r && !img(cap(P[0], P[1])).includes(b) }; }
+    else if (mode === 'pre') s = { fill: V.includes(b) ? 'you' : '' };
+    else s = { fill: fX.includes(b) ? 'math' : '' };
+    o += dot(bx(i), BY, b, s, onB ? 'B' + b : '');
+  });
+  $('pic').innerHTML = o;
+  $('tools').innerHTML = !two ? '' : `<div class="pick">${[['A', 'Sets in A'], ['B', 'Sets in B']].map(([k, t]) => `<button data-t="s${k}" aria-pressed="${side === k}">${t}</button>`).join('')}</div>
+    <div class="pick">${[0, 1].map(k => `<button data-t="b${k}" aria-pressed="${brush === k}">${k ? 'Paint the second set (yellow half)' : 'Paint the first set (orange half)'}</button>`).join('')}</div>`;
+  const y = s => `<span class="y m">${s}</span>`, b = s => `<span class="b m">${s}</span>`, sA = s => set(ord(s, A)), sB = s => set(ord(s, B));
+  let t = '';
+  if (mode === 'img') t = `<p><i>X</i> = ${y(sA(X))}</p><p><i>f</i>(<i>X</i>) = {<i>f</i>(<i>a</i>) : <i>a</i> ∈ <i>X</i>} = ${b(sB(fX))}</p>`;
+  if (mode === 'pre') { t = `<p><i>S</i> = ${y(sB(V))}</p><p><i>f</i>⁻¹(<i>S</i>) = {<i>a</i> ∈ <i>A</i> : <i>f</i>(<i>a</i>) ∈ <i>S</i>} = ${b(sA(iV))}</p>`;
+    if (V.length === 1) { if (!iV.length) seen.empty = true; if (iV.length > 1) seen.many = true; } }
+  if (mode === 'back') { const ex = back.filter(a => !X.includes(a)); t = `<p><i>X</i> = ${y(sA(X))}, &nbsp;<i>f</i>(<i>X</i>) = ${b(sB(fX))}</p><p><i>f</i>⁻¹(<i>f</i>(<i>X</i>)) = ${b(sA(back))} ${ex.length ? `: more than <i>X</i>. New: ${sA(ex)}` : ': the same as <i>X</i>'}</p>`; }
+  if (two && side === 'A') { const l = img(cap(P[0], P[1])), r = cap(img(P[0]), img(P[1])); t = `<p><i>A</i>₁ = ${y(sA(P[0]))}, &nbsp;<i>A</i>₂ = ${y(sA(P[1]))}, &nbsp;<i>A</i>₁ ∩ <i>A</i>₂ = ${y(sA(cap(P[0], P[1])))}</p><p><i>f</i>(<i>A</i>₁ ∩ <i>A</i>₂) = ${b(sB(l))}, &nbsp;<i>f</i>(<i>A</i>₁) ∩ <i>f</i>(<i>A</i>₂) = ${b(sB(r))} &nbsp;${same(l, r) ? 'equal' : '<b>not equal</b>'}</p>`; }
+  if (two && side === 'B') { const l = pre(cap(Q[0], Q[1])), r = cap(pre(Q[0]), pre(Q[1])); t = `<p><i>S</i> = ${y(sB(Q[0]))}, &nbsp;<i>T</i> = ${y(sB(Q[1]))}, &nbsp;<i>S</i> ∩ <i>T</i> = ${y(sB(cap(Q[0], Q[1])))}</p><p><i>f</i>⁻¹(<i>S</i> ∩ <i>T</i>) = ${b(sA(l))}, &nbsp;<i>f</i>⁻¹(<i>S</i>) ∩ <i>f</i>⁻¹(<i>T</i>) = ${b(sA(r))} &nbsp;${same(l, r) ? 'equal' : '<b>not equal</b>'}</p>`; }
+  $('live').innerHTML = t;
+}
+const M = s => `<span class="m">${s}</span>`;
+const steps = [
+ { name: 'Image', title: 'From A to B: the image', enter() { mode = 'img'; X = [1, 3]; },
+   ask: 'You choose a set <i>X</i> of 4 points in <i>A</i>, and follow their arrows. How many points can the image <i>f</i>(<i>X</i>) have?',
+   options: ['Exactly 4', '4 or fewer', '4 or more'], right: 1,
+   hint: 'Click the points of <i>A</i>.',
+   tasks: [{ t: 'Find a set <i>X</i> whose image has fewer points than <i>X</i>.', ok: () => mode === 'img' && img(X).length < X.length, show() { X = [1, 2]; } }],
+   found: 'Two points of your set have the same value, so their arrows end at one point. The image counts it once. It can never have more points than <i>X</i>, because each point has only one arrow.',
+   remember: 'The image of <i>X</i> is where the arrows of <i>X</i> land.' },
+ { name: 'Inverse image', title: 'From B to A: the inverse image', enter() { mode = 'pre'; V = ['q']; },
+   ask: 'Now you choose exactly one point of <i>B</i>, and look for all the points of <i>A</i> that are sent there. How many can there be?',
+   options: ['Exactly one', 'None or one', 'None, one or several'], right: 2,
+   hint: 'Click the points of <i>B</i>. Click again to take a point away.',
+   tasks: [{ t: 'Find one point whose inverse image is empty.', ok: () => seen.empty, show() { V = ['t']; } },
+           { t: 'Find one point whose inverse image has several points.', ok: () => seen.many, show() { V = ['s']; } }],
+   found: `The sign ${M('<i>f</i>⁻¹')} does not say that you can undo <i>f</i>. It only asks each point of <i>A</i>: “is your value in <i>S</i>?”. This question always has an answer, so the inverse image always exists.`,
+   remember: 'The inverse image of <i>S</i> is the set of all points that land in <i>S</i>.' },
+ { name: 'There and back', title: 'There and back again', enter() { mode = 'back'; X = [3]; },
+   ask: `Start with a set <i>X</i> in <i>A</i>. Go to <i>B</i> with the image, then come back with the inverse image. What do you get?`,
+   options: ['<i>X</i> again, always', '<i>X</i>, perhaps with more points', '<i>X</i>, perhaps with fewer points'], right: 1,
+   hint: 'Click points of <i>A</i>. A blue ring shows what comes back.',
+   tasks: [{ t: 'Find a set <i>X</i> that comes back larger.', ok: () => mode === 'back' && pre(img(X)).length > X.length, show() { X = [1, 4]; } },
+           { t: 'Change the map (drag the ends of the arrows) so that <i>every</i> set comes back unchanged.', after: 1, ok: inj, show() { f = { 1: 'p', 2: 'r', 3: 'q', 4: 's', 5: 't' }; } }],
+   found: `A point comes back with everyone who shares its value. Nobody shares a value exactly when <i>f</i> is injective: different points, different values. So ${M('<i>X</i> ⊆ <i>f</i>⁻¹(<i>f</i>(<i>X</i>))')} is always true, and “=” for every <i>X</i> means “injective”.`,
+   remember: 'Going and coming back can only add points, never lose one.' },
+ { name: 'Two sets', title: 'Which direction respects “and”?', enter() { mode = 'two'; f = { ...start }; side = 'A'; brush = 0; },
+   ask: 'Take two sets and their common part (∩). You can take the common part first and then move it along the map, or move both sets and then take the common part. When are the two results always the same?',
+   options: ['For images only', 'For inverse images only', 'For both'], right: 1,
+   hint: 'Paint two sets. On the other side, a blue ring shows the common part that was moved.',
+   tasks: [{ t: `In <i>A</i>: find two sets where ${M('<i>f</i>(<i>A</i>₁ ∩ <i>A</i>₂)')} and ${M('<i>f</i>(<i>A</i>₁) ∩ <i>f</i>(<i>A</i>₂)')} are different.`, ok: () => mode === 'two' && side === 'A' && !same(img(cap(P[0], P[1])), cap(img(P[0]), img(P[1]))), show() { side = 'A'; P = [[1, 3], [2, 3]]; } },
+           { t: () => `In <i>B</i>: try to do the same with inverse images. Try four different pairs (${Math.min(4, seen.pairs.size)} of 4).`, ok: () => seen.pairs.size >= 4, show() { side = 'B'; seen.pairs = new Set([1, 2, 3, 4]); } }],
+   found: 'Images fail when two different points, one in each set, have the same value: the value is common, the points are not. Inverse images never fail: each point of <i>A</i> is asked about its one value, and “is it in <i>S</i> and in <i>T</i>?” is the same as “is it in <i>S</i>, and is it in <i>T</i>?”. Theorem 2.6 says this also for “or” (∪) and “not”.',
+   remember: 'Inverse images respect “and”, “or” and “not”. Images respect only “or”. This is one reason why topology, logic and toposes use inverse images so much.' }];
+update = runSteps(steps, draw);
+onPick($('pic'), k => {
+  const on = k[0], v = on === 'A' ? +k.slice(1) : k.slice(1);
+  if (mode === 'two') { if (on === 'A') P[brush] = flip(P[brush], v); else { Q[brush] = flip(Q[brush], v); seen.pairs.add(ord(Q[0], B) + '|' + ord(Q[1], B)); } }
+  else if (on === 'A') X = flip(X, v); else V = flip(V, v);
+  update();
+});
+$('tools').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; const k = b.dataset.t; if (k[0] === 's') side = k[1]; else brush = +k[1]; update(); };
+const svg = $('pic'), at = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) * 440 / r.width, (e.clientY - r.top) * 330 / r.height]; };
+svg.addEventListener('pointerdown', e => { const a = e.target.dataset && e.target.dataset.end; if (!a) return; e.preventDefault(); const [x, y] = at(e); drag = { a: +a, x, y }; svg.setPointerCapture(e.pointerId); });
+svg.addEventListener('pointermove', e => { if (!drag) return; [drag.x, drag.y] = at(e); draw(); });
+const drop = () => { if (!drag) return; const i = Math.max(0, Math.min(5, Math.round((drag.x - 40) / 72))); f[drag.a] = B[i]; drag = null; update(); };
+svg.addEventListener('pointerup', drop); svg.addEventListener('pointercancel', drop);
+}</script></body></html>
