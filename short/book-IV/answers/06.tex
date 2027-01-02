@@ -1,0 +1,34 @@
+\answerhead{sec-\bookid-6}{6}{Metric spaces}
+
+\answer{6.1}{}{Axioms 1 and 2 are clear. For the triangle inequality, if \(x = z\) the
+left side is 0. If \(x ≠ z\), then \(y\) differs from \(x\) or from
+\(z\), so the right side is at least \(1 = d(x, z)\).
+\(B(x, 1) = \{x\}\), so every one-point set is open, and hence every
+subset, a union of one-point sets, is open. ∎}
+\answer{6.4}{}{Let \(X\) be finite with a metric \(d\), and \(x ∈ X\). If
+\(X = \{x\}\), then \(\{x\} = X\) is open. Otherwise
+\(r = \operatorname{min}\{d(x, y)\;{:}\;y ≠ x\}\) is a minimum of
+finitely many positive numbers, so \(r > 0\), and \(B(x, r) = \{x\}\).
+So every one-point set is open, and \(X\) is discrete. ∎
+
+A finite metrisable space therefore has the discrete topology. The
+Sierpiński space is finite and not discrete (\(\{0\}\) is not open), so
+it is not metrisable.}
+\answer{6.9}{}{\(q(x, y) = x^{2} + y^{2}\) is continuous on \(ℝ^{2}\) by
+\xref{it-IV-6.13}{Theorem 6.13}. The set \(\{1\}\) and the interval
+\(({−}∞, 1]\) are closed in \(ℝ\), and \(({−}∞, 1)\) is open. So
+\(S^{1} = q^{-1}(\{1\})\) and the closed disc \(q^{-1}(({−}∞, 1])\) are
+closed (\xref{it-IV-5.4}{Theorem 5.4} (3)), and the open disc
+\(q^{-1}(({−}∞, 1))\) is open. ∎}
+\answer{6.14}{Continuity in each variable only tests the two axes through a point; a
+path along another direction, here the diagonal, can still approach with
+a different value.}{For \(y_{0} ≠ 0\), \(x ↦ xy_{0}/(x^{2} + y_{0}^{2})\) is a quotient of
+polynomials with non-vanishing denominator, continuous by
+\xref{it-IV-6.13}{Theorem 6.13}. For \(y_{0} = 0\), \(F(x, 0) = 0\) for
+every \(x\) (including \(x = 0\)), a constant map. The same holds with
+the roles of \(x\) and \(y\) exchanged.
+
+But \(F(1/n, 1/n) = (1/n^{2})/(2/n^{2}) = 1/2\) for every \(n\), while
+\((1/n, 1/n) → (0, 0)\) and \(F(0, 0) = 0\). By
+\xref{it-IV-6.14}{Theorem 6.14} (a) and the uniqueness of limits, \(F\)
+is not continuous at \((0, 0)\). ∎}

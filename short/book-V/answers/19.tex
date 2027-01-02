@@ -1,0 +1,48 @@
+\answerhead{sec-\bookid-19}{19}{Filtered colimits}
+
+\answer{19.2}{}{The category is non-empty; any \(i\) and \(j\) have maps to \(t\); and
+for \(u\), \(v\;{:}\;i → j\), the composites of \(u\) and \(v\) with the
+map \(j → t\) are both the unique map \(i → t\). By 19.3 (i), every
+\([i, x]\) equals \([t, D({!}_{i})(x)]\), where \({!}_{i}\;{:}\;i → t\).
+If \([t, y] = [t, y^{\prime}]\), then by 19.3 (ii) there is
+\(u\;{:}\;t → k\) with \(D(u)(y) = D(u)(y^{\prime})\); applying
+\(D({!}_{k})\) and using \({!}_{k} ∘ u = 1_{t}\) gives
+\(y = y^{\prime}\). So \(y ↦ [t, y]\) is a bijection
+\(D(t) → \operatorname{colim}D\). ∎}
+\answer{19.5}{}{The elements are classes \([n, x]\) with \([n, x] = [n + 1, 2x]\). The
+map \([n, x] ↦ x/2^{n}\) is well defined, since replacing \((n, x)\) by
+\((n + 1, 2x)\) does not change \(x/2^{n}\), and it is onto the set of
+dyadic rationals \(\{x/2^{n}\;{:}\;x ∈ ℤ, n ∈ ℕ\}\). It is one-to-one:
+if \(x/2^{n} = y/2^{m}\) with \(n ≤ m\), then \(y = 2^{m-n}x\) and
+\([n, x] = [m, 2^{m-n}x] = [m, y]\). So the colimit is the set of dyadic
+rationals.}
+\answer{19.6}{}{At 0: no, since on any interval \(({−}δ, δ)\) the functions differ at
+\({−}δ/2\). At 1: yes, since they agree on \((0, ∞)\). At \({−}1\): no,
+since their values at \({−}1\) are \({−}1\) and 1.}
+\answer{19.9}{A cocone needs a common target (condition (b)) and commuting triangles
+(condition (c)); deal with them in that order, one at a time.}{If every finite diagram has a cocone: the empty diagram gives an object,
+the diagram with objects \(i\) and \(j\) gives (b), and a cocone
+\((c_{i}, c_{j})\) on the diagram \(u\), \(v\;{:}\;i ⇉ j\) satisfies
+\(c_{j} ∘ u = c_{i} = c_{j} ∘ v\), which gives (c) with \(w = c_{j}\).
+
+Conversely, let \(I\) be filtered and \(D\;{:}\;J → I\) finite, with
+objects \(j_{1}\), \(\ldots\), \(j_{n}\). Using (b) repeatedly (or (a)
+if \(n = 0\)), choose an object \(k\) and maps
+\(a_{r}\;{:}\;D(j_{r}) → k\). For each of the finitely many maps
+\(m\;{:}\;j_{r} → j_{s}\) of \(J\), the maps \(a_{s} ∘ D(m)\) and
+\(a_{r}\) are parallel.
+
+Equalise the first such pair by \(w_{1}\;{:}\;k → k_{1}\), then the
+second pair composed with \(w_{1}\) by \(w_{2}\;{:}\;k_{1} → k_{2}\),
+and so on; earlier equations stay true after composing. With \(w\) the
+composite of all these maps, the maps \(w ∘ a_{r}\) satisfy
+\((w ∘ a_{s}) ∘ D(m) = w ∘ a_{r}\) for every \(m\): a cocone. ∎}
+\answer{19.11}{}{The induced map sends \([i, x]\) to \([i, α_{i}(x)]\); it is well
+defined by naturality, since \(α_{k}(X(u)(x)) = Y(u)(α_{i}(x))\).
+Suppose two elements have the same image. By 19.3 (iii) write them
+\([i, x]\) and \([i, x^{\prime}]\) with the same \(i\). Then
+\([i, α_{i}(x)] = [i, α_{i}(x^{\prime})]\), so by 19.3 (ii) there is
+\(u\;{:}\;i → k\) with \(Y(u)(α_{i}(x)) = Y(u)(α_{i}(x^{\prime}))\),
+that is \(α_{k}(X(u)(x)) = α_{k}(X(u)(x^{\prime}))\). Since \(α_{k}\) is
+injective, \(X(u)(x) = X(u)(x^{\prime})\), and
+\([i, x] = [i, x^{\prime}]\). ∎}

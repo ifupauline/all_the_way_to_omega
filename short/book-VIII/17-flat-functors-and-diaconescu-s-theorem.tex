@@ -1,0 +1,363 @@
+\sectionpage{17}{Flat functors and Diaconescu's theorem}{after Mac Lane and Moerdijk, §VII.6--10\par\lab{You need} \xref{sec-VIII-10}{section 10} (sheaves for a topology); \xref{sec-VIII-15}{section 15} (the tensor product \(P ⊗ A\)); \xref{sec-VIII-16}{section 16} (points and flat functors); \xref{sec-V-19}{Book V, section 19} (filtered colimits)}
+
+
+\head{The question}
+
+\xref{sec-VIII-16}{Section 16} described points by flat functors. But
+flatness asks about all finite limits of all presheaves. This section
+gives a condition that can be checked on \(𝒞\) itself, and then replaces
+\(\mathbf{Set}\) by any topos with small colimits. The result,
+\xref{it-VIII-17.7}{Theorem 17.7}, tells us what a geometric morphism
+into \(\operatorname{Sh}(𝒞, J)\) is. It is the main tool of the next two
+Parts.
+
+\head{The idea}
+
+A geometric morphism \(ℰ → \operatorname{Sh}(𝒞, J)\) looks like a large
+object: two functors between large categories.
+\xref{it-VIII-17.7}{Theorem 17.7} says that it is a small one. You only
+have to say where each object of the site goes in \(ℰ\), and to check
+two things: the assignment is filtering, and it sends covers to
+epimorphic families.
+
+What does filtering mean? For a left exact functor, an element of
+\(A(C) × A(D)\) \emph{is} an element of \(A(C × D)\). When \(𝒞\) has no
+products, we ask for the next best thing: every pair \((a, b)\) comes
+from one element \(c\) in some \(A(B)\). Not a unique \(c\), and in a
+topos only locally, but enough to make finitely many elements come from
+a common source.
+
+\figVIIIseventeenSource
+
+The covering condition is a promise. The generic object \(C\) is covered
+by \(S\); so in \(ℰ\), the object \(A(C)\) must really be covered by the
+\(A(D)\).
+
+\seeit{\seelink{points-of-a-topos}{Points of a topos}}
+
+\head{Filtering categories}
+
+\nexttarget{it-\bookid-17.1}\statement{Definition 17.1}{Filtering category}{Mac Lane and Moerdijk, §VII.6}{A small category \(I\) is \emph{filtering} if
+
+\begin{itemize}
+\tightlist
+\item
+  (i) it has at least one object;
+\item
+  (ii) for any objects \(i\), \(j\) there are an object \(k\) and arrows
+  \(k → i\) and \(k → j\);
+\item
+  (iii) for any parallel arrows \(u\), \(v\;{:}\;i ⇉ j\) there is an
+  arrow \(w\;{:}\;k → i\) with \(u ∘ w = v ∘ w\).
+\end{itemize}}
+
+\figVIIIseventeenFiltering
+
+\emph{A warning about words.} This is Mac Lane and Moerdijk's usage. It
+means that \(I^{\mathrm{op}}\) is \emph{filtered} in the sense of
+\xref{it-V-19.1}{Book V, Definition 19.1}. Most other texts call such an
+\(I\) \emph{cofiltered}.
+
+\nexttarget{it-\bookid-17.2}\statement{Lemma 17.2}{}{Mac Lane and Moerdijk, Lemma VII.6.1}{\(I\) is filtering if and only if every finite diagram in \(I\) has a
+cone. This is the dual of \xref{it-V-19.2}{Book V, Lemma 19.2}.}
+
+\head{Filtering functors into \(\mathbf{Set}\)}
+
+\nexttarget{it-\bookid-17.3}\statement{Definition 17.3}{Filtering functor}{Mac Lane and Moerdijk, Definition VII.6.2}{Let \(A\;{:}\;𝒞 → \mathbf{Set}\) be a functor, and write \(u·a\) for
+\(A(u)(a)\). Its \emph{category of elements} \(∫A\) has as objects the
+pairs \((C, a)\) with \(a ∈ A(C)\), and as arrows \((C, a) → (D, b)\)
+the arrows \(u\;{:}\;C → D\) of \(𝒞\) with \(u·a = b\). \(A\) is
+\emph{filtering} if \(∫A\) is filtering. In full:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  (i) \(A(C) ≠ ∅\) for at least one \(C\);
+\item
+  (ii) given \(a ∈ A(C)\) and \(b ∈ A(D)\), there are arrows
+  \(u\;{:}\;B → C\) and \(v\;{:}\;B → D\) and an element \(c ∈ A(B)\)
+  with \(u·c = a\) and \(v·c = b\);
+\item
+  (iii) given \(u\), \(v\;{:}\;C ⇉ D\) and \(a ∈ A(C)\) with
+  \(u·a = v·a\), there are \(w\;{:}\;B → C\) and \(c ∈ A(B)\) with
+  \(w·c = a\) and \(u ∘ w = v ∘ w\).
+\end{itemize}}
+
+\nexttarget{it-\bookid-17.4}\statement{Theorem 17.4}{}{Mac Lane and Moerdijk, Theorem VII.6.3}{Let \(𝒞\) be small. A functor \(A\;{:}\;𝒞 → \mathbf{Set}\) is flat if
+and only if it is filtering.}
+
+\head{Proof, step by step: flat equals filtering for sets (Theorem 17.4)}
+
+Let \(A\;{:}\;𝒞 → \mathbf{Set}\).
+
+\begin{steps}
+\step{The tensor product as a colimit of sets.}{An arrow \(u\;{:}\;(C, a) → (D, b)\) of \(∫A\) gives \(P(D) → P(C)\),
+\(p ↦ p·u\). The colimit is the set of pairs \((p, a)\) with
+\(p ∈ P(C)\) and \(a ∈ A(C)\), modulo \((p, u·a) ∼ (p·u, a)\). This is
+the relation that defines \(p ⊗ a\).}{\(P ⊗_{𝒞} A\) is the colimit of the sets \(P(C)\) over
+\((∫A)^{\mathrm{op}}\).}
+\step{Filtering implies flat.}{\xref{it-V-19.4}{Book V, Theorem 19.4}, and finite limits of presheaves
+are computed objectwise.}{If \(∫A\) is filtering, \((∫A)^{\mathrm{op}}\) is filtered, so this
+colimit commutes with finite limits. Hence \({−} ⊗_{𝒞} A\) preserves
+them.}
+\step{Flat implies (i).}{An element of \(1 ⊗_{𝒞} A\) has the form \(⋆ ⊗ a\) with \(a ∈ A(C)\).}{The terminal presheaf 1 has one element \(⋆\) at each \(C\). If \(A\) is
+flat, \(1 ⊗_{𝒞} A\) is a one-element set, so some \(A(C)\) is non-empty.}
+\step{Flat implies (ii).}{\(A\) is flat, \(y(C) ⊗_{𝒞} A ≅ A(C)\) by \(u ⊗ c ↦ u·c\), and an
+element of \(y(C) × y(D)\) at \(B\) is a pair \(u\;{:}\;B → C\),
+\(v\;{:}\;B → D\).}{The map \((y(C) × y(D)) ⊗_{𝒞} A → A(C) × A(D)\),
+\((u, v) ⊗ c ↦ (u·c, v·c)\), is a bijection. Being onto is condition
+(ii).}
+\step{Flat implies (iii).}{\({−} ⊗_{𝒞} A\) preserves this equaliser.}{Let \(E ⊆ y(C)\) be the equaliser of \(y(u)\) and \(y(v)\), so
+\(E(B) = \{w\;{:}\;B → C\;{:}\;u ∘ w = v ∘ w\}\). If \(A\) is flat,
+\(w ⊗ c ↦ w·c\) is a bijection from \(E ⊗_{𝒞} A\) to
+\(\{a ∈ A(C)\;{:}\;u·a = v·a\}\). Being onto is condition (iii). ∎}
+\end{steps}
+
+\head{Into a topos: elements exist only locally}
+
+From now on \(ℰ\) is a topos with all small colimits, for instance a
+Grothendieck topos. For \(A\;{:}\;𝒞 → ℰ\) and a presheaf \(P\), the
+tensor product \(P ⊗_{𝒞} A\) is the colimit of the objects \(A(C)\), one
+for each pair \((C, p)\) with \(p ∈ P(C)\)
+(\xref{sec-VIII-15}{section 15};
+\xref{it-V-22.6}{Book V, Theorem 22.6}). In \(ℰ\), ``there is an
+element'' must be read as ``an epimorphic family covers it''.
+
+\nexttarget{it-\bookid-17.5}\statement{Definition 17.5}{Flat and filtering functors into a topos}{Mac Lane and Moerdijk, Definitions VII.7.1 and VII.8.1}{A functor \(A\;{:}\;𝒞 → ℰ\) is \emph{flat} if
+\({−} ⊗_{𝒞} A\;{:}\;\operatorname{PSh}(𝒞) → ℰ\) is left exact. It is
+\emph{filtering} if the following families are epimorphic
+(\xref{it-VIII-16.8}{Definition 16.8}):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  (i) all the arrows \(A(C) → 1\);
+\item
+  (ii) for all objects \(C\) and \(D\), the arrows
+  \(⟨A(u), A(v)⟩\;{:}\;A(B) → A(C) × A(D)\), over all \(u\;{:}\;B → C\)
+  and \(v\;{:}\;B → D\);
+\item
+  (iii) for all \(u\), \(v\;{:}\;C ⇉ D\), the arrows \(A(B) → E\)
+  induced by the \(w\;{:}\;B → C\) with \(u ∘ w = v ∘ w\), where
+  \(E ↣ A(C)\) is the equaliser of \(A(u)\) and \(A(v)\).
+\end{itemize}}
+
+\figVIIIseventeenLocal
+
+\nexttarget{it-\bookid-17.6}\statement{Lemma 17.6}{Epimorphic families}{Mac Lane and Moerdijk, Lemma VII.8.2}{(a) A functor with a right adjoint sends epimorphic families to
+epimorphic families. (b) In a topos, if \(\{e_{i}\;{:}\;U_{i} → B\}\) is
+epimorphic and \(k\;{:}\;B^{\prime} → B\) is any arrow, the pullbacks of
+the \(e_{i}\) along \(k\) form an epimorphic family into \(B^{\prime}\).}
+
+\emph{Proof.} (a) Let \(L ⊣ R\), and let \(s ∘ L(e_{i}) = t ∘ L(e_{i})\)
+for all \(i\), with \(s\), \(t\;{:}\;L(B) ⇉ C\). The transposes
+\(\hat{s}\), \(\hat{t}\;{:}\;B ⇉ R(C)\) satisfy
+\(\hat{s} ∘ e_{i} = \hat{t} ∘ e_{i}\) for all \(i\). So
+\(\hat{s} = \hat{t}\) and \(s = t\).
+
+(b) The \(e_{i}\) are also an epimorphic family into the terminal object
+of \(ℰ/B\). The functor \(k^{*}\;{:}\;ℰ/B → ℰ/B^{\prime}\) has a right
+adjoint, and so has the forgetful functor \(ℰ/B^{\prime} → ℰ\), namely
+\(X ↦ B^{\prime} × X\) (\xref{sec-VIII-9}{section 9}). Apply (a) twice.
+∎
+
+\head{Diaconescu's theorem}
+
+\nexttarget{it-\bookid-17.7}\statement{Theorem 17.7}{Diaconescu's theorem}{Mac Lane and Moerdijk, Theorem VII.7.2 and Corollaries VII.7.4, VII.9.2 and VII.9.4}{Let \((𝒞, J)\) be a small site and \(ℰ\) a topos with all small
+colimits. The functor \(f ↦ f^{*} ∘ a ∘ y\) is an equivalence from
+\(\operatorname{Hom}(ℰ, \operatorname{Sh}(𝒞, J))\) to the category of
+flat functors \(𝒞 → ℰ\) that are continuous for \(J\), with natural
+transformations as arrows. A flat continuous \(A\) corresponds to the
+geometric morphism with
+
+\display{f^{*}(F) = F \otimes_{\mathcal{C}} A, \qquad f_{*}(E)(C) = \mathcal{E}(A(C), E).}
+
+Here ``flat'' may be replaced by ``filtering'', and if \(𝒞\) has finite
+limits, by ``left exact''.}
+
+\figVIIIseventeenTriangle
+
+\emph{Proof.} For the trivial topology, the proof of
+\xref{it-VIII-16.9}{Theorem 16.9} works with \(ℰ\) in place of
+\(\mathbf{Set}\), since \xref{it-V-22.6}{Book V, Theorem 22.6} holds for
+\(ℰ\).
+
+For a general \(J\), compose with
+\(i\;{:}\;\operatorname{Sh}(𝒞, J) → \operatorname{PSh}(𝒞)\). As
+\(i_{*}\) is full and faithful,
+\(\operatorname{Hom}(ℰ, \operatorname{Sh}(𝒞, J))\) is equivalent to the
+category of those \(g\;{:}\;ℰ → \operatorname{PSh}(𝒞)\) that factor
+through \(i\). By \xref{it-VIII-16.12}{Theorem 16.12} these are the
+\(g\) with \(g^{*} ∘ y\) continuous. If \(g ≅ i ∘ f\), then
+\(g^{*} ≅ f^{*} ∘ a\), so \(g^{*}(F) ≅ f^{*}(F)\) for a sheaf \(F\).
+
+``Flat'' equals ``filtering'' by \xref{it-VIII-17.10}{Theorem 17.10}
+below. Let \(𝒞\) have finite limits. If \(A\) is flat, then
+\(A ≅ ({−} ⊗_{𝒞} A) ∘ y\) is left exact, since \(y\) preserves limits.
+If \(A\) is left exact, it is filtering: \(A(1) → 1\) is an isomorphism;
+\(A(C × D) → A(C) × A(D)\) is an isomorphism; and if \(e\) is the
+equaliser of \(u\) and \(v\), then \(A(e)\) is the equaliser of \(A(u)\)
+and \(A(v)\). ∎
+
+
+\emph{Read logically}, a site is a theory, a continuous flat functor is
+a model of it, and \(\operatorname{Sh}(𝒞, J)\) is the topos in which the
+model \(a ∘ y\) lives. Every other model, in every topos \(ℰ\) with
+small colimits, is the inverse image of this one along exactly one
+geometric morphism, up to isomorphism. \xref{sec-VIII-18}{Section 18} turns this into the theory of classifying
+toposes.
+
+\head{Functors between sites}
+
+\nexttarget{it-\bookid-17.8}\statement{Definition 17.8}{Functors between sites}{Mac Lane and Moerdijk, §VII.10}{Let \((𝒞, J)\) and \((𝒟, K)\) be small sites.
+
+\begin{itemize}
+\tightlist
+\item
+  Let \(𝒞\) and \(𝒟\) have finite limits. A \emph{morphism of sites}
+  \(φ\;{:}\;(𝒞, J) → (𝒟, K)\) is a left exact functor \(φ\;{:}\;𝒞 → 𝒟\)
+  that preserves covers: if \(S ∈ J(C)\), the arrows \(φ(u)\),
+  \(u ∈ S\), generate a sieve in \(K(φ(C))\).
+\item
+  A functor \(π\;{:}\;𝒟 → 𝒞\) has the \emph{covering lifting property}
+  if for every \(D\) and every \(S ∈ J(π(D))\) there is \(R ∈ K(D)\)
+  with \(π(v) ∈ S\) for all \(v ∈ R\).
+\end{itemize}}
+
+\figVIIIseventeenSites
+
+\nexttarget{it-\bookid-17.9}\statement{Theorem 17.9}{}{Mac Lane and Moerdijk, Theorems VII.10.2 and VII.10.5}{(a) A morphism of sites \(φ\;{:}\;(𝒞, J) → (𝒟, K)\) induces a geometric
+morphism \(f\;{:}\;\operatorname{Sh}(𝒟, K) → \operatorname{Sh}(𝒞, J)\)
+with \(f_{*}(F) = F ∘ φ\). (b) A functor \(π\;{:}\;𝒟 → 𝒞\) with the
+covering lifting property induces a geometric morphism
+\(f\;{:}\;\operatorname{Sh}(𝒟, K) → \operatorname{Sh}(𝒞, J)\) with
+\(f^{*}(F) = a(F ∘ π)\).}
+
+\emph{Proof.} (a) The functor
+\(A = a ∘ y ∘ φ\;{:}\;𝒞 → \operatorname{Sh}(𝒟, K)\) is a composite of
+left exact functors. It is continuous: for \(S ∈ J(C)\), let
+\(R ∈ K(φ(C))\) be the sieve generated by the \(φ(u)\), \(u ∈ S\). The
+arrows \(y(φ(u))\) into \(R\) are jointly epimorphic, $a$ preserves
+this, and \(a(R) → a(y(φ(C)))\) is an isomorphism. By
+\xref{it-VIII-17.7}{Theorem 17.7}, \(A\) gives a geometric morphism
+\(f\), with
+\(f_{*}(F)(C) = \operatorname{Hom}(a(y(φ(C))), F) ≅ F(φ(C))\). Part (b)
+is \full{exercise 17.15}. ∎
+
+\head{Flat equals filtering in a topos}
+
+\nexttarget{it-\bookid-17.10}\statement{Theorem 17.10}{Flat equals filtering in a topos}{Mac Lane and Moerdijk, Theorem VII.9.1}{Let \(𝒞\) be a small category and \(ℰ\) a topos with all small colimits.
+A functor \(A\;{:}\;𝒞 → ℰ\) is flat if and only if it is filtering.}
+
+The proof copies the one for sets, with generalised elements in place of
+elements. It is long, but it uses one idea: finitely many elements of
+the \(A(C)\) have, locally, a common source.
+
+\head{Points of the sheaves on a frame}
+
+\nexttarget{it-\bookid-17.11}\statement{Theorem 17.11}{Points of the sheaves on a frame}{cf. Mac Lane and Moerdijk, ch. VII, ex. 9, and ch. VIII, ex. 10}{Let \(L\) be a frame, with the topology in which a sieve \(S\) on \(U\)
+covers if \(⋁S = U\). The category of points of \(\operatorname{Sh}(L)\)
+is equivalent to the set of frame maps \(h\;{:}\;L → \{0, 1\}\), ordered
+by \(h ≤ h^{\prime}\) if \(h(U) ≤ h^{\prime}(U)\) for all \(U\).}
+
+\emph{Proof.} The ordered set \(L\) has finite limits, the finite meets.
+By \xref{it-VIII-17.7}{Theorem 17.7} the points are the left exact
+continuous functors \(A\;{:}\;L → \mathbf{Set}\).
+
+\emph{From \(A\) to \(h\).} Let \(A\) be left exact, and let \(⊤\) be
+the top element. \(A(⊤)\) has one element. Every arrow \(U → ⊤\) of
+\(L\) is monic, so \(A(U) → A(⊤)\) is injective: \(A(U)\) has at most
+one element. Put \(h(U) = 1\) if \(A(U) ≠ ∅\) and \(h(U) = 0\)
+otherwise. Up to isomorphism, \(A\) is determined by \(h\).
+
+\emph{\(h\) is a frame map.} For functors of this kind, being left exact
+means \(h(⊤) = 1\) and \(h(U ∧ V) = h(U) ∧ h(V)\), since \(U ∧ V\) is
+the pullback of \(U\) and \(V\) over \(⊤\). Continuity says: if
+\(⋁S = U\) and \(h(U) = 1\), then \(h(V) = 1\) for some \(V ∈ S\). So
+\(A\) is continuous if and only if \(h\) preserves joins. Together:
+\(h\) is a frame map. A natural transformation \(A ⇒ A^{\prime}\)
+exists, and is then unique, if and only if \(h ≤ h^{\prime}\). ∎
+
+
+\head{Example: points of sets through time}
+
+Let \(\mathbf{Set}^{ℕ}\) be the topos of sequences
+\(P(0) → P(1) → P(2) → \cdots\) of sets
+(\xref{sec-VII-14}{Book VII, section 14}). It
+is \(\operatorname{PSh}(𝒞)\) for \(𝒞 = ℕ^{\mathrm{op}}\), which has one
+arrow \(m → n\) when \(m ≥ n\). What are its points?
+
+\emph{Filtering functors.} A functor \(A\;{:}\;𝒞 → \mathbf{Set}\) is a
+sequence \(\cdots → A(2) → A(1) → A(0)\). Suppose it is filtering, and
+\(a\), \(b ∈ A(n)\). By condition (ii), $a$ and \(b\) are images of one
+\(c ∈ A(m)\) under two arrows \(m → n\). But there is only one such
+arrow, so \(a = b\). So each \(A(n)\) has at most one element.
+
+The set \(\{n\;{:}\;A(n) ≠ ∅\}\) is not empty, by (i), and it is closed
+downwards, since \(A(m)\) maps to \(A(n)\) for \(m ≥ n\). So it is
+\(\{0, 1, \ldots, n\}\) for some \(n\), or all of \(ℕ\). Conversely,
+these sets do give filtering functors \(A_{n}\) and \(A_{∞}\): in (ii),
+take \(B = \operatorname{max}(m, n)\).
+
+\figVIIIseventeenTime
+
+\emph{The points.} By step 1 of the walkthrough, \(P ⊗_{𝒞} A_{n}\) is
+the colimit of \(P(0) → \cdots → P(n)\), which is \(P(n)\). And
+\(P ⊗_{𝒞} A_{∞}\) is the colimit of the whole sequence. So
+\(\mathbf{Set}^{ℕ}\) has the points ``evaluate at time \(n\)'' and one
+more, the \emph{point at infinity}, \(P ↦ \operatorname{colim}P\).
+
+\emph{The arrows between them.} There is a natural transformation
+\(A_{n} ⇒ A_{m}\) if and only if \(n ≤ m\). So the category of points is
+the ordered set \(ℕ ∪ \{∞\}\) (cf. Mac Lane and Moerdijk, ch. VII, ex.
+10). The point at infinity does not come from an object of \(𝒞\), that
+is, \(A_{∞}\) is flat and not representable.
+
+\begin{mistakes}
+\mistake{Mixing the conventions.}{Mac Lane and Moerdijk's ``filtering'' asks for cones (maps \emph{into}
+the given objects) and is ``cofiltered'' elsewhere; filtered colimits
+need the opposite condition.}
+\mistake{Thinking that a continuous functor sends covering sieves to covering
+sieves.}{It sends them to \emph{epimorphic families} in \(ℰ\); preservation of
+covering sieves is part of the definition of a morphism of sites.}
+\mistake{Reading condition (ii) in \(ℰ\) as ``every pair of global elements comes
+from one element''.}{The family is epimorphic, so a common source exists only \emph{locally}.}
+\mistake{Checking that \({−} ⊗_{𝒞} A\) preserves pullbacks only for pullbacks of
+representable presheaves over a representable one.}{This is not enough; for a non-trivial group, the orbit functor passes
+this test and is not left exact (\xref{ex-VIII-17.13}{exercise 17.13}).}
+\end{mistakes}
+
+\takeaway{Let \(ℰ\) be a topos with small colimits. A functor \(A\;{:}\;𝒞 → ℰ\) is
+flat if and only if it is filtering, and, when \(𝒞\) has finite limits,
+if and only if it is left exact. Geometric morphisms
+\(ℰ → \operatorname{Sh}(𝒞, J)\) are the same as flat functors \(𝒞 → ℰ\)
+that send covers to epimorphic families.}
+
+\exercisehead{Exercises}
+
+\exercise{17.1}{}{}{Show that a category with an initial object is filtering.}
+\exercise{17.2}{}{}{Regard an ordered set as a category, with an arrow \(p → q\) when
+\(p ≤ q\). When is it filtering? Decide this for \((ℤ, ≤ )\), for the
+open neighbourhoods of a point \(x\) of a space, and for the non-empty
+open subsets of \(ℝ\), both ordered by \(⊆\).}
+\exercise{17.7}{}{}{Let \(f\;{:}\;X → Y\) be continuous. Show that
+\(f^{-1}\;{:}\;𝒪(Y) → 𝒪(X)\) is a morphism of sites, and describe the
+direct image of the geometric morphism that it induces.}
+\exercise{17.11}{◆}{}{Let \(P\) be an ordered set. Show that the points of
+\(\operatorname{PSh}(P)\) correspond to the \emph{filters} of \(P\): the
+non-empty subsets \(F ⊆ P\) that are closed upwards and in which any two
+elements have a common lower bound in \(F\).}
+\exercise{17.13}{◆}{}{Let \(G\) be a non-trivial group and \(ξ\) : \(BG\) \(→ \mathbf{Set}\)
+the functor \(P ↦ P/G\), the set of orbits. Show that \(ξ\) preserves
+all colimits, the terminal object, and all pullbacks of representable
+presheaves over a representable one, but not all pullbacks.}
+
+\hinthead
+
+\hint{17.11}{Show first that each \(A(p)\) has at most one element.}
+\hint{17.13}{What are the arrows between representables in \(BG\)? For the last part,
+look at \(G × G\).}

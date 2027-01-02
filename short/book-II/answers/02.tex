@@ -1,0 +1,39 @@
+\answerhead{sec-\bookid-2}{2}{The definition of groups}
+
+\answer{2.3}{}{Rows for 0, 1, 2, 3: (0 1 2 3), (1 2 3 0), (2 3 0 1), (3 0 1 2). The
+elements equal to their own inverses are 0 and 2.}
+\answer{2.4}{}{Identity \(∅\), since \(A\,Δ\,∅ = A\). Each set is its own inverse:
+\(A\,Δ\,A = ∅\). \(Δ\) is commutative by its symmetric definition, so
+the group is abelian.}
+\answer{2.6}{}{\(ab = a\) would give \(b = e\) (multiply on the left by \(a^{-1}\)),
+and \(ab = b\) would give \(a = e\). So \(ab = e\), and likewise
+\(ba = e\). Next, \(a^{2} = a\) would give \(a = e\), and
+\(a^{2} = e = ab\) would give \(a = b\). So \(a^{2} = b\), and similarly
+\(b^{2} = a\).
+
+The table: \(e·x = x·e = x\); \(aa = b\), \(ab = e\); \(ba = e\),
+\(bb = a\). It is the table of \(ℤ_{3}\), with \(e\), \(a\), \(b\)
+written as 0, 1, 2.}
+\answer{2.7}{}{Closure: \(ac ≠ 0\) when \(a\), \(c ≠ 0\). The pair
+\((a, b) \ast (c, d) = (ac, bc + d)\) encodes the map
+\(x ↦ c(ax + b) + d\), the composite of \(x ↦ ax + b\) followed by
+\(x ↦ cx + d\). Composition is associative, so \(∗\) is.
+
+Identity \((1, 0)\):
+\((a, b) \ast (1, 0) = (a, b) = (1, 0) \ast (a, b)\). The inverse of
+\((a, b)\) is \((1/a, {−}b/a)\): both products equal \((1, 0)\). Not
+abelian: \((2, 0) \ast (1, 1) = (2, 1)\) but
+\((1, 1) \ast (2, 0) = (2, 2)\).}
+\answer{2.8}{}{\(sr = r^{3}s\) gives
+\(sr^{2} = (sr)r = r^{3}(sr) = r^{3}r^{3}s = r^{6}s = r^{2}s\). So
+\(sr^{2} = r^{2}s\). Then \(r^{2}\) commutes with \(s\) and with every
+rotation, hence with every product \(r^{k}s\):
+\(r^{2}(r^{k}s) = r^{k}(r^{2}s) = r^{k}(sr^{2}) = (r^{k}s)r^{2}\). So
+yes.}
+\answer{2.9}{}{\(2^{3} = 8\) elements. The identity is 000, and \(101 + 101 = 000\), so
+101 is its own inverse (as is every word).}
+\answer{2.12}{}{Closure fails: \(2 · 3 = 6 ≡ 0\), which is not in the set. So
+multiplication modulo 6 is not even an operation on this set.}
+\answer{2.14}{}{Union is an operation, it is associative, and \(∅\) is the identity. But
+no non-empty set has an inverse: \(A ∪ B = ∅\) forces \(A = ∅\). So (G1)
+and (G2) hold, (G3) fails, and this is not a group.}

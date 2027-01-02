@@ -1,0 +1,50 @@
+\answerhead{sec-\bookid-17}{17}{Flat functors and Diaconescu's theorem}
+
+\answer{17.1}{}{Let 0 be initial.
+
+(i) The category has the object 0.
+
+(ii) For \(i\), \(j\) there are the arrows \(0 → i\) and \(0 → j\).
+
+(iii) For \(u\), \(v\;{:}\;i ⇉ j\) let \(w\;{:}\;0 → i\); then
+\(u ∘ w = v ∘ w\), since there is only one arrow \(0 → j\). ∎}
+\answer{17.2}{}{Condition (iii) is automatic, since parallel arrows are equal. So an
+ordered set is filtering iff it is non-empty and any two elements have a
+lower bound. \((ℤ, ≤ )\) is filtering: take the minimum. The open
+neighbourhoods of \(x\) are filtering: take \(U ∩ V\). The non-empty
+open subsets of \(ℝ\) are not: \((0, 1)\) and \((2, 3)\) have no
+non-empty open subset in common.}
+\answer{17.7}{}{Finite limits in \(𝒪(Y)\) are the top element \(Y\) and binary
+intersections, and \(f^{-1}\) preserves them. If \(⋃V_{i} = V\), then
+\(⋃f^{-1}(V_{i}) = f^{-1}(V)\), so covers are preserved. The induced
+geometric morphism \(\operatorname{Sh}(X) → \operatorname{Sh}(Y)\) has
+the direct image \(F ↦ F ∘ f^{-1}\), that is, \(V ↦ F(f^{-1}(V))\). It
+is the geometric morphism of \xref{sec-VIII-4}{section 4}. ∎}
+\answer{17.11}{In an ordered set there is at most one arrow between two objects, so
+``come from a common element'' leaves no freedom.}{Let \(A\;{:}\;P → \mathbf{Set}\) be filtering. If \(a\), \(b ∈ A(p)\),
+then by (ii) they are images of one \(c ∈ A(q)\) under arrows \(q → p\).
+There is only one such arrow, so \(a = b\). So \(A\) is determined, up
+to isomorphism, by \(F = \{p\;{:}\;A(p) ≠ ∅\}\). \(F\) is non-empty by
+(i) and closed upwards since \(A\) is a functor. Condition (ii) says
+that \(p\), \(q ∈ F\) have a lower bound in \(F\), and (iii) is
+automatic. Conversely a filter \(F\) gives a filtering functor.
+
+By \xref{it-VIII-16.9}{Theorems 16.9} and \xref{it-VIII-17.4}{17.4} the
+points correspond to filters, with \(P ⊗ A\) the filtered colimit of the
+\(P(p)\), \(p ∈ F\). ∎}
+\answer{17.13}{Flatness fails for the non-free left \(G\)-set 1 (Example of
+\xref{sec-VIII-16}{section 16}), and \(G × G\) is where freeness was
+used.}{\(ξ\) is \({−} ⊗_{G} 1\), where 1 is the one-element left \(G\)-set, so
+it has a right adjoint and preserves colimits. And \(1/G\) has one
+element. The only representable is \(G = y(∗)\), and arrows \(G → G\)
+are left multiplications, hence isomorphisms. The pullback of two
+isomorphisms is preserved by every functor.
+
+But \(G × G\) is the pullback of \(G → 1 ← G\), and \(ξ(G × G)\) has as
+many elements as \(G\), by the orbit invariant \((g, h) ↦ gh^{-1}\),
+while \(ξ(G) × ξ(G)\) has one element. As \(G\) is not trivial, this
+pullback is not preserved. ∎
+
+(So Lemma \(\mathrm{C}\) in Mac Lane and Moerdijk's proof of their
+Theorem VII.9.1 is not true as stated. The proof of
+\xref{it-VIII-17.10}{Theorem 17.10} does not use it.)}

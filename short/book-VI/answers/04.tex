@@ -1,0 +1,42 @@
+\answerhead{sec-\bookid-4}{4}{Soundness and completeness}
+
+\answer{4.1}{}{(a) Consistent: the valuation that is 0 everywhere makes every
+implication true (\xref{it-VI-4.4}{Corollary 4.4}).
+
+(b) Inconsistent: each of the four rows of \((v(p_{0}), v(p_{1}))\)
+falsifies one clause, namely \((0, 0)\) the first, \((1, 0)\) the
+second, \((0, 1)\) the third and \((1, 1)\) the fourth. So the set is
+not satisfiable, hence \(Γ ⊨ ⊥\) and, by \xref{it-VI-4.9}{Theorem 4.9},
+\(Γ ⊢ ⊥\).
+
+(c) Consistent: the valuation that is 1 on every proposition symbol
+makes it true.
+
+(d) Inconsistent: \({→}\mathrm{E}\) on \(p_{0}\) and \(p_{0} → p_{1}\)
+gives \(p_{1}\), and \({→}\mathrm{E}\) on \(p_{1}\) and \(¬p_{1}\) gives
+\(⊥\).}
+\answer{4.5}{}{\(v\) makes \(Γ(v)\) true, so \(Γ(v)\) is consistent by
+\xref{it-VI-4.4}{Corollary 4.4}. Let \(Γ(v) ⊆ Δ\) with \(Δ\) consistent,
+and let \(ψ ∈ Δ\). If \(v(ψ) = 0\), then \(v(¬ψ) = 1\), so
+\(¬ψ ∈ Γ(v) ⊆ Δ\), and \(Δ\) contains \(ψ\) and \(¬ψ\), so it is
+inconsistent. Hence \(v(ψ) = 1\), \(ψ ∈ Γ(v)\), and \(Δ = Γ(v)\). ∎}
+\answer{4.7}{}{The instance \(p_{0} → p_{1}\), \(¬p_{0} ⊢ ¬p_{1}\) is not a semantic
+consequence: \(v(p_{0}) = 0\), \(v(p_{1}) = 1\) makes the premises true
+and \(¬p_{1}\) false. So soundness fails. The set \(\{¬p_{0}, p_{1}\}\)
+is satisfiable by the same valuation, but in the new system it derives
+\(⊥\): from \(p_{1}\), \({→}\mathrm{I}\) gives \(p_{0} → p_{1}\); the
+new rule with \(¬p_{0}\) gives \(¬p_{1}\); and \({→}\mathrm{E}\) with
+\(p_{1}\) gives \(⊥\).}
+\answer{4.12}{Complete means ``decides every formula''; semantically, the models of
+\(Γ\) cannot disagree on any formula, and valuations are fixed by their
+values on atoms.}{Suppose \(Γ\) is consistent and complete. By \xref{it-VI-4.8}{Lemma 4.8}
+some valuation makes \(Γ\) true. If \(v\) and \(w\) both do, then for
+each proposition symbol \(p\), \(Γ ⊢ p\) or \(Γ ⊢ ¬p\); by soundness
+\(v\) and \(w\) both give \(p\) the value 1 in the first case and 0 in
+the second. So \(v = w\) by \xref{it-VI-2.2}{Theorem 2.2}.
+
+Conversely, suppose exactly one valuation \(v\) makes \(Γ\) true. Then
+\(Γ\) is satisfiable, hence consistent. For any \(φ\), if \(v(φ) = 1\),
+then every valuation making \(Γ\) true makes \(φ\) true, so \(Γ ⊨ φ\)
+and \(Γ ⊢ φ\) by completeness; if \(v(φ) = 0\), then likewise
+\(Γ ⊢ ¬φ\). ∎}

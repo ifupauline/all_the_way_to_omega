@@ -1,0 +1,37 @@
+\answerhead{sec-\bookid-3}{3}{Natural deduction}
+
+\answer{3.8}{}{Let \(α\) be the hypothesis \((φ → ψ) ∧ (φ → ¬ψ)\), numbered 2. From
+\([α]^{2}\), \({∧}\mathrm{E}\) gives \(φ → ψ\) and \(φ → ¬ψ\). With
+\([φ]^{1}\), \({→}\mathrm{E}\) gives \(ψ\) and \(¬ψ\), and
+\({→}\mathrm{E}\) again gives \(⊥\). \({→}\mathrm{I}_{1}\) gives \(¬φ\)
+and \({→}\mathrm{I}_{2}\) gives \(α → ¬φ\).}
+\answer{3.9}{}{Apply \({∨}\mathrm{E}\) to \(φ ∨ ψ\). In the first case, from
+\([φ]^{1}\) and \(¬φ\), \({→}\mathrm{E}\) gives \(⊥\) and the rule \(⊥\)
+gives \(ψ\). In the second case, \([ψ]^{2}\) is already \(ψ\).
+\({∨}\mathrm{E}\) cancels 1 and 2 and gives \(ψ\), with \(φ ∨ ψ\) and
+\(¬φ\) open.}
+\answer{3.11}{The goal \(¬φ\) means ``assume \(φ\), reach \(⊥\)'', and to use \(¬¬¬φ\)
+we need \(¬¬φ\), which follows from \(φ\).}{Hypotheses: \([¬¬¬φ]^{3}\), \([φ]^{2}\). From \([φ]^{2}\) and
+\([¬φ]^{1}\), \({→}\mathrm{E}\) gives \(⊥\) and \({→}\mathrm{I}_{1}\)
+gives \(¬¬φ\). With \([¬¬¬φ]^{3}\), \({→}\mathrm{E}\) gives \(⊥\).
+\({→}\mathrm{I}_{2}\) gives \(¬φ\), and \({→}\mathrm{I}_{3}\) gives
+\(¬¬¬φ → ¬φ\). No RAA is used. Together with
+\xref{it-VI-3.5}{Theorem 3.5} (e) for \(¬φ\), this shows \(¬¬¬φ\) and
+\(¬φ\) are interderivable even without RAA.}
+\answer{3.12}{To use \((φ → ψ) → φ\) we need \(φ → ψ\), and to get it from nothing we
+need a reason to dismiss \(φ\); assuming \(¬φ\) provides one, so RAA on
+\(¬φ\) is the natural frame.}{Hypotheses: \([(φ → ψ) → φ]^{3}\) and \([¬φ]^{2}\). From \([φ]^{1}\) and
+\([¬φ]^{2}\), \({→}\mathrm{E}\) gives \(⊥\), the rule \(⊥\) gives \(ψ\),
+and \({→}\mathrm{I}_{1}\) gives \(φ → ψ\). With hypothesis 3,
+\({→}\mathrm{E}\) gives \(φ\), and with \([¬φ]^{2}\), \({→}\mathrm{E}\)
+gives \(⊥\). \(\mathrm{RAA}_{2}\) gives \(φ\), and \({→}\mathrm{I}_{3}\)
+gives Peirce's law.}
+\answer{3.13}{A disjunction with no way to choose a side calls for RAA; once
+\(¬(¬φ ∨ ¬ψ)\) is assumed, each of \(¬φ\) and \(¬ψ\) leads to \(⊥\),
+which by RAA gives \(φ\) and \(ψ\).}{Hypotheses: \([¬(φ ∧ ψ)]^{4}\) and \([¬(¬φ ∨ ¬ψ)]^{3}\). From
+\([¬φ]^{1}\), \({∨}\mathrm{I}\) gives \(¬φ ∨ ¬ψ\), and \({→}\mathrm{E}\)
+with \([¬(¬φ ∨ ¬ψ)]^{3}\) gives \(⊥\); \(\mathrm{RAA}_{1}\) gives \(φ\).
+In the same way, from \([¬ψ]^{2}\), \(\mathrm{RAA}_{2}\) gives \(ψ\).
+\({∧}\mathrm{I}\) gives \(φ ∧ ψ\), and \({→}\mathrm{E}\) with
+\([¬(φ ∧ ψ)]^{4}\) gives \(⊥\). \(\mathrm{RAA}_{3}\) gives \(¬φ ∨ ¬ψ\),
+and \({→}\mathrm{I}_{4}\) gives the theorem.}

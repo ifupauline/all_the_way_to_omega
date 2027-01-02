@@ -1,0 +1,68 @@
+\answerhead{sec-\bookid-5}{5}{Structures and first-order languages}
+
+\answer{5.3}{}{(a) \(\operatorname{FV}(∀x(x = y)) = \{y\}\) and
+\(\operatorname{FV}(∃y(y = x)) = \{x\}\), so
+\({\operatorname{FV}} = \{x, y\}\); not a sentence.
+
+(b) \({\operatorname{FV}} = ∅\); a sentence.
+
+(c) \({\operatorname{FV}} = \{x\}\), from the second conjunct; not a
+sentence.
+
+(d) The inner \(∃x\) binds the \(x\) of \(Q\), and \(∀x\) binds the
+\(x\) of \(P\); \({\operatorname{FV}} = \{y\}\); not a sentence.}
+\answer{5.4}{}{(a) Free, since \(w ∉ \operatorname{FV}(x + y)\):
+\(∀w((x + y) + w = 0)\).
+
+(b) Not free: \(z\) occurs free inside \(∀w\), and
+\(w ∈ \operatorname{FV}(x + w)\).
+
+(c) Free, because \(x ∉ \operatorname{FV}(∀x(x = y))\); the formula is
+unchanged.
+
+(d) Free, since \(x\) does not occur in \(0 + y\): \(∃x((0 + y) = x)\).
+
+(e) Not free: \(y\) occurs free inside \(∃x\) in the second conjunct,
+and \(x\) would be captured; the naive result \(x = 0 ∧ ∃x(x < x)\) says
+something else.}
+\answer{5.10}{The only thing the identity language can say is whether elements are
+equal, so count by naming elements and saying which are distinct.}{\(λ_{3} \mathrel{:=} ∃x∃y∃z(¬(x = y) ∧ ¬(x = z) ∧ ¬(y = z))\).
+\(μ_{2} \mathrel{:=} ∀x∀y∀z(x = y ∨ x = z ∨ y = z)\). Exactly 2:
+\(λ_{2} ∧ μ_{2}\) with \(λ_{2} \mathrel{:=} ∃x∃y\,¬(x = y)\).
+
+In general \(λ_{n} \mathrel{:=} ∃y_{1}\ldots∃y_{n}\) (the conjunction of
+\(¬(y_{i} = y_{j})\) for all \(i < j\)), and
+\(μ_{n} \mathrel{:=} ∀y_{0}\ldots∀y_{n}\) (the disjunction of
+\(y_{i} = y_{j}\) for all \(i < j ≤ n\)); for \(n = 1\) put
+\(λ_{1} \mathrel{:=} ∃y_{1}(y_{1} = y_{1})\). \(μ_{n}\) says that among
+any \(n + 1\) elements two coincide, which by the pigeonhole principle
+means at most \(n\) elements.}
+\answer{5.12}{The trouble can only come from \(t\) containing \(y\) (or \(s\)
+containing \(x\)), so closedness is the natural hypothesis.}{Terms, by induction on \(u\). For \(u = x\):
+\((x[t/x])[s/y] = t[s/y] = t\), since \(t\) is closed, and
+\((x[s/y])[t/x] = x[t/x] = t\), since \(x ≠ y\). The case \(u = y\) is
+symmetric. Other variables and constants are unchanged by both. For
+\(f(u_{1}, \ldots, u_{k})\), apply the induction hypothesis to each
+\(u_{i}\).
+
+Formulas, by induction on \(φ\): atoms by the term case; connectives
+part by part. For \(∀z\,ψ\): if \(z = x\), then
+\((∀x\,ψ)[t/x] = ∀x\,ψ\), and both sides equal \(∀x(ψ[s/y])\); if
+\(z = y\), symmetrically both sides equal \(∀y(ψ[t/x])\); otherwise both
+sides are \(∀z\) of the two sides for \(ψ\), which agree by the
+induction hypothesis. \(∃\) is the same. Since \(s\) and \(t\) are
+closed, all substitutions are free for. ∎
+
+Counterexample with \(t\) not closed: take \(u = x\) and \(t = y\). Then
+\((x[y/x])[s/y] = y[s/y] = s\), but \((x[s/y])[y/x] = x[y/x] = y\).}
+\answer{5.14}{Before every substitution, compare the bound variables of the formula
+with the variables you put in.}{\(D(x, y) \mathrel{:=} ∃z(x · z = y)\). Substituting \(z\) for \(x\) and
+\(x\) for \(y\) naively gives \(∃z(z · z = x)\), ``\(x\) is a square'':
+the new \(z\) is captured by \(∃z\). Rename first: \(D(x, y)\) is
+equivalent to \(∃w(x · w = y)\), and then
+\(D(z, x) \mathrel{:=} ∃w(z · w = x)\).
+
+Primes:
+\(P(x) \mathrel{:=} ¬(x = S(0)) ∧ ∀y(D(y, x) → y = S(0) ∨ y = x)\),
+where \(D(y, x) = ∃z(y · z = x)\) causes no clash. The number 0 is
+excluded automatically, since every number divides 0.}

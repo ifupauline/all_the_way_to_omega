@@ -1,0 +1,48 @@
+\answerhead{sec-\bookid-2}{2}{Semantics: valuations, tautologies, consequence}
+
+\answer{2.2}{}{(a) Yes: if \(v(p_{0} → p_{2}) = 0\), then \(v(p_{0}) = 1\),
+\(v(p_{2}) = 0\), and \(v(p_{1})\) is 0 (else \(p_{1} → p_{2}\) fails)
+and 1 (else \(p_{0} → p_{1}\) fails).
+
+(b) Yes: \(v(p_{0}) = 0\) and \(v(p_{0} ∨ p_{1}) = 1\) force
+\(v(p_{1}) = 1\).
+
+(c) No: \(v(p_{0}) = 0\), \(v(p_{1}) = 1\).
+
+(d) No: the same valuation makes both hypotheses true and \(¬p_{1}\)
+false.}
+\answer{2.3}{}{If \(v\) makes \(Δ\) true, it makes \(Γ ⊆ Δ\) true, so \(v(φ) = 1\). If
+\(v\) makes \(Γ ∪ Δ\) true, then \(v(φ) = 1\) because \(Γ ⊨ φ\); so
+\(v\) makes \(Δ ∪ \{φ\}\) true, and \(v(ψ) = 1\). ∎}
+\answer{2.4}{}{Check the four rows of the table. For example, \(1 − x + xy\) is 0 only
+for \(x = 1\), \(y = 0\); \(x + y − xy\) is 0 only for \(x = y = 0\);
+$xy$ is 1 only for \(x = y = 1\).}
+\answer{2.5}{}{\(φ → (ψ → σ) ≈ ¬φ ∨ (¬ψ ∨ σ) ≈ (¬φ ∨ ¬ψ) ∨ σ ≈ (¬ψ ∨ ¬φ) ∨ σ ≈ ¬ψ ∨ (¬φ ∨ σ) ≈ ψ → (φ → σ)\),
+using \(φ → ψ ≈ ¬φ ∨ ψ\), associativity and commutativity, each inside a
+larger formula by \xref{it-VI-2.7}{Theorem 2.7} (b).
+
+Next,
+\((φ → ψ) ∧ (φ → σ) ≈ (¬φ ∨ ψ) ∧ (¬φ ∨ σ) ≈ ¬φ ∨ (ψ ∧ σ) ≈ φ → (ψ ∧ σ)\),
+by the second distributive law.}
+\answer{2.15}{A symbol that \(ψ\) does not mention can be ``forgotten'' from \(φ\) by
+taking the disjunction over its two possible values; this is the
+strongest formula without \(p\) that \(φ\) implies.}{Induction on the number \(k\) of proposition symbols of \(φ\) that do
+not occur in \(ψ\). If \(k = 0\), take \(θ = φ\). If \(k > 0\), choose
+such a symbol \(p\) and put \(φ^{\prime} = φ[⊤/p] ∨ φ[⊥/p]\). Then
+\(⊨ φ → φ^{\prime}\), because by \full{exercise 2.14} \(φ\)
+is equivalent to \((p ∧ φ[⊤/p]) ∨ (¬p ∧ φ[⊥/p])\), and each disjunct
+implies \(φ^{\prime}\).
+
+Also \(⊨ φ^{\prime} → ψ\): let \(v(φ^{\prime}) = 1\), say
+\(v(φ[⊤/p]) = 1\). For the valuation \(w\) that equals \(v\) except
+\(w(p) = 1\), \xref{it-VI-2.6}{Lemma 2.6} gives \(w(φ) = 1\), so
+\(w(ψ) = 1\), and \(v(ψ) = w(ψ)\) by \xref{it-VI-2.3}{Lemma 2.3},
+because \(p\) does not occur in \(ψ\). The case \(v(φ[⊥/p]) = 1\) is the
+same with \(w(p) = 0\).
+
+The symbols of \(φ^{\prime}\) are those of \(φ\) other than \(p\), so
+\(φ^{\prime}\) has \(k − 1\) symbols not in \(ψ\). By the induction
+hypothesis there is \(θ\), with symbols occurring in \(φ^{\prime}\)
+(hence in \(φ\)) and in \(ψ\), such that \(⊨ φ^{\prime} → θ\) and
+\(⊨ θ → ψ\). Then \(⊨ φ → θ\) by \xref{ex-VI-2.3}{exercise 2.3} and
+\xref{it-VI-2.5}{Proposition 2.5} (a). ∎}

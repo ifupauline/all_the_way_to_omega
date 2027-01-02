@@ -1,0 +1,244 @@
+\sectionpage{3}{Powers and roots}{\lab{You need} \xref{sec-0-1}{section 1} (fractions, signs); \xref{sec-0-2}{section 2} (the three identities)}
+
+
+\head{The question}
+
+What do \(a^{0}\), \(a^{-n}\) and \(\sqrt{a}\) mean, and which rules do
+they obey?
+
+\head{The idea}
+
+A power counts equal factors: \(2^{3} = 2 · 2 · 2\). Going down from
+\(2^{3} = 8\) to \(2^{2} = 4\) to \(2^{1} = 2\), each step divides by 2.
+Continuing gives \(2^{0} = 1\), \(2^{-1} = 1/2\), \(2^{-2} = 1/4\).
+
+\figOthreeLadder
+
+A square root goes back from a square to its side: it answers the
+question ``how long is the side, if I know the area?''
+
+\figOthreeRoot
+
+\head{Integer powers}
+
+\statement{Definition}{Integer powers}{}{
+
+For a real number \(a\) and an integer \(n ≥ 1\),
+\(a^{n} = a · a\cdots a\), with \(n\) factors; \(a\) is the \emph{base}
+and \(n\) the \emph{exponent}. For \(a ≠ 0\) we also define
+
+\display{a^0 = 1 \qquad a^{-n} = \frac{1}{a^n}}
+
+}
+
+\statement{Rules}{Laws of exponents}{}{
+
+For real \(a ≠ 0\), \(b ≠ 0\) and all integers \(m\) and \(n\):
+
+\nopagebreak
+
+\display{\begin{gathered} a^m a^n = a^{m+n} \qquad \frac{a^m}{a^n} = a^{m-n} \qquad (a^m)^n = a^{mn} \\[4pt] (ab)^n = a^n b^n \qquad \left(\frac{a}{b}\right)^n = \frac{a^n}{b^n} \end{gathered}}
+
+}
+
+When all the exponents are at least 1, the laws hold for \(a = 0\) or
+\(b = 0\) too, as long as nothing is divided by 0.
+
+\subhead{Why the laws hold}
+
+The laws are counting.
+
+\begin{itemize}
+\tightlist
+\item
+  \(a^{m} · a^{n}\) is \(m\) factors followed by \(n\) factors,
+  \(m + n\) in all.
+\item
+  \((a^{m})^{n}\) is \(n\) blocks of \(m\) factors, \(mn\) in all.
+\item
+  And \((ab)^{3} = (ab)(ab)(ab) = aaa · bbb = a^{3}b^{3}\), by
+  reordering the factors.
+\end{itemize}
+
+\subhead{Why \(a^{0} = 1\)}
+
+The definitions of \(a^{0}\) and \(a^{-n}\) are the only ones that keep
+the laws true: \(a^{3}/a^{3} = 1\) must be \(a^{3-3} = a^{0}\), and
+\(a^{2}/a^{5} = 1/a^{3}\) must be \(a^{2-5} = a^{-3}\).
+
+\subhead{Signs}
+
+\(({−}1)^{n} = 1\) when \(n\) is even and \(({−}1)^{n} = {−}1\) when
+\(n\) is odd. In \(({−}1)^{n}\) the factors \({−}1\) pair off, and each
+pair gives 1; one factor is left over exactly when \(n\) is odd. So
+\(({−}a)^{n} = a^{n}\) for even \(n\), and \(({−}a)^{n} = {−}a^{n}\) for
+odd \(n\).
+
+\head{Square roots}
+
+\statement{Definition}{Square root}{}{
+
+For a real \(a ≥ 0\), the \emph{square root} \(\sqrt{a}\) is the number
+that is at least 0 and whose square is \(a\). So \((\sqrt{a})^{2} = a\),
+\(\sqrt{9} = 3\) and \(\sqrt{0} = 0\). A negative number has no real
+square root.
+
+}
+
+The sign \(√\) always means the root that is at least 0. The equation
+\(x^{2} = 9\) has two solutions, 3 and \({−}3\), written \(x = ± 3\);
+but \(\sqrt{9} = 3\) only. For every real \(x\), \(\sqrt{x^{2}}\) is
+\(x\) when \(x ≥ 0\) and \({−}x\) when \(x < 0\).
+
+\statement{Rules}{for roots}{}{
+
+For real \(a ≥ 0\) and \(b ≥ 0\), \(\sqrt{ab} = \sqrt{a} · \sqrt{b}\);
+if also \(b > 0\), then \(\sqrt{a/b} = \sqrt{a} / \sqrt{b}\).
+
+}
+
+\subhead{Why \(\sqrt{ab} = \sqrt{a} · \sqrt{b}\)}
+
+The right side is at least 0, and its square is
+\((\sqrt{a})^{2} · (\sqrt{b})^{2} = ab\). The only number at least 0
+with square \(ab\) is \(\sqrt{ab}\), so the two sides are equal. We need
+\(a\), \(b ≥ 0\) for \(\sqrt{a}\) and \(\sqrt{b}\) to exist.
+
+\subhead{Simplifying roots}
+
+To write \(\sqrt{n}\) as \(a\sqrt{b}\) with \(b\) as small as possible,
+take out the largest square factor:
+\(\sqrt{12} = \sqrt{4 · 3} = \sqrt{4} · \sqrt{3} = 2\sqrt{3}\). A root
+in the bottom of a fraction can be moved to the top:
+1\(/\sqrt{2} = \sqrt{2}/(\sqrt{2} · \sqrt{2}) = \sqrt{2}/2\).
+
+\head{Products yes, sums no}
+
+Powers and roots go well with products, not with sums: in general
+\((a + b)^{2} ≠ a^{2} + b^{2}\) (\xref{sec-0-2}{section 2}), and
+\(\sqrt{a + b} ≠ \sqrt{a} + \sqrt{b}\).
+
+\figOthreeSum
+
+\head{Example: a power and a root}
+
+(a) Simplify \((2x^{3}y^{-1})^{2} · (x^{-2}y)^{3}\) for \(x\),
+\(y ≠ 0\).
+
+(b) Simplify \(\sqrt{50} − \sqrt{8}\).
+
+\emph{Part (a).} Using \((ab)^{n} = a^{n}b^{n}\) and
+\((a^{m})^{n} = a^{mn}\), we get \((2x^{3}y^{-1})^{2} = 4x^{6}y^{-2}\)
+and \((x^{-2}y)^{3} = x^{-6}y^{3}\). Multiplying and adding the
+exponents of each base gives \(4x^{6-6}y^{-2+3} = 4x^{0}y^{1} = 4y\).
+Check with \(x = 1\), \(y = 2\):
+\((2 · 1 · 1/2)^{2} · (1 · 2)^{3} = 1 · 8 = 8\), and \(4y = 8\).
+
+\emph{Part (b).} \(\sqrt{50} = \sqrt{25 · 2} = 5\sqrt{2}\) and
+\(\sqrt{8} = \sqrt{4 · 2} = 2\sqrt{2}\), so
+\(\sqrt{50} − \sqrt{8} = 5\sqrt{2} − 2\sqrt{2} = 3\sqrt{2}\). Multiples
+of the same root combine like \(5x − 2x = 3x\).
+
+\begin{mistakes}
+\mistake{\(\sqrt{a + b} = \sqrt{a} + \sqrt{b}\).}{There is no rule for the root of a sum. The claim is false:
+\(\sqrt{9 + 16} = \sqrt{25} = 5\), but \(\sqrt{9} + \sqrt{16} = 7\).}
+\mistake{\(a^{m} · a^{n} = a^{mn}\).}{\(a^{m} · a^{n} = a^{m+n}\). Exponents add when you multiply; they
+multiply only for a power of a power. The claim is false:
+\(2^{2} · 2^{3} = 4 · 8 = 32 = 2^{5}\), not \(2^{6} = 64\).}
+\mistake{Reading \(a^{-n}\) as a negative number.}{\(2^{-3} = 1/8\) is positive; the minus in the exponent means ``one
+over''.}
+\mistake{\(\sqrt{x^{2}} = x\) for every \(x\).}{It holds only for \(x ≥ 0\); in general \(\sqrt{x^{2}} = | x|\)
+(\xref{sec-0-5}{section 5}). The claim is false for \(x = {−}3\):
+\(\sqrt{({−}3)^{2}} = \sqrt{9} = 3\).}
+\end{mistakes}
+
+\takeaway{When you multiply powers of the same base, the exponents add;
+\(a^{0} = 1\) and \(a^{-n} = 1/a^{n}\) (for \(a ≠ 0\)) are what make
+this work for all integer exponents. Roots split over products, but in
+general not over sums.}
+
+\exercisehead{Exercises}
+
+\exercise{3.1}{}{}{Compute:
+
+(a) \(2^{5}\);
+
+(b) \(({−}3)^{3}\);
+
+(c) \(({−}1)^{107}\);
+
+(d) \(5^{0}\);
+
+(e) \(2^{-3}\);
+
+(f) \((2/3)^{-2}\).}
+\exercise{3.2}{}{}{Write as a single power of 2:
+
+(a) \(2^{5} · 2^{3}\);
+
+(b) \((2^{3})^{2}\);
+
+(c) \(2^{7}/2^{10}\);
+
+(d) \(4^{3} · 8\);
+
+(e) \(2^{n} + 2^{n}\).}
+\exercise{3.3}{}{}{Simplify, for \(x\), \(y ≠ 0\), with no negative exponents in the
+answer:
+
+(a) \(x^{3} · x^{-5}\);
+
+(b) \((x^{2}y^{3})^{2}\);
+
+(c) \(x^{4}y^{2}/(xy^{5})\);
+
+(d) \((3x^{-1})^{-2}\).}
+\exercise{3.4}{}{}{Write in the form \(a\sqrt{b}\) with \(b\) as small as possible:
+
+(a) \(\sqrt{12}\);
+
+(b) \(\sqrt{50}\);
+
+(c) \(\sqrt{72}\);
+
+(d) \(\sqrt{300}\).}
+\exercise{3.5}{}{}{Simplify:
+
+(a) \(\sqrt{8} + \sqrt{18}\);
+
+(b) \(\sqrt{3} · \sqrt{12}\);
+
+(c) \((\sqrt{5})^{2}\);
+
+(d) \((2\sqrt{3})^{2}\).}
+\exercise{3.6}{}{}{Expand and simplify:
+
+(a) \((1 + \sqrt{2})^{2}\);
+
+(b) \((\sqrt{5} − \sqrt{3})(\sqrt{5} + \sqrt{3})\);
+
+(c) \((3 − \sqrt{2})(3 + \sqrt{2})\).}
+\exercise{3.7}{◆}{}{Write 1\(/\sqrt{2}\) and 1\(/(3 − \sqrt{2})\) as fractions with no root
+in the bottom.}
+\exercise{3.8}{}{}{Which of these hold for all positive real numbers \(a\) and \(b\)? Give
+a counterexample for each one that fails.
+
+(a) \(\sqrt{a + b} = \sqrt{a} + \sqrt{b}\);
+
+(b) \(\sqrt{ab} = \sqrt{a} · \sqrt{b}\);
+
+(c) \((a + b)^{-1} = a^{-1} + b^{-1}\);
+
+(d) \((ab)^{-1} = a^{-1}b^{-1}\).}
+\exercise{3.9}{◆}{}{Which is larger, \(2^{100}\) or \(3^{60}\)?}
+\exercise{3.10}{◆}{}{Show that \(2^{n+1} − 2^{n} = 2^{n}\) for every integer \(n\). Use it to
+compute \(2^{0} + 2^{1} + 2^{2} + \cdots + 2^{9}\).}
+
+\hinthead
+
+\hint{3.7}{For the second, multiply top and bottom by \(3 + \sqrt{2}\) and use
+\xref{ex-0-3.6}{exercise 3.6}(c).}
+\hint{3.9}{Write both numbers as a power with exponent 20.}
+\hint{3.10}{By the first part, each term \(2^{k}\) of the sum equals
+\(2^{k+1} − 2^{k}\). Write every term in this way and look for
+cancellation.}

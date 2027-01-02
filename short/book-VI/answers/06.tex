@@ -1,0 +1,63 @@
+\answerhead{sec-\bookid-6}{6}{Semantics of predicate logic}
+
+\answer{6.1}{}{(a) \(S(S(S(0)))\) and \(S(0) + S(S(0))\), for instance.
+
+(b) Induction on \(n\). \(S^{0}(0) = 0\) has value 0. If \(S^{n}(0)\)
+has value \(n\), then \(S^{n+1}(0) = S(S^{n}(0))\) has value
+\(S^{𝔑}(n) = n + 1\). ∎}
+\answer{6.2}{}{\(⟨ℕ, < ⟩\): \(σ_{1}\) true (0 is least), \(σ_{2}\) false (nothing lies
+between 0 and 1), \(σ_{3}\) false (nothing is below 0). \(⟨ℤ, < ⟩\):
+\(σ_{1}\) false (\(a − 1 < a\) for every \(a\)), \(σ_{2}\) false,
+\(σ_{3}\) true. \(⟨ℚ, < ⟩\): \(σ_{1}\) false, \(σ_{2}\) true (take
+\((a + b)/2\)), \(σ_{3}\) true. So \(σ_{1}\) (or \(σ_{3}\))
+distinguishes \(ℕ\) from \(ℤ\), and \(σ_{2}\) distinguishes \(ℤ\) from
+\(ℚ\).}
+\answer{6.5}{}{(a) \(∃y(x = y + y)\).
+
+(b) \(∃z(x + z = y)\).
+
+(c) \(x = S(0)\).
+
+(d) \(∃y∃z(x = y · y + z · z)\).}
+\answer{6.9}{Each formula pulls a quantifier through a connective or another
+quantifier in the forbidden direction, so let different elements be the
+witnesses for different parts.}{Universe \(\{0, 1\}\), \(P = \{0\}\), \(Q = \{1\}\). Every element is in
+\(P\) or \(Q\), but neither \(∀x\,P(x)\) nor \(∀x\,Q(x)\) holds: the
+first formula fails. Both \(∃x\,P(x)\) and \(∃x\,Q(x)\) hold, but no
+element is in both: the second fails. For the third, universe
+\(\{0, 1\}\) and \(R = \{(0, 1), (1, 0)\}\): every \(x\) has a \(y\)
+with \(R(x, y)\), but no \(y\) has \(R(x, y)\) for both \(x = 0\) and
+\(x = 1\) (it would need \((y, y) ∈ R\)).}
+\answer{6.15}{A formula can only use what the structure provides, and an isomorphism
+transports all of it; for definability, look for an automorphism that
+moves the set.}{For a closed term \(t\) of \(L(𝔄)\), let \(t^{h}\) be \(t\) with every
+name \(\bar{a}\) replaced by the name of \(h(a)\), a closed term of
+\(L(𝔅)\); then \((t^{h})^{𝔅} = h(t^{𝔄})\), by induction on \(t\), using
+that \(h\) preserves the functions and constants. Likewise \(σ^{h}\) for
+sentences.
+
+We prove \(𝔄 ⊨ σ\) iff \(𝔅 ⊨ σ^{h}\) for every sentence \(σ\) of
+\(L(𝔄)\), by induction on the number of connectives and quantifiers.
+Atoms: \((t_{1}^{𝔄}, \ldots, t_{k}^{𝔄}) ∈ P^{𝔄}\) iff
+\((h(t_{1}^{𝔄}), \ldots, h(t_{k}^{𝔄})) ∈ P^{𝔅}\), by the definition of
+isomorphism, and \(t^{𝔄} = s^{𝔄}\) iff \(h(t^{𝔄}) = h(s^{𝔄})\), as \(h\)
+is injective; \(⊥\) is false in both. Connectives commute with
+\({}^{h}\).
+
+Quantifiers: \(𝔅 ⊨ (∀x\,τ)^{h}\) iff \(𝔅 ⊨ τ^{h}[\bar{b}/x]\) for every
+\(b ∈ | 𝔅|\). As \(h\) is surjective, every \(b\) is \(h(c)\) for some
+\(c ∈ | 𝔄|\), and then \(τ^{h}[\bar{b}/x] = (τ[\bar{c}/x])^{h}\), so by
+the induction hypothesis the condition says \(𝔄 ⊨ τ[\bar{c}/x]\) for
+every \(c\), that is, \(𝔄 ⊨ ∀x\,τ\). The case \(∃\) is the same with
+``some''.
+
+Applying this to \(σ = φ(\bar{a}_{1}, \ldots, \bar{a}_{k})\), whose
+\(σ^{h}\) is \(φ(\bar{b}_{1}, \ldots, \bar{b}_{k})\), gives the claim.
+If \(h\) is an automorphism and \(φ\) defines \(D\), then \(a ∈ D\) iff
+\(𝔄 ⊨ φ(\bar{a})\) iff \(𝔄 ⊨ φ(\bar{b})\) for \(b = h(a)\) iff
+\(h(a) ∈ D\); so \(h(D) ⊆ D\), and the same for \(h^{-1}\) gives
+\(h(D) = D\).
+
+In \(⟨ℤ, < ⟩\), \(h(a) = a + 1\) is an automorphism (a bijection with
+\(a < b\) iff \(a + 1 < b + 1\)). It maps the even integers onto the odd
+ones, so the set of even integers is not definable. ∎}

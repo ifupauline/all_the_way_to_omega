@@ -1,0 +1,40 @@
+\answerhead{sec-\bookid-2}{2}{Subobjects and the subobject classifier}
+
+\answer{2.3}{}{\(f = g ∘ h = f ∘ k ∘ h\), so \(k ∘ h = 1\) because \(f\) is monic;
+\(g = f ∘ k = g ∘ h ∘ k\), so \(h ∘ k = 1\) because \(g\) is monic. ∎}
+\answer{2.6}{}{The square with sides \(1_{d}\), \({!}_{d}\), true and
+\(\operatorname{true}_{d}\) commutes, and if
+\({\operatorname{true}_{d}} ∘ s = {\operatorname{true}} ∘ t\), then
+\(s\) factors through \(1_{d}\) as \(s\) itself, uniquely. So it is a
+pullback, and the character of \(1_{d}\) is \(\operatorname{true}_{d}\).
+∎}
+\answer{2.9}{``\(f\) is everything'' should mean ``\(f\) is the same subobject as
+\(1_{d}\)'', and \xref{it-VII-2.7}{Theorem 2.7} (a) translates that into
+characters.}{If \(1_{Ω} ∘ s = {\operatorname{true}} ∘ t\) with \(t\;{:}\;z → 1\),
+then \(s = {\operatorname{true}} ∘ t\) factors through true, via \(t\),
+uniquely since there is one arrow \(z → 1\). So the square with sides
+\(1_{1}\), true, true and \(1_{Ω}\) is a pullback, and \(χ\) of true is
+\(1_{Ω}\).
+
+For the second part: \(χ_{f} = {\operatorname{true}_{d}} = χ\) of
+\(1_{d}\) (\xref{ex-VII-2.6}{exercise 2.6}) if and only if \(f ≃ 1_{d}\)
+(\xref{it-VII-2.7}{Theorem 2.7} (a)), that is \(f = 1_{d} ∘ h\) with
+\(h\) an iso, that is \(f\) is an iso. ∎}
+\answer{2.10}{}{If \(x = f ∘ k\), then
+\(χ_{f} ∘ x = χ_{f} ∘ f ∘ k = {\operatorname{true}} ∘ {!}_{a} ∘ k = \operatorname{true}\),
+since \({!}_{a} ∘ k\) is the only arrow \(1 → 1\). Conversely, if
+\(χ_{f} ∘ x = {\operatorname{true}} = {\operatorname{true}} ∘ 1_{1}\),
+then \(x\) and \(1_{1}\) form a commuting square over the pullback
+square of \(f\), so \(x\) factors through \(f\). ∎}
+\answer{2.14}{In \(\mathbf{Grp}\) the only element of any group is its identity, so
+``true'' must be the identity element, and inverse images of the
+identity are kernels.}{Suppose (\(Ω\), true) is a subobject classifier in \(\mathbf{Grp}\). The
+terminal group is trivial, so true picks out the identity element of
+\(Ω\). Pullbacks in \(\mathbf{Grp}\) are computed as in
+\(\mathbf{Set}\), so the pullback of true along a homomorphism
+\(χ\;{:}\;G → Ω\) is \(\{g\;{:}\;χ(g) = e\}\), the kernel of \(χ\), a
+normal subgroup.
+
+Then every subgroup of every group would be a normal subgroup. But
+\{\(e\), (1 2)\} is not normal in \(S_{3}\), since (1
+3)\((1\,2)(1\,3) =\) (2 3). ∎}

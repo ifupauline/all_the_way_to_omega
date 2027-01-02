@@ -1,0 +1,35 @@
+\answerhead{sec-\bookid-23}{23}{Theories, models in toposes and geometric logic}
+
+\answer{23.1}{}{\(⊤ ⊢_{x} E(x, x)\); \(E(x, y) ⊢ E(y, x)\) in context \((x, y)\);
+\(E(x, y) ∧ E(y, z) ⊢ E(x, z)\) and \(⊤ ⊢ E(x, y) ∨ E(y, z) ∨ E(x, z)\)
+in context \((x, y, z)\). The last axiom says that among any three
+elements two are equivalent.}
+\answer{23.2}{}{The axiom says that the equaliser of the two projections
+\(M(X) × M(X) → M(X)\) is everything, so the projections are equal. Then
+any two arrows into \(M(X)\) are equal, that is, \(M(X) → 1\) is monic.
+Conversely, if \(M(X) → 1\) is monic, the projections are equal. The
+second axiom says that the image of \(M(X) → 1\) is 1, so \(M(X) → 1\)
+is also epic. Then \(M(X) ≅ 1\). ∎}
+\answer{23.5}{}{The language has one relation symbol, and the condition on \(R\) in
+\xref{it-VIII-23.2}{Definition 23.2} says: \(x ≤ y\) implies
+\(H(x) ≤ H(y)\). Let \(M\) be \(\{0, 1\}\) with only \(x ≤ x\), and
+\(N\) the set \(\{0, 1\}\) with \(0 ≤ 1\). The identity function
+\(M → N\) is a bijective homomorphism. Its inverse does not preserve
+\(0 ≤ 1\). ∎}
+\answer{23.7}{}{(a) \(M(x)\) is a product with a factor 0, so it is 0 (the projection to
+0 forces it). Then \(\operatorname{Sub}(M(x))\) has one element, and
+every sequent in this context holds.
+
+(b) Interpret the only sort \(Y\) by \(∅\). In context \(y\) both sides
+are the unique subset of \(∅\). In the empty context \(⊤\) is 1 and
+\(⊥\) is 0, and \(1 ≤ 0\) fails in \(\mathbf{Set}\). ∎}
+\answer{23.13}{Both \(∃\) and \(∨\) are left adjoints. To derive a sequent out of them,
+take the left side apart first.}{\emph{First sequent.} From \(∃y\,φ ⊢_{x} ∃y\,φ\) and the existence rule,
+\(φ ⊢ ∃y\,φ\) in context \((x, y)\). With the disjunction axioms and
+cut, \(φ ⊢ (∃y\,φ) ∨ (∃y\,ψ)\), and in the same way
+\(ψ ⊢ (∃y\,φ) ∨ (∃y\,ψ)\). So \(φ ∨ ψ ⊢ (∃y\,φ) ∨ (∃y\,ψ)\) in context
+\((x, y)\). The existence rule gives the claim.
+
+\emph{Converse.} \(φ ⊢ φ ∨ ψ ⊢ ∃y\,(φ ∨ ψ)\) in context \((x, y)\), so
+\(∃y\,φ ⊢_{x} ∃y\,(φ ∨ ψ)\). The same holds for \(ψ\), and the
+disjunction rule gives the claim. ∎}

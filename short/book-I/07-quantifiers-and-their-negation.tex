@@ -1,0 +1,191 @@
+\sectionpage{7}{Quantifiers and their negation}{after Houston, chapters 10--11\par\lab{You need} \xref{sec-I-5}{section 5} (De Morgan's laws); \xref{sec-I-6}{section 6} (implications and their negation)}
+
+
+\head{The question}
+
+How do we say ``for all'' and ``there exists'' precisely? And what is
+the opposite of such a statement?
+
+\head{The idea}
+
+Quantifiers turn a predicate, that is, a sentence with a variable such
+as ``\(x > 3\)'', into a statement. The two basic ones are \(∀\), which
+means ``for all'', and \(∃\), which means ``there exists''. \(∀\) acts
+like a giant ``and'' over every element, and \(∃\) like a giant ``or''.
+
+\figIsevenRows
+
+That is why negation swaps them: it is De Morgan's law from
+\xref{sec-I-5}{section 5}, applied to as many terms as there are
+elements.
+
+\seeit{\seelink{for-every-there-is}{``For every'' and ``there is''}}
+
+\head{Predicates and quantifiers}
+
+\nexttarget{it-\bookid-7.1}\statement{Definition 7.1}{Predicate}{}{A \emph{predicate} \(P(x)\) on a set \(A\) is a sentence with a variable
+\(x\) that becomes a statement whenever \(x\) is replaced by an element
+of \(A\). The set \(A\) is the \emph{domain} of \(x\).}
+
+\nexttarget{it-\bookid-7.2}\statement{Definition 7.2}{Quantifiers}{}{Let \(P(x)\) be a predicate on a set \(A\).
+
+\begin{itemize}
+\tightlist
+\item
+  ``\(∀x ∈ A\), \(P(x)\)'' (``for all \(x\) in \(A\), \(P(x)\)'') is
+  true when \(P(a)\) is true for every \(a ∈ A\).
+\item
+  ``\(∃x ∈ A\), \(P(x)\)'' (``there exists \(x\) in \(A\) such that
+  \(P(x)\)'') is true when \(P(a)\) is true for at least one \(a ∈ A\).
+\item
+  ``\(∃\)!\(x ∈ A\), \(P(x)\)'' (``there exists exactly one \(x\) in
+  \(A\) such that \(P(x)\)'') is true when \(P(a)\) is true for exactly
+  one \(a ∈ A\).
+\end{itemize}
+
+\display{\exists!\, x \in A,\ P(x) \;\equiv\; \exists x \in A\, \big( P(x) \wedge \forall y \in A\, (P(y) \Rightarrow y = x) \big)}}
+
+Each quantifier dictates a proof move. To prove ``for all \(x\)'', take
+an arbitrary \(x\) and argue about it. To prove ``there exists \(x\)'',
+exhibit one. To disprove ``for all \(x\)'', one counterexample is
+enough.
+
+When \(A = ∅\), ``\(∀x ∈ A\), \(P(x)\)'' is true whatever \(P\) is,
+since no element can fail, and ``\(∃x ∈ A\), \(P(x)\)'' is false.
+
+Avoid the word ``any''. ``Show \(x^{2} ≥ 0\) for any \(x\)'' can be read
+as ``for all \(x\)'' or as ``for one \(x\) of your choice'', which are
+very different tasks.
+
+\head{Negating a quantifier}
+
+\nexttarget{it-\bookid-7.3}\statement{Theorem 7.3}{Negating quantifiers}{}{For every predicate \(P(x)\) on a set \(A\), the statements on each side
+below have the same truth value:
+
+\nopagebreak
+
+\display{\begin{aligned} \neg\big(\forall x \in A,\ P(x)\big) &\equiv \exists x \in A,\ \neg P(x) \\ \neg\big(\exists x \in A,\ P(x)\big) &\equiv \forall x \in A,\ \neg P(x) \end{aligned}}}
+
+\head{Proof, step by step: negating “for all” (Theorem 7.3)}
+
+\begin{steps}
+\step{Name the statement.}{\xref{it-I-5.2}{Definition 5.2}.}{Let \(S\) be ``\(∀x ∈ A\), \(P(x)\)''. Then \(¬S\) is true exactly when
+\(S\) is false.}
+\step{When is it false?}{\xref{it-I-7.2}{Definition 7.2} says what it takes for \(S\) to be true.}{\(S\) is false exactly when not every \(a ∈ A\) makes \(P(a)\) true.}
+\step{One failure is enough.}{If no such \(a\) existed, every \(a\) would make \(P(a)\) true.}{Not every \(a\) works exactly when at least one \(a ∈ A\) makes \(P(a)\)
+false, that is, makes \(¬P(a)\) true.}
+\step{Read it with \(∃\).}{\xref{it-I-7.2}{Definition 7.2} for \(∃\).}{That is exactly what ``\(∃x ∈ A\), \(¬P(x)\)'' says. So the first law
+holds.}
+\step{The second law.}{The first law holds for every predicate, and double negation
+(\xref{it-I-5.4}{Theorem 5.4}) removes \(¬¬\). This is the same trick as
+in the walkthrough of \xref{sec-I-5}{section 5}.}{For the second law, apply the first to the predicate \(¬P(x)\):
+\(¬(∀x ∈ A, ¬P(x)) ≡ ∃x ∈ A\), \(¬¬P(x) ≡ ∃x ∈ A\), \(P(x)\). Negate
+both sides: \(∀x ∈ A\), \(¬P(x) ≡ ¬(∃x ∈ A, P(x))\). ∎}
+\end{steps}
+
+\head{Several quantifiers: the order matters}
+
+The order of quantifiers matters. ``Everyone has a mother'' (\(∀\)
+person \(∃\) mother) is true; ``someone is everyone's mother'' (\(∃\)
+mother \(∀\) person) is false. The domain matters too: \(∃x\),
+\(x + 5 = 2\) is false in \(ℕ\) and true in \(ℤ\).
+
+\figIsevenGrid
+
+\subhead{Rules for several quantifiers:}
+
+\begin{itemize}
+\tightlist
+\item
+  To negate a string of quantifiers, change every \(∀\) to \(∃\) and
+  every \(∃\) to \(∀\), keep each domain as it is, and negate the final
+  condition.
+\item
+  Two quantifiers of the same kind can be swapped: \(∀x\,∀y\) means the
+  same as \(∀y\,∀x\), and \(∃x\,∃y\) the same as \(∃y\,∃x\).
+\item
+  Quantifiers of different kinds cannot be swapped:
+\end{itemize}
+
+\display{\forall x\ \exists y,\ P(x, y) \quad \text{is not the same as} \quad \exists y\ \forall x,\ P(x, y)}
+
+A reliable way to read a quantified statement is as a game against an
+opponent. For \(∀x\), the opponent hands you any \(x\) they like; for
+\(∃y\), you choose \(y\). In \(∀x\,∃y\) your \(y\) is chosen after
+seeing \(x\), so it may depend on \(x\); in \(∃y\,∀x\) you must commit
+to \(y\) first.
+
+Complexity comes from alternation: each switch between \(∀\) and \(∃\)
+adds a round to the game. This is why the definition of a limit
+\((∀ε\,∃N\,∀n)\) feels hard at first.
+
+\head{Example: \(1/N\) below every \(ε\)}
+
+\emph{Statement:} \(∀ε > 0\,∃N ∈ ℤ_{+}\), \(1/N < ε\). It is true: given
+\(ε\), take any integer \(N\) larger than \(1/ε\). (We use
+\(ℤ_{+} = \{1, 2, 3, \ldots\}\) because \(1/0\) is not defined.)
+
+\figIsevenEpsilon
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Negation:} \(∃ε > 0\,∀N ∈ ℤ_{+}\), \(1/N ≥ ε\). It is false.
+\item
+  \emph{Swapped order:} \(∃N ∈ ℤ_{+}\,∀ε > 0\), \(1/N < ε\). It is
+  false, because \(ε = 1/N\) fails for that \(N\).
+\end{itemize}
+
+\begin{mistakes}
+\mistake{Negating the domain.}{The negation of ``\(∀ε > 0\), \(P(ε)\)'' is ``\(∃ε > 0\), \(¬P(ε)\)'',
+not ``\(∃ε ≤ 0\), \(\ldots\)'': the condition \(ε > 0\) says where \(ε\)
+lives and is not part of what is negated.}
+\mistake{Negating ``all cats are grey'' as ``all cats are not grey''.}{The correct negation is ``some cat is not grey''; one non-grey cat is
+enough.}
+\mistake{Changing the order while negating.}{\(¬(∀x\,∃y, P(x, y))\) is \(∃x\,∀y\), \(¬P(x, y)\), with the variables
+in the same order as before.}
+\mistake{In \(∃y\,∀x\), choosing \(y\) in terms of \(x\).}{The \(y\) must be fixed before any \(x\) is given.}
+\end{mistakes}
+
+\takeaway{Negation turns \(∀\) into \(∃\) and \(∃\) into \(∀\) and moves the \(¬\)
+inside; never swap \(a\) \(\forall\) with an \(∃\).}
+
+\exercisehead{Exercises}
+
+\exercise{7.1}{}{}{For \(x\), \(y ∈ ℤ\), true or false?
+
+(a) \(∀x\,∃y\), \(x + y = 0\);
+
+(b) \(∃y\,∀x\), \(x + y = 0\);
+
+(c) \(∀x\,∃y\), \(xy = 1\);
+
+(d) \(∃x\,∀y\), \(xy = 0\).}
+\exercise{7.2}{}{}{Negate: \(∀x ∈ ℝ\), \(x^{2} ≥ 0\).}
+\exercise{7.3}{◆}{}{Prove that there is no smallest positive real number: write ``there is a
+smallest positive real'' with quantifiers, negate it, and prove the
+negation.}
+\exercise{7.6}{}{}{Write with quantifiers, then decide: ``there is a largest natural
+number''.}
+\exercise{7.7}{}{}{A function \(f\;{:}\;ℝ → ℝ\) is bounded if \(∃M\,∀x\), \(| f(x)| ≤ M\).
+Write ``\(f\) is not bounded'' with quantifiers.}
+\exercise{7.8}{}{}{Is \(∃x\), \(x^{2} = 2\) true when \(x\) ranges over \(ℚ\)? Over \(ℝ\)?}
+\exercise{7.10}{◆}{}{\(f\) is continuous at \(a\) if \(∀ε > 0\,∃δ > 0\,∀x\),
+\((|x − a| < δ ⇒ | f(x) − f(a)| < ε)\). Negate it.}
+\exercise{7.13}{◆}{cf. Houston, ch. 10}{A set \(S ⊆ ℝ\) has an upper bound if \(∃U ∈ ℝ\,∀s ∈ S\), \(s ≤ U\).
+
+(a) Negate this to say what ``\(ℕ\) has no upper bound'' means, and
+prove it.
+
+(b) What does the swapped condition \(∀s ∈ S\,∃U ∈ ℝ\), \(s ≤ U\) say?
+For which \(S\) is it true?}
+
+\hinthead
+
+\hint{7.3}{In the negation, the \(y\) you choose may depend on \(x\). Try half of
+\(x\).}
+\hint{7.10}{Work from left to right: swap each quantifier, keep the conditions
+\(ε > 0\) and \(δ > 0\), and negate the implication with
+\xref{it-I-6.4}{Theorem 6.4}(b).}
+\hint{7.13}{(a) Negate the definition first. (b) Who chooses \(U\), and does \(U\)
+have to work for every \(s\)?}

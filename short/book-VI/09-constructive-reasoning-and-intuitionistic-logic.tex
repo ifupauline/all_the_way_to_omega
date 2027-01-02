@@ -1,0 +1,369 @@
+\sectionpage{9}{Constructive reasoning and intuitionistic logic}{after van Dalen, §6.1--§6.2\par\lab{You need} \xref{sec-VI-1}{section 1}; \xref{sec-VI-5}{section 5} (formulas); \xref{sec-VI-3}{section 3} (natural deduction); \xref{sec-VI-7}{section 7} (the rules
+for the quantifiers)}
+
+
+\head{The question}
+
+In \xref{sec-VI-1}{sections 1}--\xref{sec-VI-8}{8} every statement is
+true or false, whether or not anyone can tell which. In this Part a
+statement counts as true only once it has been \emph{proved}, and a
+proof of ``\(φ\) or \(ψ\)'', or of ``there is an \(x\) with \(φ(x)\)'',
+must say which disjunct holds, or which \(x\) works.
+
+What does logic look like under this stricter reading? Which laws
+survive, and which are lost?
+
+\head{The idea}
+
+Classical logic describes a world that is already complete: every
+statement has its truth value, and we only try to find out which.
+Intuitionistic logic describes knowledge that is built step by step.
+
+\figVInineIdea
+
+Then ``\(φ\) or \(ψ\)'' is a strong claim: it says that we know
+\emph{which}. And ``not \(φ\)'' is a definite piece of knowledge, a
+proof that \(φ\) leads to absurdity.
+
+With this reading, \(φ ∨ ¬φ\) says ``for every \(φ\), we can either
+prove it or refute it''. Nobody has such a method, so the law is not
+justified. This does not make it false.
+
+\head{What counts as a proof}
+
+The formulas are those of \xref{sec-VI-1}{sections 1} and
+\xref{sec-VI-5}{5}. As in \xref{sec-VI-3}{section 3}, \(¬φ\) is short
+for \(φ → ⊥\) and \(φ ↔ ψ\) for \((φ → ψ) ∧ (ψ → φ)\).
+
+\nexttarget{it-\bookid-9.1}\statement{Definition 9.1}{The BHK interpretation}{van Dalen, §6.1}{The \emph{Brouwer--Heyting--Kolmogorov interpretation} explains what a
+proof of a compound statement is, in terms of proofs of its parts. Here
+a ``proof'' is an informal mathematical construction, not a formal
+derivation. A proof of
+
+\begin{itemize}
+\tightlist
+\item
+  \(φ ∧ ψ\) is a pair: a proof of \(φ\) together with a proof of \(ψ\);
+\item
+  \(φ ∨ ψ\) is a proof of \(φ\) or a proof of \(ψ\), together with a
+  label saying which of the two it is;
+\item
+  \(φ → ψ\) is a method that turns every proof of \(φ\) into a proof of
+  \(ψ\);
+\item
+  \(⊥\) does not exist: nothing is a proof of \(⊥\);
+\item
+  \(∀x\,φ(x)\), for \(x\) ranging over a domain \(D\), is a method that
+  turns every \(d ∈ D\) into a proof of \(φ(d)\);
+\item
+  \(∃x\,φ(x)\) is a pair: an element \(d ∈ D\) together with a proof of
+  \(φ(d)\).
+\end{itemize}}
+
+\figVInineBHK
+
+So a proof of \(¬φ = φ → ⊥\) is a method that turns every proof of \(φ\)
+into a proof of \(⊥\), which cannot exist: it shows that \(φ\) can never
+be proved.
+
+\head{The rules: natural deduction without RAA}
+
+The formal system changes very little: one rule is dropped.
+
+\nexttarget{it-\bookid-9.2}\statement{Definition 9.2}{Intuitionistic derivability}{}{The \emph{intuitionistic rules} are all the natural deduction rules of
+\xref{sec-VI-3}{section 3} (\({∧}\mathrm{I}\), \({∧}\mathrm{E}\),
+\({∨}\mathrm{I}\), \({∨}\mathrm{E}\), \({→}\mathrm{I}\),
+\({→}\mathrm{E}\) and the rule \(⊥\), ex falso: from \(⊥\), conclude any
+formula) and of \xref{sec-VI-7}{section 7} (\({∀}\mathrm{I}\),
+\({∀}\mathrm{E}\), \({∃}\mathrm{I}\), \({∃}\mathrm{E}\), with the same
+conditions on variables), \emph{except} RAA. (RAA concludes \(φ\) from a
+derivation of \(⊥\) whose hypotheses include \(¬φ\), cancelling \(¬φ\).)
+
+We write \(Γ ⊢_{i} φ\) if there is a derivation with the intuitionistic
+rules whose conclusion is \(φ\) and whose uncancelled hypotheses all lie
+in \(Γ\); \(φ\) is \emph{intuitionistically derivable} if \(⊢_{i} φ\).
+To stress the difference, the derivability \(⊢\) of
+\xref{sec-VI-3}{sections 3} and \xref{sec-VI-7}{7} is called
+\emph{classical}.}
+
+\(Ex\) falso stays, because ``from an absurdity, anything'' is
+constructively harmless: there is no proof of \(⊥\) to start from.
+
+And it is important to see which ``proofs by contradiction'' survive. To
+prove \(¬φ\), assume \(φ\) and derive \(⊥\): that is \({→}\mathrm{I}\),
+and it is allowed. To prove \(φ\), assume \(¬φ\) and derive \(⊥\): that
+is RAA, and it is not. The first refutes a statement; the second claims
+a statement without constructing anything.
+
+\figVInineTwoProofs
+
+Every intuitionistic derivation is a classical one, so \(Γ ⊢_{i} φ\)
+implies \(Γ ⊢ φ\). Every result of \xref{sec-VI-3}{sections 3} and
+\xref{sec-VI-7}{7} whose proof did not use RAA holds for \(⊢_{i}\). For
+instance, \xref{it-VI-3.4}{Lemma 3.4} holds for \(⊢_{i}\):
+\(Γ ⊢_{i} φ → ψ\) if and only if \(Γ\), \(φ ⊢_{i} ψ\), and if
+\(Γ ⊢_{i} ψ\) and \(Γ\), \(ψ ⊢_{i} φ\), then \(Γ ⊢_{i} φ\). We use the
+last fact, \emph{cut}, without comment.
+
+As in \xref{sec-VI-3}{section 3}, a rule cancels every open occurrence
+of its hypothesis, and \({→}\mathrm{I}\) may cancel a hypothesis that
+does not occur.
+
+\head{What survives}
+
+\nexttarget{it-\bookid-9.3}\statement{Proposition 9.3}{What survives}{cf. van Dalen, Lemma 6.2.1}{For all formulas \(φ\), \(ψ\), \(σ\), each of the following is
+intuitionistically derivable:
+
+\nopagebreak
+
+(a) \(φ → ¬¬φ\)
+
+(b) \((φ → ψ) → (¬ψ → ¬φ)\)
+
+(c) \(¬(φ ∨ ψ) ↔ (¬φ ∧ ¬ψ)\)
+
+(d) \((¬φ ∨ ¬ψ) → ¬(φ ∧ ψ)\)
+
+(e) \((¬φ ∨ ψ) → (φ → ψ)\)
+
+(f) \(((φ ∧ ψ) → σ) ↔ (φ → (ψ → σ))\)
+
+(g) \((φ ∧ (ψ ∨ σ)) ↔ ((φ ∧ ψ) ∨ (φ ∧ σ))\)
+
+(h) \(¬∃x\,φ(x) ↔ ∀x\,¬φ(x)\)
+
+(i) \(∃x\,¬φ(x) → ¬∀x\,φ(x)\)}
+
+\nexttarget{it-\bookid-9.4}\statement{Proposition 9.4}{Double negations}{cf. van Dalen, Lemma 6.2.2}{For all formulas \(φ\), \(ψ\):
+
+\nopagebreak
+
+(a) \(¬¬¬φ ↔ ¬φ\)
+
+(b) \(¬¬(φ ∧ ψ) ↔ (¬¬φ ∧ ¬¬ψ)\)
+
+(c) \(¬¬(φ → ψ) ↔ (¬¬φ → ¬¬ψ)\)
+
+(d) \(¬¬(φ ∨ ¬φ)\)
+
+(e) \(¬¬∀x\,φ(x) → ∀x\,¬¬φ(x)\)
+
+are intuitionistically derivable.}
+
+Excluded middle is unjustified, but it is not false. The negation
+\(¬(φ ∨ ¬φ)\) is even refutable (\xref{it-VI-9.4}{Proposition 9.4} (d)):
+in the sense of BHK, one can never prove of a statement that it has
+neither a proof nor a refutation. 
+
+The derivations of \xref{it-VI-9.3}{Propositions 9.3} and
+\xref{it-VI-9.4}{9.4} use the rules of \xref{it-VI-9.2}{Definition 9.2}
+directly, and several are already in \xref{sec-VI-3}{section 3}. In
+\xref{it-VI-9.3}{Proposition 9.3}:
+
+\nopagebreak
+
+(a), (b) and (c) are \xref{it-VI-3.5}{Theorem 3.5} (e), (d) and (f),
+derived there without RAA, and (g) is \full{exercise 3.10}
+for ``\(→\)'' (for ``\(←\)'', apply \({∨}\mathrm{E}\) and in each case
+\({∧}\mathrm{E}\), \({∨}\mathrm{I}\) and \({∧}\mathrm{I}\));
+
+(d) and (e) are \full{exercise 9.4}, (f) is
+\full{exercise 9.2}, and (h) and (i) are
+\full{exercise 9.6}.
+
+In \xref{it-VI-9.4}{Proposition 9.4}:
+
+\nopagebreak
+
+(a) is \xref{ex-VI-3.11}{exercise 3.11} together with
+\xref{it-VI-3.5}{Theorem 3.5} (e) for \(¬φ\);
+
+(b) is \full{exercise 9.14};
+
+(c) is the walkthrough below (``\(→\)'') and
+\full{exercise 9.10} (``\(←\)'');
+
+(d) is the walkthrough of \xref{sec-VI-3}{section 3}, ending with
+\({→}\mathrm{I}\) instead of RAA.
+
+For (e): by 9.3 (i) and 9.3 (b), \(¬¬∀x\,φ(x) → ¬∃x\,¬φ(x)\), and by 9.3
+(h) the right side gives \(∀x\,¬¬φ(x)\).
+
+\head{Proof, step by step: double negation and implication (Proposition 9.4)}
+
+We derive the direction ``\(→\)'' of part (c),
+\(¬¬(φ → ψ) → (¬¬φ → ¬¬ψ)\), intuitionistically. The whole derivation is
+
+\display{\dfrac{\dfrac{\dfrac{\dfrac{\dfrac{\dfrac{\dfrac{\dfrac{\dfrac{[\varphi]^1 \quad [\varphi\to\psi]^2}{\psi}\,{\to}\mathrm{E} \quad [\neg\psi]^3}{\bot}\,{\to}\mathrm{E}}{\neg\varphi}\,{\to}\mathrm{I}_1 \quad [\neg\neg\varphi]^4}{\bot}\,{\to}\mathrm{E}}{\neg(\varphi\to\psi)}\,{\to}\mathrm{I}_2 \quad [\neg\neg(\varphi\to\psi)]^5}{\bot}\,{\to}\mathrm{E}}{\neg\neg\psi}\,{\to}\mathrm{I}_3}{\neg\neg\varphi\to\neg\neg\psi}\,{\to}\mathrm{I}_4}{\neg\neg(\varphi\to\psi)\to(\neg\neg\varphi\to\neg\neg\psi)}\,{\to}\mathrm{I}_5}
+
+\begin{steps}
+\step{Plan from the goal.}{Working upwards from the goal with introduction rules, as
+\xref{sec-VI-3}{section 3} recommends; no RAA is needed, because every
+conclusion we aim at is a negation or an implication.}{The goal is an implication whose conclusion \(¬¬φ → ¬¬ψ\) is again an
+implication, and \(¬¬ψ\) is \(¬ψ → ⊥\). So we assume \(¬¬(φ → ψ)\)
+(label 5), \(¬¬φ\) (label 4) and \(¬ψ\) (label 3), and look for a
+derivation of \(⊥\); three applications of \({→}\mathrm{I}\) will
+finish.}
+\step{Choose which negation fires.}{There is no direct way to \(ψ\) or to \(¬φ\) from the three hypotheses,
+but under the extra hypothesis \(φ → ψ\) we can derive \(¬φ\).}{Each of the three hypotheses is a negation, so each can produce \(⊥\) by
+\({→}\mathrm{E}\), if we can derive what it negates: \(ψ\), or \(¬φ\),
+or \(¬(φ → ψ)\). We aim for \(¬(φ → ψ)\): assume \(φ → ψ\) (label 2) and
+look for \(⊥\).}
+\step{Refute \(φ\).}{Under \(φ → ψ\) and \(¬ψ\), the formula \(φ\) would give \(ψ\), which is
+refuted.}{Assume \(φ\) (label 1). By \({→}\mathrm{E}\) with \(φ → ψ\) we get
+\(ψ\), and \({→}\mathrm{E}\) with \(¬ψ\) gives \(⊥\). By
+\({→}\mathrm{I}\), cancelling 1, we get \(¬φ\).}
+\step{Refute \(φ → ψ\).}{\(¬¬φ\) says exactly that \(¬φ\) is absurd.}{Now \({→}\mathrm{E}\) with \(¬φ\) and \(¬¬φ\) gives \(⊥\), and
+\({→}\mathrm{I}\), cancelling 2, gives \(¬(φ → ψ)\).}
+\step{Close.}{Each \({→}\mathrm{I}\) ends one of the assumptions made in step 1, in
+reverse order.}{\({→}\mathrm{E}\) with \(¬¬(φ → ψ)\) gives \(⊥\). Then \({→}\mathrm{I}\)
+cancels 3, giving \(¬¬ψ\), then 4, then 5. No hypothesis is left open,
+and RAA was never used. ∎}
+\end{steps}
+
+The pattern is typical for double negations: to use a hypothesis
+\(¬¬χ\), derive \(¬χ\), that is, derive \(⊥\) from \(χ\). The converse
+direction, ``\(←\)'', is \full{exercise 9.10}. Classically
+both directions are trivial, since \(¬¬χ\) can be replaced by \(χ\).
+
+\head{What is lost}
+
+Some classical laws are missing on purpose. The following are
+classically derivable (for the propositional ones see
+\xref{it-VI-3.5}{Theorem 3.5} (g) and (h) and
+\xref{ex-VI-3.12}{exercises 3.12}--\full{3.14}) but
+\emph{not} intuitionistically derivable, as \xref{sec-VI-10}{section 10}
+proves with small models (\xref{it-VI-10.8}{Proposition 10.8},
+\full{exercises 9.12}, \xref{ex-VI-10.2}{10.2} and
+\full{10.14}):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(φ ∨ ¬φ\) (\emph{excluded middle}) and \(¬¬φ → φ\) (\emph{double
+  negation elimination});
+\item
+  \(¬(φ ∧ ψ) → (¬φ ∨ ¬ψ)\), the converse of 9.3 (d), and
+  \((φ → ψ) ∨ (ψ → φ)\);
+\item
+  \(¬∀x\,φ(x) → ∃x\,¬φ(x)\), the converse of 9.3 (i), and
+  \(∀x\,¬¬φ(x) → ¬¬∀x\,φ(x)\);
+\item
+  \(((φ → ψ) → φ) → φ\) (\emph{Peirce's law}).
+\end{itemize}
+
+``Not derivable'' means: not every instance is derivable. Some instances
+are derivable, for example \(⊥ ∨ ¬⊥\).
+
+\figVInineOneWay
+
+\head{Three ways to be classical}
+
+\nexttarget{it-\bookid-9.8}\statement{Proposition 9.8}{Three ways to be classical}{}{For each formula \(ψ\) with free variables \(x_{1}\), \(\ldots\),
+\(x_{n}\), let EM contain the sentence \(∀x_{1}\ldots∀x_{n}\,(ψ ∨ ¬ψ)\)
+and DN the sentence \(∀x_{1}\ldots∀x_{n}\,(¬¬ψ → ψ)\). (For a
+propositional formula there are no quantifiers in front.) For every set
+\(Γ\) and every formula \(φ\), the following are equivalent: (i)
+\(Γ ⊢ φ\); (ii) \(Γ ∪ \mathrm{EM} ⊢_{i} φ\); (iii)
+\(Γ ∪ \mathrm{DN} ⊢_{i} φ\).}
+
+For propositional formulas this is \full{exercise 3.15},
+with \(⊢_{i}\) in place of \(⊢^{-}\), and its answer gives the proof. In
+outline:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  each application of RAA, from a derivation of \(⊥\) from \(¬ψ\), can
+  be replaced by \({→}\mathrm{I}\) (giving \(¬¬ψ\)) followed by
+  \({→}\mathrm{E}\) with \(¬¬ψ → ψ\);
+\item
+  each \(¬¬ψ → ψ\) is derivable without RAA from \(ψ ∨ ¬ψ\), by
+  \({∨}\mathrm{E}\) and ex falso;
+\item
+  and each \(ψ ∨ ¬ψ\) is classically derivable
+  (\xref{it-VI-3.5}{Theorem 3.5} (h)).
+\end{itemize}
+
+In predicate logic the same argument works, with \({∀}\mathrm{E}\) to
+remove the quantifiers in front and \({∀}\mathrm{I}\) to add them. The
+new hypotheses are sentences, so they do not disturb the conditions on
+variables.
+
+The quantifiers in front are needed. Suppose that \(∀x\,(P(x) ∨ ¬P(x))\)
+were intuitionistically derivable from finitely many formulas \(ψ ∨ ¬ψ\)
+without them, and let \(χ\) be the conjunction of these formulas. By
+\xref{it-VI-9.4}{Proposition 9.4} (b) and (d), \(⊢_{i} ¬¬χ\), so by
+\full{exercise 9.1} also \(⊢_{i} ¬¬∀x\,(P(x) ∨ ¬P(x))\),
+which is false.
+
+So RAA, excluded middle and double negation elimination are three forms
+of one principle. Peirce's law is a fourth.
+
+\head{Example: an irrational power (cf. van Dalen, §6.1)}
+
+\emph{Claim:} there are irrational numbers \(a\) and \(b\) such that
+\emph{\(a\)} raised to the power \(b\) is rational.
+
+\emph{A classical proof.} Let \(r\) be \(\sqrt{2}\) raised to the power
+\(\sqrt{2}\). Either \(r\) is rational or it is not. If it is, take
+\(a = b = \sqrt{2}\). If not, take \(a = r\) and \(b = \sqrt{2}\): then
+\emph{\(a\)} raised to the power \(b\) is \(\sqrt{2}\) raised to the
+power \(\sqrt{2} · \sqrt{2}\), that is \((\sqrt{2})^{2} = 2\), which is
+rational. Either way the claim holds.
+
+\figVInineIrrational
+
+\emph{What BHK asks for.} A proof of ``\(∃a\,∃b\) (\(\ldots\))'' must
+produce \(a\) and \(b\). The proof above does not: it uses excluded
+middle for the statement ``\(r\) is rational'' and never decides which
+case holds. (In fact \(r\) is irrational, but that is the
+Gelfond--Schneider theorem, a deep result.)
+
+\emph{A constructive proof.} Take \(a = \sqrt{2}\) and
+\(b = \operatorname{log}_{2}\) 9. Then
+
+\display{\sqrt{2}^{\,\log_2 9} = 2^{\frac{1}{2}\log_2 9} = 2^{\log_2 3} = 3}
+
+which is rational. Here \(\sqrt{2}\) is irrational
+(\xref{sec-I-12}{Book I, section 12}), and so is \(b\): if
+\(\operatorname{log}_{2}9 = m/n\) with integers \(m\), \(n ≥ 1\), then
+\(9^{n} = 2^{m}\), an odd number equal to an even one.
+
+This proof names the pair. Both proofs are correct classically; only the
+second one is a proof in the sense of BHK, and only the second one tells
+you what \(a\) and \(b\) are.
+
+\begin{mistakes}
+\mistake{Thinking that intuitionistic logic says \(φ ∨ ¬φ\) is false.}{It only fails to derive it; it derives \(¬¬(φ ∨ ¬φ)\), so the negation
+of excluded middle is refutable.}
+\mistake{Thinking that ex falso is dropped.}{Only RAA is dropped; ex falso (from \(⊥\), anything) stays.}
+\mistake{Confusing the two proofs by contradiction.}{Assuming \(φ\) and deriving \(⊥\) proves \(¬φ\) by \({→}\mathrm{I}\),
+and is allowed; assuming \(¬φ\) and deriving \(⊥\) ``proves'' \(φ\) by
+RAA, and is not.}
+\mistake{Thinking that every classical equivalence breaks.}{Many survive, such as \(¬(φ ∨ ψ) ↔ (¬φ ∧ ¬ψ)\) and \(¬∃x\,φ ↔ ∀x\,¬φ\);
+often only one direction fails, as in \(¬(φ ∧ ψ) → (¬φ ∨ ¬ψ)\).}
+\end{mistakes}
+
+\takeaway{Intuitionistic logic is natural deduction without RAA, and it is the logic of proofs in the BHK sense, where \(∨\) and \(∃\) must be witnessed. RAA, excluded middle and double negation elimination are equivalent additions that turn it into classical logic.}
+
+\exercisehead{Exercises}
+
+\exercise{9.3}{}{}{Give an intuitionistic derivation of \(¬¬(φ → ψ) → (φ → ¬¬ψ)\) (cf. van
+Dalen, ch. 6, ex. 2).}
+\exercise{9.5}{}{}{Give intuitionistic derivations of \(¬(φ → ψ) → ¬ψ\) and of
+\(¬(φ → ψ) → ¬¬φ\).}
+\exercise{9.7}{}{}{Using the BHK interpretation, describe a construction that proves
+\(((φ ∧ ψ) → σ) → (φ → (ψ → σ))\), and one that proves \(φ → ¬¬φ\). Then
+explain in a few sentences why BHK does not give a proof of \(¬¬φ → φ\).}
+\exercise{9.8}{}{}{Compute the Gödel--Gentzen translations \((p ∨ ¬p)^{∘}\) and
+\((∃x\,P(x))^{∘}\), for an atom \(p\) and a unary relation symbol \(P\).
+Show that \(⊢_{i} (p ∨ ¬p)^{∘}\).}
+\exercise{9.9}{}{}{Give intuitionistic derivations of \((φ ∨ ψ) → ¬(¬φ ∧ ¬ψ)\) and of
+\(∃x\,φ(x) → ¬∀x\,¬φ(x)\). Then show that if \(¬(¬φ ∧ ¬ψ) → (φ ∨ ψ)\)
+were intuitionistically derivable for all \(φ\) and \(ψ\), so would be
+\(φ ∨ ¬φ\).}

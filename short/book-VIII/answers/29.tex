@@ -1,0 +1,51 @@
+\answerhead{sec-\bookid-29}{29}{Arguing inside a topos: the internal language in practice}
+
+\answer{29.1}{}{The formula is \(∀b ∈ R\,(ab = 0 ⇒ b = 0)\). It says that the geometric
+sequent \(ab = 0 ⊢ b = 0\), in the variable \(b\), is valid. So by
+\xref{it-VIII-29.3}{Proposition 29.3} it holds in
+\(\operatorname{Sh}(X)\) if and only if no \(a_{x}\) is a zero divisor
+in \(R_{x}\). For \(t\): let \(tb = 0\) on an open set \(V\). Then
+\(b = 0\) on \(V ∖ \{0\}\), and by continuity \(b = 0\) on \(V\). So
+\(t\) is not a zero divisor.}
+\answer{29.2}{}{(a) No: this shows \(¬¬\operatorname{inv}(a)\).
+
+(b) Yes.
+
+(c) Yes: three applications of the rule for \(∃\).
+
+(d) No: this is the axiom of choice.
+
+(e) Yes: unique choice.
+
+(f) No: excluded middle; a function may be 0 on one part of the space
+only.}
+\answer{29.3}{}{(a) Assume \(φ ⇒ ¬¬ψ\), \(¬¬φ\) and \(¬ψ\). If \(φ\), then \(¬¬ψ\), a
+contradiction. So \(¬φ\), a contradiction. Hence \(¬¬ψ\).
+
+(b) Assume \(¬¬φ\), \(¬¬ψ\) and \(¬(φ ∧ ψ)\). If \(φ\), then \(ψ\) leads
+to a contradiction, so \(¬ψ\), a contradiction. So \(¬φ\), a
+contradiction. ∎
+
+\emph{Outside.} In \(\operatorname{Sh}(X)\), (b) says that the
+intersection of two dense open sets is dense. For (a), let \(W_{1}\) be
+the largest open set forcing \(φ\) and \(W_{2}\) the one forcing \(ψ\).
+If \(W_{1}\) is dense and \(W_{2} ∩ W_{1}\) is dense in \(W_{1}\), then
+\(W_{2}\) is dense: a dense open subset of a dense open set is dense.}
+\answer{29.6}{}{If \((ab)c = 1\), then \(a(bc) = 1\). If \(v(a + b) = 1\), then \(va\)
+or \(1-va=vb\) is invertible, since \(R\) is local; so \(a\) or \(b\) is
+invertible. Outside: if \(a + b\) has no zero on \(U\), then \(U\) is
+the union of the open sets where \(a ≠ 0\) and where \(b ≠ 0\). ∎}
+\answer{29.12}{Negation at a stalk speaks about one point, and negation in
+\(\operatorname{Sh}(X)\) about all points nearby.}{In a stalk, a ring in \(\mathbf{Set}\), \(a = 0\) or \(a ≠ 0\). In
+\(\operatorname{Sh}(ℝ)\), let \(ℝ ⊩ t^{+} = 0 ∨ ¬(t^{+} = 0)\) for
+\(t^{+}(x) = \operatorname{max}(x, 0)\). Then some neighbourhood \(V\)
+of 0 forces \(t^{+} = 0\), or no non-empty open subset of \(V\) does.
+Both are false.
+
+The second formula is valid by the Example of
+\xref{sec-VIII-14}{section 14}. In the stalk at 0 the germ of \(t\) is
+not invertible and not 0.
+
+There is no contradiction, because neither formula is a geometric
+sequent: \(¬(a = 0)\) and \(¬\operatorname{inv}(a)\) contain an
+implication inside the formula. ∎}

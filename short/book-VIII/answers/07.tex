@@ -1,0 +1,75 @@
+\answerhead{sec-\bookid-7}{7}{$Ω$ for sites, and subsheaves}
+
+\answer{7.2}{}{\({↓}W\) is closed: if \({↓}W\) covers \(V ⊆ U\), then \(V\) is a union
+of open subsets of \(W\), so \(V ⊆ W\). Conversely, let \(M\) be closed
+and \(W = ⋃M\). If \(V ⊆ W\), then \(V\) is the union of the sets
+\(V ∩ V^{\prime}\) with \(V^{\prime} ∈ M\), which lie in \(M\). So \(M\)
+covers \(V\), and \(V ∈ M\). So \(M = {↓}W\). ∎}
+\answer{7.3}{}{Write \(\operatorname{cl}(M)\) for the closure. First,
+\(\operatorname{cl}(M)\) is a sieve: if \(M\) covers \(f\), then
+\((fg)^{*}(M) = g^{*}(f^{*}(M))\) covers by stability. It contains
+\(M\), since \(M\) covers its members.
+
+(b) \(f ∈ h^{*}(\operatorname{cl}(M))\) if and only if \(M\) covers
+\(hf\), if and only if \(f^{*}(h^{*}(M))\) covers, if and only if
+\(f ∈ \operatorname{cl}(h^{*}(M))\). If \(M\) is closed, then
+\(\operatorname{cl}(M) = M\), and so \(h^{*}(M)\) is its own closure.
+
+(a) \(\operatorname{cl}(M)\) is closed: suppose it covers \(f\). For
+every \(g ∈ f^{*}(\operatorname{cl}(M))\), \(M\) covers \(fg\), that is
+\(g^{*}(f^{*}(M))\) covers. By transitivity \(f^{*}(M)\) covers, so
+\(f ∈ \operatorname{cl}(M)\). It is the smallest: if \(N ⊇ M\) is closed
+and \(M\) covers \(f\), then \(N\) covers \(f\), so \(f ∈ N\). ∎}
+\answer{7.5}{}{Let \(B(C)\) be the set of \(x\) for which \(S_{x} =\)
+\{\(f\;{:}\;x·f ∈ A_{i}\) for some \(i\)\} covers \(C\). It is a
+subpresheaf: \(S_{x}·g = g^{*}(S_{x})\) covers when \(S_{x}\) does. It
+is a sheaf by \xref{it-VIII-7.3}{Lemma 7.3}: if \(x·f ∈ B\) for all
+\(f\) in a covering sieve, then \(f^{*}(S_{x})\) covers
+\(\operatorname{dom}f\) for all these \(f\), so \(S_{x}\) covers \(C\)
+by transitivity.
+
+It contains every \(A_{i}\), since \(S_{x} = t_{C}\) for
+\(x ∈ A_{i}(C)\). If a subsheaf \(A\) contains all \(A_{i}\) and
+\(x ∈ B(C)\), then \(x·f ∈ A\) for all \(f\) in the covering sieve
+\(S_{x}\), so \(x ∈ A\). So \(B = ⋁A_{i}\). For the empty family,
+\(S_{x}\) is the empty sieve. So the smallest subsheaf 0 contains
+\(x ∈ E(C)\) if and only if the empty sieve covers \(C\). ∎}
+\answer{7.10}{For a given \(x\) and a given stage, either \(B\) can still be reached
+or it cannot, and both cases are decided at some later stage.}{The empty sieve never covers, because \(C\) has the arrow \(1_{C}\). So
+the smallest subsheaf is empty, and by
+\xref{it-VIII-7.5}{Proposition 7.5} (c), \(x ∈ ¬B\) if and only if no
+\(x·f\) lies in \(B\). Let \(x ∈ E(C)\) and \(g\;{:}\;D → C\). If some
+\(x·gh ∈ B\), then \(gh\) is in \(S =\) \{\(f\;{:}\;x·f ∈ B\) or
+\(x·f ∈ ¬B\)\}. If there is no such \(h\), then \(x·g ∈ ¬B\) and
+\(g ∈ S\). In both cases some \(gh ∈ S\). So \(S\) covers \(C\), and
+\(x ∈ B ∨ ¬B\) by \xref{it-VIII-7.5}{Proposition 7.5} (b). ∎}
+\answer{7.14}{\(a(P)\) is \(P\) with ``equal'' replaced by ``locally equal'' and
+``exists'' by ``exists locally''; translate ``injective'' and
+``surjective'' in the same way.}{\emph{Two facts.}
+
+(i) \(η(x) = η(y)\) in \(a(P)(C)\) if and only if \(x\) and \(y\) agree
+on a covering sieve. In \(P^{+}\) this is the definition of equality of
+classes, and \(P^{+} → P^{++}\) is monic
+(\xref{it-VIII-6.8}{Lemma 6.8}).
+
+(ii) For every \(z ∈ a(P)(C)\) there is a covering sieve on which
+\(z·f = η(x_{f})\) for some \(x_{f}\). This holds for each plus step
+(step 2 of the walkthrough of \xref{sec-VIII-6}{section 6}), and by
+transitivity for two. Recall \(a(φ) ∘ η = η ∘ φ\).
+
+\emph{If \(a(φ)\) is monic:} \(φ(x) = φ(y)\) gives
+\(a(φ)(η(x)) = a(φ)(η(y))\), so \(η(x) = η(y)\), and \(x\) and \(y\)
+agree on a cover by (i).
+
+\emph{If \(φ\) is locally injective:} let \(a(φ)(z) = a(φ)(w)\). By
+(ii), on a common covering sieve \(S\), \(z·f = η(x_{f})\) and
+\(w·f = η(y_{f})\). Then \(η(φ(x_{f})) = η(φ(y_{f}))\), so by (i) there
+is a covering sieve of \(\operatorname{dom}f\) on which
+\(φ(x_{f}·g) = φ(y_{f}·g)\). By local injectivity \(x_{f}·g\) and
+\(y_{f}·g\) agree on a further cover. So \(z\) and \(w\) agree on the
+composite cover of \(C\), and \(z = w\) since \(a(P)\) is separated.
+
+\emph{Isomorphisms.} \(\operatorname{Sh}(𝒞, J)\) is a topos, so an arrow
+is an isomorphism if and only if it is monic and epic
+(\xref{it-VII-7.3}{Book VII, Corollary 7.3}). Use the first part and
+\xref{it-VIII-7.8}{Theorem 7.8} (a). ∎}

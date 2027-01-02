@@ -1,0 +1,427 @@
+\sectionpage{24}{The classifying topos of a geometric theory}{after Mac Lane and Moerdijk, §X.4--7\par\lab{You need} \xref{sec-VIII-6}{section 6} (subcanonical sites); \xref{sec-VIII-17}{section 17} (morphisms into sheaves on a site); \xref{sec-VIII-22}{section 22} (coherent toposes, Deligne's theorem); \xref{sec-VIII-23}{section 23} (geometric theories and their calculus); \xref{sec-VII-29}{Book VII, section 29} (the classifying topos, first
+look)}
+
+
+\head{The question}
+
+\xref{sec-VIII-18}{Section 18} classified torsors and objects. Each time the
+classifying topos was found by hand. This section gives one construction
+for all geometric theories. The site is made from the formulas of the
+theory.
+
+\head{The idea}
+
+The site \(𝒞_{T}\) is the theory itself, drawn as a category. An object
+is a formula, thought of as ``the set of all \(x\) with \(φ(x)\)'',
+before any model is chosen. An arrow is a function that \(T\) can define
+and prove to be total and single-valued. A cover is a finite disjunction
+that \(T\) can prove.
+
+\figVIIItwentyfourRead
+
+A model turns this picture into real objects: \(φ\) becomes \(M(φ)\).
+Being a left exact functor means that \(=\) and \(∧\) are read
+correctly. Being continuous means that \(∨\), \(∃\) and \(⊥\) are read
+correctly. So models are continuous left exact functors, and these are
+geometric morphisms into \(ℬ(T)\).
+
+\seeit{\seelink{classifying-topos}{Classifying toposes}}
+
+\head{The formulas form a category}
+
+Throughout, \(T\) is a geometric theory in the sense of
+\xref{it-VIII-23.3}{Definition 23.3} (finite disjunctions), in a
+language \(L\) that is a set. ``\(T\)-provable'' refers to the calculus
+of \xref{it-VIII-23.6}{Definition 23.6}. Mac Lane and Moerdijk use
+``true in every model of \(T\) in every topos'' instead of
+``\(T\)-provable''. \xref{it-VIII-24.7}{Theorem 24.7} shows that the two
+agree.
+
+\nexttarget{it-\bookid-24.1}\statement{Definition 24.1}{Syntactic category}{Mac Lane and Moerdijk, §X.5}{The category \(𝒞_{T}\) has
+
+\begin{itemize}
+\item
+  as objects the geometric formulas in context, written
+  {[}\(x\).~\(φ\){]}, up to renaming of the variables in \(x\);
+\item
+  as arrows {[}\(x\).~\(φ\){]} \(→\) {[}\(y\).~\(ψ\){]}, where \(x\) and
+  \(y\) have no variable in common, the classes \([θ]\) of geometric
+  formulas \(θ\) in context \((x, y)\) for which the sequents
+
+  \display{\theta \vdash \varphi \wedge \psi, \qquad \varphi \vdash_x \exists y\, \theta, \qquad \theta \wedge \theta[y'/y] \vdash y = y'}
+
+  are \(T\)-provable. Two formulas are in the same class if each
+  \(T\)-provably implies the other.
+\end{itemize}}
+
+So \(θ\) says ``\(x\) is sent to \(y\)''. The three sequents say that
+\(θ\) is the graph of a function from \(φ\) to \(ψ\). The identity of
+{[}\(x\).~\(φ\){]} is given by \(φ ∧ x = x^{\prime}\). The composite of
+\([θ]\) : {[}\(x\).~\(φ\){]} \(→\) {[}\(y\).~\(ψ\){]} and \([τ]\) :
+{[}\(y\).~\(ψ\){]} \(→\) {[}\(z\).~\(χ\){]} is \(∃y\,(θ ∧ τ)\).
+
+\figVIIItwentyfourGraph
+
+\nexttarget{it-\bookid-24.2}\statement{Proposition 24.2}{Finite limits}{Mac Lane and Moerdijk, Lemma X.5.1}{\(𝒞_{T}\) is a small category with finite limits.
+
+(a) The terminal object is {[} .~\(⊤\){]}, with the empty context.
+
+(b) The pullback of \([θ]\) : {[}\(x\).~\(φ\){]} \(→\)
+{[}\(z\).~\(χ\){]} and \([τ]\) : {[}\(y\).~\(ψ\){]} \(→\)
+{[}\(z\).~\(χ\){]} is {[}\(x\), \(y\).~\(∃z\,(θ ∧ τ)\){]}, with the
+evident projections.
+
+(c) If \(φ ⊢_{x} ψ\) is \(T\)-provable, then \(φ ∧ x = x^{\prime}\)
+defines a monic {[}\(x\).~\(φ\){]} \(→\) {[}\(x\).~\(ψ\){]}. Every
+subobject of {[}\(x\).~\(ψ\){]} is of this form, and for two of them
+{[}\(x\).~\(φ\){]} \(≤\) {[}\(x\).~\(φ^{\prime}\){]} if and only if
+\(φ ⊢_{x} φ^{\prime}\) is \(T\)-provable.}
+
+\figVIIItwentyfourPullback
+
+\emph{Proof (sketch).} Each claim says that certain sequents are
+\(T\)-provable. They are the sequents one uses for functions between
+sets, and none needs more than \(∧\), \(∃\) and \(=\).
+
+\emph{A sample.} As a sample, we show that a composite satisfies the
+second sequent. We have \(φ ⊢ ∃y\,θ\). Also \(θ ⊢ ψ\) and \(ψ ⊢ ∃z\,τ\),
+so \(θ ⊢ θ ∧ ∃z\,τ\). By the Frobenius rule \(θ ⊢ ∃z\,(θ ∧ τ)\). Hence
+\(φ ⊢_{x} ∃y\,∃z\,(θ ∧ τ)\), and exchanging the quantifiers gives
+\(φ ⊢_{x} ∃z\,∃y\,(θ ∧ τ)\).
+
+\emph{Subobjects.} For the last part of (c), let \([θ]\) :
+{[}\(y\).~\(χ\){]} \(→\) {[}\(x\).~\(ψ\){]} be monic. Then \(θ\) is also
+the graph of an isomorphism from {[}\(y\).~\(χ\){]} to
+{[}\(x\).~\(∃y\,θ\){]}, and \(∃y\,θ ⊢_{x} ψ\). We omit the other checks;
+they are in Johnstone's \emph{Sketches of an Elephant}, section D1.4. ∎
+
+\head{The covers: disjunctions that \(T\) can prove}
+
+\nexttarget{it-\bookid-24.3}\statement{Definition 24.3}{Syntactic site}{Mac Lane and Moerdijk, §X.5}{A finite family of arrows \([θ_{i}]\) : {[}\(x_{i}\).~\(φ_{i}\){]} \(→\)
+{[}\(y\).~\(ψ\){]}, \(i = 1\), \(\ldots\), \(n\), \emph{covers}
+{[}\(y\).~\(ψ\){]} if
+
+\display{\psi \vdash_y \exists x_1\, \theta_1 \vee \cdots \vee \exists x_n\, \theta_n}
+
+is \(T\)-provable. (Here \(x_{i}\) is a list of variables. For \(n = 0\)
+the right side is \(⊥\).) Let \(J_{T}\) be the topology generated by
+these families. The topos \(ℬ(T) = \operatorname{Sh}(𝒞_{T}, J_{T})\) is
+the \emph{classifying topos} of \(T\). (Book VII writes
+\(\mathbf{Set}[T]\).)}
+
+\figVIIItwentyfourCover
+
+\nexttarget{it-\bookid-24.4}\statement{Proposition 24.4}{The site is good}{Mac Lane and Moerdijk, Lemma X.5.4}{The covering families form a basis, so \((𝒞_{T}, J_{T})\) is a site of
+finite type and \(ℬ(T)\) is coherent. The topology \(J_{T}\) is
+subcanonical: every representable presheaf is a sheaf.}
+
+\emph{Proof.} \emph{Basis.} An isomorphism covers, and covers compose,
+by the rules for \(∃\) and \(∨\). For stability let \([τ]\) :
+{[}\(z\).~\(χ\){]} \(→\) {[}\(y\).~\(ψ\){]}. Then \(χ ⊢ ∃y\,τ\) and
+\(τ ⊢ ψ ⊢ ⋁_{i}∃x_{i}\,θ_{i}\). By distributivity and Frobenius,
+\(χ ⊢ ⋁_{i}∃x_{i}∃y\,(τ ∧ θ_{i})\). This says that the pullbacks cover
+{[}\(z\).~\(χ\){]}.
+
+\emph{Subcanonical: the candidate.} Let the \([θ_{i}]\) cover
+{[}\(y\).~\(ψ\){]}, and let \([τ_{i}]\) : {[}\(x_{i}\).~\(φ_{i}\){]}
+\(→\) {[}\(z\).~\(χ\){]} be a matching family.
+
+\figVIIItwentyfourGlue
+
+Put
+
+\display{\rho = \textstyle\bigvee_i \exists x_i\, (\theta_i \wedge \tau_i), \quad \text{a formula in context } (y, z).}
+
+\emph{Subcanonical: \(ρ\) is an arrow.} Clearly \(ρ ⊢ ψ ∧ χ\). From
+\(ψ ⊢ ⋁_{i}∃x_{i}\,θ_{i}\) and \(φ_{i} ⊢ ∃z\,τ_{i}\) we get
+\(ψ ⊢ ∃z\,ρ\). That the family matches on the pullbacks means
+\(θ_{i} ∧ θ_{j} ∧ τ_{i} ∧ τ_{j}[z^{\prime}/z] ⊢ z = z^{\prime}\). (For
+\(i = j\), rename the variables \(x_{i}\) in the second copy.) So
+\(ρ ∧ ρ[z^{\prime}/z] ⊢ z = z^{\prime}\). Hence \(ρ\) is an arrow
+{[}\(y\).~\(ψ\){]} \(→\) {[}\(z\).~\(χ\){]}, and its composite with each
+\([θ_{i}]\) is \([τ_{i}]\).
+
+\emph{Subcanonical: it is the only one.} It is the only one: if \([σ]\)
+also has these composites, then \(σ ⊢ ψ ⊢ ⋁_{i}∃x_{i}\,θ_{i}\) gives
+\(σ ⊢ ρ\), and one functional formula that implies another with the same
+domain is equivalent to it. ∎
+
+\head{A model is a functor on formulas}
+
+\nexttarget{it-\bookid-24.5}\statement{Definition 24.5}{The functor of a model}{Mac Lane and Moerdijk, §X.4--5}{Let \(M\) be a model of \(T\) in a topos \(ℰ\). Put
+\(A_{M}\)({[}\(x\).~\(φ\){]}) \(= M(φ)\), and let \(A_{M}([θ])\) be the
+arrow \(M(φ) → M(ψ)\) with graph \(M(θ)\).}
+
+This makes sense by soundness (\xref{it-VIII-23.7}{Proposition 23.7}).
+The sequents of \xref{it-VIII-24.1}{Definition 24.1} hold in \(M\), so
+\(M(θ)\) is a subobject of \(M(φ) × M(ψ)\), and its projection to
+\(M(φ)\) is epic by the second sequent and monic by the third. In a
+topos it is then an isomorphism. The objects \(M(φ)\) and these arrows
+are what Mac Lane and Moerdijk call the \emph{definable} objects and
+arrows of \(M\).
+
+\head{The main theorem: models are maps into \(ℬ(T)\)}
+
+\nexttarget{it-\bookid-24.6}\statement{Theorem 24.6}{Classifying topos}{Mac Lane and Moerdijk, Theorem X.6.1}{For every cocomplete topos \(ℰ\) there is an equivalence of categories,
+natural in \(ℰ\),
+
+\display{\mathrm{Hom}(\mathcal{E}, \mathcal{B}(T)) \;\simeq\; \mathrm{Mod}(T, \mathcal{E}).}}
+
+Naturality means that for every geometric morphism \(h\;{:}\;ℱ → ℰ\) of
+cocomplete toposes the square
+
+\drawing{\begin{tikzcd}[ampersand replacement=\&]
+\mathrm{Hom}(\mathcal{E}, \mathcal{B}(T)) \arrow[r, "\simeq"] \arrow[d, "- \circ h"'] \& \mathrm{Mod}(T, \mathcal{E}) \arrow[d, "h^{*}"] \\
+\mathrm{Hom}(\mathcal{F}, \mathcal{B}(T)) \arrow[r, "\simeq"'] \& \mathrm{Mod}(T, \mathcal{F})
+\end{tikzcd}}{Composing with $h$ on the left is pulling models back along $h$ on the right.}
+
+commutes up to isomorphism.
+
+\head{Proof, step by step: the syntactic site classifies models (Theorem 24.6)}
+
+Let \(ℰ\) be a cocomplete topos.
+
+\begin{steps}
+\step{Reduction.}{\(𝒞_{T}\) has finite limits, so \xref{it-VIII-17.7}{Theorem 17.7}
+applies.}{\(\operatorname{Hom}(ℰ, ℬ(T))\) is equivalent to the category of
+continuous left exact functors \(A\;{:}\;𝒞_{T} → ℰ\).}
+\step{A model gives such a functor.}{\(M(⊤) = 1\) in the empty context, and \(M(∃z\,(θ ∧ τ))\) is the
+pullback of the arrows with graphs \(M(θ)\) and \(M(τ)\). The subobject
+\(M(∃x_{i}\,θ_{i})\) is the image of \(A_{M}([θ_{i}])\), so a provable
+cover is sent to a family whose images have union everything.}{\(A_{M}\) preserves identities and composition, is left exact and is
+continuous.}
+\step{Homomorphisms are natural transformations.}{}{Let \(H\;{:}\;M → N\). By \xref{it-VIII-23.8}{Theorem 23.8}, \(H_{x}\)
+restricts to an arrow \(M(φ) → N(φ)\) for each \(φ\). It also sends the
+graph \(M(θ)\) into the graph \(N(θ)\), and this is naturality for
+\([θ]\).
+
+Conversely let \(ν\;{:}\;A_{M} → A_{N}\) be natural, and let \(H_{X}\)
+be its component at {[}\(x\).~\(⊤\){]}, for \(x\) of sort \(X\). As both
+functors preserve products and monics, every component of \(ν\) is a
+restriction of a product of the \(H_{X}\). Naturality at the arrows
+given by \(g(x) = y\), and at the monics {[}\(x\).~\(R(x)\){]} \(→\)
+{[}\(x\).~\(⊤\){]}, says that \(H\) is a homomorphism. So \(M ↦ A_{M}\)
+is full and faithful.}
+\step{A functor gives an interpretation.}{\(A\) preserves finite products and monics, so these have the right
+form.}{Let \(A\) be continuous and left exact. Put
+\(M(X) = A\)({[}\(x\).~\(⊤\){]}) for each sort \(X\), let \(M(R)\) be
+the subobject \(A\)({[}\(x\).~\(R(x)\){]}) of \(A\)({[}\(x\).~\(⊤\){]}),
+and let \(M(g)\) be \(A\) applied to the arrow given by \(g(x) = y\).}
+\step{The two interpretations agree.}{}{\(M(φ) = A\)({[}\(x\).~\(φ\){]}) for every geometric \(φ\), by
+induction, as subobjects of \(M(x) = A\)({[}\(x\).~\(⊤\){]}).
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Terms.} \(A\) sends the arrow of \(𝒞_{T}\) given by \(t(x) = y\)
+  to \(M(t)\), by induction on \(t\), because \(A\) preserves composites
+  and finite products.
+\item
+  \emph{Atomic formulas and \(∧\).} In \(𝒞_{T}\), {[}\(x\).~\(t = s\){]}
+  is the equaliser of the arrows given by \(t(x) = y\) and \(s(x) = y\),
+  and {[}\(x\).~\(R(t)\){]} and {[}\(x\).~\(φ ∧ ψ\){]} are pullbacks.
+  \(A\) preserves them.
+\item
+  \emph{\(∨\) and \(⊥\).} The subobjects {[}\(x\).~\(φ\){]} and
+  {[}\(x\).~\(ψ\){]} cover {[}\(x\).~\(φ ∨ ψ\){]}, and the empty family
+  covers {[}\(x\).~\(⊥\){]}. \(A\) is continuous, so
+  \(A\)({[}\(x\).~\(φ ∨ ψ\){]}) is the union, and
+  \(A\)({[}\(x\).~\(⊥\){]}) \(= 0\).
+\item
+  \emph{\(∃\).} The projection {[}\(x\), \(y\).~\(φ\){]} \(→\)
+  {[}\(x\).~\(∃y\,φ\){]} is a cover. So \(A\)({[}\(x\).~\(∃y\,φ\){]}) is
+  the image of \(A\)({[}\(x\), \(y\).~\(φ\){]}) in
+  \(A\)({[}\(x\).~\(⊤\){]}).
+\end{itemize}}
+\step{\(M\) is a model.}{}{If \(φ ⊢_{x} ψ\) is an axiom, then {[}\(x\).~\(φ\){]} \(≤\)
+{[}\(x\).~\(ψ\){]} in \(𝒞_{T}\), and \(A\) preserves this. By step 5,
+\(M(φ) ≤ M(ψ)\).}
+\step{\(A ≅ A_{M}\).}{They agree on objects by step 5. The graph of \(A([θ])\) is
+\(A\)({[}\(x\), \(y\).~\(θ\){]}) \(= M(θ)\), so they agree on arrows.}{With step 3, \(M ↦ A_{M}\) is an equivalence.}
+\step{Naturality.}{}{For a geometric morphism \(h\;{:}\;ℱ → ℰ\), \(h^{*} ∘ A_{M} ≅ A_{N}\)
+with \(N = h^{*}M\). Indeed \(h^{*}(M(φ)) = (h^{*}M)(φ)\), by
+\xref{it-VIII-23.4}{Theorem 23.4}. ∎}
+\end{steps}
+
+\head{The generic model}
+
+Let \(U_{T}\) be the model in \(ℬ(T)\) that corresponds to the identity
+of \(ℬ(T)\). It corresponds to the functor \(y\;{:}\;𝒞_{T} → ℬ(T)\), so
+
+\display{U_T(\varphi) \cong y([x.\, \varphi]) \qquad \text{for every geometric formula } \varphi \text{ in context } x .}
+
+By naturality, the equivalence sends \(f\;{:}\;ℰ → ℬ(T)\) to
+\(f^{*}(U_{T})\). So every model \(M\) of \(T\) in \(ℰ\) is
+\(f^{*}(U_{T})\), up to isomorphism, for a morphism \(f\) that is unique
+up to isomorphism. The points of \(ℬ(T)\) are the models of \(T\) in
+\(\mathbf{Set}\).
+
+\figVIIItwentyfourSpace
+
+One may think of \(ℬ(T)\) as the \emph{space of models} of \(T\). Its
+points are the models in \(\mathbf{Set}\), and a morphism from \(ℰ\) is
+a model varying over \(ℰ\). The generic model is the model at a
+``generic point''. Among the geometric sequents it satisfies only those
+that \(T\) proves (\xref{it-VIII-24.7}{Theorem 24.7}). It may satisfy
+other, non-geometric statements that \(T\) does not prove: the Example
+has one.
+
+\nexttarget{it-\bookid-24.7}\statement{Theorem 24.7}{The generic model proves nothing extra}{Mac Lane and Moerdijk, Theorem X.7.1}{For geometric formulas \(φ\) and \(ψ\) in context \(x\) the following
+are equivalent:
+
+\nopagebreak
+
+(i) \(φ ⊢_{x} ψ\) is \(T\)-provable;
+
+(ii) \(φ ⊢_{x} ψ\) holds in every model of \(T\) in every topos;
+
+(iii) \(φ ⊢_{x} ψ\) holds in the generic model \(U_{T}\).}
+
+\emph{Proof.} (i) \(⇒\) (ii) is soundness
+(\xref{it-VIII-23.7}{Proposition 23.7}). (ii) \(⇒\) (iii) is clear, as
+\(U_{T}\) is a model.
+
+(iii) \(⇒\) (i): Let \(U_{T}(φ) ≤ U_{T}(ψ)\). These are the subobjects
+\(y\)({[}\(x\).~\(φ\){]}) and \(y\)({[}\(x\).~\(ψ\){]}) of
+\(y\)({[}\(x\).~\(⊤\){]}). So there is an arrow
+\(y\)({[}\(x\).~\(φ\){]}) \(→ y\)({[}\(x\).~\(ψ\){]}) over
+\(y\)({[}\(x\).~\(⊤\){]}).
+
+\figVIIItwentyfourOver
+
+As \(J_{T}\) is subcanonical, \(y\;{:}\;𝒞_{T} → ℬ(T)\) is full and
+faithful. So there is an arrow {[}\(x\).~\(φ\){]} \(→\)
+{[}\(x\).~\(ψ\){]} over {[}\(x\).~\(⊤\){]} in \(𝒞_{T}\), that is,
+{[}\(x\).~\(φ\){]} \(≤\) {[}\(x\).~\(ψ\){]} as subobjects. By
+\xref{it-VIII-24.2}{Proposition 24.2} (c), \(φ ⊢_{x} ψ\) is
+\(T\)-provable. ∎
+
+\head{Completeness: it is enough to look in \(\mathbf{Set}\)}
+
+The most useful consequence is \xref{it-VIII-24.8}{Theorem 24.8}. To
+know that a geometric sequent holds for all rings, or all local rings,
+in all toposes, it is enough to check the ordinary ones, in
+\(\mathbf{Set}\).
+
+\nexttarget{it-\bookid-24.8}\statement{Theorem 24.8}{Completeness for geometric logic}{Mac Lane and Moerdijk, Corollary X.7.2}{If a geometric sequent holds in every model of \(T\) in \(\mathbf{Set}\)
+(with empty sorts allowed), then it is \(T\)-provable. So it holds in
+every model of \(T\) in every topos.}
+
+\figVIIItwentyfourCircle
+
+\emph{Proof.} Let \(φ ⊢_{x} ψ\) hold in all \(\mathbf{Set}\)-models. The
+topos \(ℬ(T)\) is coherent by \xref{it-VIII-24.4}{Proposition 24.4}. By
+Deligne's theorem (\xref{it-VIII-22.9}{Theorem 22.9}) it has a
+sufficient set of points.
+
+Let \(p\) be one of them. Then \(p^{*}(U_{T})\) is a model of \(T\) in
+\(\mathbf{Set}\), by \xref{it-VIII-23.4}{Theorem 23.4}. By hypothesis
+the sequent holds in it, so \(p^{*}(U_{T}(φ)) ≤ p^{*}(U_{T}(ψ))\), again
+by \xref{it-VIII-23.4}{Theorem 23.4}. So \(p^{*}\) sends the inclusion
+of \(U_{T}(φ) ∧ U_{T}(ψ)\) in \(U_{T}(φ)\) to an isomorphism.
+
+This is true for a sufficient set of points, so the inclusion is an
+isomorphism, and \(U_{T}(φ) ≤ U_{T}(ψ)\). By
+\xref{it-VIII-24.7}{Theorem 24.7} the sequent is \(T\)-provable. ∎
+
+\emph{Consequence.} The classical calculus with contexts is sound in
+\(\mathbf{Set}\). So a geometric sequent that has a classical derivation
+from \(T\) is \(T\)-provable: excluded middle, \(⇒\) and \(∀\) can be
+removed from the proof. For finite disjunctions this strengthens
+\xref{it-VIII-23.9}{Theorem 23.9}. For infinitary geometric theories
+\xref{it-VIII-24.8}{Theorem 24.8} fails, since the classifying topos may
+have no points.
+
+\head{Example: the theory of one proposition}
+
+Let \(L\) have no sorts and one relation symbol \(P\) without arguments,
+and let \(T\) have no axioms. A model of \(T\) in \(ℰ\) is a subobject
+of 1.
+
+\emph{The site.} There are no variables, so the formulas are built from
+\(P\), \(⊤\) and \(⊥\) with \(∧\) and \(∨\). Up to provable equivalence
+they are \(⊥\), \(P\) and \(⊤\). These are different: \(P = 1\) is a
+\(\mathbf{Set}\)-model that refutes \(P ⊢ ⊥\), and \(P = 0\) refutes
+\(⊤ ⊢ P\). An arrow \(φ → ψ\) is a class of \(θ\) with \(θ ⊢ φ ∧ ψ\) and
+\(φ ⊢ θ\). So \(θ\) is \(φ\), and it exists iff \(φ ⊢ ψ\). Hence
+\(𝒞_{T}\) is equivalent to the ordered set \(⊥ < P < ⊤\).
+
+\figVIIItwentyfourOne
+
+\emph{The covers.} The empty family covers \(⊥\). A family covers \(P\)
+iff its disjunction is \(P\), so it must contain \(P\). A family covers
+\(⊤\) only if it contains \(⊤\), because \(P ∨ ⊥\) is only \(P\). So a
+sheaf \(F\) has \(F(⊥) = 1\), and there is no other condition.
+
+\emph{The topos.} A sheaf is a function \(F(⊤) → F(P)\). So
+\(ℬ(T) ≃ \mathbf{Set}^{→}\), which is also \(\operatorname{Sh}(S)\) for
+the Sierpiński space \(S\), with \(P\) the open point.
+\xref{it-VIII-24.6}{Theorem 24.6} says
+\(\operatorname{Hom}(ℰ, \operatorname{Sh}(S)) ≃ \operatorname{Sub}(1)\),
+ordered by inclusion. This is the topos version of
+\xref{it-IV-11.9}{Book IV, Theorem 11.9} (\xref{sec-IV-11}{section 11}):
+maps into \(S\) are open sets.
+
+\emph{The generic model.} \(U_{T}(P) = y(P)\) is the function \(∅ → 1\).
+The subobjects of 1 are \(0 < U_{T}(P) < 1\), so \(¬U_{T}(P) = 0\), and
+\(U_{T}(P) ∨ ¬U_{T}(P) = U_{T}(P) ≠ 1\). Also \(¬¬U_{T}(P) = 1\),
+although \(⊤ ⊢ ¬¬P\) fails in the \(\mathbf{Set}\)-model \(P = 0\).
+
+The sequent \(⊤ ⊢ P ∨ ¬P\) holds in both \(\mathbf{Set}\)-models,
+\(P = 0\) and \(P = 1\), but not in \(U_{T}\). This does not contradict
+\xref{it-VIII-24.7}{Theorems 24.7} and \xref{it-VIII-24.8}{24.8},
+because sequents with \(¬\) inside are not geometric.
+
+
+\begin{mistakes}
+\mistake{Confusing \(𝒞_{T}\) with the category of models.}{\(𝒞_{T}\) is small and made of formulas. The models are functors on it.}
+\mistake{Applying \xref{it-VIII-24.8}{Theorem 24.8} to a sequent with \(¬\),
+\(⇒\) or \(∀\) inside.}{Only geometric sequents may be tested in \(\mathbf{Set}\) (Example,
+\full{exercise 24.9}).}
+\mistake{Testing only \(\mathbf{Set}\)-models with non-empty sorts.}{All models count. The sequent \(⊤ ⊢ ∃x\,(x = x)\) in the empty context
+is refuted only by an empty model.}
+\mistake{Looking for the generic model in \(\mathbf{Set}\).}{It lives in \(ℬ(T)\). It satisfies no geometric sequent beyond the
+\(T\)-provable ones, while a single \(\mathbf{Set}\)-model usually does.}
+\end{mistakes}
+
+\takeaway{A geometric theory \(T\) has a classifying topos
+\(ℬ(T) = \operatorname{Sh}(𝒞_{T}, J_{T})\), built from its formulas and
+provable covers, with
+\(\operatorname{Hom}(ℰ, ℬ(T)) ≃ \operatorname{Mod}(T, ℰ)\) for every
+cocomplete topos \(ℰ\). Its generic model satisfies exactly the
+\(T\)-provable geometric sequents. By Deligne's theorem these are
+exactly the ones true in all models in \(\mathbf{Set}\).}
+
+\exercisehead{Exercises}
+
+\exercise{24.1}{}{cf. Mac Lane and Moerdijk, ch. X, ex. 1}{Show that the product of {[}\(x\).~\(φ\){]} and {[}\(y\).~\(ψ\){]} in
+\(𝒞_{T}\) is {[}\(x\), \(y\).~\(φ ∧ ψ\){]}.}
+\exercise{24.6}{}{}{Let \(T\) have no sorts, two relation symbols \(P\) and \(Q\) without
+arguments, and the axioms \(P ∧ Q ⊢ ⊥\) and \(⊤ ⊢ P ∨ Q\). Compute
+\(𝒞_{T}\) and \(J_{T}\), and show that
+\(ℬ(T) ≃ \mathbf{Set} × \mathbf{Set}\).}
+\exercise{24.8}{}{}{Show that in every commutative ring in every topos,
+\(xy = 1 ∧ x^{2} = 0 ⊢ 0 = 1\) holds, in context \((x, y)\). Give two
+arguments: by \xref{it-VIII-24.8}{Theorem 24.8}, and by a direct
+derivation.}
+\exercise{24.12}{◆}{cf. Mac Lane and Moerdijk, ch. X, ex. 7}{Let \(T\) have no sorts and a relation symbol \(R_{u}\), without
+arguments, for each finite sequence \(u\) of zeros and ones, with the
+axioms \(⊤ ⊢ R_{∅}\); \(R_{u} ⊢ R_{v}\) if \(v\) is an initial segment
+of \(u\); \(R_{u} ⊢ R_{u0} ∨ R_{u1}\); and \(R_{u} ∧ R_{v} ⊢ ⊥\) if
+neither of \(u\), \(v\) is an initial segment of the other. (Here \(u0\)
+and \(u1\) are \(u\) followed by 0 and by 1.)
+
+(a) Show that the models in \(\mathbf{Set}\) correspond to the infinite
+binary sequences.
+
+(b) Deduce that \(R_{u} ⊢ R_{v}\) is \(T\)-provable only if \(v\) is an
+initial segment of \(u\).}
+\exercise{24.13}{◆}{}{Show that the following are equivalent: \(⊤ ⊢ ⊥\), in the empty context,
+is \(T\)-provable; \(ℬ(T)\) is degenerate; \(T\) has no model in
+\(\mathbf{Set}\).}
+
+\hinthead
+
+\hint{24.12}{For (a), how many sequences \(u\) of length \(n\) have \(R_{u}\) true?
+For (b), find a model for each pair \(u\), \(v\).}
+\hint{24.13}{What are \(U_{T}(⊤)\) and \(U_{T}(⊥)\) in the empty context?}

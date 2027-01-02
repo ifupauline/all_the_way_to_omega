@@ -1,0 +1,229 @@
+\sectionpage{4}{Equations}{\lab{You need} \xref{sec-0-1}{section 1} (fractions); \xref{sec-0-2}{section 2} (factorising); \xref{sec-0-3}{section 3} (square roots)}
+
+
+\head{The question}
+
+Which numbers make an equation true, and how do we find all of them?
+
+\head{The idea}
+
+An equation is a balance, and each allowed move keeps it level.
+
+\figOfourBalance
+
+Each move can also be undone (subtract what you added, divide by what
+you multiplied), so it neither adds nor loses solutions. Multiplying by
+0 cannot be undone: it turns every equation into \(0 = 0\). That is why
+the number must not be 0, and why dividing by an expression that might
+be 0, such as \(x\), can lose a solution.
+
+\head{The allowed moves}
+
+To \emph{solve} an equation is to find all its \emph{solutions}: all
+values of the unknown that make it true.
+
+\statement{Rules}{Allowed moves}{}{
+
+These moves turn an equation into an \emph{equivalent} one, with exactly
+the same solutions:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  adding or subtracting the same quantity on both sides, if it is
+  defined for every value of the unknown (\(1/x\) is not);
+\item
+  multiplying or dividing both sides by the same number, provided it is
+  not 0.
+\end{itemize}
+
+}
+
+\subhead{Linear equations}
+
+An equation \(ax + b = 0\) with \(a ≠ 0\) has exactly one solution,
+\(x = {−}b/a\).
+
+\head{The zero-product rule}
+
+For real numbers \(A\) and \(B\): \(AB = 0 ⇔ A = 0\) or \(B = 0\).
+
+The zero-product rule holds because if \(AB = 0\) and \(A ≠ 0\),
+dividing by \(A\) gives \(B = 0\). It works only with 0 on one side,
+which is why we first move everything to one side and then factorise.
+
+\head{Quadratic equations}
+
+A quadratic equation is an equation \(ax^{2} + bx + c = 0\) with
+\(a ≠ 0\). If you can factorise the left side, use the zero-product
+rule.
+
+\statement{Rule}{The quadratic formula}{}{
+
+In every case you can use its \emph{discriminant} \(D = b^{2} − 4ac\):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  if \(D > 0\), there are two solutions, given by the formula below with
+  \(+\) and with \(−\);
+\item
+  if \(D = 0\), there is one solution, \(x = {−}b/(2a)\);
+\item
+  if \(D < 0\), there is no real solution.
+\end{itemize}
+
+\display{x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}}
+
+}
+
+\emph{Where the formula comes from.} Dividing by \(a\) and
+\emph{completing the square} gives an equivalent equation (expand the
+left side to check):
+
+\nopagebreak
+
+\display{ax^2 + bx + c = 0 \iff \left(x + \frac{b}{2a}\right)^2 = \frac{b^2 - 4ac}{4a^2}}
+
+A square is never negative, and the bottom \(4a^{2}\) is positive. That
+leaves three cases.
+
+\begin{itemize}
+\tightlist
+\item
+  if \(D < 0\) there is no solution;
+\item
+  if \(D = 0\), then \(x + b/(2a) = 0\);
+\item
+  if \(D > 0\), then \(x + b/(2a) = ± \sqrt{D}/(2a)\), which is the
+  formula.
+\end{itemize}
+
+So the discriminant counts the solutions. The picture shows the name
+``completing the square'' on an example.
+
+\figOfourComplete
+
+\head{Systems of two linear equations}
+
+Two equations in two unknowns \(x\) and \(y\), such as \(2x + 3y = 12\)
+and \(x − y = 1\), form a system. There are two ways to solve it:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  by \emph{substitution} (solve one equation for one unknown and put the
+  result into the other);
+\item
+  or by \emph{elimination} (add or subtract multiples of the equations
+  so that one unknown disappears).
+\end{itemize}
+
+A system of this kind has exactly one solution, no solution or
+infinitely many. Each linear equation in \(x\) and \(y\) describes a
+straight line, unless both its coefficients are 0
+(\xref{sec-0-6}{section 6}), and a solution of the system is a point on
+both lines. Two lines meet in one point, or are parallel and never meet,
+or are the same line.
+
+\figOfourLines
+
+\head{Example: one quadratic, two ways}
+
+Solve \(2x^{2} − 3x − 2 = 0\) in two ways, and then the system
+\(x + y = 5\), \(x − y = 1\).
+
+\emph{By factorising.} Try
+\((2x + 1)(x − 2) = 2x^{2} − 4x + x − 2 = 2x^{2} − 3x − 2\). So the
+equation is \((2x + 1)(x − 2) = 0\), and \(x = {−}1/2\) or \(x = 2\).
+
+\emph{By the formula.} Here \(a = 2\), \(b = {−}3\), \(c = {−}2\), so
+\(D = ({−}3)^{2} − 4 · 2 · ({−}2) = 9 + 16 = 25\) and \(x = (3 ± 5)/4\),
+that is \(x = 2\) or \(x = {−}1/2\).
+
+\emph{Check.} For \(x = 2\): \(8 − 6 − 2 = 0\). For \(x = {−}1/2\):
+\(2 · 1/4 + 3/2 − 2 = 1/2 + 3/2 − 2 = 0\).
+
+\emph{The system.} Adding the two equations eliminates \(y\):
+\(2x = 6\), so \(x = 3\), and then \(y = 5 − 3 = 2\). Check:
+\(3 + 2 = 5\) and \(3 − 2 = 1\).
+
+\begin{mistakes}
+\mistake{Losing a solution by dividing by \(x\).}{From \(x^{2} = 3x\), ``divide by \(x\)'' gives only \(x = 3\). Write
+instead \(x^{2} − 3x = 0\), so \(x(x − 3) = 0\), so \(x = 0\) or
+\(x = 3\).}
+\mistake{Using the zero-product rule with a number other than 0.}{\((x − 1)(x − 2) = 6\) does not give \(x − 1 = 6\) or \(x − 2 = 6\).
+Expand, \(x^{2} − 3x − 4 = 0\), so \((x − 4)(x + 1) = 0\) and \(x = 4\)
+or \(x = {−}1\).}
+\mistake{Sign slips in the formula.}{With \(b = {−}3\), \({−}b\) is \(+ 3\) and \(b^{2}\) is \(+ 9\); and
+\(2a\) divides the whole top, not only \(\sqrt{D}\).}
+\mistake{Squaring both sides and not checking.}{Check every candidate in the original equation
+(\xref{ex-0-4.10}{exercise 4.10}). Squaring can add false solutions,
+because \(a^{2} = b^{2}\) only gives \(a = ± b\).}
+\end{mistakes}
+
+\takeaway{Do to both sides only what can be undone. To solve a quadratic, bring
+everything to one side and factorise, or use the formula; the
+discriminant \(b^{2} − 4ac\) tells you how many solutions to expect.}
+
+\exercisehead{Exercises}
+
+\exercise{4.1}{}{}{Solve:
+
+(a) \(3x − 7 = 11\);
+
+(b) \(5 − 2x = x + 14\);
+
+(c) \((x + 1)/3 = (x − 1)/2\);
+
+(d) \(2(x − 3) = 2x + 1\).}
+\exercise{4.2}{}{}{Solve by factorising:
+
+(a) \(x^{2} + x − 12 = 0\);
+
+(b) \(x^{2} = 7x\);
+
+(c) \(4x^{2} − 9 = 0\);
+
+(d) \(x^{2} + 6x + 9 = 0\).}
+\exercise{4.3}{}{}{Solve with the formula:
+
+(a) \(x^{2} − 4x + 1 = 0\);
+
+(b) \(2x^{2} + x − 6 = 0\);
+
+(c) \(x^{2} + x + 1 = 0\).}
+\exercise{4.4}{}{}{Without solving, find how many real solutions each equation has:
+
+(a) \(x^{2} − 6x + 9 = 0\);
+
+(b) \(3x^{2} − 2x + 5 = 0\);
+
+(c) \(x^{2} + 2x − 100 = 0\).}
+\exercise{4.5}{}{}{Solve the systems:
+
+(a) \(x + y = 7\), \(x − y = 3\);
+
+(b) \(2x + 3y = 12\), \(x − y = 1\);
+
+(c) \(x + 2y = 3\), \(2x + 4y = 5\).}
+\exercise{4.6}{}{}{Solve \(x(x − 3) = 4\).}
+\exercise{4.7}{}{}{Find two numbers whose sum is 10 and whose product is 21.}
+\exercise{4.8}{◆}{}{Solve \(x^{4} − 5x^{2} + 4 = 0\).}
+\exercise{4.9}{◆}{}{For which real numbers \(c\) does \(x^{2} + 4x + c = 0\) have two
+solutions, one solution, no solution?}
+\exercise{4.10}{◆}{}{Solve \(\sqrt{x + 2} = x\).}
+
+\hinthead
+
+\hint{4.8}{Put \(y = x^{2}\). Solve the quadratic in \(y\) first, then go back to
+\(x\).}
+\hint{4.9}{Compute the discriminant; it depends on \(c\).}
+\hint{4.10}{Square both sides, solve, and then check each candidate in the original
+equation. Remember that \(√\) is never negative.}

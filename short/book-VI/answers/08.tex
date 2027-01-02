@@ -1,0 +1,14 @@
+\answerhead{sec-\bookid-8}{8}{Completeness and compactness}
+
+\answer{8.2}{}{If \(Γ_{0} ⊨ φ\) for a finite \(Γ_{0} ⊆ Γ\), then \(Γ ⊨ φ\), since every
+model of \(Γ\) is a model of \(Γ_{0}\). Conversely, if \(Γ ⊨ φ\), then
+\(Γ ⊢ φ\) by \xref{it-VI-8.7}{Theorem 8.7}, so \(Γ_{0} ⊢ φ\) for a
+finite \(Γ_{0} ⊆ Γ\) (\xref{it-VI-3.4}{Lemma 3.4} (e)), and
+\(Γ_{0} ⊨ φ\) by soundness. ∎
+
+(Alternatively: \(Γ ∪ \{¬φ\}\) has no model, so by
+\xref{it-VI-8.8}{Theorem 8.8} some finite part of it has none.)}
+\answer{8.7}{}{The sentence \(∃x(x < 0)\) is in the language and true in \(ℤ\). The
+only closed term is 0, so the only possible witness is 0, and
+\(∃x(x < 0) → 0 < 0\) is false in \(ℤ\), so it is not in
+\(\operatorname{Th}(⟨ℤ, < , 0⟩)\). ∎}

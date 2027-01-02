@@ -1,0 +1,356 @@
+\sectionpage{10}{Lawvere–Tierney topologies and their sheaves}{after Mac Lane and Moerdijk, §V.1--4\par\lab{You need} \xref{sec-VIII-6}{section 6}; \xref{sec-VIII-7}{section 7} (sheaves on a
+site, closed sieves); \xref{sec-VIII-8}{section 8}; \xref{sec-VIII-9}{section 9} (power objects, injectives, epics as coequalisers)}
+
+
+\head{The question}
+
+What is a sheaf when there is no site, but only a topos and an arrow
+\(j\;{:}\;Ω → Ω\) that means ``locally''?
+
+The sheaves for \(j\) form a topos, and they have a left exact associated sheaf functor. This section proves the first fact, states the second (\xref{it-VIII-10.9}{Theorem 10.9}), and shows that for presheaves nothing
+is new: the topologies are those of Grothendieck.
+
+\head{The idea}
+
+A topology is an operator ``locally'' on truth values. Its closure
+operator turns a property into the property ``it holds locally''. So
+\(A\) is dense when every element of \(E\) is locally in \(A\), and
+\(A\) is closed when being locally in \(A\) is the same as being in
+\(A\).
+
+\figVIIItenClosure
+
+A sheaf is an object that cannot tell a dense subobject from the whole.
+This is the sheaf condition of \xref{sec-VIII-6}{section 6} without
+sieves, without covers and without elements.
+
+\figVIIItenExtend
+
+The word ``closure'' is a warning as much as a help. The closure of a
+subset of a space commutes with unions. Here closure commutes with
+intersections and inverse images. Nothing about closed subsets of a
+space is meant.
+
+\head{From \(j\) to a closure operator}
+
+Let \(ℰ\) be a topos. A \emph{topology} on \(ℰ\) is an arrow
+\(j\;{:}\;Ω → Ω\) with
+\(j ∘ {\operatorname{true}} = \operatorname{true}\), \(j ∘ j = j\) and
+\(j ∘ ∧ = {∧} ∘ (j × j)\)
+(Mac Lane and Moerdijk,
+§V.1). Read \(j(p)\) as ``\(p\) holds locally''.
+
+We begin by replacing \(j\) with an operation on subobjects.
+
+\nexttarget{it-\bookid-10.1}\statement{Proposition 10.1}{Closure operators}{Mac Lane and Moerdijk, Proposition V.1.1}{Let \(j\;{:}\;Ω → Ω\) be any arrow. For \(A ∈ \operatorname{Sub}(E)\)
+let \(\operatorname{cl}(A)\) be the subobject with character
+\(j ∘ χ_{A}\). Then
+\(f^{-1}(\operatorname{cl}(B)) = \operatorname{cl}(f^{-1}(B))\) for
+every \(f\;{:}\;E → F\) and \(B ∈ \operatorname{Sub}(F)\). And \(j\) is
+a topology if and only if, for all \(E\) and all \(A\),
+\(B ∈ \operatorname{Sub}(E)\),
+
+\display{A\subseteq \operatorname{cl}(A),\qquad \operatorname{cl}(\operatorname{cl}(A))=\operatorname{cl}(A),\qquad \operatorname{cl}(A\cap B)=\operatorname{cl}(A)\cap\operatorname{cl}(B).}
+
+Conversely, a family of operators on all \(\operatorname{Sub}(E)\) that
+commutes with inverse images and has these three properties comes from
+exactly one topology.}
+
+\emph{Proof.} Both \(f^{-1}(\operatorname{cl}(B))\) and
+\(\operatorname{cl}(f^{-1}(B))\) have the character \(j ∘ χ_{B} ∘ f\).
+The first property is equivalent to \(j ∘ {\operatorname{true}} = \operatorname{true}\). Indeed, for \(A = E\) it says \(j ∘ {\operatorname{true}_{E}} = \operatorname{true}_{E}\). Conversely, if this holds for every object, let \(m\;{:}\;A ↣ E\) be the inclusion. Then \(m^{-1}(\operatorname{cl}(A)) = \operatorname{cl}(m^{-1}(A))\) is all of \(A\), and this says \(A ⊆ \operatorname{cl}(A)\). The other two are the other
+two equations, tested on characters.
+
+Conversely, a family that commutes with inverse images is a natural
+transformation of
+\(\operatorname{Hom}({−}, Ω) ≅ \operatorname{Sub}({−})\) to itself. By
+the Yoneda lemma it is composition with exactly one \(j\). ∎
+
+Mac Lane and Moerdijk write a bar over \(A\) for
+\(\operatorname{cl}(A)\). If \(A ⊆ B\), then \(A = A ∩ B\), so
+\(\operatorname{cl}(A) = \operatorname{cl}(A) ∩ \operatorname{cl}(B) ⊆ \operatorname{cl}(B)\):
+closure preserves the order.
+
+\head{Dense, closed, separated, sheaf}
+
+\nexttarget{it-\bookid-10.2}\statement{Definition 10.2}{Dense; closed; sheaf; separated}{Mac Lane and Moerdijk, §V.1 and §V.2}{Let \(j\) be a topology on \(ℰ\). A subobject \(A\) of \(E\) is
+\emph{dense} if \(\operatorname{cl}(A) = E\), and \emph{closed} if
+\(\operatorname{cl}(A) = A\).
+
+An object \(F\) is a \emph{\(j\)-sheaf} if for every dense monic
+\(m\;{:}\;A ↣ E\) every arrow \(A → F\) extends along \(m\) to exactly
+one arrow \(E → F\). \(F\) is \emph{separated} if there is always at
+most one extension.
+
+\(\operatorname{Sh}_{j}(ℰ)\) and $\operatorname{Sep}_j(\mathcal{E})$ are
+the full subcategories of \(ℰ\) on the sheaves and on the separated
+objects.}
+
+\nexttarget{it-\bookid-10.3}\statement{Lemma 10.3}{Dense and closed}{}{Let \(A ⊆ B ⊆ E\).
+
+(a) The closure of \(A\) as a subobject of \(B\) is
+\(\operatorname{cl}(A) ∩ B\), with \(\operatorname{cl}(A)\) formed in
+\(E\). So \(A\) is dense in \(B\) if and only if
+\(B ⊆ \operatorname{cl}(A)\). In particular \(A\) is dense in
+\(\operatorname{cl}(A)\).
+
+(b) Inverse images of dense subobjects are dense, and inverse images of
+closed subobjects are closed. So if \(m\;{:}\;A ↣ E\) is dense,
+\(m × 1\) : \(A × X → E × X\) is dense for every \(X\).
+
+(c) A composite of dense monics is dense. A subobject that is dense and
+closed is all of \(E\).}
+
+\emph{Proof.} (a) Apply \xref{it-VIII-10.1}{Proposition 10.1} to the
+inclusion \(B → E\): the inverse image of \(A\) is \(A\), and that of
+\(\operatorname{cl}(A)\) is \(\operatorname{cl}(A) ∩ B\).
+
+(b) By \xref{it-VIII-10.1}{Proposition 10.1},
+\(f^{-1}(\operatorname{cl}(A)) = \operatorname{cl}(f^{-1}(A))\). If
+\(\operatorname{cl}(A)\) is everything, so is this; if
+\(\operatorname{cl}(A) = A\), then \(f^{-1}(A)\) is its own closure. And
+\(m × 1\) is the inverse image of \(m\) along the projection.
+
+(c) If \(B ⊆ \operatorname{cl}(A)\) and \(\operatorname{cl}(B) = E\),
+then
+\(E = \operatorname{cl}(B) ⊆ \operatorname{cl}(\operatorname{cl}(A)) = \operatorname{cl}(A)\).
+The last statement is clear. ∎
+
+\head{Limits and exponentials of sheaves}
+
+We now check the parts of the definition of a topos one by one.
+
+\nexttarget{it-\bookid-10.4}\statement{Proposition 10.4}{Limits and exponentials}{Mac Lane and Moerdijk, Lemma V.2.1}{A finite limit in \(ℰ\) of sheaves is a sheaf. If \(F\) is a sheaf, so
+is \(F^{X}\) for \emph{every} object \(X\) of \(ℰ\). The same holds for
+separated objects.}
+
+\emph{Proof.} Let \(m\;{:}\;A ↣ E\) be dense. \(F\) is a sheaf if and
+only if composition with \(m\) is a bijection
+\(\operatorname{Hom}(E, F) → \operatorname{Hom}(A, F)\), for all such
+\(m\). A limit of bijections is a bijection, and
+\(\operatorname{Hom}(E, {−})\) preserves limits.
+
+For exponentials, the map
+\(\operatorname{Hom}(E, F^{X}) → \operatorname{Hom}(A, F^{X})\)
+corresponds to the map
+\(\operatorname{Hom}(E × X, F) → \operatorname{Hom}(A × X, F)\) given by
+the dense monic \(m × 1\). For separated objects read ``injection'' for
+``bijection''. ∎
+
+\head{The truth values of sheaves}
+
+\nexttarget{it-\bookid-10.5}\statement{Definition 10.5}{The object of closed truth values}{Mac Lane and Moerdijk, §V.2 and Lemma V.2.2}{Let \(n\;{:}\;Ω_{j} ↣ Ω\) be the equaliser of \(j\) and \(1_{Ω}\):
+\(Ω_{j} = \{p\;{:}\;j(p) = p\}\).}
+
+\begin{itemize}
+\tightlist
+\item
+  Since \(j ∘ j = j\), there is exactly one \(r\;{:}\;Ω → Ω_{j}\) with
+  \(n ∘ r = j\). Then \(n ∘ r ∘ n = j ∘ n = n\), so \(r ∘ n = 1\). So
+  \(Ω_{j}\) is a retract of \(Ω\), and it is injective
+  (\xref{it-VIII-9.10}{Theorem 9.10} and
+  \xref{ex-VIII-9.5}{exercise 9.5}).
+\item
+  Since \(j ∘ {\operatorname{true}} = \operatorname{true}\), there is
+  exactly one \(\operatorname{true}_{j}\;{:}\;1 → Ω_{j}\) with
+  \(n ∘ {\operatorname{true}_{j}} = \operatorname{true}\).
+\item
+  A subobject \(A\) of \(E\) is closed if and only if
+  \(j ∘ χ_{A} = χ_{A}\), that is, if \(χ_{A}\) factors through \(n\). So
+  \(\operatorname{Hom}(E,\Omega_j)\cong \operatorname{ClSub}(E)\), the
+  set of closed subobjects of \(E\), naturally in \(E\). Under this
+  bijection, \(r ∘ χ_{A}\) corresponds to \(\operatorname{cl}(A)\).
+\end{itemize}
+
+\figVIIItenRetract
+
+\head{Closed subobjects}
+
+\nexttarget{it-\bookid-10.6}\statement{Lemma 10.6}{Closed subobjects}{Mac Lane and Moerdijk, Lemmas V.2.3, V.2.4 and V.3.2}{(a) If \(m\;{:}\;A ↣ E\) is dense, then
+\(m^{-1}\;{:}\;\operatorname{ClSub}(E)\to \operatorname{ClSub}(A)\) is a
+bijection. So \(Ω_{j}\) is a sheaf.
+
+(b) A subobject \(A\) of a sheaf \(F\) is a sheaf if and only if it is
+closed in \(F\).
+
+(c) A subobject of a separated object is separated.}
+
+\emph{Proof.} (a) The inverse sends \(U\) to the closure in \(E\) of
+\(m ∘ U\). Indeed,
+\(m^{-1}(\operatorname{cl}(m ∘ U)) = \operatorname{cl}(m^{-1}(m ∘ U)) = \operatorname{cl}(U) = U\),
+because \(m\) is monic. And for \(V\) closed in \(E\),
+\(m ∘ m^{-1}(V) = V ∩ A\), and
+\(\operatorname{cl}(V ∩ A) = \operatorname{cl}(V) ∩ \operatorname{cl}(A) = V ∩ E = V\).
+By \xref{it-VIII-10.5}{Definition 10.5} this says that
+\(\operatorname{Hom}(E, Ω_{j}) → \operatorname{Hom}(A, Ω_{j})\) is a
+bijection.
+
+(b) \emph{If.} Let \(A\) be closed, \(m\;{:}\;D ↣ E\) dense and
+\(g\;{:}\;D → A\). Since \(F\) is a sheaf, \(D → A → F\) extends to
+exactly one \(h\;{:}\;E → F\). Then \(D ⊆ h^{-1}(A)\), and \(h^{-1}(A)\)
+is closed. So \(E = \operatorname{cl}(D) ⊆ h^{-1}(A)\), which means that
+\(h\) factors through \(A\). This gives an extension \(E → A\) of \(g\).
+
+\figVIIItenClosed
+
+It is the only one, because \(F\) is separated and \(A ↣ F\) is monic.
+
+\emph{Only if.} Let \(A\) be a sheaf. \(A\) is dense in
+\(\operatorname{cl}(A)\), so \(1_{A}\) extends to
+\(ρ\;{:}\;\operatorname{cl}(A) → A\). The two arrows
+\(\operatorname{cl}(A) → F\), the inclusion and
+\(\operatorname{cl}(A) → A → F\), agree on \(A\). Since \(F\) is
+separated they are equal. So \(\operatorname{cl}(A) ⊆ A\).
+
+(c) If two arrows \(E → A\) agree on a dense subobject, so do their
+composites with \(A ↣ C\). These are equal, and \(A ↣ C\) is monic. ∎
+
+\head{Sheaves form a topos}
+
+\nexttarget{it-\bookid-10.7}\statement{Theorem 10.7}{Sheaves form a topos}{Mac Lane and Moerdijk, Theorem V.2.5}{\(\operatorname{Sh}_{j}(ℰ)\) is a topos, with subobject classifier
+\(\operatorname{true}_{j}\;{:}\;1 → Ω_{j}\). The inclusion
+\(i\;{:}\;\operatorname{Sh}_{j}(ℰ) → ℰ\) preserves finite limits and
+exponentials.}
+
+\emph{Proof.} Finite limits and exponentials of sheaves, formed in
+\(ℰ\), are sheaves by \xref{it-VIII-10.4}{Proposition 10.4}. Because the
+subcategory is full, they are also limits and exponentials in
+\(\operatorname{Sh}_{j}(ℰ)\). In particular an arrow of sheaves is monic
+in \(\operatorname{Sh}_{j}(ℰ)\) if and only if it is monic in \(ℰ\).
+
+So by \xref{it-VIII-10.6}{Lemma 10.6} (b), the subobjects of \(F\) in
+\(\operatorname{Sh}_{j}(ℰ)\) are the closed subobjects of \(F\) in
+\(ℰ\). By \xref{it-VIII-10.5}{Definition 10.5} each of them corresponds
+to exactly one arrow \(χ\;{:}\;F → Ω_{j}\), and it is the pullback of
+\(\operatorname{true}_{j}\) along \(χ\), since \(n\) is monic. By
+\xref{it-VIII-10.6}{Lemma 10.6} (a), \(Ω_{j}\) is a sheaf. So
+\(\operatorname{Sh}_{j}(ℰ)\) is a topos (\xref{sec-VIII-8}{section 8}).
+∎
+
+\head{Sheafification: divide, embed, close up}
+
+\nexttarget{it-\bookid-10.9}\statement{Theorem 10.9}{The associated sheaf functor}{Mac Lane and Moerdijk, Theorem V.3.1}{The inclusion \(i\;{:}\;\operatorname{Sh}_{j}(ℰ) → ℰ\) has a left
+adjoint \(a\), and $a$ preserves finite limits. So \(a ⊣ i\) is a
+geometric morphism \(\operatorname{Sh}_{j}(ℰ) → ℰ\).}
+
+\note{The proof is in the full book.}
+
+\head{On presheaves: exactly the Grothendieck topologies}
+
+Which topologies \(j\) does a topos of presheaves have? They are the
+Grothendieck topologies of \xref{sec-VIII-5}{section 5}, written as
+arrows.
+
+\nexttarget{it-\bookid-10.11}\statement{Theorem 10.11}{Grothendieck topologies are Lawvere--Tierney topologies}{Mac Lane and Moerdijk, Theorems V.1.2, V.4.1 and V.4.2}{Let \(𝒞\) be a small category. There is a bijection between the
+Grothendieck topologies \(J\) on \(𝒞\) and the topologies \(j\) on
+\(\operatorname{PSh}(𝒞)\), given by
+
+\display{j_C(S)=\{\,f : S\text{ covers } f\,\},\qquad\qquad J(C)=\{\,S : j_C(S)=t_C\,\}.}
+
+If \(J\) and \(j\) correspond, then for \(A ⊆ E\) in
+\(\operatorname{PSh}(𝒞)\) and \(e ∈ E(C)\),
+
+(a) \(e ∈ \operatorname{cl}(A)\) if and only if \(\{f\;{:}\;e·f ∈ A\}\)
+covers \(C\);
+
+(b) a sieve \(S ⊆ y(C)\) is a dense subobject if and only if
+\(S ∈ J(C)\);
+
+(c) a presheaf is a \(j\)-sheaf if and only if it is a \(J\)-sheaf, and
+\(Ω_{j}\) is the \(Ω_{J}\) of \xref{sec-VIII-7}{section 7}.}
+
+\emph{Proof.} \emph{From \(J\) to \(j\).} \(j_{C}(S)\) is the closure of
+the sieve \(S\) in the sense of \xref{it-VIII-7.1}{Definition 7.1}. By
+\xref{it-VIII-7.2}{Lemma 7.2} it is natural in \(C\) and idempotent, and
+\(j_{C}(t_{C}) = t_{C}\). Finally,
+\(f^{*}(S ∩ T) = f^{*}(S) ∩ f^{*}(T)\) covers if and only if both
+\(f^{*}(S)\) and \(f^{*}(T)\) cover (\xref{sec-VIII-5}{section 5}), so
+\(j_{C}(S ∩ T) = j_{C}(S) ∩ j_{C}(T)\).
+
+\emph{From \(j\) to \(J\).} Let \(j\) be a topology on
+\(\operatorname{PSh}(𝒞)\). The maximal sieve is in \(J(C)\), because
+\(j ∘ {\operatorname{true}} = \operatorname{true}\). \emph{Stability:}
+if \(j_{C}(S) = t_{C}\) and \(h\;{:}\;D → C\), then
+\(j_{D}(h^{*}(S)) = h^{*}(j_{C}(S)) = t_{D}\).
+
+\emph{Transitivity:} let \(S ∈ J(C)\), and let \(R\) be a sieve on \(C\)
+with \(h^{*}(R) ∈ J(D)\) for all \(h\;{:}\;D → C\) in \(S\). Then
+\(h^{*}(j_{C}(R)) = j_{D}(h^{*}(R)) = t_{D}\), so \(h ∈ j_{C}(R)\). So
+\(S ⊆ j_{C}(R)\). Since \(j\) preserves the order,
+\(t_{C} = j_{C}(S) ⊆ j_{C}(j_{C}(R)) = j_{C}(R)\), and \(R ∈ J(C)\).
+
+\emph{Inverse to each other.} Start from \(J\). Then
+\(j_{C}(S) = t_{C}\) if and only if \(S\) covers \(1_{C}\), that is
+\(S ∈ J(C)\). Start from \(j\). Then \(f^{*}(S) ∈ J(D)\) if and only if
+\(f^{*}(j_{C}(S)) = j_{D}(f^{*}(S)) = t_{D}\), if and only if
+\(f ∈ j_{C}(S)\).
+
+\emph{(a) and (b).} The character of \(A\) sends \(e\) to
+\(S(e) = \{f\;{:}\;e·f ∈ A\}\). So \(e ∈ \operatorname{cl}(A)\) if and
+only if \(j_{C}(S(e)) = t_{C}\), if and only if \(S(e) ∈ J(C)\). For
+\(A = S ⊆ y(C)\) and \(e = f ∈ y(C)(D)\), \(S(e) = f^{*}(S)\). These
+sieves all cover if and only if \(S\) covers, by stability.
+
+\emph{(c), if \(P\) is a \(j\)-sheaf.} For \(S ∈ J(C)\), \(S\) is dense
+in \(y(C)\) by (b), so every arrow \(S → P\) extends to exactly one
+arrow \(y(C) → P\). By \xref{it-VIII-6.2}{Proposition 6.2}, \(P\) is a
+\(J\)-sheaf.
+
+\emph{(c), if \(P\) is a \(J\)-sheaf.} Let \(A ⊆ E\) be dense and
+\(σ\;{:}\;A → P\). For \(e ∈ E(C)\) the sieve \(S(e)\) covers \(C\) by
+(a), and the elements \(σ(e·f)\), for \(f ∈ S(e)\), form a matching
+family.
+
+An extension \(τ\) of \(σ\) must satisfy \(τ(e)·f = σ(e·f)\) for these
+\(f\). So \(τ(e)\) must be the unique amalgamation.
+
+Define \(τ\) in this way. It extends \(σ\), because \(S(e)\) is maximal
+for \(e ∈ A\). It is natural: for \(h\;{:}\;D → C\) and
+\(g ∈ S(e·h) = h^{*}(S(e))\), we have
+\((τ(e)·h)·g = σ(e·hg) = τ(e·h)·g\), and \(P\) is separated. So \(P\) is
+a \(j\)-sheaf. The elements of \(Ω_{j}(C)\) are the sieves \(S\) with
+\(j_{C}(S) = S\), the closed ones. ∎
+
+So \xref{it-VIII-10.7}{Theorem 10.7} gives a second proof that
+\(\operatorname{Sh}(𝒞, J)\) is a topos, and
+\xref{it-VIII-10.9}{Theorem 10.9} a second construction of the
+associated sheaf. The two constructions agree, because a left adjoint is
+unique up to isomorphism.
+
+\begin{mistakes}
+\mistake{Reading ``dense'' and ``closed'' as for subsets of a space.}{They refer to \(\operatorname{cl}(A)\), the part of \(E\) that is
+locally in \(A\). For open covers the closed subobjects of 1 are the
+\emph{open} sets.}
+\mistake{Requiring a sheaf to extend arrows along all monics.}{Only along dense monics, but then in exactly one way. Extension along
+all monics, without uniqueness, is injectivity.}
+\mistake{Testing whether \(A\) is closed in a presheaf \(E\), and concluding that
+\(A\) is a sheaf.}{Closed subobjects of \emph{sheaves} are sheaves. Every \(E\) is closed
+in itself.}
+\end{mistakes}
+
+\takeaway{A topology \(j\) on a topos is the same thing as a natural closure operator on subobjects, and on \(\operatorname{PSh}(𝒞)\) it is the same thing as a Grothendieck topology. The objects with unique extensions along dense monics form a topos with truth values \(\{p\;{:}\;j(p) = p\}\).}
+
+\exercisehead{Exercises}
+
+\exercise{10.3}{}{}{Let \(A ⊆ B ⊆ E\). Show that \(A\) is dense in \(E\) if and only if
+\(A\) is dense in \(B\) and \(B\) is dense in \(E\).}
+\exercise{10.4}{}{}{Let \(f\;{:}\;E → B\) be epic and \(A\) dense in \(E\). Show that
+\(∃_{f}(A)\) is dense in \(B\).}
+\exercise{10.7}{}{}{Show that a subobject \(U\) of 1 is a sheaf if and only if it is closed
+in 1. Deduce that 0 is a sheaf if and only if
+\(j ∘ {\operatorname{false}} = \operatorname{false}\).}
+\exercise{10.10}{◆}{}{Let \(m\;{:}\;A ↣ E\) be monic. Show that \(a(m)\) is an isomorphism if
+and only if \(m\) is dense.}
+\exercise{10.15}{★}{}{Let \(U\) be a subobject of 1, with character \(u\). Show that
+\(j(p) = (u ⇒ p)\) is a topology (the \emph{open} topology of \(U\)),
+that \(F\) is a \(j\)-sheaf if and only if the canonical arrow
+\(F → F^{U}\) is an isomorphism, and that
+\(\operatorname{Sh}_{j}(ℰ) ≃ ℰ/U\).}
+
+\hinthead
+
+\hint{10.10}{If \(m\) is dense, compare arrows from \(a(E)\) and from \(a(A)\) to a
+sheaf. If \(a(m)\) is an isomorphism, factor \(E → Ω_{j}\), the
+character of \(\operatorname{cl}(A)\), through \(η_{E}\).}
+\hint{10.15}{\(A\) is dense in \(E\) if and only if the part of \(E\) over \(U\) lies
+in \(A\). For the equivalence, look at \(Π\) along \(U → 1\).}

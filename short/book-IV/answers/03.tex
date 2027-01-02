@@ -1,0 +1,40 @@
+\answerhead{sec-\bookid-3}{3}{Subspaces and products}
+
+\answer{3.1}{}{\(A = Y ∩ (1/2, 2)\) is open in \(Y\); it is not open in \(ℝ\), since
+every interval around 1 contains numbers greater than 1.
+\(B = Y ∩ ({−}2, 0)\) is open in \(Y\), not in \(ℝ\) (look at \({−}1\)).
+\(C\) is open in \(ℝ\), hence in \(Y\,(C = Y ∩ C)\).
+
+\(D\) is open in neither: every set \(Y ∩ (a, b)\) containing 0 contains
+negative numbers of \(Y\). \(E = Y ∩ (ℝ ∖ \{0\})\) is open in \(Y\),
+since \(ℝ ∖ \{0\} = ({−}∞, 0) ∪ (0, + ∞)\) is open; it is not open in
+\(ℝ\) (look at \({−}1\)).}
+\answer{3.3}{}{A set open in \(A\) as a subspace of \(Y\) has the form \(A ∩ V\) with
+\(V\) open in \(Y\), so \(V = Y ∩ U\) with \(U\) open in \(X\), and
+\(A ∩ V = A ∩ Y ∩ U = A ∩ U\) because \(A ⊆ Y\). Conversely
+\(A ∩ U = A ∩ (Y ∩ U)\), with \(Y ∩ U\) open in \(Y\). So the two
+collections are equal. ∎}
+\answer{3.4}{}{\(\{n\} = ℤ ∩ (n − 1/2, n + 1/2)\), so every one-point set is open in
+\(ℤ\), and every subset, a union of one-point sets, is open. In
+\(K_{0}\): \(\{1\} = K_{0} ∩ (1/2, 2)\) and
+\(\{1/n\} = K_{0} ∩ (1/(n + 1), 1/(n − 1))\) for \(n ≥ 2\). But every
+open set of \(ℝ\) containing 0 contains an interval \((a, b)\) with
+\(a < 0 < b\), which contains \(1/n\) for every \(n > 1/b\); so it meets
+\(K_{0}\) in more than \(\{0\}\). ∎}
+\answer{3.9}{Images behave badly with intersections but well with unions, and open
+sets are unions of boxes.}{\(W\) is a union of basis elements \(U_{i} × V_{i}\)
+(\xref{it-IV-2.3}{Lemma 2.3}), and the image of a union is the union of
+the images (\xref{sec-I-2}{Book I, section 2}). Now
+\(π_{1}(U_{i} × V_{i}) = U_{i}\) if \(V_{i} ≠ ∅\), and \(∅\) if
+\(V_{i} = ∅\). So \(π_{1}(W)\) is a union of open sets of \(X\). ∎}
+\answer{3.12}{Write the open sets of \(Y\) as preimages under \(i\); then both sides
+of the equivalence talk about the same sets.}{For \(U\) open in \(X\), \(i^{-1}(U) = Y ∩ U\). These sets are exactly
+the open sets of the subspace topology, so it makes all of them open;
+and any topology on \(Y\) making all of them open contains \(𝒯_{Y}\). So
+\(𝒯_{Y}\) is the coarsest such topology.
+
+For \(g\;{:}\;A → Y\),
+\((i ∘ g)^{-1}(U) = g^{-1}(i^{-1}(U)) = g^{-1}(Y ∩ U)\). Since the open
+sets of \(Y\) are exactly the sets \(Y ∩ U\), the statement
+``\(g^{-1}(V)\) is open for every \(V\) open in \(Y\)'' says the same as
+``\((i ∘ g)^{-1}(U)\) is open for every \(U\) open in \(X\)''. ∎}

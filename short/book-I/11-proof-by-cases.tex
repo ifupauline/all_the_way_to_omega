@@ -1,0 +1,132 @@
+\sectionpage{11}{Proof by cases}{after Houston, chapter 22\par\lab{You need} \xref{sec-I-6}{section 6} (implications); \xref{sec-I-10}{section 10} (direct proof)}
+
+
+\head{The question}
+
+How do we prove one statement about objects that can take several
+different forms? For example, the modulus of a number is given by one
+formula when the number is positive and by another when it is negative.
+
+\head{The idea}
+
+When an object can take a few forms that behave differently, handle each
+form separately. Definitions by cases, such as the modulus, call for
+proofs by cases.
+
+\figIelevenRoads
+
+The danger is a missing case, so always say explicitly why your cases
+cover everything.
+
+When two cases are mirror images, handle one and say the other is the
+same by symmetry. Mathematicians write ``without loss of generality''
+for this.
+
+\head{What a proof by cases is}
+
+To prove \(P ⇒ Q\) \emph{by cases}, find cases \(C_{1}\), \(\ldots\),
+\(C_{k}\) that cover every possibility allowed by \(P\), and prove \(Q\)
+in each case.
+
+\display{\big(P \Rightarrow C_1 \vee C_2 \vee \cdots \vee C_k\big) \text{ and } \big(C_i \Rightarrow Q \text{ for each } i\big) \quad \text{give} \quad P \Rightarrow Q}
+
+The cases must be \emph{exhaustive}: together they cover every
+possibility. This is why proof by cases is also called proof by
+\emph{exhaustion}. The cases need not be exclusive, but exclusive cases
+are usually cleaner. Typical splits:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  every integer is even or odd, and not both;
+\item
+  more generally, every integer is \(3k\), \(3k + 1\) or \(3k + 2\) for
+  some integer \(k\) (division with remainder,
+  \xref{sec-I-14}{section 14});
+\item
+  every real \(x\) has \(x ≥ 0\) or \(x < 0\).
+\end{itemize}
+
+One refinement helps. Compute once in general form before splitting:
+write \(n = 3k + r\), expand, then try \(r = 0\), 1, 2.
+
+\head{Example: a sum that is always even}
+
+\emph{Claim:} \(n^{2} + n\) is even for every integer \(n\).
+
+\emph{Proof.} Every integer is even or odd.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(n\) is even, \(n = 2k\), and \(n^{2} + n = 2k(2k + 1)\), which is
+  even.
+\item
+  If \(n\) is odd, \(n = 2k + 1\), and
+  \(n^{2} + n = (2k + 1)(2k + 2) = 2(2k + 1)(k + 1)\), which is even. ∎
+\end{itemize}
+
+\emph{Looking back:} \(n^{2} + n = n(n + 1)\) is a product of two
+consecutive integers, and one of them is always even. The case split was
+hidden inside that sentence.
+
+\head{The modulus: a definition by cases}
+
+\nexttarget{it-\bookid-11.1}\statement{Definition 11.1}{Modulus}{}{The \emph{modulus} (or absolute value) of a real number \(x\) is
+
+\display{|x| = \begin{cases} x & \text{if } x \geq 0 \\ -x & \text{if } x < 0 \end{cases}}}
+
+Equivalently, \(| x| = \sqrt{x^{2}}\): in both cases \(| x| ≥ 0\) and
+\(| x|^{2} = x^{2}\).
+
+\figIelevenModulus
+
+\nexttarget{it-\bookid-11.2}\statement{Proposition 11.2}{}{}{For every real \(x\): \(| x| ≥ 0\), \(| {−}x| = | x|\), and
+\({−}|x| ≤ x ≤ | x|\).}
+
+\emph{Proof.} If \(x ≥ 0\), then \(| x| = x ≥ 0\), and
+\({−}|x| = {−}x ≤ 0 ≤ x = | x|\). If \(x < 0\), then
+\(| x| = {−}x > 0\), and \({−}|x| = x < 0 < | x|\).
+
+For \(| {−}x|\): if \(x > 0\), then \({−}x < 0\) and
+\(| {−}x| = x = | x|\); if \(x < 0\), then \({−}x > 0\) and
+\(| {−}x| = {−}x = | x|\); if \(x = 0\), both sides are 0. ∎
+
+\nexttarget{it-\bookid-11.3}\statement{Theorem 11.3}{Triangle inequality}{Houston, Theorem 22.7}{For all real \(x\) and \(y\), \(| x + y| ≤ | x| + | y|\). (Proof:
+\xref{ex-I-11.3}{exercise 11.3}.)}
+
+\begin{mistakes}
+\mistake{\emph{A missing case.} A ``proof'' forgets \(0 < x < 1\), which is exactly where the claim fails.}{Say in one sentence why the cases cover everything: ``every real \(x\)
+satisfies \(x ≤ 0\), \(0 < x < 1\) or \(x ≥ 1\)''.}
+\mistake{\emph{An unjustified ``without loss of generality''.} It is allowed only
+when the omitted case really is a mirror image.}{Check that swapping the two letters turns the statement into itself, as
+for \(| x + y| ≤ | x| + | y|\).}
+\mistake{\emph{Forgetting degenerate configurations.} Coincident points, the
+number 0 and the empty set break many arguments.}{List the extreme cases first and dispose of them.}
+\end{mistakes}
+
+\takeaway{Split into cases that provably cover everything, and prove the claim in
+each.}
+
+\exercisehead{Exercises}
+
+\exercise{11.1}{}{}{Prove that for every integer \(n\), \(n^{2}\) leaves remainder 0 or 1
+when divided by 4.}
+\exercise{11.3}{}{}{Prove the triangle inequality \(| x + y| ≤ | x| + | y|\) for all real
+\(x\), \(y\).}
+\exercise{11.4}{}{}{Prove that \(n^{3} − n\) is divisible by 3 for every integer \(n\),
+using the cases \(n = 3k\), \(3k + 1\), \(3k + 2\).}
+\exercise{11.5}{}{}{Prove that if \(n\) is odd, then \(n^{2} − 1\) is divisible by 8.}
+\exercise{11.6}{}{cf. Houston, ch. 22}{Prove that \(\operatorname{max}(x, y) = (x + y + | x − y|)/2\) for all
+real \(x\), \(y\).}
+\exercise{11.8}{}{}{Prove that \(n^{2} + 1\) is never divisible by 3.}
+\exercise{11.10}{◆}{}{Prove that among any three integers, two have an even sum.}
+\exercise{11.12}{◆}{cf. Houston, ch. 22}{Prove that \(\big||x| - |y|\big| \leq |x - y|\) for all real \(x\),
+\(y\).}
+
+\hinthead
+
+\hint{11.10}{There are only two parities, and three integers.}
+\hint{11.12}{Write \(x = (x − y) + y\) and apply \xref{it-I-11.3}{Theorem 11.3}.}

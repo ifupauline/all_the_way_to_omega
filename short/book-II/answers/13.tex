@@ -1,0 +1,36 @@
+\answerhead{sec-\bookid-13}{13}{Homomorphisms}
+
+\answer{13.1}{}{(a) Yes: \(3(m + n) = 3m + 3n\).
+
+(b) No: \(f(0) = 1 ≠ 0\).
+
+(c) Yes: \(| xy| = | x||y|\).
+
+(d) No: \((1 + 1)^{2} = 4\), but \(1^{2} + 1^{2} = 2\).
+
+(e) Yes:
+\(\operatorname{det}(AB) = \operatorname{det}A\,\operatorname{det}B\).}
+\answer{13.3}{}{If \(f\) is injective, only \(e\) maps to \(e = f(e)\). Conversely, if
+\(\operatorname{ker}f = \{e\}\) and \(f(a) = f(b)\), then
+\(f(ab^{-1}) = f(a)f(b)^{-1} = e\), so
+\(ab^{-1} ∈ \operatorname{ker}f = \{e\}\) and \(a = b\). ∎}
+\answer{13.6}{}{If \(a ∈ H\), then \(xax^{-1} = axx^{-1} = a ∈ H\). ∎}
+\answer{13.7}{With only two cosets on each side there is no room: the coset that is
+not \(H\) must be the complement of \(H\), whichever side you multiply
+on.}{For \(a ∈ H\), \(Ha = H = aH\). For \(a ∉ H\), \(Ha ≠ H\), so $Ha$ is
+the other right coset, \(G ∖ H\); likewise \(aH = G ∖ H\). So
+\(aH = Ha\) for every \(a\), and \(H\) is normal by
+\xref{it-II-13.8}{Proposition 13.8}. ∎}
+\answer{13.8}{}{No: \(rsr^{-1} = r^{2}s ∉ \{e, s\}\).}
+\answer{13.11}{}{A homomorphism \(f\) from \(ℤ_{n}\) is determined by \(k = f(1)\), since
+\(f(m) = mk\); and \(m ↦ mk\) is a well-defined homomorphism exactly
+when \(nk = 0\) in the target. \(ℤ_{4} → ℤ_{2}\): \(k = 0\) or 1, both
+allowed since \(4k = 0\) in \(ℤ_{2}\): two homomorphisms.
+\(ℤ_{2} → ℤ_{4}\): \(2k = 0\) in \(ℤ_{4}\), so \(k = 0\) or 2: two
+homomorphisms.}
+\answer{13.12}{}{It is the kernel of det, a homomorphism to \(ℝ^{*}\)
+(\xref{ex-II-13.1}{exercise 13.1}(e)), and kernels are normal. ∎}
+\answer{13.13}{}{\(e = ee ∈ HN\).
+\((hn)(h^{\prime}n^{\prime})^{-1} = h\,n\,n^{\prime -1}\,h^{\prime -1} = (hh^{\prime -1})(h^{\prime}\,n\,n^{\prime -1}\,h^{\prime -1})\),
+and the second factor is in \(N\) by normality. So \(HN\) passes the
+one-step test. ∎}

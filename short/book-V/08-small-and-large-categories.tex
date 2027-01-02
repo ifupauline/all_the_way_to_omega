@@ -1,0 +1,147 @@
+\sectionpage{8}{Small and large categories}{after Leinster, sections 3.2--3.3\par\lab{You need} \xref{sec-V-3}{section 3} (equivalence of categories); \xref{sec-V-7}{section 7} (sets described by maps); \xref{sec-I-17}{Book I, section 17} (comparing sizes by injections and
+bijections)}
+
+
+\head{The question}
+
+Some collections are too big to be sets: there is no set of all sets. This section measures the sizes of sets
+and says which categories are ``small''.
+
+\head{The idea}
+
+Category theory constantly forms ``the category of all \(X\)'', and
+these are too large to be sets. The small/large distinction keeps the
+paradoxes away.
+
+Cantor's theorem is the engine behind the size results: for any set
+\(A\), \(𝒫(A)\) is strictly bigger, so no set can contain a copy of
+every set.
+
+\figVeightTower
+
+In practice, a handful of size conditions (small, locally small) appear
+in the hypotheses of theorems, and it is worth knowing why.
+
+\head{Comparing two sets}
+
+To compare two sets, we do not count: we look for maps between them.
+
+\nexttarget{it-\bookid-8.1}\statement{Definition 8.1}{Comparing sizes}{}{For sets \(A\) and \(B\), write \(| A| ≤ | B|\) if there is an injection
+\(A → B\), and \(| A| = | B|\) if there is a bijection \(A → B\)
+(\xref{it-I-17.6}{Book I, Definition 17.6}). Write \(| A| < | B|\) if
+\(| A| ≤ | B|\) but not \(| A| = | B|\). On its own, \(| A|\) is given
+no meaning here.}
+
+\nexttarget{it-\bookid-8.2}\statement{Theorem 8.2}{Cantor--Bernstein}{Leinster 3.2.1}{If \(| A| ≤ | B|\) and \(| B| ≤ | A|\), then \(| A| = | B|\).}
+
+\head{There is no biggest set}
+
+The next three results go one step further each: beyond one set, there
+is always a bigger one; beyond a whole family of sets, there is always
+another set.
+
+\nexttarget{it-\bookid-8.3}\statement{Theorem 8.3}{Cantor}{Leinster 3.2.2}{For every set \(A\), \(| A| < | 𝒫(A)|\). Indeed, \(a ↦ \{a\}\) is an
+injection \(A → 𝒫(A)\), and no function \(A → 𝒫(A)\) is surjective
+(\xref{it-I-17.8}{Book I, Theorem 17.8}; \xref{ex-V-7.15}{exercise 7.15}
+gives a second proof).}
+
+\nexttarget{it-\bookid-8.4}\statement{Corollary 8.4}{}{Leinster 3.2.3}{For every set \(A\) there is a set \(B\) with \(| A| < | B|\): there is
+no biggest set.}
+
+\nexttarget{it-\bookid-8.5}\statement{Proposition 8.5}{}{Leinster 3.2.4}{For every set \(I\) and every family \((A_{i})_{i∈I}\) of sets, there is
+a set that is not isomorphic to any of the \(A_{i}\). The proof is
+\xref{ex-V-8.15}{exercise 8.15}.}
+
+\head{Small and locally small categories}
+
+We use the word \emph{class} informally for any collection of
+mathematical objects. A class is \emph{small} if it is a set and
+\emph{large} otherwise. \xref{it-V-8.5}{Proposition 8.5} says that the
+isomorphism classes of sets form a large class, even though every single
+set is small.
+
+\nexttarget{it-\bookid-8.6}\statement{Definition 8.6}{Small and locally small categories}{Leinster, section 3.2}{A category \(𝒜\) is \emph{small} if its maps form a set; then its
+objects form a set too, since they correspond to the identity maps. It
+is \emph{locally small} if \(𝒜(A, B)\) is a set for all objects \(A\)
+and \(B\). A small category is locally small.}
+
+\(\mathbf{Set}\), \(\mathbf{Grp}\), \(\mathbf{Ab}\), \(\mathbf{Ring}\),
+\(\mathbf{Vect}_{k}\) and \(\mathbf{Top}\) are locally small but not
+small (Leinster 3.2.5, 3.2.6); a monoid, a group or an ordered set, seen
+as a category, is small.
+
+For example, the natural transformations between two functors
+\(𝒜 → \mathbf{Set}\) form a set when \(𝒜\) is small
+(\xref{ex-V-8.6}{exercise 8.6}), so presheaves on a small category form
+a locally small category; when \(𝒜\) is large, the argument breaks down, and the conclusion can fail.
+
+\nexttarget{it-\bookid-8.7}\statement{Definition 8.7}{Essentially small}{}{A category is \emph{essentially small} if it is equivalent
+(\xref{sec-V-3}{section 3}) to a small category.}
+
+For example, the category of finite sets is essentially small
+(\xref{ex-V-8.9}{exercises 8.9} and \full{8.10}).
+\xref{it-V-8.9}{Proposition 8.9} below shows that \(\mathbf{Set}\) is
+not (Leinster 3.2.8); nor are \(\mathbf{Grp}\), \(\mathbf{Ab}\),
+\(\mathbf{Ring}\), \(\mathbf{Vect}_{k}\) and \(\mathbf{Top}\) (Leinster
+3.2.9 and exercise 3.2.14).
+
+\figVeightSizes
+
+\head{The category of small categories}
+
+Categories are themselves the objects of a category, as long as we keep
+to the small ones.
+
+\nexttarget{it-\bookid-8.8}\statement{Definition 8.8}{Cat}{Leinster 3.2.10}{\(\mathbf{Cat}\) is the category whose objects are the small categories
+and whose maps are the functors between them.}
+
+\(\mathbf{Cat}\) contains every monoid and every group (as one-object
+categories) and every ordered set. A functor between two groups, seen as
+one-object categories, is a homomorphism (\xref{sec-V-2}{section 2}), so
+\(\mathbf{Grp}\) is equivalent to the full subcategory of
+\(\mathbf{Cat}\) whose objects are the one-object categories in which
+every map is invertible (cf. Leinster 3.2.11).
+
+But \(\mathbf{Grp}\) itself is not an object of \(\mathbf{Cat}\),
+because it is not small; neither is \(\mathbf{Cat}\).
+
+\head{The category of sets is not essentially small}
+
+\nexttarget{it-\bookid-8.9}\statement{Proposition 8.9}{The category of sets is not essentially small}{}{\(\mathbf{Set}\) is not equivalent to any small category (Leinster
+3.2.8).}
+
+\note{The proof is in the full book.}
+
+\begin{mistakes}
+\mistake{Speaking of ``the set of all sets'' or ``the set of all groups''.}{They are classes, not sets.}
+\mistake{Treating \(\mathbf{Set}\) as an object of \(\mathbf{Cat}\).}{\(\mathbf{Cat}\) contains only small categories, and \(\mathbf{Set}\) is
+large.}
+\mistake{Confusing small with locally small.}{\(\mathbf{Grp}\) is locally small (the homomorphisms between two groups
+form a set) but not small (the groups do not form a set).}
+\end{mistakes}
+
+\takeaway{Categories like \(\mathbf{Set}\) are large; size conditions (small,
+locally small) appear in theorems because of Cantor's theorem.}
+
+\exercisehead{Exercises}
+
+\exercise{8.5}{◆}{}{Use Cantor--Bernstein to show that \([0, 1]\) and \((0, 1)\) have the
+same cardinality.}
+\exercise{8.6}{◆}{}{If \(𝒜\) is small and \(ℬ\) is locally small, show that the natural
+transformations between two functors \(𝒜 → ℬ\) form a set.}
+\exercise{8.9}{}{}{Show that the category of finite sets is equivalent to its full
+subcategory on the sets \(\{1, \ldots, n\}\), \(n ≥ 0\) (where
+\(\{1, \ldots, 0\} = ∅\)).}
+\exercise{8.13}{}{cf. Leinster, 4.1}{Let \(\mathbf{2}\) be the ordered set \(\{0 < 1\}\) as a category. Show
+that functors \(\mathbf{1} → 𝒜\) correspond to objects of \(𝒜\), and
+functors \(\mathbf{2} → 𝒜\) to maps of \(𝒜\).}
+\exercise{8.15}{★}{}{Prove \xref{it-V-8.5}{Proposition 8.5}: for every family
+\((A_{i})_{i∈I}\) of sets indexed by a set \(I\), there is a set not
+isomorphic to any \(A_{i}\).}
+
+\hinthead
+
+\hint{8.5}{An injection \([0, 1] → (0, 1)\) can be an affine map \(x ↦ ax + b\).}
+\hint{8.6}{A natural transformation is an element of a product of hom-sets.}
+\hint{8.15}{Take the union \(U\) of all the sets \(A_{i}\) and compare \(𝒫(U)\) with
+the members of the family.}

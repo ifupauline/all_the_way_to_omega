@@ -1,0 +1,265 @@
+\sectionpage{7}{Constructions with sets}{after Leinster, section 3.1\par\lab{You need} \xref{sec-V-3}{section 3} (natural isomorphisms); \xref{sec-V-4}{section 4} (initial and terminal objects, currying); \xref{sec-I-18}{Book I, section 18} (equivalence relations)}
+
+
+\head{The question}
+
+In \(\mathbf{Set}\), the familiar constructions of Book I can all be
+described by maps. How, exactly, and what do we gain?
+
+\head{The idea}
+
+Leinster's point is that the constructions of set theory can be
+described entirely by maps, without ever saying what an element ``is
+made of''. Elements become maps from 1, subsets become maps into 2, and
+every construction (products, sums, function sets, equalisers,
+quotients, \(ℕ\)) is characterised by how maps go into it or out of it.
+
+\figVsevenIdea
+
+This is the step from set theory as a theory of membership to set theory
+as a category with properties.
+
+This viewpoint led Lawvere to axiomatise \(\mathbf{Set}\) as a category
+(the ``elementary theory of the category of sets'', 1964), and then to
+the general notion of \emph{elementary topos}, which keeps the
+constructions but drops some of their special properties.
+
+Leinster takes the items listed in this section as basic assumptions
+about sets and functions, in the way the rules of chess describe the
+pieces without saying what they are made of. With the sets of Book I
+they are facts. Leinster lists them without numbers; we number them for
+reference.
+
+\head{Elements are maps from 1}
+
+We begin with the two smallest sets.
+
+\nexttarget{it-\bookid-7.1}\statement{Proposition 7.1}{Empty set and one-element set}{}{The empty set \(∅\) is initial in \(\mathbf{Set}\)
+(\xref{sec-V-4}{section 4}): for every set \(A\) there is exactly one
+function \(∅ → A\), the empty function. A one-element set \(1 = \{⋆\}\)
+is terminal: for every set \(A\) there is exactly one function
+\(A → 1\).
+
+A function \(1 → A\) is the same as an element of \(A\), namely its
+value at \(⋆\):
+
+\nopagebreak
+
+\display{\mathbf{Set}(1, A) \cong A \qquad \text{naturally in } A}
+
+(\xref{ex-V-7.1}{exercise 7.1}). There is no function \(A → ∅\) unless
+\(A = ∅\).}
+
+\head{Products and sums}
+
+An element of a product is an element of \(A\) \emph{and} an element of
+\(B\); an element of a sum is an element of \(A\) \emph{or} an element
+of \(B\).
+
+\nexttarget{it-\bookid-7.2}\statement{Definition 7.2}{Product and sum}{}{The \emph{product} \(A × B\) is the set of pairs \((a, b)\) with
+\(a ∈ A\) and \(b ∈ B\) (\xref{it-I-1.6}{Book I, Definition 1.6}), with
+the \emph{projections} \(p_{1}(a, b) = a\) and \(p_{2}(a, b) = b\). The
+\emph{sum} (or \emph{disjoint union}) of \(A\) and \(B\) is
+
+\display{A + B = (\{0\} \times A) \cup (\{1\} \times B)}
+
+with the \emph{inclusions} \(i(a) = (0, a)\) and \(j(b) = (1, b)\).}
+
+The tags 0 and 1 keep the two sets apart even when they overlap:
+\(\{1, 2, 3\} ∪ \{3, 4\}\) has 4 elements, but
+\(\{1, 2, 3\} + \{3, 4\}\) has 5.
+
+\nexttarget{it-\bookid-7.3}\statement{Proposition 7.3}{Maps into a product, maps out of a sum}{}{For all sets \(A\), \(B\) and \(C\), the maps
+\(h ↦ (p_{1} ∘ h, p_{2} ∘ h)\) and \(h ↦ (h ∘ i, h ∘ j)\) are bijections
+
+\display{\begin{aligned} \mathbf{Set}(C, A \times B) &\cong \mathbf{Set}(C, A) \times \mathbf{Set}(C, B), \\ \mathbf{Set}(A + B, C) &\cong \mathbf{Set}(A, C) \times \mathbf{Set}(B, C) \end{aligned}}}
+
+In words: a map into \(A × B\) is a pair of maps, one into \(A\) and one
+into \(B\); a map out of \(A + B\) is a pair of maps, one out of \(A\)
+and one out of \(B\).
+
+\figVsevenProdSum
+
+Indeed, given \(f\;{:}\;C → A\) and \(g\;{:}\;C → B\), the only \(h\)
+with \(p_{1} ∘ h = f\) and \(p_{2} ∘ h = g\) is \(h(c) = (f(c), g(c))\);
+given \(f\;{:}\;A → C\) and \(g\;{:}\;B → C\), the only \(h\) with
+\(h ∘ i = f\) and \(h ∘ j = g\) is \(h(0, a) = f(a)\),
+\(h(1, b) = g(b)\).
+
+\head{Function sets}
+
+The functions from one set to another form a set again.
+
+\nexttarget{it-\bookid-7.4}\statement{Definition 7.4}{Function set}{}{For sets \(A\) and \(B\), \(B^{A} = \mathbf{Set}(A, B)\) is the set of
+all functions \(A → B\). If \(A\) has \(m\) elements and \(B\) has
+\(n\), then \(B^{A}\) has \(n^{m}\) elements.
+
+As in \xref{sec-V-4}{section 4}, \emph{currying} gives a bijection
+between functions \(C × A → B\) and functions \(C → B^{A}\), natural in
+\(C\) and \(B\): \(({−}) × A ⊣ ({−})^{A}\).}
+
+The notation is chosen to match arithmetic. For finite sets with \(m\)
+and \(n\) elements, \(A × B\) has \(mn\) elements, \(A + B\) has
+\(m + n\) and \(B^{A}\) has \(n^{m}\); the empty set is also written 0.
+The usual laws, such as \(A × (B + C) ≅ (A × B) + (A × C)\), hold for
+all sets, finite or not.
+
+\head{Subsets are maps into 2}
+
+To give a subset is to answer, for each element, the question ``in or
+out?''.
+
+\nexttarget{it-\bookid-7.5}\statement{Definition 7.5}{Characteristic function}{}{Let \(2 =\) \{false, true\}. For a subset \(U ⊆ A\), the
+\emph{characteristic function} \(χ_{U}\;{:}\;A → 2\) is given by
+\(χ_{U}(a) = \operatorname{true}\) if \(a ∈ U\) and
+\(χ_{U}(a) = \operatorname{false}\) if \(a ∉ U\).}
+
+\nexttarget{it-\bookid-7.6}\statement{Proposition 7.6}{Subsets are maps into 2}{}{For every set \(A\), \(U ↦ χ_{U}\) is a bijection
+\(𝒫(A) → \mathbf{Set}(A, 2)\), with inverse \(φ ↦ φ^{-1}\)(true). It is
+natural in \(A\): for \(f\;{:}\;A^{\prime} → A\), the composite
+\(χ_{U} ∘ f\) is the characteristic function of \(f^{-1}(U)\).
+
+So the two contravariant functors \(𝒫\) (with \(f ↦ f^{-1}\)) and
+\(\mathbf{Set}({−}, 2)\) (with \(f ↦ {−} ∘ f\)) from
+\(\mathbf{Set}^{\mathrm{op}}\) to \(\mathbf{Set}\) are isomorphic.}
+
+\head{Proof, step by step: subsets are maps into 2 (Proposition 7.6)}
+
+\begin{steps}
+\step{Two assignments.}{A subset is determined by deciding, for each element, whether it is in;
+a map into 2 records exactly that decision.}{Send \(U ⊆ A\) to \(χ_{U}\), and send \(φ\;{:}\;A → 2\) to
+\(φ^{-1}\)(true) \(= \{a ∈ A\;{:}\;φ(a) = \operatorname{true}\}\).}
+\step{They undo each other.}{Two functions are equal when they agree at every element
+(\xref{it-I-2.1}{Book I, Definition 2.1}).}{The two assignments are inverse. Starting from \(U\):
+\(χ_{U}^{-1}\)(true) \(= \{a\;{:}\;a ∈ U\} = U\). Starting from \(φ\):
+the characteristic function of \(φ^{-1}\)(true) is true at \(a\) exactly
+when \(φ(a) = \operatorname{true}\); since 2 has only two elements, it
+equals \(φ\) at every \(a\).}
+\step{Naturality.}{This says that the square ``take \(χ\), then compose with \(f\)'' equals
+``take \(f^{-1}\), then take \(χ\)'', which is the naturality condition
+of \xref{sec-V-3}{section 3} for the two functors on
+\(\mathbf{Set}^{\mathrm{op}}\).}{Let \(f\;{:}\;A^{\prime} → A\) and \(U ⊆ A\). For
+\(a^{\prime} ∈ A^{\prime}\),
+\((χ_{U} ∘ f)(a^{\prime}) = \operatorname{true}\) exactly when
+\(f(a^{\prime}) ∈ U\), that is, when \(a^{\prime} ∈ f^{-1}(U)\).
+
+\figVsevenChi
+
+So \(χ_{U} ∘ f\) is the characteristic function of \(f^{-1}(U)\). ∎}
+\end{steps}
+
+\head{Equalisers and inverse images}
+
+Two functions with the same domain and the same codomain may agree at
+some elements and not at others. The elements where they agree form a
+subset.
+
+\nexttarget{it-\bookid-7.7}\statement{Definition 7.7}{Equaliser and inverse image}{}{The \emph{equaliser} of two functions \(f\), \(g\;{:}\;A → B\) is the
+subset \(E = \{a ∈ A\;{:}\;f(a) = g(a)\}\), with its inclusion
+\(e\;{:}\;E → A\). A function \(h\;{:}\;C → A\) with \(f ∘ h = g ∘ h\)
+takes all its values in \(E\), so it factors as \(h = e ∘ \bar{h}\) for
+exactly one \(\bar{h}\;{:}\;C → E\).
+
+For \(f\;{:}\;A → B\) and \(U ⊆ B\), the \emph{inverse image}
+\(f^{-1}(U) = \{a ∈ A\;{:}\;f(a) ∈ U\}\) is an example: it is the
+equaliser of \(χ_{U} ∘ f\) and the constant function with value true.
+\xref{sec-V-12}{Section 12} will also call it a \emph{pullback}
+(\xref{ex-V-7.13}{exercise 7.13}).}
+
+\figVsevenEqualiser
+
+\head{Quotient sets}
+
+A quotient treats equivalent elements as one.
+
+\nexttarget{it-\bookid-7.8}\statement{Definition 7.8}{Quotient set}{}{Let \(∼\) be an equivalence relation on \(A\)
+(\xref{sec-I-18}{Book I, section 18}). The \emph{quotient set} \(A/{∼}\)
+is the set of equivalence classes, and \(π\;{:}\;A → A/{∼}\),
+\(π(a) = [a]\), is the \emph{quotient map}. It is surjective, and
+\(π(a) = π(a^{\prime})\) exactly when \(a ∼ a^{\prime}\). Its universal
+property is \xref{it-V-7.11}{Theorem 7.11} below.}
+
+\head{Sections and the axiom of choice}
+
+If a map \(f\;{:}\;A → B\) reaches every element of \(B\), can we go
+back from \(B\) to \(A\)?
+
+\nexttarget{it-\bookid-7.10}\statement{Definition 7.10}{Section and axiom of choice}{}{A \emph{section} (or \emph{right inverse}) of a map \(f\;{:}\;A → B\) is
+a map \(i\;{:}\;B → A\) with \(f ∘ i = 1_{B}\). A function with a
+section is surjective. The \emph{axiom of choice}, in the form we use,
+says the converse: every surjection in \(\mathbf{Set}\) has a section.}
+
+\figVsevenSection
+
+\full{Exercise 7.11} and
+\full{Book IV, exercise 10.6} show that this is the usual
+axiom of choice.
+
+\head{The universal property of quotient sets}
+
+The maps out of a quotient are the maps out of \(A\) that do not
+distinguish equivalent elements.
+
+\nexttarget{it-\bookid-7.11}\statement{Theorem 7.11}{The universal property of quotient sets}{}{Let \(∼\) be an equivalence relation on \(A\) and \(π\;{:}\;A → A/{∼}\)
+the quotient map. For every function \(g\;{:}\;A → X\) such that
+\(g(a) = g(a^{\prime})\) whenever \(a ∼ a^{\prime}\), there is exactly
+one function \(\bar{g}\;{:}\;A/{{∼}} → X\) with \(\bar{g} ∘ π = g\).}
+
+\figVsevenQuotient
+
+\emph{Proof.} Define \(\bar{g}([a]) = g(a)\). This is well defined: if
+\([a] = [a^{\prime}]\), then \(a ∼ a^{\prime}\), so
+\(g(a) = g(a^{\prime})\). Then \(\bar{g}(π(a)) = g(a)\).
+
+If \(h\;{:}\;A/{{∼}} → X\) also satisfies \(h ∘ π = g\), then
+\(h([a]) = g(a) = \bar{g}([a])\) for every \(a\), and every element of
+\(A/{∼}\) is of the form \([a]\) because \(π\) is surjective; so
+\(h = \bar{g}\). ∎
+
+Quotient groups have the same property: if \(A\) is a group and the classes are the cosets of a normal subgroup, one adds that \(\bar{g}\) is a homomorphism when \(g\) is.
+
+\begin{mistakes}
+\mistake{Confusing \(∅\) and 1.}{\(∅\) is initial (exactly one map out of it to each set), 1 is terminal
+(exactly one map into it from each set), and elements of \(A\) are maps
+\emph{from} 1 to \(A\).}
+\mistake{Confusing sum and union.}{\(A + B\) always has \(| A| + | B|\) elements when \(A\) and \(B\) are
+finite; \(A ∪ B\) has fewer when \(A\) and \(B\) overlap, so its size
+depends on which elements they share, and not only on the sizes of \(A\)
+and \(B\).}
+\mistake{Forgetting that the bijection of \xref{it-V-7.6}{Proposition 7.6} uses a
+choice of which element of 2 means ``in''.}{\(U ↦ χ_{U}\) goes with \(φ ↦ φ^{-1}\)(true); using \(φ^{-1}\)(false)
+instead gives another bijection, which sends \(φ\) to the complement of
+the first one.}
+\mistake{Using a formula on classes without checking that it is well defined.}{Before defining \(\bar{g}([a]) = g(a)\), check that \(g\) is constant on
+each class, as in \xref{it-V-7.11}{Theorem 7.11}.}
+\end{mistakes}
+
+\takeaway{In \(\mathbf{Set}\), elements are maps from 1, subsets are maps to 2,
+and every standard construction has a universal property; a topos is a
+category with these constructions, except that \(ℕ\) is an extra demand.}
+
+\exercisehead{Exercises}
+
+\exercise{7.1}{}{}{Show that \(\mathbf{Set}(1, A) ≅ A\), naturally in \(A\).}
+\exercise{7.8}{}{}{Find the equaliser of \(f(x) = x^{2}\) and \(g(x) = x\), as maps
+\(ℝ → ℝ\).}
+\exercise{7.9}{}{}{On \(ℝ\), let \(x ∼ y\) when \(x − y ∈ ℤ\). Use
+\xref{it-V-7.11}{Theorem 7.11} to show that the functions
+\(ℝ/{{∼}} → ℝ\) correspond to the functions \(g\;{:}\;ℝ → ℝ\) with
+\(g(x + 1) = g(x)\) for all \(x\).}
+\exercise{7.13}{◆}{}{Let \(U ⊆ B\), let \(i\;{:}\;U → B\) be the inclusion and
+\(f\;{:}\;A → B\) a function. Show that the set
+\(P = \{(a, u) ∈ A × U\;{:}\;f(a) = u\}\) is in bijection with
+\(f^{-1}(U)\), by a bijection that turns the projection \(P → A\),
+\((a, u) ↦ a\), into the inclusion \(f^{-1}(U) → A\).
+(\xref{sec-V-12}{Section 12} calls \(P\), with its two projections, the
+pullback of \(i\) along \(f\).)}
+\exercise{7.15}{★}{}{Prove that no function \(φ\;{:}\;A → 2^{A}\) is surjective, by showing
+that otherwise every map \(2 → 2\) would have a fixed point.}
+
+\hinthead
+
+\hint{7.13}{An element of \(P\) is a pair whose second entry is determined by the
+first.}
+\hint{7.15}{For any \(t\;{:}\;2 → 2\), consider the function \(a ↦ t(φ(a)(a))\). It
+lies in \(2^{A}\), so it is \(φ(a_{0})\) for some \(a_{0}\).}

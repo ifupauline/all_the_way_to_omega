@@ -1,0 +1,85 @@
+\gdef\seclabel{In short}\sectionpage{8}{Examples and counterexamples}{after Houston, chapter 12\par\lab{You need} \xref{sec-I-6}{section 6} (hypothesis and conclusion); \xref{sec-I-7}{section 7} (negating ``for all'')}
+
+
+\head{The question}
+
+What can one example prove, and what can it not prove?
+
+\head{The idea}
+
+Examples build intuition; counterexamples mark the limits of a
+statement. Suppose someone claims: whenever \(H\) is true, \(C\) is
+true. To refute the claim, find one case where \(H\) is true and \(C\)
+is false.
+
+\figIeightCounter
+
+A good counterexample is as simple as possible: small numbers, small
+sets, a familiar function.
+
+When a claim turns out false, do not stop at the counterexample. Ask
+what extra condition would make it true. Repairing a false statement is
+how most theorems are found.
+
+\head{Counterexamples and non-examples}
+
+\nexttarget{it-\bookid-8.1}\statement{Definition 8.1}{Counterexample}{}{A \emph{counterexample} to a statement ``\(∀x ∈ A\), \(P(x)\)'' is an
+element \(a ∈ A\) for which \(P(a)\) is false. For a statement of the
+form ``for all \(x\), if \(H(x)\), then \(C(x)\)'', it is an element
+that satisfies the hypothesis \(H\) but not the conclusion \(C\).}
+
+\nexttarget{it-\bookid-8.2}\statement{Definition 8.2}{Non-example}{}{A \emph{non-example} of a definition is an object that fails at least
+one of its conditions.}
+
+Do not confuse a \emph{non-example}, which fails a definition, with a
+\emph{counterexample}, which refutes a statement.
+
+\nexttarget{it-\bookid-8.3}\statement{Proposition 8.3}{}{}{A statement ``\(∀x ∈ A\), \(P(x)\)'' is false if and only if it has a
+counterexample. If \(A\) is finite, the statement can be proved by
+checking every element of \(A\).}
+
+\emph{Proof.} The first sentence is \xref{it-I-7.3}{Theorem 7.3}:
+\(¬(∀x ∈ A, P(x)) ≡ ∃x ∈ A\), \(¬P(x)\). The second is
+\xref{it-I-7.2}{Definition 7.2}: checking every element is exactly what
+``for all'' asks. ∎
+
+\head{Example: when squares are equal}
+
+\emph{Claim:} ``for real numbers \(a\) and \(b\), if \(a^{2} = b^{2}\),
+then \(a = b\)''. \emph{Counterexample:} \(a = 1\), \(b = {−}1\).
+
+\figIeightParabola
+
+\emph{Repair:} ``if \(a^{2} = b^{2}\) and \(a\), \(b ≥ 0\), then
+\(a = b\)''.
+
+\emph{Proof of the repair:} \(a^{2} − b^{2} = (a − b)(a + b) = 0\), so
+\(a = b\) or \(a = {−}b\). If \(a = {−}b\) with both non-negative, then
+\(a = b = 0\). Either way \(a = b\). ∎
+
+\begin{mistakes}
+\mistake{Offering examples as a proof.}{``It works for \(n = 1\), \(\ldots\), 100'' proves nothing about all
+\(n\); \xref{sec-I-13}{section 13} (induction) gives a real method.}
+\mistake{Using a ``counterexample'' that does not satisfy the hypotheses.}{To refute ``if \(p\) is prime, then \(2^{p} − 1\) is prime'', the number
+must be prime: \(p = 4\) shows nothing; \(p = 11\) does.}
+\mistake{Confusing a counterexample to the converse with one to the statement.}{\(n = 2\) refutes ``if \(n\) is even, then 4 divides \(n\)'', not ``if 4
+divides \(n\), then \(n\) is even''.}
+\mistake{Confusing a non-example with a counterexample.}{The odd integers are a non-example of ``closed under addition''; they
+refute no statement until someone claims they are closed.}
+\end{mistakes}
+
+\takeaway{One counterexample destroys a universal claim; a million examples do not
+prove one about infinitely many objects.}
+
+\exercisehead{Exercises}
+
+\exercise{8.4}{}{}{Give a counterexample to ``the sum of two irrational numbers is
+irrational''.}
+\exercise{8.10}{}{}{For a prime \(p\), if \(p\) divides \(ab\) then \(p\) divides \(a\) or
+\(p\) divides \(b\). Show that this can fail when \(p\) is not prime.}
+\exercise{8.13}{◆}{cf. Houston, ch. 12}{Disprove: ``if \(p\) and \(q\) are real numbers with \(q ≠ 0\) and
+\(p/q\) is rational, then \(p\) and \(q\) are rational''.}
+
+\hinthead
+
+\hint{8.13}{Give \(p\) and \(q\) the same irrational factor.}

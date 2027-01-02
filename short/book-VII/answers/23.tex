@@ -1,0 +1,44 @@
+\answerhead{sec-\bookid-23}{23}{Presheaves and sheaves on a space}
+
+\answer{23.2}{}{Over any cover, the only family is the one with every \(s_{x} = 0\); it
+is compatible, and \(0 ∈ 1(V)\) is the unique element restricting to it.
+∎}
+\answer{23.5}{}{The union of all open subsets of \(⋃C\) is \(⋃C\), so
+\(j_{V}(j_{V}(C)) = {↓}(⋃C) = j_{V}(C)\). Next,
+\(⋃(C ∩ D) = (⋃C) ∩ (⋃D)\): if \(i ∈ W ∈ C\) and \(i ∈ W^{\prime} ∈ D\),
+then \(i ∈ W ∩ W^{\prime}\), which lies in \(C\) and in \(D\), because
+both are closed under open subsets; the other inclusion is clear. Hence
+\(j_{V}(C ∩ D) = {↓}((⋃C) ∩ (⋃D)) = {↓}(⋃C) ∩ {↓}(⋃D) = j_{V}(C) ∩ j_{V}(D)\).
+∎}
+\answer{23.10}{}{A restriction of a bounded function is bounded, so this is a presheaf.
+The functions \(x ↦ x\) on the intervals \((n − 1, n + 1)\), \(n ∈ ℤ\),
+are bounded and compatible, and they cover \(ℝ\); but their only
+possible gluing, \(x ↦ x\) on \(ℝ\), is unbounded. So COM fails. ∎}
+\answer{23.14}{}{Let \(g_{1}\), \(g_{2}\;{:}\;G → H\) extend \(σ\;{:}\;F → H\), and let
+\(x ∈ G(V)\). The open \(U ⊆ V\) with \(x|U ∈ F(U)\) cover \(V\), and
+for each of them
+\(g_{1}(x)|U = g_{1}(x|U) = σ(x|U) = g_{2}(x|U) = g_{2}(x)|U\), by
+naturality. By uniqueness in COM for \(H\), \(g_{1}(x) = g_{2}(x)\). ∎}
+\answer{23.15}{Injectivity is the uniqueness half of COM, surjectivity the existence
+half; the topology on germs is designed so that a continuous section is
+locally the section of an element.}{\emph{Injective:} if \(s\), \(t ∈ F(V)\) have the same germ at every
+\(i ∈ V\), each \(i\) has an open neighbourhood \(W_{i} ⊆ V\) with
+\(s|W_{i} = t|W_{i}\). The \(W_{i}\) cover \(V\), so \(s = t\) by
+uniqueness in COM.
+
+\emph{Surjective:} let \(σ\) be a continuous section of \(p_{F}\) over
+\(V\) and \(i ∈ V\). Then \(σ(i) = \mathrm{germ}_{i}(t)\) for some
+\(t ∈ F(U)\) with \(i ∈ U\). The basic open set \(N(t, U)\) contains
+\(σ(i)\), so by continuity there is an open \(W\) with \(i ∈ W ⊆ U ∩ V\)
+and \(σ(W) ⊆ N(t, U)\). For \(i^{\prime} ∈ W\), \(σ(i^{\prime})\) is a
+germ at \(i^{\prime}\) (\(σ\) is a section) lying in \(N(t, U)\), so
+\(σ(i^{\prime}) = \mathrm{germ}_{i^{\prime}}(t)\).
+
+So we get a cover \(\{W_{x}\}\) of \(V\) and elements
+\(t_{x} ∈ F(W_{x})\) with
+\(σ(i^{\prime}) = \mathrm{germ}_{i^{\prime}}(t_{x})\) for
+\(i^{\prime} ∈ W_{x}\). On \(W_{x} ∩ W_{y}\), \(t_{x}\) and \(t_{y}\)
+have the same germ at every point, so they agree there, by injectivity
+over \(W_{x} ∩ W_{y}\). By COM they glue to \(s ∈ F(V)\), and
+\(\mathrm{germ}_{i^{\prime}}(s) = \mathrm{germ}_{i^{\prime}}(t_{x}) = σ(i^{\prime})\)
+for \(i^{\prime} ∈ W_{x}\). So \(σ\) is the section of \(s\). ∎}

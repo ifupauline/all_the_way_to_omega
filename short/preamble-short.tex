@@ -1,0 +1,13 @@
+% Changes for the short book
+\renewcommand{\wholetitle}{\thispagestyle{empty}\vspace*{0.25\textheight}{\centering{\fontsize{40}{48}\selectfont\bfseries The Short Way to {\color{ac}$\Omega$}\par}\vspace{12pt}{\fontsize{17}{23}\selectfont\itshape From school algebra to topos theory\par}\vspace{44pt}{\large \bookauthors\par}\vfill{\sffamily\footnotesize\color{gr}\edition\par}}\clearpage}
+\renewcommand{\edition}{January 2027 · Licence CC BY-NC-SA 4.0\\[3pt]The strictly necessary part of \emph{All the Way to $\Omega$}.\\[3pt]Written by Claude under the direction of ifupauline, and checked by AI reviews only.\\No mathematician has refereed this book.\\[3pt]github.com/ifupauline/all\_the\_way\_to\_omega}
+\fancyfoot[L]{\footnotesize\sffamily\color{gr}\hyperref[contents]{The Short Way to $\Omega$}}
+% in the short book, a section does not start a new page
+\usepackage{etoolbox}
+\newcommand{\sectiongap}{\par\Needspace{23\baselineskip}\vspace{34pt plus 12pt}}
+\patchcmd{\sectionpage}{\clearpage}{\sectiongap}{}{\errmessage{patch failed}}
+\patchcmd{\partpage}{\clearpage}{\par\Needspace{22\baselineskip}\vspace{44pt plus 12pt}}{}{\errmessage{patch failed}}
+% a place that is only in the full book
+\newcommand{\full}[1]{\href{https://github.com/ifupauline/all_the_way_to_omega/blob/main/All_the_Way_to_Omega.pdf}{\color{gr}#1\textsuperscript{\sffamily\bfseries F}}}
+% what is borrowed from a section that is left out
+\newcommand{\borrowed}[2]{\par\begin{tcolorbox}[enhanced,breakable,frame hidden,colback=bg,sharp corners,boxrule=0pt,left=11pt,right=10pt,top=8pt,bottom=8pt,before skip=11pt,after skip=11pt,parbox=false,before upper={\soft\setlength{\parskip}{5pt}}]{\sffamily\small\lab{#1}\par}\vspace{2pt}#2\end{tcolorbox}}

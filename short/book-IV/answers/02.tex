@@ -1,0 +1,33 @@
+\answerhead{sec-\bookid-2}{2}{Bases}
+
+\answer{2.2}{}{We use \xref{it-IV-2.4}{Lemma 2.4}. Each rational interval is open. Let
+\(U\) be open in \(ℝ\) and \(x ∈ U\). There is \((a, b)\) with
+\(x ∈ (a, b) ⊆ U\). Choose rationals \(p\) and \(q\) with \(a < p < x\)
+and \(x < q < b\). Then \(x ∈ (p, q) ⊆ U\). ∎}
+\answer{2.3}{}{Every \(x\) lies in \([x, x + 1)\). If \(x ∈ [a, b) ∩ [c, d)\), this
+intersection is {[}\(\operatorname{max}(a, c)\),
+\(\operatorname{min}(b, d)\)), a basis element containing \(x\). The
+same computation, with
+\((\operatorname{max}(a, c), \operatorname{min}(b, d))\) and the
+interval \((x − 1, x + 1)\), handles open intervals. ∎}
+\answer{2.8}{}{The union of the two sets is \(X\), so this is a subbasis. The finite
+intersections are \(\{a, b\}\), \(\{b, c\}\) and \(\{b\}\), and their
+unions give \(∅\), \(\{b\}\), \(\{a, b\}\), \(\{b, c\}\) and \(X\). This
+is the three-point space of the example of \xref{sec-IV-1}{section 1}.}
+\answer{2.11}{The new basis is a part of the old one, so it can only lose open sets; a
+left endpoint that no rational can reach is the natural candidate.}{Every \(x\) lies in \([p, q)\) for rationals \(p < x < q\), and
+\([a, b) ∩ [c, d) =\) {[}\(\operatorname{max}(a, c)\),
+\(\operatorname{min}(b, d)\)) again has rational endpoints when it is
+non-empty. So these intervals form a basis. The set \([\sqrt{2}, 3)\) is
+open in \(ℝ_{l}\). It is not open in the new topology: a basis element
+\([a, b)\) containing \(\sqrt{2}\) has \(a ≤ \sqrt{2}\), and
+\(a ≠ \sqrt{2}\) because \(a\) is rational, so \(a < \sqrt{2}\) and
+\(a ∈ [a, b)\) but \(a ∉ [\sqrt{2}, 3)\). ∎}
+\answer{2.13}{A basis must produce the open set \({↑}x\) around \(x\), and \({↑}x\) is
+too small to contain anything else that is open around \(x\).}{\({↑}x\) is open and is the smallest open set containing \(x\)
+(\xref{it-IV-1.10}{Theorem 1.10}). For every open \(U\) and \(x ∈ U\) we
+have \(x ∈ {↑}x ⊆ U\), so the sets \({↑}x\) form a basis by
+\xref{it-IV-2.4}{Lemma 2.4}. Let \(ℬ\) be any basis. Since \({↑}x\) is
+open, there is \(B ∈ ℬ\) with \(x ∈ B ⊆ {↑}x\). But \(B\) is open and
+contains \(x\), so \({↑}x ⊆ B\). Hence \(B = {↑}x ∈ ℬ\). For \(S\), the
+basis is \(\{↑0, ↑ 1\} = \{S, \{1\}\}\). ∎}

@@ -1,0 +1,151 @@
+\gdef\seclabel{In short}\sectionpage{4}{Inverse images of sheaves}{after Mac Lane and Moerdijk, §II.7--9\par\lab{You need} \xref{sec-VIII-1}{section 1} (exponentials and \(Ω\) of presheaves); \xref{sec-VIII-2}{section 2} (subsheaves); \xref{sec-VIII-3}{section 3} (étale
+spaces, stalks, the associated sheaf); \xref{sec-VII-28}{Book VII, section 28} (geometric morphisms and points)}
+A continuous map \(f\;{:}\;X → Y\) moves sheaves in both directions. This section explains how. It is the model of every geometric morphism.
+
+
+
+\head{Pulling a sheaf back along a map}
+
+\nexttarget{it-\bookid-4.5}\statement{Definition 4.5}{Inverse image}{Mac Lane and Moerdijk, §II.9}{Let \(f\;{:}\;X → Y\) be continuous and \(G\) a sheaf on \(Y\). The
+pullback \(X ×_{Y} Λ(G) → X\) of the étale space of \(G\) along \(f\) is
+étale. The \emph{inverse
+image} \(f^{*}G\) is its sheaf of sections.}
+
+So an element of \((f^{*}G)(U)\) is a continuous map
+\(t\;{:}\;U → Λ(G)\) with \(p ∘ t = f|U\), a \emph{lift} of \(f|U\).
+
+\figVIIIfourPullback
+
+The fibre of the pullback over \(x\) is the fibre of \(Λ(G)\) over
+\(f(x)\):
+
+\nopagebreak
+
+\display{(f^{*}G)_x \cong G_{f(x)}, \qquad \text{naturally in } G}
+
+Each \(s ∈ G(V)\) gives the element \(t_{s} = \dot{s} ∘ f\) of
+\((f^{*}G)(f^{-1}(V))\), whose germ at \(x\) corresponds to the germ of
+\(s\) at \(f(x)\).
+
+\nexttarget{it-\bookid-4.6}\statement{Proposition 4.6}{Inverse images are left exact}{Mac Lane and Moerdijk, Proposition II.9.3}{\(f^{*}\;{:}\;\operatorname{Sh}(Y) → \operatorname{Sh}(X)\) preserves
+finite limits.}
+
+\emph{Proof.} Let \(L\) be the limit of a finite diagram of sheaves
+\(G_{k}\) on \(Y\). Let \(c\) be the canonical arrow from \(f^{*}L\) to
+the limit of the \(f^{*}G_{k}\). Stalks preserve finite limits
+(\xref{it-VIII-3.8}{Theorem 3.8} (c), proof). So on the stalk at \(x\),
+up to the bijections of \xref{it-VIII-4.5}{Definition 4.5}, \(c_{x}\) is
+the bijection from \(L_{y}\) to the limit of the \((G_{k})_{y}\), for
+\(y = f(x)\). An arrow of sheaves that is bijective on all stalks is an
+isomorphism. ∎
+
+\head{Inverse image is left adjoint to direct image}
+
+\nexttarget{it-\bookid-4.9}\statement{Theorem 4.9}{Inverse image is left adjoint to direct image}{}{(Mac Lane and Moerdijk, Theorem II.9.2.) Let \(f\;{:}\;X → Y\) be
+continuous. For sheaves \(G\) on \(Y\) and \(F\) on \(X\) there is a
+bijection, natural in both,
+
+\display{\mathrm{Hom}(f^{*}G,\, F) \;\cong\; \mathrm{Hom}(G,\, f_{*}F)}}
+
+\emph{Proof.} We describe both sides by the same data: families of
+functions
+
+\display{k_x : G_{f(x)} \to F_x \qquad (x \in X)}
+
+such that \((∗)\) for every open \(V ⊆ Y\) and every \(s ∈ G(V)\), the
+function \(x ↦ k_{x}\)(germ of \(s\) at \(f(x)\)) is a continuous
+section of \(Λ(F)\) over \(f^{-1}(V)\).
+
+\emph{Left side.} By \xref{it-VIII-3.7}{Corollary 3.7} (b), an arrow
+\(f^{*}G → F\) is a continuous map \(k\;{:}\;Λ(f^{*}G) → Λ(F)\) over
+\(X\). As a function over \(X\) it is a family \((k_{x})\) as above,
+since the stalk of \(f^{*}G\) at \(x\) is that of \(G\) at \(f(x)\). The
+sections \(t_{s}\), for all \(V\) and all \(s ∈ G(V)\), have images that
+cover \(Λ(f^{*}G)\), because every germ of \(G\) at \(f(x)\) is the germ
+of some \(s\). By \xref{it-VIII-3.5}{Proposition 3.5} (d), \(k\) is
+continuous if and only if \(k ∘ t_{s}\) is continuous for every \(s\).
+That is \((∗)\).
+
+\emph{Right side.} Given \(τ\;{:}\;G → f_{*}F\), with components
+\(τ_{V}\;{:}\;G(V) → F(f^{-1}(V))\), put \(k_{x}\)(germ of \(s\) at
+\(f(x)\)) \(= \mathrm{germ}_{x}(τ_{V}(s))\):
+
+\nopagebreak
+
+\figVIIIfourStalkSquare
+
+This is well defined. Let \(s^{\prime} ∈ G(W)\) have the same germ at
+\(f(x)\), so that \(s|V^{\prime} = s^{\prime}|V^{\prime}\) for some open
+\(V^{\prime} ∋ f(x)\). By naturality of \(τ\), the elements \(τ_{V}(s)\)
+and \(τ_{W}(s^{\prime})\) have the same restriction to
+\(f^{-1}(V^{\prime}) ∋ x\). Condition \((∗)\) holds, because the
+function in question is the section of \(Λ(F)\) given by \(τ_{V}(s)\).
+
+Conversely, let \((k_{x})\) satisfy \((∗)\). Since \(F\) is a sheaf, the
+section \(x ↦ k_{x}\)(germ of \(s\) at \(f(x)\)) over \(f^{-1}(V)\)
+comes from exactly one element of \(F(f^{-1}(V))\). Call it \(τ_{V}(s)\). Then \(τ\) is
+compatible with restriction, and the two constructions are inverse to
+each other.
+
+\emph{Naturality.} An arrow \(m\;{:}\;F → F^{\prime}\) changes \(k_{x}\)
+to \(m_{x} ∘ k_{x}\) and \(τ\) to \(f_{*}(m) ∘ τ\). An arrow
+\(n\;{:}\;G^{\prime} → G\) changes \(k_{x}\) to its composite with \(n\)
+on the stalk at \(f(x)\), and \(τ\) to \(τ ∘ n\). These changes
+correspond. ∎
+
+The unit \(G → f_{*}f^{*}G\) sends \(s ∈ G(V)\) to \(t_{s}\).
+
+\head{Every continuous map gives a geometric morphism}
+
+Together, \xref{it-VIII-4.6}{Proposition 4.6} and
+\xref{it-VIII-4.9}{Theorem 4.9} say: \emph{every continuous map
+\(f\;{:}\;X → Y\) gives a geometric morphism
+\(\operatorname{Sh}(X) → \operatorname{Sh}(Y)\)}, with inverse image
+\(f^{*}\) and direct image \(f_{*}\)
+(\xref{it-VII-28.3}{Book VII, Definition 28.3}).
+
+\figVIIIfourGeometric
+
+Four cases return all the time:
+
+\nopagebreak
+
+\par\vspace{6pt}\noindent{\small\begin{tabularx}{\linewidth}{@{}>{\hsize=0.953\hsize\raggedright\arraybackslash}X>{\hsize=0.816\hsize\raggedright\arraybackslash}X>{\hsize=1.231\hsize\raggedright\arraybackslash}X@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} \(f\)} & \leavevmode{\sffamily\bfseries\color{ac} \(f_{*}\)} & \leavevmode{\sffamily\bfseries\color{ac} \(f^{*}\)} \\\midrule
+inclusion \(j\) of an open \(U\) in \(X\) & \((j_{*}G)(V) = G(V ∩ U)\) & restriction of \(F\) to \(U\) \\
+a point \(x\) of \(X\), as a map \(1 → X\) & skyscraper sheaf & the stalk at \(x\) \\
+\(X → 1\) & global sections \(F ↦ F(X)\) & \(S ↦\) locally constant functions into \(S\) \\
+étale map \(X → Y\) & \(F ↦ (V ↦ F(f^{-1}(V)))\) & pullback; it also has a left adjoint \\
+\bottomrule\end{tabularx}}\par\vspace{8pt}
+
+\begin{mistakes}
+\mistake{Mixing up \(f^{*}\) and \(f_{*}\).}{\(f_{*}\) is given by a formula on open sets and is the right adjoint.
+\(f^{*}\) is given by stalks and is the left adjoint. The value of
+\(f^{*}G\) on \(U\) is in general not the value of \(G\) on any one open
+set (\xref{ex-VIII-4.15}{exercise 4.15}).}
+\mistake{Expecting \(f_{*}\) to preserve epic arrows.}{It preserves limits, so monic arrows. For \(X → 1\) it is the global
+section functor, which does not preserve epic arrows in general.}
+\mistake{Thinking that sheaves of abelian groups form a topos.}{They are objects \emph{in} a topos. Their category has no subobject
+classifier when \(X\) is not empty.}
+\end{mistakes}
+
+\takeaway{A continuous map \(f\) moves sheaves both ways: \(f_{*}\) is given by a formula on open sets, \(f^{*}\) is given by stalks, and \(f^{*} ⊣ f_{*}\).}
+
+\exercisehead{Exercises}
+
+\exercise{4.14}{◆}{}{Let \(j\;{:}\;U → X\) be the inclusion of an open subset. For a sheaf
+\(F\) on \(U\) put \((j_{!}F)(V) = F(V)\) if \(V ⊆ U\) and
+\((j_{!}F)(V) = ∅\) otherwise. Show that \(j_{!}F\) is a sheaf and that
+\(j_{!} ⊣ j^{*}\).}
+\exercise{4.15}{★}{}{Let \(f\;{:}\;X → Y\) be continuous and \(G\) a sheaf on \(Y\). For
+\(U ⊆ X\) open let \(P(U)\) be the colimit of the sets \(G(V)\) over the
+open \(V ⊆ Y\) with \(f(U) ⊆ V\), ordered by reverse inclusion. Show
+that \(P\) is a presheaf and that \(f^{*}G\) is the associated sheaf of
+\(P\). Give an example where \(P\) is not a sheaf.}
+
+\hinthead
+
+\hint{4.14}{If \(V\) is not contained in \(U\), what does a cover of \(V\) look
+like?}
+\hint{4.15}{Send the class of \(s ∈ G(V)\) in \(P(U)\) to the restriction of
+\(t_{s}\) to \(U\), and compare stalks.}

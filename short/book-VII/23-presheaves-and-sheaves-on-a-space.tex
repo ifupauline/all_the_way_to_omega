@@ -1,0 +1,302 @@
+\sectionpage{23}{Presheaves and sheaves on a space}{after Goldblatt, §14.1--14.2\par\lab{You need} \xref{sec-VII-4}{section 4} (sheaves of germs); \xref{sec-VII-14}{section 14} (presheaf toposes and their \(Ω\)); \xref{sec-IV-11}{Book IV, section 11}; \xref{sec-IV-12}{Book IV, section 12} (presheaves and local homeomorphisms); \xref{sec-V-10}{Book V, section 10} (the Yoneda lemma)}
+
+
+\head{The question}
+
+On a space, some properties of a function can be checked near each
+point, and others only on the whole. How do we describe data that are
+built from small pieces, and what does ``true'' mean for them?
+
+\head{The idea}
+
+A presheaf assigns data to each open set, data that can be restricted to
+smaller open sets: functions, sections, solutions of a differential
+equation. A sheaf is a presheaf whose data are \emph{determined by} and
+\emph{can be built from} local data: what agrees on overlaps glues, in
+exactly one way. Continuity and differentiability are local conditions,
+so continuous and differentiable functions form sheaves; boundedness is
+not local, so bounded functions do not
+(\xref{ex-VII-23.10}{exercise 23.10}).
+
+\figVIItwentythreeGlue
+
+\head{Presheaves}
+
+Let \(I\) be a topological space and \(𝒪\) the set of its open subsets,
+ordered by inclusion and seen as a category
+(\xref{sec-IV-11}{Book IV, section 11};
+\xref{it-V-2.4}{Book V, Definition 2.4}). For an open set \(V\) we write
+\({↓}V\) for the set of open subsets of $V$. Throughout this section
+presheaves are contravariant, as in the rest of this book.
+
+\nexttarget{it-\bookid-23.1}\statement{Definition 23.1}{Presheaf; \(\mathbf{St}(I)\)}{Goldblatt, §14.1}{A \emph{presheaf} on \(I\) (Goldblatt says \emph{stack}) is a functor
+\(F\;{:}\;𝒪^{\mathrm{op}} → \mathbf{Set}\). So it gives a set \(F(V)\)
+for each open \(V\), and for \(U ⊆ V\) a \emph{restriction map}
+\(F(V) → F(U)\), \(x ↦ x|U\), such that \(x|V = x\) and
+\((x|U)|W = x|W\) for \(W ⊆ U ⊆ V\). An arrow \(τ\;{:}\;F → G\) is a
+natural transformation: \(τ_{U}(x|U) = τ_{V}(x)|U\).
+
+Presheaves on \(I\) form the category \(\mathbf{St}(I)\), the presheaf
+topos on \(𝒪\) (\xref{sec-VII-14}{section 14}). A \emph{subpresheaf}
+\(F ⊆ G\) has \(F(V) ⊆ G(V)\) for every \(V\), with the restrictions of
+\(G\).}
+
+The basic example: for a continuous map \(f\;{:}\;A → I\), let
+\(F_{f}(V)\) be the set of sections of \(f\) over \(V\)
+(\xref{it-IV-12.10}{Book IV, Definition 12.10}), with ordinary
+restriction of functions.
+
+\head{Sheaves: compatible data glue}
+
+\nexttarget{it-\bookid-23.2}\statement{Definition 23.2}{Compatible family; sheaf}{Goldblatt, §14.1}{Let \(F\) be a presheaf, \(V\) an open set and \(\{V_{x}\;{:}\;x ∈ X\}\)
+an open cover of \(V\) (so \(V\) is the union of the \(V_{x}\)). A
+family of elements \(s_{x} ∈ F(V_{x})\) is \emph{compatible} if
+\(s_{x}\) and \(s_{y}\) have the same restriction to \(V_{x} ∩ V_{y}\),
+for all \(x\), \(y ∈ X\).
+
+\(F\) is a \emph{sheaf} if it satisfies
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{COM}: for every open \(V\), every open cover \(\{V_{x}\}\) of
+  \(V\) and every compatible family \((s_{x})\), there is exactly one
+  \(s ∈ F(V)\) with \(s|V_{x} = s_{x}\) for every \(x\).
+\end{itemize}
+
+The sheaves form the full subcategory \(\operatorname{Sh}(I)\) of
+\(\mathbf{St}(I)\).}
+
+By \xref{it-IV-12.14}{Book IV, Theorem 12.14} (sections restrict and
+glue), \(F_{f}\) is a sheaf for every continuous \(f\); so is
+\(V ↦ C(V)\), the continuous real functions on \(V\)
+(\xref{it-IV-12.15}{Book IV, Corollary 12.15}).
+
+\head{The same data, seen as a space of germs}
+
+\xref{it-VII-23.3}{Theorem 23.3} says that two pictures of the same
+thing agree: a sheaf as a system of sets with restrictions, and a sheaf
+as a space of germs lying over \(I\), whose sections over \(V\) are the
+elements over \(V\). \xref{sec-VII-4}{Section 4} used the second
+picture; Goldblatt's chapter 14 uses the first.
+
+\figVIItwentythreeGerms
+
+\nexttarget{it-\bookid-23.3}\statement{Theorem 23.3}{Sheaves of sections are sheaves of germs}{Goldblatt, §14.1--14.2}{Let \(F\) be a presheaf. For \(i ∈ I\), call \(s ∈ F(V)\) and
+\(t ∈ F(W)\), with \(i ∈ V ∩ W\), \emph{equal near \(i\)} if
+\(s|U = t|U\) for some open \(U\) with \(i ∈ U ⊆ V ∩ W\); the class of
+\(s\) is its \emph{germ} at \(i\), written \(\mathrm{germ}_{i}(s)\).
+
+Let \(A_{F}\) be the set of all germs, \(p_{F}\;{:}\;A_{F} → I\) the map
+sending a germ at \(i\) to \(i\), and give \(A_{F}\) the topology with
+basic open sets \(N(s, V) = \{\mathrm{germ}_{i}(s)\;{:}\;i ∈ V\}\), for
+\(V\) open and \(s ∈ F(V)\). Then:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(p_{F}\) is a local homeomorphism
+  (\xref{it-IV-12.9}{Book IV, Definition 12.9});
+\item
+  each \(s ∈ F(V)\) gives a section \(i ↦ \mathrm{germ}_{i}(s)\) of
+  \(p_{F}\) over \(V\), and this map from \(F(V)\) to the sections of
+  \(p_{F}\) over \(V\) is a bijection for every \(V\) if and only if
+  \(F\) is a sheaf;
+\item
+  \(F ↦ p_{F}\) and \(f ↦ F_{f}\) give an equivalence of categories
+  \(\operatorname{Sh}(I) ≃ \mathbf{Top}(I)\), where \(\mathbf{Top}(I)\)
+  is the topos of sheaves of germs of \xref{sec-VII-4}{section 4}.
+\end{itemize}}
+
+We do not prove the first and third parts. In the second, ``if'' is
+\xref{ex-VII-23.15}{exercise 23.15}; ``only if'' holds because \(F\) is
+then isomorphic to \(F_{f}\) for \(f = p_{F}\), which is a sheaf.
+
+Under the equivalence, the natural numbers object of \(\mathbf{Top}(I)\)
+(\xref{sec-VII-21}{section 21}) becomes the sheaf \(V ↦\) \{locally
+constant functions \(V → ℕ\)\}.
+
+\head{Example: a presheaf that is not a sheaf}
+
+Let \(I = \{0, 1\}\) with the discrete topology; its open sets are
+\(∅\), \(\{0\}\), \(\{1\}\) and \(I\). Let \(F(U) = \{a, b\}\) for every
+non-empty \(U\), with identity restrictions between non-empty open sets,
+and \(F(∅) = \{∗\}\). This is a presheaf.
+
+\figVIItwentythreeTwo
+
+\emph{Compatible but not gluable.} The sets \(\{0\}\) and \(\{1\}\)
+cover \(I\). The family \(s_{0} = a ∈ F(\{0\})\),
+\(s_{1} = b ∈ F(\{1\})\) is compatible: the overlap is \(∅\), and both
+restrict to \(∗\) there. An element \(s ∈ F(I)\) restricts to itself on
+\(\{0\}\) and on \(\{1\}\), so it cannot restrict to \(a\) on one and
+\(b\) on the other. COM fails: \(F\) is not a sheaf.
+
+\emph{A second failure.} Had we put \(F(∅) = \{a, b\}\), with identity
+restrictions, the family above would no longer be compatible; but \(F\)
+would still fail COM, because for a sheaf \(F(∅)\) has exactly one
+element.
+
+\emph{The repair.} A function on a space is \emph{locally constant} if every point has a neighbourhood on which the function is constant. The sheaf of locally constant functions into
+\(\{a, b\}\) has the same values on \(\{0\}\) and \(\{1\}\), but four
+elements over \(I\), one for each choice of values at 0 and 1. It is the sheaf of sections of the
+space of germs of \(F\) (\xref{it-VII-23.3}{Theorem 23.3}), and it is
+the sheaf ``closest'' to \(F\).
+
+\head{Truth values of presheaves: cribles}
+
+\nexttarget{it-\bookid-23.4}\statement{Definition 23.4}{Crible}{Goldblatt, §14.1}{For an open set \(V\), a \emph{\(V\)-crible} (also called a
+\emph{sieve}) is a set \(C ⊆ {↓}V\) that is closed under taking open
+subsets: if \(U ∈ C\) and \(W ⊆ U\) is open, then \(W ∈ C\). For
+\(U ⊆ V\) open, \({↓}U\) is a \(V\)-crible, the \emph{principal} crible
+of \(U\).}
+
+\nexttarget{it-\bookid-23.5}\statement{Theorem 23.5}{Truth values of presheaves}{Goldblatt, §14.1}{In \(\mathbf{St}(I)\), the subobject classifier \(Ω\) has \(Ω(V) =\) the
+set of \(V\)-cribles, with restriction \(C ↦ \{W ∈ C\;{:}\;W ⊆ U\}\) for
+\(U ⊆ V\), and \({\operatorname{true}_{V}} = {↓}V\). The character \(χ\)
+of a subpresheaf \(F ⊆ G\) is
+
+\display{\chi_V(x) = \{\, U \subseteq V \text{ open} : x|U \in F(U) \,\} \qquad (x \in G(V))}}
+
+This is the \(Ω\) of a presheaf topos (\xref{sec-VII-14}{section 14})
+for the category \(𝒪^{\mathrm{op}}\): by the Yoneda lemma
+(\xref{it-V-10.1}{Book V, Theorem 10.1}), \(Ω(V)\) is the set of
+subpresheaves of the representable presheaf of \(V\), which are the
+\(V\)-cribles.
+
+\head{The open sets form a sheaf}
+
+\nexttarget{it-\bookid-23.6}\statement{Proposition 23.6}{The open sets form a sheaf}{Goldblatt, §14.2}{The presheaf \(Ω_{j}\) with \(Ω_{j}(V) = {↓}V\) and restriction
+\(W ↦ W ∩ U\), for \(U ⊆ V\), is a sheaf.}
+
+The walkthrough below proves it.
+
+\head{Proof, step by step: the open sets form a sheaf (Proposition 23.6)}
+
+\(Ω_{j}\) is a presheaf, since \(W ∩ V = W\) for \(W ⊆ V\) and
+\((W ∩ U) ∩ U^{\prime} = W ∩ U^{\prime}\) for \(U^{\prime} ⊆ U\).
+
+\begin{steps}
+\step{A compatible family.}{The restriction of \(W_{x}\) to \(V_{x} ∩ V_{y}\) is
+\(W_{x} ∩ (V_{x} ∩ V_{y}) = W_{x} ∩ V_{y}\), since \(W_{x} ⊆ V_{x}\).}{Let \(\{V_{x}\}\) cover \(V\), and let \(W_{x} ⊆ V_{x}\) be open sets
+that are compatible: \(W_{x} ∩ V_{y} = W_{y} ∩ V_{x}\) for all \(x\),
+\(y\).}
+\step{The candidate.}{Unions of open sets are open.}{Put \(W =\) the union of all \(W_{x}\), an open subset of \(V\).}
+\step{\(W\) restricts correctly.}{The second step is compatibility, and the last uses that the \(V_{x}\)
+cover \(V\) and \(W_{y} ⊆ V\).}{For each \(y\), \(W ∩ V_{y}\) is the union over \(x\) of
+\(W_{x} ∩ V_{y}\), which by compatibility is the union over \(x\) of
+\(W_{y} ∩ V_{x}\), that is \(W_{y} ∩ V = W_{y}\).}
+\step{\(W\) is unique.}{The \(V_{x}\) cover \(V\).}{If \(W^{\prime} ⊆ V\) is open with \(W^{\prime} ∩ V_{x} = W_{x}\) for
+all \(x\), then \(W^{\prime} = W^{\prime} ∩ V\) is the union of the
+\(W^{\prime} ∩ V_{x}\), that is the union of the \(W_{x}\), which is
+\(W\). ∎}
+\end{steps}
+
+\head{Truth values of sheaves: open sets}
+
+\nexttarget{it-\bookid-23.7}\statement{Theorem 23.7}{Truth values of sheaves}{Goldblatt, §14.2}{In \(\operatorname{Sh}(I)\), the subobject classifier is \(Ω_{j}\), with
+\({\operatorname{true}_{V}} = V\). The character of a subsheaf \(F ⊆ G\)
+sends \(x ∈ G(V)\) to the largest open \(U ⊆ V\) with \(x|U ∈ F(U)\),
+``the place where \(x\) is in \(F\)'' (this largest \(U\) exists:
+\full{exercise 23.12}).}
+
+Truth becomes local. For a subpresheaf \(F ⊆ G\), the truth value of
+``\(x\) is in \(F\)'' is the crible of open sets on which \(x\) is in
+\(F\). For a subsheaf it is simpler: one open set, the largest place
+where \(x\) is in \(F\).
+
+We do not prove the \(Ω\)-axiom here; \xref{sec-VIII-7}{Book VIII, section 7}, proves it for all toposes of sheaves.
+
+\head{The arrow \(j\): from ``true'' to ``locally true''}
+
+\nexttarget{it-\bookid-23.8}\statement{Definition 23.8}{The arrow \(j\); dense subpresheaf}{Goldblatt, §14.2}{For a \(V\)-crible \(C\), let \(j_{V}(C)\) be the set of open \(U ⊆ V\)
+that are \emph{covered} by \(C\): \(U\) is the union of the \(W ∈ C\)
+with \(W ⊆ U\). These maps form an arrow \(j\;{:}\;Ω → Ω\) of
+\(\mathbf{St}(I)\). A subpresheaf \(F ⊆ G\) is \emph{dense} if for every
+\(V\) and every \(x ∈ G(V)\), the open sets \(U ⊆ V\) with
+\(x|U ∈ F(U)\) cover \(V\): ``\(x\) is locally in \(F\)''.}
+
+The arrow \(j\) turns ``true on the sets of \(C\)'' into ``true on
+everything covered by \(C\)'', that is ``locally true''.
+
+\figVIItwentythreeCrible
+
+\nexttarget{it-\bookid-23.9}\statement{Theorem 23.9}{Lawvere}{Goldblatt, §14.2}{A presheaf \(H\) is a sheaf if and only if, for every dense subpresheaf
+\(F ⊆ G\), every arrow \(F → H\) has exactly one extension \(G → H\).}
+
+\figVIItwentythreeExtend
+
+We prove only the uniqueness half for sheaves
+(\xref{ex-VII-23.14}{exercise 23.14}). \xref{sec-VIII-10}{Book VIII, section 10}, turns this theorem into a definition: sheaves for any such arrow \(j\).
+
+Sheaves are the presheaves that cannot tell ``true'' from ``locally
+true'', and the open sets are exactly the truth values that \(j\) does
+not change (\xref{it-VII-23.10}{Proposition 23.10} below).
+
+\head{The truth values that \(j\) does not change}
+
+\nexttarget{it-\bookid-23.10}\statement{Proposition 23.10}{\(j\) and principal cribles}{Goldblatt, §14.2}{For every \(V\)-crible \(C\), \(j_{V}(C) = {↓}(⋃C)\), where \(⋃C\) is
+the union of the members of \(C\). Hence \(j_{V}(C) = C\) if and only if
+\(C = {↓}U\) for some open \(U ⊆ V\).}
+
+\emph{Proof.} Let \(U ⊆ V\) be open. Since \(C\) is closed under open
+subsets, the members of \(C\) contained in \(U\) are exactly the sets
+\(W ∩ U\) with \(W ∈ C\). Their union is \(U ∩ ⋃C\). So \(U\) is covered
+by \(C\) if and only if \(U = U ∩ ⋃C\), that is \(U ⊆ ⋃C\). Hence
+\(j_{V}(C) = {↓}(⋃C)\).
+
+If \(C = {↓}U\), then \(⋃C = U\) and \(j_{V}(C) = {↓}U = C\).
+Conversely, if \(j_{V}(C) = C\), then \(C = {↓}(⋃C)\) is principal. ∎
+
+So the cribles fixed by \(j\) are the principal cribles \({↓}U\), and
+they correspond to the open sets \(U ∈ Ω_{j}(V)\); since \(({↓}U)\)
+restricted to \(U^{\prime}\) is \({↓}(U ∩ U^{\prime})\), this
+correspondence respects restriction. This is why \(Ω_{j}\) is the
+equaliser of \(j\) and \(1_{Ω}\) in \(\mathbf{St}(I)\) (Goldblatt,
+§14.2).
+
+\begin{mistakes}
+\mistake{Forgetting the empty cover.}{\(∅\) is covered by the empty family, and COM then forces \(F(∅)\) to
+have exactly one element for every sheaf \(F\).}
+\mistake{Gluing a family without checking compatibility.}{Local elements must agree on all overlaps \(V_{x} ∩ V_{y}\) before COM
+applies.}
+\mistake{Confusing \(Ω\) of \(\mathbf{St}(I)\) with \(Ω_{j}\) of
+\(\operatorname{Sh}(I)\).}{The character of a subpresheaf takes values in cribles, the character of
+a subsheaf in open sets; the open sets are the cribles fixed by \(j\).}
+\mistake{Thinking that injective restriction maps make a presheaf a sheaf.}{Injectivity of the maps \(F(V) → F(V_{x})\) gives the uniqueness half of
+COM for non-empty covers, but not gluing; in the Example the
+restrictions between non-empty open sets are identities, and gluing
+still fails.}
+\end{mistakes}
+
+\takeaway{A sheaf is a presheaf in which compatible local data glue in exactly one
+way, and sheaves on \(I\) are the same as local homeomorphisms over
+\(I\). In \(\mathbf{St}(I)\) truth values are cribles, in
+\(\operatorname{Sh}(I)\) they are open sets, and the arrow \(j\), ``true
+on a cover'', carves \(Ω_{j}\) and the sheaves out of the presheaves.}
+
+\exercisehead{Exercises}
+
+\exercise{23.2}{}{}{Show that the presheaf 1 with \(1(U) = \{0\}\) for every open \(U\) is a
+sheaf.}
+\exercise{23.5}{}{}{Show that \(j_{V}(j_{V}(C)) = j_{V}(C)\) and
+\(j_{V}(C ∩ D) = j_{V}(C) ∩ j_{V}(D)\) for \(V\)-cribles \(C\), \(D\).}
+\exercise{23.10}{◆}{}{For \(I = ℝ\), show that \(V ↦\) \{bounded continuous functions
+\(V → ℝ\)\} is a presheaf but not a sheaf.}
+\exercise{23.14}{◆}{}{Prove the uniqueness half of \xref{it-VII-23.9}{Theorem 23.9}: if \(H\)
+is a sheaf and \(F ⊆ G\) is dense, an arrow \(F → H\) has at most one
+extension \(G → H\).}
+\exercise{23.15}{★}{}{Let \(F\) be a sheaf. Show that \(s ↦ (i ↦ \mathrm{germ}_{i}(s))\) is a
+bijection from \(F(V)\) to the set of sections of \(p_{F}\) over \(V\).}
+
+\hinthead
+
+\hint{23.10}{Cover \(ℝ\) by the intervals \((n − 1, n + 1)\) and restrict \(x ↦ x\)
+to each.}
+\hint{23.14}{Two extensions agree on the members of a cover of \(V\); use the
+uniqueness in COM for \(H\).}
+\hint{23.15}{For injectivity, equal germs everywhere give a cover on which two
+elements agree. For surjectivity, use the basic open sets \(N(t, U)\) to
+find local elements, and glue them.}

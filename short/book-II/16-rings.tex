@@ -1,0 +1,115 @@
+\gdef\seclabel{In short}\sectionpage{16}{Rings}{after Pinter, chapter 17\par\lab{You need} \xref{sec-II-2}{section 2} (groups); \xref{sec-I-16}{Book I, section 16} (arithmetic modulo \(n\))}
+
+
+\head{The question}
+
+What happens when a set has two operations, like the integers with \(+\)
+and \(·\)?
+
+\head{The idea}
+
+A group captures one operation; most of mathematics uses two at once,
+linked by distributivity. Pinter's surprise is that the theory of rings
+runs exactly parallel to the theory of groups: subrings, homomorphisms,
+kernels (now called ideals), quotients and a fundamental theorem.
+
+\figIIsixteenArea
+
+The rules of signs, such as \(({−}1)({−}1) = 1\), are not conventions:
+they are forced by distributivity. And the school rule ``if \(ab = 0\),
+then \(a = 0\) or \(b = 0\)'' is a property that some rings have and
+others lack.
+
+\seeit{\seelink{ideals-and-zero-divisors}{Ideals and zero divisors}}
+
+\head{What a ring is}
+
+\nexttarget{it-\bookid-16.1}\statement{Definition 16.1}{Ring}{}{A \emph{ring} is a set \(A\) with two operations, addition \(+\) and
+multiplication \(·\), such that \(⟨A, + ⟩\) is an abelian group,
+multiplication is associative, and multiplication distributes over
+addition on both sides. We write $ab$ for \(a · b\), 0 for the additive
+identity and \({−}a\) for the negative of \(a\).
+
+\display{(ab)c = a(bc) \qquad a(b + c) = ab + ac \qquad (b + c)a = ba + ca}}
+
+\nexttarget{it-\bookid-16.2}\statement{Theorem 16.2}{Rules of signs}{Pinter, ch. 17, Theorem 1}{In every ring, for all \(a\) and \(b\):
+
+\nopagebreak
+
+\display{a0 = 0a = 0 \qquad a(-b) = (-a)b = -(ab) \qquad (-a)(-b) = ab}}
+
+The proofs are \xref{ex-II-16.3}{exercises 16.3} and
+\full{16.4}.
+
+\head{Extra features: a unity, and division}
+
+\nexttarget{it-\bookid-16.3}\statement{Definition 16.3}{Optional features}{}{A ring \(A\) is \emph{commutative} if \(ab = ba\) for all \(a\), \(b\).
+
+A \emph{unity} is an element 1 with \(1a = a1 = a\) for all \(a\); then
+\(A\) is a \emph{ring with unity}. In a ring with unity, \(a\) is
+\emph{invertible}, or a \emph{unit}, if \(ax = xa = 1\) for some \(x\),
+which we write \(a^{-1}\).
+
+A \emph{field} is a commutative ring with unity, with \(1 ≠ 0\), in
+which every non-zero element is invertible. A \emph{division ring}
+(Pinter: \emph{skew field}) is the same without commutativity.}
+
+The condition \(1 ≠ 0\) only excludes the \emph{trivial ring} \(\{0\}\):
+if \(1 = 0\), then $x = x1 = x0 = 0$ for every \(x\). Pinter does not
+state it, but several later theorems would fail for \(\{0\}\) without it.
+
+\head{Divisors of zero}
+
+\nexttarget{it-\bookid-16.4}\statement{Definition 16.4}{Divisor of zero; integral domain}{}{In a ring, a \emph{divisor of zero} is an element \(a ≠ 0\) such that
+\(ab = 0\) or \(ba = 0\) for some \(b ≠ 0\).
+
+A ring has the \emph{cancellation property} if, for \(a ≠ 0\),
+\(ab = ac\) implies \(b = c\), and \(ba = ca\) implies \(b = c\).
+
+An \emph{integral domain} is a commutative ring with unity, with
+\(1 ≠ 0\), that has no divisors of zero.}
+
+Integral domains are the commutative rings with unity \(1 ≠ 0\) where
+the school rule holds; fields are the integral domains where you can
+also divide by every non-zero element.
+
+\figIIsixteenKinds
+
+\nexttarget{it-\bookid-16.5}\statement{Theorem 16.5}{}{Pinter, ch. 17, Theorem 2}{A ring has the cancellation property if and only if it has no divisors
+of zero.}
+
+\head{The group of units}
+
+\nexttarget{it-\bookid-16.6}\statement{Theorem 16.6}{The group of units}{}{In a ring with unity, the invertible elements form a group under
+multiplication. In \(ℤ_{n}\), the units are the residues coprime to
+\(n\).}
+
+\emph{Proof.} 1 is a unit. If \(a\) and \(b\) are units, so is $ab$,
+with inverse \(b^{-1}a^{-1}\); and \(a^{-1}\) is a unit with inverse
+\(a\). Multiplication is associative. ∎
+
+\begin{mistakes}
+\mistake{Assuming a ring is commutative or has a unity.}{Neither is in \xref{it-II-16.1}{Definition 16.1}; \(2ℤ\) has no unity,
+and the \(2 × 2\) real matrices are not commutative.}
+\mistake{Using ``\(ab = 0 ⇒ a = 0\) or \(b = 0\)'' in a general ring.}{It holds in integral domains; it fails in \(ℤ_{6}\) {}\((2 · 3 = 0)\)
+and for \(2 × 2\) real matrices.}
+\mistake{Cancelling a non-zero factor: \(2 · 5 = 2 · 2\) in \(ℤ_{6}\), yet
+\(5 ≠ 2\).}{You may cancel a non-zero factor that is not a divisor of zero (in a
+ring without divisors of zero, every non-zero factor:
+\xref{it-II-16.5}{Theorem 16.5}); a unit is cancelled by multiplying
+with its inverse.}
+\end{mistakes}
+
+\takeaway{A ring is an abelian group with an associative and distributive multiplication. In a field, every non-zero element also has an inverse for the multiplication.}
+
+\exercisehead{Exercises}
+
+\exercise{16.2}{}{}{List the invertible elements and the divisors of zero in \(ℤ_{12}\),
+then in \(ℤ_{7}\).}
+\exercise{16.3}{}{}{Prove from the axioms that $a0 = 0$ and $0a = 0$ in every ring.}
+\exercise{16.6}{◆}{cf. Pinter, ch. 17}{Prove that an invertible element is never a divisor of zero. Deduce that
+every field is an integral domain.}
+
+\hinthead
+
+\hint{16.6}{Multiply \(ab = 0\) on the left by \(a^{-1}\).}

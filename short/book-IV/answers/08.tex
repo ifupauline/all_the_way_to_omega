@@ -1,0 +1,23 @@
+\answerhead{sec-\bookid-8}{8}{Connected spaces}
+
+\answer{8.4}{}{If \(f\;{:}\;X → \{0, 1\}\) is continuous and not constant, then
+\(f^{-1}(\{0\})\) and \(f^{-1}(\{1\})\) are open, disjoint, non-empty
+and cover \(X\), so \(X\) is not connected. Conversely, if \(U\), \(V\)
+is a separation, let \(f = 0\) on \(U\) and \(f = 1\) on \(V\). The
+preimages of \(∅\), \(\{0\}\), \(\{1\}\), \(\{0, 1\}\) are \(∅\), \(U\),
+\(V\), \(X\), all open, so \(f\) is continuous and not constant. ∎}
+\answer{8.10}{All three spaces are connected, so connectedness alone cannot tell them
+apart; removing a point produces new spaces to which it does apply, and
+endpoints behave differently from interior points.}{If \(h\;{:}\;X → Y\) is a homeomorphism and \(p ∈ X\), then \(h\)
+restricts to a homeomorphism from \(X ∖ \{p\}\) onto \(Y ∖ \{h(p)\}\)
+(\xref{it-IV-5.8}{Theorem 5.8}). Call \(p\) a \emph{cut point} of \(X\)
+if \(X ∖ \{p\}\) is not connected. Then \(h\) carries cut points to cut
+points, and the other points to the other points.
+
+By \xref{it-IV-8.9}{Theorem 8.9}: in \((0, 1)\) every point is a cut
+point; in \([0, 1)\) every point except 0 is a cut point, since
+\([0, 1) ∖ \{p\} = [0, p) ∪ (p, 1)\) for \(p > 0\) is not an interval,
+while \([0, 1) ∖ \{0\} = (0, 1)\) is one; in \([0, 1]\) exactly the
+points other than 0 and 1 are cut points. So the three spaces have 0, 1
+and 2 points that are not cut points, and no two of them are
+homeomorphic. ∎}

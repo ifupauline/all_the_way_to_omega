@@ -1,0 +1,306 @@
+\sectionpage{2}{Semantics: valuations, tautologies, consequence}{after van Dalen, §2.2--§2.3\par\lab{You need} \xref{sec-VI-1}{section 1} (formulas, induction and recursion on
+formulas); \xref{sec-I-5}{Book I, section 5} (laws of logic); \xref{sec-I-6}{Book I, section 6} (implications)}
+
+
+\head{The question}
+
+We now give formulas a meaning: each formula gets a truth value, 1
+(true) or 0 (false), once the proposition symbols have values. Which
+formulas are true in every case, and what follows from what by meaning
+alone?
+
+\head{The idea}
+
+A valuation is one possible world: it decides which basic statements are
+true, and the tables then decide everything else.
+
+\figVItwoClimb
+
+\seeit{\seelink{formulas-and-valuations}{Formulas and truth}}
+
+\head{Valuations and truth tables}
+
+\nexttarget{it-\bookid-2.1}\statement{Definition 2.1}{Valuation}{van Dalen, Definition 2.2.1}{A \emph{valuation} is a function \(v\) : PROP \(→ \{0, 1\}\) such that,
+for all formulas \(φ\) and \(ψ\),
+
+\display{v(\bot) = 0, \quad v(\varphi \wedge \psi) = \min(v(\varphi), v(\psi)), \quad v(\varphi \vee \psi) = \max(v(\varphi), v(\psi)),}
+
+\display{v(\varphi \to \psi) = 0 \iff v(\varphi) = 1 \text{ and } v(\psi) = 0}}
+
+From the abbreviations of \xref{it-VI-1.3}{Definition 1.3},
+\(v(¬φ) = 1 − v(φ)\), \(v(φ ↔ ψ) = 1\) if and only if \(v(φ) = v(ψ)\),
+and \(v(⊤) = 1\). In table form:
+
+\nopagebreak
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}lllllll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} \(v(φ)\)} & \leavevmode{\sffamily\bfseries\color{ac} \(v(ψ)\)} & \leavevmode{\sffamily\bfseries\color{ac} \(φ ∧ ψ\)} & \leavevmode{\sffamily\bfseries\color{ac} \(φ ∨ ψ\)} & \leavevmode{\sffamily\bfseries\color{ac} \(φ → ψ\)} & \leavevmode{\sffamily\bfseries\color{ac} \(¬φ\)} & \leavevmode{\sffamily\bfseries\color{ac} \(φ ↔ ψ\)} \\\midrule
+0 & 0 & 0 & 0 & 1 & 1 & 1 \\
+0 & 1 & 0 & 1 & 1 & 1 & 0 \\
+1 & 0 & 0 & 1 & 0 & 0 & 0 \\
+1 & 1 & 1 & 1 & 1 & 0 & 1 \\
+\bottomrule\end{tabular}}\par\vspace{8pt}
+
+\figVItwoRegions
+
+The table for \(→\) is the one surprise. ``If \(φ\) then \(ψ\)'' is
+false only when \(φ\) is true and \(ψ\) is false; when \(φ\) is false,
+\(φ → ψ\) is true, whatever \(ψ\) says. This is \emph{material
+implication}, the implication of mathematics
+(\xref{sec-I-6}{Book I, section 6}): ``if \(n\) is even then \(n^{2}\)
+is even'' is true for every \(n\), including the odd ones.
+
+\head{Only the atoms matter}
+
+\nexttarget{it-\bookid-2.2}\statement{Theorem 2.2}{Valuations are fixed by the atoms}{van Dalen, Theorem 2.2.2}{For every function \(a\) from the set of proposition symbols to
+\(\{0, 1\}\), there is exactly one valuation \(v\) with
+\(v(p_{i}) = a(p_{i})\) for every \(i\).}
+
+\emph{Proof.} Apply \xref{it-VI-1.7}{Theorem 1.7} with \(A = \{0, 1\}\),
+\(h(p_{i}) = a(p_{i})\), \(h(⊥) = 0\), \(G_{∧} = \operatorname{min}\),
+\(G_{∨} = \operatorname{max}\), and \(G_{→}(x, y) = 0\) if \(x = 1\) and
+\(y = 0\), and \(G_{→}(x, y) = 1\) otherwise. A function PROP
+\(→ \{0, 1\}\) is a valuation with \(v(p_{i}) = a(p_{i})\) exactly when
+it satisfies these recursion equations, and there is exactly one such
+function. ∎
+
+\nexttarget{it-\bookid-2.3}\statement{Lemma 2.3}{Only the symbols that occur matter}{van Dalen, Lemma 2.2.3}{If two valuations \(v\) and \(w\) agree on every proposition symbol that
+occurs in \(φ\), then \(v(φ) = w(φ)\).}
+
+\emph{Proof.} Induction on \(φ\). For atoms it is the hypothesis (and
+\(v(⊥) = w(⊥) = 0\)). If \(v\) and \(w\) agree on the symbols of
+\((φ\,□\,ψ)\), they agree on those of \(φ\) and of \(ψ\), so
+\(v(φ) = w(φ)\) and \(v(ψ) = w(ψ)\), and the value of \((φ\,□\,ψ)\) is
+computed from these in the same way. ∎
+
+So if \(φ\) contains \(n\) proposition symbols, its value under any
+valuation is given by one of the \(2^{n}\) rows of its \emph{truth
+table}.
+
+\head{Tautology, consequence, equivalence}
+
+\nexttarget{it-\bookid-2.4}\statement{Definition 2.4}{Tautology and consequence}{van Dalen, Definition 2.2.4}{Let \(Γ\) be a set of formulas and \(φ\), \(ψ\) formulas.
+
+\begin{itemize}
+\tightlist
+\item
+  A valuation \(v\) \emph{makes \(Γ\) true} if \(v(σ) = 1\) for every
+  \(σ ∈ Γ\). \(Γ\) is \emph{satisfiable} if some valuation makes it
+  true.
+\item
+  \(φ\) is a \emph{tautology}, written \(⊨ φ\), if \(v(φ) = 1\) for
+  every valuation \(v\).
+\item
+  \(φ\) is a \emph{semantic consequence} of \(Γ\), written \(Γ ⊨ φ\), if
+  every valuation that makes \(Γ\) true makes \(φ\) true. We write
+  \(Γ ⊭ φ\) when this fails, \(φ_{1}\), \(\ldots\), \(φ_{n} ⊨ ψ\) for
+  \(\{φ_{1}, \ldots, φ_{n}\} ⊨ ψ\), and \(Γ\), \(φ ⊨ ψ\) for
+  \(Γ ∪ \{φ\} ⊨ ψ\).
+\item
+  \(φ\) and \(ψ\) are \emph{equivalent}, written \(φ ≈ ψ\), if
+  \(v(φ) = v(ψ)\) for every valuation \(v\); equivalently, \(⊨ φ ↔ ψ\).
+\end{itemize}}
+
+A tautology is true in every world, whatever the atoms mean.
+``\(Γ ⊨ φ\)'' says that \(φ\) follows from \(Γ\) by meaning alone: there
+is no world in which all of \(Γ\) holds and \(φ\) fails.
+
+\figVItwoConsequence
+
+Note what kind of statement each symbol makes. \(⊨\), \(≈\) and
+\(Γ ⊨ φ\) are claims in the metalanguage about formulas; they are true
+or false, and are not formulas. \(φ → ψ\) and \(φ ↔ ψ\) are formulas,
+which have values under valuations.
+
+\head{How to use a consequence}
+
+\xref{it-VI-2.5}{Proposition 2.5} gives the two ways of using this: move
+a hypothesis into an implication, and test a consequence by looking for
+a counterexample, that is, a valuation making \(Γ\) true and \(φ\)
+false.
+
+\nexttarget{it-\bookid-2.5}\statement{Proposition 2.5}{}{}{For every set \(Γ\) and all formulas \(φ\), \(ψ\):
+
+\nopagebreak
+
+(a) \(Γ\), \(φ ⊨ ψ\) if and only if \(Γ ⊨ φ → ψ\). In particular
+\(φ ⊨ ψ\) if and only if \(⊨ φ → ψ\).
+
+(b) \(Γ ⊨ φ\) if and only if \(Γ ∪ \{¬φ\}\) is not satisfiable.
+
+(c) \(Γ\) is not satisfiable if and only if \(Γ ⊨ ⊥\).}
+
+\emph{Proof.} (a) Suppose \(Γ\), \(φ ⊨ ψ\), and let \(v\) make \(Γ\)
+true. If \(v(φ) = 0\), then \(v(φ → ψ) = 1\). If \(v(φ) = 1\), then
+\(v\) makes \(Γ ∪ \{φ\}\) true, so \(v(ψ) = 1\) and \(v(φ → ψ) = 1\).
+
+Conversely, if \(Γ ⊨ φ → ψ\) and \(v\) makes \(Γ ∪ \{φ\}\) true, then
+\(v(φ → ψ) = 1\) and \(v(φ) = 1\), and the only row of the table for
+\(→\) with these values has \(v(ψ) = 1\).
+
+(b) A valuation making \(Γ ∪ \{¬φ\}\) true is the same as a valuation
+making \(Γ\) true and \(φ\) false.
+
+(c) No valuation makes \(⊥\) true, so \(Γ ⊨ ⊥\) says exactly that no
+valuation makes \(Γ\) true. ∎
+
+In practice, to show \(⊨ φ → ψ\), suppose some \(v\) gives it the value
+0; then \(v(φ) = 1\) and \(v(ψ) = 0\), and you try to derive a
+contradiction. This is usually much faster than a full table.
+
+\head{Substitution}
+
+What happens to truth values when a formula is put in the place of a
+letter? Putting \(ψ\) for \(p\) and then evaluating is the same as
+evaluating with the value of \(ψ\) given to \(p\).
+
+\nexttarget{it-\bookid-2.6}\statement{Lemma 2.6}{Substitution lemma}{}{Let \(p\) be a proposition symbol, \(ψ\) a formula and \(v\) a
+valuation. Let \(w\) be the valuation with \(w(p) = v(ψ)\) and
+\(w(q) = v(q)\) for every other proposition symbol \(q\)
+(\xref{it-VI-2.2}{Theorem 2.2}). Then \(v(φ[ψ/p]) = w(φ)\) for every
+formula \(φ\).}
+
+\emph{Proof.} Induction on \(φ\). If \(φ = p\), then
+\(v(p[ψ/p]) = v(ψ) = w(p)\). If \(φ\) is another atom, \(φ[ψ/p] = φ\)
+and \(v(φ) = w(φ)\). If \(v(φ_{i}[ψ/p]) = w(φ_{i})\) for \(i = 1\), 2,
+then \(v((φ_{1}\,□\,φ_{2})[ψ/p]) = v((φ_{1}[ψ/p]\,□\,φ_{2}[ψ/p]))\) is
+computed from \(v(φ_{1}[ψ/p]) = w(φ_{1})\) and
+\(v(φ_{2}[ψ/p]) = w(φ_{2})\) by the table for \(□\), and so equals
+\(w((φ_{1}\,□\,φ_{2}))\). ∎
+
+\nexttarget{it-\bookid-2.7}\statement{Theorem 2.7}{Substitution}{van Dalen, Theorem 2.2.6}{Let \(p\) be a proposition symbol.
+
+(a) If \(⊨ φ\), then \(⊨ φ[ψ/p]\) for every formula \(ψ\).
+
+(b) If \(φ_{1} ≈ φ_{2}\), then \(ψ[φ_{1}/p] ≈ ψ[φ_{2}/p]\) for every
+formula \(ψ\).}
+
+\emph{Proof.} (a) Let \(v\) be a valuation and \(w\) as in
+\xref{it-VI-2.6}{Lemma 2.6}. Then \(v(φ[ψ/p]) = w(φ) = 1\).
+
+(b) Let \(v\) be a valuation, and let \(w_{1}\), \(w_{2}\) be the
+valuations of \xref{it-VI-2.6}{Lemma 2.6} for \(φ_{1}\) and for
+\(φ_{2}\). Since \(v(φ_{1}) = v(φ_{2})\), \(w_{1}\) and \(w_{2}\) agree
+on all proposition symbols, so \(w_{1} = w_{2}\) by
+\xref{it-VI-2.2}{Theorem 2.2}. Hence
+\(v(ψ[φ_{1}/p]) = w_{1}(ψ) = w_{2}(ψ) = v(ψ[φ_{2}/p])\). ∎
+
+Part (b) says that a part of a formula may be replaced by an equivalent
+part: to replace \(φ_{1}\) by \(φ_{2}\) inside \(χ\), write
+\(χ = ψ[φ_{1}/p]\) with a symbol \(p\) that does not occur in \(χ\).
+
+Part (a) says that the letters in a tautology may be replaced by any
+formulas. This is why the laws below are stated for arbitrary formulas
+\(φ\), \(ψ\), \(σ\).
+
+\head{The laws of classical logic}
+
+\nexttarget{it-\bookid-2.8}\statement{Theorem 2.8}{Laws of classical logic}{van Dalen, Theorems 2.3.1 and 2.3.4}{For all formulas \(φ\), \(ψ\), \(σ\):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(φ ∧ ψ ≈ ψ ∧ φ\) and \(φ ∨ ψ ≈ ψ ∨ φ\);
+\item
+  \((φ ∧ ψ) ∧ σ ≈ φ ∧ (ψ ∧ σ)\) and \((φ ∨ ψ) ∨ σ ≈ φ ∨ (ψ ∨ σ)\);
+\item
+  \(φ ∧ (ψ ∨ σ) ≈ (φ ∧ ψ) ∨ (φ ∧ σ)\) and
+  \(φ ∨ (ψ ∧ σ) ≈ (φ ∨ ψ) ∧ (φ ∨ σ)\);
+\item
+  \(φ ∧ φ ≈ φ ≈ φ ∨ φ\), and \(φ ∧ (φ ∨ ψ) ≈ φ ≈ φ ∨ (φ ∧ ψ)\);
+\item
+  \(φ ∨ ⊥ ≈ φ\), \(φ ∧ ⊤ ≈ φ\), \(φ ∧ ¬φ ≈ ⊥\), and \(φ ∨ ¬φ ≈ ⊤\);
+\item
+  \(¬(φ ∨ ψ) ≈ ¬φ ∧ ¬ψ\) and \(¬(φ ∧ ψ) ≈ ¬φ ∨ ¬ψ\) (De Morgan);
+\item
+  \(¬¬φ ≈ φ\);
+\item
+  \(φ → ψ ≈ ¬φ ∨ ψ ≈ ¬ψ → ¬φ\);
+\item
+  \((φ ∧ ψ) → σ ≈ φ → (ψ → σ)\).
+\end{itemize}}
+
+\emph{Proof.} Each side is computed from \(v(φ)\), \(v(ψ)\), \(v(σ)\) by
+the tables, so it is enough to check the at most eight combinations of
+these values. For example, \(v(¬(φ ∨ ψ)) = 1\) iff \(v(φ) = v(ψ) = 0\)
+iff \(v(¬φ) = v(¬ψ) = 1\) iff \(v(¬φ ∧ ¬ψ) = 1\). The others are
+similar. ∎
+
+These are the laws of \xref{it-I-5.4}{Book I, Theorem 5.4}, now stated
+about formulas.
+
+In intuitionistic logic
+(\xref{sec-VI-9}{sections 9}--\xref{sec-VI-10}{10}) a few of them lose
+one direction: excluded middle \(φ ∨ ¬φ\) fails, and so do \(¬¬φ → φ\),
+\(¬(φ ∧ ψ) → ¬φ ∨ ¬ψ\), \((φ → ψ) → ¬φ ∨ ψ\) and
+\((¬ψ → ¬φ) → (φ → ψ)\). Their converses \(φ → ¬¬φ\),
+\(¬φ ∨ ¬ψ → ¬(φ ∧ ψ)\), \(¬φ ∨ ψ → (φ → ψ)\) and \((φ → ψ) → (¬ψ → ¬φ)\)
+survive.
+
+\head{Example: checking, by the shortcut and by rows}
+
+\emph{Peirce's law.} Is \(((p_{0} → p_{1}) → p_{0}) → p_{0}\) a
+tautology? Suppose \(v\) gives it the value 0. An implication is 0 only
+in one row, so \(v((p_{0} → p_{1}) → p_{0}) = 1\) and \(v(p_{0}) = 0\).
+But \(v(p_{0}) = 0\) gives \(v(p_{0} → p_{1}) = 1\), and then
+\(v((p_{0} → p_{1}) → p_{0}) = (1 → 0) = 0\), a contradiction. So it is
+a tautology.
+
+\figVItwoPeirce
+
+Notice that it contains only \(→\): it is a law of implication that the
+everyday meaning of ``if \(\ldots\) then'' does not make obvious. It is
+not a theorem of intuitionistic logic.
+
+\emph{A consequence.} \(p_{0} ∨ p_{1}\), \(p_{0} → p_{2}\),
+\(p_{1} → p_{2} ⊨ p_{2}\): if \(v\) makes the three hypotheses true and
+\(v(p_{2}) = 0\), then \(v(p_{0}) = 0\) and \(v(p_{1}) = 0\) (from the
+two implications), so \(v(p_{0} ∨ p_{1}) = 0\), a contradiction. This is
+proof by cases (\xref{sec-I-11}{Book I, section 11}).
+
+
+
+\begin{mistakes}
+\mistake{Thinking \(φ → ψ\) is false when \(φ\) is false.}{\(v(φ → ψ) = 0\) only when \(v(φ) = 1\) and \(v(ψ) = 0\); with a false
+antecedent the implication is true.}
+\mistake{Thinking ``\(φ\) is not a tautology'' means ``\(¬φ\) is a tautology''.}{\(p_{0}\) is neither; \(⊨ ¬φ\) means \(φ\) is false under every
+valuation, which is much stronger than \(⊭ φ\).}
+\mistake{Writing \(¬(φ → ψ) ≈ ¬φ → ¬ψ\).}{\(¬(φ → ψ) ≈ φ ∧ ¬ψ\); the implication fails exactly when \(φ\) holds
+and \(ψ\) does not.}
+\mistake{Treating \(Γ ⊨ φ\) as a formula.}{It is a statement about formulas; it can be true or false, but it cannot
+be negated with \(¬\) or put inside a larger formula.}
+\end{mistakes}
+
+\takeaway{A valuation gives every formula a truth value by recursion from the values of the proposition symbols. Tautologies, consequence and equivalence are defined by quantifying over all valuations.}
+
+\exercisehead{Exercises}
+
+\exercise{2.2}{}{}{Decide whether:
+
+(a) \(p_{0} → p_{1}\), \(p_{1} → p_{2} ⊨ p_{0} → p_{2}\);
+
+(b) \(p_{0} ∨ p_{1}\), \(¬p_{0} ⊨ p_{1}\);
+
+(c) \(p_{0} → p_{1} ⊨ p_{1} → p_{0}\);
+
+(d) \(p_{0} → p_{1}\), \(¬p_{0} ⊨ ¬p_{1}\).}
+\exercise{2.3}{}{}{Prove that if \(Γ ⊨ φ\) and \(Γ ⊆ Δ\), then \(Δ ⊨ φ\); and that if
+\(Γ ⊨ φ\) and \(Δ\), \(φ ⊨ ψ\), then \(Γ ∪ Δ ⊨ ψ\).}
+\exercise{2.4}{}{cf. van Dalen, §2.2, ex. 5}{Show that for every valuation \(v\), writing \(x = v(φ)\) and
+\(y = v(ψ)\): \(v(¬φ) = 1 − x\), \(v(φ ∧ ψ) = xy\),
+\(v(φ ∨ ψ) = x + y − xy\) and \(v(φ → ψ) = 1 − x + xy\).}
+\exercise{2.5}{}{}{Use the laws of \xref{it-VI-2.8}{Theorem 2.8} and
+\xref{it-VI-2.7}{Theorem 2.7} (b) to show \(φ → (ψ → σ) ≈ ψ → (φ → σ)\)
+and \((φ → ψ) ∧ (φ → σ) ≈ φ → (ψ ∧ σ)\).}
+\exercise{2.15}{★}{cf. van Dalen, §2.5, ex. 12--15}{(Interpolation.) Suppose \(⊨ φ → ψ\). Prove that there is a formula
+\(θ\) such that \(⊨ φ → θ\), \(⊨ θ → ψ\), and every proposition symbol
+of \(θ\) occurs in both \(φ\) and \(ψ\). (If they have none in common,
+\(θ\) contains no proposition symbol at all.)}
+
+\hinthead
+
+\hint{2.15}{Induction on the number of proposition symbols of \(φ\) that do not
+occur in \(ψ\). To remove one of them, \(p\), replace \(φ\) by
+\(φ[⊤/p] ∨ φ[⊥/p]\), and use \full{exercise 2.14}.}

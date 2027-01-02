@@ -1,0 +1,259 @@
+\sectionpage{11}{Consequences of the Yoneda lemma}{after Leinster, section 4.3\par\lab{You need} \xref{sec-V-3}{section 3} (natural isomorphisms); \xref{sec-V-6}{section 6} (comma categories, initial objects and adjoints); \xref{sec-V-9}{section 9} (representables); \xref{sec-V-10}{section 10} (the Yoneda lemma)}
+
+
+\head{The question}
+
+If two objects look the same from everywhere, are they the same? And how
+much freedom is there in the choice of an object that represents a given
+functor?
+
+\head{The idea}
+
+A representing object comes with a \emph{universal element}: for the
+forgetful functor on groups it is \((ℤ, 1)\), for the power-set functor
+it is (2, \{true\}). Every other element is obtained from the universal
+one by exactly one map.
+
+\figVelevenIdea
+
+This is the common form of the universal properties of Parts II and V: a
+free object with its generators, a product with its projections, a limit
+with its cone.
+
+Three consequences of the Yoneda lemma: representations are universal
+elements, the Yoneda embedding is full and faithful, and representing
+objects are unique up to isomorphism.
+
+\head{Universal elements}
+
+We first make precise what it means that every element comes from one
+element.
+
+\nexttarget{it-\bookid-11.1}\statement{Definition 11.1}{Universal element}{Leinster 4.3.2}{Let \(X\;{:}\;𝒜^{\mathrm{op}} → \mathbf{Set}\) be a presheaf. An element
+\(u ∈ X(A)\) is \emph{universal} if for every object \(B\) and every
+\(x ∈ X(B)\) there is exactly one map \(\bar{x}\;{:}\;B → A\) with
+\((X\,\bar{x})(u) = x\).
+
+For a functor \(X\;{:}\;𝒜 → \mathbf{Set}\), \(u ∈ X(A)\) is universal if
+for every \(B\) and \(x ∈ X(B)\) there is exactly one
+\(\bar{x}\;{:}\;A → B\) with \((X\,\bar{x})(u) = x\).}
+
+\nexttarget{it-\bookid-11.2}\statement{Corollary 11.2}{A representation is a universal element}{Leinster 4.3.2, 4.3.3}{Let \(u ∈ X(A)\). The natural transformation
+\(\tilde{u}\;{:}\;H_{A} ⇒ X\) of \xref{it-V-10.1}{Theorem 10.1} is an
+isomorphism if and only if \(u\) is universal.
+
+So, by \(α ↦ α_{A}(1_{A})\), representations \((A, α)\) of \(X\)
+correspond to pairs \((A, u)\) with \(u ∈ X(A)\) universal. The same
+holds for functors \(X\;{:}\;𝒜 → \mathbf{Set}\), with \(H^{A}\). The
+proof is \xref{ex-V-11.11}{exercise 11.11}.}
+
+A representation is not unique: \({−}1 ∈ U(ℤ)\) is another universal
+element for groups, and 1 and \({−}1\) are the only universal elements
+in \(U(ℤ)\) (Leinster 4.3.6, 4.3.9), because \(ℤ\) has exactly two
+automorphisms.
+
+\head{Example: the generic subset}
+
+The power-set functor
+\(𝒫\;{:}\;\mathbf{Set}^{\mathrm{op}} → \mathbf{Set}\) is represented by
+2, with universal element \(u =\) \{true\} \(∈ 𝒫(2)\). Universality
+says: for every set \(B\) and every subset \(x ⊆ B\), there is exactly
+one function \(\bar{x}\;{:}\;B → 2\) with
+\(𝒫(\bar{x})(u) = \bar{x}^{-1}\)(\{true\}) \(= x\), namely the
+characteristic function of \(x\) (\xref{it-V-7.6}{Proposition 7.6}).
+
+\figVelevenSubset
+
+The universal element is the ``generic subset'', from which every subset
+is pulled back by exactly one map. The representation it gives
+(\xref{it-V-11.2}{Corollary 11.2}) is
+\(\tilde{u}_{B}(φ) = φ^{-1}\)(\{true\}), the inverse of \(U ↦ χ_{U}\).
+
+\head{The Yoneda embedding is full and faithful}
+
+Full faithfulness of the Yoneda embedding says that \(𝒜\) sits inside
+the presheaf category without losing or adding any maps.
+
+\nexttarget{it-\bookid-11.3}\statement{Corollary 11.3}{}{Leinster 4.3.7}{The Yoneda embedding \(H_{•}\;{:}\;𝒜 → [𝒜^{\mathrm{op}}, \mathbf{Set}]\)
+is full and faithful: for all objects \(A\), \(A^{\prime}\), the map
+\(f ↦ H_{f}\) from \(𝒜(A, A^{\prime})\) to the natural transformations
+\(H_{A} ⇒ H_{A^{\prime}}\) is a bijection.
+
+This is \xref{it-V-10.3}{Corollary 10.3}. Applied to
+\(𝒜^{\mathrm{op}}\), it shows that
+\(H^{•}\;{:}\;𝒜^{\mathrm{op}} → [𝒜, \mathbf{Set}]\) is full and faithful
+too.}
+
+\figVelevenEmbedding
+
+A functor with this property cannot confuse two objects that are not
+isomorphic.
+
+\nexttarget{it-\bookid-11.4}\statement{Lemma 11.4}{}{Leinster 4.3.8}{Let \(J\;{:}\;𝒜 → ℬ\) be full and faithful, and \(A\), \(A^{\prime}\)
+objects of \(𝒜\).
+
+(a) A map \(f\) of \(𝒜\) is an isomorphism if and only if \(J(f)\) is.
+
+(b) Every isomorphism \(g\;{:}\;J(A) → J(A^{\prime})\) is \(J(f)\) for
+exactly one isomorphism \(f\;{:}\;A → A^{\prime}\).
+
+(c) \(A ≅ A^{\prime}\) if and only if \(J(A) ≅ J(A^{\prime})\).
+
+Part (b) is \full{exercise 11.6}, and (a) and (c) follow by
+the same argument.}
+
+\head{Objects that look the same are isomorphic}
+
+The main consequence of full faithfulness is
+\xref{it-V-11.5}{Corollary 11.5}: two objects are isomorphic if and only
+if they look the same from every object \(B\), naturally in \(B\). (``If
+it looks like a duck, walks like a duck and quacks like a duck, it is a
+duck.'')
+
+\nexttarget{it-\bookid-11.5}\statement{Corollary 11.5}{}{Leinster 4.3.10}{For objects \(A\) and \(A^{\prime}\) of \(𝒜\),
+
+\display{H_A \cong H_{A'} \iff A \cong A' \iff H^A \cong H^{A'}}}
+
+Moreover, every natural isomorphism \(α\;{:}\;H_{A} ⇒ H_{A^{\prime}}\)
+is \(H_{f}\) for exactly one isomorphism \(f\;{:}\;A → A^{\prime}\),
+namely \(f = α_{A}(1_{A})\).
+
+\head{Proof, step by step: isomorphic representables (Corollary 11.5)}
+
+We prove that a natural isomorphism \(α\;{:}\;H_{A} ⇒ H_{A^{\prime}}\)
+comes from an isomorphism \(A → A^{\prime}\). The converse is easy: if
+\(f\) is an isomorphism, then \(H_{f}\) is one, whose inverse is the
+transformation for \(f^{-1}\), because \(H_{•}\) is a functor
+(\xref{it-V-9.7}{Proposition 9.7}).
+
+\begin{steps}
+\step{Two maps from two identities.}{By \xref{it-V-10.1}{Theorem 10.1}, each transformation between
+representables is captured by one map, the image of the identity.}{Let \(β\;{:}\;H_{A^{\prime}} ⇒ H_{A}\) be the inverse of \(α\), and put
+\(f = α_{A}(1_{A})\;{:}\;A → A^{\prime}\) and
+\(g = β_{A^{\prime}}(1_{A^{\prime}})\;{:}\;A^{\prime} → A\).
+
+\figVelevenTwoMaps}
+\step{The maps give back the transformations.}{\xref{it-V-10.3}{Corollary 10.3}.}{\(α = H_{f}\) and \(β = H_{g}\), that is \(α_{B}(p) = f ∘ p\) and
+\(β_{B}(q) = g ∘ q\) for all maps \(p\) into \(A\) and \(q\) into
+\(A^{\prime}\).}
+\step{\(g ∘ f\) is the identity.}{The first equality is step 2 with \(q = f\); the last holds because
+\(β ∘ α\) is the identity of \(H_{A}\).}{\(g ∘ f = 1_{A}\). Indeed
+\(g ∘ f = β_{A}(f) = β_{A}(α_{A}(1_{A})) = (β ∘ α)_{A}(1_{A}) = 1_{A}\).}
+\step{\(f ∘ g\) is the identity.}{The same computation with the roles of \(α\) and \(β\) exchanged.}{\(f ∘ g = 1_{A^{\prime}}\). Indeed
+\(f ∘ g = α_{A^{\prime}}(g) = α_{A^{\prime}}(β_{A^{\prime}}(1_{A^{\prime}})) = (α ∘ β)_{A^{\prime}}(1_{A^{\prime}}) = 1_{A^{\prime}}\).}
+\step{Conclusion for \(H_{A}\).}{}{So \(f\) is an isomorphism with inverse \(g\), and \(α = H_{f}\). It is
+the only such isomorphism, since \(f = α_{A}(1_{A})\) is forced by
+\xref{it-V-10.3}{Corollary 10.3}.}
+\step{The same for \(H^{A}\).}{\(H^{A}\) for \(𝒜\) is the representable presheaf of \(A\) on
+\(𝒜^{\mathrm{op}}\), and an isomorphism in \(𝒜^{\mathrm{op}}\) is an
+isomorphism in \(𝒜\).}{The statement for \(H^{A}\) follows by applying this to
+\(𝒜^{\mathrm{op}}\). ∎}
+\end{steps}
+
+This is the ``unique up to unique isomorphism'' principle in its purest
+form: if \(α\;{:}\;H_{A} ⇒ X\) and
+\(α^{\prime}\;{:}\;H_{A^{\prime}} ⇒ X\) are two representations of the
+same presheaf, then \(α^{-1} ∘ α^{\prime}\;{:}\;H_{A^{\prime}} ⇒ H_{A}\)
+is a natural isomorphism, so it is \(H_{f}\) for exactly one isomorphism
+\(f\;{:}\;A^{\prime} → A\).
+
+So objects that represent the same functor are isomorphic, by a unique
+isomorphism compatible with the representations. Products, limits, free
+objects and adjoints are all ``unique up to unique isomorphism'' for
+this reason (\xref{ex-V-11.4}{exercises 11.4} and
+\full{11.8}).
+
+\head{Why ``naturally'' matters}
+
+The word ``naturally'' matters. For groups \(A\) and \(A^{\prime}\),
+knowing only that \(\mathbf{Grp}(B, A)\) and
+\(\mathbf{Grp}(B, A^{\prime})\) have the same size for each \(B\) gives
+partial information: \(B = ℤ\) says \(A\) and \(A^{\prime}\) have the
+same number of elements, \(B = ℤ_{p}\) (\(p\) prime) that they have the
+same number of elements of order \(p\).
+
+For infinite groups, even all these sizes together do not suffice. Each
+of the free groups \(F(2)\) and \(F(3)\), on two and on three
+generators, is isomorphic to a subgroup of the other (a known fact,
+which we do not prove), so \(\mathbf{Grp}(B, F(2))\) and
+\(\mathbf{Grp}(B, F(3))\) have the same size for every \(B\)
+(\xref{it-V-8.2}{Theorem 8.2}); but \(F(2) ≇ F(3)\), since they have 4
+and 8 homomorphisms to \(ℤ_{2}\). A natural bijection always forces
+\(A ≅ A^{\prime}\).
+
+\head{Adjoints via representables}
+
+\xref{it-V-9.3}{Lemma 9.3} has a converse: representable functors, one
+for each object, are enough to build a left adjoint.
+
+\nexttarget{it-\bookid-11.6}\statement{Theorem 11.6}{Adjoints via representables}{}{Let \(G\;{:}\;ℬ → 𝒜\) be a functor between locally small categories.
+Then \(G\) has a left adjoint if and only if, for each object \(A\) of
+\(𝒜\), the functor \(𝒜(A, G({−}))\;{:}\;ℬ → \mathbf{Set}\) is
+representable (cf. Leinster 4.3.5).}
+
+\emph{Proof.} If \(F ⊣ G\), then \(𝒜(A, G({−})) ≅ H^{F(A)}\) by
+\xref{it-V-9.3}{Lemma 9.3}.
+
+Conversely, choose for each \(A\) a representation of \(𝒜(A, G({−}))\).
+By \xref{it-V-11.2}{Corollary 11.2} (covariant form), it consists of an
+object \(F(A)\) of \(ℬ\) and a universal element
+\(η_{A} ∈ 𝒜(A, G(F(A)))\): for every object \(B\) and every map
+\(x\;{:}\;A → G(B)\), there is exactly one \(\bar{x}\;{:}\;F(A) → B\)
+with \(G(\bar{x}) ∘ η_{A} = x\), since the functor acts on \(\bar{x}\)
+by composing with \(G(\bar{x})\).
+
+\figVelevenAdjoint
+
+This says exactly that \((F(A), η_{A})\) is an initial object of the
+comma category \((A ⇒ G)\). By \xref{it-V-6.2}{Theorem 6.2} (Leinster
+2.3.7), \(G\) has a left adjoint, which sends \(A\) to \(F(A)\) and has
+unit \(η\). ∎
+
+\full{Exercise 11.8} deduces that left adjoints are unique up
+to isomorphism.
+
+\begin{mistakes}
+\mistake{Asking only for a bijection \(H_{A}(B) ≅ H_{A^{\prime}}(B)\) for each
+\(B\).}{The bijections must be natural in \(B\); without naturality,
+\(A ≅ A^{\prime}\) need not follow (see ``Why `naturally' matters''
+above).}
+\mistake{Forgetting the uniqueness part of a universal element.}{Every \(x\) must come from \(u\) by \emph{exactly one} map; ``every
+\(x\) comes from \(u\)'' is not enough.}
+\mistake{Reading ``full and faithful'' as ``injective on objects''.}{Full and faithful is a condition on maps; what it gives on objects is
+that \(A ≅ A^{\prime}\) whenever \(H_{A} ≅ H_{A^{\prime}}\)
+(\xref{it-V-11.5}{Corollary 11.5}), which is what matters.}
+\end{mistakes}
+
+\takeaway{A representation is a universal element; the Yoneda embedding is full
+and faithful, so representing objects, and adjoints, are unique up to
+unique isomorphism.}
+
+\exercisehead{Exercises}
+
+\exercise{11.4}{◆}{}{In a category \(𝒜\), let \(P\) be an object with maps
+\(p_{1}\;{:}\;P → A\) and \(p_{2}\;{:}\;P → B\) such that
+\(f ↦ (p_{1} ∘ f, p_{2} ∘ f)\) is a bijection
+\(𝒜(C, P) → 𝒜(C, A) × 𝒜(C, B)\) for every object \(C\).
+(\xref{sec-V-12}{Section 12} calls \(P\) a product of \(A\) and \(B\).)
+Show that \(P\) represents the presheaf \(C ↦ 𝒜(C, A) × 𝒜(C, B)\), and
+deduce that any two such objects \(P\) are isomorphic.}
+\exercise{11.7}{}{}{Show that two functions \(f\), \(g\;{:}\;A → B\) are equal if
+\(f ∘ x = g ∘ x\) for every \(x\;{:}\;1 → A\), and that in any category,
+two maps \(f\), \(g\;{:}\;A → B\) are equal if \(f ∘ x = g ∘ x\) for
+every generalised element \(x\) of \(A\).}
+\exercise{11.11}{◆}{}{Prove \xref{it-V-11.2}{Corollary 11.2}: for \(u ∈ X(A)\), the
+transformation \(\tilde{u}\;{:}\;H_{A} ⇒ X\) is an isomorphism if and
+only if \(u\) is universal.}
+\exercise{11.13}{◆}{}{Show that the functor \(\mathbf{Grp} → \mathbf{Set}\) sending \(G\) to
+its set of subgroups (and \(h\) to \(H ↦ h(H)\)) is not representable.}
+\exercise{11.14}{}{}{Show that a representable presheaf on \(𝒜\) sends an initial object of
+\(𝒜\) to a one-element set.}
+
+\hinthead
+
+\hint{11.4}{The given bijections are natural in \(C\). Then use
+\xref{it-V-11.5}{Corollary 11.5}.}
+\hint{11.11}{A natural transformation is an isomorphism exactly when every component
+is a bijection (\xref{sec-V-3}{section 3}); write out \(\tilde{u}_{B}\).}
+\hint{11.13}{A representable functor \(H^{A}\) sends a product \(G × H\) to a product
+of sets. Count the subgroups of \(ℤ_{2} × ℤ_{2}\).}

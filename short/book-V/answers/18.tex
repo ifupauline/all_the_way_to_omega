@@ -1,0 +1,39 @@
+\answerhead{sec-\bookid-18}{18}{Slices, comma categories and locally cartesian closed categories}
+
+\answer{18.1}{}{\(P/b\) is the down-set \(\{x\;{:}\;x ≤ b\}\) with the order of \(P\):
+each \(x ≤ b\) has exactly one map to \(b\), and a map over \(b\) is
+just \(x ≤ y\). Dually, \(b/P\) is the up-set \(\{x\;{:}\;b ≤ x\}\).}
+\answer{18.4}{}{Let \(P = X ×_{B} Y\) with projections \(π_{X}\), \(π_{Y}\), and
+\(r = p ∘ π_{X} = q ∘ π_{Y}\). Then \(π_{X}\) and \(π_{Y}\) are maps
+over \(B\).
+
+Given \((W, w)\) and maps \(u\;{:}\;W → X\), \(v\;{:}\;W → Y\) over
+\(B\), we have \(p ∘ u = w = q ∘ v\), so there is exactly one
+\(k\;{:}\;W → P\) with \(π_{X} ∘ k = u\) and \(π_{Y} ∘ k = v\), and
+\(r ∘ k = p ∘ u = w\), so \(k\) is over \(B\). Any map over \(B\) with
+these projections is such a \(k\). So \((P, r)\) is a product in
+\(𝒞/B\). ∎}
+\answer{18.5}{}{Send \((X, p)\) to the family \((p^{-1}(b))\), and a map \(f\) over
+\(B\) to its restrictions \(p^{-1}(b) → q^{-1}(b)\), which are defined
+because \(q ∘ f = p\). In the other direction, send \((X_{b})\) to
+\(\{(b, x)\;{:}\;b ∈ B, x ∈ X_{b}\}\) with \((b, x) ↦ b\). Going around,
+\(\{(b, x)\;{:}\;x ∈ p^{-1}(b)\} → X\), \((b, x) ↦ x\), is a bijection
+over \(B\), and the fibre over \(b\) of the disjoint union is
+\(\{b\} × X_{b} ≅ X_{b}\). These bijections are natural, so the two
+functors form an equivalence. ∎}
+\answer{18.6}{}{\(A ×_{B} X = \{(a, x)\;{:}\;a = p(x)\}\), and \((a, x) ↦ x\) is a
+bijection onto \(p^{-1}(A)\), with inverse \(x ↦ (p(x), x)\). Under it,
+\(π_{A}\) becomes the restriction of \(p\). ∎}
+\answer{18.12}{}{By \xref{it-V-18.7}{Theorem 18.7}, \(f^{*}\) has a right adjoint
+\(Π_{f}\), and left adjoints preserve colimits
+(\xref{it-V-17.1}{Theorem 17.1}).
+
+In \(\mathbf{Set}/B\), the sum of \((X, p)\) and \((Y, q)\) is \(X + Y\)
+with the map that is \(p\) on \(X\) and \(q\) on \(Y\), since a map out
+of it over \(B\) is a pair of maps over \(B\); the same holds in
+\(\mathbf{Set}/A\).
+\(\mathbf{Set} ≅ [\mathbf{1}^{\mathrm{op}}, \mathbf{Set}]\) is locally
+cartesian closed (\xref{it-V-18.8}{Proposition 18.8}), so \(f^{*}\)
+sends this sum to the sum of \(f^{*}(X, p)\) and \(f^{*}(Y, q)\): on
+underlying sets, \(A ×_{B} (X + Y) ≅ (A ×_{B} X) + (A ×_{B} Y)\), the
+pair \((a, z)\) going to the summand that contains \(z\). ∎}

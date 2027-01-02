@@ -1,0 +1,55 @@
+\gdef\seclabel{In short}\sectionpage{11}{Two relations on a group}{after Pinter, chapter 12\par\lab{You need} \xref{sec-II-4}{section 4} (subgroups); \xref{sec-I-18}{Book I, section 18} (relations)}
+\xref{sec-I-18}{Book I, section 18}, showed that an equivalence relation on a set cuts the set into classes, and that the classes form a partition. Here are the two equivalence relations on a group that we need.
+
+
+
+\head{From the rule to the piles}
+
+\nexttarget{it-\bookid-11.3}\statement{Lemma 11.3}{}{Pinter, ch. 12, Lemma}{If \(x ∼ y\), then \([x] = [y]\).}
+
+\nexttarget{it-\bookid-11.4}\statement{Theorem 11.4}{}{Pinter, ch. 12, Theorem}{If \(∼\) is an equivalence relation on \(A\), the family of its classes
+\(\{[x]\;{:}\;x ∈ A\}\) is a partition of \(A\).}
+
+\head{Two relations on a group}
+
+Two relations on a group \(G\) are central in what follows.
+
+\nexttarget{it-\bookid-11.5}\statement{Definition 11.5}{Congruence modulo a subgroup}{}{Let \(H\) be a subgroup of \(G\). For \(a\), \(b ∈ G\), put \(a ∼ b\)
+when \(ab^{-1} ∈ H\). This is an equivalence relation, and the class of
+\(a\) is the set $Ha = \{ha : h \in H\}$
+(\xref{ex-II-11.4}{exercise 11.4}). \xref{sec-II-12}{Section 12} calls
+these sets \emph{cosets}.}
+
+\nexttarget{it-\bookid-11.6}\statement{Definition 11.6}{Conjugacy}{}{For \(a\), \(b ∈ G\), put \(a ∼ b\) when \(b = xax^{-1}\) for some
+\(x ∈ G\). This is an equivalence relation; its classes are the \emph{conjugacy
+classes} of \(G\).}
+
+In group theory these two relations are the engine of the next three
+sections. Congruence modulo a subgroup cuts \(G\) into cosets of equal
+size (Lagrange, \xref{sec-II-12}{section 12}). Conjugacy groups together
+elements that ``do the same thing in different coordinates'': in
+\(S_{n}\), conjugate permutations have the same cycle type.
+
+\begin{mistakes}
+\mistake{Defining a function on classes by a formula in a representative.}{First check that other representatives of the same class give the same
+answer. This is the well-definedness problem that
+\xref{sec-II-14}{section 14} solves for cosets.}
+\end{mistakes}
+
+\takeaway{In a group, the cosets of a subgroup and the conjugacy classes are classes of equivalence relations.}
+
+\exercisehead{Exercises}
+
+\exercise{11.4}{◆}{cf. Pinter, ch. 12}{For a subgroup \(H\) of \(G\), prove that \(a ∼ b ⟺ ab^{-1} ∈ H\) is an
+equivalence relation whose class of \(a\) is $Ha$.}
+\exercise{11.13}{◆}{cf. Pinter, ch. 12}{For \(f\;{:}\;A → B\), show that \(x ∼ y ⟺ f(x) = f(y)\) is an
+equivalence relation whose classes are the non-empty sets
+\(f^{-1}(\{b\})\).}
+\exercise{11.14}{◆}{}{Show that every equivalence relation arises as in
+\xref{ex-II-11.13}{exercise 11.13} from a suitable function.}
+
+\hinthead
+
+\hint{11.4}{Each property of \(∼\) comes from one subgroup property.}
+\hint{11.13}{Equality is an equivalence relation; pull it back along \(f\).}
+\hint{11.14}{Take \(B =\) the set of classes and \(f(x) = [x]\).}

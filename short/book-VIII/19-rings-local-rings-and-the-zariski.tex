@@ -1,0 +1,56 @@
+\gdef\seclabel{In short}\sectionpage{19}{Local rings}{after Mac Lane and Moerdijk, §VIII.5--6\par\lab{You need} \xref{sec-VIII-9}{section 9} (images); \xref{sec-VIII-14}{section 14} (what formulas mean in a topos); \xref{sec-II-16}{Book II, section 16} (rings)}
+\xref{sec-VIII-29}{Section 29} argues inside a topos about rings. It uses the two definitions and the proposition of this section.
+
+
+
+\head{Rings in a category}
+
+\nexttarget{it-\bookid-19.1}\statement{Definition 19.1}{Ring object}{Mac Lane and Moerdijk, §VIII.5}{Let \(𝒜\) be a category with finite limits. A \emph{ring in} \(𝒜\) is an
+object \(R\) with arrows 0, 1 : \(1 → R\), \({−}\;{:}\;R → R\) and
+\(+\), \(· \;{:}\;R × R → R\) that make the diagrams for the identities
+of commutative rings commute. Equivalently, each set \(𝒜(X, R)\) is a
+ring, and composing with any arrow \(X^{\prime} → X\) is a homomorphism
+(Yoneda lemma). An arrow of rings is an arrow \(R → R^{\prime}\) that
+commutes with the operations. Left exact functors send rings to rings. A
+ring in \(\operatorname{Sh}(X)\) is a sheaf of rings.}
+
+\head{Local rings}
+
+\nexttarget{it-\bookid-19.6}\statement{Definition 19.6}{Local ring}{Mac Lane and Moerdijk, §VIII.6}{Let \(R\) be a ring in a topos \(ℰ\). Let \(U_{1} ↣ R\) be the image of
+the first projection \(\{(a, b)\;{:}\;a·b = 1\} → R\), and \(U_{2} ↣ R\)
+the image of \(\{(a, b)\;{:}\;(1 − a)·b = 1\} → R\). \(R\) is
+\emph{local} if
+
+\begin{itemize}
+\tightlist
+\item
+  (i) the equaliser of 0, 1 : \(1 ⇉ R\) is the initial object 0;
+\item
+  (ii) \(U_{1} ∪ U_{2} = R\).
+\end{itemize}}
+
+\figVIIInineteenLocal
+
+In the language of \xref{sec-VIII-13}{section 13} these are the
+statements \(¬(0 = 1)\) and
+\(∀a\,(∃b\,(a·b = 1) ∨ ∃b\,((1 − a)·b = 1))\). In \(\mathbf{Set}\) they
+say that \(0 ≠ 1\) and that for every \(a\), $a$ or \(1 − a\) is
+invertible.
+
+Mac Lane and Moerdijk state only (ii). We add (i), as is usual today, so that \(\{0\}\) is not a local ring. For example, every field is a local ring, and \(ℤ\) is not one: neither 3 nor \(1 − 3 = {−}2\) is invertible.
+
+\nexttarget{it-\bookid-19.7}\statement{Proposition 19.7}{Local means local on stalks}{Mac Lane and Moerdijk, Proposition VIII.6.1}{Let \(R\) be a sheaf of rings on a space \(X\). Then \(R\) is local in
+\(\operatorname{Sh}(X)\) if and only if every stalk \(R_{x}\) is a local
+ring.}
+
+\emph{Proof.} Taking the stalk at \(x\) is the inverse image functor of
+a point. It preserves finite limits, images and unions. So it sends the
+subobjects \(U_{1}\) and \(U_{2}\) of \(R\) to the corresponding subsets
+of \(R_{x}\), and the equaliser of 0 and 1 to the equaliser of 0, 1 in
+\(R_{x}\).
+
+A monic of sheaves is an isomorphism if and only if it is so on all
+stalks, and a sheaf is 0 if and only if all its stalks are empty. So (i)
+and (ii) hold for \(R\) if and only if they hold for every \(R_{x}\). ∎
+
+\takeaway{A local ring is defined by conditions that make sense in every topos, so there are local rings in every topos of sheaves.}

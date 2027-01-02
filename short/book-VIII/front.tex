@@ -1,0 +1,66 @@
+\booktitle{Book VIII}{Sheaves, Geometry and Logic}{Sheaves on a site, the internal language, classifying toposes}{}
+The toposes that papers use are toposes of sheaves. A sheaf is made of data that can be restricted to smaller places and glued together again. This Book builds them on any category with a notion of cover. Then it explains how to argue inside a topos as if its objects were sets, and why every geometric theory has a topos that knows all its models.
+
+One thing changes: Book VII uses covariant functors, and this Book uses presheaves, which are contravariant. So the arrows of a sieve now go \emph{into} an object.
+
+\vspace{6pt}{\small\color{gr}Based on Saunders Mac Lane and Ieke Moerdijk, \emph{Sheaves in Geometry and Logic} (Springer, 1992), in its own words and with its own exercises.\par}
+
+\subhead{Notation}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Presheaves are contravariant.} \(\operatorname{PSh}(𝒞)\) is the
+  category of functors \(𝒞^{\mathrm{op}} → \mathbf{Set}\); Mac Lane and
+  Moerdijk write \(𝒞\) with a hat. For \(x ∈ P(C)\) and
+  \(f\;{:}\;D → C\), the restriction of \(x\) is \(x·f = P(f)(x)\).
+  \(y\) is the Yoneda embedding, \(y(C) = 𝒞({−}, C)\). Book VII used
+  covariant functors, so its sieves and its order of stages are reversed
+  here (\xref{sec-VIII-1}{section 1}).
+\item
+  \emph{Sieves and sites.} A sieve on \(C\) is a set of arrows
+  \emph{into} \(C\) closed under precomposition; \(h^{*}(S)\) is its
+  pullback along \(h\), and \(t_{C}\) the maximal sieve. A site is a
+  pair \((𝒞, J)\). \(\operatorname{Sh}(𝒞, J)\) is its topos of sheaves,
+  \(\operatorname{Sh}(X)\) the topos of sheaves on a space or a locale
+  \(X\), and \(\operatorname{Sh}_{j}(ℰ)\) the topos of sheaves for a
+  Lawvere--Tierney topology \(j\) on \(ℰ\). In each case \(a\) is the
+  associated sheaf functor and \(i\) the inclusion. A \emph{Grothendieck
+  topos} is a category equivalent to \(\operatorname{Sh}(𝒞, J)\) for a
+  small site.
+\item
+  \emph{Subobjects.} \(\operatorname{Sub}(E)\) is the ordered set of
+  subobjects of \(E\), with the operations \(∧\), \(∨\), \(⇒\), \(¬\) of
+  a Heyting algebra. \(P(E)\) is the power object,
+  \(\operatorname{cl}(A)\) the closure of \(A\) for a topology, and
+  \(f^{-1}\) is pulling back subobjects along \(f\), with
+  \(∃_{f} ⊣ f^{-1} ⊣ ∀_{f}\).
+\item
+  \emph{Slices.} For \(k\;{:}\;B → A\), the functors between \(ℰ/B\) and
+  \(ℰ/A\) are \(Σ_{k} ⊣ k^{*} ⊣ Π_{k}\).
+\item
+  \emph{Geometric morphisms.} \(f\;{:}\;ℱ → ℰ\) has the inverse image
+  \(f^{*}\;{:}\;ℰ → ℱ\), which is left exact and left adjoint to the
+  direct image \(f_{*}\;{:}\;ℱ → ℰ\). A further left adjoint of
+  \(f^{*}\) is written \(f_{!}\). \(\operatorname{Hom}(ℱ, ℰ)\) is the
+  category of geometric morphisms, whose arrows \(f ⇒ g\) are the
+  natural transformations \(f^{*} → g^{*}\).
+\item
+  \emph{Two words with more than one meaning.} As in Mac Lane and
+  Moerdijk, \emph{filtering} means what most books call cofiltered
+  (\xref{sec-VIII-17}{section 17}), and \emph{geometric} formulas have
+  finite disjunctions, so that most recent papers call them
+  \emph{coherent} (\xref{sec-VIII-23}{section 23}).
+\item
+  \emph{Logic.} Formulas are written with \(¬\), \(∧\), \(∨\), \(⇒\),
+  \(∀\) and \(∃\). \(U ⊩ φ\) means that \(U\) forces \(φ\), and
+  \(φ ⊢_{x} ψ\) is a sequent in the context \(x\). Goldblatt's signs
+  \(∼\) and \(⊃\) from Book VII are not used.
+\item
+  \emph{Particular toposes.} \(BG\) is the topos of right \(G\)-sets, \(𝒮[U]\) the object classifier, and \(ℬ(T)\) the classifying topos of a geometric
+  theory \(T\).
+\item
+  \emph{Numbers.} \(ℕ = \{0, 1, 2, \ldots\}\), and \(g ∘ f\) means
+  ``\(f\) first, then \(g\)''.
+\end{itemize}
+\clearpage

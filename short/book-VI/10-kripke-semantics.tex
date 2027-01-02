@@ -1,0 +1,478 @@
+\sectionpage{10}{Kripke semantics}{after van Dalen, §6.3--§6.4\par\lab{You need} \xref{sec-VI-4}{section 4} (valuations, completeness); \xref{sec-VI-6}{section 6} (structures); \xref{sec-VI-9}{section 9} (intuitionistic
+derivability); \xref{sec-IV-1}{Book IV, section 1} (up-sets)}
+
+
+\head{The question}
+
+\xref{sec-VI-9}{Section 9} claimed that some formulas are not
+intuitionistically derivable. To prove such a claim we need a semantics,
+as for classical logic in \xref{sec-VI-4}{section 4}: a notion of model
+for which the rules are sound. Kripke models are the simplest such
+semantics.
+
+\head{The idea}
+
+A Kripke model is a small picture of growing knowledge. Its points are
+called \emph{nodes}, and a node \emph{forces} a statement if the
+statement is known there.
+
+Read a node as a \emph{state of knowledge}, and \(k ≤ l\) as ``\(l\) is
+a possible later state''. Knowledge only grows: what is forced at \(k\)
+stays forced (persistence). Several futures may branch from one state,
+as in Model B, and a state may have no future beyond itself.
+
+\figVItenModels
+
+With this reading the counter-models are easy to understand. In Model A,
+at \(k_{0}\) we do not know \(p\), but \(p\) may still be learned (at
+\(k_{1}\)), so we cannot claim \(¬p\) either: \(p ∨ ¬p\) fails. Yet
+\(p\) can never be refuted, since every future can still learn \(p\):
+that is \(¬¬p\). In Model B, one future learns \(p\) without \(q\) and
+the other learns \(q\) without \(p\), so neither implication between
+\(p\) and \(q\) holds at the start.
+
+\seeit{\seelink{kripke-models}{Kripke models}}
+
+\head{Kripke models}
+
+\nexttarget{it-\bookid-10.1}\statement{Definition 10.1}{Kripke model, propositional}{van Dalen, Definition 6.3.1}{A \emph{Kripke model} consists of a non-empty partially ordered set
+\((K, ≤ )\), whose elements are called \emph{nodes}, and a relation
+\(k ⊩ p\) between nodes \(k\) and atoms \(p\) (read ``\(k\)
+\emph{forces} \(p\)''), such that atoms \emph{persist}: if \(k ⊩ p\) and
+\(k ≤ l\), then \(l ⊩ p\).}
+
+We describe a finite model by listing its nodes, saying which nodes lie
+above which, and listing the atoms forced at each node.
+
+\head{Forcing}
+
+\nexttarget{it-\bookid-10.2}\statement{Definition 10.2}{Forcing}{}{In a Kripke model, extend \(⊩\) to all propositional formulas by
+induction on the formula. For every node \(k\):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(k\) does not force \(⊥\);
+\item
+  \(k ⊩ φ ∧ ψ\) if and only if \(k ⊩ φ\) and \(k ⊩ ψ\);
+\item
+  \(k ⊩ φ ∨ ψ\) if and only if \(k ⊩ φ\) or \(k ⊩ ψ\);
+\item
+  \(k ⊩ φ → ψ\) if and only if for every \(l ≥ k\), if \(l ⊩ φ\) then
+  \(l ⊩ ψ\).
+\end{itemize}
+
+We write \(k ⊮ φ\) when \(k\) does not force \(φ\).}
+
+The clauses for \(∧\), \(∨\) and \(∃\) speak about the present:
+\(φ ∨ ψ\) is known now only if one of the two is known now, and
+\(∃x\,φ(x)\) only if a witness has already been found. (The clauses for
+\(∃\) and \(∀\) come with \xref{it-VI-10.5}{Definition 10.5}.)
+
+The clauses for \(→\), \(¬\) and \(∀\) speak about all possible futures:
+\(φ → ψ\) is known if any future that knows \(φ\) also knows \(ψ\);
+\(¬φ\) is known if \(φ\) will never be known; \(∀x\,φ(x)\) is known if
+it is known of every object that ever turns up, not only of the objects
+we have now.
+
+\figVItenFuture
+
+\nexttarget{it-\bookid-10.3}\statement{Lemma 10.3}{Persistence}{van Dalen, Lemma 6.3.4}{If \(k ⊩ φ\) and \(k ≤ l\), then \(l ⊩ φ\).}
+
+\emph{Proof.} Induction on \(φ\). For atoms this is
+\xref{it-VI-10.1}{Definition 10.1}, and \(⊥\) is never forced. For \(∧\)
+and \(∨\) it follows from the induction hypothesis for the parts. For
+\(φ → ψ\): let \(k ⊩ φ → ψ\) and \(k ≤ l\). Every \(m ≥ l\) satisfies
+\(m ≥ k\), by transitivity, so \(m ⊩ φ\) implies \(m ⊩ ψ\). Hence
+\(l ⊩ φ → ψ\). ∎
+
+\nexttarget{it-\bookid-10.4}\statement{Proposition 10.4}{Negation}{van Dalen, Corollary 6.3.3}{For every node \(k\) and formula \(φ\):
+
+\nopagebreak
+
+(a) \(k ⊩ ¬φ\) if and only if no \(l ≥ k\) forces \(φ\);
+
+(b) \(k ⊩ ¬¬φ\) if and only if for every \(l ≥ k\) there is \(m ≥ l\)
+with \(m ⊩ φ\).}
+
+\figVItenNegation
+
+\emph{Proof.} (a) \(k ⊩ φ → ⊥\) says that every \(l ≥ k\) that forces
+\(φ\) forces \(⊥\), and no node forces \(⊥\).
+
+(b) By (a) twice: \(k ⊩ ¬¬φ\) iff no \(l ≥ k\) forces \(¬φ\) iff every
+\(l ≥ k\) has some \(m ≥ l\) forcing \(φ\). ∎
+
+\head{Predicate logic: domains that grow}
+
+Now predicate logic. In this section the language has relation symbols
+(0-ary ones are allowed: they are propositional atoms) and constants,
+but no function symbols, as in van Dalen. As in
+\xref{sec-VI-6}{section 6}, for a set \(D\) we use a name for each
+element of \(D\), and write \(φ(a)\) for \(φ\) with the name of \(a\) in
+place of \(x\).
+
+\nexttarget{it-\bookid-10.5}\statement{Definition 10.5}{Kripke model, predicate logic}{van Dalen, Definition 6.3.1}{A \emph{Kripke model} for such a language consists of:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  a non-empty partially ordered set \((K, ≤ )\) of nodes;
+\item
+  for each node \(k\) a non-empty set \(D(k)\), the \emph{domain} at
+  \(k\), such that \(D(k) ⊆ D(l)\) whenever \(k ≤ l\);
+\item
+  for each constant \(c\) an element of \(D(k)\) for every \(k\), the
+  same element at all nodes, also written \(c\);
+\item
+  for each node \(k\) a set of atomic sentences
+  \(R(a_{1}, \ldots, a_{n})\) with \(a_{1}\), \(\ldots\),
+  \(a_{n} ∈ D(k)\), the atomic facts \emph{forced} at \(k\), such that
+  every atomic fact forced at \(k\) is forced at every \(l ≥ k\).
+\end{itemize}}
+
+Forcing of sentences with parameters in \(D(k)\) is defined by the
+clauses of \xref{it-VI-10.2}{Definition 10.2} and two more:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(k ⊩ ∃x\,φ(x)\) if and only if there is \(a ∈ D(k)\) with
+  \(k ⊩ φ(a)\);
+\item
+  \(k ⊩ ∀x\,φ(x)\) if and only if for every \(l ≥ k\) and every
+  \(a ∈ D(l)\), \(l ⊩ φ(a)\).
+\end{itemize}
+
+\xref{it-VI-10.3}{Lemma 10.3} and \xref{it-VI-10.4}{Proposition 10.4}
+hold for this forcing, with the same proof and two more cases. For
+\(∃\): the witness \(a ∈ D(k)\) lies in \(D(l)\) for \(l ≥ k\), and the
+induction hypothesis applies. For \(∀\): as for \(→\), by transitivity.
+
+Each node \(k\) carries a classical structure \(𝔄(k)\) with universe
+\(D(k)\), in which \(R(a_{1}, \ldots, a_{n})\) holds iff it is forced at
+\(k\). The atomic facts forced at \(k\) are the atomic sentences true in
+\(𝔄(k)\), but for compound sentences forcing at \(k\) is not truth in
+\(𝔄(k)\) (see the Example).
+
+If the language has equality, \(=\) is treated like any other relation
+symbol, forced so that the equality axioms are forced; it need not be
+forced only between equal elements (van Dalen, Theorem 6.3.11 and the
+text after it). We do not need this.
+
+A Kripke model with one node is just a valuation (for propositional
+logic) or a classical structure (for predicate logic): ``every
+\(l ≥ k\)'' means ``\(k\) itself'', and forcing is classical truth. So
+classical models are special Kripke models, and Kripke semantics gives
+more counter-models than classical semantics, which is exactly what the
+weaker logic needs.
+
+\head{Soundness}
+
+\nexttarget{it-\bookid-10.6}\statement{Definition 10.6}{Kripke consequence}{}{Let \(Γ\) be a set of formulas and \(φ\) a formula. We write \(Γ ⊩ φ\)
+if, for every Kripke model, every node \(k\) and every assignment of
+elements of \(D(k)\) to the variables, if \(k\) forces every formula of
+\(Γ\) (with the assigned elements in place of the free variables), then
+\(k\) forces \(φ\).
+
+We write \(⊩ φ\) when \(Γ\) is empty. For propositional formulas no
+assignment is involved: \(Γ ⊩ φ\) says that every node of every model
+that forces all of \(Γ\) forces \(φ\).}
+
+\nexttarget{it-\bookid-10.7}\statement{Theorem 10.7}{Soundness}{van Dalen, Theorem 6.3.6}{If \(Γ ⊢_{i} φ\), then \(Γ ⊩ φ\).}
+
+The walkthrough below proves it. The main use is negative: to show
+\(⊬_{i} φ\), find a node of some Kripke model that does not force \(φ\).
+
+\nexttarget{it-\bookid-10.8}\statement{Proposition 10.8}{Four counter-models}{}{Let \(p\), \(q\) be atoms and \(P\) a unary relation symbol. None of the
+following formulas is intuitionistically derivable, although all of them
+are classically derivable:
+
+\nopagebreak
+
+(a) \(p ∨ ¬p\);
+
+(b) \(¬¬p → p\);
+
+(c) \((p → q) ∨ (q → p)\);
+
+(d) \(¬∀x\,P(x) → ∃x\,¬P(x)\).}
+
+\head{Proof of Proposition 10.8: Models A and B}
+
+(a)--(c) are tautologies and (d) is valid, so all four are classically
+derivable, by the completeness theorems of \xref{sec-VI-4}{sections 4}
+and \xref{sec-VI-8}{8}. By \xref{it-VI-10.7}{Theorem 10.7} it is enough
+to give, for each formula, a node of a Kripke model that does not force
+it.
+
+\emph{Model A.} Two nodes, \(k_{0} ≤ k_{1}\).
+
+\begin{itemize}
+\tightlist
+\item
+  \(k_{0}\): forces no atom.
+\item
+  \(k_{1}\), above \(k_{0}\): forces \(p\).
+\end{itemize}
+
+\(k_{0} ⊮ p\), and \(k_{0} ⊮ ¬p\) because \(k_{1} ≥ k_{0}\) forces \(p\)
+(\xref{it-VI-10.4}{Proposition 10.4} (a)). So \(k_{0} ⊮ p ∨ ¬p\), which
+proves (a).
+
+Every node above \(k_{0}\), or above \(k_{1}\), has a node above it
+forcing \(p\), namely \(k_{1}\); so \(k_{0} ⊩ ¬¬p\) by
+\xref{it-VI-10.4}{Proposition 10.4} (b). As \(k_{0} ⊮ p\),
+\(k_{0} ⊮ ¬¬p → p\), which proves (b).
+
+\emph{Model B.} Three nodes, \(k_{0} ≤ k_{1}\) and \(k_{0} ≤ k_{2}\),
+with \(k_{1}\) and \(k_{2}\) not comparable.
+
+\begin{itemize}
+\tightlist
+\item
+  \(k_{0}\): forces no atom.
+\item
+  \(k_{1}\), above \(k_{0}\): forces \(p\).
+\item
+  \(k_{2}\), above \(k_{0}\): forces \(q\).
+\end{itemize}
+
+\(k_{1} ≥ k_{0}\) forces \(p\) but not \(q\), so \(k_{0} ⊮ p → q\).
+\(k_{2} ≥ k_{0}\) forces \(q\) but not \(p\), so \(k_{0} ⊮ q → p\).
+Hence \(k_{0} ⊮ (p → q) ∨ (q → p)\), which proves (c). Part (d) is the
+Example below. ∎
+
+In particular RAA cannot be derived from the intuitionistic rules:
+otherwise \(¬¬p → p\) would be intuitionistically derivable.
+
+\head{Proof, step by step: soundness for Kripke models (Theorem 10.7)}
+
+We prove by induction on derivations: if \(𝒟\) is a derivation of \(φ\)
+whose uncancelled hypotheses lie in \(Γ\), then for every model, every
+node \(k\) and every assignment \(s\) of elements of \(D(k)\) to the
+variables, if \(k\) forces every formula of \(Γ\) under \(s\), then
+\(k\) forces \(φ\) under \(s\).
+
+Write ``\(k\) forces \(Γ\)'' for the hypothesis. It is enough to take
+\(Γ\) to be exactly the set of uncancelled hypotheses of \(𝒟\), since a
+node forcing a larger set forces this one; then the variable conditions
+of \({∀}\mathrm{I}\) and \({∃}\mathrm{E}\) say that the variable is not
+free in \(Γ\).
+
+\begin{steps}
+\step{Hypotheses, and the rules \({∧}\mathrm{I}\), \({∧}\mathrm{E}\),
+\({∨}\mathrm{I}\) and \({∃}\mathrm{I}\).}{The clauses for \(∧\), \(∨\) and \(∃\) speak only about the node \(k\).}{If \(𝒟\) is a single hypothesis \(φ ∈ Γ\), there is nothing to prove.
+For \({∧}\mathrm{I}\), \({∧}\mathrm{E}\), \({∨}\mathrm{I}\) and
+\({∃}\mathrm{I}\), the conclusion is forced at \(k\) by the clause for
+its main connective, applied at \(k\) to what the induction hypothesis
+gives at \(k\).}
+\step{\({→}\mathrm{E}\) and \({∀}\mathrm{E}\).}{\(≤\) is reflexive, so the ``for every \(l ≥ k\)'' clauses include \(k\)
+itself.}{For \({→}\mathrm{E}\): \(k ⊩ φ → ψ\) and \(k ⊩ φ\), and the clause for
+\(→\) with \(l = k\) gives \(k ⊩ ψ\). For \({∀}\mathrm{E}\):
+\(k ⊩ ∀x\,φ(x)\), and the clause with \(l = k\) and the element
+\(a ∈ D(k)\) assigned to the term gives \(k ⊩ φ(a)\).}
+\step{\({∨}\mathrm{E}\).}{The clause for \(∨\) makes the choice at \(k\), so the case split
+happens at the same node.}{The induction hypothesis gives \(k ⊩ φ ∨ ψ\), so \(k ⊩ φ\) or \(k ⊩ ψ\).
+In the first case \(k\) forces \(Γ\) and \(φ\), and the induction
+hypothesis for the derivation of \(σ\) from \(Γ\) and \(φ\) gives
+\(k ⊩ σ\); the second case is the same.}
+\step{\({→}\mathrm{I}\).}{The clause for \(→\) looks into the future, and persistence carries the
+hypotheses there. Persistence is essential here, and again in step 6.}{Here \(𝒟\) derives \(ψ\) from \(Γ\) and \(φ\), and concludes \(φ → ψ\).
+Let \(k\) force \(Γ\), and let \(l ≥ k\) with \(l ⊩ φ\). By persistence
+(\xref{it-VI-10.3}{Lemma 10.3}) \(l\) forces \(Γ\), and the assigned
+elements still lie in \(D(l) ⊇ D(k)\). So the induction hypothesis,
+applied at \(l\), gives \(l ⊩ ψ\). Hence \(k ⊩ φ → ψ\).}
+\step{\(Ex\) falso.}{\(⊥\) is never forced (\xref{it-VI-10.2}{Definition 10.2}).}{The induction hypothesis says that every node forcing \(Γ\) forces
+\(⊥\). No node forces \(⊥\), so no node forces \(Γ\) (under any
+assignment), and the claim for any conclusion holds trivially.}
+\step{\({∀}\mathrm{I}\).}{The clause for \(∀\) quantifies over later nodes and their new elements;
+persistence and the variable condition of \({∀}\mathrm{I}\) handle both.}{Here \(𝒟\) derives \(φ(x)\) from \(Γ\), \(x\) is not free in \(Γ\), and
+the conclusion is \(∀x\,φ(x)\). Let \(k\) force \(Γ\) under \(s\), and
+let \(l ≥ k\) and \(a ∈ D(l)\). By persistence \(l\) forces \(Γ\) under
+\(s\). Change \(s\) only at \(x\), to give \(x\) the value \(a\); since
+\(x\) is not free in \(Γ\), \(l\) still forces \(Γ\). The induction
+hypothesis at \(l\) gives \(l ⊩ φ(a)\). Hence \(k ⊩ ∀x\,φ(x)\).}
+\step{\({∃}\mathrm{E}\).}{The witness exists at \(k\) itself, and the variable condition of
+\({∃}\mathrm{E}\) makes the choice of the value of \(y\) harmless.}{The induction hypothesis gives \(k ⊩ ∃x\,φ(x)\), so \(k ⊩ φ(a)\) for
+some \(a ∈ D(k)\). Give the variable \(y\) of the rule the value \(a\).
+Since \(y\) is not free in \(Γ\) or in the conclusion \(σ\), \(k\) still
+forces \(Γ\), and the induction hypothesis for the derivation of \(σ\)
+from \(Γ\) and \(φ(y)\) gives \(k ⊩ σ\). ∎}
+\step{RAA is not covered, and why.}{\(k ⊮ ¬φ\) only says that some later node forces \(φ\), not that \(k\)
+does.}{For RAA we would need: if no node forces \(Γ\) and \(¬φ\) together, then
+every node forcing \(Γ\) forces \(φ\). Model A refutes this with
+\(Γ = \{¬¬p\}\) and \(φ = p\): no node forces \(¬¬p\) and \(¬p\), but
+\(k_{0}\) forces \(¬¬p\) and not \(p\).}
+\end{steps}
+
+\Needspace{10\baselineskip}
+
+\head{Only the future matters}
+
+\nexttarget{it-\bookid-10.9}\statement{Lemma 10.9}{Only the future matters}{cf. van Dalen, ch. 6, ex. 13}{Let \(U\) be a non-empty up-set of the poset of a Kripke model
+(\xref{it-IV-1.8}{Book IV, Definition 1.8}): if \(k ∈ U\) and \(k ≤ l\),
+then \(l ∈ U\). Keeping only the nodes in \(U\), with the same order,
+domains and atomic facts, gives a Kripke model, and for every \(k ∈ U\)
+and every sentence \(φ\) with parameters in \(D(k)\), \(k\) forces \(φ\)
+in the new model if and only if \(k\) forces \(φ\) in the old one. In
+particular this holds for \(U = {↑}k = \{l\;{:}\;k ≤ l\}\).}
+
+\emph{Proof.} The conditions of \xref{it-VI-10.1}{Definitions 10.1} and
+\xref{it-VI-10.5}{10.5} only get easier when nodes are removed. Then
+induction on \(φ\): the clauses for atoms, \(∧\), \(∨\) and \(∃\) only
+look at the node \(k\) itself, and the clauses for \(→\) and \(∀\) only
+look at nodes \(l ≥ k\), which lie in \(U\) because \(U\) is an up-set.
+∎
+
+\head{Completeness: there are enough Kripke models}
+
+For completeness we need a replacement for the maximal consistent sets
+of \xref{sec-VI-4}{section 4}.
+
+\nexttarget{it-\bookid-10.10}\statement{Definition 10.10}{Prime theory}{cf. van Dalen, Definition 6.3.7}{A set \(Δ\) of propositional formulas is a \emph{prime theory} if
+
+(a) \(Δ\) is closed under \(⊢_{i}\): if \(Δ ⊢_{i} ψ\), then \(ψ ∈ Δ\);
+
+(b) \(⊥ ∉ Δ\);
+
+(c) if \(ψ ∨ χ ∈ Δ\), then \(ψ ∈ Δ\) or \(χ ∈ Δ\).}
+
+A maximal consistent set decides every formula; a prime theory only has
+to decide the disjunctions it contains.
+
+\nexttarget{it-\bookid-10.11}\statement{Theorem 10.11}{Completeness}{van Dalen, Theorem 6.3.10}{Let \(Γ\) be a set of sentences and \(φ\) a sentence of a countable
+language without function symbols. Then \(Γ ⊢_{i} φ\) if and only if
+\(Γ ⊩ φ\). Moreover, if \(Γ ⊬_{i} φ\), there is a Kripke model whose
+poset is a tree, with a least node that forces every sentence of \(Γ\)
+but not \(φ\).}
+
+Completeness (\xref{it-VI-10.11}{Theorem 10.11}) says there are just
+enough: a formula is intuitionistically derivable precisely when no
+Kripke model refutes it. In practice, to decide whether a short
+propositional formula is derivable, either find a derivation or draw a
+small model.
+
+``Only if'' is \xref{it-VI-10.7}{Theorem 10.7}. For propositional logic,
+``if'' follows from \xref{it-VI-10.12}{Lemma 10.12}, whose proof is in the full book. For predicate
+logic the proof adds witnessing constants for existential sentences, as
+in the Henkin proof of \xref{sec-VI-8}{section 8}; we only state it, and
+the full proof is van Dalen, Lemmas 6.3.8 and 6.3.9.
+
+For propositional logic more is true: if \(⊬_{i} φ\), there is even a
+\emph{finite} Kripke model with a node that does not force \(φ\) (van
+Dalen, ch. 6, ex. 15). So \(⊢_{i}\) is decidable for propositional
+formulas: list all derivations and all finite models side by side, until
+a derivation of \(φ\) or a finite model with a node that does not force
+\(φ\) appears. We do not prove this.
+
+\nexttarget{it-\bookid-10.12}\statement{Lemma 10.12}{Prime theories and the canonical model}{}{In propositional logic:
+
+\nopagebreak
+
+(a) If \(Γ ⊬_{i} φ\), there is a prime theory \(Δ\) with \(Γ ⊆ Δ\) and
+\(φ ∉ Δ\).
+
+(b) Let \(K\) be the set of all prime theories, ordered by \(⊆\), and
+let \(Δ ⊩ p\) if and only if \(p ∈ Δ\). This is a Kripke model, the
+\emph{canonical model}, and for every formula \(ψ\) and every \(Δ ∈ K\),
+\(Δ ⊩ ψ\) if and only if \(ψ ∈ Δ\).
+
+(c) Hence if \(Γ ⊩ φ\), then \(Γ ⊢_{i} φ\):
+\xref{it-VI-10.11}{Theorem 10.11} holds for propositional logic.}
+
+\head{Example: the missing counterexample}
+
+We prove \xref{it-VI-10.8}{Proposition 10.8} (d):
+\(⊬_{i} ¬∀x\,P(x) → ∃x\,¬P(x)\).
+
+\emph{The model.} Two nodes, \(k_{0} ≤ k_{1}\).
+
+\begin{itemize}
+\tightlist
+\item
+  \(k_{0}\): domain \(\{0\}\); forces no atomic fact.
+\item
+  \(k_{1}\), above \(k_{0}\): domain \(\{0, 1\}\); forces \(P(0)\).
+\end{itemize}
+
+\figVItenMissing
+
+The domains grow and the one atomic fact persists, so this is a Kripke
+model.
+
+\emph{The antecedent.} \(k_{1} ⊮ ∀x\,P(x)\), because \(1 ∈ D(k_{1})\)
+and \(k_{1} ⊮ P(1)\). Then \(k_{0} ⊮ ∀x\,P(x)\) as well, since the
+clause for \(∀\) at \(k_{0}\) includes \(l = k_{1}\) and \(a = 1\). So
+no node forces \(∀x\,P(x)\), and \(k_{0} ⊩ ¬∀x\,P(x)\) by
+\xref{it-VI-10.4}{Proposition 10.4} (a).
+
+\emph{The consequent.} \(k_{0} ⊩ ∃x\,¬P(x)\) would need an element
+\(a ∈ D(k_{0}) = \{0\}\) with \(k_{0} ⊩ ¬P(0)\). But \(k_{1} ≥ k_{0}\)
+forces \(P(0)\), so \(k_{0} ⊮ ¬P(0)\). Hence \(k_{0} ⊮ ∃x\,¬P(x)\).
+
+\emph{Conclusion.} \(k_{0}\) forces \(¬∀x\,P(x)\) but not \(∃x\,¬P(x)\),
+so \(k_{0} ⊮ ¬∀x\,P(x) → ∃x\,¬P(x)\) (take \(l = k_{0}\) in the clause
+for \(→\)). By \xref{it-VI-10.7}{Theorem 10.7} the formula is not
+intuitionistically derivable.
+
+\emph{Reading it.} At \(k_{0}\) we know that not everything is \(P\):
+some future object will fail to be \(P\). But the only object we have,
+0, will turn out to be \(P\), and the object 1 that is not \(P\) does
+not exist yet. So we cannot exhibit a counterexample.
+
+Compare with the classical structure \(𝔄(k_{0})\): its universe is
+\(\{0\}\) and \(P\) is empty there, so \(∃x\,¬P(x)\) is \emph{true} in
+\(𝔄(k_{0})\). Forcing at \(k_{0}\) is not truth in \(𝔄(k_{0})\); it also
+takes the future into account. At the top node the logic is classical
+(as in \xref{ex-VI-10.4}{exercise 10.4}, now with the domain
+\(D(k_{1})\)): \(k_{1} ⊩ ¬P(1)\), so \(k_{1} ⊩ ∃x\,¬P(x)\).
+
+\begin{mistakes}
+\mistake{Reading \(k ⊮ φ\) as \(k ⊩ ¬φ\).}{\(k ⊩ ¬φ\) needs that no node \(l ≥ k\) forces \(φ\); in Model A,
+\(k_{0}\) forces neither \(p\) nor \(¬p\).}
+\mistake{Checking \(φ → ψ\) only at \(k\).}{Check every \(l ≥ k\); in Model B, \(k_{0}\) forces neither \(p\) nor
+\(q\), but \(k_{0} ⊮ p → q\) because of \(k_{1}\).}
+\mistake{Building a ``model'' in which a forced atom stops being forced higher
+up.}{Atoms must persist (\xref{it-VI-10.1}{Definition 10.1}); without that,
+\xref{it-VI-10.3}{Lemma 10.3} and soundness fail.}
+\mistake{Letting \(∃\) look into the future, or \(∀\) only at the present domain.}{\(∃x\,φ\) needs a witness in \(D(k)\) now; \(∀x\,φ\) concerns all later
+nodes and all their elements.}
+\end{mistakes}
+
+\takeaway{A Kripke model is a poset of growing states of knowledge, with atoms
+that persist; \(∧\), \(∨\), \(∃\) are decided at the present node, and
+\(→\), \(¬\), \(∀\) quantify over the future. Intuitionistic natural
+deduction is sound and complete for these models, so one model in which
+a formula fails, often a small finite one, is enough to show that it is
+not derivable.}
+
+\exercisehead{Exercises}
+
+\exercise{10.2}{}{}{Show that \(¬(p ∧ q) → (¬p ∨ ¬q)\) is not intuitionistically derivable.}
+\exercise{10.4}{}{}{Let \(k\) be a maximal node of a propositional Kripke model, and let
+\(v\) be the valuation (\xref{sec-VI-2}{section 2}) that makes an atom
+\(p\) true iff \(k ⊩ p\). Show that \(k ⊩ φ\) iff \(v\) makes \(φ\)
+true, for every \(φ\). Deduce that \(k ⊩ φ ∨ ¬φ\) for every \(φ\) (cf.
+van Dalen, ch. 6, ex. 24).}
+\exercise{10.5}{}{}{Suppose the poset of a Kripke model has a least node \(k_{0}\). Show
+that every node forces \(φ\) if and only if \(k_{0}\) forces \(φ\).}
+\exercise{10.10}{◆}{}{Show that \((¬¬p → p) → (p ∨ ¬p)\) is not intuitionistically derivable,
+although its converse is (cf. van Dalen, ch. 6, ex. 9).}
+\exercise{10.13}{◆}{}{Let \(r\) be a propositional atom and \(P\) a unary relation symbol.
+Show that \(∀x\,(r ∨ P(x)) → (r ∨ ∀x\,P(x))\) is not intuitionistically
+derivable, although it is classically valid (cf. van Dalen, ch. 6, ex.
+28).}
+
+\hinthead
+
+\hint{10.10}{Use three nodes: a bottom node and two maximal nodes above it, with
+\(p\) forced at only one of them.}
+\hint{10.13}{Use two nodes. Let the top node have a new element for which \(P\)
+fails, and let \(r\) be forced there.}

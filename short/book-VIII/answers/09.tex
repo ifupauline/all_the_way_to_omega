@@ -1,0 +1,38 @@
+\answerhead{sec-\bookid-9}{9}{Images, slices and internal Heyting algebras}
+
+\answer{9.2}{}{\(k^{*}(f)\) is the set of pairs \((c, t)\) with \(f(c) = k(t)\):
+\(\{(1, x), (2, x), (1, y), (2, y)\} → \{x, y\}\), the family
+(\(\{1, 2\}\), \(\{1, 2\}\)). \(Π_{k}(g)\) is a family over
+\(B = \{a, b\}\). Its fibre over \(a\) is the set of sections of \(g\)
+over \(k^{-1}(a) = \{x, y\}\): pairs in \(\{1\} × \{2, 3\}\), so 2
+elements. Its fibre over \(b\) is the set of sections over \(∅\), which
+has 1 element.}
+\answer{9.5}{}{Let \(K\) be injective, \(i\;{:}\;K_{0} → K\) and \(r\;{:}\;K → K_{0}\)
+with \(r ∘ i = 1\). Given \(f\;{:}\;S → K_{0}\), extend \(i ∘ f\) to
+\(g\;{:}\;B → K\); then \(r ∘ g\) extends \(r ∘ i ∘ f = f\). For a
+product, extend each component.
+
+In \(\mathbf{Set}\), the non-empty sets are injective: extend by a
+constant outside \(S\). The empty set is not: \(∅ → \{∗\}\) is monic,
+and the identity \(∅ → ∅\) does not extend to \(\{∗\}\). ∎}
+\answer{9.8}{}{For every \(W ∈ \operatorname{Sub}(A)\): \(∃_{f}(U) ∩ V ⊆ W\) if and
+only if \(∃_{f}(U) ⊆ (V ⇒ W)\), if and only if
+\(U ⊆ f^{-1}(V ⇒ W) = (f^{-1}(V) ⇒ f^{-1}(W))\), if and only if
+\(U ∩ f^{-1}(V) ⊆ f^{-1}(W)\), if and only if
+\(∃_{f}(U ∩ f^{-1}(V)) ⊆ W\). So the two subobjects are equal. ∎}
+\answer{9.10}{A coproduct is a pushout over 0, and \xref{it-VIII-9.10}{Theorem 9.10}
+speaks about pushouts of monics.}{The square \(0 → X\), \(0 → Y\), \(X → X + Y ← Y\) is a pushout, because
+0 is initial. The arrow \(0 → Y\) is monic
+(\xref{it-VIII-9.3}{Corollary 9.3}). By
+\xref{it-VIII-9.10}{Theorem 9.10} its pushout \(X → X + Y\) is monic,
+and the square is a pullback, so \(X ∩ Y = 0\) in
+\(\operatorname{Sub}(X + Y)\). By symmetry \(Y → X + Y\) is monic.
+
+Now \(S\) and \(T\) are subobjects of \(X + Y\), contained in \(X\) and
+in \(Y\). So \(S ∩ T = 0\), and by \xref{it-VIII-9.3}{Corollary 9.3} (d)
+\(S + T → X + Y\) is monic. ∎}
+\answer{9.13}{}{If \(K\) is injective, extend \(1_{K}\) along the monic
+\(\{·\}_{K}\;{:}\;K → P(K)\). The extension \(r\) satisfies
+\(r ∘ \{·\}_{K} = 1_{K}\), so \(K\) is a retract of \(P(K)\). Conversely
+\(P(C)\) is injective by \xref{it-VIII-9.10}{Theorem 9.10}, and retracts
+of injective objects are injective (\xref{ex-VIII-9.5}{exercise 9.5}). ∎}

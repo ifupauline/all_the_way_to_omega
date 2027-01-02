@@ -1,0 +1,137 @@
+\gdef\seclabel{In short}\sectionpage{21}{Natural numbers objects}{after Goldblatt, §12.2, and §13.3 for induction\par\lab{You need} \xref{sec-VII-4}{section 4} (bundles and sheaves); \xref{sec-VII-5}{section 5} (\(M\)-sets); \xref{sec-VII-7}{section 7} (monic and epic together); \xref{sec-VII-14}{section 14} (functor categories)}
+
+
+\head{The question}
+
+In a topos there is no set of numbers 0, 1, 2, \(\ldots\) given in
+advance. Which object deserves to be called its object of natural
+numbers, and how do recursion and induction work with it?
+
+\head{The idea}
+
+The natural numbers are characterised here not by what they \emph{are}
+but by what they \emph{do}. \(N\) is the universal object on which one
+can ``start somewhere and repeat a step'': any other object with a
+starting point and a step receives exactly one map from \(N\) that
+respects both.
+
+This is Lawvere's universal property of \(ℕ\) (1964). It makes sense in
+any category with a terminal object, and it pins \(N\) down up to
+isomorphism (\xref{it-VII-21.3}{Proposition 21.3}).
+
+\figVIItwentyoneRepeat
+
+\head{The definition}
+
+\nexttarget{it-\bookid-21.1}\statement{Definition 21.1}{Natural numbers object}{Goldblatt, §12.2, after Lawvere}{Let \(ℰ\) be a category with a terminal object 1. A \emph{natural
+numbers object} \((NNO)\) is an object \(N\) with arrows 0 : \(1 → N\)
+and \(s\;{:}\;N → N\) such that for every object \(a\), every element
+\(x\;{:}\;1 → a\) and every arrow \(f\;{:}\;a → a\) there is exactly one
+arrow \(h\;{:}\;N → a\) with
+
+\display{h \circ 0 = x \qquad h \circ s = f \circ h}}
+
+\figVIItwentyoneRecursion
+
+We say that \(h\) is \emph{defined by recursion} from \(x\) and \(f\).
+
+In \(\mathbf{Set}\), \((ℕ, 0, n ↦ n + 1)\) is an NNO:
+\(h(n) = f^{n}(x)\), with \(f\) applied \(n\) times. The first equation says where to
+start, the second how to take one step.
+
+The definition has two halves.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Existence} of \(h\) is definition by recursion.
+\item
+  \emph{Uniqueness} of \(h\) is a proof principle: two arrows out of
+  \(N\) that satisfy the same recursion equations are equal.
+\end{itemize}
+
+\xref{it-VII-21.2}{Proposition 21.2} is the simplest case, and induction
+(\xref{it-VII-21.5}{Theorem 21.5}) is a consequence. Most proofs about
+\(N\) in a topos have this shape, because a topos need not be
+well-pointed and \(N\) may have more structure than its elements
+\(1 → N\) show.
+
+\head{Uniqueness as a proof principle}
+
+\nexttarget{it-\bookid-21.2}\statement{Proposition 21.2}{}{}{If \(h\;{:}\;N → N\) satisfies \(h ∘ 0 = 0\) and \(h ∘ s = s ∘ h\), then
+\(h = 1_{N}\).}
+
+\emph{Proof.} The identity satisfies \(1_{N} ∘ 0 = 0\) and
+\(1_{N} ∘ s = s ∘ 1_{N}\). So \(h\) and \(1_{N}\) are both defined by
+recursion from 0 and \(s\), and the uniqueness in
+\xref{it-VII-21.1}{Definition 21.1} gives \(h = 1_{N}\). ∎
+
+\nexttarget{it-\bookid-21.3}\statement{Proposition 21.3}{}{Goldblatt, §12.2}{An NNO is unique up to a unique isomorphism: if \((N, 0, s)\) and
+\((N^{\prime}, 0^{\prime}, s^{\prime})\) are NNOs, there is exactly one
+isomorphism \(k\;{:}\;N → N^{\prime}\) with \(k ∘ 0 = 0^{\prime}\) and
+\(k ∘ s = s^{\prime} ∘ k\).}
+
+\emph{Proof.} Recursion in \(N\) gives \(k\;{:}\;N → N^{\prime}\) with
+\(k ∘ 0 = 0^{\prime}\) and \(k ∘ s = s^{\prime} ∘ k\), and it is the
+only arrow with these two properties. Recursion in \(N^{\prime}\) gives
+\(l\;{:}\;N^{\prime} → N\) with \(l ∘ 0^{\prime} = 0\) and
+\(l ∘ s^{\prime} = s ∘ l\).
+
+Then \((l ∘ k) ∘ 0 = l ∘ 0^{\prime} = 0\) and
+\((l ∘ k) ∘ s = l ∘ s^{\prime} ∘ k = s ∘ (l ∘ k)\), so \(l ∘ k = 1_{N}\)
+by \xref{it-VII-21.2}{Proposition 21.2}. In the same way \(k ∘ l\) is
+the identity of \(N^{\prime}\). ∎
+
+\head{Induction}
+
+\nexttarget{it-\bookid-21.5}\statement{Theorem 21.5}{Induction}{Goldblatt, Theorem 13.3.1}{Let \((N, 0, s)\) be an NNO in a topos, and let \(f\;{:}\;a ↣ N\) be a
+subobject that contains 0 and is closed under \(s\), in the sense that
+
+\begin{itemize}
+\tightlist
+\item
+  \(0 = f ∘ x\) for some \(x\;{:}\;1 → a\), and
+\item
+  \(s ∘ f = f ∘ g\) for some \(g\;{:}\;a → a\).
+\end{itemize}
+
+Then \(f\) is an isomorphism: \(f ≃ 1_{N}\) in
+\(\operatorname{Sub}(N)\).}
+
+\emph{Proof.} By recursion, let \(h\;{:}\;N → a\) be the arrow with
+\(h ∘ 0 = x\) and \(h ∘ s = g ∘ h\).
+
+\figVIItwentyoneInduction
+
+Then \(f ∘ h ∘ 0 = f ∘ x = 0\) and
+\(f ∘ h ∘ s = f ∘ g ∘ h = s ∘ (f ∘ h)\). By
+\xref{it-VII-21.2}{Proposition 21.2}, \(f ∘ h = 1_{N}\). So \(f\) has a
+right inverse and is epic; being monic, it is an isomorphism
+(\xref{sec-VII-7}{section 7}). ∎
+
+In \(\mathbf{Set}\) this is ordinary induction: a subset of \(ℕ\) that
+contains 0 and is closed under \(n ↦ n + 1\) is all of \(ℕ\). In a topos
+it is stated with subobjects, and it holds whether or not the topos is
+Boolean.
+
+\begin{mistakes}
+\mistake{Thinking the elements of \(N\) are just the numerals 0, \(s ∘ 0\),
+\(s ∘ s ∘ 0\), \(\ldots\).}{In \(\mathbf{Bn}(I)\) the elements are all functions \(I → ℕ\).}
+\mistake{Leaving out the uniqueness of \(h\).}{Without uniqueness, \(ℕ + ℕ\) with 0 in the first copy and \(s\) on each
+copy would also qualify, and neither
+\xref{it-VII-21.2}{Proposition 21.2} nor induction would follow.}
+\mistake{Assuming every topos has an NNO.}{\(\mathbf{Finset}\) has none; an NNO
+is an extra axiom, the arrow form of Infinity.}
+\mistake{Stating induction with elements \(1 → N\).}{\xref{it-VII-21.5}{Theorem 21.5} is about subobjects \(f\;{:}\;a ↣ N\)
+and arrows \(x\), \(g\), which is what the proof needs; elements alone
+may not determine a subobject in a topos that is not well-pointed.}
+\end{mistakes}
+
+\takeaway{A natural numbers object is the universal ``start and step'' object, unique up to unique isomorphism. Recursion defines arrows out of it, and its uniqueness gives induction.}
+
+\exercisehead{Exercises}
+
+\exercise{21.4}{}{}{Use the NNO of \(\mathbf{Set}\) to define \(n ↦ 2^{n}\) by recursion:
+give \(a\), \(x\) and \(f\).}
+\exercise{21.5}{}{}{In \(\mathbf{Set}\), show that \([0, s]\;{:}\;1 + ℕ → ℕ\) is a
+bijection, and that no finite set \(A\) satisfies \(1 + A ≅ A\).}

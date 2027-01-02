@@ -1,0 +1,49 @@
+% The Short Way to Ω: the strictly necessary part of All the Way to Ω.  Build:  latexmk short.tex   (XeLaTeX, three runs)
+% The files in short/ are made from the files in books/; see tools/short/README.md.
+\input{preamble}
+\input{preamble-whole}
+\input{short/preamble-short}
+\input{figures/common}
+\input{figures/book-0}
+\input{figures/book-I}
+\input{figures/book-II}
+\input{figures/book-III}
+\input{figures/book-IV}
+\input{figures/book-V}
+\input{figures/book-VI}
+\input{figures/book-VII}
+\input{figures/book-VIII}
+\hypersetup{pdftitle={The Short Way to Ω},pdfauthor={ifupauline and Claude (AI model by Anthropic)}}
+\begin{document}
+\renewcommand{\bookid}{W}\renewcommand{\bookname}{The Short Way to $\Omega$}
+\wholetitle
+\input{short/opening}
+\input{short/contents}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}\renewcommand{\bookid}{0}\renewcommand{\bookname}{Book 0 · Before We Start}
+\input{short/book-0}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}\renewcommand{\bookid}{I}\renewcommand{\bookname}{Book I · Thinking Like a Mathematician}
+\input{short/book-I}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}\renewcommand{\bookid}{II}\renewcommand{\bookname}{Book II · Abstract Algebra}
+\input{short/book-II}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}\renewcommand{\bookid}{IV}\renewcommand{\bookname}{Book IV · Topology}
+\input{short/book-IV}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}\renewcommand{\bookid}{V}\renewcommand{\bookname}{Book V · Categories}
+\input{short/book-V}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}\renewcommand{\bookid}{VI}\renewcommand{\bookname}{Book VI · Logic}
+\input{short/book-VI}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}\renewcommand{\bookid}{VII}\renewcommand{\bookname}{Book VII · Toposes and Logic}
+\input{short/book-VII}
+
+\clearpage\samepagefalse\setcounter{footnote}{0}\renewcommand{\bookid}{VIII}\renewcommand{\bookname}{Book VIII · Sheaves, Geometry and Logic}
+\input{short/book-VIII}
+
+\clearpage\renewcommand{\bookid}{W}\renewcommand{\bookname}{The Short Way to $\Omega$}\input{short/symbols}
+\input{short/index}
+\end{document}

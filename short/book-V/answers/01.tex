@@ -1,0 +1,26 @@
+\answerhead{sec-\bookid-1}{1}{Categories}
+
+\answer{1.2}{}{Only the identities. A map \(p → q\) with an inverse \(q → p\) means
+\(p ≤ q\) and \(q ≤ p\), so \(p = q\), and the only map \(p → p\) is
+\(1_{p}\).}
+\answer{1.4}{}{\((f^{-1} ∘ g^{-1}) ∘ (g ∘ f) = f^{-1} ∘ (g^{-1} ∘ g) ∘ f = f^{-1} ∘ f = 1_{A}\),
+and likewise
+\((g ∘ f) ∘ (f^{-1} ∘ g^{-1}) = g ∘ (f ∘ f^{-1}) ∘ g^{-1} = 1_{C}\). ∎}
+\answer{1.5}{}{The invertible elements of \(M\), those \(m\) with \(mn = nm = 1\) for
+some \(n ∈ M\).}
+\answer{1.8}{}{The same set and identity, with the operation \(m \star n = nm\).}
+\answer{1.15}{In (a), imitate conjugation in a group: carry \(φ\) from \(A\) to \(B\)
+along \(f\) and come back with \(f^{-1}\). In (b), \(f\) is the only way
+you know to get from \(A\) to \(B\), so write \(h\) as \(f\) followed by
+something, and solve for the something.}{(a) Define \(Φ(φ) = f ∘ φ ∘ f^{-1}\) for \(φ ∈ \operatorname{Aut}(A)\).
+It is an isomorphism \(B → B\), and
+\(Φ(φ ∘ ψ) = f ∘ φ ∘ f^{-1} ∘ f ∘ ψ ∘ f^{-1} = Φ(φ) ∘ Φ(ψ)\), so \(Φ\)
+is a homomorphism \(\operatorname{Aut}(A) → \operatorname{Aut}(B)\). The
+same formula with \(f^{-1}\), \(ψ ↦ f^{-1} ∘ ψ ∘ f\), is its inverse.
+(This part holds for any isomorphism \(f\) in any category.)
+
+(b) If \(f ∘ φ = f ∘ φ^{\prime}\), composing with \(f^{-1}\) on the left
+gives \(φ = φ^{\prime}\). Given \(h\;{:}\;A → B\), the map
+\(f^{-1} ∘ h\;{:}\;A → A\) is an isomorphism, because every map of a
+groupoid is one, so it lies in \(\operatorname{Aut}(A)\), and
+\(f ∘ (f^{-1} ∘ h) = h\). ∎}

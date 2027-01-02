@@ -1,0 +1,28 @@
+\answerhead{sec-\bookid-13}{13}{The Mitchell–Bénabou language}
+
+\answer{13.1}{}{It is \(δ_{X} ∘ ⟨1_{X}, 1_{X}⟩\). The arrow \(⟨1_{X}, 1_{X}⟩\) is the
+diagonal, and \(δ_{X}\) is its character, so the composite is
+\({\operatorname{true}} ∘ {!}\). ∎}
+\answer{13.4}{}{\(\{(x, y) \mid f(x) = y\}\) is the graph \(⟨1, f⟩\;{:}\;X ↣ X × Y\).
+Its image under the projection to \(X\) is all of \(X\). So
+\(\{x \mid ∃y\,(f(x) = y)\} = X\). ∎}
+\answer{13.6}{}{\(\{(y, x) \mid f(x) = y\}\) is the subobject
+\(⟨f, 1⟩\;{:}\;X ↣ Y × X\). Its image under the projection to \(Y\) is
+the image of \(f\). So the sentence is valid if and only if
+\(\operatorname{im}f = Y\), that is, \(f\) is epic. ∎}
+\answer{13.10}{Quantifying over \(Ω\) means testing the universal truth value, and the
+subobject \({\operatorname{true}} ↣ Ω\) is the universal subobject.}{\(\{p \mid p\}\) is the subobject with character \(1_{Ω}\), that is true
+: \(1 ↣ Ω\). So by \xref{it-VIII-13.6}{Proposition 13.6},
+\(\{p \mid ¬p\}\) is its negation, false, and the sentence is valid if
+and only if \({\operatorname{true}} ∨ {\operatorname{false}} = Ω\). This
+is condition (5) of \xref{it-VII-11.4}{Book VII, Theorem 11.4}, which is
+equivalent to \(ℰ\) being Boolean. ∎}
+\answer{13.12}{Excluded middle may fail to be true, but it is never false.}{The subobject \(S = (∅ → 1)\) of 1, true only at stage 1, is the
+interpretation of a sentence: for its character \(s\;{:}\;1 → Ω\), the
+sentence is \(s\) itself, a constant of type \(Ω\). Then \(¬S = 0\),
+since \(S\) is true later. So \(¬¬S = 1\), and \(¬¬σ ⇒ σ\) has the
+interpretation \(S ≠ 1\).
+
+For the second part, in \(\operatorname{Sub}(Ω)\) we have
+\(¬(S ∨ ¬S) = ¬S ∧ ¬¬S = 0\) for \(S = \{p \mid p\}\). So
+\(\{p \mid ¬(p ∨ ¬p)\} = 0\), its image in 1 is 0, and \(0 ≠ 1\). ∎}

@@ -1,0 +1,142 @@
+\gdef\seclabel{In short}\sectionpage{8}{Completeness and compactness}{after van Dalen, §4.1--§4.2\par\lab{You need} \xref{sec-VI-4}{section 4} (completeness for propositional logic,
+maximally consistent sets); \xref{sec-VI-6}{section 6} (truth in a
+structure); \xref{sec-VI-7}{section 7} (derivations, the witness
+formula)}
+
+
+\head{The question}
+
+Soundness (\xref{it-VI-7.5}{Theorem 7.5}) says that \(⊢\) proves only
+consequences. Does it prove all of them? If a sentence is true in every
+model of \(Γ\), must there be a derivation of it from \(Γ\)?
+
+\head{Sets that decide every sentence}
+
+\nexttarget{it-\bookid-8.1}\statement{Definition 8.1}{Maximally consistent sets and witnesses}{van Dalen, Definition 4.1.4}{Let \(Δ\) be a set of sentences of \(K\).
+
+\begin{itemize}
+\tightlist
+\item
+  \(Δ\) is \emph{maximally consistent in \(K\)} if \(Δ\) is consistent
+  and no consistent set of sentences of \(K\) properly contains \(Δ\).
+\item
+  \(Δ\) \emph{has witnesses} (is a \emph{Henkin set}) if for every
+  sentence \(∃x\,φ\) of \(K\) there is a constant symbol \(c\) of \(K\)
+  with \((∃x\,φ → φ[c/x]) ∈ Δ\). Such a \(c\) is a \emph{witness} for
+  \(∃x\,φ\).
+\end{itemize}}
+
+\nexttarget{it-\bookid-8.2}\statement{Lemma 8.2}{Maximally consistent sets of sentences}{cf. Lemma 4.7}{If \(Δ\) is maximally consistent in \(K\), then the six properties of
+\xref{it-VI-4.7}{Lemma 4.7} hold for all sentences \(φ\), \(ψ\) of
+\(K\). In particular, a sentence \(φ\) of \(K\) with \(Δ ⊢ φ\) belongs
+to \(Δ\), and exactly one of \(φ\) and \(¬φ\) belongs to \(Δ\).}
+
+\nexttarget{it-\bookid-8.3}\statement{Lemma 8.3}{Lindenbaum}{van Dalen, Lemma 4.1.9}{Every consistent set \(Γ\) of sentences of \(K\) is contained in a set
+that is maximally consistent in \(K\).}
+
+\note{The proof is in the full book.}
+
+\head{Adding a witness for every ``there exists''}
+
+\nexttarget{it-\bookid-8.4}\statement{Lemma 8.4}{Adding witnesses}{van Dalen, Lemmas 4.1.7 and 4.1.8}{For a language \(K\), let \(K^{w}\) be \(K\) together with a new
+constant symbol \(c_{φ}\) for each sentence \(∃x\,φ\) of \(K\)
+(different constants for different sentences), and for a set \(Γ\) of
+sentences of \(K\) let
+
+\display{\Gamma^w = \Gamma \cup \{\, \exists x\,\varphi \to \varphi[c_\varphi/x] \;:\; \exists x\,\varphi \text{ a sentence of } K \,\}}
+
+(a) If \(Γ\) is consistent, so is \(Γ^{w}\).
+
+(b) Let \(L_{0} = L\), \(Γ_{0} = Γ\), \(L_{n+1} = (L_{n})^{w}\) and
+\(Γ_{n+1} = (Γ_{n})^{w}\), and let \(L_{ω}\) and \(Γ_{ω}\) be the unions
+of the \(L_{n}\) and of the \(Γ_{n}\). If \(Γ\) is consistent, then
+\(Γ_{ω}\) is a consistent set of sentences of \(L_{ω}\), and every
+sentence \(∃x\,φ\) of \(L_{ω}\) has a witness whose witness sentence
+lies in \(Γ_{ω}\).}
+
+\note{The proof is in the full book.}
+
+\head{The model made of words}
+
+\nexttarget{it-\bookid-8.5}\statement{Lemma 8.5}{The term model}{van Dalen, proof of Lemma 4.1.11}{Let \(Δ\) be a set of sentences of \(K\) that is maximally consistent in
+\(K\) and has witnesses. For closed terms \(t\), \(s\) of \(K\) put
+\(t ∼ s\) if \((t = s) ∈ Δ\), and write \([t]\) for the class of \(t\).
+Let \(𝔗\), the \emph{term model} of \(Δ\), be the structure with
+universe \{\([t]\;{:}\;t\) a closed term of \(K\)\} and
+
+\display{P^{\mathfrak{T}}([t_1], \dots, [t_k]) \iff P(t_1, \dots, t_k) \in \Delta, \qquad f^{\mathfrak{T}}([t_1], \dots, [t_k]) = [f(t_1, \dots, t_k)], \qquad c^{\mathfrak{T}} = [c]}
+
+Then \(𝔗\) is a well-defined structure, \(t^{𝔗} = [t]\) for every closed
+term \(t\) of \(K\), and for every sentence \(σ\) of \(K\):
+
+\nopagebreak
+
+\display{\mathfrak{T} \models \sigma \iff \sigma \in \Delta}}
+
+\note{The proof is in the full book.}
+
+\head{Completeness}
+
+\nexttarget{it-\bookid-8.6}\statement{Theorem 8.6}{Model existence}{van Dalen, Lemma 4.1.11}{Every consistent set \(Γ\) of sentences of \(L\) has a model.}
+
+\emph{Proof.} By \xref{it-VI-8.4}{Lemma 8.4}, \(Γ ⊆ Γ_{ω}\), a
+consistent set of sentences of \(L_{ω}\) with witnesses for every
+sentence \(∃x\,φ\) of \(L_{ω}\). By \xref{it-VI-8.3}{Lemma 8.3},
+\(Γ_{ω} ⊆ Δ\) for some \(Δ\) maximally consistent in \(L_{ω}\). \(Δ\)
+still has witnesses, since the witness sentences of \(Γ_{ω}\) lie in
+\(Δ\) and the language has not changed. By \xref{it-VI-8.5}{Lemma 8.5},
+\(𝔗\) is a model of \(Δ\), hence of \(Γ\).
+
+Finally forget the constants of \(L_{ω}\) that are not in \(L\): the
+resulting structure \(𝔄\) for \(L\) has the same universe and the same
+interpretation of the symbols of \(L\), and a sentence of \(L\) is true
+in \(𝔄\) iff it is true in \(𝔗\), because
+\xref{it-VI-6.2}{Definition 6.2} only looks at the symbols that occur in
+the sentence. So \(𝔄 ⊨ Γ\). ∎
+
+\nexttarget{it-\bookid-8.7}\statement{Theorem 8.7}{Completeness theorem; Gödel, 1929}{van Dalen, Theorem 4.1.3}{For every set \(Γ\) of sentences and every sentence \(φ\), \(Γ ⊢ φ\) if
+and only if \(Γ ⊨ φ\). In particular, \(⊢ φ\) if and only if \(⊨ φ\).}
+
+\emph{Proof.} ``Only if'' is soundness (\xref{it-VI-7.5}{Theorem 7.5}).
+Suppose \(Γ ⊬ φ\). By \xref{it-VI-4.3}{Lemma 4.3} (d), \(Γ ∪ \{¬φ\}\) is
+consistent, so by \xref{it-VI-8.6}{Theorem 8.6} it has a model \(𝔄\).
+Then \(𝔄 ⊨ Γ\) and \(𝔄 ⊭ φ\), so \(Γ ⊭ φ\). ∎
+
+The same holds for formulas with free variables.
+
+\head{Compactness}
+
+\nexttarget{it-\bookid-8.8}\statement{Theorem 8.8}{Compactness theorem}{van Dalen, Theorem 4.2.1}{A set \(Γ\) of sentences has a model if and only if every finite subset
+of \(Γ\) has a model.}
+
+\emph{Proof.} A model of \(Γ\) is a model of each of its subsets.
+Conversely, suppose \(Γ\) has no model. By
+\xref{it-VI-8.6}{Theorem 8.6}, \(Γ\) is inconsistent, \(Γ ⊢ ⊥\). By
+\xref{it-VI-3.4}{Lemma 3.4} (e), \(Γ_{0} ⊢ ⊥\) for some finite
+\(Γ_{0} ⊆ Γ\), and by soundness
+\(Γ_{0}\) has no model. ∎
+
+Compactness is a statement about truth alone, with no mention of proofs.
+But its proof uses proofs, through their finiteness: a contradiction
+uses only finitely many hypotheses. Its typical use is to build strange
+models: if every finite part of a wish list can be met, the whole list
+can.
+
+\begin{mistakes}
+\mistake{Confusing the completeness of the \emph{proof system} with the
+completeness of a \emph{theory}.}{\xref{it-VI-8.7}{Theorem 8.7} says that every consequence of \(Γ\) is
+derivable; it does not say that \(Γ\) decides every sentence. The group
+axioms decide neither \(∀x∀y(x · y = y · x)\) nor its negation.}
+\mistake{Thinking that a countable model of a theory proving ``there is an
+uncountable set'' is a contradiction.}{``uncountable'' inside the model means that the model contains no
+bijection with its \(ℕ\); a bijection may exist outside the model.}
+\end{mistakes}
+
+\takeaway{Gödel's completeness theorem: \(Γ ⊢ φ\) if and only if \(Γ ⊨ φ\). Compactness follows because derivations are finite.}
+
+\exercisehead{Exercises}
+
+\exercise{8.2}{}{}{Show that \(Γ ⊨ φ\) (\(Γ\) and \(φ\) sentences) if and only if
+\(Γ_{0} ⊨ φ\) for some finite \(Γ_{0} ⊆ Γ\).}
+\exercise{8.7}{}{}{Show that \(\operatorname{Th}(⟨ℤ, < , 0⟩)\) does not have witnesses in
+its own language (cf. van Dalen, §4.1, ex. 1).}

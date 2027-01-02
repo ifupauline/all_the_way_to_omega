@@ -1,0 +1,101 @@
+\gdef\seclabel{In short}\sectionpage{12}{Natural numbers and double negation}{after Mac Lane and Moerdijk, §VI.1--3\par\lab{You need} \xref{sec-VIII-5}{section 5} (the dense topology); \xref{sec-VIII-6}{section 6} (the associated sheaf functor); \xref{sec-VIII-10}{section 10} (Lawvere--Tierney topologies); \xref{sec-VII-11}{Book VII, section 11} (Boolean toposes); \xref{sec-VII-21}{Book VII, section 21} (natural numbers objects)}
+This section collects two facts for later use: every topos of sheaves has natural numbers, and the sheaves for double negation obey classical logic.
+
+
+
+\head{The natural numbers and the constant sheaves}
+
+\nexttarget{it-\bookid-12.1}\statement{Proposition 12.1}{NNOs travel}{Mac Lane and Moerdijk, §VI.1}{Let \(g^{*}\;{:}\;ℰ → ℱ\) be left adjoint to \(g_{*}\;{:}\;ℱ → ℰ\), with
+\(g^{*}(1) ≅ 1\). If \(N\) is an NNO in \(ℰ\), then \(g^{*}(N)\) is one
+in \(ℱ\). So every Grothendieck topos has an NNO, the sheaf \(aΔ(ℕ)\),
+which is a coproduct of copies of 1 indexed by \(ℕ\).}
+
+\emph{Proof.} Let \(x\;{:}\;1 → X\) and \(f\;{:}\;X → X\) be arrows of
+\(ℱ\). Arrows \(h\;{:}\;g^{*}(N) → X\) with \(h ∘ g^{*}(0) = x\) and
+\(h ∘ g^{*}(s) = f ∘ h\) correspond under the adjunction to arrows
+\(N → g_{*}(X)\) that satisfy the recursion equations for the transpose
+of \(x\) and for \(g_{*}(f)\). There is exactly one of these.
+
+For \(\operatorname{Sh}(𝒞, J)\), use
+\(a ∘ Δ\;{:}\;\mathbf{Set} → \operatorname{Sh}(𝒞, J)\), which has a
+right adjoint and preserves 1 and coproducts. ∎
+
+\emph{Constant sheaves.} In a Grothendieck topos we write
+\(c(S) = aΔ(S)\), the coproduct of \(S\) copies of 1, for a set \(S\).
+The functor \(c\) preserves colimits and finite limits, so it preserves
+monics. Mac Lane and Moerdijk write a hat over \(S\).
+
+\head{Double negation makes a topos Boolean}
+
+\nexttarget{it-\bookid-12.2}\statement{Lemma 12.2}{Logic of closed subobjects}{Mac Lane and Moerdijk, Lemma VI.1.2}{Let \(j\) be a Lawvere--Tierney topology on \(ℰ\) with closure operator
+cl, and \(F\) a \(j\)-sheaf. The subobjects of \(F\) in
+\(\operatorname{Sh}_{j}(ℰ)\) are its closed subobjects in \(ℰ\)
+(\xref{sec-VIII-10}{section 10}). Among these, meets and implications
+are those of \(ℰ\), the least element is \(\operatorname{cl}(0)\), the
+join of \(S\) and \(T\) is \(\operatorname{cl}(S ∨ T)\), and the
+negation of \(S\) is \(S ⇒ \operatorname{cl}(0)\).}
+
+\emph{Proof.} A meet of closed subobjects is closed, since cl preserves
+meets. The statements on \(\operatorname{cl}(0)\) and joins hold because
+\(\operatorname{cl}(R)\) is the smallest closed subobject that contains
+\(R\).
+
+For \(S\) and \(T\) closed, let \(R ≤ (S ⇒ T)\), that is \(R ∧ S ≤ T\).
+Then \(\operatorname{cl}(R) ∧ S = \operatorname{cl}(R ∧ S) ≤ T\), so
+\(\operatorname{cl}(R) ≤ (S ⇒ T)\). Taking \(R = (S ⇒ T)\) shows that
+\(S ⇒ T\) is closed. It has the defining property of an implication
+among all subobjects, hence among the closed ones. ∎
+
+\nexttarget{it-\bookid-12.3}\statement{Theorem 12.3}{Double negation sheaves}{Mac Lane and Moerdijk, Theorem VI.1.3, Corollary VI.1.5}{(a) In every topos \(ℰ\), \(j = ¬¬\) is a Lawvere--Tierney topology, and
+\(\operatorname{Sh}_{j}(ℰ)\) is a Boolean topos.
+
+(b) On \(\operatorname{PSh}(𝒞)\), \(¬¬\) is the dense topology of
+\xref{sec-VIII-5}{section 5}: a sieve \(S\) covers \(C\) if and only if
+every \(f\;{:}\;D → C\) has some \(g\) with \(f ∘ g ∈ S\).}
+
+\head{Proof of Theorem 12.3}
+
+\begin{steps}
+\step{(a) \(¬¬\) is a topology.}{}{In a Heyting algebra \(S ≤ ¬¬S\), \(¬¬¬¬S = ¬¬S\) and
+\(¬¬(S ∧ T) = ¬¬S ∧ ¬¬T\). Inverse
+images preserve \(¬\) (\xref{it-VII-10.6}{Book VII, Proposition 10.6}).
+So \(¬¬\) is a natural closure operator on subobjects, and these
+correspond to the Lawvere--Tierney topologies
+(\xref{sec-VIII-10}{section 10}).}
+\step{(a) Its sheaves form a Boolean topos.}{}{Let \(F\) be a sheaf and \(S ⊆ F\) closed, so \(¬¬S = S\). Here
+\(\operatorname{cl}(0) = ¬¬0 = 0\), so by
+\xref{it-VIII-12.2}{Lemma 12.2} the negation of \(S\) in
+\(\operatorname{Sh}_{j}(ℰ)\) is \(¬S\), the same as in \(ℰ\). The join
+of \(S\) and \(¬S\) there is \(¬¬(S ∨ ¬S) = ¬(¬S ∧ ¬¬S) = ¬0 = F\). So
+\(\operatorname{Sh}_{j}(ℰ)\) is Boolean.}
+\step{(b) The covering sieves.}{}{For \(A ⊆ P\) in \(\operatorname{PSh}(𝒞)\) and \(x ∈ P(C)\), \(x\) lies
+in \((¬A)(C)\) if and only if \(x·f ∉ A\) for every \(f\) into \(C\)
+(\xref{sec-VIII-1}{section 1}). Applying this twice, \(x ∈ (¬¬A)(C)\) if
+and only if every \(f\) into \(C\) has some \(g\) with \(x·f·g ∈ A\).
+That is, the sieve \(\{f\;{:}\;x·f ∈ A\}\) covers \(C\) in the dense
+topology, which describes the closure for that topology
+(\xref{sec-VIII-10}{section 10}). ∎}
+\end{steps}
+
+For a poset \(P\) we write \(\operatorname{Sh}(P, ¬¬)\) for this topos.
+An arrow \(q → p\) of \(P\) means \(q ≤ p\), and a down-closed set \(D\)
+of elements below \(p\) covers \(p\) if it is \emph{dense below \(p\)}:
+for every \(q ≤ p\) there is \(r ≤ q\) with \(r ∈ D\).
+
+\takeaway{Double negation sheaves always form a Boolean topos.}
+
+\exercisehead{Exercises}
+
+\exercise{12.3}{}{}{Let \(X\) be a space and \(j = ¬¬\) on \(\operatorname{Sh}(X)\). Show
+that the closed subobjects of 1 are the open sets \(U\) that equal the
+interior of their closure.}
+\exercise{12.13}{◆}{}{Let \(B = \{∗\}\), so that a condition is a finite partial function from
+\(ℕ\) to \(\{0, 1\}\). Let \(G ↣ N\) be the subobject of \(N\) in
+\(\operatorname{Sh}(P, ¬¬)\) given by \(A\). For a set \(S ⊆ ℕ\), show
+that the subobject \{\(p\;{:}\;A\) and \(ΔS\) agree at all stages
+\(q ≤ p\)\} of 1 is 0. So \(G\) is a ``new'' subset of \(N\), different
+from all the old ones.}
+
+\hinthead
+
+\hint{12.13}{Given \(p\) and \(S\), extend \(p\) by one well-chosen value.}

@@ -1,0 +1,29 @@
+\answerhead{sec-\bookid-6}{6}{Adjunctions via initial objects}
+
+\answer{6.2}{}{An object of \((1 ⇒ U)\) is a group \(G\) with an element \(g\). There
+is exactly one homomorphism \(ℤ → G\) with \(1 ↦ g\), namely
+\(k ↦ g^{k}\). ∎}
+\answer{6.4}{Copy the free vector space of \xref{sec-V-4}{section 4}, with the
+integers in place of the scalars.}{For a set \(S\), let \(F(S)\) be the group of functions \(S → ℤ\) that
+are non-zero at only finitely many points, under pointwise addition,
+with \(η_{S}(s) = δ_{s}\) (1 at \(s\), 0 elsewhere). Every element of
+\(F(S)\) is, in exactly one way, a finite sum \(Σ\,n_{s}δ_{s}\).
+
+Given a function \(f\;{:}\;S → U(A)\), the map
+\(Σ\,n_{s}δ_{s} ↦ Σ\,n_{s}f(s)\) is a homomorphism \(F(S) → A\) sending
+\(δ_{s}\) to \(f(s)\), and it is the only one, since a homomorphism is
+determined by its values on the \(δ_{s}\). So \((F(S), η_{S})\) is
+initial in \((S ⇒ U)\), and by \xref{it-V-6.2}{Theorem 6.2}, \(U\) has a
+left adjoint. ∎}
+\answer{6.6}{}{It is the ordered set \(\{q ∈ Q\;{:}\;p ≤ g(q)\}\), with the order of
+\(Q\); it has an initial object exactly when this set has a least
+element.}
+\answer{6.7}{}{By \xref{ex-V-6.6}{exercise 6.6}, \((\sqrt{2} ⇒ i)\) is the set of
+rationals \(q\) with \(\sqrt{2} ≤ q\). Since \(\sqrt{2}\) is irrational,
+every such \(q\) satisfies \(\sqrt{2} < q\), and there is a rational
+strictly between \(\sqrt{2}\) and \(q\). So the set has no least
+element, \((\sqrt{2} ⇒ i)\) has no initial object, and by
+\xref{it-V-6.2}{Theorem 6.2} the inclusion has no left adjoint. ∎}
+\answer{6.13}{}{Both \((uv)w\) and \(u(vw)\) are the word \(u\) followed by \(v\)
+followed by \(w\), and putting the empty word before or after a word
+changes nothing. ∎}

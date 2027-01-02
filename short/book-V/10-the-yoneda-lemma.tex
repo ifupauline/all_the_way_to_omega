@@ -1,0 +1,220 @@
+\sectionpage{10}{The Yoneda lemma}{after Leinster, section 4.2\par\lab{You need} \xref{sec-V-3}{section 3} (natural transformations); \xref{sec-V-8}{section 8} (small categories); \xref{sec-V-9}{section 9} (representables)}
+
+
+\head{The question}
+
+We ask what the representable presheaf \(H_{A}\) ``sees'' in the
+presheaf category: for another presheaf \(X\), what are the maps
+\(H_{A} ⇒ X\)?
+
+\note{\textbf{Recall.} \(H_{A} = 𝒜({−}, A)\) sends an object \(B\) to the set
+of maps \(B → A\), and a map \(b\) to \({−} ∘ b\)
+(\xref{sec-V-9}{section 9}). A presheaf on \(𝒜\) is a functor
+\(𝒜^{\mathrm{op}} → \mathbf{Set}\).}
+
+\head{The idea}
+
+In one sentence: \emph{a natural transformation \(H_{A} ⇒ X\) is an
+element of \(X(A)\).}
+
+The reason is that \(H_{A}\) has one special element, the identity
+\(1_{A} ∈ H_{A}(A) = 𝒜(A, A)\), and every other element is obtained from
+it: a map \(f\;{:}\;B → A\) is \(H_{A}(f)(1_{A}) = 1_{A} ∘ f\).
+
+\figYonedaIdea
+
+A natural transformation \(α\;{:}\;H_{A} ⇒ X\) must commute with the
+actions of maps, so once it knows where \(1_{A}\) goes, it knows where
+everything goes: \(f\) must go to \((X\,f)(α_{A}(1_{A}))\). And there is
+no constraint on where \(1_{A}\) goes, because nothing forces any
+relation on it.
+
+So \(H_{A}\) is the \emph{free presheaf on one element} \(1_{A}\) at
+\(A\), in the way \(ℤ\) is the free group on one generator
+(\xref{sec-II-10}{Book II, section 10}) and \(k\) is the free vector
+space on one vector.
+
+\note{\textbf{Compare.} ``Free'' always means: choose the images of the
+generators, and the rest follows.}
+
+The slogan is ``an object is determined by the maps into it''
+(\xref{sec-V-11}{section 11}). Cayley's theorem
+(\xref{it-II-8.2}{Book II, Theorem 8.2}), that a group acts faithfully
+on itself by left multiplication, is the special case of a one-object
+category (see the example below).
+
+\seeit{\seelink{yoneda}{The Yoneda lemma}}
+
+\head{The statement}
+
+The maps \(H_{A} ⇒ X\) are natural transformations, and we write
+\([𝒜^{\mathrm{op}}, \mathbf{Set}](H_{A}, X)\) for the collection of
+them. When \(𝒜\) is not small, it is not clear in advance that they form
+a set (\xref{sec-V-8}{section 8}); the lemma shows that they do. It is
+the most used result of category theory.
+
+Leinster warns that this is where newcomers first get stuck, and that
+the difficulty is usually in the question, not in the answer. Read the
+statement slowly: \(H_{A}\) and \(X\) are both presheaves, so ``maps
+\(H_{A} ⇒ X\)'' means natural transformations, and \(X(A)\) is just a
+set.
+
+\nexttarget{it-\bookid-10.1}\statement{Theorem 10.1}{Yoneda lemma}{Leinster 4.2.1}{Let \(𝒜\) be locally small, \(A\) an object of \(𝒜\) and
+\(X\;{:}\;𝒜^{\mathrm{op}} → \mathbf{Set}\) a presheaf. Then
+
+\display{[\mathcal{A}^{\mathrm{op}}, \mathbf{Set}](H_A, X) \;\cong\; X(A), \qquad \alpha \mapsto \alpha_A(1_A).}
+
+The inverse sends \(x ∈ X(A)\) to the natural transformation
+\(\tilde{x}\;{:}\;H_{A} ⇒ X\) with components
+
+\display{\tilde x_B(f) = (Xf)(x) \qquad (f : B \to A).}
+
+The bijection is natural in \(X\) and in \(A\): for
+\(θ\;{:}\;X ⇒ X^{\prime}\), the transformation \(θ ∘ α\) goes to
+\(θ_{A}(α_{A}(1_{A}))\); and for \(f\;{:}\;B → A\), the transformation
+\(α ∘ H_{f}\;{:}\;H_{B} ⇒ X\) goes to \((X\,f)(α_{A}(1_{A}))\).}
+
+\nexttarget{it-\bookid-10.2}\statement{Corollary 10.2}{Covariant Yoneda lemma}{}{For a functor \(X\;{:}\;𝒜 → \mathbf{Set}\) and an object \(A\),
+
+\display{[\mathcal{A}, \mathbf{Set}](H^A, X) \;\cong\; X(A), \qquad \alpha \mapsto \alpha_A(1_A),}
+
+with inverse sending \(x\) to the transformation \(f ↦ (X\,f)(x)\), for
+\(f\;{:}\;A → B\). The proof is \xref{ex-V-10.5}{exercise 10.5}.}
+
+\xref{it-V-10.3}{Corollary 10.3} below applies the lemma to
+\(X = H_{A^{\prime}}\).
+
+\head{Proof of the Yoneda lemma, step by step}
+
+The proof needs no idea beyond the definitions; at each step, there is
+only one thing one can write down. It is worth trying it yourself before
+reading the walkthrough.
+
+Fix \(A\) and \(X\). We define two functions, ``evaluate at the
+identity'' from \([𝒜^{\mathrm{op}}, \mathbf{Set}](H_{A}, X)\) to
+\(X(A)\) and ``spread out'' from \(X(A)\) back, and show they are
+inverse.
+
+\begin{steps}
+\step{Evaluate at the identity.}{\(α_{A}\) is a function from \(H_{A}(A) = 𝒜(A, A)\) to \(X(A)\), and
+\(1_{A}\) is the one element of \(𝒜(A, A)\) that exists for every \(A\).
+So this is the only way to get an element of \(X(A)\) from \(α\).}{For \(α\;{:}\;H_{A} ⇒ X\), put \(\hat{α} = α_{A}(1_{A})\).}
+\step{Spread out an element.}{\(X\) is contravariant, so a map \(f\;{:}\;B → A\) gives
+\(X\,f\;{:}\;X(A) → X(B)\), and \(x\) is the only element of \(X(A)\) at
+hand.}{For \(x ∈ X(A)\), define \(\tilde{x}_{B}\;{:}\;𝒜(B, A) → X(B)\) by
+\(\tilde{x}_{B}(f) = (X\,f)(x)\).}
+\step{\(\tilde{x}\) is natural.}{This is functoriality of the contravariant functor \(X\): composites go
+to composites, in reverse order.}{Let \(b\;{:}\;B^{\prime} → B\). We must show
+\(\tilde{x}_{B^{\prime}} ∘ H_{A}(b) = X(b) ∘ \tilde{x}_{B}\) as
+functions \(𝒜(B, A) → X(B^{\prime})\), that is, that this square
+commutes:
+
+\figSpreadSquare
+
+Take \(f\;{:}\;B → A\). Along the top and down:
+\(f ↦ f ∘ b ↦ X(f ∘ b)(x)\). Down and along the bottom:
+\(f ↦ (X\,f)(x) ↦ (X\,b)((X\,f)(x))\). These are equal because
+\(X(f ∘ b) = X\,b ∘ X\,f\).}
+\step{Spreading out, then evaluating, gives back \(x\).}{\(X\) sends identities to identities.}{\(\tilde{x}_{A}(1_{A}) = (X\,1_{A})(x) = x\).}
+\step{Evaluating, then spreading out, gives back \(α\).}{Every \(f\) is the image of \(1_{A}\) under \(H_{A}(f)\), so naturality
+carries the value at \(1_{A}\) to every other value. This is the precise
+sense in which \(α\) is determined by one element.}{This is the heart of the proof. Let \(α\;{:}\;H_{A} ⇒ X\) and
+\(x = α_{A}(1_{A})\); we show \(α_{B}(f) = \tilde{x}_{B}(f)\) for every
+\(f\;{:}\;B → A\). Naturality of \(α\) at the map \(f\) says that
+\(X\,f ∘ α_{A} = α_{B} ∘ H_{A}(f)\) as functions \(𝒜(A, A) → X(B)\).
+Apply both sides to \(1_{A}\):
+
+\figChase
+
+The left side gives
+\((X\,f)(α_{A}(1_{A})) = (X\,f)(x) = \tilde{x}_{B}(f)\). The right side
+gives \(α_{B}(1_{A} ∘ f) = α_{B}(f)\). So
+\(α_{B}(f) = \tilde{x}_{B}(f)\).}
+\step{Naturality in \(X\) and in \(A\).}{By \xref{sec-V-3}{section 3}, a family of bijections is natural when it
+commutes with the maps induced on both sides.}{For \(θ\;{:}\;X ⇒ X^{\prime}\),
+\((θ ∘ α)_{A}(1_{A}) = θ_{A}(α_{A}(1_{A}))\) by the definition of
+composition of natural transformations. For \(f\;{:}\;B → A\),
+\((α ∘ H_{f})_{B}(1_{B}) = α_{B}(f ∘ 1_{B}) = α_{B}(f) = (X\,f)(α_{A}(1_{A}))\)
+by step 5. These are the two formulas in \xref{it-V-10.1}{Theorem 10.1}.
+∎}
+\end{steps}
+
+Steps 1--5 give the bijection, step 6 its naturality. Step 5 is the one
+to remember.
+
+\head{A consequence: maps between representables}
+
+\nexttarget{it-\bookid-10.3}\statement{Corollary 10.3}{Maps between representables}{}{For objects \(A\) and \(A^{\prime}\), every natural transformation
+\(α\;{:}\;H_{A} ⇒ H_{A^{\prime}}\) is \(H_{f}\)
+(\xref{it-V-9.5}{Definition 9.5}) for exactly one map
+\(f\;{:}\;A → A^{\prime}\), namely \(f = α_{A}(1_{A})\).}
+
+\emph{Proof.} Apply \xref{it-V-10.1}{Theorem 10.1} with
+\(X = H_{A^{\prime}}\): transformations \(H_{A} ⇒ H_{A^{\prime}}\)
+correspond to elements of \(H_{A^{\prime}}(A) = 𝒜(A, A^{\prime})\) by
+\(α ↦ α_{A}(1_{A})\).
+
+The transformation corresponding to \(f\;{:}\;A → A^{\prime}\) is
+\(\tilde{f}\), with \(\tilde{f}_{B}(g) = H_{A^{\prime}}(g)(f) = f ∘ g\)
+for \(g\;{:}\;B → A\). That is exactly \((H_{f})_{B}(g)\). So every
+\(α\) is \(H_{f}\) for \(f = α_{A}(1_{A})\), and different \(f\) give
+different \(H_{f}\). ∎
+
+\head{Example: Cayley's theorem}
+
+View a group \(G\) as a category with one object \(⋆\), whose maps are
+the elements of \(G\) and whose composition is multiplication. A
+presheaf \(X\;{:}\;G^{\mathrm{op}} → \mathbf{Set}\) is a set \(X(⋆)\)
+with a right action of \(G\), \(x · g = (X\,g)(x)\), since \(X\)
+reverses composition. The representable \(H_{⋆}\) is the set \(G\) with
+\(G\) acting by right multiplication, \(x · g = xg\). A natural
+transformation between presheaves is a map commuting with the actions,
+an \emph{equivariant} map (\xref{sec-V-3}{section 3}).
+
+The Yoneda lemma says: an equivariant map \(α\;{:}\;G → X\) is
+determined by \(α(e)\), and \(α(e)\) can be any element of $X$. Indeed
+\(α(g) = α(e · g) = α(e) · g\).
+
+\note{\textbf{The dictionary.} The object \(A\) is \(⋆\), the identity
+\(1_{A}\) is \(e\), and ``\(α_{B}(f) = (X\,f)(x)\)'' reads
+\(α(g) = x · g\).}
+
+Taking \(X = H_{⋆}\), the equivariant maps \(G → G\) are exactly the
+left multiplications \(x ↦ ax\), one for each \(a ∈ G\)
+(\xref{it-V-10.3}{Corollary 10.3}). By \xref{it-V-9.7}{Proposition 9.7},
+\(a ↦ (x ↦ ax)\) sends products to composites, and by
+\xref{it-V-10.3}{Corollary 10.3} it is injective. So \(G\) is isomorphic
+to a group of permutations of its own elements: Cayley's theorem
+(\xref{it-II-8.2}{Book II, Theorem 8.2}), seen through Yoneda.
+
+\begin{mistakes}
+\mistake{Evaluating at the wrong place.}{The element is \(α_{A}(1_{A})\), the value at the identity of the
+representing object \(A\), not a value at some other object.}
+\mistake{Forgetting the contravariance.}{For a presheaf \(X\) and \(f\;{:}\;B → A\), \(X\,f\) goes from \(X(A)\)
+to \(X(B)\), and \(\tilde{x}_{B}(f) = (X\,f)(x)\) lies in \(X(B)\).}
+\mistake{Treating the lemma as a computation trick only.}{Its content is that naturality leaves no freedom beyond one element,
+which is what makes representing objects unique
+(\xref{sec-V-11}{section 11}).}
+\end{mistakes}
+
+\takeaway{Natural transformations \(H_{A} ⇒ X\) correspond to elements of
+\(X(A)\), via \(α ↦ α_{A}(1_{A})\): a transformation out of a
+representable is determined by where it sends the identity.}
+
+\exercisehead{Exercises}
+
+\exercise{10.1}{}{}{Use \xref{it-V-10.2}{Corollary 10.2} to describe the natural
+transformations \(H^{A} ⇒ H^{B}\), for objects \(A\) and \(B\) of \(𝒜\).}
+\exercise{10.4}{}{}{For an ordered set \(P\) and a presheaf \(X\) on \(P\), what does the
+Yoneda lemma say?}
+\exercise{10.5}{◆}{cf. Leinster, 4.2}{Deduce the covariant Yoneda lemma (\xref{it-V-10.2}{Corollary 10.2})
+from \xref{it-V-10.1}{Theorem 10.1}.}
+\exercise{10.12}{}{}{Find all natural transformations \(𝒫 ⇒ 𝒫\), as functors
+\(\mathbf{Set}^{\mathrm{op}} → \mathbf{Set}\).}
+\exercise{10.13}{}{}{Find all natural transformations \(U ⇒ U\) for
+\(U\;{:}\;\mathbf{Ab} → \mathbf{Set}\).}
+
+\hinthead
+
+\hint{10.5}{\(𝒜(A, {−}) = 𝒜^{\mathrm{op}}({−}, A)\), and a functor
+\(𝒜 → \mathbf{Set}\) is a presheaf on \(𝒜^{\mathrm{op}}\).}

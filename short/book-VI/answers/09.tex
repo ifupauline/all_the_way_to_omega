@@ -1,0 +1,58 @@
+\answerhead{sec-\bookid-9}{9}{Constructive reasoning and intuitionistic logic}
+
+\answer{9.3}{}{Assume \(¬¬(φ → ψ)\) (1), \(φ\) (2) and \(¬ψ\) (3). Assume also
+\(φ → ψ\) (4): \({→}\mathrm{E}\) with 2 gives \(ψ\), and
+\({→}\mathrm{E}\) with 3 gives \(⊥\). By \({→}\mathrm{I}\), cancelling
+4, \(¬(φ → ψ)\), and \({→}\mathrm{E}\) with 1 gives \(⊥\). By
+\({→}\mathrm{I}\), cancelling 3, \(¬¬ψ\); then \({→}\mathrm{I}\)
+cancelling 2, and \({→}\mathrm{I}\) cancelling 1. ∎}
+\answer{9.5}{}{\emph{First.} Assume \(¬(φ → ψ)\) (1) and \(ψ\) (2). By
+\({→}\mathrm{I}\), cancelling a hypothesis \(φ\) that does not occur,
+\(φ → ψ\); \({→}\mathrm{E}\) with 1 gives \(⊥\). By \({→}\mathrm{I}\),
+cancelling 2, \(¬ψ\); then \({→}\mathrm{I}\), cancelling 1.
+\emph{Second.} Assume \(¬(φ → ψ)\) (1) and \(¬φ\) (2). Assume also \(φ\)
+(3): \({→}\mathrm{E}\) with 2 gives \(⊥\), and ex falso gives \(ψ\);
+\({→}\mathrm{I}\), cancelling 3, gives \(φ → ψ\), and \({→}\mathrm{E}\)
+with 1 gives \(⊥\). By \({→}\mathrm{I}\), cancelling 2, \(¬¬φ\); then
+\({→}\mathrm{I}\), cancelling 1. ∎
+
+Classically \(¬(φ → ψ)\) gives \(φ ∧ ¬ψ\); intuitionistically we only
+get \(¬¬φ ∧ ¬ψ\).}
+\answer{9.7}{}{Let \(m\) be a proof of \((φ ∧ ψ) → σ\): a method turning each pair
+\((a, b)\) of proofs of \(φ\) and of \(ψ\) into a proof \(m(a, b)\) of
+\(σ\). The required proof is the method that takes \(m\) and returns the
+method ``given a proof \(a\) of \(φ\), return the method: given a proof
+\(b\) of \(ψ\), return \(m(a, b)\)''.
+
+For \(φ → ¬¬φ\): given a proof \(a\) of \(φ\), return the method that
+takes any proof \(f\) of \(¬φ\), that is a method from proofs of \(φ\)
+to proofs of \(⊥\), and returns \(f(a)\), a proof of \(⊥\).
+
+For \(¬¬φ → φ\) we would need a method that turns any proof of \(¬¬φ\)
+into a proof of \(φ\). But a proof of \(¬¬φ\) only shows that \(φ\) can
+never be refuted; it contains no proof of \(φ\), and there is no general
+way to build one from it. So BHK does not justify the law (it does not
+refute it either).}
+\answer{9.8}{}{\(p^{∘} = ¬¬p\) and \((¬p)^{∘} = (p → ⊥)^{∘} = ¬¬p → ⊥ = ¬¬¬p\). So
+\((p ∨ ¬p)^{∘} = ¬(¬p^{∘} ∧ ¬(¬p)^{∘}) = ¬(¬¬¬p ∧ ¬¬¬¬p)\), and
+\((∃x\,P(x))^{∘} = ¬∀x\,¬¬¬P(x)\). To derive the first: assume
+\(¬¬¬p ∧ ¬¬¬¬p\) (1). By \({∧}\mathrm{E}\), \(¬¬¬p\) and \(¬¬¬¬p\), and
+\({→}\mathrm{E}\) (the second applied to the first) gives \(⊥\). By
+\({→}\mathrm{I}\), cancelling 1, \(¬(¬¬¬p ∧ ¬¬¬¬p)\). ∎
+
+So the translation of excluded middle is derivable: it has the form
+\(¬(χ ∧ ¬χ)\).}
+\answer{9.9}{}{\emph{First.} Assume \(φ ∨ ψ\) (1) and \(¬φ ∧ ¬ψ\) (2). By
+\({∨}\mathrm{E}\) on 1: from \(φ\) (3), \({∧}\mathrm{E}\) on 2 gives
+\(¬φ\) and \({→}\mathrm{E}\) gives \(⊥\); from \(ψ\) (4), likewise
+\(⊥\). So \(⊥\); then \({→}\mathrm{I}\) twice, cancelling 2 and 1.
+
+\emph{Second.} Assume \(∃x\,φ(x)\) (1) and \(∀x\,¬φ(x)\) (2). By
+\({∃}\mathrm{E}\) on 1 with a new variable \(y\) and \(φ(y)\) (3):
+\({∀}\mathrm{E}\) on 2 gives \(¬φ(y)\), and \({→}\mathrm{E}\) gives
+\(⊥\); so \(⊥\), cancelling 3. Then \({→}\mathrm{I}\) twice.
+
+\emph{Third.} Take \(ψ = ¬φ\). The formula \(¬(¬φ ∧ ¬¬φ)\) is derivable:
+from \(¬φ ∧ ¬¬φ\), \({∧}\mathrm{E}\) and \({→}\mathrm{E}\) give \(⊥\).
+If \(¬(¬φ ∧ ¬¬φ) → (φ ∨ ¬φ)\) were derivable, \({→}\mathrm{E}\) would
+give \(φ ∨ ¬φ\). ∎}

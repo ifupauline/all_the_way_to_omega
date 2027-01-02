@@ -12,17 +12,31 @@ Many good books cover one part of this road. This one tries to cover the whole r
 
 In every topos there is an object called **Ω**, the object of truth values. For ordinary sets it has two elements, true and false; in other toposes it can have more. Ω is also the last letter of the Greek alphabet. So the title means: all the way to the end.
 
+The full book has:
+
 - nine Books, numbered 0 to VIII, and a Companion: 1,947 pages
 - about 875 drawings
 - each section goes from the question and the idea to the definitions, a proof step by step, an example and the common mistakes
 - 15 exercises in most sections, with hints and with all the answers
 - one route through all the Books, in thirteen stages; every section is marked *core*, *when needed* or *optional*
 
-**[Read the PDF](All_the_Way_to_Omega.pdf)** (10 MB). Download it to use the links and the bookmarks.
+## Two versions
 
-**[See it move](https://ifupauline.github.io/all_the_way_to_omega/)**: 76 small interactive pages for the ideas of the book that are easier to understand when you can move them. Guess first, then click or drag; "Show me" does it for you. 99 sections of the book have a link to their page. The pages are in the folder `docs/`.
+| | **[The Short Way to Ω](The_Short_Way_to_Omega.pdf)** | **[All the Way to Ω](All_the_Way_to_Omega.pdf)** |
+| --- | --- | --- |
+| Pages | 719 | 1,947 |
+| For | reading from the first page to the last | looking things up, more proofs, more practice |
+| Starts with | school algebra | school algebra |
+| Ends with | sheaves, the internal language, classifying toposes | the same, and special topics: forcing, the theorems of Barr, Deligne and Giraud, the Zariski topos, 2-categories, stacks, four papers read together |
+| Exercises | 572, all with answers | about 15 in most sections, all with answers |
 
-You do not have to start at the beginning. Every Book after Book 0 opens with a short self-test, "Am I ready?".
+**If you start from zero, take the short one.** It keeps what the road needs. Sections, theorems and exercises have the same numbers in both books, so you can open the full one at the same number at any time. Where the short book leaves something out that is used later, it gives the definition or the theorem in a few lines. Some long proofs are only in the full book, and the text says so each time.
+
+Download the PDF files to use the links and the bookmarks.
+
+**[See it move](https://ifupauline.github.io/all_the_way_to_omega/)**: 76 small interactive pages for the ideas of the book that are easier to understand when you can move them. Guess first, then click or drag; "Show me" does it for you. 99 sections of the full book, and 66 of the short one, have a link to their page. The pages are in the folder `docs/`.
+
+You do not have to start at the beginning. In the full book, every Book after Book 0 opens with a short self-test, "Am I ready?".
 
 ## The books it is based on
 
@@ -54,7 +68,8 @@ These books and papers are the real references. This book does not replace them:
 You need TeX Live 2023 or later with XeLaTeX. The text fonts are in `fonts/`.
 
 ```sh
-latexmk main.tex      # the whole book, some minutes
+latexmk main.tex      # the full book, some minutes
+latexmk short.tex     # the short book
 latexmk book-V.tex    # one volume alone
 ```
 
@@ -64,7 +79,8 @@ Without latexmk, run `xelatex main.tex` three times.
 
 | Path | Content |
 | --- | --- |
-| `main.tex` | the whole book |
+| `main.tex` | the full book |
+| `short.tex`, `short/` | the short book; these files are made from `books/` by a program, see [`tools/short`](tools/short/README.md) |
 | `book-0.tex` … `book-VIII.tex`, `companion.tex` | one volume each |
 | `books/book-V.tex` | the list of the files of Book V, in order |
 | `books/book-V/10-the-yoneda-lemma.tex` | one section, with its exercises and hints |

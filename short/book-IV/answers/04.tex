@@ -1,0 +1,34 @@
+\answerhead{sec-\bookid-4}{4}{Closed sets, closure and Hausdorff spaces}
+
+\answer{4.3}{}{The closed sets are the complements of open sets: \(X\) itself (the
+complement of \(∅\)) and the finite subsets. A finite set is its own
+closure. An infinite set is contained in no finite set, so the only
+closed set containing it is \(X\), and its closure is \(X\).}
+\answer{4.4}{}{\(U ∖ A = U ∩ (X ∖ A)\) is an intersection of two open sets, and
+\(A ∖ U = A ∩ (X ∖ U)\) an intersection of two closed sets. ∎}
+\answer{4.6}{}{\(\overline{B}\) is closed and contains \(B ⊇ A\), so it is one of the
+sets whose intersection is \(\overline{A}\):
+\(\overline{A} ⊆ \overline{B}\). Next, \(\overline{A} ∪ \overline{B}\)
+is closed (\xref{it-IV-4.2}{Theorem 4.2}) and contains \(A ∪ B\), so
+\(\operatorname{cl}(A ∪ B) ⊆ \overline{A} ∪ \overline{B}\). Conversely,
+\(A ⊆ A ∪ B\) gives \(\overline{A} ⊆ \operatorname{cl}(A ∪ B)\), and
+likewise \(\overline{B} ⊆ \operatorname{cl}(A ∪ B)\). ∎}
+\answer{4.11}{Separate in one coordinate and pull back along the projection; for a
+subspace, take traces.}{(b) Let \(x ≠ y\) in \(∏X_{α}\). They differ in some coordinate:
+\(x_{β} ≠ y_{β}\). Choose disjoint open sets \(U ∋ x_{β}\) and
+\(V ∋ y_{β}\) in \(X_{β}\). Then \(π_{β}^{-1}(U)\) and \(π_{β}^{-1}(V)\)
+are open, contain \(x\) and \(y\), and are disjoint, since a point in
+both would have its \(β\)-th coordinate in \(U ∩ V = ∅\). For two
+factors, these are \(U × Y\) and \(V × Y\) (or \(X × U\) and \(X × V\)).
+
+(c) Let \(x ≠ y\) in a subspace \(Y\) of \(X\). Choose disjoint open
+sets \(U ∋ x\) and \(V ∋ y\) of \(X\). Then \(Y ∩ U\) and \(Y ∩ V\) are
+disjoint open sets of \(Y\) containing \(x\) and \(y\). ∎}
+\answer{4.13}{Translate ``\(U × V\) avoids the diagonal'' into a statement about \(U\)
+and \(V\).}{\(Δ\) is closed iff its complement \(W\) is open. By
+\xref{it-IV-1.7}{Proposition 1.7} and \xref{it-IV-3.6}{Theorem 3.6},
+\(W\) is open iff each \((x, y) ∈ W\), that is each pair with \(x ≠ y\),
+lies in some \(U × V ⊆ W\) with \(U\), \(V\) open. Now \(U × V ⊆ W\)
+means that no \((z, z)\) lies in \(U × V\), that is, \(U ∩ V = ∅\). So
+\(W\) is open iff any two distinct points have disjoint neighbourhoods.
+∎}

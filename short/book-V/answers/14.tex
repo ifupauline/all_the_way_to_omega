@@ -1,0 +1,36 @@
+\answerhead{sec-\bookid-14}{14}{Interactions between functors and limits}
+
+\answer{14.3}{}{The product in \(\mathbf{Top}\) is \(X × Y\) with the product topology
+and the projections; its underlying set and projections form the product
+in \(\mathbf{Set}\). ∎}
+\answer{14.5}{}{By \xref{it-V-12.9}{Lemma 12.9}, \(m\) is monic exactly when the square
+with sides 1, 1, \(m\), \(m\) is a pullback. \(F\) sends this square to
+the square with sides 1, 1, \(F(m)\), \(F(m)\), since \(F(1) = 1\). That
+square is a pullback because \(F\) preserves pullbacks, so \(F(m)\) is
+monic, again by \xref{it-V-12.9}{Lemma 12.9}. ∎}
+\answer{14.9}{}{The product cone \((X × Y, p_{1}, p_{2})\) is sent to 1 with two
+identity maps, which is a product of 1 and 1, so binary products are
+preserved. But \(∅\) is sent to 1, which is not initial: there are two
+maps \(1 → 2\). ∎}
+\answer{14.11}{}{Let \(s\), \(t\;{:}\;G → H\) be homomorphisms, and let
+\(i\;{:}\;E → U(G)\) be an equaliser of \(U(s)\) and \(U(t)\) in
+\(\mathbf{Set}\). Since \(i\) is injective and its image is the subgroup
+\(\{g\;{:}\;s(g) = t(g)\}\), there is exactly one group structure on
+\(E\) making \(i\) a homomorphism, namely the one copied from that
+subgroup.
+
+With it, \(i\) is an equaliser in \(\mathbf{Grp}\): a homomorphism
+\(f\;{:}\;A → G\) with \(s ∘ f = t ∘ f\) factors through \(i\) as a
+function, and the factorisation is a homomorphism because \(i\) is an
+injective homomorphism. So \(U\) creates equalisers, and by the
+walkthrough it creates products.
+
+\(\mathbf{Set}\) has all products and equalisers, so by
+\xref{it-V-14.4}{Lemma 14.4} \(\mathbf{Grp}\) has them too, and hence
+all limits by \xref{it-V-12.7}{Theorem 12.7}. ∎}
+\answer{14.13}{}{\(𝒫(A + B) ≅ \mathbf{Set}(A + B, 2) ≅ \mathbf{Set}(A, 2) × \mathbf{Set}(B, 2) ≅ 𝒫(A) × 𝒫(B)\),
+by \xref{it-V-7.6}{Proposition 7.6} and the sum property. Explicitly,
+\(U ↦ (U ∩ A, U ∩ B)\), with \(A\) and \(B\) viewed as parts of
+\(A + B\). A sum in \(\mathbf{Set}\) is a product in
+\(\mathbf{Set}^{\mathrm{op}}\), so this says that \(𝒫\) preserves binary
+products. ∎}

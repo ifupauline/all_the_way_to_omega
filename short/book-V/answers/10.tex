@@ -1,0 +1,31 @@
+\answerhead{sec-\bookid-10}{10}{The Yoneda lemma}
+
+\answer{10.1}{}{By \xref{it-V-10.2}{Corollary 10.2} with \(X = H^{B}\), natural
+transformations \(H^{A} ⇒ H^{B}\) correspond to \(H^{B}(A) = 𝒜(B, A)\).
+The transformation corresponding to \(f\;{:}\;B → A\) sends
+\(p\;{:}\;A → C\) to \(H^{B}(p)(f) = p ∘ f\): it is \(H^{f}\). Note the
+reversal: maps \(H^{A} ⇒ H^{B}\) come from maps \(B → A\).}
+\answer{10.4}{}{A presheaf \(X\) on \(P\) gives a set \(X(q)\) for each \(q\) and a
+restriction map \(X(q^{\prime}) → X(q)\) whenever \(q ≤ q^{\prime}\).
+\(H_{p}\) is a one-element set on the down-set of \(p\) and \(∅\)
+elsewhere. A natural transformation \(H_{p} ⇒ X\) chooses an element of
+\(X(q)\) for each \(q ≤ p\), compatibly with the restriction maps. The
+lemma says that it is determined by its element of \(X(p)\), and that
+any element of \(X(p)\) will do: the others are its restrictions.}
+\answer{10.5}{Write down what each symbol of \xref{it-V-10.1}{Theorem 10.1} becomes
+when \(𝒜\) is replaced by \(𝒜^{\mathrm{op}}\); nothing else is needed.}{A functor \(X\;{:}\;𝒜 → \mathbf{Set}\) is a presheaf on
+\(𝒜^{\mathrm{op}}\), since \((𝒜^{\mathrm{op}})^{\mathrm{op}} = 𝒜\). The
+representable presheaf of \(A\) on \(𝒜^{\mathrm{op}}\) is
+\(𝒜^{\mathrm{op}}({−}, A) = 𝒜(A, {−}) = H^{A}\).
+\xref{it-V-10.1}{Theorem 10.1} for the category \(𝒜^{\mathrm{op}}\)
+gives \([𝒜, \mathbf{Set}](H^{A}, X) ≅ X(A)\) by \(α ↦ α_{A}(1_{A})\),
+and the inverse formula becomes \(\tilde{x}_{B}(f) = (X\,f)(x)\) for
+\(f\;{:}\;A → B\) in \(𝒜\). ∎}
+\answer{10.12}{}{\(𝒫 ≅ H_{2}\) (\xref{it-V-7.6}{Proposition 7.6}), so transformations
+\(𝒫 ⇒ 𝒫\) correspond to transformations \(H_{2} ⇒ H_{2}\), that is, to
+maps \(t\;{:}\;2 → 2\) (\xref{it-V-10.3}{Corollary 10.3}), acting on
+characteristic functions by \(χ ↦ t ∘ χ\). The four are: \(U ↦ U\),
+\(U ↦ A ∖ U\), \(U ↦ ∅\) and \(U ↦ A\).}
+\answer{10.13}{}{\(U ≅ H^{ℤ}\) on \(\mathbf{Ab}\) too, so by
+\xref{ex-V-10.1}{exercise 10.1} the transformations correspond to
+\(\mathbf{Ab}(ℤ, ℤ) ≅ ℤ\): they are \(a ↦ na\), for \(n ∈ ℤ\).}

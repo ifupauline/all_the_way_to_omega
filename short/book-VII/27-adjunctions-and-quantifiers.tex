@@ -1,0 +1,153 @@
+\gdef\seclabel{In short}\sectionpage{27}{Adjunctions and quantifiers}{after Goldblatt, chapter 15\par\lab{You need} \xref{sec-VII-7}{section 7} (images); \xref{sec-VII-14}{section 14} (functor
+categories); \xref{sec-V-4}{Book V, section 4}; \xref{sec-V-17}{Book V, section 17}; \xref{sec-V-18}{Book V, section 18} (limits and slices)}
+
+
+\head{The question}
+
+Every topos has its own ``for all'' and ``there exists''. Is there one simple property that says what a quantifier is, in
+\(\mathbf{Set}\) and in every other topos?
+
+\head{The idea}
+
+Take a function \(f\;{:}\;a → b\), and read a subset as a property. A
+property of elements of \(b\) can be pulled back along \(f\) to a
+property of elements of \(a\); this is \emph{substitution}. The
+quantifiers go the other way.
+
+An adjunction between ordered sets is a pair of best approximations:
+\(∃_{f}(g)\) is the \emph{smallest} property of elements of \(b\) that
+every \(f\)-image of a \(g\)-element has, and \(∀_{f}(g)\) is the
+\emph{largest} property of elements of \(b\) that forces all their
+\(f\)-preimages into \(g\). Substitution \(f^{-1}\) sits between the
+two.
+
+\figVIItwentysevenTriple
+
+Projections are the case that matters for logic: along
+\(p\;{:}\;a × c → a\), ``there is a \(v\) with \(φ(u, v)\)'' is the
+smallest property of \(u\) that follows from \(φ(u, v)\), an
+approximation from above, and ``for all \(v\), \(φ(u, v)\)'' is the
+largest property of \(u\) that implies \(φ(u, v)\) for every \(v\), an
+approximation from below.
+
+\figVIItwentysevenShadow
+
+\seeit{\seelink{quantifiers-along-a-map}{``There is'' and ``for all'' along a map}}
+
+\head{The fundamental theorem}
+
+\nexttarget{it-\bookid-27.1}\statement{Theorem 27.1}{The fundamental theorem of toposes; Freyd}{Goldblatt, §15.3}{Let \(ℰ\) be a topos.
+
+(a) For every object \(b\) of \(ℰ\), the slice \(ℰ↓b\) is a topos.
+
+(b) For every arrow \(f\;{:}\;a → b\), the pullback functor
+\(f^{*}\;{:}\;ℰ↓b → ℰ↓a\) has a left adjoint \(Σ_{f}\) and a right
+adjoint \(Π_{f}\). In particular \(ℰ\) is locally cartesian closed
+(\xref{it-V-18.6}{Book V, Definition 18.6}).}
+
+Goldblatt does not prove this theorem; he refers to Freyd (1972) and to
+Kock and Wraith (1971), and so do we. Part (b) follows from (a) by
+\xref{it-V-18.5}{Book V, Theorems 18.5} and \xref{it-V-18.7}{18.7},
+since a topos is cartesian closed. In (a) the subobject classifier is
+easy; the work lies in the
+exponentials.
+
+In \(\mathbf{Set}\), \(ℰ↓b\) is the category of bundles over \(b\)
+(\xref{sec-VII-4}{section 4}), and the fibre of \(Π_{f}(g)\) over
+\(y ∈ b\) is the set of sections of \(g\) over \(f^{-1}(\{y\})\)
+(\xref{it-V-18.7}{Book V, Theorem 18.7}).
+
+\head{Images are stable under pullback}
+
+\nexttarget{it-\bookid-27.2}\statement{Corollary 27.2}{Pullback preserves epics and images}{}{Let \(f\;{:}\;a → b\) be an arrow of a topos \(ℰ\). Pulling back along
+\(f\) preserves all colimits that exist in \(ℰ↓b\). In particular:
+
+\nopagebreak
+
+(a) if \(e\;{:}\;c → d\) is epic and \(d → b\) is any arrow, then
+pulling back \(c → d → b\) along \(f\) gives an epic arrow
+\(f^{*}(c) → f^{*}(d)\);
+
+(b) if \(k\;{:}\;c → b\) factors as \(c → I → b\), an epic followed by a
+monic, the pullback of this factorisation along \(f\) is again an epic
+followed by a monic.}
+
+\figVIItwentysevenStable
+
+\emph{Proof.} \(f^{*}\) is a left adjoint (of \(Π_{f}\)), so it
+preserves colimits (\xref{it-V-17.1}{Book V, Theorem 17.1}). An arrow
+\(e\) is epic if and only if the square with \(e\) on two sides and two
+identities on its codomain is a pushout (the dual of
+\xref{it-V-12.9}{Book V, Lemma 12.9}); so colimit-preserving functors
+preserve epics.
+
+An arrow of \(ℰ↓b\) is epic in \(ℰ↓b\) if and only if it is epic in
+\(ℰ\). Indeed, the functor \(ℰ↓b → ℰ\) that forgets the arrow to \(b\)
+is \(Σ\) for the arrow \(b → 1\), a left adjoint
+(\xref{it-V-18.5}{Book V, Theorem 18.5}), so it preserves epics;
+conversely, if \(e\) is epic in \(ℰ\) and \(u ∘ e = v ∘ e\) for arrows
+\(u\), \(v\) over \(b\), then \(u = v\).
+
+So \(f^{*}\) sends epics to epics. A pullback of a monic is monic
+(\xref{sec-VII-1}{section 1}). ∎
+
+By \xref{it-VII-7.5}{Theorem 7.5}, a factorisation of \(k\) as an epic
+followed by a monic is the image factorisation of \(k\). So
+\xref{it-VII-27.2}{Corollary 27.2} says: \emph{images are stable under
+pullback}.
+
+\head{Substitution has two adjoints}
+
+\nexttarget{it-\bookid-27.3}\statement{Definition 27.3}{Inverse image of subobjects}{Goldblatt, §15.4}{For an arrow \(f\;{:}\;a → b\) of a topos,
+\(f^{-1}\;{:}\;\operatorname{Sub}(b) → \operatorname{Sub}(a)\) sends the
+subobject \(h\;{:}\;d ↣ b\) to its pullback \(f^{-1}(h)\) along \(f\).
+This is well defined on subobjects and order-preserving, and the
+character of \(f^{-1}(h)\) is \(χ_{h} ∘ f\) (pasting of pullbacks,
+\xref{sec-VII-1}{sections 1} and \xref{sec-VII-2}{2}).}
+
+\nexttarget{it-\bookid-27.4}\statement{Theorem 27.4}{Quantifiers are adjoints}{Goldblatt, §15.4}{Let \(f\;{:}\;a → b\) be an arrow of a topos. Then
+\(f^{-1}\;{:}\;\operatorname{Sub}(b) → \operatorname{Sub}(a)\) has a
+left adjoint \(∃_{f}\) and a right adjoint \(∀_{f}\): for
+\(g ∈ \operatorname{Sub}(a)\) and \(h ∈ \operatorname{Sub}(b)\),
+
+\display{\exists_f(g) \subseteq h \iff g \subseteq f^{-1}(h), \qquad\qquad f^{-1}(h) \subseteq g \iff h \subseteq \forall_f(g)}}
+
+They are given by \(∃_{f}(g) = \operatorname{im}(f ∘ g)\), the image of
+the composite \(c ↣ a → b\), and \(∀_{f}(g) = Π_{f}(g)\).
+
+The fundamental theorem says that every topos has the three functors
+\(Σ_{f} ⊣ f^{*} ⊣ Π_{f}\) between its slices, as \(\mathbf{Set}\) does.
+Restricted to subobjects, \(Σ_{f}\) becomes \(∃_{f}\) once we take
+images (a composite of a monic with \(f\) need not be monic), and
+\(Π_{f}\) becomes \(∀_{f}\) directly (a right adjoint preserves monics).
+
+\figVIItwentysevenLadder
+
+So the quantifiers of every topos are as well behaved as those of
+\(\mathbf{Set}\), at the level of adjunctions.
+
+\begin{mistakes}
+\mistake{Writing the adjoints in the wrong order.}{\(∃_{f} ⊣ f^{-1} ⊣ ∀_{f}\); \(∃_{f}\) is on the left, \(∀_{f}\) on the
+right.}
+\mistake{Taking \(∃_{f}(g)\) to be the composite \(f ∘ g\).}{\(f ∘ g\) need not be monic, so \(∃_{f}(g)\) is its image; it equals
+\(f ∘ g\) when \(f\) is monic.}
+\mistake{Thinking \(∃_{f}\) preserves intersections.}{It preserves joins; \(∃_{f}(X ∩ X^{\prime})\) can be smaller than
+\(∃_{f}(X) ∩ ∃_{f}(X^{\prime})\) (\xref{ex-VII-27.5}{exercise 27.5}).}
+\mistake{Computing \(∀\) in a presheaf topos stage by stage.}{\(∃_{f}\) and \(f^{-1}\) are computed stage by stage, but \(∀_{f}\)
+looks at all later stages.}
+\end{mistakes}
+
+\takeaway{In every topos, slices are toposes and pulling back has adjoints on both
+sides; restricted to subobjects these give \(∃_{f} ⊣ f^{-1} ⊣ ∀_{f}\),
+with \(∃_{f}(g)\) the image of \(f ∘ g\). Along projections they
+interpret \(∃\) and \(∀\): quantifiers are the adjoints of substitution.}
+
+\exercisehead{Exercises}
+
+\exercise{27.1}{}{}{Let \(f\;{:}\;\{1, 2, 3, 4\} → \{0, 1, 2\}\) with \(f(1) = f(2) = 0\)
+and \(f(3) = f(4) = 1\), and \(X = \{1, 3\}\). Compute \(∃_{f}(X)\),
+\(∀_{f}(X)\), \(∀_{f}(∅)\) and \(∃_{f}(\{1, 2, 3, 4\})\).}
+\exercise{27.5}{}{}{Find a function \(f\) and sets \(X\), \(X^{\prime}\) with
+\(∃_{f}(X ∩ X^{\prime}) ≠ ∃_{f}(X) ∩ ∃_{f}(X^{\prime})\), and sets
+\(Y\), \(Y^{\prime}\) with
+\(∀_{f}(Y ∪ Y^{\prime}) ≠ ∀_{f}(Y) ∪ ∀_{f}(Y^{\prime})\).}

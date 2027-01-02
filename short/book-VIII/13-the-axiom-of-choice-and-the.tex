@@ -1,0 +1,299 @@
+\sectionpage{13}{The Mitchell–Bénabou language}{after Mac Lane and Moerdijk, §VI.4--5\par\lab{You need} \xref{sec-VIII-6}{section 6} (sheaves); \xref{sec-VIII-9}{section 9} (images,
+slices and quantifiers); \xref{sec-VIII-12}{section 12} (double negation)}
+
+
+\head{The question}
+
+In a topos with classical logic, can we always choose one element from
+each of infinitely many non-empty sets? And how do we write down
+statements and proofs \emph{inside} a topos, as if its objects were
+sets? The answer to the first question is no; the counterexample, Freyd's topos, is in the full book. This section introduces the language that answers the second.
+
+\head{The idea}
+
+
+
+\emph{A language for toposes.} The language is set-builder notation for
+toposes. You may write \(\{x ∈ X \mid φ(x)\}\), quantify over any
+object, including \(Y^{X}\) and \(Ω^{X}\), and prove things as you would
+in \(\mathbf{Set}\). The result is true in \(ℰ\), provided the proof
+avoids excluded middle and choice. So one proof gives a theorem about
+sets, about sheaves on every space, about \(G\)-sets, and so on.
+
+Every object is a type and every arrow a function symbol, so the
+language talks about the whole topos.
+
+\emph{Unique choice is allowed.} If for every \(x\) there is exactly one
+\(y\) with \(φ(x, y)\), then there is an arrow \(y = f(x)\)
+(\xref{it-VIII-13.8}{Theorem 13.8} below). This is why intuitionistic
+reasoning in a topos feels so close to ordinary mathematics: functions
+may be defined by describing their values. What fails is choosing
+\emph{one of several} values.
+
+\head{Choice inside a topos}
+
+\nexttarget{it-\bookid-13.1}\statement{Definition 13.1}{Internal axiom of choice}{Mac Lane and Moerdijk, §VI.1}{A topos \(ℰ\) satisfies the \emph{internal axiom of choice} (IAC) if for
+every object \(E\) the functor \(({−})^{E}\;{:}\;ℰ → ℰ\) preserves
+epics.}
+
+The axiom of choice AC (every epic splits) implies IAC: if
+\(e ∘ s = 1\), then \(e^{E} ∘ s^{E} = 1\), so \(e^{E}\) is epic. The
+converse fails. By Diaconescu's
+theorem AC implies that \(ℰ\) is Boolean, and IAC is already
+enough.
+
+\head{The language: types, terms and formulas}
+
+We now leave Freyd's topos and take any topos \(ℰ\). Every expression of
+the language stands for an arrow, and a formula stands for an arrow into
+\(Ω\).
+
+\nexttarget{it-\bookid-13.4}\statement{Definition 13.4}{The Mitchell--Bénabou language}{Mac Lane and Moerdijk, §VI.5}{The \emph{types} of the language of \(ℰ\) are the objects of \(ℰ\). A
+\emph{term} \(σ\) of type \(X\), with free variables \(y_{1}\),
+\(\ldots\), \(y_{n}\) of types \(Y_{1}\), \(\ldots\), \(Y_{n}\), is
+interpreted by an arrow \(σ\;{:}\;Y_{1} × \cdots × Y_{n} → X\). The
+terms and their interpretations are built as follows. (Before two terms
+are combined, each interpretation is composed with projections, so that
+both start from the product for all the variables that occur.)
+
+\begin{itemize}
+\tightlist
+\item
+  A variable \(x\) of type \(X\) is interpreted by \(1_{X}\).
+\item
+  Terms \(σ\), \(τ\) of types \(X\) and \(Y\) give \(⟨σ, τ⟩\) of type
+  \(X × Y\), interpreted by pairing.
+\item
+  A term \(σ\) of type \(X\) and an arrow \(f\;{:}\;X → Y\) give
+  \(f(σ)\) of type \(Y\), interpreted by \(f ∘ σ\). An arrow
+  \(c\;{:}\;1 → Y\) is itself a term of type \(Y\) without variables, a
+  \emph{constant}.
+\item
+  Terms \(θ\) of type \(Y^{X}\) and \(σ\) of type \(X\) give \(θ(σ)\) of
+  type \(Y\), interpreted by \({\operatorname{ev}} ∘ ⟨θ, σ⟩\).
+\item
+  A term \(σ(x, u)\) of type \(Y\) gives \(λx\,σ\) of type \(Y^{X}\),
+  interpreted by the exponential transpose of \(σ\).
+\item
+  Terms \(σ\), \(τ\) of type \(X\) give \(σ = τ\) of type \(Ω\),
+  interpreted by \(δ_{X} ∘ ⟨σ, τ⟩\), where \(δ_{X}\) is the character of
+  the diagonal of \(X\).
+\item
+  Terms \(σ\) of type \(X\) and \(τ\) of type \(Ω^{X}\) give \(σ ∈ τ\)
+  of type \(Ω\), interpreted by evaluating \(τ\) at \(σ\).
+\end{itemize}
+
+A \emph{formula} is a term of type \(Ω\). If \(φ\) and \(ψ\) are
+formulas, so are \(φ ∧ ψ\), \(φ ∨ ψ\), \(φ ⇒ ψ\) and \(¬φ\), interpreted
+by composing with the operations \(∧\), \(∨\), \(⇒ \;{:}\;Ω × Ω → Ω\)
+and \(¬\;{:}\;Ω → Ω\). If \(φ(x, y)\) is a formula, with \(x\) of type
+\(X\) and \(y\) of type \(Y\), then \(∀y ∈ Y\,φ\) and \(∃y ∈ Y\,φ\) are
+formulas with the free variable \(x\), interpreted as in
+\xref{it-VIII-13.5}{Definition 13.5}.}
+
+For example, for an arrow \(f\;{:}\;X → Y\) the formula \(f(x) = y\),
+with variables \(x\) of type \(X\) and \(y\) of type \(Y\), is the first
+arrow in the drawing. The subobject that it classifies is the graph of
+\(f\).
+
+\figVIIIthirteenFormula
+
+\head{Set-builder notation and quantifiers}
+
+\nexttarget{it-\bookid-13.5}\statement{Definition 13.5}{Set-builder notation; validity}{}{Let \(φ(x)\) be a formula with a free variable of type \(X\),
+interpreted by \(φ\;{:}\;X → Ω\). Then \(\{x ∈ X \mid φ(x)\}\) is the
+subobject of \(X\) with character \(φ\). For several variables,
+\(\{(x, y) \mid φ(x, y)\}\) is a subobject of \(X × Y\). The quantifiers
+are defined by
+
+\display{\{x \mid \exists y\, \varphi(x, y)\} = \exists_\pi \{(x, y) \mid \varphi(x, y)\}, \qquad
+\{x \mid \forall y\, \varphi(x, y)\} = \forall_\pi \{(x, y) \mid \varphi(x, y)\},}
+
+where \(π\;{:}\;X × Y → X\) is the projection and
+\(∃_{π} ⊣ π^{-1} ⊣ ∀_{π}\) (\xref{sec-VIII-9}{section 9}). So \(∃_{π}\)
+is the image along \(π\).
+
+A formula \(φ\) is \emph{valid} in \(ℰ\) if \(\{x \mid φ(x)\}\) is all
+of \(X\), that is, if its interpretation is
+\({\operatorname{true}} ∘ {!}\). A formula without free variables, a
+\emph{sentence}, is interpreted by a truth value \(1 → Ω\).}
+
+\figVIIIthirteenShadow
+
+\nexttarget{it-\bookid-13.6}\statement{Proposition 13.6}{Rules for set-builder notation}{Mac Lane and Moerdijk, §VI.5}{Let \(φ\) and \(ψ\) be formulas.
+
+(a) \(\{x \mid φ ∧ ψ\}\), \(\{x \mid φ ∨ ψ\}\), \(\{x \mid φ ⇒ ψ\}\) and
+\(\{x \mid ¬φ\}\) are the meet, the join, the implication and the
+negation of \(\{x \mid φ\}\) and \(\{x \mid ψ\}\) in the Heyting algebra
+\(\operatorname{Sub}(X)\). In particular \(φ ⇒ ψ\) is valid if and only
+if \(\{x \mid φ\} ⊆ \{x \mid ψ\}\).
+
+(b) \emph{Substitution.} For \(f\;{:}\;Z → X\),
+\(\{z \mid φ(f(z))\} = f^{-1}\{x \mid φ(x)\}\). Substituting a term for
+a free variable gives the same result before and after building the
+formula with connectives and quantifiers.
+
+(c) \(∀x\,φ(x)\) is valid if and only if \(φ(x)\) is valid.}
+
+\emph{Proof.} (a) The operations on \(Ω\) are defined so that they
+classify the operations of \(\operatorname{Sub}(X)\)
+(\xref{it-VIII-9.5}{Theorem 9.5}).
+
+(b) The interpretation of \(φ(f(z))\) is \(φ ∘ f\), the character of
+\(f^{-1}\). Inverse images preserve the Heyting operations, and they
+commute with \(∃\) and \(∀\) along projections by the Beck--Chevalley
+condition (\xref{sec-VIII-9}{section 9}; Mac Lane and Moerdijk, §IV.9).
+
+(c) Let \(π\;{:}\;X → 1\). The sentence \(∀x\,φ(x)\) is valid if and
+only if \(1 ⊆ ∀_{π}(S)\), where \(S = \{x \mid φ(x)\}\). By the
+adjunction this means \(π^{-1}(1) ⊆ S\), that is \(S = X\). ∎
+
+\head{Proofs in the language are correct}
+
+\nexttarget{it-\bookid-13.7}\statement{Theorem 13.7}{Soundness}{Mac Lane and Moerdijk, §VI.5}{Every formula that has a proof from valid formulas in intuitionistic
+predicate logic, with variables of several types, is valid. In the proof
+one must keep track of the free variables: a variable \(x\) of type
+\(X\) may be dropped only if \(X → 1\) is epic.}
+
+We only sketch the proof. By \xref{it-VIII-13.6}{Proposition 13.6}, a
+sequent ``\(ψ\) follows from \(φ\), for all \(x\)'' means
+\(\{x \mid φ\} ⊆ \{x \mid ψ\}\). Then each rule of logic is a property
+of \(ℰ\) that we have proved:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  the rules for \(∧\), \(∨\), \(⇒\) and \(¬\) are the laws of a Heyting
+  algebra,
+\item
+  the rules for \(∃\) and \(∀\) are the two adjunctions, and
+\item
+  substitution is \xref{it-VIII-13.6}{Proposition 13.6} (b).
+\end{itemize}
+
+The rules for equality say that the diagonal is reflexive and that
+inverse images along equal arrows agree. The full list of rules is in
+Lambek and Scott, \emph{Introduction to Higher Order Categorical Logic},
+part II, or Boileau and Joyal (1981).
+
+Excluded middle is valid for all formulas only if \(ℰ\) is Boolean
+(\xref{ex-VIII-13.10}{exercise 13.10}), and choice only if IAC holds
+(\xref{sec-VIII-14}{section 14}).
+
+\head{Unique choice}
+
+\nexttarget{it-\bookid-13.8}\statement{Theorem 13.8}{Unique choice}{cf. Mac Lane and Moerdijk, ch. VI, ex. 11}{Let \(φ(x, y)\) be a formula of the language of a topos \(ℰ\), with
+\(x\) of type \(X\) and \(y\) of type \(Y\). Suppose that
+
+\display{\forall x \in X\, \exists y \in Y\, \varphi(x, y) \qquad\text{and}\qquad \forall x\, \forall y\, \forall y' \,\big(\varphi(x, y) \wedge \varphi(x, y') \Rightarrow y = y'\big)}
+
+are valid. Then there is exactly one arrow \(f\;{:}\;X → Y\) such that
+\(φ(x, y) ⇔ y = f(x)\) is valid.}
+
+\figVIIIthirteenGraph
+
+\head{Proof of Theorem 13.8: from a description to an arrow}
+
+Let \(R = \{(x, y) \mid φ(x, y)\} ⊆ X × Y\), and \(p\;{:}\;R → X\),
+\(q\;{:}\;R → Y\) the two components of the inclusion.
+
+\begin{steps}
+\step{\(p\) is epic.}{}{The first sentence says that \(\{x \mid ∃y\,φ(x, y)\} = X\). This
+subobject is the image of \(R\) under the projection to \(X\), that is
+the image of \(p\).}
+\step{\(p\) is monic.}{}{Let \(r\), \(r^{\prime}\;{:}\;Z → R\) with
+\(p ∘ r = p ∘ r^{\prime} = x\). Put \(y = q ∘ r\) and
+\(y^{\prime} = q ∘ r^{\prime}\). Then
+\(⟨x, y, y^{\prime}⟩\;{:}\;Z → X × Y × Y\) factors through the subobject
+\(\{(x, y, y^{\prime}) \mid φ(x, y) ∧ φ(x, y^{\prime})\}\). By the
+second sentence and \xref{it-VIII-13.6}{Proposition 13.6} (a), it
+factors through \(\{(x, y, y^{\prime}) \mid y = y^{\prime}\}\). So
+\(y = y^{\prime}\), and \(r = r^{\prime}\) because \(R ↣ X × Y\) is
+monic.}
+\step{The arrow \(f\).}{}{So \(p\) is an isomorphism, since \(ℰ\) is balanced. Put
+\(f = q ∘ p^{-1}\). Then \(R\), as a subobject of \(X × Y\), is the
+graph \(⟨1, f⟩\;{:}\;X ↣ X × Y\). The graph is the equaliser of
+\(f ∘ π_{1}\) and \(π_{2}\), that is \(\{(x, y) \mid y = f(x)\}\). So
+\(φ(x, y)\) and \(y = f(x)\) have the same interpretation.}
+\step{\(f\) is unique.}{}{If \(f_{1}\) has the same property, then the graphs of \(f\) and
+\(f_{1}\) are equal subobjects, so \(f = f_{1}\). ∎}
+\end{steps}
+
+\head{Example: elements that can be told apart}
+
+Let \(ℰ = \mathbf{Set}^{→}\) be the topos of functions, with an earlier
+stage 0 and a later stage 1 (\xref{it-VII-3.6}{Book VII, Theorem 3.6}).
+We compute an object from its description:
+
+\nopagebreak
+
+\display{\begin{aligned}
+D(X) &= \{\, x \in X \mid \forall x' \in X\ (x = x' \,\vee\, \neg (x = x')) \,\}, \\
+X &= \big(\{1, 2, 3\} \xrightarrow{\,r\,} \{u, v\}\big), \qquad r(1) = r(2) = u,\quad r(3) = v .
+\end{aligned}}
+
+\figVIIIthirteenDecidable
+
+\emph{The equality.} \(\{(x, x^{\prime}) \mid x = x^{\prime}\}\) is the
+diagonal: the pairs \((1, 1)\), \((2, 2)\), \((3, 3)\) at stage 0 and
+\((u, u)\), \((v, v)\) at stage 1.
+
+\emph{Its negation.} A pair \((x, x^{\prime})\) at stage 0 lies in
+\(¬(x = x^{\prime})\) if it is not equal now and does not become equal
+later: \(r(x) ≠ r(x^{\prime})\). So we get \((1, 3)\), \((3, 1)\),
+\((2, 3)\), \((3, 2)\) at stage 0 and \((u, v)\), \((v, u)\) at stage 1.
+
+\emph{The disjunction.} Joins are pointwise. At stage 0 exactly the
+pairs \((1, 2)\) and \((2, 1)\) are missing. At stage 1 nothing is
+missing.
+
+\emph{The quantifier.} An element \(x\) at stage 0 lies in \(∀_{π}(R)\)
+if \((x, x^{\prime}) ∈ R\) for all \(x^{\prime}\) at stage 0, and
+\((r(x), x^{\prime}) ∈ R\) for all \(x^{\prime}\) at stage 1. (Here
+\(R\) is the disjunction.) So \(D(X)\) is \(\{3\}\) at stage 0 and
+\(\{u, v\}\) at stage 1.
+
+The element 1 is not ``decidable'': the question whether \(1 = 2\) is
+open at stage 0, and gets a positive answer only later. In
+\(\mathbf{Set}\), and in every Boolean topos, \(D(X) = X\) for every
+\(X\).
+
+\begin{mistakes}
+\mistake{Using excluded middle or choice in an internal argument.}{Only intuitionistic steps are allowed in a general topos. Unique choice
+is fine (\xref{it-VIII-13.8}{Theorem 13.8}).}
+\mistake{Reading ``\(∃x\,φ(x)\) is valid'' as ``some global element
+\(x\;{:}\;1 → X\) satisfies \(φ\)''.}{It says that \(\{x \mid φ(x)\} → 1\) is epic, which can hold when there
+are no global elements.}
+\mistake{Dropping a variable of a type that may be empty: from \(∀x\,φ(x)\) one
+may not conclude \(∃x\,φ(x)\).}{This needs \(∃x\,(x = x)\), that is \(X → 1\) epic.}
+\mistake{Thinking that classical logic gives choice.}{Boolean follows from choice, but Freyd's topos is Boolean and two-valued
+and violates choice.}
+\end{mistakes}
+
+\takeaway{Every topos has an internal language with set-builder notation,
+quantifiers over all objects, and intuitionistic logic; everything
+proved in it holds in the topos. Functions may be defined by unique
+description, but choice is an extra axiom, which fails even in a
+two-valued Boolean topos.}
+
+\exercisehead{Exercises}
+
+\exercise{13.1}{}{}{Give the interpretation of the formula \(x = x\), for \(x\) of type
+\(X\), and show that it is valid.}
+\exercise{13.4}{}{}{Let \(f\;{:}\;X → Y\) be an arrow. Show that
+\(∀x ∈ X\,∃y ∈ Y\,(f(x) = y)\) is valid.}
+\exercise{13.6}{}{}{Show that \(f\;{:}\;X → Y\) is epic if and only if
+\(∀y ∈ Y\,∃x ∈ X\,(f(x) = y)\) is valid.}
+\exercise{13.10}{◆}{cf. Mac Lane and Moerdijk, ch. VI, ex. 9}{Show that \(∀p ∈ Ω\,(p ∨ ¬p)\) is valid if and only if \(ℰ\) is Boolean.}
+\exercise{13.12}{◆}{}{In \(\mathbf{Set}^{→}\), find a sentence \(σ\) for which \(¬¬σ ⇒ σ\) is
+not valid. Show that \(∃p ∈ Ω\,¬(p ∨ ¬p)\) is nevertheless not valid in
+any non-degenerate topos.}
+
+\hinthead
+
+\hint{13.10}{The formula \(p\), with \(p\) a variable of type \(Ω\), is interpreted
+by \(1_{Ω}\). What is \(\{p \mid p\}\)?}
+\hint{13.12}{For the second part, show that \(¬(p ∨ ¬p)\) has the interpretation
+false.}

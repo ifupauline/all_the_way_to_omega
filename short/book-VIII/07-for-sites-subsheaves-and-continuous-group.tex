@@ -1,0 +1,284 @@
+\sectionpage{7}{$Ω$ for sites, and subsheaves}{after Mac Lane and Moerdijk, §III.7--9\par\lab{You need} \xref{sec-VIII-1}{section 1} (\(Ω\) for presheaves); \xref{sec-VIII-5}{section 5} (covering sieves, the atomic topology); \xref{sec-VIII-6}{section 6} (sheaves on a site, the functor \(a\)); \xref{sec-VII-5}{Book VII, section 5} (group actions)}
+
+
+\head{The question}
+
+For presheaves, a truth value at \(C\) is any sieve on \(C\). Which
+sieves can be truth values when truth is local? The answer completes the
+proof that sheaves on a site form a topos. We then use it to say what an
+epic arrow of sheaves is.
+
+\head{The idea}
+
+A truth value in \(\operatorname{Sh}(𝒞, J)\) at stage \(C\) is a set of
+later stages at which something is true. For sheaves, truth is local, so
+this set must contain every stage that it covers. That is a closed
+sieve. The word ``closed'' has nothing to do with closed sets of a
+space: over a space, closed sieves are \emph{open} sets.
+
+\figVIIIsevenClose
+
+Epics change too. An arrow of sheaves is epic when every element of the
+target can be lifted \emph{locally}. This is the reason why sheaves are
+useful: they separate a local problem, which one can solve, from the
+global problem, which one often cannot.
+
+
+\seeit{\seelink{grothendieck-topology}{Grothendieck topologies}}
+
+\head{Truth values are closed sieves}
+
+Fix a small site \((𝒞, J)\). For presheaves, the truth values at \(C\)
+are all the sieves on \(C\) (\xref{sec-VIII-1}{section 1}). In a sheaf,
+``\(x\) is in \(A\)'' must be a local statement: if it holds on a cover,
+it holds. So only some sieves can be truth values.
+
+\nexttarget{it-\bookid-7.1}\statement{Definition 7.1}{Closed sieve; closure}{Mac Lane and Moerdijk, §III.7}{Recall that a sieve \(M\) on \(C\) \emph{covers} an arrow
+\(f\;{:}\;D → C\) if \(f^{*}(M) ∈ J(D)\). \(M\) is \emph{closed} if it
+contains every arrow that it covers. The \emph{closure} of \(M\) is
+
+\display{\overline{M} \;=\; \{\, f : M \text{ covers } f \,\}.}}
+
+\nexttarget{it-\bookid-7.2}\statement{Lemma 7.2}{}{Mac Lane and Moerdijk, §III.7}{Let \(M\) be a sieve on \(C\) and \(h\;{:}\;B → C\).
+
+(a) The closure of \(M\) is the smallest closed sieve that contains
+\(M\).
+
+(b) The closure of \(h^{*}(M)\) is \(h^{*}\) of the closure of \(M\). In
+particular, \(h^{*}(M)\) is closed if \(M\) is closed.}
+
+The proof is \xref{ex-VIII-7.3}{exercise 7.3}. So \(Ω_{J}(C) =\)
+\{closed sieves on \(C\)\}, with \(M·h = h^{*}(M)\), is a subpresheaf of
+the \(Ω\) of \(\operatorname{PSh}(𝒞)\). The maximal sieve \(t_{C}\) is
+closed, and \(h^{*}(t_{C}) = t_{B}\), so \(C ↦ t_{C}\) is an arrow true
+: \(1 → Ω_{J}\).
+
+\head{Which subpresheaves are sheaves?}
+
+\nexttarget{it-\bookid-7.3}\statement{Lemma 7.3}{Subsheaves}{Mac Lane and Moerdijk, Lemma III.7.2}{Let \(F\) be a sheaf and \(A ⊆ F\) a subpresheaf. \(A\) is a sheaf if
+and only if, for every \(C\), every \(x ∈ F(C)\) and every covering
+sieve \(S\) of \(C\): if \(x·f ∈ A\) for all \(f ∈ S\), then
+\(x ∈ A(C)\).}
+
+\emph{Proof.} Let \((x_{f})\) be a matching family of elements of \(A\)
+for \(S\). It has exactly one amalgamation \(x\) in \(F\). So \(A\) is a
+sheaf if and only if this \(x\) always lies in \(A\). And the matching
+families in \(A\) are exactly the families \((x·f)\) with \(x ∈ F(C)\)
+and \(x·f ∈ A\) for all \(f ∈ S\). ∎
+
+\head{The subobject classifier}
+
+\nexttarget{it-\bookid-7.4}\statement{Theorem 7.4}{Every Grothendieck topos is a topos}{Mac Lane and Moerdijk, Lemma III.7.1, Proposition III.7.3 and Corollary III.7.4}{\(Ω_{J}\) is a sheaf, and true : \(1 → Ω_{J}\) is a subobject classifier
+of \(\operatorname{Sh}(𝒞, J)\). The character of a subsheaf \(A ⊆ F\) is
+
+\display{\chi_C(x) \;=\; \{\, f : D\to C \ :\ x\cdot f\in A(D)\,\}\qquad (x\in F(C)).}}
+
+So \(\operatorname{Sh}(𝒞, J)\) has finite limits and colimits,
+exponentials (\xref{sec-VIII-6}{section 6}) and a subobject classifier:
+it is a topos.
+
+\figVIIIsevenClassifier
+
+\head{Proof, step by step: closed sieves classify subsheaves (Theorem 7.4)}
+
+Write \(\operatorname{cl}(M)\) for the closure of a sieve \(M\).
+
+\begin{steps}
+\step{\(Ω_{J}\) is separated.}{A sieve that contains a covering sieve covers
+(\xref{sec-VIII-5}{section 5}).}{Let \(M\) and \(N\) be closed sieves on \(C\), and \(S\) a covering
+sieve with \(g^{*}(M) = g^{*}(N)\) for all \(g ∈ S\). Then
+\(M ∩ S = N ∩ S\).
+
+Let \(f ∈ M\). The sieve \(f^{*}(M ∩ S) = f^{*}(M) ∩ f^{*}(S)\) covers
+\(\operatorname{dom}f\), because \(f^{*}(M)\) is maximal and
+\(f^{*}(S)\) covers. So \(M ∩ S\) covers \(f\), and the larger sieve
+\(N\) covers \(f\) too, so \(f ∈ N\). So \(M ⊆ N\), and by symmetry
+\(M = N\).}
+\step{\(Ω_{J}\) has amalgamations: the candidate.}{}{Let \(S\) cover \(C\) and let \((M_{f})\), \(f ∈ S\), be a matching
+family of closed sieves: \(g^{*}(M_{f}) = M_{fg}\). Put
+\(M = \{fg\;{:}\;f ∈ S, g ∈ M_{f}\}\). This is a sieve on \(C\). We
+claim \(f^{*}(M) = M_{f}\) for \(f ∈ S\).}
+\step{Proof of the claim.}{The family matches, and \(h ∈ N\) if and only if \(h^{*}(N)\) is
+maximal.}{\(M_{f} ⊆ f^{*}(M)\) is clear. Let \(u ∈ f^{*}(M)\). Then
+\(fu = f^{\prime}g\) for some \(f^{\prime} ∈ S\) and
+\(g ∈ M_{f^{\prime}}\). So
+\(u^{*}(M_{f}) = M_{fu} = M_{f^{\prime}}g = g^{*}(M_{f^{\prime}})\), and
+this is maximal because \(g ∈ M_{f^{\prime}}\). So \(u ∈ M_{f}\).}
+\step{Close up.}{\xref{it-VIII-7.2}{Lemma 7.2} (b), and \(M_{f}\) is closed.}{\(M\) need not be closed, but \(\operatorname{cl}(M)\) is, and
+\(f^{*}(\operatorname{cl}(M)) = \operatorname{cl}(f^{*}(M)) = \operatorname{cl}(M_{f}) = M_{f}\).
+So \(\operatorname{cl}(M)\) is an amalgamation, and \(Ω_{J}\) is a
+sheaf.}
+\step{The character has closed values.}{This is the sheaf condition for \(A\).}{Let \(A ⊆ F\) be a subsheaf and \(x ∈ F(C)\). Suppose \(χ(x)\) covers
+\(f\;{:}\;D → C\). Then \((x·f)·g ∈ A\) for all \(g\) in the covering
+sieve \(f^{*}(χ(x))\). By \xref{it-VIII-7.3}{Lemma 7.3}, \(x·f ∈ A\), so
+\(f ∈ χ(x)\).}
+\step{\(χ\) is natural and \(A\) is the pullback of true.}{Limits of sheaves are computed pointwise
+(\xref{it-VIII-6.6}{Proposition 6.6}).}{These are the computations for presheaves
+(\xref{sec-VIII-1}{section 1}):
+\(h^{*}(χ(x)) = \{g\;{:}\;x·hg ∈ A\} = χ(x·h)\), and \(χ(x) = t_{C}\) if
+and only if \(1_{C} ∈ χ(x)\), if and only if \(x ∈ A(C)\).}
+\step{\(χ\) is unique.}{}{If \(θ\;{:}\;F → Ω_{J}\) also has \(A\) as pullback of true, then \(θ\)
+is a character of \(A\) in \(\operatorname{PSh}(𝒞)\), after composing
+with the inclusion of \(Ω_{J}\) in \(Ω\). Characters in
+\(\operatorname{PSh}(𝒞)\) are unique. ∎}
+\end{steps}
+
+For \(𝒪(X)\), the closed
+sieves on \(U\) are the sieves \({↓}W\) with \(W ⊆ U\) open
+(\xref{ex-VIII-7.2}{exercise 7.2}), so \(Ω_{J}(U)\) is the set of open
+subsets of \(U\), as in \xref{sec-VIII-4}{section 4}.
+
+\head{Operations on subsheaves}
+
+\nexttarget{it-\bookid-7.5}\statement{Proposition 7.5}{Lattices of subsheaves}{Mac Lane and Moerdijk, Propositions III.8.1 and III.8.2}{Let \(E\) be a sheaf. \(\operatorname{Sub}(E)\), the ordered set of
+subsheaves of \(E\), is a complete Heyting algebra. For subsheaves
+\(A_{i}\), \(A\), \(B\) of \(E\), and \(x ∈ E(C)\):
+
+\nopagebreak
+
+(a) \(x ∈ ⋀A_{i}\) if and only if \(x ∈ A_{i}\) for all \(i\);
+
+(b) \(x ∈ ⋁A_{i}\) if and only if \{\(f\;{:}\;x·f ∈ A_{i}\) for some
+\(i\)\} covers \(C\);
+
+(c) \(x ∈ (A ⇒ B)\) if and only if, for every \(f\) into \(C\),
+\(x·f ∈ A\) implies \(x·f ∈ B\).
+
+For \(φ\;{:}\;E → F\) in \(\operatorname{Sh}(𝒞, J)\), the map
+\(φ^{-1}\;{:}\;\operatorname{Sub}(F) → \operatorname{Sub}(E)\) has
+adjoints \(∃_{φ} ⊣ φ^{-1} ⊣ ∀_{φ}\). For \(A ⊆ E\) and \(y ∈ F(C)\):
+
+\nopagebreak
+
+(d) \(y ∈ ∃_{φ}(A)\) if and only if \{\(f\;{:}\;y·f = φ(a)\) for some
+\(a ∈ A(\operatorname{dom}f)\)\} covers \(C\);
+
+(e) \(y ∈ ∀_{φ}(A)\) if and only if, for every \(f\;{:}\;D → C\) and
+every \(x ∈ E(D)\), \(φ(x) = y·f\) implies \(x ∈ A(D)\).}
+
+\figVIIIsevenJoin
+
+\emph{Proof of (a)--(c).} Intersections of subsheaves are subsheaves by
+\xref{it-VIII-7.3}{Lemma 7.3}, which gives (a).
+\xref{ex-VIII-7.5}{Exercise 7.5} proves (b) and
+\full{exercise 7.6} proves (c), with the property
+\(R ⊆ (A ⇒ B)\) if and only if \(R ∩ A ⊆ B\). The adjoints (d) and (e)
+are \full{exercise 7.9}. ∎
+
+Note where a cover appears: in \(⋁\) and \(∃\), and not in \(⋀\), \(⇒\)
+and \(∀\). This pattern will be the Kripke--Joyal semantics of
+\xref{sec-VIII-14}{section 14}.
+
+\head{Epics are local surjections}
+
+We come back to an arbitrary site \((𝒞, J)\), and ask which arrows of
+sheaves are epic.
+
+\nexttarget{it-\bookid-7.8}\statement{Theorem 7.8}{Epics are local surjections}{Mac Lane and Moerdijk, Corollaries III.7.5, III.7.6 and III.7.7}{Call an arrow \(φ\;{:}\;P → Q\) of presheaves \emph{locally surjective}
+if for every \(y ∈ Q(C)\) the sieve \{\(f\;{:}\;y·f\) is in the image of
+\(φ\)\} covers \(C\).
+
+(a) For every arrow \(φ\) of presheaves, \(a(φ)\;{:}\;a(P) → a(Q)\) is
+epic in \(\operatorname{Sh}(𝒞, J)\) if and only if \(φ\) is locally
+surjective. In particular an arrow of sheaves is epic if and only if it
+is locally surjective.
+
+(b) A family of arrows \(f_{i}\;{:}\;C_{i} → C\) generates a covering
+sieve if and only if the induced arrow from the coproduct of the sheaves
+\(ay(C_{i})\) to \(ay(C)\) is epic.}
+
+A lift on a cover is enough, and in general no more can be had:
+
+\nopagebreak
+
+\figVIIIsevenRoot
+
+\emph{Proof.} Let \(η_{P}\;{:}\;P → a(P)\) and \(η_{Q}\;{:}\;Q → a(Q)\)
+be the units.
+
+(a) \emph{If.} Let \(α\), \(β\;{:}\;a(Q) → F\) be arrows to a sheaf with
+\(α ∘ a(φ) = β ∘ a(φ)\). Composing with \(η_{P}\) and using naturality,
+\(α ∘ η_{Q} ∘ φ = β ∘ η_{Q} ∘ φ\).
+
+Let \(α^{\prime} = α ∘ η_{Q}\) and \(β^{\prime} = β ∘ η_{Q}\), and
+\(y ∈ Q(C)\). For all \(f\) in the covering sieve of the definition,
+\(y·f = φ(x)\) for some \(x\), so
+\(α^{\prime}(y)·f = α^{\prime}(φ(x)) = β^{\prime}(φ(x)) = β^{\prime}(y)·f\).
+Since \(F\) is separated, \(α^{\prime}(y) = β^{\prime}(y)\). So
+\(α ∘ η_{Q} = β ∘ η_{Q}\), and \(α = β\) by the universal property of
+\(η_{Q}\).
+
+\emph{Only if.} Let \(A(C)\) be the set of \(y ∈ Q(C)\) such that
+\{\(f\;{:}\;y·f\) is in the image of \(φ\)\} covers \(C\). By stability
+\(A\) is a subpresheaf of \(Q\).
+
+Its character \(χ\;{:}\;Q → Ω\) in \(\operatorname{PSh}(𝒞)\) has closed
+values. Indeed, let \(χ(y) = \{f\;{:}\;y·f ∈ A\}\) cover \(g\). Then for
+all \(k\) in a covering sieve of \(\operatorname{dom}g\), \(y·gk\) is
+locally in the image of \(φ\). By transitivity \(y·g\) is locally in the
+image, so \(y·g ∈ A\) and \(g ∈ χ(y)\). So \(χ\) is an arrow
+\(Q → Ω_{J}\).
+
+Since \(Ω_{J}\) is a sheaf, \(χ = \tilde{χ} ∘ η_{Q}\) for an arrow
+\(\tilde{χ}\;{:}\;a(Q) → Ω_{J}\). The image of \(φ\) lies in \(A\), so
+\(χ ∘ φ\) has the constant value true. So
+\(\tilde{χ} ∘ a(φ) ∘ η_{P} = {\operatorname{true}} ∘ {!} ∘ η_{P}\), and
+\(\tilde{χ} ∘ a(φ) = {\operatorname{true}} ∘ {!}\). Now \(a(φ)\) is
+epic, so \(\tilde{χ} = {\operatorname{true}} ∘ {!}\). Then
+\(χ = {\operatorname{true}} ∘ {!}\), so \(A = Q\), and \(φ\) is locally
+surjective.
+
+\figVIIIsevenOnlyIf
+
+For an arrow of sheaves, \(a(φ) ≅ φ\).
+
+(b) The functor $a$ preserves coproducts, so the arrow in question is
+\(a(φ)\), where \(φ\) goes from the presheaf coproduct of the
+\(y(C_{i})\) to \(y(C)\) and sends \(h ∈ y(C_{i})(D)\) to \(f_{i}h\).
+Its image is the sieve \(S\) generated by the \(f_{i}\).
+
+By (a), \(a(φ)\) is epic if and only if \(f^{*}(S)\) covers
+\(\operatorname{dom}f\) for every \(f\) into \(C\). By stability this
+holds as soon as it holds for \(f = 1_{C}\), that is if and only if
+\(S\) covers \(C\). ∎
+
+So the topology \(J\) can be recovered from the topos
+\(\operatorname{Sh}(𝒞, J)\) together with the functor \(ay\).
+
+\begin{mistakes}
+\mistake{Taking all sieves as truth values.}{In \(\operatorname{Sh}(𝒞, J)\) only the closed sieves are truth values;
+in \(\operatorname{PSh}(𝒞)\), where \(J\) is trivial, all sieves are
+closed.}
+\mistake{Asking an epic of sheaves to be surjective at each \(C\).}{Every element must lift on some cover. For the squaring map on
+continuous functions \(ℂ ∖ \{0\} → ℂ ∖ \{0\}\), the identity function
+has no global square root, but it has one locally.}
+\mistake{Taking the union of two subsheaves as their join.}{The union is only a subpresheaf; the join consists of the elements that
+are locally in the union.}
+\end{mistakes}
+
+\takeaway{In \(\operatorname{Sh}(𝒞, J)\) the truth values at \(C\) are the closed sieves, those that contain everything they cover. So every Grothendieck topos is a topos, its epics are the local surjections, and its subobject lattices are complete Heyting algebras with both quantifiers.}
+
+\exercisehead{Exercises}
+
+\exercise{7.2}{}{}{For the open cover topology on \(𝒪(X)\), show that the closed sieves on
+\(U\) are the sieves \({↓}W = \{V\;{:}\;V ⊆ W\}\) with \(W ⊆ U\) open.}
+\exercise{7.3}{}{}{Prove \xref{it-VIII-7.2}{Lemma 7.2}.}
+\exercise{7.5}{}{}{Prove \xref{it-VIII-7.5}{Proposition 7.5} (b), and describe the smallest
+subsheaf of \(E\).}
+\exercise{7.10}{◆}{}{Let \(J\) be the dense topology on \(𝒞\). Show that \(B ∨ ¬B = E\) for
+every subsheaf \(B\) of a sheaf \(E\), so that
+\(\operatorname{Sh}(𝒞, J)\) is Boolean (cf. Mac Lane and Moerdijk,
+§III.8).}
+\exercise{7.14}{★}{}{Call \(φ\;{:}\;P → Q\) \emph{locally injective} if \(φ(x) = φ(y)\), for
+\(x\), \(y ∈ P(C)\), implies that \(x·f = y·f\) for all \(f\) in some
+covering sieve of \(C\). Show that \(a(φ)\) is monic if and only if
+\(φ\) is locally injective, and that \(a(φ)\) is an isomorphism if and
+only if \(φ\) is locally injective and locally surjective.}
+
+\hinthead
+
+\hint{7.10}{For \(x ∈ E(C)\), show that \{\(f\;{:}\;x·f ∈ B\) or \(x·f ∈ ¬B\)\} is
+dense.}
+\hint{7.14}{Two facts: \(η(x) = η(y)\) in \(a(P)\) if and only if \(x\) and \(y\)
+agree on a cover, and every element of \(a(P)\) is locally of the form
+\(η(x)\).}

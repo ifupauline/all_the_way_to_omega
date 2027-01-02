@@ -1,0 +1,62 @@
+\answerhead{sec-\bookid-3}{3}{Toposes and first examples}
+
+\answer{3.3}{}{\(g(\{1\}) = \{a\}\), so \((\{1\}, \{a\})\) is a subobject. \(φ(1) = 1\)
+since \(1 ∈ A\); \(φ(2) = \tfrac12\) since \(2 ∉ A\) and
+\(g(2) = a ∈ B\); \(φ(3) = 0\) since \(g(3) = b ∉ B\). The second
+component is \(χ_{B}\;{:}\;a ↦ 1\), \(b ↦ 0\).}
+\answer{3.5}{}{By \xref{it-VII-3.5}{Lemma 3.5}, a subobject of \(e\) is a pair
+\((A, B)\) of subsets of \(\{0, 1\}\) with \(A ⊆ B\). Each point is in
+neither, in \(B\) only, or in both: \(3 · 3 = 9\) pairs. An arrow
+\((φ, ψ)\) from \(e\) to \(t\) satisfies \(t ∘ φ = ψ\), so \(ψ\) is
+determined by \(φ\), and \(φ\;{:}\;\{0, 1\} → \{0, \tfrac12, 1\}\) is
+arbitrary: 9 arrows. This matches \xref{it-VII-2.7}{Theorem 2.7}.}
+\answer{3.12}{The empty set is missing, so look for the property that \(∅\) provides:
+being initial.}{It has no initial object. An initial object \(X\) would have exactly one
+function into \(\{0, 1\}\); but \(X\) is non-empty, so the two constant
+functions \(X → \{0, 1\}\) are different. So condition (2) of
+\xref{it-VII-3.1}{Definition 3.1} fails. ∎}
+\answer{3.14}{}{The arrow \(0 → a\) is monic (\xref{it-VII-1.7}{Theorem 1.7} (d)). For
+any monic \(f\;{:}\;b ↣ a\), the arrow \(0 → a\) equals \(f ∘ (0 → b)\),
+since both are arrows out of 0; so \(0 → a ⊆ f\). Every monic \(f\)
+satisfies \(f = 1_{a} ∘ f\), so \(f ⊆ 1_{a}\).
+
+If the two are equal in \(\operatorname{Sub}(a)\), then
+\(0 → a = 1_{a} ∘ h\) with \(h\) an iso (\xref{it-VII-2.2}{Lemma 2.2}),
+so \(0 → a\) is an iso and \(a ≅ 0\). Conversely, if \(a ≅ 0\), the
+arrow \(0 → a\) is an arrow between initial objects, hence an iso, so
+\(0 → a ≃ 1_{a}\). ∎}
+\answer{3.15}{In \(\mathbf{Set}^{→}\) the value \(\tfrac12\) meant ``true one stage
+later''. With three stages a point can become true now, after one step,
+after two steps, or never; the value records the time till truth.}{Write the arrow condition as: for \(x ∈ A_{0}\), the value at \(f(x)\)
+is \(\operatorname{max}\)(value at \(x\), 1), and for \(y ∈ A_{1}\), the
+value at \(g(y)\) is \(\operatorname{max}\)(value at \(y\), 2).
+
+\emph{\(χ\) is an arrow.} Let \(χ_{i}\) be the stated character at stage
+\(i\). Since \(f(B_{0}) ⊆ B_{1}\) and \(g(B_{1}) ⊆ B_{2}\), once the
+image of a point lies in some \(B_{j}\), its later images lie in the
+later B's. So for \(x ∈ A_{0}\), the first stage \(j ≥ 1\) at which the
+image of \(f(x)\) lies in \(B_{j}\) is
+\(\operatorname{max}(χ_{0}(x), 1)\): if \(χ_{0}(x) ∈ \{0, 1\}\), then
+\(f(x) ∈ B_{1}\); otherwise the stage is the same as for \(x\).
+Similarly at stage 1.
+
+\emph{Pullback.} Limits are computed at each stage, so the pullback of
+true along \(χ\) is the triple \(χ_{i}^{-1}(i)\). A point of \(A_{i}\)
+has value \(i\) exactly when it lies in \(B_{i}\) itself. So the
+pullback is \((B_{0}, B_{1}, B_{2})\).
+
+\emph{Uniqueness.} Let \(ψ\) be an arrow along which true pulls back to
+\((B_{0}, B_{1}, B_{2})\). Then \(ψ_{2} = χ_{2}\), as in
+\(\mathbf{Set}\). For \(y ∈ A_{1}\): \(ψ_{1}(y) = 1\) iff \(y ∈ B_{1}\);
+if \(y ∉ B_{1}\), then \(ψ_{1}(y) ∈ \{2, ∞\}\) and
+\(ψ_{1}(y) = \operatorname{max}(ψ_{1}(y), 2) = ψ_{2}(g(y)) = χ_{2}(g(y))\);
+so \(ψ_{1} = χ_{1}\). For \(x ∈ A_{0}\): \(ψ_{0}(x) = 0\) iff
+\(x ∈ B_{0}\); otherwise \(ψ_{0}(x) ∈ \{1, 2, ∞\}\) and
+\(ψ_{0}(x) = \operatorname{max}(ψ_{0}(x), 1) = ψ_{1}(f(x)) = χ_{1}(f(x))\);
+so \(ψ_{0} = χ_{0}\).
+
+\emph{Truth values.} An arrow from the terminal object (three one-point
+sets) to \(Ω\) is fixed by its value \(n ∈ Ω_{0}\) at stage 0; so there
+are 4 truth values, ``true from stage 0'', ``from stage 1'', ``from
+stage 2'' and ``never''. They match the four subobjects
+\(B_{0} ⊆ B_{1} ⊆ B_{2}\) of the terminal object. ∎}

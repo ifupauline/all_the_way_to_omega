@@ -1,0 +1,29 @@
+\answerhead{sec-\bookid-8}{8}{Small and large categories}
+
+\answer{8.5}{}{The inclusion \((0, 1) → [0, 1]\) is injective, and so is
+\(x ↦ (x + 1)/3\), which maps \([0, 1]\) into \([1/3, 2/3] ⊆ (0, 1)\).
+By Cantor--Bernstein, there is a bijection \([0, 1] → (0, 1)\). ∎}
+\answer{8.6}{}{A natural transformation \(α\;{:}\;F ⇒ G\) is a family of maps
+\(α_{A} ∈ ℬ(F(A), G(A))\), one for each object \(A\) of \(𝒜\); that is,
+an element of the product of the sets \(ℬ(F(A), G(A))\) over the objects
+\(A\). Since \(𝒜\) is small, this is a product of sets indexed by a set,
+hence a set, and the natural transformations form a subset of it. ∎}
+\answer{8.9}{}{The inclusion of the full subcategory is full and faithful, and every
+finite set with \(n\) elements is isomorphic to \(\{1, \ldots, n\}\), so
+it is essentially surjective on objects. By
+\xref{it-V-3.7}{Proposition 3.7} (Leinster 1.3.18), it is an
+equivalence. ∎}
+\answer{8.13}{}{A functor \(\mathbf{1} → 𝒜\) is determined by the image of the one
+object, and every object can be chosen. A functor \(\mathbf{2} → 𝒜\) is
+determined by the image of the map \(0 → 1\), which can be any map of
+\(𝒜\); the identities must go to identities, and there are no other
+composites to check. ∎}
+\answer{8.15}{To beat every set of the family at once, first build one set at least as
+big as all of them, their union, and then use Cantor's theorem to step
+strictly above it. (Leinster uses the sum of the \(A_{i}\) instead of
+the union, which avoids asking whether the \(A_{i}\) share elements.)}{Let \(U\) be the union of all the sets \(A_{i}\), a set because \(I\) is
+a set. Suppose \(𝒫(U) ≅ A_{j}\) for some \(j\). Since \(A_{j} ⊆ U\),
+composing gives an injection \(𝒫(U) → U\), so \(| 𝒫(U)| ≤ | U|\). Also
+\(| U| ≤ | 𝒫(U)|\), by \(x ↦ \{x\}\). By Cantor--Bernstein
+\(| U| = | 𝒫(U)|\), contradicting Cantor's theorem. So \(𝒫(U)\) is
+isomorphic to none of the \(A_{i}\). ∎}

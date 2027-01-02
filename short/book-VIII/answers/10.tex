@@ -1,0 +1,72 @@
+\answerhead{sec-\bookid-10}{10}{Lawvere–Tierney topologies and their sheaves}
+
+\answer{10.3}{}{``If'' is \xref{it-VIII-10.3}{Lemma 10.3} (c). Conversely, let
+\(\operatorname{cl}(A) = E\). Then \(B ⊆ \operatorname{cl}(A)\), so
+\(A\) is dense in \(B\) by \xref{it-VIII-10.3}{Lemma 10.3} (a). And
+\(\operatorname{cl}(B) ⊇ \operatorname{cl}(A) = E\). ∎}
+\answer{10.4}{}{\(A ⊆ f^{-1}(∃_{f}(A))\), so
+\(E = \operatorname{cl}(A) ⊆ \operatorname{cl}(f^{-1}(∃_{f}(A))) = f^{-1}(\operatorname{cl}(∃_{f}(A)))\).
+This says \(∃_{f}(E) ⊆ \operatorname{cl}(∃_{f}(A))\), and
+\(∃_{f}(E) = B\) because \(f\) is epic. ∎}
+\answer{10.7}{}{1 is a sheaf, so the first statement is \xref{it-VIII-10.6}{Lemma 10.6}
+(b). The subobject 0 of 1 has character false, and its closure has
+character \(j ∘ \operatorname{false}\). So 0 is closed if and only if
+\(j ∘ {\operatorname{false}} = \operatorname{false}\). ∎}
+\answer{10.10}{A sheaf cannot see the difference between \(A\) and \(E\) when \(A\) is
+dense; the sheaf \(Ω_{j}\) is the one that detects density.}{\emph{If.} Let \(m\) be dense. For every sheaf \(F\),
+\(\operatorname{Hom}(a(E), F) ≅ \operatorname{Hom}(E, F) ≅ \operatorname{Hom}(A, F) ≅ \operatorname{Hom}(a(A), F)\),
+and the composite is composition with \(a(m)\). By the Yoneda lemma in
+\(\operatorname{Sh}_{j}(ℰ)\), \(a(m)\) is an isomorphism.
+
+\emph{Only if.} Let \(χ\;{:}\;E → Ω_{j}\) be the arrow that corresponds
+to \(\operatorname{cl}(A)\). Since \(Ω_{j}\) is a sheaf,
+\(χ = \tilde{χ} ∘ η_{E}\). On \(A\), \(χ\) is true, so
+\(\tilde{χ} ∘ a(m) ∘ η_{A} = \tilde{χ} ∘ η_{E} ∘ m = χ ∘ m = {\operatorname{true}_{j}} ∘ {!}\).
+By uniqueness of factorisations through \(η_{A}\),
+\(\tilde{χ} ∘ a(m) = {\operatorname{true}_{j}} ∘ {!}\). As \(a(m)\) is
+an isomorphism, \(\tilde{χ} = {\operatorname{true}_{j}} ∘ {!}\), so
+\(χ = {\operatorname{true}_{j}} ∘ {!}\) and
+\(\operatorname{cl}(A) = E\). ∎}
+\answer{10.15}{``\(u ⇒ p\)'' says that only what happens over \(U\) matters. So a sheaf
+should be known from its part over \(U\), and \(Π_{k}\) rebuilds it from
+there.}{\emph{Topology.} Write \(U × E\) for the inverse image of \(U\) in
+\(E\). Then \(\operatorname{cl}(A) = (U × E ⇒ A)\). By the laws of
+Heyting algebras, \(A ⊆ (V ⇒ A)\),
+\((V ⇒ (V ⇒ A)) = (V ∩ V ⇒ A) = (V ⇒ A)\), and
+\((V ⇒ A ∩ B) = (V ⇒ A) ∩ (V ⇒ B)\). Inverse images preserve \(⇒\)
+(\xref{it-VIII-9.5}{Theorem 9.5}). So \(j\) is a topology by
+\xref{it-VIII-10.1}{Proposition 10.1}.
+
+\emph{Dense monics.} \(A\) is dense in \(E\) if and only if
+\(U × E ⊆ A\). In particular \(U × E\) is dense in \(E\).
+
+\emph{Sheaves.} The canonical arrow \(c\;{:}\;F → F^{U}\) is the
+transpose of the projection \(F × U → F\). For every \(E\), composition
+with \(c\) is the map
+\(\operatorname{Hom}(E, F) → \operatorname{Hom}(E, F^{U}) ≅ \operatorname{Hom}(U × E, F)\),
+which is restriction along \(U × E ↣ E\). If \(F\) is a sheaf, this is a
+bijection for every \(E\), so \(c\) is an isomorphism.
+
+Conversely, let \(c\) be an isomorphism, and let \(A\) be dense in
+\(E\). Then \(U × A = A ∩ (U × E) = U × E\). The restrictions
+\(\operatorname{Hom}(E, F) → \operatorname{Hom}(U × E, F)\) and
+\(\operatorname{Hom}(A, F) → \operatorname{Hom}(U × A, F)\) are
+bijections, and the first is the composite of
+\(\operatorname{Hom}(E, F) → \operatorname{Hom}(A, F)\) and the second.
+So \(\operatorname{Hom}(E, F) → \operatorname{Hom}(A, F)\) is a
+bijection, and \(F\) is a sheaf.
+
+\emph{Equivalence.} Let \(k\;{:}\;U → 1\). For \(X\) over \(U\),
+\(k^{*}(Σ_{k}(X)) = X × U ≅ X\), because \(U → 1\) is monic. So the unit
+\(1 → k^{*} ∘ Σ_{k}\) is an isomorphism. For \(X\) and \(Y\) over \(U\)
+we get
+\(\operatorname{Hom}(X, k^{*}(Π_{k}(Y))) ≅ \operatorname{Hom}(k^{*}(Σ_{k}(X)), Y) ≅ \operatorname{Hom}(X, Y)\),
+and this is composition with the counit \(k^{*} ∘ Π_{k} → 1\). So the
+counit is an isomorphism, and \(Π_{k}\) is full and faithful.
+
+An object \(F\) of \(ℰ\) is isomorphic to some \(Π_{k}(Y)\) if and only
+if the unit \(F → Π_{k}(k^{*}(F))\) is an isomorphism. The object
+\(Π_{k}(k^{*}(F))\) is \(F^{U}\), since
+\(\operatorname{Hom}(E, Π_{k}(k^{*}(F))) ≅ \operatorname{Hom}(k^{*}(E), k^{*}(F)) ≅ \operatorname{Hom}(U × E, F)\),
+and the unit is \(c\). So \(Π_{k}\) is an equivalence from \(ℰ/U\) to
+\(\operatorname{Sh}_{j}(ℰ)\). ∎}

@@ -1,0 +1,30 @@
+\answerhead{sec-\bookid-11}{11}{Proof by cases}
+
+\answer{11.1}{}{\(n = 2k\): \(n^{2} = 4k^{2}\), remainder 0. \(n = 2k + 1\):
+\(n^{2} = 4(k^{2} + k) + 1\), remainder 1. ∎}
+\answer{11.3}{}{If \(x + y ≥ 0\): \(| x + y| = x + y ≤ | x| + | y|\), since \(x ≤ | x|\)
+and \(y ≤ | y|\) (\xref{it-I-11.2}{Proposition 11.2}). If \(x + y < 0\):
+\(| x + y| = {−}x − y ≤ | x| + | y|\), since \({−}x ≤ | x|\) and
+\({−}y ≤ | y|\). ∎}
+\answer{11.4}{}{\(n^{3} − n = (n − 1)n(n + 1)\). If \(n = 3k\), the factor \(n\) is
+divisible by 3; if \(n = 3k + 1\), the factor \(n − 1 = 3k\) is; if
+\(n = 3k + 2\), the factor \(n + 1 = 3(k + 1)\) is. ∎}
+\answer{11.5}{}{\(n = 2k + 1\) gives \(n^{2} − 1 = 4k(k + 1)\). One of \(k\), \(k + 1\)
+is even (two cases), so \(k(k + 1) = 2m\) and \(n^{2} − 1 = 8m\). ∎}
+\answer{11.6}{}{If \(x ≥ y\), then \(| x − y| = x − y\) and the formula gives
+\(2x/2 = x\), the maximum. If \(x < y\), then \(| x − y| = y − x\) and
+it gives \(2y/2 = y\), the maximum. ∎
+
+The two cases come straight from the definition of the modulus.}
+\answer{11.8}{}{If \(n = 3k\): \(n^{2} + 1 = 9k^{2} + 1\), remainder 1. If
+\(n = 3k ± 1\): \(n^{2} + 1 = 9k^{2} ± 6k + 2\), remainder 2. Never 0. ∎}
+\answer{11.10}{}{There are only two parities, so two of the three integers share one. Two
+evens or two odds have an even sum. ∎}
+\answer{11.12}{The goal contains \(x − y\), and the only tool is the triangle
+inequality, so write \(x\) so that \(x − y\) appears.}{By \xref{it-I-11.3}{Theorem 11.3},
+\(| x| = | (x − y) + y| ≤ | x − y| + | y|\), so
+\(|x| - |y| \leq |x - y|\). Swapping \(x\) and \(y\),
+\(|y| - |x| \leq |y - x| = |x - y|\)
+(\xref{it-I-11.2}{Proposition 11.2}). Now \(\big||x| - |y|\big|\) equals
+\(|x| - |y|\) if \(| x| ≥ | y|\) and \(|y| - |x|\) otherwise; in both
+cases it is \(≤ | x − y|\). ∎}

@@ -1,0 +1,51 @@
+\answerhead{sec-\bookid-16}{16}{Limits and colimits of presheaves}
+
+\answer{16.3}{}{A colimit \((C, q)\) of \(D\) in \(𝒜\) is a limit of the corresponding
+diagram in \(𝒜^{\mathrm{op}}\), and
+\(𝒜(C, A) = 𝒜^{\mathrm{op}}(A, C)\). By
+\xref{it-V-16.1}{Proposition 16.1} applied in \(𝒜^{\mathrm{op}}\), this
+is
+\(\operatorname{lim}_{I}𝒜^{\mathrm{op}}(A, D(I)) = \operatorname{lim}_{I}𝒜(D(I), A)\).
+Directly: both sides are the cocones on \(D\) with vertex \(A\). ∎}
+\answer{16.5}{}{Limits and colimits are pointwise: the terminal presheaf has value 1 at
+every object, the initial presheaf \(∅\) at every object (with the only
+possible maps).}
+\answer{16.7}{}{Let \(E(A) = \{x ∈ X(A)\;{:}\;α_{A}(x) = β_{A}(x)\}\). For
+\(f\;{:}\;B → A\) and \(x ∈ E(A)\),
+\(α_{B}((X\,f)(x)) = (Y\,f)(α_{A}(x)) = (Y\,f)(β_{A}(x)) = β_{B}((X\,f)(x))\)
+by naturality, so \((X\,f)(x) ∈ E(B)\): \(E\) is a presheaf, a
+subpresheaf of \(X\). At each \(A\) it is the equaliser in
+\(\mathbf{Set}\) of \(α_{A}\) and \(β_{A}\), so by
+\xref{it-V-16.3}{Theorem 16.3} it is the equaliser in presheaves. ∎}
+\answer{16.8}{}{Its objects are pairs \((B, f)\) with \(f ∈ H_{A}(B) = 𝒜(B, A)\), and a
+map \((B^{\prime}, f^{\prime}) → (B, f)\) is a map
+\(g\;{:}\;B^{\prime} → B\) with \(f ∘ g = f^{\prime}\). The object
+\((A, 1_{A})\) is terminal: a map \((B, f) → (A, 1_{A})\) is a \(g\)
+with \(1_{A} ∘ g = f\), so \(g = f\) is the only one.}
+\answer{16.15}{The Yoneda lemma turns every statement about maps out of \(H_{A}\) into
+a statement about one element. Translate the cocone data and the cocone
+condition into elements; what is left is exactly the definition of a
+natural transformation \(X ⇒ Y\).}{For each \((A, x)\), let \(\tilde{x}\;{:}\;H_{A} ⇒ X\) correspond to
+\(x\) under the Yoneda lemma, so \(\tilde{x}_{B}(f) = (X\,f)(x)\).
+
+\emph{Cocone.} For a map \(f\;{:}\;(A^{\prime}, x^{\prime}) → (A, x)\)
+of \(E(X)\), the transformation \(\tilde{x} ∘ H_{f}\) corresponds to
+\(\tilde{x}_{A^{\prime}}(f) = (X\,f)(x) = x^{\prime}\), so
+\(\tilde{x} ∘ H_{f} = \tilde{x}^{\prime}\).
+
+\emph{Factorisation.} Let \((Y, β)\) be another cocone, and let
+\(y(A, x) ∈ Y(A)\) correspond to \(β\) at \((A, x)\), a transformation
+\(H_{A} ⇒ Y\). The cocone condition for
+\(f\;{:}\;(A^{\prime}, x^{\prime}) → (A, x)\) says
+\((Y\,f)(y(A, x)) = y(A^{\prime}, x^{\prime})\).
+
+Define \(γ_{A}\;{:}\;X(A) → Y(A)\) by \(γ_{A}(x) = y(A, x)\). For
+\(f\;{:}\;A^{\prime} → A\), take \(x^{\prime} = (X\,f)(x)\); then
+\(γ_{A^{\prime}}((X\,f)(x)) = y(A^{\prime}, x^{\prime}) = (Y\,f)(γ_{A}(x))\),
+so \(γ\) is natural. And \(γ ∘ \tilde{x}\) corresponds to
+\(γ_{A}(x) = y(A, x)\), so \(γ ∘ \tilde{x} = β\) at \((A, x)\).
+
+\emph{Uniqueness.} By \full{exercise 16.13}, \(γ\) is
+determined by the composites \(γ ∘ \tilde{x}\). So \((X, \tilde{x})\) is
+a colimit. \(E(X)\) is small because \(𝒜\) is small, so this is a
+colimit of a small diagram. ∎}

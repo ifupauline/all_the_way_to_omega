@@ -1,0 +1,23 @@
+\answerhead{sec-\bookid-2}{2}{Functors}
+
+\answer{2.1}{}{\(U\) is a functor, since \(U(g ∘ f) = g ∘ f\) and \(U(1) = 1\). Two
+homomorphisms with the same underlying function are equal, so \(U\) is
+faithful. The function \(ℤ_{2} → ℤ_{2}\) that swaps 0 and 1 is not a
+homomorphism, since it does not send 0 to 0
+(\xref{it-II-13.2}{Book II, Theorem 13.2}). So \(U\) is not full. ∎}
+\answer{2.3}{}{A map \(p → q\) exists exactly when \(p ≤ q\), so a functor \(F\) must
+satisfy \(F(p) ≤ F(q)\) whenever \(p ≤ q\): its effect on objects is
+order-preserving. Conversely, an order-preserving map \(f\) gives a
+functor in only one way, sending the map \(p → q\) to the map
+\(f(p) → f(q)\). The functor axioms hold automatically, since there is
+at most one map between two objects. ∎}
+\answer{2.4}{}{The object goes to \(\{1, 2, 3, 4\}\), and \(k ∈ ℤ_{4}\) goes to
+$(1\;2\;3\;4)^k$.}
+\answer{2.7}{}{\((g ∘ f)^{-1}(S) = f^{-1}(g^{-1}(S))\), so composites go to composites
+in the reversed order, and \(1^{-1}(S) = S\). For direct images,
+\((g ∘ f)(S) = g(f(S))\) and \(1(S) = S\). ∎}
+\answer{2.11}{}{A functor \(F\;{:}\;G → \mathbf{Set}\) gives a set \(X = F(⋆)\) and
+functions \(F(g)\;{:}\;X → X\) with \(F(gh) = F(g) ∘ F(h)\) and
+\(F(e) = 1\). With \(g · x = F(g)(x)\), these are the action axioms.
+Conversely, an action defines such a functor, by \(F(g) = (x ↦ g · x)\).
+∎}

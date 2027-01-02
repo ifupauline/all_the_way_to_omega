@@ -1,0 +1,194 @@
+\sectionpage{2}{Functions}{after Houston, chapter 1\par\lab{You need} \xref{sec-I-1}{section 1} (sets, subsets, pairs)}
+
+
+\head{The question}
+
+What exactly is a function? And how does a function carry whole sets
+from one side to the other?
+
+\head{The idea}
+
+A function takes each element of one set and sends it to an element of
+another set. We can draw it with arrows.
+
+\figItwoArrows
+
+The rule must satisfy two conditions. Every element of the domain, the
+set of inputs, gets an output, and only one output.
+
+A formula on its own is not a function. The rule \(f(x) = 1/(x − 1)\)
+does not define a function from \(ℝ\) to \(ℝ\), because nothing is
+assigned to 1; it does define one from \(ℝ ∖ \{1\}\) to \(ℝ\).
+
+\seeit{\seelink{image-and-inverse-image}{Image and inverse image}}
+
+\head{What a function is}
+
+\nexttarget{it-\bookid-2.1}\statement{Definition 2.1}{Function}{}{Let \(A\) and \(B\) be sets. A \emph{function} (or \emph{map})
+\(f\;{:}\;A → B\) assigns to each element \(a ∈ A\) exactly one element
+\(f(a) ∈ B\), called the \emph{value} of \(f\) at \(a\). The set \(A\)
+is the \emph{domain} (or \emph{source}) of \(f\), and \(B\) is its
+\emph{codomain} (or \emph{target}). Two functions are equal if they have
+the same domain, the same codomain, and the same value at every element
+of the domain.}
+
+A function has three parts: a domain \(A\), a codomain \(B\) and a rule.
+Change any one of them and you have a different function: \(x ↦ x^{2}\)
+from \(ℝ\) to \(ℝ\) is not the same function as \(x ↦ x^{2}\) from \(ℝ\)
+to {[}0, \(∞\)). The rule counts only through its values: on \(ℝ\),
+\(x ↦ (x + 1)^{2}\) and \(x ↦ x^{2} + 2x + 1\) are the same function.
+
+When the rule is phrased in terms of a representation of the input, such
+as a fraction, you must check that the output does not depend on the
+representation: this is called being \emph{well defined}.
+
+Keep the function and its values apart: \(f\) is the function, while
+\(f(x)\) is one element of \(B\), its value at \(x\). Mathematicians
+often blur the two in speech, but in proofs the difference matters.
+
+\head{A function as a set of pairs}
+
+\nexttarget{it-\bookid-2.2}\statement{Definition 2.2}{Graph}{}{The \emph{graph} of \(f\;{:}\;A → B\) is the set
+\(\{(a, f(a))\;{:}\;a ∈ A\}\), a subset of \(A × B\). It contains
+exactly one pair \((a, b)\) for each \(a ∈ A\). Conversely, every subset
+of \(A × B\) with this property is the graph of exactly one function
+from \(A\) to \(B\).}
+
+\xref{it-I-2.2}{Definition 2.2} ties functions back to
+\xref{sec-I-1}{section 1}: a function can be stored as a set of pairs,
+one pair for each input.
+
+\figItwoGraph
+
+\head{Image and preimage}
+
+\nexttarget{it-\bookid-2.3}\statement{Definition 2.3}{Image and preimage}{}{Let \(f\;{:}\;A → B\), let \(X ⊆ A\) and let \(S ⊆ B\). The \emph{image}
+of \(X\) and the \emph{preimage} (or \emph{inverse image}) of \(S\) are
+the sets below. The set \(f(A)\) is called the image of \(f\).
+
+\display{f(X) = \{f(a) : a \in X\} \subseteq B \qquad f^{-1}(S) = \{a \in A : f(a) \in S\} \subseteq A}}
+
+\figItwoPreimage
+
+The codomain is where values are allowed to land; the image is where
+they actually land. The preimage \(f^{-1}(S)\) exists for every subset
+\(S\), even when \(f\) has no inverse: the notation does not claim that
+an inverse exists.
+
+\head{Composition: one function after another}
+
+\nexttarget{it-\bookid-2.4}\statement{Definition 2.4}{Composition and identity}{}{For \(f\;{:}\;A → B\) and \(g\;{:}\;B → C\), the \emph{composite}
+\(g ∘ f\;{:}\;A → C\) is given by \((g ∘ f)(a) = g(f(a))\). The
+\emph{identity} of \(A\) is the function
+\(\operatorname{id}_{A}\;{:}\;A → A\) with
+\(\operatorname{id}_{A}(a) = a\) for all \(a ∈ A\).}
+
+Composition is read right to left, because \(g ∘ f\) means ``apply
+\(f\), then \(g\)''.
+
+\figItwoComposite
+
+\nexttarget{it-\bookid-2.5}\statement{Proposition 2.5}{}{}{For \(f\;{:}\;A → B\), \(g\;{:}\;B → C\) and \(h\;{:}\;C → D\), we have
+\(h ∘ (g ∘ f) = (h ∘ g) ∘ f\), and
+\(f ∘ {\operatorname{id}_{A}} = f = {\operatorname{id}_{B}} ∘ f\).}
+
+In words: with three functions in a row, the brackets do not matter, and composing with an identity
+changes nothing.
+
+\head{Preimages respect set operations}
+
+\nexttarget{it-\bookid-2.6}\statement{Theorem 2.6}{Preimages respect set operations}{}{For \(f\;{:}\;A → B\) and subsets \(S\), \(T\) of \(B\):
+
+\nopagebreak
+
+\display{\begin{aligned} f^{-1}(S \cup T) &= f^{-1}(S) \cup f^{-1}(T) \\ f^{-1}(S \cap T) &= f^{-1}(S) \cap f^{-1}(T) \\ f^{-1}(B \setminus S) &= A \setminus f^{-1}(S) \end{aligned}}}
+
+Preimages behave perfectly with \(∪\), \(∩\) and complements
+(\xref{it-I-2.6}{Theorem 2.6}). Images do not:
+\(f(A_{1} ∪ A_{2}) = f(A_{1}) ∪ f(A_{2})\), but for intersections only
+\(⊆\) holds in general (\full{exercises 2.8} and
+\xref{ex-I-2.9}{2.9}).
+
+\head{Proof, step by step: the preimage of a complement (Theorem 2.6)}
+
+\emph{Claim:} for \(f\;{:}\;A → B\) and \(S ⊆ B\),
+\(f^{-1}(B ∖ S) = A ∖ f^{-1}(S)\).
+
+\begin{steps}
+\step{The plan.}{A chain of ``if and only if'' steps proves both inclusions at once.}{Both sides are subsets of \(A\), so it is enough to show, for every
+\(a ∈ A\), that \(a\) lies in the left side if and only if it lies in
+the right side.}
+\step{The left side.}{The definition of preimage.}{\(a ∈ f^{-1}(B ∖ S) ⇔ f(a) ∈ B ∖ S\).}
+\step{Drop the codomain.}{\(f(a)\) is always in \(B\), the codomain, so being in \(B ∖ S\) just
+means not being in \(S\).}{\(f(a) ∈ B ∖ S ⇔ f(a) ∉ S\).}
+\step{Go back to \(A\).}{The definition of preimage again, negated.}{\(f(a) ∉ S ⇔ a ∉ f^{-1}(S)\).}
+\step{The right side.}{The definition of difference.}{Since \(a ∈ A\), the statement \(a ∉ f^{-1}(S)\) means
+\(a ∈ A ∖ f^{-1}(S)\). ∎}
+\end{steps}
+
+The proof never ``undoes'' \(f\). That is why preimages behave so well:
+each step asks only where \(f\) sends the single element \(a\).
+
+For images the same idea fails. With \(f(x) = x^{2}\) on \(ℝ\) and
+\(X =\) {[}0, \(∞\)), we get \(f(ℝ ∖ X) = (0, ∞)\), which is not the
+complement \(ℝ ∖ f(X) = ({−}∞, 0)\).
+
+\head{Example: squaring and adding one}
+
+Let \(f\), \(g\;{:}\;ℤ → ℤ\) with \(f(n) = n^{2}\) and \(g(n) = n + 1\).
+
+\begin{itemize}
+\tightlist
+\item
+  \((g ∘ f)(n) = n^{2} + 1\) and \((f ∘ g)(n) = (n + 1)^{2}\). At
+  \(n = 2\) they give 5 and 9, so composition is not commutative.
+\item
+  The image \(f(ℤ)\) is \(\{0, 1, 4, 9, \ldots\}\), a proper subset of
+  the codomain \(ℤ\).
+\item
+  The preimage \(f^{-1}(\{4\}) = \{{−}2, 2\}\) has two elements, while
+  \(f^{-1}(\{2\}) = ∅\).
+\end{itemize}
+
+\begin{mistakes}
+\mistake{Reading \(f^{-1}(S)\) as ``the inverse function applied to \(S\)''.}{The preimage exists for every function and every \(S ⊆ B\): for
+\(f(n) = n^{2}\) on \(ℤ\), \(f^{-1}(\{4\}) = \{{−}2, 2\}\), although
+\(f\) has no inverse.}
+\mistake{Reading \(g ∘ f\) from left to right.}{It means ``first \(f\), then \(g\)'': with \(f(n) = n^{2}\) and
+\(g(n) = n + 1\), \((g ∘ f)(2) = g(4) = 5\), not 9.}
+\mistake{Taking the codomain for the image.}{The function \(x ↦ x^{2}\) from \(ℝ\) to \(ℝ\) has codomain \(ℝ\) but
+image {[}0, \(∞\)).}
+\mistake{Giving \(√\) two values.}{\(\sqrt{4} = 2\), a single number, because \(√\) is a function; it is
+the equation \(x^{2} = 4\) that has two solutions, \(x = ± \sqrt{4}\)
+(Houston, ch. 21).}
+\end{mistakes}
+
+\takeaway{A function is a domain, a codomain and a rule; the image can be smaller
+than the codomain, and preimages always exist.}
+
+\exercisehead{Exercises}
+
+\exercise{2.2}{}{}{Let \(f\;{:}\;ℝ → ℝ\), \(f(x) = x^{2} − 4\). Find \(f(ℝ)\),
+\(f^{-1}(\{0\})\) and \(f^{-1}(\{{−}5\})\).}
+\exercise{2.3}{}{}{Let \(f(x) = 2x + 1\) and \(g(x) = x^{2}\) on \(ℝ\). Compute \(g ∘ f\)
+and \(f ∘ g\).}
+\exercise{2.4}{}{}{Let \(f\;{:}\;\{1, 2, 3\} → \{a, b\}\) with \(f(1) = a\), \(f(2) = a\),
+\(f(3) = b\). Find \(f^{-1}(\{a\})\), \(f^{-1}(\{b\})\),
+\(f^{-1}(\{a, b\})\) and \(f^{-1}(∅)\).}
+\exercise{2.5}{}{}{How many functions are there from a set with 3 elements to a set with 2
+elements?}
+\exercise{2.6}{}{cf. Houston, ch. 1}{Find the largest subset of \(ℝ\) on which the formula
+\(f(x) = x/(x^{2} − 5x + 6)\) defines a function to \(ℝ\).}
+\exercise{2.7}{◆}{}{Is the rule \(f\;{:}\;ℚ → ℤ\), \(f(p/q) = p\), a well-defined function?}
+\exercise{2.9}{◆}{}{Prove that \(f(A_{1} ∩ A_{2}) ⊆ f(A_{1}) ∩ f(A_{2})\), and give an
+example where the inclusion is strict.}
+\exercise{2.12}{◆}{}{Let \(f\;{:}\;A → B\), \(X ⊆ A\) and \(S ⊆ B\). Prove that
+\(X ⊆ f^{-1}(f(X))\) and \(f(f^{-1}(S)) ⊆ S\), and give examples where
+both inclusions are strict.}
+
+\hinthead
+
+\hint{2.7}{Write one rational number as two different fractions.}
+\hint{2.9}{For the example, let two different points have the same value.}
+\hint{2.12}{For the strict examples, try \(f(x) = x^{2}\) on \(ℝ\) with
+\(X = \{1\}\), and a set \(S\) that contains a negative number.}

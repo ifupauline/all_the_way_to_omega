@@ -1,0 +1,40 @@
+\answerhead{sec-\bookid-11}{11}{Consequences of the Yoneda lemma}
+
+\answer{11.4}{The defining property of \(P\) is already a statement about the sets
+\(𝒜(C, P)\) for all \(C\), so it is a statement about \(H_{P}\);
+uniqueness is then a matter of quoting \xref{it-V-11.5}{Corollary 11.5}.}{The bijection \(f ↦ (p_{1} ∘ f, p_{2} ∘ f)\) is natural in \(C\): for
+\(c\;{:}\;C^{\prime} → C\), both ways give
+\((p_{1} ∘ f ∘ c, p_{2} ∘ f ∘ c)\). So it is a natural isomorphism from
+\(H_{P}\) to the presheaf \(C ↦ 𝒜(C, A) × 𝒜(C, B)\), and \(P\)
+represents it. If \(P^{\prime}\) is another such object, then \(H_{P}\)
+and \(H_{P^{\prime}}\) are both isomorphic to this presheaf, so
+\(H_{P} ≅ H_{P^{\prime}}\), and \(P ≅ P^{\prime}\) by
+\xref{it-V-11.5}{Corollary 11.5}. ∎}
+\answer{11.7}{}{In \(\mathbf{Set}\), take \(x\;{:}\;1 → A\) with value \(a\): then
+\(f(a) = (f ∘ x)(⋆) = (g ∘ x)(⋆) = g(a)\) for all \(a\), so \(f = g\).
+In any category, take the generalised element \(x = 1_{A}\):
+\(f = f ∘ 1_{A} = g ∘ 1_{A} = g\). So generalised elements always
+separate maps; elements (maps from 1) do in \(\mathbf{Set}\), but not in
+every category. ∎}
+\answer{11.11}{Unwind ``isomorphism of functors'' into ``each component is a
+bijection'', and ``bijection'' into ``exactly one preimage''; the
+formula for \(\tilde{u}_{B}\) then turns the condition into the
+definition of universal.}{By \xref{sec-V-3}{section 3}, \(\tilde{u}\) is an isomorphism if and
+only if each component \(\tilde{u}_{B}\;{:}\;𝒜(B, A) → X(B)\) is a
+bijection. Since \(\tilde{u}_{B}(\bar{x}) = (X\,\bar{x})(u)\),
+\(\tilde{u}_{B}\) is a bijection exactly when for each \(x ∈ X(B)\)
+there is exactly one \(\bar{x}\;{:}\;B → A\) with
+\((X\,\bar{x})(u) = x\). Asking this for every \(B\) is the definition
+of a universal element. Finally, by \xref{it-V-10.1}{Theorem 10.1} every
+natural transformation \(α\;{:}\;H_{A} ⇒ X\) is \(\tilde{u}\) for
+\(u = α_{A}(1_{A})\), so representations \((A, α)\) correspond to pairs
+\((A, u)\) with \(u\) universal. ∎}
+\answer{11.13}{Representable functors turn products into products (they preserve
+limits, \xref{sec-V-16}{section 16}), so look for a functor that does
+not; counting subgroups of a small product is the quickest test.}{Suppose the functor \(X\) were \(≅ H^{A}\). Then
+\(X(ℤ_{2} × ℤ_{2}) ≅ \mathbf{Grp}(A, ℤ_{2} × ℤ_{2}) ≅ \mathbf{Grp}(A, ℤ_{2}) × \mathbf{Grp}(A, ℤ_{2}) ≅ X(ℤ_{2}) × X(ℤ_{2})\),
+since a homomorphism into a product is a pair of homomorphisms. But
+\(ℤ_{2} × ℤ_{2}\) has 5 subgroups (the trivial one, three of order 2 and
+the whole group), and \(ℤ_{2}\) has 2, and \(5 ≠ 2 × 2\). ∎}
+\answer{11.14}{}{If \(X ≅ H_{A}\) and 0 is initial, then \(X(0) ≅ 𝒜(0, A)\), which has
+exactly one element. ∎}

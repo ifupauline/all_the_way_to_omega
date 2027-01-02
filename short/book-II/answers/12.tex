@@ -1,0 +1,28 @@
+\answerhead{sec-\bookid-12}{12}{Counting cosets}
+
+\answer{12.1}{}{\(⟨4⟩ = \{0, 4, 8\}\), \(⟨4⟩ + 1 = \{1, 5, 9\}\),
+\(⟨4⟩ + 2 = \{2, 6, 10\}\), \(⟨4⟩ + 3 = \{3, 7, 11\}\).}
+\answer{12.3}{}{Two cosets: the rotations \(⟨r⟩\) and the reflections
+\(⟨r⟩s = \{s, rs, r^{2}s, r^{3}s\}\).}
+\answer{12.5}{}{Let \(a ≠ e\). The order of \(⟨a⟩\) divides \(p\) and is greater than 1,
+so it is \(p\), and \(⟨a⟩ = G\). ∎}
+\answer{12.6}{}{\(\operatorname{ord}(a) = m\) divides \(| G|\)
+(\xref{it-II-12.7}{Corollary 12.7}), say \(| G| = mk\), so
+\(a^{|G|} = (a^{m})^{k} = e\). The non-zero residues modulo \(p\) form a
+group of order \(p − 1\), so \(a^{p−1} ≡ 1\) (mod \(p\)) whenever
+\(p ∤ a\). ∎}
+\answer{12.7}{}{If \(Ha = Hb\), then \(a = ea ∈ Hb\), so \(a = hb\) and
+\(ab^{-1} = h ∈ H\). Conversely, if \(ab^{-1} = h ∈ H\), then
+\(a = hb ∈ Hb\), and two cosets that share an element are equal
+(\xref{it-II-12.3}{Theorem 12.3}). ∎}
+\answer{12.8}{}{\(H ∩ K\) is a subgroup of both, so its order divides 4 and 9. Since
+\(\operatorname{gcd}(4, 9) = 1\), it has one element. ∎}
+\answer{12.9}{}{\((ℤ\;{:}\;5ℤ) = 5\), one coset per remainder.
+\((D_{4}\;{:}\;⟨s⟩) = 8/2 = 4\).}
+\answer{12.14}{Inversion turns $ha$ into \(a^{-1}h^{-1}\), so it carries the set $Ha$
+onto the set \(a^{-1}H\).}{For left cosets, \(xH = yH ⟺ x^{-1}y ∈ H\) (the mirror image of
+\xref{ex-II-12.7}{exercise 12.7}). So
+\(a^{-1}H = b^{-1}H ⟺ (a^{-1})^{-1}b^{-1} = ab^{-1} ∈ H ⟺ Ha = Hb\).
+Read from right to left, this says the map is well defined; read from
+left to right, that it is injective. It is onto, since $xH$ is the image
+of \(Hx^{-1}\). ∎}

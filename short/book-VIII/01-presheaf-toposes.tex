@@ -1,0 +1,221 @@
+\gdef\seclabel{In short}\sectionpage{1}{Presheaf toposes}{after Mac Lane and Moerdijk, chapter I\par\lab{You need} \xref{sec-V-10}{Book V, section 10} (the Yoneda lemma); \xref{sec-V-16}{Book V, section 16} (limits of presheaves); \xref{sec-V-17}{Book V, section 17}; \xref{sec-V-18}{Book V, section 18} (exponentials and slices); \xref{sec-VII-14}{Book VII, section 14} (functor categories as toposes); \xref{sec-VII-27}{Book VII, section 27} (quantifiers as adjoints)}
+
+
+\head{The question}
+
+Books V and VII built most of the topos of presheaves. This section
+fixes the contravariant conventions of the present Book, recalls what is
+known, and proves what was only stated: exponentials, and implication and negation for subpresheaves.
+
+\head{The idea}
+
+A presheaf is a set that varies over stages.
+
+\figVIIIonePresheaf
+
+Constructions made of limits and colimits do not see the variation: do
+them stage by stage, as in \(\mathbf{Set}\). Truth values, implication,
+exponentials and universal quantifiers do see it. Each of them makes a
+promise about all later stages, so each is computed by looking at all
+arrows into the present stage.
+
+\seeit{\seelink{sieves}{Sieves and covers}}
+
+\Needspace{16\baselineskip}
+
+\head{Presheaves and stages}
+
+\nexttarget{it-\bookid-1.1}\statement{Definition 1.1}{Presheaves and restriction}{Mac Lane and Moerdijk, §I.1}{Let \(𝒞\) be a small category. \(\operatorname{PSh}(𝒞)\) is the category
+\([𝒞^{\mathrm{op}}, \mathbf{Set}]\) of presheaves on \(𝒞\)
+(\xref{it-V-2.4}{Book V, Definition 2.4}). Mac Lane and Moerdijk write
+\(𝒞\) with a hat for it, and \(\mathbf{Sets}\) for \(\mathbf{Set}\). For
+a presheaf \(P\), an element \(x ∈ P(C)\) and an arrow
+\(f\;{:}\;D → C\), the \emph{restriction} of \(x\) along \(f\) is
+
+\display{x \cdot f = P(f)(x) \in P(D)}}
+
+So \(P\) is a functor when \(x·1_{C} = x\) and \(x·(f ∘ g) = (x·f)·g\),
+and \(τ\;{:}\;P → Q\) is natural when \(τ_{D}(x·f) = τ_{C}(x)·f\). We
+write \(\operatorname{Hom}(P, Q)\) for the set of natural
+transformations \(P → Q\), and \(y(C) = 𝒞({−}, C)\) for the
+representable presheaf of \(C\) (\(H_{C}\) in Book V). By the Yoneda
+lemma, \(x ∈ P(C)\) corresponds to the arrow
+\(\tilde{x}\;{:}\;y(C) → P\) with \(\tilde{x}_{D}(f) = x·f\).
+
+\emph{Stages.} We read the objects of \(𝒞\) as stages. An arrow
+\(D → C\) says that \(D\) is a \emph{later}, or smaller, stage than
+\(C\): elements travel from \(C\) to \(D\) by restriction. The model is
+\(𝒪(X)\), where \(V → U\) means \(V ⊆ U\).
+
+\note{\textbf{Compare.} Book VII used covariant functors \(𝒞 → \mathbf{Set}\),
+in which elements travel along an arrow \(a → b\) from \(a\) to \(b\).
+So its \(\mathbf{Set}^{𝒞}\) is our
+\(\operatorname{PSh}(𝒞^{\mathrm{op}})\), and its results become results
+about \(\operatorname{PSh}(𝒞)\) when \(𝒞\) is replaced by
+\(𝒞^{\mathrm{op}}\) and arrows \emph{out of} \(a\) by arrows \emph{into}
+\(C\).}
+
+\head{Sieves}
+
+\nexttarget{it-\bookid-1.3}\statement{Definition 1.3}{Sieve}{Mac Lane and Moerdijk, §I.4}{A \emph{sieve} on an object \(C\) is a set \(S\) of arrows with codomain
+\(C\) such that \(f ∈ S\) implies \(f ∘ g ∈ S\) for every \(g\)
+composable with \(f\). The \emph{maximal sieve} \(t_{C}\) is the set of
+all arrows with codomain \(C\). For \(h\;{:}\;D → C\) and a sieve \(S\)
+on \(C\), put
+
+\display{h^{*}(S) = \{\, g : \operatorname{cod}(g) = D \ \text{and}\ h \circ g \in S \,\}}}
+
+This is a sieve on \(D\). A sieve contains \(1_{C}\) only if it is
+\(t_{C}\).
+
+\figVIIIoneSieve
+
+A sieve on \(C\) is the same thing as a subpresheaf of \(y(C)\): the
+arrows \(D → C\) in \(S\) form the subset \(S(D) ⊆ y(C)(D)\).
+
+\head{Truth values}
+
+\nexttarget{it-\bookid-1.4}\statement{Theorem 1.4}{Truth values}{Mac Lane and Moerdijk, §I.4}{\(\operatorname{PSh}(𝒞)\) has the subobject classifier \(Ω\) with
+\(Ω(C) =\) the set of sieves on \(C\), \(S·h = h^{*}(S)\), and
+\({\operatorname{true}_{C}} = t_{C}\). The character of a subpresheaf
+\(Q ⊆ P\) is
+
+\display{\chi_C(x) = \{\, f : D \to C \ :\ x \cdot f \in Q(D) \,\} \qquad (x \in P(C))}}
+
+\figVIIIoneClassifier
+
+This is \xref{it-VII-14.4}{Book VII, Theorem 14.4}, for
+\(𝒞^{\mathrm{op}}\). The bijection
+\(\operatorname{Sub}(P) ≅ \operatorname{Hom}(P, Ω)\) is natural in
+\(P\); conversely, any object that represents Sub in this way is a
+subobject classifier.
+
+The reading by stages explains \(χ_{C}(x)\), ``the set of ways to
+restrict \(x\) into \(Q\)''. Mac Lane and Moerdijk call it the set of
+\emph{paths to truth}. If \(x\) is in \(Q\) now, every path leads to
+truth. If \(x\) will never be in \(Q\), no path does.
+
+\head{Exponentials: functions that act at all later stages}
+
+A ``function from \(P\) to \(Q\) at stage \(C\)'' must act on the
+elements of \(P\) at stage \(C\), and it must also act on the elements
+that appear at every later stage \(D → C\). An arrow \(y(C) × P → Q\)
+records exactly that: for each \(j\;{:}\;D → C\), a function
+\(P(D) → Q(D)\), all compatible with restriction.
+
+\figVIIIoneExponential
+
+The set of functions \(P(C) → Q(C)\) alone would not be enough, because
+a function at stage \(C\) says nothing about elements of \(P(D)\) that
+are not restrictions. The formula for the exponential comes from this.
+
+\nexttarget{it-\bookid-1.5}\statement{Theorem 1.5}{Exponentials}{Mac Lane and Moerdijk, Proposition I.6.1}{\(\operatorname{PSh}(𝒞)\) is cartesian closed. The value of the
+exponential \(Q^{P}\) at \(C\) is the set of natural transformations
+\(y(C) × P → Q\). For \(g\;{:}\;C^{\prime} → C\) and \(θ\) in this set,
+the restriction \(θ·g\) and the evaluation ev : \(Q^{P} × P → Q\) are
+
+\display{(\theta \cdot g)_D(j, x) = \theta_D(g \circ j,\, x), \qquad \mathrm{ev}_C(\theta, x) = \theta_C(1_C,\, x)}}
+
+This is \xref{it-V-17.5}{Book V, Theorem 17.5}, which was stated there
+without proof; the walkthrough below proves it.
+
+\head{Proof, step by step: exponentials of presheaves (Theorem 1.5)}
+
+Let \(P\), \(Q\), \(R\) be presheaves on \(𝒞\).
+
+\begin{steps}
+\step{\(Q^{P}\) is a presheaf.}{\(y\) is a functor, so \(y(g) ∘ y(g^{\prime}) = y(g ∘ g^{\prime})\). The
+formula itself is forced: by the Yoneda lemma an exponential can have no
+other values (\xref{ex-V-17.15}{Book V, exercise 17.15}).}{Its value at \(C\), the set \(\operatorname{Hom}(y(C) × P, Q)\), is a
+set because \(𝒞\) is small. The formula of the theorem says
+\(θ·g = θ ∘ (y(g) × 1_{P})\), so
+\((θ·g)·g^{\prime} = θ·(g ∘ g^{\prime})\) and \(θ·1_{C} = θ\).}
+\step{ev is natural.}{The last step is the naturality of \(θ\).}{Let \(f\;{:}\;D → C\) and \(x ∈ P(C)\). Then
+\(\operatorname{ev}_{D}(θ·f, x·f) = θ_{D}(f ∘ 1_{D}, x·f) = θ_{D}(f, x·f)\).
+In \(y(C) × P\), the pair \((f, x·f)\) is the restriction of
+\((1_{C}, x)\) along \(f\). So
+\(θ_{D}(f, x·f) = θ_{C}(1_{C}, x)·f = \operatorname{ev}_{C}(θ, x)·f\).}
+\step{The transpose.}{For \(k\;{:}\;E → D\), \(φ_{E}(u·(j ∘ k), x·k) = φ_{D}(u·j, x)·k\),
+because \(φ\) is natural.}{For \(φ\;{:}\;R × P → Q\) and \(u ∈ R(C)\), define
+\(\hat{φ}_{C}(u)\;{:}\;y(C) × P → Q\) by
+\((\hat{φ}_{C}(u))_{D}(j, x) = φ_{D}(u·j, x)\), for \(j\;{:}\;D → C\)
+and \(x ∈ P(D)\). It is natural in \(D\).}
+\step{\(\hat{φ}\) is an arrow \(R → Q^{P}\).}{\(R\) is a presheaf.}{For \(g\;{:}\;C^{\prime} → C\),
+\((\hat{φ}_{C}(u)·g)_{D}(j, x) = φ_{D}(u·(g ∘ j), x) = φ_{D}((u·g)·j, x)\),
+which is the value of \(\hat{φ}_{C^{\prime}}(u·g)\) at \((j, x)\).}
+\step{The triangle commutes.}{Put \(j = 1_{C}\) in step 3.}{\(\operatorname{ev}_{C}(\hat{φ}_{C}(u), x) = φ_{C}(u·1_{C}, x) = φ_{C}(u, x)\),
+so \({\operatorname{ev}} ∘ (\hat{φ} × 1_{P}) = φ\):
+
+\figVIIIoneTranspose}
+\step{\(\hat{φ}\) is unique.}{The first equality is the definition of restriction in \(Q^{P}\), the
+second is the naturality of \(ψ\), the third is the assumption on \(ψ\).}{Let \(ψ\;{:}\;R → Q^{P}\) satisfy
+\({\operatorname{ev}} ∘ (ψ × 1_{P}) = φ\). Then
+
+\display{(\psi_C(u))_D(j, x) \;=\; (\psi_C(u)\cdot j)_D(1_D, x) \;=\; (\psi_D(u\cdot j))_D(1_D, x) \;=\; \varphi_D(u\cdot j,\, x).}
+
+So \(ψ = \hat{φ}\).}
+\step{Conclusion.}{This is the dual form of \xref{it-V-6.2}{Book V, Theorem 6.2}.}{Every \(φ\;{:}\;R × P → Q\) factors through ev in exactly one way, so
+\({−} × P\) has the right adjoint \(Q ↦ Q^{P}\). ∎}
+\end{steps}
+
+Consequently every slice \(\operatorname{PSh}(𝒞)/B\) is cartesian
+closed, because it is equivalent to \(\operatorname{PSh}(∫B)\)
+(\xref{it-V-18.8}{Book V, Proposition 18.8}). So every arrow
+\(f\;{:}\;Z → Y\) of presheaves has the three functors
+\(Σ_{f} ⊣ f^{*} ⊣ Π_{f}\) between \(\operatorname{PSh}(𝒞)/Z\) and
+\(\operatorname{PSh}(𝒞)/Y\) (\full{Theorem 1.9}), and
+pulling back along \(f\) preserves all colimits
+(\xref{it-V-17.1}{Book V, Theorem 17.1}; Mac Lane and Moerdijk,
+Proposition I.9.5).
+
+\Needspace{14\baselineskip}
+
+\head{Implication and negation}
+
+\nexttarget{it-\bookid-1.6}\statement{Proposition 1.6}{The Heyting algebra of subpresheaves}{Mac Lane and Moerdijk, Proposition I.8.5}{For every presheaf \(P\), the ordered set \(\operatorname{Sub}(P)\) is a
+complete Heyting algebra. Meets and joins are pointwise intersections
+and unions. Implication and negation are
+
+\display{\begin{gathered} (S \Rightarrow T)(C) = \{\, x \in P(C) : \text{for all } f : D \to C,\ x \cdot f \in S(D) \text{ implies } x \cdot f \in T(D) \,\} \\ (\neg S)(C) = \{\, x \in P(C) : \text{for all } f : D \to C,\ x \cdot f \notin S(D) \,\} \end{gathered}}}
+
+\emph{Proof.} Pointwise unions and intersections of subpresheaves are
+subpresheaves, so they are the joins and meets. Next, \(S ⇒ T\) is a
+subpresheaf. Let \(x ∈ (S ⇒ T)(C)\) and \(g\;{:}\;C^{\prime} → C\). If
+\(f\;{:}\;D → C^{\prime}\) and \((x·g)·f ∈ S(D)\), then
+\(x·(g ∘ f) ∈ S(D)\), so \(x·(g ∘ f) ∈ T(D)\), that is
+\((x·g)·f ∈ T(D)\).
+
+It remains to show that \(R ⊆ (S ⇒ T)\) if and only if \(R ∩ S ⊆ T\).
+Suppose \(R ∩ S ⊆ T\), and let \(x ∈ R(C)\) and \(x·f ∈ S(D)\). Then
+\(x·f ∈ R(D)\) as well, because \(R\) is a subpresheaf, so
+\(x·f ∈ T(D)\). Conversely, suppose \(R ⊆ (S ⇒ T)\), and let
+\(x ∈ R(C) ∩ S(C)\). Take \(f = 1_{C}\) in the formula: \(x ∈ S(C)\)
+gives \(x ∈ T(C)\). For \(T = 0\) we get \(¬S\). ∎
+
+For \(P = y(C)\) this is the Heyting algebra \(Ω(C)\) of sieves on \(C\)
+(\xref{it-VII-14.6}{Book VII, Proposition 14.6}).
+
+\begin{mistakes}
+\mistake{Mixing the conventions of Books VII and VIII.}{Here presheaves are contravariant, sieves on \(C\) are sets of arrows
+\emph{into} \(C\), closed under \emph{pre}composition, and \(D → C\)
+goes from the later stage to the earlier one.}
+\mistake{Computing \(S ⇒ T\), \(¬S\) or \(∀_{f}S\) one stage at a time.}{\(∩\), \(∪\) and \(∃_{f}\) are computed stage by stage; \(⇒\), \(¬\) and
+\(∀_{f}\) look at all restrictions.}
+\mistake{Taking the set of functions \(P(C) → Q(C)\) as the value of \(Q^{P}\) at
+\(C\).}{The value is \(\operatorname{Hom}(y(C) × P, Q)\). The functions
+\(P(C) → Q(C)\) do not even form a presheaf in general: there is no way
+to restrict such a function along \(D → C\).}
+\mistake{Thinking that \(∀_{f}S\) contains only points of the image of \(f\).}{A \(y\) whose restrictions all have empty fibre lies in \(∀_{f}S\).}
+\end{mistakes}
+
+\takeaway{In \(\operatorname{PSh}(𝒞)\), limits, unions and intersections are computed stage by stage. Truth values (sieves), exponentials, implication and negation take every later stage into account.}
+
+\exercisehead{Exercises}
+
+\exercise{1.2}{}{}{Let \(G\) be a group, seen as a category with one object, so that
+\(\operatorname{PSh}(G)\) is the category of right \(G\)-sets (written
+\(BG\)). Show that \(Ω = \{∅, G\}\) with trivial action, and that \(¬S\)
+is the complement of \(S\) for every sub-\(G\)-set \(S ⊆ X\).}
+\exercise{1.5}{}{}{Let \(S\) be a sieve on \(C\), and let \(h\;{:}\;D → C\) and
+\(k\;{:}\;E → D\). Show that \(h ∈ S\) if and only if
+\(h^{*}(S) = t_{D}\), and that \((h ∘ k)^{*}(S) = k^{*}(h^{*}(S))\).}

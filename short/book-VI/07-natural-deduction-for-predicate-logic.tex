@@ -1,0 +1,174 @@
+\gdef\seclabel{In short}\sectionpage{7}{Natural deduction for predicate logic}{after van Dalen, §3.8--§3.10\par\lab{You need} \xref{sec-VI-3}{section 3} (natural deduction, open and cancelled
+hypotheses); \xref{sec-VI-5}{section 5} (free variables, ``free for''); \xref{sec-VI-6}{section 6} (truth, \xref{it-VI-6.4}{Lemma 6.4})}
+
+
+\head{The question}
+
+Ordinary proofs say ``let \(x\) be arbitrary'' and ``take an \(x\) with
+this property''. Which rules of proof stand behind these phrases, and
+what makes them safe?
+
+\head{The idea}
+
+The four quantifier rules are the moves of ordinary proofs.
+
+\begin{itemize}
+\tightlist
+\item
+  \({∀}\mathrm{E}\) is \emph{instantiation}: what holds for all \(x\)
+  holds for \(t\).
+\item
+  \({∃}\mathrm{I}\) is \emph{exhibiting a witness}: \(t\) has the
+  property, so something has it.
+\item
+  \({∀}\mathrm{I}\) is ``let \(x\) be arbitrary'': if \(φ(x)\) was
+  proved and nothing was assumed about \(x\), then \(φ\) holds for all
+  \(x\). The condition on \({∀}\mathrm{I}\) is the precise meaning of
+  ``nothing was assumed about \(x\)'': no open hypothesis mentions \(x\)
+  free.
+\item
+  \({∃}\mathrm{E}\) is ``let \(x\) be such that \(φ(x)\)'': to use
+  \(∃x\,φ\), give the witness a name \(x\), about which we know only
+  \(φ(x)\), and reason to a conclusion \(ψ\) that does not mention
+  \(x\). Then \(ψ\) holds whichever witness there is.
+\end{itemize}
+
+\figVIsevenBoxes
+
+\head{The quantifier rules}
+
+We keep every rule of \xref{sec-VI-3}{section 3}
+(\xref{it-VI-3.1}{Definition 3.1}): the introduction and elimination
+rules for \(∧\), \(∨\) and \(→\), the rule \(⊥\) (ex falso) and RAA.
+They are now applied to formulas of a first-order language, which may
+contain free variables. As before, \(¬φ\) is \(φ → ⊥\), and a rule that
+cancels a hypothesis cancels every open occurrence of it. We add rules
+for the quantifiers and for identity.
+
+\nexttarget{it-\bookid-7.1}\statement{Definition 7.1}{Quantifier rules}{van Dalen, §3.8 and §3.9}{\display{\dfrac{\varphi}{\forall x\,\varphi}\,{\forall}\mathrm{I} \qquad\qquad \dfrac{\forall x\,\varphi}{\varphi[t/x]}\,{\forall}\mathrm{E} \qquad\qquad \dfrac{\varphi[t/x]}{\exists x\,\varphi}\,{\exists}\mathrm{I} \qquad\qquad \dfrac{\exists x\,\varphi \quad \begin{matrix} [\varphi] \\ \vdots \\ \psi \end{matrix}}{\psi}\,{\exists}\mathrm{E}}
+
+with these conditions:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \({∀}\mathrm{I}\): \(x\) does not occur free in any open hypothesis of
+  the derivation of \(φ\);
+\item
+  \({∀}\mathrm{E}\) and \({∃}\mathrm{I}\): \(t\) is free for \(x\) in
+  \(φ\);
+\item
+  \({∃}\mathrm{E}\): the hypothesis \(φ\) is cancelled in the derivation
+  of \(ψ\), and \(x\) does not occur free in \(ψ\), nor in any open
+  hypothesis of the derivation of \(ψ\) other than \(φ\).
+\end{itemize}}
+
+In \({∃}\mathrm{I}\), the premise \(φ[t/x]\) need not show every place
+where \(t\) occurs: from \(0 = 0\) we may conclude \(∃x(x = 0)\), with
+\(φ = (x = 0)\), or \(∃x(0 = x)\), or \(∃x(x = x)\).
+
+\head{Why the conditions are there}
+
+The conditions are what make the rules sound, and each one blocks a real
+fallacy.
+
+\begin{itemize}
+\tightlist
+\item
+  Without the condition on \({∀}\mathrm{I}\), the hypothesis \(x = 0\)
+  would give \(∀x(x = 0)\): ``\(x\) is 0, so everything is 0''.
+\item
+  Without the conditions on \({∃}\mathrm{E}\), the hypothesis
+  \(∃x(x = 0)\) would give \(x = 0\) for the ``arbitrary'' \(x\).
+\item
+  And without ``free for'', \(∀x∃y(x < y)\) would give \(∃y(y < y)\).
+\end{itemize}
+
+\figVIsevenFail
+
+\full{Exercise 6.13} is the semantic side of the same fact:
+\(Γ ⊨ φ\) gives \(Γ ⊨ ∀x\,φ\) when \(x\) is not free in \(Γ\), but not
+always otherwise.
+
+\head{The identity rules}
+
+\nexttarget{it-\bookid-7.2}\statement{Definition 7.2}{Identity rules}{van Dalen, §3.10}{For all terms \(t\), \(s\), \(r\), and every formula \(φ\) and variable
+\(z\) such that \(t\) and \(s\) are free for \(z\) in \(φ\):
+
+\nopagebreak
+
+\display{\dfrac{}{t = t}\,\mathrm{RI}_1 \qquad\quad \dfrac{t = s}{s = t}\,\mathrm{RI}_2 \qquad\quad \dfrac{t = s \quad s = r}{t = r}\,\mathrm{RI}_3 \qquad\quad \dfrac{t = s \quad \varphi[t/z]}{\varphi[s/z]}\,\mathrm{RI}_4}}
+
+\(\mathrm{RI}_{1}\) has no premise: \(t = t\) may be written down at any
+time, with no open hypothesis. \(\mathrm{RI}_{4}\) replaces equals by
+equals, at the places marked by \(z\). From \(x = y\) and
+\(x · x = x · y\), for instance, it gives \(x · y = x · y\) (with
+\(φ = (x · z = x · y)\)) or \(y · y = y · y\) (with
+\(φ = (z · z = z · y)\)).
+
+\(\mathrm{RI}_{2}\) and \(\mathrm{RI}_{3}\) follow from
+\(\mathrm{RI}_{1}\) and \(\mathrm{RI}_{4}\); we keep them for convenience. Van
+Dalen states \(\mathrm{RI}_{4}\) for several equations at once; ours
+uses them one at a time.
+
+\head{Derivations}
+
+\nexttarget{it-\bookid-7.3}\statement{Definition 7.3}{Derivations and consistency}{}{\emph{Derivations} are built as in \xref{it-VI-3.2}{Definition 3.2}, now
+with the rules of \xref{it-VI-3.1}{Definitions 3.1},
+\xref{it-VI-7.1}{7.1} and \xref{it-VI-7.2}{7.2}; \({∃}\mathrm{E}\)
+cancels the hypothesis \(φ\) in its second subderivation, and
+\(\mathrm{RI}_{1}\) starts a derivation with no open hypothesis.
+\(Γ ⊢ φ\), theorems, and consistency are defined as in
+\xref{it-VI-3.3}{Definitions 3.3} and \xref{it-VI-4.2}{4.2}.
+\xref{it-VI-3.4}{Lemma 3.4} (monotonicity, deduction, cut, finiteness)
+and \xref{it-VI-4.3}{Lemma 4.3} hold with the same proofs.}
+
+Two forms of the quantifier rules are used constantly.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(Γ ⊢ φ\) and \(x\) is not free in any formula of \(Γ\), then
+  \(Γ ⊢ ∀x\,φ\).
+\item
+  If \(Γ\), \(φ ⊢ ψ\) and \(x\) is not free in \(ψ\) or in any formula
+  of \(Γ\), then \(Γ\), \(∃x\,φ ⊢ ψ\).
+\end{itemize}
+
+\emph{How to find a derivation.} As in \xref{sec-VI-3}{section 3}, work
+upwards from the goal with introduction rules and downwards from the
+hypotheses with elimination rules. In predicate logic a good derivation
+usually strips the quantifiers off the hypotheses first
+(\({∀}\mathrm{E}\), and \({∃}\mathrm{E}\) with a fresh witness), works
+with the quantifier-free parts, and puts quantifiers back at the end
+\(({∀}\mathrm{I}, {∃}\mathrm{I})\).
+
+\head{Soundness: only truths are derived}
+
+\nexttarget{it-\bookid-7.5}\statement{Theorem 7.5}{Soundness}{van Dalen, Lemma 3.8.2}{If \(Γ ⊢ φ\), then \(Γ ⊨ φ\).}
+
+\begin{mistakes}
+\mistake{Applying \({∀}\mathrm{I}\) while \(x\) is free in an open hypothesis.}{Check every hypothesis that is still open at that point; a hypothesis
+cancelled only further down the tree still counts,
+one already cancelled above that point does not.}
+\mistake{Letting the witness of \({∃}\mathrm{E}\) escape.}{In \({∃}\mathrm{E}\) the conclusion \(ψ\) must not contain \(x\) free;
+from \(∃x(0 < x)\) one may not conclude \(0 < x\).}
+\mistake{Instantiating with a term that is not free for the variable.}{\(∀x∃y(x < y)\) gives \(∃y(t < y)\) only for \(t\) without \(y\); to use
+\(t = y\), first rename the bound variable: \(∃z(y < z)\).}
+\mistake{Expecting \({∃}\mathrm{E}\) to produce a term.}{\({∃}\mathrm{E}\) never says which element is the witness; the name
+\(x\) is a placeholder, used only inside its subderivation.}
+\end{mistakes}
+
+\takeaway{Predicate logic adds four quantifier rules and the identity rules to
+those of \xref{sec-VI-3}{section 3}; the side conditions on
+\({∀}\mathrm{I}\) and \({∃}\mathrm{E}\) say that nothing is assumed
+about the variable. The system is sound: \(Γ ⊢ φ\) implies \(Γ ⊨ φ\), so
+a counter-model proves non-derivability.}
+
+\exercisehead{Exercises}
+
+\exercise{7.3}{}{}{Derive \(⊢ ∀x\,φ → ∃x\,φ\). Which fact about structures does this
+theorem reflect?}
+\exercise{7.6}{}{}{Derive \(⊢ ∀x(φ → ψ) → (∀x\,φ → ∀x\,ψ)\).}

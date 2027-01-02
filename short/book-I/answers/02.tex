@@ -1,0 +1,30 @@
+\answerhead{sec-\bookid-2}{2}{Functions}
+
+\answer{2.2}{}{\(f(ℝ) =\) {[}\({−}4\), \(∞\)); \(f^{-1}(\{0\}) = \{{−}2, 2\}\);
+\(f^{-1}(\{{−}5\}) = ∅\).}
+\answer{2.3}{}{\((g ∘ f)(x) = (2x + 1)^{2} = 4x^{2} + 4x + 1\);
+\((f ∘ g)(x) = 2x^{2} + 1\).}
+\answer{2.4}{}{\(\{1, 2\}\); \(\{3\}\); \(\{1, 2, 3\}\); \(∅\).}
+\answer{2.5}{}{Each of the 3 elements has 2 choices: \(2^{3} = 8\).}
+\answer{2.6}{}{\(x^{2} − 5x + 6 = (x − 2)(x − 3)\) vanishes exactly at 2 and 3, so the
+largest domain is \(ℝ ∖ \{2, 3\}\).}
+\answer{2.7}{}{No. \(1/2 = 2/4\), but the rule gives 1 for the first and 2 for the
+second. The output depends on the representation, not on the number.}
+\answer{2.9}{Equality can only fail at a value \(y\) that is reached from \(A_{1}\)
+and from \(A_{2}\), but by different points; so make two points share a
+value.}{If \(y = f(a)\) with \(a ∈ A_{1} ∩ A_{2}\), then \(y ∈ f(A_{1})\) and
+\(y ∈ f(A_{2})\). ∎
+
+Strict example: \(f(x) = x^{2}\) on \(ℝ\), \(A_{1} = \{{−}1\}\),
+\(A_{2} = \{1\}\). Then \(f(A_{1} ∩ A_{2}) = f(∅) = ∅\), but
+\(f(A_{1}) ∩ f(A_{2}) = \{1\}\).}
+\answer{2.12}{The first inclusion is strict when a point outside \(X\) shares a value
+with a point of \(X\); the second when \(S\) contains values that \(f\)
+never takes.}{If \(a ∈ X\), then \(f(a) ∈ f(X)\), so \(a ∈ f^{-1}(f(X))\). If
+\(y ∈ f(f^{-1}(S))\), then \(y = f(a)\) for some \(a ∈ f^{-1}(S)\), that
+is, with \(f(a) ∈ S\); so \(y ∈ S\). ∎
+
+Strict examples with \(f(x) = x^{2}\) on \(ℝ\): for \(X = \{1\}\),
+\(f^{-1}(f(X)) = f^{-1}(\{1\}) = \{{−}1, 1\} ≠ X\); for
+\(S = \{{−}1, 1\}\), \(f^{-1}(S) = \{{−}1, 1\}\) and
+\(f(f^{-1}(S)) = \{1\} ≠ S\).}

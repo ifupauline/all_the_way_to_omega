@@ -1,0 +1,184 @@
+\sectionpage{5}{Statements and connectives}{after Houston, chapter 6\par\lab{You need} \xref{sec-I-1}{section 1} (union, intersection and complement, for the
+pictures)}
+
+
+\head{The question}
+
+What counts as a statement in mathematics? And when we join statements
+with ``and'', ``or'' and ``not'', how do we know whether the result is
+true?
+
+\head{The idea}
+
+A statement is a sentence that is true or false. Think of all possible
+situations as the points of a box. A statement \(P\) is true in some of
+them and false in the others, so it cuts out a region. Joining
+statements means combining regions.
+
+\figIfiveConnectives
+
+In mathematics, ``or'' is inclusive: \(P ∨ Q\), read ``\(P\) or \(Q\)'',
+is true when both are true.
+
+\seeit{\seelink{and-or-not}{And, or, not}}
+
+\head{Statements}
+
+\nexttarget{it-\bookid-5.1}\statement{Definition 5.1}{Statement}{}{A \emph{statement} is a sentence that is either true or false, but not
+both.}
+
+``\(x > 3\)'' is not yet a statement: its truth depends on \(x\). It
+becomes one when \(x\) is fixed or quantified
+(\xref{sec-I-7}{section 7}). A statement can be true or false without
+anyone knowing which: ``the number of people alive at noon today is
+even'' is a statement, though nobody will ever check it.
+
+Classical logic rests on the \emph{law of the excluded middle}: every
+statement is true or false, with nothing in between. The sentence ``this
+sentence is false'', which refers to itself, is therefore not a
+statement: assuming it true makes it false, and assuming it false makes
+it true.
+
+\head{And, or, not}
+
+\nexttarget{it-\bookid-5.2}\statement{Definition 5.2}{Connectives}{}{Let \(P\) and \(Q\) be statements. The \emph{conjunction} \(P ∧ Q\)
+(``\(P\) and \(Q\)'') is true when both \(P\) and \(Q\) are true. The
+\emph{disjunction} \(P ∨ Q\) (``\(P\) or \(Q\)'') is true when at least
+one of them is true. The \emph{negation} \(¬P\) (``not \(P\)'') is true
+exactly when \(P\) is false. The table lists every case
+\((T = \operatorname{true}, F = \operatorname{false})\).
+
+\par\vspace{6pt}\noindent{\small\begin{tabular}{@{}lllll@{}}\toprule
+\leavevmode{\sffamily\bfseries\color{ac} \(P\)} & \leavevmode{\sffamily\bfseries\color{ac} \(Q\)} & \leavevmode{\sffamily\bfseries\color{ac} \(P ∧ Q\)} & \leavevmode{\sffamily\bfseries\color{ac} \(P ∨ Q\)} & \leavevmode{\sffamily\bfseries\color{ac} \(¬P\)} \\\midrule
+\(T\) & \(T\) & \(T\) & \(T\) & \(F\) \\
+\(T\) & \(F\) & \(F\) & \(T\) & \(F\) \\
+\(F\) & \(T\) & \(F\) & \(T\) & \(T\) \\
+\(F\) & \(F\) & \(F\) & \(F\) & \(T\) \\
+\bottomrule\end{tabular}}\par\vspace{8pt}}
+
+Mathematical language is more literal than everyday speech. ``Assume one
+of \(m\) or \(n\) is odd'' allows both to be odd. A double negative
+always makes a positive. And a statement says no more than its words:
+``there are two coins on the table'' is true when there are three. Write
+``exactly'' when you mean it.
+
+\head{When two expressions say the same}
+
+\nexttarget{it-\bookid-5.3}\statement{Definition 5.3}{Logical equivalence}{}{Two expressions built from statements \(P\), \(Q\), \(\ldots\) with the
+connectives are \emph{logically equivalent}, written \(≡\), if they have
+the same truth value in every row of the truth table, that is, for every
+choice of truth values of \(P\), \(Q\), \(\ldots\). An expression that
+is true in every row is a \emph{tautology}; one that is false in every
+row is a \emph{contradiction}.}
+
+Two expressions are logically equivalent when they have the same truth
+table, so one can always replace the other in a proof.
+
+\nexttarget{it-\bookid-5.4}\statement{Theorem 5.4}{Laws of logic}{}{For all statements \(P\), \(Q\) and \(R\):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{double negation:} \(¬¬P ≡ P\);
+\item
+  \emph{De Morgan's laws:} \(¬(P ∧ Q) ≡ ¬P ∨ ¬Q\) and
+  \(¬(P ∨ Q) ≡ ¬P ∧ ¬Q\);
+\item
+  \emph{distributive laws:} \(P ∧ (Q ∨ R) ≡ (P ∧ Q) ∨ (P ∧ R)\) and
+  \(P ∨ (Q ∧ R) ≡ (P ∨ Q) ∧ (P ∨ R)\);
+\item
+  \emph{excluded middle:} \(P ∨ ¬P\) is a tautology, and \(P ∧ ¬P\) is a
+  contradiction.
+\end{itemize}}
+
+Each law can be checked with a truth table. With \(n\) letters the table
+has \(2^{n}\) rows: 2 rows for one letter, 4 for two, 8 for three.
+
+\head{De Morgan's laws}
+
+De Morgan's laws mirror the set identities of \xref{sec-I-1}{section 1}:
+the complement of \(A ∩ B\) is the union of the complements.
+
+\figIfiveMorgan
+
+Logic and sets share one structure, called a Boolean algebra. This is a
+first glimpse of a link between logic and structure that runs through
+the whole book and ends in topos theory (Books VII and VIII).
+
+\head{Proof, step by step: De Morgan's laws (Theorem 5.4)}
+
+\begin{steps}
+\step{List every case.}{By \xref{it-I-5.3}{Definition 5.3}, two expressions are equivalent when
+they agree in every row, so we need all of them.}{\(P\) and \(Q\) can each be true or false, which gives the four rows
+\textit{TT}, \textit{TF}, \textit{FT}, \textit{FF}.}
+\step{The left side.}{The rules of \xref{it-I-5.2}{Definition 5.2}, applied one connective at
+a time, from the inside out.}{Compute \(¬(P ∧ Q)\) row by row. \(P ∧ Q\) reads \(T\), \(F\), \(F\),
+\(F\), so \(¬(P ∧ Q)\) reads \(F\), \(T\), \(T\), \(T\).}
+\step{The right side.}{The same rules; an ``or'' is false only when both parts are false.}{Compute \(¬P ∨ ¬Q\). \(¬P\) reads \(F\), \(F\), \(T\), \(T\) and \(¬Q\)
+reads \(F\), \(T\), \(F\), \(T\), so \(¬P ∨ ¬Q\) reads \(F\), \(T\),
+\(T\), \(T\).}
+\step{Compare.}{\xref{it-I-5.3}{Definition 5.3}.}{Both columns read \(F\), \(T\), \(T\), \(T\), so \(¬(P ∧ Q) ≡ ¬P ∨ ¬Q\).}
+\step{Get the second law from the first.}{A law about all statements can be applied to any statements we like, and
+expressions with the same truth table still have the same truth table
+after both are negated.}{The first law holds for all statements, so also for \(¬P\) and \(¬Q\):
+\(¬(¬P ∧ ¬Q) ≡ ¬¬P ∨ ¬¬Q ≡ P ∨ Q\). Negating both sides gives
+\(¬P ∧ ¬Q ≡ ¬(P ∨ Q)\), using double negation once more. ∎}
+\end{steps}
+
+\head{Example: negating ``even and greater than 10''}
+
+Negate, for an integer \(n\), ``\(n\) is even and \(n > 10\)''. By De
+Morgan, the negation is ``\(n\) is not even or \(n\) is not greater than
+10'', that is, ``\(n\) is odd or \(n ≤ 10\)''.
+
+Check: for \(n = 12\) the original is true and the negation false; for
+\(n = 7\) the original is false and the negation true.
+
+\begin{mistakes}
+\mistake{Negating ``and'' as ``and''.}{The negation of ``\(n\) is even and \(n > 10\)'' is not ``\(n\) is odd
+and \(n ≤ 10\)'': for \(n = 4\) both sentences are false. The correct
+negation is ``\(n\) is odd or \(n ≤ 10\)''.}
+\mistake{Reading ``or'' as exclusive.}{``\(m\) or \(n\) is odd'' includes the case where both are odd. For the
+exclusive meaning, write ``exactly one of \(m\) and \(n\) is odd''.}
+\mistake{Reading more into a statement than its words.}{``There are two coins on the table'' is true when there are three. Write
+``exactly two'' if that is what you mean.}
+\mistake{Calling ``\(x^{2} = 4\)'' true or false before \(x\) is known.}{It is a statement only once \(x\) is given, or once it is quantified
+(``for all \(x\)'', ``there is an \(x\)'').}
+\end{mistakes}
+
+\takeaway{Negation turns ``and'' into ``or'' and ``or'' into ``and'', and negates
+each part. Two expressions are equivalent when they agree in every row
+of the truth table.}
+
+\exercisehead{Exercises}
+
+\exercise{5.2}{}{}{Write the truth table of \(¬(P ∧ ¬Q)\).}
+\exercise{5.3}{}{}{Verify \(¬(P ∨ Q) ≡ ¬P ∧ ¬Q\) with a truth table.}
+\exercise{5.4}{}{}{Negate: ``the function is continuous and bounded''.}
+\exercise{5.5}{}{}{Negate, for a real number \(x\): ``\(x < 0\) or \(x > 5\)''. Simplify
+the result.}
+\exercise{5.8}{◆}{}{Express ``\(P\) or \(Q\), but not both'' using only \(∧\), \(∨\) and
+\(¬\).}
+\exercise{5.12}{◆}{}{Negate, for real numbers \(x\) and \(y\): ``\(x ≥ 0\) and (\(y < 1\) or
+\(y > 4\))''. Simplify the result.}
+\exercise{5.13}{◆}{}{Prove the second distributive law, \(P ∨ (Q ∧ R) ≡ (P ∨ Q) ∧ (P ∨ R)\),
+without writing all 8 rows: split into the cases \(P\) true and \(P\)
+false.}
+\exercise{5.15}{★}{}{(a) How many different columns can the truth table of an expression in
+the two letters \(P\) and \(Q\) have?
+
+(b) Show that every such column is the column of some expression built
+from \(P\) and \(Q\) using only \(∧\), \(∨\) and \(¬\).}
+
+\hinthead
+
+\hint{5.8}{The expression must be true in exactly two rows. Combine ``at least
+one'' with ``not both''.}
+\hint{5.12}{Name the parts \(A =\) ``\(x ≥ 0\)'', \(B =\) ``\(y < 1\)'', \(C =\)
+``\(y > 4\)'', and negate \(A ∧ (B ∨ C)\) in two steps.}
+\hint{5.13}{If \(P\) is true, both sides are true. What is left of each side when
+\(P\) is false?}
+\hint{5.15}{(a) A column has four entries. (b) For one row, say \(P\) true and \(Q\)
+false, find an expression that is true in that row only.}

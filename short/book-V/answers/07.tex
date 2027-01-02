@@ -1,0 +1,36 @@
+\answerhead{sec-\bookid-7}{7}{Constructions with sets}
+
+\answer{7.1}{}{An element \(a ∈ A\) corresponds to the map \(\hat{a}\;{:}\;1 → A\) with
+value \(a\), and a map \(x\;{:}\;1 → A\) to its value \(x(⋆)\); these
+are inverse. For \(f\;{:}\;A → B\), \(f ∘ \hat{a}\) is the map with
+value \(f(a)\), which is the map corresponding to \(f(a)\): the
+bijection is natural. ∎}
+\answer{7.8}{}{\(\{x ∈ ℝ\;{:}\;x^{2} = x\} = \{0, 1\}\), with its inclusion into \(ℝ\).}
+\answer{7.9}{}{By \xref{it-V-7.11}{Theorem 7.11}, \(\bar{g} ↦ \bar{g} ∘ π\) is a
+bijection from functions \(ℝ/{{∼}} → ℝ\) to functions \(g\;{:}\;ℝ → ℝ\)
+that are constant on classes. Such a \(g\) satisfies
+\(g(x + 1) = g(x)\), since \(x + 1 ∼ x\).
+
+Conversely, if \(g(x + 1) = g(x)\) for all \(x\), then
+\(g(x + n) = g(x)\) for every \(n ∈ ℤ\) (by induction for \(n ≥ 0\); for
+\(n < 0\), the case \({−}n > 0\) at the point \(x + n\) gives
+\(g(x) = g((x + n) + ({−}n)) = g(x + n)\)), so \(g\) is constant on each
+class \(x + ℤ\). ∎}
+\answer{7.13}{}{In a pair \((a, u) ∈ P\) we have \(u = f(a)\), so \((a, u) ↦ a\) is
+injective on \(P\), and its image is
+\(\{a ∈ A\;{:}\;f(a) ∈ U\} = f^{-1}(U)\). So \((a, u) ↦ a\) is a
+bijection \(P → f^{-1}(U)\), with inverse \(a ↦ (a, f(a))\), and
+composing it with the inclusion \(f^{-1}(U) → A\) gives the projection
+\(P → A\). ∎}
+\answer{7.15}{Cantor's diagonal argument builds the set \(\{a\;{:}\;a ∉ φ(a)\}\),
+which in the language of maps is \(a ↦\) not\((φ(a)(a))\). Asking what
+property of ``not'' the argument uses leads to the answer: only that it
+has no fixed point. Replacing ``not'' by an arbitrary \(t\) gives this
+form, which Lawvere found and which works in any cartesian closed
+category.}{Suppose \(φ\) is surjective, and let \(t\;{:}\;2 → 2\) be any map. The
+function \(g(a) = t(φ(a)(a))\) is an element of \(2^{A}\), so
+\(g = φ(a_{0})\) for some \(a_{0} ∈ A\). Then
+\(φ(a_{0})(a_{0}) = g(a_{0}) = t(φ(a_{0})(a_{0}))\), so the element
+\(φ(a_{0})(a_{0})\) of 2 is a fixed point of \(t\). But negation
+\(({\operatorname{true}} ↦ \operatorname{false}, {\operatorname{false}} ↦ \operatorname{true})\)
+has no fixed point. So \(φ\) is not surjective. ∎}

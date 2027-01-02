@@ -1,0 +1,45 @@
+\answerhead{sec-\bookid-10}{10}{Kripke semantics}
+
+\answer{10.2}{}{Use Model B with \(p\) at \(k_{1}\) and \(q\) at \(k_{2}\). No node
+forces both \(p\) and \(q\), so \(k_{0} ⊩ ¬(p ∧ q)\). But \(k_{0} ⊮ ¬p\)
+(\(k_{1}\) forces \(p\)) and \(k_{0} ⊮ ¬q\) (\(k_{2}\) forces \(q\)), so
+\(k_{0} ⊮ ¬p ∨ ¬q\). Hence \(k_{0}\) does not force the implication, and
+by \xref{it-VI-10.7}{Theorem 10.7} it is not derivable. ∎}
+\answer{10.4}{}{Induction on \(φ\). For atoms it is the definition of \(v\); \(⊥\) is
+neither forced nor true; \(∧\) and \(∨\) follow from the induction
+hypothesis. For \(φ → ψ\): the only \(l ≥ k\) is \(k\), so \(k ⊩ φ → ψ\)
+iff (\(k ⊩ φ\) implies \(k ⊩ ψ\)) iff (\(v\) makes \(φ\) true implies
+\(v\) makes \(ψ\) true) iff \(v\) makes \(φ → ψ\) true. Now \(v\) makes
+\(φ ∨ ¬φ\) true for every \(φ\), so \(k ⊩ φ ∨ ¬φ\). ∎}
+\answer{10.5}{}{If every node forces \(φ\), so does \(k_{0}\). Conversely, if
+\(k_{0} ⊩ φ\), then every node \(l\) satisfies \(k_{0} ≤ l\), so
+\(l ⊩ φ\) by persistence (\xref{it-VI-10.3}{Lemma 10.3}). ∎}
+\answer{10.10}{Model A will not do, since there \(k_{0}\) forces \(¬¬p\) but not \(p\).
+To make \(¬¬p → p\) hold at \(k_{0}\), no node may force \(¬¬p\) without
+forcing \(p\); a second branch on which \(p\) never appears does this,
+while the first branch still blocks \(¬p\).}{Take \(k_{1}\) and \(k_{2}\) above \(k_{0}\), not comparable, with \(p\)
+forced at \(k_{1}\) only. Which nodes force \(¬¬p\)? \(k_{1}\) does;
+\(k_{2}\) does not (nothing above it forces \(p\)); \(k_{0}\) does not,
+because \(k_{2}\) lies above it. So the only node forcing \(¬¬p\) is
+\(k_{1}\), which forces \(p\), and therefore \(k_{0} ⊩ ¬¬p → p\). But
+\(k_{0} ⊮ p\), and \(k_{0} ⊮ ¬p\) because of \(k_{1}\); so
+\(k_{0} ⊮ p ∨ ¬p\), and \(k_{0}\) does not force the implication.
+
+The converse \((p ∨ ¬p) → (¬¬p → p)\) is derivable: the derivation in
+the proof of \xref{it-VI-9.8}{Proposition 9.8} derives \(¬¬p → p\) from
+\(p ∨ ¬p\), and \({→}\mathrm{I}\) finishes. ∎}
+\answer{10.13}{Classically, the proof splits on \(r ∨ ¬r\). Make \(r\) undecided at the
+bottom, and let the element for which \(P\) fails appear only when \(r\)
+becomes true.}{Two nodes \(k_{0} ≤ k_{1}\): \(k_{0}\) has domain \(\{0\}\) and forces
+\(P(0)\); \(k_{1}\) has domain \(\{0, 1\}\) and forces \(P(0)\) and
+\(r\). This is a Kripke model.
+
+\emph{Antecedent:} we check, for every node \(l ≥ k_{0}\) and every
+\(a ∈ D(l)\), that \(l ⊩ r ∨ P(a)\). At \(k_{0}\), \(a = 0\): \(P(0)\).
+At \(k_{1}\), \(a = 0\): \(P(0)\); \(a = 1\): \(r\). So
+\(k_{0} ⊩ ∀x\,(r ∨ P(x))\).
+
+\emph{Consequent:} \(k_{0} ⊮ r\), and \(k_{0} ⊮ ∀x\,P(x)\), because
+\(k_{1} ⊮ P(1)\). So \(k_{0} ⊮ r ∨ ∀x\,P(x)\), and the implication fails
+at \(k_{0}\). Classically it is valid: if \(r\) is false, every \(x\)
+satisfies \(P(x)\). ∎}

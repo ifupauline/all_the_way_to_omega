@@ -1,0 +1,52 @@
+\answerhead{sec-\bookid-5}{5}{Continuous maps and homeomorphisms}
+
+\answer{5.1}{}{Four. The open sets of \(S\) are \(∅\), \(\{1\}\) and \(S\), with
+preimages \(∅\) and \(X\) for the first and last. So \(f\) is continuous
+exactly when \(f^{-1}(\{1\})\) is open in \(X\), that is, one of \(∅\),
+\(\{a\}\), \(\{a, b\}\), \(X\). The four continuous maps send to 1
+exactly the points of: none (the constant map 0), \(a\) only, \(a\) and
+\(b\), or all three (the constant map 1).}
+\answer{5.5}{}{In a discrete space every subset is open, so every preimage is open. An
+indiscrete space \(Y\) has only the open sets \(∅\) and \(Y\), whose
+preimages are \(∅\) and \(X\), both open. ∎}
+\answer{5.10}{List the open sets of the target and see which of them actually
+constrain \(f\).}{(a) The preimages of \(∅\) and \(S\) are \(∅\) and \(X\), always open.
+So the only condition in \xref{it-IV-5.1}{Definition 5.1} is that
+\(f^{-1}(\{1\})\) be open. ∎
+
+(b) The identity and the two constant maps are continuous. The swap
+\(σ\), with \(σ(0) = 1\) and \(σ(1) = 0\), is not:
+\(σ^{-1}(\{1\}) = \{0\}\), which is not open in \(S\). The only
+bijections \(S → S\) are the identity and \(σ\), so the identity is the
+only homeomorphism.
+
+By (a), continuous maps \(X → S\) correspond exactly to open sets of
+\(X\), via \(f ↦ f^{-1}(\{1\})\); \xref{sec-IV-11}{section 11} builds on
+this.}
+\answer{5.13}{In a finite space, the open sets are the up-sets, so continuity, a
+statement about open sets, must become a statement about the preorder.}{(a) Let \(x ≤ x^{\prime}\) and let \(V\) be a neighbourhood of \(f(x)\).
+Then \(f^{-1}(V)\) is open and contains \(x\), so it contains
+\(x^{\prime}\), by the definition of \(x ≤ x^{\prime}\). So
+\(f(x^{\prime}) ∈ V\). As \(V\) was arbitrary, \(f(x) ≤ f(x^{\prime})\).
+∎
+
+(b) Every open set \(V\) of \(Y\) is an up-set: if \(y ∈ V\) and
+\(y ≤ y^{\prime}\), then \(y^{\prime} ∈ V\) by the definition of
+\(y ≤ y^{\prime}\). Let \(V\) be open in \(Y\), \(x ∈ f^{-1}(V)\) and
+\(x ≤ x^{\prime}\). Then \(f(x) ≤ f(x^{\prime})\) and \(f(x) ∈ V\), so
+\(f(x^{\prime}) ∈ V\). So \(f^{-1}(V)\) is an up-set of \(X\), and since
+\(X\) is finite it is open by \xref{it-IV-1.10}{Theorem 1.10} (b). ∎
+
+With (a), the continuous maps between finite spaces are the monotone
+maps, just as \xref{it-IV-1.10}{Theorem 1.10} identifies their
+topologies with preorders.}
+\answer{5.14}{``Closed'' is hard to check directly; its complement, ``\(f\) and \(g\)
+differ'', is a property that persists near a point once Hausdorff
+separates the two values.}{Let \(x\) be a point with \(f(x) ≠ g(x)\). Since \(Y\) is Hausdorff,
+there are disjoint open sets \(U ∋ f(x)\) and \(V ∋ g(x)\). Then
+\(W = f^{-1}(U) ∩ g^{-1}(V)\) is open and contains \(x\), and for
+\(w ∈ W\), \(f(w) ∈ U\) and \(g(w) ∈ V\), so \(f(w) ≠ g(w)\). Hence the
+complement of \(\{f = g\}\) is open, and \(\{f = g\}\) is closed. ∎
+
+If \(f = g\) on \(A\), then \(\{f = g\}\) is a closed set containing
+\(A\), so it contains \(\overline{A} = X\). ∎}

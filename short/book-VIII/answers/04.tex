@@ -1,0 +1,48 @@
+\answerhead{sec-\bookid-4}{4}{Inverse images of sheaves}
+
+\answer{4.14}{A left adjoint must add as little as possible; over sets not contained
+in \(U\) that is nothing.}{\emph{Sheaf.} If \(V ⊆ U\), a cover of \(V\) consists of subsets of
+\(U\), and \(F\) is a sheaf. If \(V\) is not contained in \(U\), then in
+every cover of \(V\) some member \(V_{i}\) is not contained in \(U\),
+and \((j_{!}F)(V_{i}) = ∅\). So there is no compatible family, and
+\((j_{!}F)(V) = ∅\) is the right value.
+
+\emph{Adjunction.} An arrow \(j_{!}F → G\) has components
+\(F(V) → G(V)\) for \(V ⊆ U\), compatible with restriction, and the
+empty function for other \(V\). So it is the same as an arrow
+\(F → G|U = j^{*}G\), naturally in \(F\) and \(G\). ∎}
+\answer{4.15}{The formula approximates \(f(U)\), which is not open, by open sets from
+outside; for a sheaf statement it is enough to get the stalks right.}{\emph{Presheaf.} For \(U^{\prime} ⊆ U\), every \(V ⊇ f(U)\) contains
+\(f(U^{\prime})\), which gives maps \(P(U) → P(U^{\prime})\). Write
+\([s]\) for the class of \(s ∈ G(V)\) in \(P(U)\). The colimit is
+filtered, since \(V ∩ V^{\prime} ⊇ f(U)\) when \(V\),
+\(V^{\prime} ⊇ f(U)\).
+
+\emph{The arrow.} For \(s ∈ G(V)\) with \(f(U) ⊆ V\), \(U ⊆ f^{-1}(V)\),
+and we put \(h_{U}([s]) = t_{s}|U ∈ (f^{*}G)(U)\). If \(r\) is another
+element with the same class, \(s\) and \(r\) agree on some
+\(V^{\prime} ⊇ f(U)\), so \(t_{s}\) and \(t_{r}\) agree on
+\(f^{-1}(V^{\prime}) ⊇ U\). So \(h\;{:}\;P → f^{*}G\) is well defined,
+and it is natural.
+
+\emph{Stalks.} A germ of \(P\) at \(x\) is given by some \(s ∈ G(V)\)
+and \(U ∋ x\) with \(f(U) ⊆ V\). Let \([s] ∈ P(U)\) and
+\([r] ∈ P(U^{\prime})\) have the same germ at \(x\). Then \(s\) and
+\(r\) agree on some open set containing \(f(W)\), for some open
+\(W ∋ x\), so they have the same germ at \(f(x)\). Conversely, let \(s\)
+and \(r\) agree on an open \(V^{\prime} ∋ f(x)\). Put
+\(W = U ∩ U^{\prime} ∩ f^{-1}(V^{\prime}) ∋ x\). Then
+\(f(W) ⊆ V^{\prime}\), so \([s]\) and \([r]\) have the same image in
+\(P(W)\).
+
+And every germ of \(G\) at \(f(x)\) occurs: for \(s ∈ G(V)\) take
+\(U = f^{-1}(V)\). So \(P_{x}\) is in bijection with the stalk of \(G\)
+at \(f(x)\), and \(h_{x}\) is the bijection of
+\xref{it-VIII-4.5}{Definition 4.5}. By \xref{it-VIII-3.8}{Theorem 3.8},
+\(h\) factors as \(σ ∘ η_{P}\) with \(σ\;{:}\;a(P) → f^{*}G\) bijective
+on stalks, so \(σ\) is an isomorphism.
+
+\emph{Example.} Let \(X = \{0, 1\}\) be discrete, \(Y = 1\) and
+\(G = \{a, b\}\) with \(a ≠ b\). Then \(P(U) = \{a, b\}\) for \(U ≠ ∅\),
+and \(P(∅) = G(∅)\) has one element. This is the constant presheaf,
+which is not a sheaf (\xref{sec-VII-23}{Book VII, section 23}). ∎}

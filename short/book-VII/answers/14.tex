@@ -1,0 +1,46 @@
+\answerhead{sec-\bookid-14}{14}{Functor categories as toposes}
+
+\answer{14.7}{}{Identify each arrow \(0 → q\) with \(q\). A sieve is a subset closed
+under moving up, so the sieves are \(∅\), \(\{2\}\), \(\{1, 2\}\) and
+\(\{0, 1, 2\}\).}
+\answer{14.8}{}{\(χ_{0}(x) = \{1_{0}, f\}\), since \(x ∈ F(0)\) (and then
+\(G(f)(x) = z ∈ F(1)\)). \(χ_{0}(y) = \{f\}\), since \(y ∉ F(0)\) but
+\(G(f)(y) = z ∈ F(1)\). \(χ_{1}(z) = \{1_{1}\}\). In the names of the
+Example: \(χ_{0}(x) = 1\), \(χ_{0}(y) = \tfrac12\), \(χ_{1}(z) = 1\).}
+\answer{14.10}{Make \(F\) empty at stage 0, so that \(G(0)^{F(0)}\) is trivially
+non-empty, but non-empty at the later stage, where \(G\) has nothing.}{The functor \(𝒞(0, {−})\) has values \(\{1_{0}\}\) at 0 and \(\{f\}\) at
+1, so it is terminal, and \(𝒞(0, {−}) × F ≅ F\). So the value of
+\(G^{F}\) at 0 is the set of natural transformations \(F ⇒ G\). Since
+\(F(1) = \{∗\}\) is not empty and \(G(1) = ∅\), there is no map
+\(F(1) → G(1)\), so this set is empty. But \(G(0)^{F(0)} = ∅^{∅}\) has
+one element, the empty function. So exponentials are not pointwise: an
+element of \(G^{F}\) at stage 0 must also take care of stage 1.}
+\answer{14.14}{A subfunctor of 1 only records \emph{where} it is non-empty; the
+subfunctor condition becomes a closure condition on that set.}{A subobject of 1 is a subfunctor \(F\)
+(\xref{it-VII-14.2}{Proposition 14.2}), with \(F(a) = ∅\) or
+\(F(a) = \{0\}\). Let \(U = \{a\;{:}\;F(a) = \{0\}\}\). If \(a ∈ U\) and
+\(f\;{:}\;a → b\), then \(1(f)\) maps \(F(a)\) into \(F(b)\), so
+\(F(b) ≠ ∅\) and \(b ∈ U\): \(U\) is closed upward. Conversely, a
+closed-upward \(U\) gives the subfunctor with \(F(a) = \{0\}\) for
+\(a ∈ U\) and \(∅\) otherwise. These are inverse, and \(F ⊆ F^{\prime}\)
+iff \(U ⊆ U^{\prime}\). Intersections and unions of closed-upward sets
+are closed upward, so they are the meets and joins. ∎}
+\answer{14.15}{List the arrows out of each object first; then a truth value is a
+compatible choice of one sieve per object, and the compatibility
+conditions come from the non-identity arrows.}{Arrows out of \(a\): \(1_{a}\), \(f\), \(g\); out of \(b\): \(1_{b}\). A
+sieve on $a$ containing \(1_{a}\) is maximal; otherwise it is any subset
+of \(\{f, g\}\), since \(f\) and \(g\) can only be composed on the left
+with \(1_{b}\). So
+\(Ω(a) = \{∅, \{f\}, \{g\}, \{f, g\}, \{1_{a}, f, g\}\}\), five
+elements, and \(Ω(b) = \{∅, \{1_{b}\}\}\).
+
+\(Ω(f)(S) = \{h\;{:}\;h ∘ f ∈ S\}\), with \(h = 1_{b}\) the only
+candidate, so \(Ω(f)(S) = \{1_{b}\}\) if \(f ∈ S\) and \(∅\) otherwise;
+likewise for \(Ω(g)\).
+
+A truth value is a pair \((t_{a}, t_{b})\) with
+\(Ω(f)(t_{a}) = t_{b} = Ω(g)(t_{a})\), by naturality along \(f\) and
+\(g\). So \(t_{a}\) contains both \(f\) and \(g\) or neither:
+\(t_{a} ∈ \{∅, \{f, g\}, \{1_{a}, f, g\}\}\), and \(t_{b}\) is
+determined. There are 3 truth values, so \(\mathbf{Set}^{𝒞}\) is not
+bivalent. ∎}

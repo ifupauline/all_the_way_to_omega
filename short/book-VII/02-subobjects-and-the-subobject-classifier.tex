@@ -1,0 +1,311 @@
+\sectionpage{2}{Subobjects and the subobject classifier}{after Goldblatt, §4.1--4.2 and §4.8\par\lab{You need} \xref{sec-VII-1}{section 1} (elements, the pullback lemma, small facts
+about monics); \xref{sec-V-7}{Book V, section 7} (subsets as maps into
+2); \xref{sec-V-12}{Book V, section 12} (pullbacks, monic maps)}
+
+
+\head{The question}
+
+What is a ``subset'' in a category whose objects show no elements? And
+what plays the role of the set \(\{0, 1\}\), the answers ``no'' and
+``yes'' to the question whether a point lies in the subset?
+
+\head{The idea}
+
+In \(\mathbf{Set}\), a subset \(A\) of \(D\) and its characteristic
+function \(χ_{A}\) carry the same information: \(A\) is recovered as
+\(χ_{A}^{-1}(1)\), the inverse image of ``true''.
+
+\figVIItwoIdea
+
+The \(Ω\)-axiom (\xref{it-VII-2.4}{Definition 2.4}) turns this into a
+property that any category may or may not have. Monics play the role of
+subsets, pullbacks the role of inverse images, and \(Ω\) the role of the
+set \(\{0, 1\}\) of truth values. The axiom says: there is one object of
+truth values and one value ``true'', and every subobject is the inverse
+image of true along exactly one arrow.
+
+\seeit{\seelink{omega}{\(Ω\), the object of truth values}}
+
+\Needspace{16\baselineskip}
+
+\head{Subobjects}
+
+\nexttarget{it-\bookid-2.1}\statement{Definition 2.1}{Subobject}{Goldblatt, §4.1}{Let \(𝒞\) be a category. A \emph{subobject} of an object \(d\) is a
+monic arrow \(f\;{:}\;a ↣ d\). For subobjects \(f\;{:}\;a ↣ d\) and
+\(g\;{:}\;b ↣ d\), write \(f ⊆ g\) if \(f\) factors through \(g\), that
+is \(f = g ∘ h\) for some arrow \(h\;{:}\;a → b\). Write \(f ≃ g\) if
+\(f ⊆ g\) and \(g ⊆ f\).
+
+Strictly, a subobject of \(d\) is an equivalence class of monics into
+\(d\) under \(≃\); \(\operatorname{Sub}(d)\) is the set of these
+classes, ordered by \(⊆\).}
+
+Two different monics can be ``the same subset'': in \(\mathbf{Set}\),
+every injection \(f\;{:}\;A → D\) is \(≃\) to the inclusion of its image
+\(f(A) ⊆ D\). That is why a subobject is a class of monics. In a general
+category we cannot pick a canonical representative, so we use any one
+and check that what we say does not depend on the choice.
+
+\nexttarget{it-\bookid-2.2}\statement{Lemma 2.2}{Order and equivalence of monics}{Goldblatt, §4.1}{Let \(f\), \(g\) be monics into \(d\).
+
+(a) The relation \(⊆\) is reflexive and transitive, and \(≃\) is an
+equivalence relation.
+
+(b) If \(f = g ∘ h\), then \(h\) is monic, and it is the only arrow with
+\(f = g ∘ h\).
+
+(c) If \(f = g ∘ h\) and \(g = f ∘ k\), then \(h\) and \(k\) are inverse
+isos (\xref{ex-VII-2.3}{exercise 2.3}).}
+
+So \(\operatorname{Sub}(d)\) is a partially ordered set, and \(f ≃ g\)
+exactly when \(f = g ∘ h\) for an iso \(h\). In practice we work with
+representatives and write ``the subobject \(f\)'' for its class, as
+Goldblatt does.
+
+\nexttarget{it-\bookid-2.3}\statement{Definition 2.3}{Membership}{Goldblatt, §4.8}{Let \(𝒞\) have a terminal object. An element \(x\;{:}\;1 → d\) is a
+\emph{member} of a subobject \(f\;{:}\;a ↣ d\), written \(x ∈ f\), if
+\(x\) factors through \(f\).}
+
+\figVIItwoTriangles
+
+\Needspace{18\baselineskip}
+
+\head{The subobject classifier}
+
+\nexttarget{it-\bookid-2.4}\statement{Definition 2.4}{Subobject classifier}{Goldblatt, §4.2}{Let \(𝒞\) have a terminal object 1. A \emph{subobject classifier} is an
+object \(Ω\) with an arrow true : \(1 → Ω\) (also written \(⊤\))
+satisfying the \emph{\(Ω\)-axiom}: for every monic \(f\;{:}\;a ↣ d\)
+there is exactly one arrow \(χ_{f}\;{:}\;d → Ω\) such that the square
+
+\display{\chi_f \circ f = \mathrm{true} \circ {!}_a}
+
+is a pullback, that is: \(f\) is a pullback of true along \(χ_{f}\). The
+arrow \(χ_{f}\) is the \emph{character} of \(f\). For every object \(d\)
+we write
+\({\operatorname{true}_{d}} = {\operatorname{true}} ∘ {!}_{d}\;{:}\;d → Ω\).}
+
+\figVIItwoClassifier
+
+The word ``exactly'' matters. In \(\mathbf{Set}\) the uniqueness of
+\(χ_{A}\) comes from asking for a \emph{pullback}, not just a commuting
+square: with \(f\) the inclusion of \(A\), the square
+\(χ ∘ f = {\operatorname{true}} ∘ {!}\) only says that \(χ\) is 1 on
+\(A\), while the pullback condition also says that \(χ\) is 0 outside
+\(A\).
+
+\figVIItwoExactly
+
+By \xref{it-VII-1.6}{Proposition 1.6} (e), true is monic: it is itself a
+subobject of \(Ω\).
+
+\head{There is only one classifier}
+
+\nexttarget{it-\bookid-2.5}\statement{Proposition 2.5}{Uniqueness}{Goldblatt, §4.2}{A subobject classifier is unique up to isomorphism: if (\(Ω\), true) and
+\((Ω^{\prime}, \operatorname{true}^{\prime})\) are subobject
+classifiers, there is an iso \(u\;{:}\;Ω^{\prime} → Ω\) with
+\(u ∘ {\operatorname{true}^{\prime}} = \operatorname{true}\).}
+
+\emph{Proof.} First, the square with sides \(1_{1}\), true, true and
+\(1_{Ω}\) is a pullback: if \(1_{Ω} ∘ s = {\operatorname{true}} ∘ t\)
+for \(s\;{:}\;z → Ω\) and \(t\;{:}\;z → 1\), then \(s\) factors as
+\({\operatorname{true}} ∘ t\), and \(t\) is the only arrow \(z → 1\).
+So, by uniqueness in the \(Ω\)-axiom, the character of true with respect
+to (\(Ω\), true) is \(1_{Ω}\).
+
+Now let \(u\;{:}\;Ω^{\prime} → Ω\) be the character of
+\(\operatorname{true}^{\prime}\) with respect to (\(Ω\), true), and
+\(u^{\prime}\;{:}\;Ω → Ω^{\prime}\) the character of true with respect
+to \((Ω^{\prime}, \operatorname{true}^{\prime})\). Place the square of
+true (over \(u^{\prime}\)) next to the square of
+\(\operatorname{true}^{\prime}\) (over \(u\)), sharing the side
+\(\operatorname{true}^{\prime}\).
+
+\figVIItwoUnique
+
+Both are pullbacks, so the outer rectangle is a pullback
+(\xref{it-VII-1.5}{Lemma 1.5}): true is the pullback of true along
+\(u ∘ u^{\prime}\). By uniqueness, \(u ∘ u^{\prime} = 1_{Ω}\). In the
+same way \(u^{\prime} ∘ u = 1_{Ω^{\prime}}\). The square of
+\(\operatorname{true}^{\prime}\) commutes, so
+\(u ∘ {\operatorname{true}^{\prime}} = {\operatorname{true}} ∘ {!}_{1} = \operatorname{true}\).
+∎
+
+\head{In \(\mathbf{Set}\) the classifier is \(\{0, 1\}\)}
+
+\nexttarget{it-\bookid-2.6}\statement{Proposition 2.6}{The classifier of Set}{Goldblatt, §4.2}{In \(\mathbf{Set}\), let \(2 = \{0, 1\}\), true : \(\{0\} → 2\) the
+function with value 1, and for \(A ⊆ D\) let \(χ_{A}\;{:}\;D → 2\) be
+the characteristic function of \(A\) (\(χ_{A}(x) = 1\) if \(x ∈ A\), 0
+otherwise). Then (2, true) is a subobject classifier, and the character
+of the inclusion \(A ⊆ D\) is \(χ_{A}\).}
+
+This is \xref{it-V-7.6}{Book V, Proposition 7.6} (subsets are maps into
+2), now stated as a pullback property; the walkthrough below proves it.
+
+\head{Proof, step by step: characteristic functions classify subsets (Proposition 2.6)}
+
+Let \(A ⊆ D\), with inclusion \(i\), and let
+\({!}_{A}\;{:}\;A → \{0\}\).
+
+\begin{steps}
+\step{The square commutes.}{\(χ_{A}\) is 1 on \(A\).}{\(χ_{A}(i(x)) = 1 = \operatorname{true}({!}_{A}(x))\) for every
+\(x ∈ A\).}
+\step{It is a pullback.}{Every function into \(\{0\}\) equals \(t\), and the factorisation \(k\)
+is unique because \(i\) is injective.}{Let \(g\;{:}\;B → D\) and \(t\;{:}\;B → \{0\}\) satisfy
+\(χ_{A} ∘ g = {\operatorname{true}} ∘ t\). Then \(χ_{A}(g(b)) = 1\), so
+\(g(b) ∈ A\), for every \(b ∈ B\). So \(g\) factors as \(g = i ∘ k\)
+with \(k(b) = g(b)\), and then \({!}_{A} ∘ k = t\) automatically.}
+\step{Every \(φ\;{:}\;D → 2\) that gives a pullback is \(χ_{A}\).}{Pullbacks are unique up to unique isomorphism
+(\xref{it-V-15.4}{Book V, Corollary 15.4}), and an injective map that
+commutes with two inclusions is the inclusion of one subset in the
+other.}{Suppose the square with \(i\), true, \({!}_{A}\) and \(φ\) is a
+pullback. The set \(A_{φ} = \{x ∈ D\;{:}\;φ(x) = 1\}\), with its
+inclusion, is a pullback of true along \(φ\) (as in step 2). Two
+pullbacks of the same diagram are isomorphic over \(D\), and an
+isomorphism over \(D\) between two inclusions of subsets is an identity,
+so \(A = A_{φ}\). So \(φ(x) = 1\) exactly for \(x ∈ A\): \(φ = χ_{A}\).
+∎}
+\end{steps}
+
+\head{Subobjects are arrows into \(Ω\)}
+
+\nexttarget{it-\bookid-2.7}\statement{Theorem 2.7}{Subobjects are arrows into \(Ω\)}{Goldblatt, §4.2, Theorem}{Let \(𝒞\) have a terminal object, pullbacks and a subobject classifier
+(\(Ω\), true).
+
+(a) For monics \(f\) and \(g\) into \(d\), \(f ≃ g\) if and only if
+\(χ_{f} = χ_{g}\).
+
+(b) Every arrow \(φ\;{:}\;d → Ω\) is the character of a monic, namely of
+a pullback of true along \(φ\).
+
+(c) Let \(f\;{:}\;a ↣ d\) be monic and \(h\;{:}\;e → d\). A pullback
+\(f^{\prime}\;{:}\;a^{\prime} → e\) of \(f\) along \(h\) is monic, and
+its character is \(χ_{f} ∘ h\).
+
+Hence \(f ↦ χ_{f}\) is a bijection from \(\operatorname{Sub}(d)\) to
+\(𝒞(d, Ω)\), and it turns ``pull back along \(h\)'' into ``compose with
+\(h\)''.}
+
+\emph{Proof.} (a) Let \(f\;{:}\;a ↣ d\) and \(g\;{:}\;b ↣ d\). Suppose
+\(χ_{f} = χ_{g}\). The square of \(g\) commutes, so \(g\) and
+\({!}_{b}\) satisfy \(χ_{f} ∘ g = {\operatorname{true}} ∘ {!}_{b}\);
+since the square of \(f\) is a pullback, \(g\) factors through \(f\):
+\(g ⊆ f\). In the same way \(f ⊆ g\), so \(f ≃ g\).
+
+Conversely, let \(f = g ∘ k\) with \(k\) an iso. Then
+\(χ_{g} ∘ f = χ_{g} ∘ g ∘ k = {\operatorname{true}} ∘ {!}_{b} ∘ k = {\operatorname{true}} ∘ {!}_{a}\),
+so the square with \(f\) and \(χ_{g}\) commutes. It is a pullback: if
+\(χ_{g} ∘ s = {\operatorname{true}} ∘ t\), then \(s = g ∘ r\) for
+exactly one \(r\), so \(s = f ∘ (k^{-1} ∘ r)\), and this factorisation
+is unique because \(f\) is monic. By uniqueness in the \(Ω\)-axiom,
+\(χ_{f} = χ_{g}\).
+
+(b) Let \(f\;{:}\;a → d\), with \({!}_{a}\;{:}\;a → 1\), be a pullback
+of true along \(φ\). Since true is monic, so is \(f\)
+(\xref{it-VII-1.6}{Proposition 1.6} (d)). The pullback square of \(f\)
+has \(φ\) on its bottom side, so \(φ = χ_{f}\) by uniqueness in the
+\(Ω\)-axiom.
+
+(c) \(f^{\prime}\) is monic by \xref{it-VII-1.6}{Proposition 1.6} (d).
+Place the pullback square of \(f^{\prime}\) (over \(h\)) next to the
+square of \(f\) (over \(χ_{f}\)), sharing the side \(f\).
+
+\figVIItwoCompose
+
+Both are pullbacks, so the outer rectangle is a pullback
+(\xref{it-VII-1.5}{Lemma 1.5}): \(f^{\prime}\) is a pullback of true
+along \(χ_{f} ∘ h\). By uniqueness, the character of \(f^{\prime}\) is
+\(χ_{f} ∘ h\).
+
+Finally, by (a) the map \([f] ↦ χ_{f}\) is well defined on classes and
+injective, and by (b) it is surjective. ∎
+
+In particular the pullback of a subobject along \(h\) is well defined on
+classes: by (c), pullbacks of \(≃\) monics have the same character
+\(χ_{f} ∘ h\), so they are \(≃\) by (a). We write \(h^{*}(f)\) for this
+pullback; \xref{sec-VII-27}{section 27} studies
+\(h^{*}\;{:}\;\operatorname{Sub}(d) → \operatorname{Sub}(e)\) and its
+adjoints.
+
+In Book V language, when \(𝒞\) has pullbacks, Sub is a presheaf on
+\(𝒞\): a map \(h\;{:}\;e → d\) sends a subobject of \(d\) to its
+pullback along \(h\). The \(Ω\)-axiom says that the subobject true of
+\(Ω\) is a \emph{universal element} of this presheaf
+(\xref{it-V-11.1}{Book V, Definition 11.1}), so \(Ω\) \emph{represents}
+Sub (\xref{it-V-11.2}{Book V, Corollary 11.2}).
+\xref{it-VII-2.7}{Theorem 2.7} spells this out.
+
+\head{Example: the subobject classifier of \(\mathbf{Set}^{2}\)}
+
+In \(\mathbf{Set}^{2}\), the terminal object is (\(\{0\}\), \(\{0\}\)),
+pullbacks are computed in each component, and a monic is a pair of
+injections. So a subobject of \((A, B)\) is, up to \(≃\), a pair
+\((A^{\prime}, B^{\prime})\) of subsets \(A^{\prime} ⊆ A\),
+\(B^{\prime} ⊆ B\).
+
+\emph{The classifier.} Take \(Ω = (2, 2)\) and
+\({\operatorname{true}} =\) (true, true). For a subobject
+\((A^{\prime}, B^{\prime})\) of \((A, B)\), the pair
+\((χ_{A^{\prime}}, χ_{B^{\prime}})\) is an arrow \((A, B) → (2, 2)\),
+and the square it makes is a pullback in each component
+(\xref{it-VII-2.6}{Proposition 2.6}), hence in \(\mathbf{Set}^{2}\). It
+is the only such arrow, since each component is the only function that
+works in \(\mathbf{Set}\). So \((2, 2)\) with (true, true) is a
+subobject classifier.
+
+\emph{A character.} For the subobject \((\{1\}, ∅)\) of (\(\{1, 2\}\),
+\(\{3\}\)), the character is the pair of functions \(1 ↦ 1\), \(2 ↦ 0\)
+and \(3 ↦ 0\).
+
+\emph{Truth values.} The arrows \(1 → Ω\) are the four pairs of elements
+of 2: \((1, 1)\), \((1, 0)\), \((0, 1)\), \((0, 0)\). By
+\xref{it-VII-2.7}{Theorem 2.7} they match the four subobjects
+(\(\{0\}\), \(\{0\}\)), \((\{0\}, ∅)\), \((∅, \{0\})\) and \((∅, ∅)\) of
+1. So \(\mathbf{Set}^{2}\) has four truth values, not two: a statement
+can be true in the first component and false in the second.
+
+\figVIItwoFour
+
+\begin{mistakes}
+\mistake{Treating a subobject as one particular monic.}{It is a class of monics under \(≃\); for instance, every injection into
+\(D\) is the same subobject of \(D\) as the inclusion of its image.}
+\mistake{Asking only that \(χ_{f} ∘ f = {\operatorname{true}} ∘ {!}_{a}\).}{The square must be a pullback; a commuting square alone does not
+determine \(χ_{f}\) (in \(\mathbf{Set}\) it only fixes \(χ_{f}\) on the
+subset).}
+\mistake{Expecting \(Ω\) to have two elements and two truth values.}{\(\mathbf{Set}^{2}\) has four truth values and \(\mathbf{Set}^{→}\)
+three (\xref{sec-VII-3}{section 3}); in \(M_{2}\)-\(\mathbf{Set}\) there
+are only two truth values, but \(Ω\) has three points
+(\xref{sec-VII-5}{section 5}).}
+\mistake{Thinking that \(x ∈ f\) and \(x ∈ g\) for all elements \(x\) forces
+\(f ≃ g\).}{Elements need not determine subobjects; in \(\mathbf{Set}^{2}\) the
+subobjects \((∅, ∅)\) and \((∅, \{0\})\) of \((∅, \{0\})\) have the same
+(no) members.}
+\end{mistakes}
+
+\takeaway{A subobject classifier is an object \(Ω\) with true : \(1 → Ω\) such
+that every subobject is the pullback of true along exactly one arrow,
+its character. Then \(\operatorname{Sub}(d) ≅ 𝒞(d, Ω)\), and pulling
+back a subobject is composing its character.}
+
+\exercisehead{Exercises}
+
+\exercise{2.3}{}{}{If \(f = g ∘ h\) and \(g = f ∘ k\) with \(f\) and \(g\) monic, show that
+\(h\) and \(k\) are inverse isos.}
+\exercise{2.6}{}{cf. Goldblatt, §4.2}{In a category with a subobject classifier, show that the character of
+\(1_{d}\) is \(\operatorname{true}_{d}\).}
+\exercise{2.9}{◆}{cf. Goldblatt, §4.2}{Show that the character of the subobject true : \(1 ↣ Ω\) is \(1_{Ω}\),
+and that the character of a monic \(f\) is \(\operatorname{true}_{d}\)
+if and only if \(f\) is an iso.}
+\exercise{2.10}{◆}{cf. Goldblatt, §4.8}{For an element \(x\;{:}\;1 → d\) and a subobject \(f\) of \(d\), show
+that \(x ∈ f\) if and only if \(χ_{f} ∘ x = \operatorname{true}\).}
+\exercise{2.14}{◆}{}{Show that \(\mathbf{Grp}\) has no subobject classifier.}
+
+\hinthead
+
+\hint{2.9}{Check that the square with sides \(1_{1}\), true, true and \(1_{Ω}\) is
+a pullback. For the second part, compare with
+\xref{ex-VII-2.6}{exercise 2.6} and use \xref{it-VII-2.7}{Theorem 2.7}
+(a).}
+\hint{2.10}{One direction composes the square of \(f\) with the factorisation; for
+the other, use the pullback property of the square of \(f\).}
+\hint{2.14}{Pullbacks in \(\mathbf{Grp}\) are computed as in \(\mathbf{Set}\). What
+is the pullback of true along a homomorphism \(χ\;{:}\;G → Ω\)?}

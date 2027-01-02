@@ -1,0 +1,41 @@
+\answerhead{sec-\bookid-1}{1}{Categories without elements}
+
+\answer{1.3}{}{In \(n\): initial 0, terminal \(n − 1\). In \(𝒫(D)\): initial \(∅\),
+terminal \(D\). In \(\mathbf{Mon}\): the trivial monoid \(\{e\}\) is
+both initial (a homomorphism must send \(e\) to the identity) and
+terminal.}
+\answer{1.4}{}{Every set \(A\) has exactly one function to \(\{0\}\), and every
+function \(k\;{:}\;A → B\) commutes with these functions. So sending
+\(A\) to its function \(A → \{0\}\) and \(k\) to \(k\) is a functor
+\(\mathbf{Set} → \mathbf{Set}↓\{0\}\); forgetting the function to
+\(\{0\}\) is its inverse. ∎}
+\answer{1.5}{}{Arrows are inclusions. The product of \(A\) and \(B\) is \(A ∩ B\) and
+the coproduct is \(A ∪ B\). The pullback of \(A ⊆ C\) and \(B ⊆ C\) is
+\(A ∩ B\). Two parallel arrows \(A → B\) are equal, so the equaliser of
+the pair is \(1_{A}\).}
+\answer{1.6}{}{\(𝒫(D)\) has a terminal object \(D\) and pullbacks
+(\xref{ex-VII-1.5}{exercise 1.5}), so it is finitely complete.
+
+We need \(C ∩ A ⊆ B\) if and only if \(C ⊆ (D ∖ A) ∪ B\). If
+\(C ∩ A ⊆ B\), each element of \(C\) is either outside \(A\), or in
+\(A\) and then in \(B\). Conversely, if \(C ⊆ (D ∖ A) ∪ B\), an element
+of \(C ∩ A\) is not in \(D ∖ A\), so it is in \(B\). In a poset the
+exponential adjoint is unique automatically. The evaluation is the only
+arrow \(((D ∖ A) ∪ B) ∩ A → B\), that is the inclusion
+\(((D ∖ A) ∪ B) ∩ A = A ∩ B ⊆ B\). ∎}
+\answer{1.12}{Elements of \(f\) only see \(A\); to see the points of \(B\) one needs
+an object that exists only ``later'', and \(∅ → \{0\}\) is the simplest.}{If \(h\) and \(k\) are injective and
+\((h, k) ∘ (s, t) = (h, k) ∘ (s^{\prime}, t^{\prime})\), then
+\(h ∘ s = h ∘ s^{\prime}\) and \(k ∘ t = k ∘ t^{\prime}\), so
+\(s = s^{\prime}\) and \(t = t^{\prime}\).
+
+Conversely, let \((h, k)\) from \(f\;{:}\;A → B\) to \(g\) be monic. The
+arrows from the terminal object (the identity of \(\{0\}\)) to \(f\) are
+the pairs \((x, f(x))\) with \(x ∈ A\), and composing with \((h, k)\)
+gives \((h(x), k(f(x)))\). If \(h(x) = h(x^{\prime})\), these composites
+agree, so \(x = x^{\prime}\): \(h\) is injective.
+
+The arrows from the object \(z\;{:}\;∅ → \{0\}\) to \(f\) are the pairs
+\((∅ → A, y)\) with \(y ∈ B\), and composing gives \((∅ → C, k(y))\). If
+\(k(y) = k(y^{\prime})\), the composites agree, so \(y = y^{\prime}\):
+\(k\) is injective. ∎}

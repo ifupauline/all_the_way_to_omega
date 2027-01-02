@@ -1,0 +1,31 @@
+\answerhead{sec-\bookid-11}{11}{Boolean toposes, internal and external}
+
+\answer{11.3}{}{For \(x ∈ \{0, 1\}\), \(x ∨ ¬x = 1\), so \({∨} ∘ ⟨1_{Ω}, ¬⟩\) is the
+constant function with value 1, which is \(\operatorname{true}_{Ω}\). ∎}
+\answer{11.4}{}{\(1 + 1 =\) (\(\{0, 1\}\), \(\{0, 1\}\)), and \(ι_{1}\) picks the first
+point in each coordinate. A subobject \((A^{\prime}, B^{\prime})\) of
+\((A, B)\) is classified by the pair of maps sending points of
+\(A^{\prime}\) (or \(B^{\prime}\)) to the first point and the other
+points to the second. The truth values are the four elements of
+(\(\{0, 1\}\), \(\{0, 1\}\)), that is, the four pairs of points.}
+\answer{11.9}{}{In a Boolean topos, \({−}f\) is the complement of \(f\)
+(\xref{it-VII-11.2}{Proposition 11.2}). The complement of \({−}f\) is
+then \(f\) (since \(f ∧ {−}f = 0\) and \(f ∨ {−}f = 1\)), and it is also
+\({−}{−}f\), by \xref{it-VII-11.2}{Proposition 11.2} applied to
+\({−}f\). By uniqueness of complements, \({−}{−}f ≃ f\). ∎}
+\answer{11.11}{}{The sub-\(M_{2}\)-sets of \(X\) are the subsets closed under \(0·{}\),
+namely \(∅\), \(\{a\}\) and \(X\) (\(\{b\}\) is not closed, since
+\(0·b = a\)). The largest one disjoint from \(\{a\}\) is \(∅\), so
+\({−}\{a\} = ∅\) by \xref{it-VII-10.10}{Theorem 10.10} (b). Then
+\(\{a\} ∪ {−}\{a\} = \{a\} ≠ X\), so by
+\xref{it-VII-11.2}{Proposition 11.2} (or directly: a complement would
+have to be \(\{b\}\)), \(\{a\}\) has no complement. So \(M_{2}\) is not
+Boolean. ∎}
+\answer{11.12}{}{By \xref{it-VII-10.1}{Definition 10.1},
+\({∨} ∘ ⟨x, ¬ ∘ x⟩ = {∨} ∘ ⟨χ_{s}, ¬ ∘ χ_{s}⟩\) is the character of
+\(s ∪ {−}s\). It equals true, the character of \(1_{1}\), exactly when
+\(s ∪ {−}s ≃ 1_{1}\). If this holds, \({−}s\) is a complement of \(s\)
+(\xref{it-VII-10.10}{Theorem 10.10} (c)). Conversely, if \(s\) has a
+complement \(g\), then \(g ⊆ {−}s\) by
+\xref{it-VII-10.10}{Theorem 10.10} (b), so \(1_{1} ≃ s ∪ g ⊆ s ∪ {−}s\).
+∎}

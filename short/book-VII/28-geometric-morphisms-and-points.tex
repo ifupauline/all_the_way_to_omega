@@ -1,0 +1,218 @@
+\gdef\seclabel{In short}\sectionpage{28}{Geometric morphisms and points}{after Goldblatt, §16.1--16.2\par\lab{You need} \xref{sec-VII-23}{section 23} (sheaves and stalks); \xref{sec-VII-27}{section 27} (the fundamental
+theorem); \xref{sec-V-4}{Book V, section 4}; \xref{sec-V-17}{Book V, section 17} (adjoints and limits); \xref{sec-IV-12}{Book IV, section 12} (points of
+a frame)}
+
+
+\head{The question}
+
+A continuous map carries sheaves from one space to the other. What is
+the right notion of a map between two toposes, when there is no space
+behind them? And what is then a \emph{point} of a topos?
+
+\head{The idea}
+
+A continuous map \(φ\;{:}\;X → Y\) moves sheaves in both directions:
+forward by \(φ_{*}\) (sections over \(V\) are sections over
+\(φ^{-1}(V)\)) and backward by \(φ^{*}\) (pull back the local
+homeomorphism). The backward one is the important one: pulling back
+preserves finite limits and all colimits, because it is computed stalk
+by stalk.
+
+\figVIItwentyeightPull
+
+A geometric morphism is exactly this structure, with no space behind it:
+an adjoint pair whose left adjoint is \emph{left exact}, which means that it preserves finite limits.
+
+A point of a space is a map from the one-point space, and the topos of
+the one-point space is \(\mathbf{Set}\); so a point of a topos is a
+geometric morphism from \(\mathbf{Set}\). Its inverse image extracts
+from every object a set, its ``stalk'', in a way that preserves finite
+limits and colimits.
+
+\Needspace{16\baselineskip}
+
+\head{Functors that preserve and reflect}
+
+\nexttarget{it-\bookid-28.2}\statement{Proposition 28.2}{}{Goldblatt, §16.1}{Let \(F\;{:}\;𝒞 → 𝒟\) be a functor.
+
+(a) If \(F\) preserves pullbacks, it preserves monics; if \(F\)
+preserves pushouts, it preserves epics.
+
+(b) If \(F\) is faithful, it reflects monics and epics.
+
+(c) If \(𝒞\) is a topos and \(F\) is faithful, then \(F\) reflects isos.
+
+(d) If \(𝒞\) and \(𝒟\) are toposes and \(F\) is left exact and preserves
+epics and finite coproducts, then \(F\) preserves images and the
+operations \(∩\), \(∪\), 0 and 1 on subobjects:
+\(F(g ∩ h) = F(g) ∩ F(h)\), \(F(g ∪ h) = F(g) ∪ F(h)\), \(F(0) = 0\) and
+\(F(1_{d}) = 1\).}
+
+\note{The proof is in the full book.}
+
+\head{Geometric morphisms}
+
+\nexttarget{it-\bookid-28.3}\statement{Definition 28.3}{Geometric morphism}{Goldblatt, §16.2}{Let \(ℰ\) and \(ℱ\) be toposes. A \emph{geometric morphism}
+\(f\;{:}\;ℱ → ℰ\) is a pair of functors
+
+\display{f^* : \mathcal{E} \to \mathcal{F} \ \text{(inverse image)}, \qquad f_* : \mathcal{F} \to \mathcal{E} \ \text{(direct image)}}
+
+with \(f^{*} ⊣ f_{*}\) and \(f^{*}\) left exact. Since \(f^{*}\) is a
+left adjoint, it preserves all colimits that exist; \(f_{*}\) preserves
+all limits (\xref{it-V-17.1}{Book V, Theorem 17.1}). So \(f^{*}\)
+preserves finite limits and all colimits, and in particular satisfies
+the hypotheses of \xref{it-VII-28.2}{Proposition 28.2} (d).}
+
+\figVIItwentyeightPair
+
+\head{Three examples}
+
+The examples are from Goldblatt, §16.2.
+
+\emph{Continuous maps.} A continuous map \(φ\;{:}\;X → Y\) gives a
+geometric morphism \(\operatorname{Sh}(X) → \operatorname{Sh}(Y)\). Its
+direct image is \((φ_{*}\,F)(V) = F(φ^{-1}(V))\). Its inverse image is
+easiest to describe with sheaves as local homeomorphisms
+(\xref{sec-VII-23}{section 23}): \(φ^{*}\) pulls back a local
+homeomorphism \(E → Y\) along \(φ\) to \(X ×_{Y} E → X\). We do not check the adjunction here
+(Mac Lane and Moerdijk, chapter II).
+
+\emph{Slices.} For an arrow \(f\;{:}\;a → b\) of a topos \(ℰ\),
+\((f^{*}, Π_{f})\) is a geometric morphism \(ℰ↓a → ℰ↓b\): \(f^{*}\) is
+left exact because it is a right adjoint (of \(Σ_{f}\)), by
+\xref{it-VII-27.1}{Theorem 27.1}.
+
+\emph{Global sections.} A \emph{global section} of an object \(a\) is an arrow \(1 → a\); for a sheaf on a space, it is an element over the whole space. If \(ℰ\) has all set-indexed coproducts (for
+instance if it is a Grothendieck topos), the functor \(Γ = ℰ(1, {−})\)
+has the left adjoint \(S ↦\) (coproduct of \(S\) copies of 1), and one
+can show that this left adjoint is left exact. This gives a geometric
+morphism \(ℰ → \mathbf{Set}\).
+
+\head{There is only one way to \(\mathbf{Set}\)}
+
+\nexttarget{it-\bookid-28.4}\statement{Theorem 28.4}{At most one geometric morphism to Set}{Goldblatt, §16.2}{Let \(ℰ\) be a topos and \(f\), \(g\;{:}\;ℰ → \mathbf{Set}\) geometric
+morphisms. Then \(f_{*} ≅ ℰ(1, {−}) ≅ g_{*}\) and \(f^{*} ≅ g^{*}\).
+Moreover, for every set \(S\), \(f^{*}(S)\) is a coproduct of \(S\)
+copies of 1 in \(ℰ\).}
+
+\head{Points}
+
+Points go the other way and can be numerous, few, or absent.
+
+\nexttarget{it-\bookid-28.5}\statement{Definition 28.5}{Point; enough points; surjection}{Goldblatt, §16.2}{A \emph{point} of a topos \(ℰ\) is a geometric morphism
+\(p\;{:}\;\mathbf{Set} → ℰ\). A class \(𝒫\) of points is
+\emph{sufficient} if an arrow \(h\) of \(ℰ\) is an iso whenever
+\(p^{*}(h)\) is an iso for every \(p ∈ 𝒫\). \(ℰ\) \emph{has enough
+points} if the class of all its points is sufficient. A geometric
+morphism \(f\) is \emph{surjective} if \(f^{*}\) is faithful.}
+
+Having enough points means that objects and arrows can be studied stalk
+by stalk, as for sheaves on a space.
+
+By \xref{it-VII-28.2}{Proposition 28.2} (c) and
+\xref{it-VII-28.11}{Theorem 28.11} below, \(f^{*}\) is faithful if and
+only if it reflects isos, since \(f^{*}\) preserves equalisers. So a
+point \(p\) is a surjection exactly when \(\{p\}\) is sufficient, and in
+general a class of points is sufficient exactly when the inverse images
+are \emph{jointly faithful}.
+
+\emph{Points of a space.} Let \(Y\) be a space and \(y ∈ Y\). Write
+\(\hat{y}\;{:}\;\{∗\} → Y\) for the map with value \(y\) (as in
+\xref{it-IV-12.5}{Book IV, Definition 12.5}). The geometric morphism it
+induces, from \(\operatorname{Sh}(\{∗\}) ≃ \mathbf{Set}\) to \(\operatorname{Sh}(Y)\), is a
+point, also written \(\hat{y}\).
+
+Its inverse image sends a sheaf \(F\) to its \emph{stalk} \(F_{y}\), the
+set of germs at \(y\) (\xref{sec-VII-23}{section 23}), and its direct
+image sends a set \(S\) to the \emph{skyscraper sheaf}
+\((\hat{y})_{*}(S)\), with \((\hat{y})_{*}(S)(V) = S\) if \(y ∈ V\) and
+a one-element set if \(y ∉ V\) (\xref{ex-VII-28.6}{exercise 28.6}).
+
+\figVIItwentyeightStalk
+
+\emph{Points of a presheaf topos.} For a small category \(𝒞\) and an
+object \(c\) of \(𝒞\), evaluation \(F ↦ F(c)\) on \(\mathbf{Set}^{𝒞}\)
+is the inverse image of a point.
+
+\head{A topos without points}
+
+\nexttarget{it-\bookid-28.10}\statement{Theorem 28.10}{Points of \(\operatorname{Sh}(L)\)}{cf. Goldblatt, §16.2}{Let \(L\) be a complete Heyting algebra. The points of
+\(\operatorname{Sh}(L)\), up to isomorphism, correspond to the maps
+\(h\;{:}\;L → \{0, 1\}\) that preserve finite meets and all joins (for
+\(L = 𝒪(X)\) these are the points of the frame \(𝒪(X)\),
+\xref{it-IV-12.5}{Book IV, Definition 12.5}). In particular, if \(B\) is
+a complete Boolean algebra without atoms, then \(\operatorname{Sh}(B)\)
+has no points at all, although it
+is not degenerate when \(0 ≠ 1\) in \(B\).}
+
+\note{The proof is in the full book.}
+
+\head{Reflecting isos makes a functor faithful}
+
+\nexttarget{it-\bookid-28.11}\statement{Theorem 28.11}{Faithfulness from reflecting isos}{Goldblatt, §16.1}{Let \(𝒞\) have equalisers, and let \(F\;{:}\;𝒞 → 𝒟\) preserve equalisers
+and reflect isos. Then \(F\) is faithful.}
+
+\note{The proof is in the full book.}
+
+\head{Example: the points of a space}
+
+Let \(Y\) be a space and \(F\) a sheaf on \(Y\).
+
+\emph{Each \(y\) gives a point.} The stalk functor \(F ↦ F_{y}\) is left
+exact: \(F_{y}\) is the colimit of the sets \(F(V)\) over the open
+neighbourhoods \(V\) of \(y\), these neighbourhoods are directed
+downwards (\(V ∩ V^{\prime}\) is again one), and filtered colimits of
+sets commute with finite limits
+(\xref{it-V-19.4}{Book V, Theorem 19.4}). An arrow
+\(F → (\hat{y})_{*}(S)\) amounts to functions \(F(V) → S\), for
+\(V ∋ y\), compatible with restriction, that is, to one function
+\(F_{y} → S\) (\xref{ex-VII-28.6}{exercise 28.6}). So \(\hat{y}\) is a
+geometric morphism \(\mathbf{Set} → \operatorname{Sh}(Y)\).
+
+\emph{These points are sufficient.} An arrow \(h\;{:}\;F → G\) of
+sheaves is an iso as soon as every stalk map
+\(h_{y}\;{:}\;F_{y} → G_{y}\) is a bijection. So \(\{\hat{y}\;{:}\;y ∈ Y\}\) is
+a sufficient class, and \(\operatorname{Sh}(Y)\) has enough points.
+
+\emph{Points of \(Y\) and points of \(\operatorname{Sh}(Y)\) need not
+match.} Let \(Y = \{a, b\}\) with the indiscrete topology, whose only
+open sets are \(∅\) and \(Y\). A sheaf on \(Y\) is just a set \(F(Y)\),
+since \(F(∅)\) has one element; so
+\(\operatorname{Sh}(Y) ≃ \mathbf{Set}\), and the points \(\hat{a}\) and
+\(\hat{b}\) are both isomorphic to the identity.
+
+By \xref{it-VII-28.10}{Theorem 28.10}, the points of
+\(\operatorname{Sh}(Y)\) are the points of the frame \(𝒪(Y)\), and by
+\xref{it-IV-12.7}{Book IV, Corollary 12.7}, these correspond bijectively
+to the points of \(Y\) exactly when \(Y\) is sober. The indiscrete
+two-point space is not even \(T_{0}\), so its two points collapse to one
+point of the topos.
+
+For a space that is \(T_{0}\) but not sober, an irreducible closed set
+without a generic point gives a point of the topos that comes from no
+point of \(Y\).
+
+\begin{mistakes}
+\mistake{Getting the direction wrong.}{A geometric morphism \(f\;{:}\;ℱ → ℰ\) has \(f^{*}\;{:}\;ℰ → ℱ\),
+backwards, like the inverse image of sheaves along a continuous map
+\(X → Y\).}
+\mistake{Forgetting that \(f^{*}\) must be left exact.}{Being a left adjoint gives colimits, not finite limits; left exactness
+is an extra condition, and it is what makes \(f^{*}\) preserve the logic
+of \xref{sec-VII-29}{section 29}.}
+\mistake{Thinking the points of \(\operatorname{Sh}(Y)\) are always the points of
+\(Y\).}{They are the points of the frame \(𝒪(Y)\), which match the points of
+\(Y\) only for sober \(Y\) (Example).}
+\end{mistakes}
+
+\takeaway{A geometric morphism \(f\;{:}\;ℱ → ℰ\) is an adjoint pair \(f^{*} ⊣ f_{*}\) with \(f^{*}\) left exact, the topos form of a continuous map. A point is a geometric morphism from \(\mathbf{Set}\).}
+
+\exercisehead{Exercises}
+
+\exercise{28.4}{}{}{In \(\mathbf{Set}^{→}\) (\xref{sec-VII-14}{section 14}), compute
+\(Γ(F)\), the set of arrows \(1 → F\), for an object
+\(F\;{:}\;F_{0} → F_{1}\), and describe \(f^{*}(S)\) for the unique
+geometric morphism \(f\;{:}\;\mathbf{Set}^{→} → \mathbf{Set}\).}
+\exercise{28.6}{}{}{For a space \(Y\), \(y ∈ Y\) and a set \(S\), show that the skyscraper
+\((\hat{y})_{*}(S)\) is a sheaf, and that arrows
+\(F → (\hat{y})_{*}(S)\) of sheaves correspond to functions
+\(F_{y} → S\).}

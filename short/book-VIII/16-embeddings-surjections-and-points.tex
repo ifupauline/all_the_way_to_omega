@@ -1,0 +1,263 @@
+\gdef\seclabel{In short}\sectionpage{16}{Embeddings and points}{after Mac Lane and Moerdijk, §VII.4--5\par\lab{You need} \xref{sec-VIII-10}{section 10} (topologies \(j\) and their sheaves); \xref{sec-VIII-15}{section 15} (geometric
+morphisms and the tensor product); \xref{sec-VII-28}{Book VII, section 28} (points of a topos)}
+
+
+\head{The question}
+
+What are the ``subspaces'' of a topos \(ℰ\)? They turn out to be the toposes \(\operatorname{Sh}_{j}(ℰ)\) of \xref{sec-VIII-10}{section 10}. And what are the points of a topos? They are the maps from the one-point topos.
+
+\head{The idea}
+
+
+A subspace of \(X\) is a set of points. A topos may have no points, so
+subspaces must be defined in another way, and topologies do it. A
+topology \(j\) says which monics are to count as isomorphisms. The
+subtopos \(\operatorname{Sh}_{j}(ℰ)\) is the largest part of \(ℰ\) on
+which they do: \(f\) lands in it exactly when \(f^{*}\) inverts the
+\(j\)-dense monics (\xref{it-VIII-16.3}{Proposition 16.3}).
+
+\seeit{\seelink{points-of-a-topos}{Points of a topos}}
+
+\head{Surjections and embeddings}
+
+\nexttarget{it-\bookid-16.1}\statement{Definition 16.1}{Surjection; embedding}{Mac Lane and Moerdijk, §VII.4}{Let \(f\;{:}\;ℱ → ℰ\) be a geometric morphism, with unit
+\(η\;{:}\;1 ⇒ f_{*} ∘ f^{*}\) and counit \(ε\;{:}\;f^{*} ∘ f_{*} ⇒ 1\).
+
+\begin{itemize}
+\tightlist
+\item
+  \(f\) is a \emph{surjection} if \(f^{*}\) is faithful (as in
+  \xref{it-VII-28.5}{Book VII, Definition 28.5}).
+\item
+  \(f\) is an \emph{embedding} if \(f_{*}\) is full and faithful.
+  Equivalently, every \(ε_{F}\;{:}\;f^{*}(f_{*}(F)) → F\) is an
+  isomorphism. \(ℱ\) is then called
+  a \emph{subtopos} of \(ℰ\).
+\end{itemize}}
+
+A surjection loses nothing: \(f^{*}\) is faithful, so an equation or an
+inclusion can be tested after applying \(f^{*}\). An embedding adds
+nothing: every object \(F\) of \(ℱ\) comes from \(ℰ\), since
+\(F ≅ f^{*}(f_{*}(F))\).
+
+\emph{The models.} The model of an embedding is the inclusion
+\(i\;{:}\;\operatorname{Sh}_{j}(ℰ) → ℰ\), with \(i^{*} = a\) and
+\(i_{*}\) the inclusion functor (\xref{sec-VIII-10}{section 10}).
+
+\nexttarget{it-\bookid-16.2}\statement{Lemma 16.2}{}{Mac Lane and Moerdijk, Lemma VII.4.1}{Let \(φ^{*}\;{:}\;ℱ → ℰ\) have a left adjoint \(φ_{!}\) and a right
+adjoint \(φ_{*}\). Then \(φ_{!}\) is full and faithful if and only if
+\(φ_{*}\) is.}
+
+\emph{Proof.} Let \(θ\;{:}\;1 ⇒ φ^{*} ∘ φ_{!}\) be the unit of the first
+adjunction and \(ε\;{:}\;φ^{*} ∘ φ_{*} ⇒ 1\) the counit of the second.
+Take objects \(D\), \(E\) of \(ℰ\). An arrow
+\(h\;{:}\;φ_{!}(D) → φ_{*}(E)\) has two transposes:
+\(h_{1} = φ^{*}(h) ∘ θ_{D}\;{:}\;D → φ^{*}(φ_{*}(E))\) and
+\(h_{2} = ε_{E} ∘ φ^{*}(h)\;{:}\;φ^{*}(φ_{!}(D)) → E\).
+
+\figVIIIsixteenTransposes
+
+They satisfy
+\(ε_{E} ∘ h_{1} = ε_{E} ∘ φ^{*}(h) ∘ θ_{D} = h_{2} ∘ θ_{D}\). Both
+\(h ↦ h_{1}\) and \(h ↦ h_{2}\) are bijections. So ``compose with
+\(ε_{E}\)'' is a bijection \(ℰ(D, φ^{*}(φ_{*}(E))) → ℰ(D, E)\) if and
+only if ``compose with \(θ_{D}\)'' is a bijection
+\(ℰ(φ^{*}(φ_{!}(D)), E) → ℰ(D, E)\).
+
+By the Yoneda lemma, every \(ε_{E}\) is an isomorphism if and only if
+every \(θ_{D}\) is. This is the claim, by
+\full{exercise 16.1} and its dual. ∎
+
+\head{When does \(f\) land in a subtopos?}
+
+Say that \(f\;{:}\;ℱ → ℰ\) \emph{factors through}
+\(\operatorname{Sh}_{j}(ℰ)\) if \(f ≅ i ∘ g\) for some geometric
+morphism \(g\;{:}\;ℱ → \operatorname{Sh}_{j}(ℰ)\). Such a \(g\) is
+unique up to isomorphism, because \(i_{*}\) is full and faithful.
+
+\nexttarget{it-\bookid-16.3}\statement{Proposition 16.3}{}{Mac Lane and Moerdijk, Proposition VII.4.2}{Let \(f\;{:}\;ℱ → ℰ\) be a geometric morphism and \(j\) a topology on
+\(ℰ\). The following are equivalent:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  (i) \(f\) factors through \(\operatorname{Sh}_{j}(ℰ)\);
+\item
+  (ii) \(f_{*}(F)\) is a \(j\)-sheaf for every \(F\) in \(ℱ\);
+\item
+  (iii) \(f^{*}\) sends every \(j\)-dense monic to an isomorphism.
+\end{itemize}}
+
+\figVIIIsixteenLands
+
+\emph{Proof.} (i) \(⇒\) (ii): \(f_{*} ≅ i_{*} ∘ g_{*}\), whose values
+are sheaves.
+
+(ii) \(⇒\) (i): let \(g_{*}\) be \(f_{*}\), regarded as a functor
+\(ℱ → \operatorname{Sh}_{j}(ℰ)\), and \(g^{*} = f^{*} ∘ i_{*}\). Then
+\(g^{*}\) is left exact, and for a sheaf \(E\),
+\(ℱ(f^{*}(E), F) ≅ ℰ(E, f_{*}(F)) = \operatorname{Sh}_{j}(ℰ)(E, g_{*}(F))\).
+So \(g\) is a geometric morphism with \(i_{*} ∘ g_{*} = f_{*}\), that
+is, \(i ∘ g ≅ f\).
+
+(ii) \(⇔\) (iii): let \(m\;{:}\;A ↣ E\) be dense. Under the adjunction,
+composing with \(m\), \(ℰ(E, f_{*}(F)) → ℰ(A, f_{*}(F))\), becomes
+composing with \(f^{*}(m)\), \(ℱ(f^{*}(E), F) → ℱ(f^{*}(A), F)\). The
+first is a bijection for all dense \(m\) and all \(F\) exactly when (ii)
+holds. The second is a bijection for all \(F\) exactly when \(f^{*}(m)\)
+is an isomorphism, by the Yoneda lemma. ∎
+
+\head{Points: turning objects into sets}
+
+A point is a machine that turns objects of \(ℰ\) into sets while
+respecting finite limits and all colimits. For presheaves on \(𝒞\)
+everything is a colimit of representables, so the machine is fixed by
+its values \(A(C)\) on them.
+
+\figVIIIsixteenMachine
+
+Flatness of \(A\) is the condition that makes the machine respect finite
+limits. For sheaves, \(A\) must also believe in the covers: if \(S\)
+covers \(C\), every element of \(A(C)\) must come from some arrow in
+\(S\).
+
+\nexttarget{it-\bookid-16.8}\statement{Definition 16.8}{Flat; continuous}{Mac Lane and Moerdijk, §VII.5}{Recall that a \emph{point} of \(ℰ\) is a geometric morphism
+\(p\;{:}\;\mathbf{Set} → ℰ\)
+(\xref{it-VII-28.5}{Book VII, Definition 28.5}). Let \(𝒞\) be a small
+category. For \(A\;{:}\;𝒞 → \mathbf{Set}\) and a presheaf \(P\) on
+\(𝒞\), let \(P ⊗_{𝒞} A\) be the tensor product of
+\xref{sec-VIII-15}{section 15}, the functor written \(L_{A}(P)\) in
+\xref{it-V-22.6}{Book V, Theorem 22.6}.
+
+\begin{itemize}
+\tightlist
+\item
+  \(A\) is \emph{flat} if the functor
+  \({−} ⊗_{𝒞} A\;{:}\;\operatorname{PSh}(𝒞) → \mathbf{Set}\) is left
+  exact.
+\item
+  A family \(\{e_{i}\;{:}\;U_{i} → B\}\) in a category is
+  \emph{epimorphic} if \(s ∘ e_{i} = t ∘ e_{i}\) for all \(i\) implies
+  \(s = t\). In \(\mathbf{Set}\) this means jointly surjective.
+\item
+  Let \(J\) be a topology on \(𝒞\). A functor \(A\) from \(𝒞\) to a
+  topos is \emph{continuous} for \(J\) if it sends every covering sieve
+  \(S\) on \(C\) to an epimorphic family \(\{A(u)\;{:}\;u ∈ S\}\) into
+  \(A(C)\).
+\end{itemize}}
+
+\figVIIIsixteenCover
+
+
+
+\nexttarget{it-\bookid-16.9}\statement{Theorem 16.9}{Points of a presheaf topos}{Mac Lane and Moerdijk, Theorem VII.5.2}{The functor \(p ↦ p^{*} ∘ y\) is an equivalence from the category
+\(\operatorname{Hom}(\mathbf{Set}, \operatorname{PSh}(𝒞))\) of points to
+the category of flat functors \(𝒞 → \mathbf{Set}\) and natural
+transformations. A flat \(A\) corresponds to the point with
+\(p^{*} = {−} ⊗_{𝒞} A\) and \(p_{*}(S)(C) = \mathbf{Set}(A(C), S)\).}
+
+\emph{Proof.} Let \(p\) be a point and \(A = p^{*} ∘ y\). Since
+\(p^{*}\) preserves colimits, \(p^{*} ≅ {−} ⊗_{𝒞} A\)
+(\xref{it-VIII-15.5}{Theorem 15.5}). So \(A\) is flat.
+
+Conversely, let \(A\) be flat. Then \({−} ⊗_{𝒞} A\) is left exact and
+has the stated right adjoint (\xref{it-VIII-15.5}{Theorem 15.5}), so it
+is the inverse image of a point \(p\). Also \(p^{*} ∘ y ≅ A\), since
+\(y(C) ⊗_{𝒞} A ≅ A(C)\).
+
+Finally, \({−} ⊗_{𝒞} A\) is a left Kan extension of \(A\) along \(y\)
+(\xref{it-V-22.6}{Book V, Theorem 22.6}), so natural transformations
+from \({−} ⊗_{𝒞} A\) to \({−} ⊗_{𝒞} A^{\prime}\) correspond to natural
+transformations from \(A\) to
+\(({−} ⊗_{𝒞} A^{\prime}) ∘ y ≅ A^{\prime}\). So the functor is full and
+faithful. ∎
+
+\nexttarget{it-\bookid-16.10}\statement{Corollary 16.10}{Points of a sheaf topos}{Mac Lane and Moerdijk, Corollary VII.5.4}{Let \((𝒞, J)\) be a small site. The points of
+\(\operatorname{Sh}(𝒞, J)\) are equivalent to the functors
+\(𝒞 → \mathbf{Set}\) that are flat and continuous for \(J\).}
+
+\emph{Proof.} A point \(q\) of \(\operatorname{Sh}(𝒞, J)\) gives the
+point \(i ∘ q\) of \(\operatorname{PSh}(𝒞)\), and since \(i_{*}\) is
+full and faithful, this makes
+\(\operatorname{Hom}(\mathbf{Set}, \operatorname{Sh}(𝒞, J))\) equivalent
+to the full subcategory of points of \(\operatorname{PSh}(𝒞)\) that
+factor through \(i\). By \xref{it-VIII-16.12}{Theorem 16.12} below,
+these are the points \(p\) with \(p^{*} ∘ y\) continuous. ∎
+
+\head{Factoring through the sheaves on a site}
+
+\nexttarget{it-\bookid-16.12}\statement{Theorem 16.12}{Factoring through sheaves on a site}{Mac Lane and Moerdijk, Lemmas VII.5.3 and VII.7.3}{Let \((𝒞, J)\) be a small site, \(ℰ\) a topos and
+\(f\;{:}\;ℰ → \operatorname{PSh}(𝒞)\) a geometric morphism. Then \(f\)
+factors through
+\(i\;{:}\;\operatorname{Sh}(𝒞, J) → \operatorname{PSh}(𝒞)\) if and only
+if \(f^{*} ∘ y\) is continuous for \(J\).}
+
+\note{The proof is in the full book.}
+
+\head{Example: the one point of \(BG\)}
+
+Let \(G\) be a group, seen as a category with one object \(∗\), so that
+\(BG\) \(= \operatorname{PSh}(G)\) is the topos of right \(G\)-sets. A
+functor \(A\;{:}\;G → \mathbf{Set}\) is a left \(G\)-set. For a right
+\(G\)-set \(P\), \(P ⊗_{G} A\) is \(P × A\) modulo
+\((p·g, a) ∼ (p, g·a)\). When is \(A\) flat?
+
+\emph{First necessary condition: one orbit.} The terminal right
+\(G\)-set 1 gives \(1 ⊗_{G} A = A/G\), the set of orbits. If \(A\) is
+flat, this has one element: \(A\) is non-empty and the action is
+transitive.
+
+\emph{Second necessary condition: free.} Next take \(y(∗) = G\), with
+right multiplication. Then \(G ⊗_{G} A ≅ A\) by \(g ⊗ a ↦ g·a\). If
+\(A\) is flat, \((G × G) ⊗_{G} A → A × A\), \((g, h) ⊗ a ↦ (g·a, h·a)\),
+is a bijection.
+
+Write \((g, h) = (gh^{-1}, 1)·h\). So every element of
+\((G × G) ⊗_{G} A\) is \((k, 1) ⊗ b\) for a unique pair
+\((k, b) ∈ G × A\): it is unique because \((g, h) ⊗ a ↦ (gh^{-1}, h·a)\)
+is well defined on the tensor product. Hence \((k, b) ↦ (k·b, b)\) is a
+bijection \(G × A → A × A\). Injectivity says that \(k·b = b\) only for
+\(k = 1\): the action is \emph{free}.
+
+\emph{They suffice.} Let \(A\) be non-empty, free and transitive; such a
+\(G\)-set is called a \emph{\(G\)-torsor}. Choose \(a_{0} ∈ A\). Then
+\(g ↦ g·a_{0}\) is an isomorphism \(G ≅ A\) of left \(G\)-sets. And
+\(P ⊗_{G} G ≅ P\) by \(p ⊗ g ↦ p·g\). So \({−} ⊗_{G} A\) is isomorphic
+to the forgetful functor \(BG\) \(→ \mathbf{Set}\), which preserves all
+limits. So \(A\) is flat.
+
+\figVIIIsixteenTorsor
+
+\emph{Conclusion.} By \xref{it-VIII-16.9}{Theorem 16.9} the points of
+\(BG\) are the \(G\)-torsors, and up to isomorphism there is exactly
+one, whose inverse image forgets the action. But this point has
+automorphisms: an equivariant map \(φ\;{:}\;G → G\) is \(g ↦ g·φ(1)\), a
+right multiplication, so its automorphism group is isomorphic to \(G\).
+\(BG\) is ``a point with symmetry group \(G\)''. This point is also a
+surjection, since the forgetful functor is faithful.
+
+\begin{mistakes}
+\mistake{Mixing up the two conditions: ``embedding means \(f^{*}\) faithful''.}{\(f^{*}\) faithful is a surjection; for an embedding it is \(f_{*}\)
+that is full and faithful.}
+\mistake{Assuming that a topos has at most one point for each ``place'', and that
+points have no symmetries.}{Points form a category; the point of \(BG\) has automorphism group
+\(G\).}
+\mistake{Calling a functor \(𝒞 → \mathbf{Set}\) flat because it preserves the
+finite limits that happen to exist in \(𝒞\).}{Flat means that \({−} ⊗_{𝒞} A\) is left exact; the two agree when \(𝒞\)
+has all finite limits (\xref{sec-VIII-17}{section 17}).}
+\end{mistakes}
+
+\takeaway{The embeddings into \(ℰ\) are the inclusions \(\operatorname{Sh}_{j}(ℰ) → ℰ\). Points of \(\operatorname{PSh}(𝒞)\) are flat functors \(𝒞 → \mathbf{Set}\).}
+
+\exercisehead{Exercises}
+
+\exercise{16.3}{}{}{Let \(f\;{:}\;X → Y\) be a surjective continuous map. Show that
+\(\operatorname{Sh}(X) → \operatorname{Sh}(Y)\) is a surjection.}
+\exercise{16.9}{◆}{}{Let \(U\) be any subspace of a space \(X\), open or not. Show that
+\(\operatorname{Sh}(U) → \operatorname{Sh}(X)\) is an embedding.}
+
+\hinthead
+
+\hint{16.9}{Compute the stalk of \(f^{*}(f_{*}(F))\) at a point of \(U\).}

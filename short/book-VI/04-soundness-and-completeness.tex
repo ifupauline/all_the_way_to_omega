@@ -1,0 +1,185 @@
+\gdef\seclabel{In short}\sectionpage{4}{Soundness and completeness}{after van Dalen, §2.5\par\lab{You need} \xref{sec-VI-2}{section 2} (valuations, consequence); \xref{sec-VI-3}{section 3} (derivations, RAA)}
+
+
+\head{The question}
+
+We now compare the two notions: \(Γ ⊢ φ\) (there is a derivation) and
+\(Γ ⊨ φ\) (every valuation making \(Γ\) true makes \(φ\) true). Do they
+say the same?
+
+\head{The idea}
+
+\emph{Soundness} says that derivations prove only consequences;
+\emph{completeness} says that they prove all of them.
+
+\figVIfourBridge
+
+Soundness is the easy half. Each rule preserves truth under a valuation,
+so a whole derivation does; the proof is a check, rule by rule.
+
+Completeness is the deep half. It says that the rules are enough:
+nothing true in every world needs a rule we forgot. The proof builds a
+world out of syntax.
+
+\head{Soundness}
+
+\nexttarget{it-\bookid-4.1}\statement{Theorem 4.1}{Soundness}{van Dalen, Lemma 2.5.1}{If \(Γ ⊢ φ\), then \(Γ ⊨ φ\).}
+
+\emph{Proof.} We prove by induction on derivations: for every derivation
+\(D\) with conclusion \(φ\), \(\operatorname{Hyp}(D) ⊨ φ\). Then if
+\(D\) witnesses \(Γ ⊢ φ\), \(\operatorname{Hyp}(D) ⊆ Γ\) gives \(Γ ⊨ φ\)
+(\xref{ex-VI-2.3}{exercise 2.3}). In each case let \(v\) be a valuation
+making the open hypotheses of the new derivation true.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{One node \(φ\).} \({\operatorname{Hyp}} = \{φ\}\), and
+  \(\{φ\} ⊨ φ\).
+\item
+  \emph{\({∧}\mathrm{I}\), \({∧}\mathrm{E}\), \({→}\mathrm{E}\),
+  \({∨}\mathrm{I}\).} The open hypotheses of the new derivation include
+  those of the given ones, so by the induction hypothesis \(v\) makes
+  their conclusions true; the table then makes the new conclusion true.
+  For \({→}\mathrm{E}\): \(v(φ) = 1\) and \(v(φ → ψ) = 1\) give
+  \(v(ψ) = 1\).
+\item
+  \emph{\({→}\mathrm{I}\).} \(D\) derives \(ψ\) from hypotheses \(H\),
+  and the new derivation has open hypotheses \(H ∖ \{φ\}\). If
+  \(v(φ) = 0\), then \(v(φ → ψ) = 1\). If \(v(φ) = 1\), then \(v\) makes
+  all of \(H\) true, so \(v(ψ) = 1\) by the induction hypothesis, and
+  \(v(φ → ψ) = 1\).
+\item
+  \emph{\({∨}\mathrm{E}\).} The derivations have conclusions \(φ ∨ ψ\),
+  \(σ\), \(σ\) and hypotheses \(H\), \(H_{1}\), \(H_{2}\), and \(v\)
+  makes \(H\), \(H_{1} ∖ \{φ\}\) and \(H_{2} ∖ \{ψ\}\) true. Then
+  \(v(φ ∨ ψ) = 1\). If \(v(φ) = 1\), \(v\) makes \(H_{1}\) true, so
+  \(v(σ) = 1\); otherwise \(v(ψ) = 1\), \(v\) makes \(H_{2}\) true, and
+  again \(v(σ) = 1\).
+\item
+  \emph{\(Ex\) falso.} \(D\) derives \(⊥\) from \(H\), so by the
+  induction hypothesis no valuation makes \(H\) true
+  (\xref{it-VI-2.5}{Proposition 2.5} (c)). The new derivation has the
+  same hypotheses, so \(H ⊨ φ\) holds vacuously.
+\item
+  \emph{RAA.} \(D\) derives \(⊥\) from \(H\), and the new derivation has
+  hypotheses \(H ∖ \{¬φ\}\). If \(v(φ) = 0\), then \(v(¬φ) = 1\), so
+  \(v\) makes \(H\) true and \(v(⊥) = 1\) by the induction hypothesis,
+  which is impossible. So \(v(φ) = 1\). ∎
+\end{itemize}
+
+The main use of soundness is negative: to show that \(φ\) is \emph{not}
+derivable, which is hard to see by staring at derivations, find a
+valuation that makes \(Γ\) true and \(φ\) false. For example,
+\(⊬ p_{0}\), since the valuation that is 0 everywhere makes \(p_{0}\)
+false.
+
+\head{Consistent sets}
+
+\nexttarget{it-\bookid-4.2}\statement{Definition 4.2}{Consistent}{van Dalen, Definition 2.5.2}{A set \(Γ\) of formulas is \emph{consistent} if \(Γ ⊬ ⊥\), and
+\emph{inconsistent} if \(Γ ⊢ ⊥\).}
+
+\nexttarget{it-\bookid-4.3}\statement{Lemma 4.3}{Consistency and derivability}{van Dalen, Lemmas 2.5.3 and 2.5.5}{For every set \(Γ\) and formula \(φ\):
+
+\nopagebreak
+
+(a) \(Γ\) is inconsistent if and only if \(Γ ⊢ ψ\) for every formula
+\(ψ\), if and only if there is a formula \(ψ\) with \(Γ ⊢ ψ\) and
+\(Γ ⊢ ¬ψ\);
+
+(b) if \(Γ ∪ \{¬φ\}\) is inconsistent, then \(Γ ⊢ φ\);
+
+(c) if \(Γ ∪ \{φ\}\) is inconsistent, then \(Γ ⊢ ¬φ\);
+
+(d) if \(Γ ⊬ φ\), then \(Γ ∪ \{¬φ\}\) is consistent.}
+
+\emph{Proof.} (a) If \(Γ ⊢ ⊥\), the rule \(⊥\) gives \(Γ ⊢ ψ\) for every
+\(ψ\), in particular for \(ψ\) and \(¬ψ\). If \(Γ ⊢ ψ\) and \(Γ ⊢ ¬ψ\),
+then \({→}\mathrm{E}\) gives \(Γ ⊢ ⊥\).
+
+(b) Apply RAA to a derivation of \(⊥\) from \(Γ ∪ \{¬φ\}\).
+
+(c) Apply \({→}\mathrm{I}\) to a derivation of \(⊥\) from \(Γ ∪ \{φ\}\).
+
+(d) is the contrapositive of (b). ∎
+
+\nexttarget{it-\bookid-4.4}\statement{Corollary 4.4}{Satisfiable sets are consistent}{van Dalen, Lemma 2.5.4}{Every satisfiable set is consistent.}
+
+\emph{Proof.} If \(Γ ⊢ ⊥\), then \(Γ ⊨ ⊥\) by
+\xref{it-VI-4.1}{Theorem 4.1}, so \(Γ\) is not satisfiable by
+\xref{it-VI-2.5}{Proposition 2.5} (c). ∎
+
+The converse is the heart of completeness. To build a valuation from a
+consistent set, we first enlarge the set until it decides every formula.
+
+\head{Enlarging a set until it decides everything}
+
+\nexttarget{it-\bookid-4.5}\statement{Definition 4.5}{Maximally consistent}{van Dalen, Definition 2.5.6}{A set \(Γ\) is \emph{maximally consistent} if it is consistent and no
+consistent set properly contains it: \(Γ ⊆ Δ\) with \(Δ\) consistent
+implies \(Δ = Γ\).}
+
+\head{A valuation in disguise}
+
+\nexttarget{it-\bookid-4.7}\statement{Lemma 4.7}{Maximally consistent sets follow the truth tables}{van Dalen, Lemmas 2.5.8 and 2.5.9}{Let \(Γ\) be maximally consistent. For all formulas \(φ\), \(ψ\):
+
+\nopagebreak
+
+(a) if \(Γ ⊢ φ\), then \(φ ∈ Γ\);
+
+(b) exactly one of \(φ\) and \(¬φ\) belongs to \(Γ\);
+
+(c) \(φ ∧ ψ ∈ Γ\) if and only if \(φ ∈ Γ\) and \(ψ ∈ Γ\);
+
+(d) \(φ ∨ ψ ∈ Γ\) if and only if \(φ ∈ Γ\) or \(ψ ∈ Γ\);
+
+(e) \(φ → ψ ∈ Γ\) if and only if \(φ ∉ Γ\) or \(ψ ∈ Γ\);
+
+(f) \(⊥ ∉ Γ\).}
+
+\note{The proof is in the full book.}
+
+\head{Completeness}
+
+\nexttarget{it-\bookid-4.8}\statement{Lemma 4.8}{Model existence}{van Dalen, Lemma 2.5.11}{Every consistent set is satisfiable.}
+
+\nexttarget{it-\bookid-4.9}\statement{Theorem 4.9}{Completeness}{van Dalen, Theorem 2.5.13}{For every set \(Γ\) and formula \(φ\), \(Γ ⊢ φ\) if and only if
+\(Γ ⊨ φ\). In particular, \(⊢ φ\) if and only if \(⊨ φ\): the theorems
+are exactly the tautologies.}
+
+The proof of \xref{it-VI-4.8}{Lemma 4.8} is in the full book. \xref{it-VI-4.9}{Theorem 4.9} follows: if \(Γ ⊬ φ\), then \(Γ ∪ \{¬φ\}\) is consistent (\xref{it-VI-4.3}{Lemma 4.3} (d)), so by \xref{it-VI-4.8}{Lemma 4.8} some valuation makes \(Γ\) true and \(φ\) false, and \(Γ ⊭ φ\). The other direction is \xref{it-VI-4.1}{Theorem 4.1}.
+
+\figVIfourPlan
+
+\begin{mistakes}
+\mistake{Proving \(Γ ⊬ φ\) by failing to find a derivation.}{Exhibit a valuation that makes \(Γ\) true and \(φ\) false; soundness
+then rules out every derivation.}
+\end{mistakes}
+
+\takeaway{\(Γ ⊢ φ\) if and only if \(Γ ⊨ φ\): what can be derived is exactly what is true in every valuation.}
+
+\exercisehead{Exercises}
+
+\exercise{4.1}{}{cf. van Dalen, §2.5, ex. 1}{Which of these sets are consistent?
+
+(a) \(\{p_{0} → p_{1}, p_{1} → p_{2}, p_{2} → p_{3}, p_{3} → ¬p_{0}\}\);
+
+(b)
+\(\{p_{0} ∨ p_{1}, ¬p_{0} ∨ p_{1}, p_{0} ∨ ¬p_{1}, ¬p_{0} ∨ ¬p_{1}\}\);
+
+(c) \(\{p_{0}\} ∪ \{p_{n} → p_{n+1}\;{:}\;n ∈ ℕ\}\);
+
+(d) \(\{p_{0}, p_{0} → p_{1}, ¬p_{1}\}\).}
+\exercise{4.5}{}{}{Let \(v\) be a valuation and \(Γ(v) = \{ψ\;{:}\;v(ψ) = 1\}\). Prove that
+\(Γ(v)\) is maximally consistent.}
+\exercise{4.7}{}{}{Suppose we add to natural deduction the rule ``from \(φ → ψ\) and
+\(¬φ\), conclude \(¬ψ\)''. Show that the new system is not sound, and
+find a satisfiable set from which it derives \(⊥\).}
+\exercise{4.12}{◆}{}{Call \(Γ\) \emph{complete} if for every \(φ\), \(Γ ⊢ φ\) or \(Γ ⊢ ¬φ\).
+Prove that \(Γ\) is consistent and complete if and only if exactly one
+valuation makes \(Γ\) true.}
+
+\hinthead
+
+\hint{4.12}{If \(Γ\) is complete, then for every proposition symbol \(p\), \(Γ ⊢ p\)
+or \(Γ ⊢ ¬p\); what does that say about the valuations making \(Γ\)
+true?}

@@ -1,0 +1,62 @@
+\answerhead{sec-\bookid-11}{11}{Heyting algebras and algebraic semantics}
+
+\answer{11.3}{}{For every \(d\): \(d ≤ (a ∨ b) ⇒ c\) iff \(d ∧ (a ∨ b) ≤ c\) iff
+\((d ∧ a) ∨ (d ∧ b) ≤ c\) (\xref{it-VI-11.2}{Proposition 11.2} (e)) iff
+\(d ∧ a ≤ c\) and \(d ∧ b ≤ c\) iff \(d ≤ a ⇒ c\) and \(d ≤ b ⇒ c\) iff
+\(d ≤ (a ⇒ c) ∧ (b ⇒ c)\).
+
+Similarly, \(d ≤ a ⇒ (b ∧ c)\) iff \(d ∧ a ≤ b ∧ c\) iff \(d ∧ a ≤ b\)
+and \(d ∧ a ≤ c\) iff \(d ≤ (a ⇒ b) ∧ (a ⇒ c)\).
+
+Elements with the same elements below them are equal. ∎
+
+With \(c = ⊥\) the first identity is \xref{it-VI-11.2}{Proposition 11.2}
+(f).}
+\answer{11.6}{}{\(v(¬p) = (({−}∞, 0])^{∘} = ({−}∞, 0)\).
+\(v(¬¬p) = ([0, ∞))^{∘} = (0, ∞)\). \(v(¬p ∨ ¬¬p) = ℝ ∖ \{0\}\).
+\(v(p ∧ q) = ∅\), so \(v(¬(p ∧ q)) = ℝ\). \(v(¬q) = (0, ∞)\), so
+\(v(¬p ∨ ¬q) = ℝ ∖ \{0\}\), and
+\(v(¬(p ∧ q) → (¬p ∨ ¬q)) = ℝ ⇒ (ℝ ∖ \{0\}) = ℝ ∖ \{0\}\). Neither
+formula has value \(ℝ\), so by \xref{it-VI-11.8}{Theorem 11.8} neither
+is intuitionistically derivable. ∎}
+\answer{11.7}{}{\(¬a ≤ a ⇒ b\), because \(¬a ∧ a = ⊥ ≤ b\); and \(b ≤ a ⇒ b\) by
+\xref{it-VI-11.2}{Proposition 11.2} (b). So \(¬a ∨ b ≤ a ⇒ b\). In
+\(𝒪(ℝ)\) take \(a = b = (0, ∞)\): \(a ⇒ a = ℝ\), but
+\(¬a ∨ a = ({−}∞, 0) ∪ (0, ∞)\). ∎}
+\answer{11.12}{The inequality that needs proof has a join on the left of \(≤\) after
+transposing, and a join is \(≤\) something iff each of its members is.}{For each \(i\), \(a ∧ b_{i} ≤ a ∧ ⋁_{j}b_{j}\), so
+\(⋁_{i}(a ∧ b_{i}) ≤ a ∧ ⋁_{i}b_{i}\). Conversely, let
+\(d = ⋁_{i}(a ∧ b_{i})\). For each \(i\), \(b_{i} ∧ a ≤ d\), so
+\(b_{i} ≤ a ⇒ d\). Hence \(⋁_{i}b_{i} ≤ a ⇒ d\), that is
+\((⋁_{i}b_{i}) ∧ a ≤ d\). So the two sides are equal, and \(H\), which
+has all joins, binary meets and \(⊤\), is a frame. ∎
+
+This is the general fact that left adjoints preserve joins (colimits;
+\xref{it-V-17.1}{Book V, Theorem 17.1}). Together with
+\xref{ex-IV-11.14}{Book IV, exercise 11.14}, it shows that complete
+Heyting algebras and frames are the same.}
+\answer{11.14}{The clause for \(⇒\) quantifies over nodes above \(k\), and \(f^{-1}\)
+can only compare them with nodes above \(f(k)\) if every such node is
+hit from above \(k\).}{(a) If \(k ∈ f^{-1}(U)\) and \(k ≤ l\), then \(f(k) ≤ f(l)\), so
+\(f(l) ∈ U\); hence \(f^{-1}(U)\) is an up-set. Preimages commute with
+all unions and intersections (Book I).
+
+(b) \emph{\(⊆\):} let \(k ∈ f^{-1}(U ⇒ V)\), \(l ≥ k\) and
+\(l ∈ f^{-1}(U)\). Then \(f(l) ≥ f(k)\) and \(f(l) ∈ U\), so
+\(f(l) ∈ V\), that is \(l ∈ f^{-1}(V)\). So
+\(k ∈ f^{-1}(U) ⇒ f^{-1}(V)\). \emph{\(⊇\):} let
+\(k ∈ f^{-1}(U) ⇒ f^{-1}(V)\) and let \(l^{\prime} ≥ f(k)\) with
+\(l^{\prime} ∈ U\). By the lifting property there is \(l ≥ k\) with
+\(f(l) = l^{\prime}\). Then \(l ∈ f^{-1}(U)\), so \(l ∈ f^{-1}(V)\),
+that is \(l^{\prime} ∈ V\). So \(f(k) ∈ U ⇒ V\).
+
+(c) Let \(K = \{k_{0}\}\) have one node, \(K^{\prime}\) be the chain
+\(k_{0}^{\prime} ≤ k_{1}^{\prime}\), and \(f(k_{0}) = k_{0}^{\prime}\).
+Take \(U = \{k_{1}^{\prime}\}\). Then \(¬U = ∅\) in Up\((K^{\prime})\),
+so \(f^{-1}(¬U) = ∅\); but \(f^{-1}(U) = ∅\) and \(¬∅ = K\) in
+Up\((K)\). The lifting property fails: \(f(k_{0}) ≤ k_{1}^{\prime}\),
+but nothing above \(k_{0}\) maps to \(k_{1}^{\prime}\). ∎
+
+The inclusion of an up-set \(U ⊆ K\) has the lifting property, so (b)
+contains \xref{it-VI-10.9}{Lemma 10.9} for propositional formulas, by
+\xref{it-VI-11.7}{Theorem 11.7}.}

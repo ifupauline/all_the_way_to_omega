@@ -1,0 +1,228 @@
+\sectionpage{4}{Adjunctions: definition and examples}{after Leinster, section 2.1\par\lab{You need} \xref{sec-V-2}{section 2} (functors, contravariant functors); \xref{sec-V-3}{section 3} (naturality); \xref{sec-II-10}{Book II, section 10} (cyclic groups); \xref{sec-II-14}{Book II, section 14} (quotient groups)}
+
+
+\head{The question}
+
+A linear map out of a space is fixed by what it does on a basis, and a
+homomorphism out of a free group by what it does on the generators. What
+is the common pattern behind such statements?
+
+\head{The idea}
+
+An adjunction is one of the central ideas of category theory, and the
+most frequent. It compares two functors going in opposite directions, by
+saying that maps out of \(F(A)\) are the same as maps into \(G(B)\).
+
+\figVfourIdea
+
+Usually \(F\), the \emph{left adjoint}, is a ``free'' construction and
+\(G\), the \emph{right adjoint}, a ``forgetful'' one, and the bijection
+is a universal property you have already met many times.
+
+The linear map lemma (\xref{sec-III-5}{the box in section 1}) is the
+adjunction between \(\mathbf{Set}\) and \(\mathbf{Vect}_{k}\): a linear
+map from the space with basis \(S\) to \(V\) is the same as a function
+from \(S\) to the set of vectors of \(V\).
+
+\seeit{\seelink{adjunction}{Adjunctions}}
+
+\Needspace{16\baselineskip}
+
+\head{What an adjunction is}
+
+\nexttarget{it-\bookid-4.1}\statement{Definition 4.1}{Adjunction}{Leinster 2.1.1}{Let \(F\;{:}\;𝒜 → ℬ\) and \(G\;{:}\;ℬ → 𝒜\) be functors. An
+\emph{adjunction} between them is a bijection
+
+\display{\mathcal{B}(F(A), B) \cong \mathcal{A}(A, G(B)) \qquad g \mapsto \bar g, \quad f \mapsto \bar f}
+
+for all objects \(A\) of \(𝒜\) and \(B\) of \(ℬ\), natural in \(A\) and
+\(B\). We then write \(F ⊣ G\), and say that \(F\) is \emph{left
+adjoint} to \(G\) and \(G\) is \emph{right adjoint} to \(F\). The maps
+\(g\) and \(\bar{g}\) are \emph{transposes} of each other; transposing
+twice gives back the original map. \emph{Natural} means that for all
+maps \(a\;{:}\;A^{\prime} → A\) of \(𝒜\) and \(b\;{:}\;B → B^{\prime}\)
+of \(ℬ\),
+
+\display{\overline{b \circ g} = G(b) \circ \bar g \qquad \overline{g \circ F(a)} = \bar g \circ a}}
+
+In words: a map \(F(A) → B\) carries exactly the same information as a
+map \(A → G(B)\), and the translation commutes with composing on either
+side.
+
+\figVfourNatural
+
+\head{Examples}
+
+\emph{Examples (Leinster 2.1.3, 2.1.5, 2.1.6, 2.2.7).} Each line gives
+the left adjoint first.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Free \(⊣\) forgetful}: the free functor is left adjoint to the
+  forgetful functor \(U\) from \(\mathbf{Grp}\), \(\mathbf{Ab}\),
+  \(\mathbf{Vect}_{k}\), \(\mathbf{Mon}\) or \(\mathbf{CRing}\)
+  (polynomial rings, \full{exercise 4.14}) to
+  \(\mathbf{Set}\). A homomorphism out of the free object on \(S\) is
+  the same as a function out of \(S\).
+\item
+  \emph{Abelianisation \(⊣\) inclusion}: \(G ↦ G/G^{\prime}\)
+  (\xref{sec-II-14}{Book II, section 14}) is left adjoint to the
+  inclusion \(\mathbf{Ab} → \mathbf{Grp}\).
+\item
+  \emph{Discrete \(⊣\) forgetful \(⊣\) indiscrete}: for
+  \(U\;{:}\;\mathbf{Top} → \mathbf{Set}\), \(D ⊣ U ⊣ I\), where \(D(S)\)
+  and \(I(S)\) are \(S\) with the discrete and with the indiscrete
+  topology (\xref{it-IV-1.2}{Book IV, Definition 1.2};
+  \xref{ex-V-4.8}{exercise 4.8}).
+\item
+  \emph{Currying}: \(({−}) × B ⊣ ({−})^{B}\) on \(\mathbf{Set}\), where
+  \(C^{B}\) is the set of functions \(B → C\)
+  (\xref{it-V-4.4}{Proposition 4.4} below).
+\end{itemize}
+
+That homomorphisms \(ℤ → G\) correspond to elements of \(G\) (send 1 to
+\(g\), and \(k\) to \(g^{k}\), as in
+\xref{it-II-10.2}{Book II, Theorem 10.2}) is the free group adjunction
+at \(S = 1\).
+
+\head{Example: adjunctions between ordered sets}
+
+\emph{Ordered sets}: for order-preserving maps \(f\;{:}\;P → Q\) and
+\(g\;{:}\;Q → P\) between ordered sets, \(f ⊣ g\) means
+\(f(p) ≤ q ⟺ p ≤ g(q)\) for all \(p\) and \(q\)
+(\xref{ex-V-4.5}{exercise 4.5}). Such a pair is a \emph{Galois
+connection}. For instance \(\lceil {−}\rceil ⊣\) (inclusion \(ℤ → ℝ\))
+\(⊣ \lfloor {−}\rfloor\) (\xref{ex-V-4.6}{exercise 4.6}).
+
+\figVfourRounding
+
+For a space \(X\), closure is left adjoint to the inclusion of the
+closed subsets among all subsets: the closure of \(A\) lies in a closed
+set \(B\) exactly when \(A ⊆ B\)
+(\xref{it-IV-4.4}{Book IV, Definition 4.4}).
+
+\head{Example: free vector spaces}
+
+For a set \(S\), let \(F(S)\) be the space of functions \(S → k\) that
+are non-zero at only finitely many points, with the pointwise
+operations. For \(s ∈ S\), let \(δ_{s}\) be the function that is 1 at
+\(s\) and 0 elsewhere. Every element of \(F(S)\) is, in exactly one way,
+a finite linear combination of the \(δ_{s}\), so \((δ_{s})\) is a basis
+of \(F(S)\).
+
+For any vector space \(V\) with set of vectors \(U(V)\), linear maps
+\(F(S) → V\) correspond bijectively to functions \(S → U(V)\): restrict
+to the basis, or extend linearly.
+
+\figVfourFree
+
+This is the linear map lemma (\xref{sec-III-5}{the box in section 1}),
+whose proof works for bases of any size, since linear combinations are
+finite sums. Changing \(S\) by a function, or \(V\) by a linear map,
+commutes with this bijection. So \(F ⊣ U\).
+
+\Needspace{14\baselineskip}
+
+\head{Initial and terminal objects}
+
+\nexttarget{it-\bookid-4.2}\statement{Definition 4.2}{Initial and terminal objects}{Leinster 2.1.7}{An object \(I\) of \(𝒜\) is \emph{initial} if for every object \(A\)
+there is exactly one map \(I → A\), and \emph{terminal} if for every
+object \(A\) there is exactly one map \(A → I\). For example, \(∅\) is
+initial and every one-element set is terminal in \(\mathbf{Set}\), and
+the trivial group is both initial and terminal in \(\mathbf{Grp}\).}
+
+\figVfourInitial
+
+Initial and terminal objects are the simplest universal properties: no
+data at all, just ``exactly one map''.
+
+\nexttarget{it-\bookid-4.3}\statement{Lemma 4.3}{}{Leinster 2.1.8}{If \(I\) and \(I^{\prime}\) are initial objects, the unique map
+\(I → I^{\prime}\) is an isomorphism. So initial objects are unique up
+to a unique isomorphism. Dually, so are terminal objects (Leinster
+2.1.10).}
+
+\head{Proof, step by step: initial objects are unique (Lemma 4.3)}
+
+\begin{steps}
+\step{One map each way.}{Initiality gives existence and uniqueness at once.}{Since \(I\) is initial, there is exactly one map
+\(f\;{:}\;I → I^{\prime}\); since \(I^{\prime}\) is initial, there is
+exactly one map \(f^{\prime}\;{:}\;I^{\prime} → I\).}
+\step{There and back is the identity.}{\(I\) is initial, so \(𝒜(I, I)\) has exactly one element.}{\(f^{\prime} ∘ f\) and \(1_{I}\) are both maps \(I → I\). There is only
+one such map, so \(f^{\prime} ∘ f = 1_{I}\).}
+\step{The other way round too.}{The same argument with \(I^{\prime}\) in place of \(I\).}{Likewise \(f ∘ f^{\prime} = 1_{I^{\prime}}\). So \(f\) is an
+isomorphism, and it is the only map \(I → I^{\prime}\). ∎}
+\end{steps}
+
+This argument, ``two universal objects are uniquely isomorphic'', is
+used over and over in category theory.
+
+\xref{it-V-4.3}{Lemma 4.3} is the reason why a universal property
+defines an object only up to isomorphism, but up to a \emph{unique}
+isomorphism, which in practice is as good as equality.
+
+Initial objects are themselves adjoints, and adjunctions can be composed
+(\xref{ex-V-5.12}{exercise 5.12}).
+
+\Needspace{9\baselineskip}
+
+\head{Currying: two variables, one at a time}
+
+\nexttarget{it-\bookid-4.4}\statement{Proposition 4.4}{Currying}{}{For sets \(A\), \(B\), \(C\), the map sending \(g\;{:}\;A × B → C\) to
+\(\bar{g}\;{:}\;A → C^{B}\), \(\bar{g}(a) = (b ↦ g(a, b))\), is a
+bijection, natural in \(A\) and \(C\). So \(({−}) × B ⊣ ({−})^{B}\)
+(Leinster 2.1.6).}
+
+\figVfourCurry
+
+\head{Proof of Proposition 4.4}
+
+\begin{steps}
+\step{What the two functors do on maps.}{}{The functor \(({−}) × B\) sends \(a^{\prime}\;{:}\;A^{\prime} → A\) to
+\(a^{\prime} × 1_{B}\), and \(({−})^{B}\) sends
+\(c\;{:}\;C → C^{\prime}\) to \(c^{B}\;{:}\;h ↦ c ∘ h\).}
+\step{Bijection.}{Reading the table row by row and putting the rows back together changes
+nothing.}{The inverse of \(g ↦ \bar{g}\) sends \(f\;{:}\;A → C^{B}\) to the
+function \((a, b) ↦ f(a)(b)\).}
+\step{Naturality in \(C\).}{}{For \(c\;{:}\;C → C^{\prime}\), the transpose of \(c ∘ g\) is
+\(a ↦ (b ↦ c(g(a, b)))\), which is \(c^{B} ∘ \bar{g}\).}
+\step{Naturality in \(A\).}{These are the two equations of \xref{it-V-4.1}{Definition 4.1}.}{For \(a^{\prime}\;{:}\;A^{\prime} → A\), the transpose of
+\(g ∘ (a^{\prime} × 1_{B})\) is \(a ↦ (b ↦ g(a^{\prime}(a), b))\), which
+is \(\bar{g} ∘ a^{\prime}\). ∎}
+\end{steps}
+
+\begin{mistakes}
+\mistake{Getting the direction wrong.}{The \emph{left} adjoint \(F\) stands on the \emph{left} of the hom, in
+\(ℬ(F(A), B)\); the free functor is the left adjoint.}
+\mistake{Forgetting naturality.}{A bijection for each \(A\) and \(B\) is not enough; it must satisfy the
+two naturality equations. In the examples they hold because the
+bijection is defined without choices, but they must be checked.}
+\mistake{Assuming every functor has an adjoint.}{Many do not; \xref{it-V-6.2}{Theorem 6.2} says exactly when
+a left adjoint exists.}
+\end{mistakes}
+
+\takeaway{\(F ⊣ G\) means \(ℬ(F(A), B) ≅ 𝒜(A, G(B))\) naturally; free
+constructions are left adjoints to forgetful functors, and universal
+objects are unique up to unique isomorphism.}
+
+\exercisehead{Exercises}
+
+\exercise{4.3}{}{}{Find the initial and terminal objects of \(\mathbf{Set}\),
+\(\mathbf{Grp}\), \(\mathbf{Vect}_{k}\) and \(\mathbf{Ring}\).}
+\exercise{4.5}{◆}{}{Show that, for order-preserving maps between ordered sets, \(f ⊣ g\)
+means exactly \(f(p) ≤ q ⟺ p ≤ g(q)\).}
+\exercise{4.6}{}{}{Show that the inclusion \(ℤ → ℝ\) of ordered sets has left adjoint
+\(\lceil {−}\rceil\) and right adjoint \(\lfloor {−}\rfloor\).}
+\exercise{4.8}{}{}{Show that \(U\;{:}\;\mathbf{Top} → \mathbf{Set}\) has a left adjoint
+\(D\) (discrete topology) and a right adjoint \(I\) (indiscrete
+topology).}
+\exercise{4.9}{◆}{}{Show that the diagonal functor
+\(Δ\;{:}\;\mathbf{Set} → \mathbf{Set} × \mathbf{Set}\), \(A ↦ (A, A)\),
+has left adjoint \((A, B) ↦ A ⊔ B\) (disjoint union) and right adjoint
+\((A, B) ↦ A × B\).}
+
+\hinthead
+
+\hint{4.5}{Each hom-set of an ordered set has at most one element.}
+\hint{4.9}{A map \((A, B) → (C, C)\) in \(\mathbf{Set} × \mathbf{Set}\) is a pair
+of functions.}

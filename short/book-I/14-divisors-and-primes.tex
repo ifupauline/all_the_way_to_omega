@@ -1,0 +1,105 @@
+\gdef\seclabel{In short}\sectionpage{14}{Divisors and primes}{after Houston, chapters 27--28\par\lab{You need} \xref{sec-I-9}{section 9} (reading a definition); \xref{sec-I-11}{section 11} (cases); \xref{sec-I-12}{section 12} (contradiction); \xref{sec-I-13}{section 13} (well-ordering)}
+
+
+\head{The question}
+
+When does one integer divide another, what is left over when it does
+not, and which numbers are the building blocks of all the others?
+
+\head{The idea}
+
+Divisibility is a relation between integers, and on \(ℕ\) it is a
+partial order. Division with remainder
+is the start of arithmetic modulo \(n\) (\xref{sec-I-16}{section 16}).
+
+\figIfourteenJumps
+
+Primes are the atoms of multiplication: every integer \(n ≥ 2\) is built
+from them in exactly one way.
+
+\figIfourteenTree
+
+\head{Divisors}
+
+\nexttarget{it-\bookid-14.1}\statement{Definition 14.1}{Divisor}{Houston, Definition 27.1}{Let \(a\), \(b ∈ ℤ\). We say that \(a\) \emph{divides} \(b\), and write
+\(a \mid b\), if \(b = ak\) for some \(k ∈ ℤ\). Then \(a\) is a
+\emph{divisor} of \(b\), and \(b\) is a \emph{multiple} of \(a\). If
+\(a\) does not divide \(b\), we write \(a ∤ b\).
+
+\display{a \mid b \iff b = ak \text{ for some } k \in \mathbb{Z}}}
+
+Read the definition of \(a \mid b\) with the checklist of
+\xref{sec-I-9}{section 9}. Trivial cases: every integer divides 0; 1 and
+\({−}1\) divide everything; and 0 divides only 0. Test claims with
+negative numbers too; it is tempting to try only positive ones.
+
+\nexttarget{it-\bookid-14.2}\statement{Proposition 14.2}{}{Houston, Theorems 27.5 and 27.9}{Let \(a\), \(b\), \(c ∈ ℤ\).
+
+(i) If \(a \mid b\) and \(b \mid c\), then \(a \mid c\).
+
+(ii) If \(a \mid b\) and \(a \mid c\), then \(a \mid (bx + cy)\) for all
+\(x\), \(y ∈ ℤ\).
+
+(iii) If \(a \mid b\) and \(b \mid a\), then \(a = b\) or \(a = {−}b\).}
+
+The proofs are \xref{ex-I-10.3}{exercises 10.3}, \full{14.4}
+and \full{14.5}. Taking \(y = 0\) in (ii): if \(a \mid b\),
+then \(a\) divides every multiple of \(b\).
+
+Most proofs here follow one questioning routine: what do I know, and
+what does it mean by definition? What do I want, and what does that
+mean? For example, \(a \mid b\) and \(a \mid c\) mean \(b = ak\) and
+\(c = al\); you want \(bx + cy = a \times \text{(something)}\), and the
+calculation gives it.
+
+\head{Division with remainder}
+
+\nexttarget{it-\bookid-14.3}\statement{Theorem 14.3}{Division theorem}{Houston, Lemma 28.1}{Let \(a\), \(b ∈ ℤ\) with \(b ≥ 1\). There are unique integers \(q\) and
+\(r\) with \(a = qb + r\) and \(0 ≤ r < b\). We call \(q\) the
+\emph{quotient} and \(r\) the \emph{remainder} of \(a\) on division by
+\(b\).
+
+\display{a = qb + r, \qquad 0 \leq r < b}}
+
+The uniqueness half of \xref{it-I-14.3}{Theorem 14.3} matters as much as
+existence. It is what makes ``the remainder of \(a\) on division by
+\(b\)'' a single, well-defined number. When we show that \(n^{2}\)
+leaves remainder 1 on division by 3, uniqueness is what rules out
+remainder 0 (see the example of a remainder argument below).
+
+\head{Primes}
+
+\nexttarget{it-\bookid-14.4}\statement{Definition 14.4}{Prime}{}{An integer \(p ≥ 2\) is \emph{prime} if its only positive divisors are 1
+and \(p\). An integer \(n ≥ 2\) that is not prime is \emph{composite};
+then \(n = ab\) for some integers \(a\), \(b\) with \(1 < a\),
+\(b < n\).}
+
+\nexttarget{it-\bookid-14.5}\statement{Lemma 14.5}{}{}{Every integer \(n ≥ 2\) has a prime divisor.}
+
+\xref{it-I-14.5}{Lemma 14.5} rests on well-ordering, as the division
+theorem does: the smallest divisor above 1 is always prime.
+
+\emph{Proof.} The set of divisors \(d ≥ 2\) of \(n\) contains \(n\), so
+by well-ordering (\xref{sec-I-13}{section 13}) it has a least element
+\(p\). If \(p\) had a divisor \(e\) with \(1 < e < p\), then
+\(e \mid n\) by \xref{it-I-14.2}{Proposition 14.2} (i), and \(e\) would
+be a smaller element of the set. So \(p\) is prime. ∎
+
+\nexttarget{it-\bookid-14.6}\statement{Theorem 14.6}{Fundamental theorem of arithmetic}{}{Every integer \(n ≥ 2\) is a product of primes,
+\(n = p_{1}p_{2}\cdots p_{k}\) with \(k ≥ 1\), and this product is
+unique up to the order of the factors.}
+
+Existence is \xref{ex-I-13.8}{exercise 13.8}. Uniqueness needs Euclid's
+lemma and is proved in \full{section 15}.
+
+\begin{mistakes}
+\mistake{\emph{Negative remainders.} \({−}17 = ({−}3) · 5 − 2\) is not a division
+in the sense of \xref{it-I-14.3}{Theorem 14.3}.}{The remainder satisfies \(0 ≤ r < b\), so \({−}17 = ({−}4) · 5 + 3\).}
+\mistake{\emph{Confusing \(a \mid b\) with \(a/b\).} ``\(3 \mid 12\)'' is a
+statement, true or false; ``\(12/3\)'' is a number.}{Write \(a \mid b\) only for the statement ``\(b = ak\) for some integer
+\(k\)'', and never compute with it.}
+\mistake{\emph{Treating 1 as a prime.}}{Primes are at least 2. If 1 were prime, factorisations would not be
+unique: \(6 = 2 · 3 = 1 · 2 · 3\).}
+\end{mistakes}
+
+\takeaway{Divisibility is about writing \(b = ak\). Division with a unique remainder and prime factorisation are the two basic tools.}

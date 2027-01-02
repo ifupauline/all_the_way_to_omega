@@ -1,0 +1,223 @@
+\gdef\seclabel{In short}\sectionpage{5}{Monoid actions}{after Goldblatt, §4.6\par\lab{You need} \xref{sec-VII-1}{section 1} (elements); \xref{sec-VII-2}{section 2} (characters); \xref{sec-VII-3}{section 3} (toposes, truth values); \xref{sec-V-3}{Book V, section 3} (group actions as functors); \xref{sec-V-16}{Book V, section 16} (limits in functor categories)}
+
+
+\head{The question}
+
+When the points of a set can be moved, a point outside a part \(X\) may
+still be moved into \(X\) later. What is then the truth value of ``\(y\)
+is in \(X\)''?
+
+\head{The idea}
+
+An \(M\)-set is a set together with a family of transformations indexed
+by \(M\), composing as \(M\) multiplies: the states of a machine driven
+by inputs, a space with a group of symmetries, a set with a single map
+iterated \((M = (ℕ, + , 0))\). A sub-\(M\)-set is a part that the
+transformations cannot leave.
+
+\figVIIfiveMoves
+
+For a sub-\(M\)-set \(X ⊆ Y\) and a point \(y\), the character \(χ(y)\)
+records \emph{which transformations bring \(y\) into \(X\)}. If
+\(y ∈ X\), every transformation keeps it there, and \(χ(y) = M\):
+``true''. If no transformation brings \(y\) into \(X\), \(χ(y) = ∅\):
+``false''. In between, \(χ(y)\) is the set of ways of eventually getting
+into \(X\).
+
+Truth values are now measured by left ideals
+(\xref{it-VII-5.2}{Definition 5.2}): a set of ways into \(X\) stays a
+set of ways into \(X\) when more transformations follow.
+
+\Needspace{16\baselineskip}
+
+\head{\(M\)-sets}
+
+\nexttarget{it-\bookid-5.1}\statement{Definition 5.1}{\(M\)-set}{Goldblatt, §4.6}{Let \(M = (M, ∗, e)\) be a monoid. An \emph{\(M\)-set} is a set \(X\)
+with an \emph{action} \(λ\;{:}\;M × X → X\) such that
+
+\display{\lambda(e, x) = x \qquad \lambda(m, \lambda(p, x)) = \lambda(m * p, x)}
+
+for all \(m\), \(p ∈ M\) and \(x ∈ X\). We write \(m·x\) for
+\(λ(m, x)\), so the laws read \(e·x = x\) and
+\(m·(p·x) = (m \ast p)·x\).
+
+An arrow \((X, λ) → (Y, μ)\) is an \emph{equivariant} function
+\(f\;{:}\;X → Y\), that is \(f(m·x) = m·f(x)\) for all \(m\) and \(x\).
+These form the category \(M\)-\(\mathbf{Set}\).}
+
+An \(M\)-set is the same as a functor from the one-object category \(M\)
+to \(\mathbf{Set}\): the object goes to \(X\), and \(m\) goes to the
+function \(x ↦ m·x\). Equivariant maps are the natural transformations
+(\xref{sec-V-3}{Book V, section 3}, where the same is done for groups).
+So \(M\)-\(\mathbf{Set}\) is a functor category, of Goldblatt's
+covariant kind.
+
+\head{Left ideals}
+
+\nexttarget{it-\bookid-5.2}\statement{Definition 5.2}{Left ideal}{Goldblatt, §4.6}{A \emph{left ideal} of \(M\) is a subset \(B ⊆ M\) with \(m \ast b ∈ B\)
+for all \(m ∈ M\) and \(b ∈ B\). Write \(L_{M}\) for the set of left
+ideals, and for \(m ∈ M\) and \(B ∈ L_{M}\) put
+
+\display{\omega(m, B) = \{\, n \in M : n * m \in B \,\}}}
+
+A left ideal that contains \(e\) is all of \(M\), since then
+\(m = m \ast e ∈ B\) for every \(m\). The empty set and \(M\) are always
+left ideals.
+
+\head{The topos of \(M\)-sets}
+
+\nexttarget{it-\bookid-5.3}\statement{Theorem 5.3}{The topos of \(M\)-sets}{Goldblatt, §4.6}{\(M\)-\(\mathbf{Set}\) is a topos:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  the terminal object is a one-point set with the only action;
+\item
+  limits and colimits are computed in \(\mathbf{Set}\), with the induced
+  action; for instance the product of \(X\) and \(Y\) is \(X × Y\) with
+  \(m·(x, y) = (m·x, m·y)\), and a sub-\(M\)-set of \(Y\) is a subset
+  closed under the action;
+\item
+  the exponential of \(Y\) by \(X\) is the set \(E\) of equivariant maps
+  \(f\;{:}\;M × X → Y\), where \(M × X\) carries the action
+  \(m·(n, x) = (m \ast n, m·x)\); \(M\) acts on \(E\) by
+  \((m·f)(n, x) = f(n \ast m, x)\), and
+  \(\operatorname{ev}(f, x) = f(e, x)\);
+\item
+  the subobject classifier is \(Ω = (L_{M}, ω)\), with true picking the
+  left ideal \(M\); the character of a sub-\(M\)-set \(X ⊆ Y\) is
+\end{itemize}
+
+\display{\chi(y) = \{\, m \in M : m \cdot y \in X \,\}}}
+
+The action \(ω\) on \(Ω\) says how this record changes when \(y\) moves:
+\(m ∈ χ(y)\) means that \(m\) brings \(y\) into \(X\), and
+\(n ∈ ω(m, χ(y))\) means that \(n\) brings \(m·y\) into \(X\).
+
+\emph{Proof of the first two items.} \(M\)-\(\mathbf{Set}\) is the
+category of functors from \(M\) to \(\mathbf{Set}\), so limits and
+colimits exist and are computed pointwise, that is in \(\mathbf{Set}\)
+with the induced action (\xref{it-V-16.3}{Book V, Theorem 16.3}). Monics
+are the injective equivariant maps (the pullback test of
+\xref{it-V-12.9}{Book V, Lemma 12.9} is computed in \(\mathbf{Set}\)),
+so every subobject of \(Y\) is \(≃\) to a subset closed under the
+action. The walkthrough proves the last item; the exponential is
+\full{exercise 5.15}. ∎
+
+\head{Proof, step by step: the $Ω$-axiom for $M$-sets (Theorem 5.3)}
+
+Let \(X ⊆ Y\) be a sub-\(M\)-set and \(χ(y) = \{m\;{:}\;m·y ∈ X\}\).
+
+\begin{steps}
+\step{\(χ(y)\) is a left ideal.}{\(X\) is closed under the action.}{If \(m·y ∈ X\) and \(n ∈ M\), then \((n \ast m)·y = n·(m·y) ∈ X\).}
+\step{\(χ\) is equivariant.}{The action law and the definition of \(ω\).}{For every \(p ∈ M\), this square commutes:
+
+\figVIIfiveEquivariant
+
+\(χ(p·y) = \{m\;{:}\;m·(p·y) ∈ X\} = \{m\;{:}\;(m \ast p)·y ∈ X\} = \{m\;{:}\;m \ast p ∈ χ(y)\} = ω(p, χ(y))\).}
+\step{The square of \(X\) commutes and is a pullback.}{A left ideal containing \(e\) is \(M\)
+(\xref{it-VII-5.2}{Definition 5.2}), and \(e·y = y\).}{For \(y ∈ Y\): \(χ(y) = M\) iff \(e ∈ χ(y)\) iff \(y ∈ X\). So the
+pullback of true along \(χ\), computed in \(\mathbf{Set}\), is exactly
+\(X\).}
+\step{Uniqueness.}{\(e \ast m = m\) gives \(m ∈ B\) iff \(e ∈ ω(m, B)\); then equivariance
+moves the question from \(y\) to \(m·y\).}{Let \(ψ\) be an equivariant map \(Y → L_{M}\) with \(ψ(y) = M\) exactly
+when \(y ∈ X\). Then for all \(m\) and \(y\): \(m ∈ ψ(y)\) iff
+\(e ∈ ω(m, ψ(y))\) iff \(e ∈ ψ(m·y)\) iff \(ψ(m·y) = M\) iff
+\(m·y ∈ X\). So \(ψ(y) = χ(y)\). ∎}
+\end{steps}
+
+\head{Elements are fixed points}
+
+\nexttarget{it-\bookid-5.4}\statement{Proposition 5.4}{Elements and truth values}{cf. Goldblatt, §4.6}{(a) The elements \(1 → X\) of an \(M\)-set \(X\) correspond to its
+\emph{fixed points}, the \(x ∈ X\) with \(m·x = x\) for all \(m ∈ M\).
+
+(b) \(M\)-\(\mathbf{Set}\) has exactly two truth values, picking the
+left ideals \(∅\) and \(M\); these are the only fixed points of \(Ω\).}
+
+\emph{Proof.} (a) An equivariant map \(f\) from the one-point set
+\(\{0\}\) picks \(x = f(0)\) with \(m·x = f(m·0) = f(0) = x\).
+Conversely, a fixed point \(x\) gives the equivariant map \(0 ↦ x\).
+
+(b) By (a), the truth values are the fixed points of \(Ω\). \(∅\) and
+\(M\) are fixed: \(ω(m, ∅) = ∅\) and \(ω(m, M) = M\). Let \(B\) be a
+fixed left ideal containing some \(b\). Then \(e \ast b = b ∈ B\), so
+\(e ∈ ω(b, B) = B\), and \(B = M\). ∎
+
+Equivalently: the one-point set has exactly two sub-\(M\)-sets, \(∅\)
+and itself.
+
+For a general monoid there are intermediate values in \(Ω\), but
+\xref{it-VII-5.4}{Proposition 5.4} says that the global truth values are
+still only two: the topos is \emph{bivalent}. The values strictly
+between are visible only inside \(Ω\), as points that are not fixed.
+
+\head{Example: the topos \(M_{2}\)}
+
+\nexttarget{it-\bookid-5.5}\statement{Definition 5.5}{The monoid \(M_{2}\)}{Goldblatt, §4.6}{\(M_{2}\) is the monoid \(\{0, 1\}\) under multiplication, with identity
+1. Its left ideals are \(∅\), \(\{0\}\) and \(\{0, 1\}\). The topos
+\(M_{2}\)-\(\mathbf{Set}\) is Goldblatt's favourite counterexample,
+which he calls simply ``the topos \(M_{2}\)''.}
+
+Compute the action of \(M_{2}\) on \(Ω = \{∅, \{0\}, \{0, 1\}\}\). The
+element 1 acts trivially, since \(ω(1, B) = B\). For 0,
+\(ω(0, B) = \{n\;{:}\;n · 0 ∈ B\} = \{n\;{:}\;0 ∈ B\}\), which is
+\(\{0, 1\}\) if \(0 ∈ B\) and \(∅\) otherwise. So 0 sends \(\{0\}\) and
+\(\{0, 1\}\) to \(\{0, 1\}\), and \(∅\) to \(∅\).
+
+\emph{Truth values.} The fixed points of \(Ω\) are \(∅\) and
+\(\{0, 1\}\); the point \(\{0\}\) is not fixed. So \(Ω\) has three
+points but there are only two truth values, as
+\xref{it-VII-5.4}{Proposition 5.4} says.
+
+\emph{A character.} Let \(X = \{a, b\}\) with 1 acting trivially and
+\(0·a = 0·b = a\). Then \(\{a\}\) is a sub-\(M_{2}\)-set. Its character
+sends \(a\) to \(\{m\;{:}\;m·a = a\} = \{0, 1\} = \operatorname{true}\),
+and \(b\) to \(\{m\;{:}\;m·b = a\} = \{0\}\), since \(1·b = b ∉ \{a\}\).
+So \(b\) gets the middle value \(\{0\}\): ``\(b\) is not in \(\{a\}\),
+but it will be after applying 0''.
+
+\figVIIfiveTwo
+
+\emph{A non-classical sign.} In \(M_{2}\) acting on itself, the
+sub-\(M_{2}\)-set \(\{0\}\) has no complement: the only candidate,
+\(\{1\}\), is not closed under the action, since \(0 · 1 = 0\). So \(M_{2}\) is bivalent, yet some
+subobjects have no complement. \xref{sec-VII-8}{Section 8} develops
+this.
+
+\head{Groups have a two-point \(Ω\)}
+
+If \(M\) is a group, a transformation can always be undone, so a point
+is either in \(X\) or can never be brought in: \(Ω\) has two points.
+
+\figVIIfiveGroup
+
+\nexttarget{it-\bookid-5.6}\statement{Theorem 5.6}{Groups have a two-point \(Ω\)}{cf. Goldblatt, §4.6, Exercise 3}{\(M\) is a group if and only if its only left ideals are \(∅\) and
+\(M\). In that case \(Ω\) is a two-point set with the trivial action.}
+
+\begin{mistakes}
+\mistake{Using right ideals.}{With a left action, \(χ(y)\) is closed under multiplication \emph{on the
+left}: if \(m\) brings \(y\) into \(X\), so does \(n \ast m\) (``first
+\(m\), then \(n\)'').}
+\mistake{Writing \(ω(m, B) = \{n \ast m\;{:}\;n ∈ B\}\).}{\(ω(m, B) = \{n\;{:}\;n \ast m ∈ B\}\), the elements that land in \(B\)
+after \(m\).}
+\mistake{Taking all elements of \(X\) as its elements in the sense of
+\xref{it-VII-1.1}{Definition 1.1}.}{The elements \(1 → X\) are the fixed points; a non-empty \(M\)-set may
+have none.}
+\mistake{Counting truth values by counting points of \(Ω\).}{Truth values are the fixed points of \(Ω\); in \(M_{2}\) there are two,
+while \(Ω\) has three points.}
+\end{mistakes}
+
+\takeaway{For a monoid \(M\), the \(M\)-sets form a topos whose \(Ω\) is the set
+of left ideals, with the character \(χ(y)\) recording which
+transformations bring \(y\) into a subobject. There are always exactly
+two truth values, and \(Ω\) itself has exactly two points if and only if
+\(M\) is a group.}
+
+\exercisehead{Exercises}
+
+\exercise{5.3}{}{}{Describe the left ideals of \((ℕ, + , 0)\).}
+\exercise{5.6}{}{}{In \(M_{2}\)-\(\mathbf{Set}\), let \(X = \{a, b, c\}\) with 1 acting
+trivially, \(0·a = 0·b = a\) and \(0·c = c\). List the
+sub-\(M_{2}\)-sets of \(X\) and compute the character of \(\{a\}\).}

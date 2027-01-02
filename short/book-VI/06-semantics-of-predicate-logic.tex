@@ -1,0 +1,430 @@
+\sectionpage{6}{Semantics of predicate logic}{after van Dalen, §3.4--§3.7\par\lab{You need} \xref{sec-VI-2}{section 2} (truth tables, consequence); \xref{sec-VI-5}{section 5} (sentences, substitution, the names
+\(\bar{a}\)); \xref{sec-II-2}{Book II, section 2} (groups); \xref{sec-II-16}{Book II, section 16} (rings); \xref{sec-IV-2}{Book IV, section 2} (orders)}
+
+
+\head{The question}
+
+A sentence is only a string of symbols. When is it true in a given
+structure, and when does it follow from other sentences?
+
+\head{The idea}
+
+The truth definition looks as if it says nothing: ``\(φ ∧ ψ\) is true if
+\(φ\) is true and \(ψ\) is true'', ``\(∀x\,φ\) is true if \(φ\) is true
+of every element''. That is the point. Each logical symbol is translated
+into its counterpart in the metalanguage, and the atoms are checked
+against the structure.
+
+Its content is that it is a precise recursion, so we can prove facts
+about the truth of \emph{all} formulas by induction, as in
+\xref{it-VI-6.4}{Lemma 6.4}. This definition is due to Tarski.
+
+\(∀\) is a big ``and'', over all elements, and \(∃\) is a big ``or''.
+The order of quantifiers matters, as in analysis: ``for every \(ε\)
+there is a \(δ\)'' for each point (continuity) is weaker than ``there is
+a \(δ\) that works for every point'' (uniform continuity). In
+\(⟨ℤ, < ⟩\), \(∀x∃y(x < y)\) is true and \(∃y∀x(x < y)\) is false.
+
+\figVIsixGrid
+
+\seeit{\seelink{truth-in-a-structure}{Truth in a structure}}
+
+\head{The value of a term}
+
+Fix a structure \(𝔄\) and a language \(L\) of its type. A symbol of
+\(L\) denotes the corresponding part of \(𝔄\): the predicate symbol
+\(P\) denotes a relation \(P^{𝔄}\) on \(| 𝔄|\), the function symbol
+\(f\) a function \(f^{𝔄}\), the constant symbol \(c\) an element
+\(c^{𝔄}\). In \(L(𝔄)\) the name \(\bar{a}\) denotes \(a\). We first give
+each closed term a value, then each sentence a truth value.
+
+\nexttarget{it-\bookid-6.1}\statement{Definition 6.1}{Value of a closed term}{van Dalen, Definition 3.4.1}{For a closed term \(t\) of \(L(𝔄)\), its \emph{value} \(t^{𝔄} ∈ | 𝔄|\)
+is defined by recursion on \(t\):
+
+\nopagebreak
+
+\display{c^{\mathfrak{A}} = \text{the constant of } \mathfrak{A} \text{ named by } c, \qquad \bar{a}^{\mathfrak{A}} = a, \qquad f(t_1, \dots, t_k)^{\mathfrak{A}} = f^{\mathfrak{A}}\big(t_1^{\mathfrak{A}}, \dots, t_k^{\mathfrak{A}}\big)}}
+
+Only closed terms get a value: a variable \(x\) has no value until we
+say which element it stands for.
+
+\head{The truth of a sentence}
+
+\nexttarget{it-\bookid-6.2}\statement{Definition 6.2}{Truth of a sentence}{van Dalen, Definition 3.4.2 and Lemma 3.4.5}{For a sentence \(σ\) of \(L(𝔄)\) we define ``\(σ\) is \emph{true} in
+\(𝔄\)'', written \(𝔄 ⊨ σ\), by recursion on \(σ\):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(𝔄 ⊨ ⊥\) never holds;
+\item
+  \(𝔄 ⊨ P(t_{1}, \ldots, t_{k})\) if and only if
+  \((t_{1}^{𝔄}, \ldots, t_{k}^{𝔄}) ∈ P^{𝔄}\);
+\item
+  \(𝔄 ⊨ t = s\) if and only if \(t^{𝔄} = s^{𝔄}\);
+\item
+  \(𝔄 ⊨ φ ∧ ψ\) iff \(𝔄 ⊨ φ\) and \(𝔄 ⊨ ψ\); \(𝔄 ⊨ φ ∨ ψ\) iff \(𝔄 ⊨ φ\)
+  or \(𝔄 ⊨ ψ\); \(𝔄 ⊨ φ → ψ\) iff \(𝔄 ⊨ φ\) implies \(𝔄 ⊨ ψ\);
+\item
+  \(𝔄 ⊨ ∀x\,φ\) if and only if \(𝔄 ⊨ φ[\bar{a}/x]\) for every
+  \(a ∈ | 𝔄|\);
+\item
+  \(𝔄 ⊨ ∃x\,φ\) if and only if \(𝔄 ⊨ φ[\bar{a}/x]\) for some
+  \(a ∈ | 𝔄|\).
+\end{itemize}}
+
+Since \(¬φ\) is \(φ → ⊥\), we get \(𝔄 ⊨ ¬φ\) iff \(𝔄 ⊭ φ\), and
+\(𝔄 ⊨ φ ↔ ψ\) iff \(𝔄 ⊨ φ\) and \(𝔄 ⊨ ψ\) are both true or both false.
+Here \(𝔄 ⊭ σ\) means that \(σ\) is not true in \(𝔄\); we then say that
+\(σ\) is \emph{false} in \(𝔄\).
+
+Each \(φ[\bar{a}/x]\) is a sentence (\xref{it-VI-5.11}{Proposition 5.11}
+(c)). It is not a part of \(∀x\,φ\), but it has fewer connectives and
+quantifiers, so the recursion is on
+that number.
+
+In truth values, with \(⟦σ⟧ = 1\) if \(𝔄 ⊨ σ\) and 0 otherwise, the
+connective clauses are the truth tables of \xref{sec-VI-2}{section 2},
+and
+
+\display{[\![\forall x\,\varphi]\!] = \min_{a \in |\mathfrak{A}|} [\![\varphi[\bar{a}/x]]\!] \qquad [\![\exists x\,\varphi]\!] = \max_{a \in |\mathfrak{A}|} [\![\varphi[\bar{a}/x]]\!]}
+
+\figVIsixEval
+
+\head{Validity and consequence}
+
+A formula with free variables has no truth value of its own in \(𝔄\): it
+gets one only once its free variables have values. (\(𝔄 ⊨ φ\) is short
+for ``true for all values''.)
+
+\nexttarget{it-\bookid-6.3}\statement{Definition 6.3}{Validity and consequence}{van Dalen, Definitions 3.4.3, 3.4.4 and 3.8.1}{An \emph{assignment} in \(𝔄\) is a sequence
+\(a = (a_{0}, a_{1}, a_{2}, \ldots)\) of elements of \(| 𝔄|\), where
+\(a_{i}\) is the value given to the variable \(x_{i}\). For a formula
+\(φ\), write \(φ[a]\) for the sentence of \(L(𝔄)\) obtained by replacing
+each free occurrence of each \(x_{i}\) by \(\bar{a}_{i}\), all at once.
+For a set \(Γ\) of formulas, \(Γ[a] = \{ψ[a]\;{:}\;ψ ∈ Γ\}\).
+
+(i) \(𝔄 ⊨ φ\) (\(φ\) is \emph{true} in \(𝔄\)) if \(𝔄 ⊨ φ[a]\) for every
+assignment \(a\). Equivalently, \(𝔄 ⊨ \operatorname{Cl}(φ)\), where the
+\emph{universal closure} \(\operatorname{Cl}(φ)\) is
+\(∀z_{1}\ldots∀z_{k}\,φ\) for
+\(\operatorname{FV}(φ) = \{z_{1}, \ldots, z_{k}\}\). \(𝔄 ⊨ Γ\) means
+\(𝔄 ⊨ ψ\) for every \(ψ ∈ Γ\); then \(𝔄\) is a \emph{model} of \(Γ\).
+
+(ii) \(φ\) is \emph{valid}, \(⊨ φ\), if \(𝔄 ⊨ φ\) for every structure
+\(𝔄\) of the type.
+
+(iii) \(φ\) is a \emph{semantic consequence} of \(Γ\), \(Γ ⊨ φ\), if for
+every structure \(𝔄\) and every assignment \(a\), if \(𝔄 ⊨ ψ[a]\) for
+all \(ψ ∈ Γ\), then \(𝔄 ⊨ φ[a]\). When \(Γ\) and \(φ\) consist of
+sentences, this says: every model of \(Γ\) is a model of \(φ\).
+
+(iv) \(φ\) is \emph{satisfiable} if \(𝔄 ⊨ φ[a]\) for some \(𝔄\) and some
+\(a\). Two formulas \(φ\) and \(ψ\) are \emph{equivalent} if
+\(⊨ φ ↔ ψ\).}
+
+Semantic consequence \(Γ ⊨ φ\) quantifies over \emph{all} structures of
+the type, infinitely many and of every size. It cannot be checked by a
+truth table. That is why \xref{sec-VI-7}{section 7} introduces proofs,
+and why the completeness theorem of \xref{sec-VI-8}{section 8}, which
+says that proofs suffice, is a real theorem.
+
+\head{Example: truth in the integers}
+
+Let \(𝔄 = ⟨ℤ, < , + , {−}, 0⟩\), with \(−\) the unary minus.
+
+\emph{A closed term.}
+\(((\bar{1} + \bar{2}) + {−}(\bar{4}))^{𝔄} = (1 + 2) + ({−}4) = {−}1\),
+by \xref{it-VI-6.1}{Definition 6.1}.
+
+\emph{Sentences.} Let \(σ_{1} \mathrel{:=} ∀x∃y(x < y)\) and
+\(σ_{2} \mathrel{:=} ∃y∀x(x < y)\).
+
+For \(σ_{1}\): given \(a ∈ ℤ\), we need some \(b\) with
+\(𝔄 ⊨ \bar{a} < \bar{b}\), and \(b = a + 1\) works; so \(𝔄 ⊨ σ_{1}\).
+For \(σ_{2}\) we would need \(b\) with \(𝔄 ⊨ \bar{a} < \bar{b}\) for
+every \(a\), including \(a = b\); so \(𝔄 ⊭ σ_{2}\). Hence
+\(𝔄 ⊭ σ_{1} → σ_{2}\), and \(σ_{1} → σ_{2}\) is not valid.
+
+\emph{A formula.} \(φ(x) \mathrel{:=} ∃y(x = y + y)\) defines the even
+integers: \(𝔄 ⊨ φ(\bar{a})\) iff \(a = b + b\) for some \(b\). Then
+\(σ_{3} \mathrel{:=} ∀x\,φ(x)\) is false in \(𝔄\) (take \(a = 1\)), but
+true in \(⟨ℚ, < , + , {−}, 0⟩\), where every \emph{\(a\)} equals
+\(a/2 + a/2\). Two structures of the same type can disagree on a
+sentence.
+
+\emph{Neither true nor false.} The formula \(x = 0\) is not true in
+\(𝔄\) (for the assignment \(x ↦ 1\) it fails), and its negation
+\(¬(x = 0)\) is not true either (it fails for \(x ↦ 0\)). For sentences
+this cannot happen: \(𝔄 ⊨ σ\) or \(𝔄 ⊨ ¬σ\), by
+\xref{it-VI-6.2}{Definition 6.2}.
+
+\head{Closed terms and their values}
+
+\nexttarget{it-\bookid-6.4}\statement{Lemma 6.4}{Closed terms may be replaced by their values}{van Dalen, Corollary 3.5.9}{Let \(t\) be a closed term of \(L(𝔄)\) and \(a = t^{𝔄}\).
+
+(i) For every term \(s\) of \(L(𝔄)\) with
+\(\operatorname{FV}(s) ⊆ \{x\}\): \((s[t/x])^{𝔄} = (s[\bar{a}/x])^{𝔄}\).
+
+(ii) For every formula \(φ\) of \(L(𝔄)\) with
+\(\operatorname{FV}(φ) ⊆ \{x\}\): \(𝔄 ⊨ φ[t/x]\) if and only if
+\(𝔄 ⊨ φ[\bar{a}/x]\).}
+
+\note{The proof is in the full book.}
+
+\head{Laws of the quantifiers}
+
+\nexttarget{it-\bookid-6.5}\statement{Theorem 6.5}{Laws of the quantifiers}{van Dalen, Theorems 3.5.1--3.5.3}{For all formulas \(φ\), \(ψ\) the following are valid.
+
+(i) \(¬∀x\,φ ↔ ∃x\,¬φ\), \(¬∃x\,φ ↔ ∀x\,¬φ\), \(∀x\,φ ↔ ¬∃x\,¬φ\) and
+\(∃x\,φ ↔ ¬∀x\,¬φ\).
+
+(ii) \(∀x∀y\,φ ↔ ∀y∀x\,φ\) and \(∃x∃y\,φ ↔ ∃y∃x\,φ\).
+
+(iii) \(∀x\,φ ↔ φ\) and \(∃x\,φ ↔ φ\), if \(x ∉ \operatorname{FV}(φ)\).
+
+(iv) \(∀x(φ ∧ ψ) ↔ ∀x\,φ ∧ ∀x\,ψ\) and \(∃x(φ ∨ ψ) ↔ ∃x\,φ ∨ ∃x\,ψ\).
+
+(v) \(∀x(φ ∨ ψ) ↔ ∀x\,φ ∨ ψ\) and \(∃x(φ ∧ ψ) ↔ ∃x\,φ ∧ ψ\), if
+\(x ∉ \operatorname{FV}(ψ)\).
+
+(vi) \((∀x\,φ → ψ) ↔ ∃x(φ → ψ)\), \((∃x\,φ → ψ) ↔ ∀x(φ → ψ)\),
+\((ψ → ∀x\,φ) ↔ ∀x(ψ → φ)\) and \((ψ → ∃x\,φ) ↔ ∃x(ψ → φ)\), if
+\(x ∉ \operatorname{FV}(ψ)\).}
+
+\emph{Proof of the first law in (v).} Fix \(𝔄\) and an assignment for
+the free variables other than \(x\); after replacing them by names,
+\(\operatorname{FV}(φ) ⊆ \{x\}\) and \(ψ\) is a sentence. Since
+\(x ∉ \operatorname{FV}(ψ)\), \((φ ∨ ψ)[\bar{a}/x] = φ[\bar{a}/x] ∨ ψ\)
+(\xref{it-VI-5.11}{Proposition 5.11} (a)).
+
+If \(𝔄 ⊨ ψ\), both sides are true. If \(𝔄 ⊭ ψ\), then \(𝔄 ⊨ ∀x(φ ∨ ψ)\)
+iff \(𝔄 ⊨ φ[\bar{a}/x]\) for every a iff \(𝔄 ⊨ ∀x\,φ\) iff
+\(𝔄 ⊨ ∀x\,φ ∨ ψ\). ∎
+
+The other laws are proved in the same way
+(\full{exercises 6.7} and \full{6.8} do some). Law
+(iii), and the first and last equivalences of (vi), use that universes
+are non-empty.
+
+Three similar-looking formulas are \emph{not} valid in general
+(\xref{ex-VI-6.9}{exercise 6.9}):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \(∀x(φ ∨ ψ) → ∀x\,φ ∨ ∀x\,ψ\),
+\item
+  \(∃x\,φ ∧ ∃x\,ψ → ∃x(φ ∧ ψ)\), and
+\item
+  \(∀x∃y\,φ → ∃y∀x\,φ\).
+\end{itemize}
+
+Their converses are valid. The left half of the first drawing of this
+section shows why the third one fails.
+
+\head{The axioms of identity}
+
+\nexttarget{it-\bookid-6.7}\statement{Definition 6.7}{Identity axioms}{van Dalen, §3.6}{The \emph{identity axioms} are the sentences
+
+\begin{itemize}
+\tightlist
+\item
+  \(I1\): \(∀x(x = x)\);
+\item
+  \(I2\): \(∀x∀y(x = y → y = x)\);
+\item
+  \(I3\): \(∀x∀y∀z(x = y ∧ y = z → x = z)\);
+\item
+  \(I4\): for every term \(t\), every formula \(φ\), distinct variables
+  \(z_{1}\), \(\ldots\), \(z_{n}\), and distinct variables \(x_{1}\),
+  \(\ldots\), \(x_{n}\), \(y_{1}\), \(\ldots\), \(y_{n}\) not occurring
+  in \(t\) or \(φ\), the universal closures of
+\end{itemize}
+
+\display{\begin{aligned} & x_1 = y_1 \wedge \dots \wedge x_n = y_n \to t[x_1, \dots, x_n/z_1, \dots, z_n] = t[y_1, \dots, y_n/z_1, \dots, z_n] \\
+& x_1 = y_1 \wedge \dots \wedge x_n = y_n \to \big(\varphi[x_1, \dots, x_n/z_1, \dots, z_n] \to \varphi[y_1, \dots, y_n/z_1, \dots, z_n]\big) \end{aligned}}}
+
+Here \([x_{1}, \ldots, x_{n}/z_{1}, \ldots, z_{n}]\) is the simultaneous
+substitution of \(x_{1}\), \(\ldots\), \(x_{n}\) for \(z_{1}\),
+\(\ldots\), \(z_{n}\). \(I4\) is an \emph{axiom schema}: infinitely many
+axioms, one for each \(t\) and \(φ\). \(I1\)--\(I3\) say that \(=\) is
+an equivalence relation, \(I4\) that it is respected by every term and
+every formula.
+
+\head{Axioms and their models}
+
+\nexttarget{it-\bookid-6.8}\statement{Definition 6.8}{Models of a set of axioms, and definable sets}{van Dalen, §3.7 and §4.2}{Let \(Γ\) be a set of sentences. \(\operatorname{Mod}(Γ)\) is the class
+of all models of \(Γ\), and a class \(K\) of structures is
+\emph{axiomatised} by \(Γ\) if \(K = \operatorname{Mod}(Γ)\). The
+\emph{theory} of a structure is \(\operatorname{Th}(𝔄) =\)
+\{\(σ\;{:}\;σ\) a sentence of \(L\) and \(𝔄 ⊨ σ\)\}. A formula \(φ\)
+with \(\operatorname{FV}(φ) ⊆ \{x_{1}, \ldots, x_{k}\}\) \emph{defines}
+in \(𝔄\) the set of all \((a_{1}, \ldots, a_{k}) ∈ | 𝔄|^{k}\) with
+\(𝔄 ⊨ φ[\bar{a}_{1}, \ldots, \bar{a}_{k}/x_{1}, \ldots, x_{k}]\).}
+
+Here are the axiom sets used in this book. Each formula stands for its
+universal closure.
+
+\emph{Identity.} No non-logical symbols. The sentences \(λ_{n}\) (``at
+least \(n\) elements'') and \(μ_{n}\) (``at most \(n\) elements'') of
+\xref{ex-VI-5.10}{exercise 5.10} count;
+\(\operatorname{Mod}(\{λ_{n}\;{:}\;n ≥ 1\})\) is the class of infinite
+sets. ``There is exactly one \(x\) with \(φ(x)\)'' is
+
+\display{\exists!x\,\varphi(x) \;:=\; \exists x\,\big(\varphi(x) \wedge \forall y\,(\varphi(y) \to y = x)\big),}
+
+with \(y\) not occurring in \(φ(x)\) (van Dalen, Definition 3.7.1).
+
+\emph{Partial orders.} Symbol \(≤\). Axioms
+
+\begin{itemize}
+\tightlist
+\item
+  \(x ≤ x\), \((x ≤ y ∧ y ≤ x) → x = y\), \((x ≤ y ∧ y ≤ z) → x ≤ z\).
+\item
+  \emph{Total} orders add \(x ≤ y ∨ y ≤ x\).
+\item
+  With \(x < y\) short for \(x ≤ y ∧ ¬(x = y)\), \emph{dense} orders add
+  \(x < y → ∃z(x < z ∧ z < y)\).
+\end{itemize}
+
+\emph{Groups.} Symbols \(·\), \({}^{-1}\), \(e\). Axioms
+
+\begin{itemize}
+\tightlist
+\item
+  \((x · y) · z = x · (y · z)\), \(x · e = x ∧ e · x = x\),
+  \(x · x^{-1} = e ∧ x^{-1} · x = e\)
+  (\xref{sec-II-2}{Book II, section 2}).
+\item
+  \emph{Abelian} groups add \(x · y = y · x\).
+\end{itemize}
+
+\emph{Rings with unity.} Symbols \(+\), \(·\), \(−\), 0, 1. Axioms
+
+\begin{itemize}
+\tightlist
+\item
+  \((x + y) + z = x + (y + z)\), \(x + y = y + x\), \(x + 0 = x\),
+  \(x + ({−}x) = 0\),
+\item
+  \((x · y) · z = x · (y · z)\), \(x · (y + z) = x · y + x · z\),
+  \((x + y) · z = x · z + y · z\),
+\item
+  \(1 · x = x ∧ x · 1 = x\). \xref{sec-II-16}{Book II, section 16} does
+  not require a unity; here we do.
+\item
+  \emph{Fields} add \(x · y = y · x\), \(¬(0 = 1)\) and
+  \(¬(x = 0) → ∃y(x · y = 1)\).
+\end{itemize}
+
+\emph{Arithmetic.} Symbols \(+\), \(·\), \(S\), 0. \emph{Peano's axioms}
+are
+
+\begin{itemize}
+\tightlist
+\item
+  \(¬(0 = S(x))\), \(S(x) = S(y) → x = y\),
+\item
+  \(x + 0 = x\), \(x + S(y) = S(x + y)\),
+\item
+  \(x · 0 = 0\), \(x · S(y) = x · y + x\),
+\item
+  and the \emph{induction schema}
+  \(φ(0) ∧ ∀x(φ(x) → φ(S(x))) → ∀x\,φ(x)\), one axiom for each formula
+  \(φ\).
+\end{itemize}
+
+The \emph{standard model} is \(𝔑 = ⟨ℕ, + , · , S, 0⟩\). We write
+\(S^{n}(0)\) for \(S(S(\ldots S(0)\ldots))\) with \(n\) letters \(S\),
+and \(x < y\) for \(∃z(x + S(z) = y)\).
+
+The structures of a type need not satisfy any of these axioms: a
+structure for the language of groups is any set with a binary operation,
+a unary operation and an element. The groups are the members of
+\(\operatorname{Mod}(Γ)\) for the three group axioms.
+
+\head{A formula draws a set}
+
+What a formula with free variables does is \emph{define a set}. The
+formula \(∃y(x = y + y)\) defines the even numbers in \(𝔑\), and
+\(x < y\) defines a subset of \(ℕ × ℕ\). The connectives become
+operations on these sets: \(∧\) is intersection, \(∨\) union, \(¬\)
+complement. The quantifiers lower the number of variables.
+
+\figVIsixShadow
+
+If \(φ(x, y)\) defines \(S ⊆ A × A\), then \(∃y\,φ(x, y)\) defines the
+image of \(S\) under the projection \((x, y) ↦ x\), and \(∀y\,φ(x, y)\)
+defines the set of \(x\) whose whole fibre \(\{x\} × A\) lies in \(S\).
+These are the two adjoints of inverse image along the projection
+(\xref{ex-V-15.15}{Book V, exercise 15.15}).
+
+\begin{mistakes}
+\mistake{Reading \(𝔄 ⊨ φ\), for \(φ\) with free variables, as ``\(φ\) holds for
+some values''.}{\(𝔄 ⊨ φ\) means that \(φ\) holds for every assignment, \(i\).\(e\).
+\(𝔄 ⊨ \operatorname{Cl}(φ)\); so \(𝔄 ⊨ φ\) and \(𝔄 ⊨ ¬φ\) can both fail,
+as for \(x = 0\) in \(ℤ\).}
+\mistake{Thinking that \(⊭ σ\) means \(⊨ ¬σ\).}{\(⊭ σ\) says that \(σ\) is false in \emph{some} structure; \(⊨ ¬σ\) says
+it is false in \emph{every} structure. The commutative law
+\(∀x∀y(x · y = y · x)\) is neither valid nor refutable.}
+\mistake{Moving a quantifier past a connective without checking the condition.}{\(∀x(φ ∨ ψ) ↔ ∀x\,φ ∨ ψ\) needs \(x ∉ \operatorname{FV}(ψ)\); in general
+\(∀x\) distributes over \(∧\) but not over \(∨\), and \(∃x\) over \(∨\)
+but not over \(∧\).}
+\mistake{Forgetting that universes are non-empty.}{\(∃x(x = x)\) and \(∀x\,φ → ∃x\,φ\) are valid; they would fail in an
+empty structure, which the definition excludes.}
+\end{mistakes}
+
+\takeaway{Truth of a sentence in a structure is defined by recursion, each logical
+symbol read as its everyday meaning and the quantifiers ranging over the
+universe, using names \(\bar{a}\) for its elements. Formulas with free
+variables define sets, and \(Γ ⊨ φ\) means that \(φ\) holds in every
+structure and under every assignment in which all of \(Γ\) holds.}
+
+\exercisehead{Exercises}
+
+\exercise{6.1}{}{}{In \(𝔑 = ⟨ℕ, + , · , S, 0⟩\):
+
+(a) give two different closed terms of \(L\) (without names) whose value
+is 3;
+
+(b) prove that the value of \(S^{n}(0)\) is \(n\), for every \(n\) (cf.
+van Dalen, §3.4, ex. 1).}
+\exercise{6.2}{}{cf. van Dalen, §3.7, ex. 3}{Decide whether each sentence is true in \(⟨ℕ, < ⟩\), \(⟨ℤ, < ⟩\) and
+\(⟨ℚ, < ⟩\): \(σ_{1} \mathrel{:=} ∃x∀y\,¬(y < x)\);
+\(σ_{2} \mathrel{:=} ∀x∀y(x < y → ∃z(x < z ∧ z < y))\);
+\(σ_{3} \mathrel{:=} ∀x∃y(y < x)\). Which sentences distinguish
+\(⟨ℕ, < ⟩\) from \(⟨ℤ, < ⟩\), and \(⟨ℤ, < ⟩\) from \(⟨ℚ, < ⟩\)?}
+\exercise{6.5}{}{}{Give formulas that define in \(𝔑\):
+
+(a) the even numbers;
+
+(b) the relation \(x ≤ y\);
+
+(c) the set \(\{1\}\);
+
+(d) the numbers that are sums of two squares.}
+\exercise{6.9}{◆}{}{Find structures showing that \(∀x(P(x) ∨ Q(x)) → ∀x\,P(x) ∨ ∀x\,Q(x)\),
+\(∃x\,P(x) ∧ ∃x\,Q(x) → ∃x(P(x) ∧ Q(x))\) and
+\(∀x∃y\,R(x, y) → ∃y∀x\,R(x, y)\) are not valid.}
+\exercise{6.15}{★}{}{Let \(h\;{:}\;𝔄 → 𝔅\) be an isomorphism (defined above, under
+``Isomorphic structures''). Prove that
+\(𝔄 ⊨ φ(\bar{a}_{1}, \ldots, \bar{a}_{k})\) if and only if
+\(𝔅 ⊨ φ(\bar{b}_{1}, \ldots, \bar{b}_{k})\), where \(b_{i} = h(a_{i})\),
+for every formula \(φ\) with free variables among \(x_{1}\), \(\ldots\),
+\(x_{k}\). Deduce that if \(φ\) defines \(D ⊆ | 𝔄|\) and \(h\) is an
+automorphism of \(𝔄\), then \(h(D) = D\), and that the set of even
+integers is not definable in \(⟨ℤ, < ⟩\).}
+
+\hinthead
+
+\hint{6.9}{Two elements are enough for each formula.}
+\hint{6.15}{For a sentence \(σ\) of \(L(𝔄)\), let \(σ^{h}\) be the sentence of
+\(L(𝔅)\) obtained by replacing every name \(\bar{a}\) by the name of
+\(h(a)\), and prove \(𝔄 ⊨ σ\) iff \(𝔅 ⊨ σ^{h}\) by induction; then use
+the map \(a ↦ a + 1\).}

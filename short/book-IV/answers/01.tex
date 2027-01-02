@@ -1,0 +1,56 @@
+\answerhead{sec-\bookid-1}{1}{Topological spaces}
+
+\answer{1.2}{}{(a) Yes: \(\{a\} ∪ \{b\} = \{a, b\}\) and \(\{a\} ∩ \{b\} = ∅\), and all
+other unions and intersections involve \(∅\), \(X\) or two nested sets.
+
+(b) No: \(\{a\} ∪ \{b\} = \{a, b\}\) is missing.
+
+(c) No: \(\{a, b\} ∩ \{b, c\} = \{b\}\) is missing.
+
+(d) Yes: the sets form a chain \(∅ ⊆ \{a\} ⊆ \{a, b\} ⊆ X\), and a union
+or intersection of members of a finite chain is its largest or its
+smallest member.}
+\answer{1.6}{}{\(∅\) is in the collection, and \(X\) contains \(x_{0}\). A union of
+members is \(∅\) if all are empty, and otherwise contains \(x_{0}\). An
+intersection of two members is \(∅\) if one is empty, and otherwise
+contains \(x_{0}\). So it is a topology
+(\xref{it-IV-1.5}{Proposition 1.5}).
+
+The open sets containing \(x\) are the sets containing \(x\) and
+\(x_{0}\), and the smallest is \(\{x, x_{0}\}\). So \(x ≤ y\) if and
+only if \(y = x\) or \(y = x_{0}\). For \(X = \{0, 1\}\) and
+\(x_{0} = 1\) the open sets are \(∅\), \(\{1\}\), \(\{0, 1\}\): the
+Sierpiński space. ∎}
+\answer{1.10}{A union of topologies fails when two sets from different topologies
+combine into something neither topology has; the smallest example is two
+different open points.}{Let \((𝒯_{i})\) be a non-empty family of topologies and \(𝒯 = ⋂𝒯_{i}\).
+\(∅\) and \(X\) lie in every \(𝒯_{i}\). If all \(U_{α}\) lie in \(𝒯\),
+then \(⋃U_{α}\) lies in each \(𝒯_{i}\) (each is a topology), hence in
+\(𝒯\); the same holds for finite intersections. So \(𝒯\) is a topology.
+
+For the union, take \(𝒯_{1} = \{∅, \{a\}, X\}\) and
+\(𝒯_{2} = \{∅, \{b\}, X\}\) on \(\{a, b, c\}\): \(\{a\}\) and \(\{b\}\)
+are in \(𝒯_{1} ∪ 𝒯_{2}\), but \(\{a, b\}\) is not. ∎}
+\answer{1.12}{The proof used finiteness only once, so test the theorem on an infinite
+space where intersections of open sets can fail to be open.}{It is equality. If \(x ≠ y\), the set \(ℤ ∖ \{y\}\) is open (its
+complement \(\{y\}\) is finite), contains \(x\) and not \(y\); so
+\(x ≤ y\) fails. The up-sets of equality are all subsets of \(ℤ\), but
+\(\{0\}\) is not open, since its complement is infinite. So ``the
+up-sets are exactly the open sets'' fails. Step 4 of the proof breaks
+down: the intersection of all open sets containing \(x\) is \(\{x\}\),
+an infinite intersection of open sets, and it is not open. ∎}
+\answer{1.13}{``\(x ≤ y\) but not \(y ≤ x\)'' is witnessed by the open set \({↑}y\),
+which contains \(y\) and not \(x\); ask what its complement would do.}{Suppose complements of open sets are open, and \(x ≤ y\). If \(y ≤ x\)
+failed, then \(x ∉ {↑}y\). The set \({↑}y\) is open
+(\xref{it-IV-1.10}{Theorem 1.10}), so \(X ∖ {↑}y\) is open; it contains
+\(x\), so it contains \(y\) because \(x ≤ y\). But \(y ∈ {↑}y\), a
+contradiction. So \(≤\) is symmetric, hence an equivalence relation.
+
+Conversely, suppose \(≤\) is symmetric and \(U\) is open. Let \(x ∉ U\)
+and \(x ≤ y\). If \(y ∈ U\), then \(y ≤ x\) by symmetry, and \(x ∈ U\)
+because \(U\) is an up-set, which is false. So \(y ∉ U\). Hence
+\(X ∖ U\) is an up-set, and it is open by
+\xref{it-IV-1.10}{Theorem 1.10}. ∎
+
+Such a topology has as open sets the unions of equivalence classes: it
+is a partition (\xref{sec-I-18}{Book I, section 18}) in disguise.}

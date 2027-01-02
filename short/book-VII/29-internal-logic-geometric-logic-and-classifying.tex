@@ -1,0 +1,109 @@
+\gdef\seclabel{In short}\sectionpage{29}{Geometric logic}{after Goldblatt, §16.3--16.5\par\lab{You need} \xref{sec-VII-27}{section 27} (quantifiers as
+adjoints); \xref{sec-VII-28}{section 28} (geometric morphisms and points)}
+A statement about sets is often a statement about some objects and arrows. Which statements stay true when a geometric morphism carries these objects to another topos? This section answers the question. \xref{sec-VIII-23}{Book VIII, section 23}, continues it.
+
+
+
+\head{Geometric formulas and theories}
+
+\nexttarget{it-\bookid-29.3}\statement{Definition 29.3}{Positive-existential and geometric formulas}{Goldblatt, §16.4}{A formula is \emph{positive-existential} if it is built from atomic
+formulas, \(⊤\) and \(⊥\) using only \(∧\), \(∨\) and \(∃\).
+
+A \emph{geometric sequent} is a sequent \(φ ⇒ ψ\) in which \(φ\) and
+\(ψ\) are positive-existential, and a \emph{geometric theory} is a set
+of geometric sequents.
+
+A positive-existential \(φ\) is identified with the sequent \(⊤ ⇒ φ\),
+and ${∼}φ$, which is \(φ ⊃ ⊥\), with the sequent \(φ ⇒ ⊥\). (Goldblatt
+also says \emph{coherent}. Elsewhere ``geometric'' allows infinite
+disjunctions; in this section all disjunctions are finite.)}
+
+All sequents of \(T_{𝒞}\) are geometric. So are the axioms of groups and
+rings (equations \(⊤ ⇒ τ_{1} ≈ τ_{2}\)), and the axioms of \emph{local
+rings}, commutative rings with
+
+\begin{itemize}
+\tightlist
+\item
+  \(0 ≈ 1 ⇒ ⊥\);
+\item
+  \(⊤ ⇒ ∃w\,(x · w ≈ 1) ∨ ∃w\,((1 − x) · w ≈ 1)\).
+\end{itemize}
+
+Formulas with \(⊃\), \(∼\) or \(∀\) inside a positive-existential part
+are not allowed: a sequent \(⊤ ⇒ x ≈ 0 ∨ {∼}(x ≈ 0)\) is not geometric.
+
+\head{Inverse images preserve geometric truth}
+
+\nexttarget{it-\bookid-29.4}\statement{Theorem 29.4}{Inverse images preserve geometric truth}{Goldblatt, Theorem 16.4.1}{Let \(f\;{:}\;ℱ → ℰ\) be a geometric morphism and \(𝔄\) a model in
+\(ℰ\). Let \(f^{*}𝔄\) be the model in \(ℱ\) obtained by applying
+\(f^{*}\) to the objects, arrows and relation subobjects of \(𝔄\).
+
+(A) For every positive-existential formula \(φ\),
+\(f^{*}(𝔄(φ)) = (f^{*}𝔄)(φ)\), as subobjects of
+$f^*(\mathfrak{A}(v)) \cong (f^*\mathfrak{A})(v)$.
+
+(B) If \(𝔄 ⊨ θ\) for a geometric sequent \(θ\), then \(f^{*}𝔄 ⊨ θ\).
+
+(C) If \(f\) is surjective, then \(𝔄 ⊨ θ\) if and only if
+\(f^{*}𝔄 ⊨ θ\), for every geometric sequent \(θ\).}
+
+\head{Proof, step by step: inverse images preserve geometric truth (Theorem 29.4)}
+
+Let \(f\;{:}\;ℱ → ℰ\) be a geometric morphism and \(𝔄\) a model in
+\(ℰ\).
+
+\begin{steps}
+\step{\(f^{*}𝔄\) is a model.}{\(f^{*}\) is left exact (\xref{it-VII-28.3}{Definition 28.3},
+\xref{it-VII-28.2}{Proposition 28.2} (a)).}{\(f^{*}\) preserves finite products, so
+\(f^{*}(𝔄(σ_{1}) × \cdots × 𝔄(σ_{n})) ≅ f^{*}𝔄(σ_{1}) × \cdots × f^{*}𝔄(σ_{n})\),
+and an arrow interpreting an operation symbol goes to an arrow of the
+right type; \(f^{*}\) preserves monics, so a relation subobject goes to
+a subobject.}
+\step{Atomic formulas and \(⊤\).}{\(f^{*}\) preserves equalisers, pullbacks and identities.}{Terms are interpreted by composites and pairings of arrows, which
+\(f^{*}\) preserves. \(𝔄(τ_{1} ≈ τ_{2})\) is the equaliser of the two
+arrows interpreting the terms, and \(𝔄(R(τ_{1}, \ldots, τ_{k}))\) is the
+pullback of \(𝔄(R)\) along the arrow interpreting
+\((τ_{1}, \ldots, τ_{k})\); \(⊤\) is the whole of \(𝔄(v)\).}
+\step{\(∧\) and \(⊥\).}{\(f^{*}\) preserves pullbacks, and, as a left adjoint, the initial
+object.}{\(𝔄(φ ∧ ψ) = 𝔄(φ) ∩ 𝔄(ψ)\) is a pullback, and \(𝔄(⊥)\) is the subobject
+with initial domain.}
+\step{\(∨\) and \(∃\).}{\xref{it-VII-28.2}{Proposition 28.2} (d), which applies because
+\(f^{*}\) is left exact and preserves epics and coproducts.}{\(𝔄(φ ∨ ψ) = 𝔄(φ) ∪ 𝔄(ψ)\), and \(𝔄(∃w\,φ)\) is the image of
+\(𝔄(φ) ↣ 𝔄(v) × 𝔄(w) → 𝔄(v)\) under the projection. \(f^{*}\) preserves
+unions and images and sends projections to projections.}
+\step{Proof of (A).}{Positive-existential formulas are built exactly by the operations of
+steps 2--4.}{By induction on the positive-existential formula \(φ\), steps 2--4 give
+\(f^{*}(𝔄(φ)) = (f^{*}𝔄)(φ)\).}
+\step{Proof of (B).}{Every functor preserves factorisations.}{If \(𝔄(φ) ⊆ 𝔄(ψ)\), then applying the functor \(f^{*}\) to the
+factorisation gives \(f^{*}(𝔄(φ)) ⊆ f^{*}(𝔄(ψ))\), that is
+\((f^{*}𝔄)(φ) ⊆ (f^{*}𝔄)(ψ)\) by (A).}
+\step{Proof of (C).}{``\(f\) is surjective'' means that \(f^{*}\) is faithful
+(\xref{it-VII-28.5}{Definition 28.5}).}{Let \(f^{*}𝔄 ⊨ φ ⇒ ψ\) and let \(m\;{:}\;𝔄(φ) ∩ 𝔄(ψ) ↣ 𝔄(φ)\) be the
+inclusion. By (A) and step 3, \(f^{*}(m)\) is the inclusion of
+\((f^{*}𝔄)(φ) ∩ (f^{*}𝔄)(ψ)\) in \((f^{*}𝔄)(φ)\), which is an iso. A
+faithful functor on a topos reflects isos
+(\xref{it-VII-28.2}{Proposition 28.2} (c)), so \(m\) is an iso and
+\(𝔄(φ) ⊆ 𝔄(ψ)\). ∎}
+\end{steps}
+
+\begin{mistakes}
+\mistake{Allowing \(∀\), \(⊃\) or \(∼\) inside a geometric formula.}{Positive-existential formulas use only \(∧\), \(∨\), \(∃\), \(⊤\),
+\(⊥\); implication occurs only once, at the top, as the arrow of the
+sequent \(φ ⇒ ψ\).}
+\end{mistakes}
+
+\takeaway{Geometric formulas use only \(⊤\), \(∧\), \(⊥\), \(∨\), \(∃\) and equality. Inverse images preserve their truth.}
+
+\exercisehead{Exercises}
+
+\exercise{29.2}{}{}{Write the theory of strict linear orders (irreflexive, transitive, any
+two elements comparable) as a set of geometric sequents.}
+\exercise{29.9}{◆}{}{Show that the inverse image \(f^{*}\) of a geometric morphism preserves
+unions of subobjects, using only that \(f^{*}\) is left exact and a left
+adjoint.}
+
+\hinthead
+
+\hint{29.9}{The union of \(m\) and \(n\) is the image of the arrow from the
+coproduct of their domains.}

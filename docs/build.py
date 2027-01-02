@@ -44,7 +44,8 @@ for b, t in BOOKS.items():
 <link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="top" style="padding-bottom:28px"><a href="{REPO}">All the Way to Ω, the book</a>
 <h1>See it move</h1>
-<p><span>{len(P)} small pages for the ideas of the book that are easier to understand when you can move them. Each page takes about five minutes. Guess first, then try; if you are stuck, click “Show me”.</span></p></header>
+<p><span>{len(P)} small pages for the ideas of the book that are easier to understand when you can move them. Each page takes about five minutes. Guess first, then try; if you are stuck, click “Show me”.</span></p>
+<p><span>The book comes in two versions with the same numbers: <a href="{REPO}/blob/main/The_Short_Way_to_Omega.pdf">The Short Way to Ω</a> (719 pages, to read from the first page to the last) and <a href="{REPO}/blob/main/All_the_Way_to_Omega.pdf">All the Way to Ω</a> (1,947 pages, the full book).</span></p></header>
 <nav class="books" aria-label="Pages">
 {out}</nav>
 <footer style="border:0"><p>Orange is always what you choose, blue is what the mathematics makes of it. The book is complete without these pages.</p><p>Made by ifupauline and Claude, licence CC BY-NC-SA 4.0.</p></footer>

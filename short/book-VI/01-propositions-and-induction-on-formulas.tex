@@ -1,0 +1,282 @@
+\sectionpage{1}{Propositions and induction on formulas}{after van Dalen, §2.1\par\lab{You need} \xref{sec-I-5}{Book I, section 5} (statements and connectives); \xref{sec-I-13}{Book I, section 13} (induction)}
+
+
+\head{The question}
+
+Book I used ``and'', ``or'', ``not'' and ``if \(\ldots\) then'' as
+words. Here they become symbols, and statements become strings of
+symbols built by fixed rules. What exactly is a formula, and how can one
+prove something about all formulas at once?
+
+\head{The idea}
+
+A formula is a finite tree written on one line. The tree for
+\((p_{0} ∧ p_{1}) → ¬p_{0}\) has \(→\) at the root, with the tree of
+\(p_{0} ∧ p_{1}\) on one side and the tree of \(p_{0} → ⊥\) on the
+other.
+
+\note{\textbf{Read.} \(¬p_{0}\) is short for \(p_{0} → ⊥\), ``\(p_{0}\) leads
+to absurdity'' (\xref{it-VI-1.3}{Definition 1.3} below).}
+
+\figVIoneTree
+
+The brackets record the tree. Without them, \(p_{0} ∧ p_{1} ∨ p_{2}\)
+could be read as \((p_{0} ∧ p_{1}) ∨ p_{2}\) or as
+\(p_{0} ∧ (p_{1} ∨ p_{2})\), two different trees, which will turn out to
+have different meanings (take \(p_{0}\) false and \(p_{2}\) true).
+
+\figVIoneTwoTrees
+
+Unique readability says that with the brackets every string can be read
+in at most one way.
+
+\seeit{\seelink{formulas-and-valuations}{Formulas and truth}}
+
+\head{The language}
+
+\nexttarget{it-\bookid-1.1}\statement{Definition 1.1}{The language}{}{The \emph{alphabet} of propositional logic consists of
+
+\begin{itemize}
+\tightlist
+\item
+  the \emph{proposition symbols} \(p_{0}\), \(p_{1}\), \(p_{2}\),
+  \(\ldots\), one for each \(n ∈ ℕ\);
+\item
+  the symbol \(⊥\) (\emph{falsum}, ``absurdity'');
+\item
+  the \emph{connectives} \(∧\) (and), \(∨\) (or) and \(→\) (implies);
+\item
+  the brackets ( and ).
+\end{itemize}
+
+The proposition symbols and \(⊥\) are the \emph{atoms}. A \emph{string}
+is a finite sequence of symbols of the alphabet.}
+
+Greek letters \(φ\), \(ψ\), \(σ\), \(χ\) stand for formulas and \(Γ\),
+\(Δ\) for sets of formulas; they are not themselves symbols of the
+language but variables of the \emph{metalanguage}, the ordinary
+mathematical English in which we talk about formulas.
+
+\head{Formulas}
+
+\nexttarget{it-\bookid-1.2}\statement{Definition 1.2}{Formula}{}{The set PROP of \emph{formulas} is the smallest set \(X\) of strings
+such that
+
+\begin{itemize}
+\tightlist
+\item
+  every atom is in \(X\);
+\item
+  if \(φ\) and \(ψ\) are in \(X\), then so are \((φ ∧ ψ)\), \((φ ∨ ψ)\)
+  and \((φ → ψ)\).
+\end{itemize}}
+
+We write \(□\) for any one of \(∧\), \(∨\), \(→\), so the second clause
+reads: \(φ\), \(ψ ∈ X\) implies \((φ\,□\,ψ) ∈ X\). The smallest such set
+exists: it is the intersection of all sets \(X\) with the two properties
+(the set of all strings is one of them), and that intersection has both
+properties again.
+
+``Smallest set'' means: nothing is a formula unless the two clauses
+force it to be. That is exactly why induction works, as we shall see in
+\xref{it-VI-1.4}{Theorem 1.4}.
+
+\head{Shorthand}
+
+\nexttarget{it-\bookid-1.3}\statement{Definition 1.3}{Abbreviations}{}{We write
+
+\display{\neg\varphi := (\varphi \to \bot) \qquad (\varphi \leftrightarrow \psi) := ((\varphi \to \psi) \wedge (\psi \to \varphi)) \qquad \top := (\bot \to \bot)}}
+
+So \(¬\), \(↔\) and \(⊤\) (\emph{verum}, ``true'') are not symbols of
+the alphabet; they are shorthand.
+
+We also drop brackets: the outermost pair is omitted, \(¬\) binds most
+strongly, \(∧\) and \(∨\) bind more strongly than \(→\) and \(↔\), and
+in every other case (\(∧\) next to \(∨\), or \(→\) next to \(→\)) the
+brackets stay. For example, \(¬p_{0} ∧ p_{1} → p_{2}\) stands for the
+formula \((((p_{0} → ⊥) ∧ p_{1}) → p_{2})\).
+
+Why only \(∧\), \(∨\), \(→\) and \(⊥\)? Fewer symbols mean fewer cases
+in every proof. And reading \(¬φ\) as \(φ → ⊥\), ``\(φ\) leads to
+absurdity'', is the reading that survives in intuitionistic logic
+(\xref{sec-VI-9}{section 9}), so we adopt it from the start.
+
+Van Dalen, Definition 2.1.1, takes \(¬\) and \(↔\) as symbols of the
+alphabet in his §2.1--§2.3, and treats them as the abbreviations above
+from §2.4 on. We use the abbreviations throughout. This changes no
+result, and it leaves only three cases \((∧, ∨ , → )\) in every proof by
+induction.
+
+\head{Induction on formulas}
+
+\nexttarget{it-\bookid-1.4}\statement{Theorem 1.4}{Induction on formulas}{van Dalen, Theorem 2.1.3}{Let \(A\) be a property of strings. Suppose that
+
+\begin{itemize}
+\tightlist
+\item
+  \(A(a)\) holds for every atom \(a\);
+\item
+  for all formulas \(φ\), \(ψ\) and each connective \(□\), if \(A(φ)\)
+  and \(A(ψ)\), then \(A((φ\,□\,ψ))\).
+\end{itemize}
+
+Then \(A(φ)\) holds for every formula \(φ\).}
+
+\emph{Proof.} The set \(X\) of formulas with property \(A\) contains the
+atoms and is closed under the second clause of
+\xref{it-VI-1.2}{Definition 1.2}. Since PROP is the smallest such set,
+PROP \(⊆ X\). ∎
+
+This is the main proof method of the section. It is induction on \(ℕ\)
+(\xref{sec-I-13}{Book I, section 13}) with ``\(n + 1\)'' replaced by
+``build a bigger formula from smaller ones''.
+
+To show that every formula has a property, show that the atoms have it
+and that the clause for \(□\) preserves it. A formula is built in
+finitely many steps, and the property travels along every step.
+
+\figVIoneLayers
+
+\head{Unique readability}
+
+\nexttarget{it-\bookid-1.5}\statement{Lemma 1.5}{Bracket count}{}{For every formula \(φ\):
+
+\nopagebreak
+
+(a) \(φ\) is an atom, or \(φ = (φ_{1}\,□\,φ_{2})\) for formulas
+\(φ_{1}\), \(φ_{2}\) and a connective \(□\);
+
+(b) \(e(φ) = 0\);
+
+(c) every non-empty proper initial segment \(t\) of \(φ\) has
+\(e(t) ≥ 1\).}
+
+\nexttarget{it-\bookid-1.6}\statement{Theorem 1.6}{Unique readability}{}{Every formula is either an atom, or of the form \((φ\,□\,ψ)\) with
+\(φ\), \(ψ\) formulas, but not both. In the second case the formulas
+\(φ\), \(ψ\) and the connective \(□\) are uniquely determined.}
+
+\note{The proof is in the full book.}
+
+\head{Defining functions by recursion}
+
+Recursion is the same idea as induction, used to define things: give the
+value on atoms and say how the value of \((φ\,□\,ψ)\) is computed from
+the values of \(φ\) and \(ψ\). Unique readability is what allows us to
+define functions on formulas by recursion, just as functions on \(ℕ\)
+are defined by giving \(f(0)\) and \(f(n + 1)\) in terms of \(f(n)\).
+
+\nexttarget{it-\bookid-1.7}\statement{Theorem 1.7}{Definition by recursion}{van Dalen, Theorem 2.1.6}{Let \(A\) be a set, let \(h\) be a function from the atoms to \(A\), and
+for each connective \(□\) let \(G_{□}\;{:}\;A × A → A\) be a function.
+Then there is exactly one function \(F\) : PROP \(→ A\) with
+
+\display{F(a) = h(a) \ \text{for every atom } a, \qquad F((\varphi \mathbin{\square} \psi)) = G_\square(F(\varphi), F(\psi)) \ \text{for all } \varphi, \psi, \square}}
+
+\emph{Proof.} Uniqueness: if \(F\) and \(F^{\prime}\) both satisfy the
+equations, the property ``\(F(φ) = F^{\prime}(φ)\)'' holds for atoms and
+passes from \(φ\), \(ψ\) to \((φ\,□\,ψ)\), so it holds for all formulas
+by \xref{it-VI-1.4}{Theorem 1.4}.
+
+Existence: we define \(F(φ)\) by strong induction on the length of \(φ\)
+(\xref{it-I-13.2}{Book I, Theorem 13.2}). If \(φ\) is an atom, put
+\(F(φ) = h(φ)\). Otherwise, by \xref{it-VI-1.6}{Theorem 1.6},
+\(φ = (φ_{1}\,□\,φ_{2})\) for exactly one choice of \(φ_{1}\), \(□\),
+\(φ_{2}\); the formulas \(φ_{1}\), \(φ_{2}\) are shorter than \(φ\), so
+\(F(φ_{1})\) and \(F(φ_{2})\) are already defined, and we put
+\(F(φ) = G_{□}(F(φ_{1}), F(φ_{2}))\). Because the decomposition is
+unique, this defines \(F(φ)\) without ambiguity, and \(F\) satisfies the
+equations by construction. ∎
+
+\xref{sec-VI-2}{Section 2} defines the truth value of a formula in this
+way.
+
+\head{Substitution}
+
+\nexttarget{it-\bookid-1.9}\statement{Definition 1.9}{Substitution}{van Dalen, Definition 2.2.5}{Let \(p\) be a proposition symbol and \(ψ\) a formula. For every formula
+\(φ\), the formula \(φ[ψ/p]\), ``\(φ\) with \(ψ\) for \(p\)'', is
+defined by recursion:
+
+\nopagebreak
+
+\display{a[\psi/p] = \begin{cases} \psi & \text{if } a = p \\ a & \text{if } a \text{ is another atom} \end{cases} \qquad (\varphi_1 \mathbin{\square} \varphi_2)[\psi/p] = (\varphi_1[\psi/p] \mathbin{\square} \varphi_2[\psi/p])}}
+
+So every occurrence of \(p\) is replaced by \(ψ\). For example,
+\((p_{0} → (p_{1} ∧ p_{0}))[¬p_{2}/p_{0}] = ¬p_{2} → (p_{1} ∧ ¬p_{2})\).
+
+\figVIoneSubst
+
+We substitute only for proposition symbols, never for \(⊥\).
+
+\head{Example: reading a formula}
+
+Take \(φ = (p_{0} ∧ p_{1}) → ¬p_{0}\). Written out in full it is the
+string
+
+\display{((p_0 \wedge p_1) \to (p_0 \to \bot))}
+
+\emph{Main connective.} Reading from the left, the count is 2 at \(∧\),
+then drops to 1 after ``\(p_{1}\))'', and the next connective is \(→\),
+at count 1. So \(φ = (φ_{1} → φ_{2})\) with \(φ_{1} = (p_{0} ∧ p_{1})\)
+and \(φ_{2} = (p_{0} → ⊥)\).
+
+\emph{Brackets.} The string has 3 opening
+and 3 closing brackets, as \xref{it-VI-1.5}{Lemma 1.5} (b) requires.
+
+\emph{A non-formula.} Is \((p_{0} ∧ p_{1} → p_{0})\) a formula? It
+begins with ``('', so by \xref{it-VI-1.6}{Theorem 1.6} it would be
+\((ψ_{1}\,□\,ψ_{2})\), where \(ψ_{1}\) is a formula at the start of
+``\(p_{0} ∧ p_{1} → p_{0}\))''. Every formula longer than one symbol
+begins with ``('', so \(ψ_{1} = p_{0}\) and \(□ = ∧\). Then \(ψ_{2}\)
+would be \(p_{1} → p_{0}\), which is longer than one symbol and does not
+begin with ``(''. So the string is not a formula.
+
+By the bracket conventions of \xref{it-VI-1.3}{Definition 1.3},
+\(p_{0} ∧ p_{1} → p_{0}\) is an accepted \emph{abbreviation} of the
+formula \(((p_{0} ∧ p_{1}) → p_{0})\), but an abbreviation is not itself
+an element of PROP.
+
+\emph{Substitution.}
+\(φ[p_{1} ∨ p_{2}/p_{0}] = ((p_{1} ∨ p_{2}) ∧ p_{1}) → ¬(p_{1} ∨ p_{2})\).
+Both occurrences of \(p_{0}\) are replaced.
+
+\begin{mistakes}
+\mistake{Treating \(φ\) and \(ψ\) as formulas of the language.}{They are variables of the metalanguage that stand for formulas; the
+formulas themselves contain only \(p_{0}\), \(p_{1}\), \(\ldots\),
+\(⊥\), \(∧\), \(∨\), \(→\) and brackets.}
+\mistake{Forgetting the atom \(⊥\) in a proof by induction.}{The base case covers every atom, the proposition symbols and \(⊥\).}
+\mistake{Thinking the bracket conventions are part of the definition.}{\((p_{0} ∧ p_{1}) → p_{2}\) is shorthand for the formula
+\(((p_{0} ∧ p_{1}) → p_{2})\); the string \(p_{0} ∧ p_{1} → p_{2}\)
+itself is not in PROP.}
+\mistake{Substituting into a subformula that is not a proposition symbol.}{\(φ[ψ/p]\) replaces occurrences of the proposition symbol \(p\), and
+nothing else.}
+\end{mistakes}
+
+\takeaway{Formulas are the strings built from atoms by the three bracketed
+clauses, and nothing else. Properties of all formulas are proved by
+induction on formulas, and functions on formulas are defined by
+recursion, which works because every formula can be read in only one
+way.}
+
+\exercisehead{Exercises}
+
+\exercise{1.1}{}{}{Write the following abbreviations out as formulas, with all brackets and
+without \(¬\) or \(↔\):
+
+(a) \(¬p_{0} ∨ p_{1} → p_{2}\);
+
+(b) \(¬¬p_{0}\);
+
+(c) \(p_{0} ∧ p_{1} ↔ p_{1}\).}
+\exercise{1.5}{}{}{Let \(a(φ)\) be the number of occurrences of atoms in \(φ\) (counting
+\(⊥\)). Prove that \(a(φ) = c(φ) + 1\) for every formula \(φ\).}
+\exercise{1.7}{}{}{Compute \(φ[p_{1} ∨ ⊥/p_{0}]\) and \(φ[p_{0}/p_{1}]\) for
+\(φ = (p_{0} ∧ p_{1}) → p_{0}\).}
+\exercise{1.8}{}{}{Prove that if \(p\) does not occur in \(φ\), then \(φ[ψ/p] = φ\) for
+every formula \(ψ\).}
+\exercise{1.14}{◆}{}{A \emph{final segment} of a string \(s\) is a string \(u\) with
+\(s = tu\); it is proper if \(t\) is not empty. Prove that no proper
+final segment of a formula is a formula.}
+
+\hinthead
+
+\hint{1.14}{If \(s = tu\) with \(t\) non-empty and proper, compare \(e(t)\),
+\(e(u)\) and \(e(s)\) using \xref{it-VI-1.5}{Lemma 1.5}.}

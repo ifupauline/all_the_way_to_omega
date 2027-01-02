@@ -1,0 +1,42 @@
+\answerhead{sec-\bookid-8}{8}{Extensionality and bivalence}
+
+\answer{8.3}{}{\(\mathbf{Set}^{2}\): (false, false), the pair of functions picking
+\(0 ∈ \{0, 1\}\) in each coordinate. \(\mathbf{Bn}(I)\): the section
+\(i ↦ (0, i)\) of the bundle \(2 × I → I\). \(\mathbf{Top}(I)\): the
+section \(i ↦ [∅]_{i}\), the germ of the empty open set at each point.
+\(M\)-\(\mathbf{Set}\): the arrow picking the left ideal \(∅\). In each
+case this is the character of \(0 ↣ 1\), computed with the descriptions
+of \(Ω\) in \xref{sec-VII-2}{sections 2}, \xref{sec-VII-4}{4} and
+\xref{sec-VII-5}{5}.}
+\answer{8.5}{}{Colimits in \(\mathbf{Set}^{2}\) are computed in each coordinate, so
+\(1 + 1 =\) (\(\{0, 1\}\), \(\{0, 1\}\)), and {[}true, false{]} is the
+pair of functions \(\{0, 1\} → \{0, 1\}\) sending the first point to 1
+and the second to 0. Both are bijections, so {[}true, false{]} is an
+isomorphism. ∎}
+\answer{8.10}{}{\(f ∘{}\) {[}true, false{]}
+\(= [f ∘ \operatorname{true}, f ∘ \operatorname{false}] =\) {[}true,
+false{]} \(= 1_{Ω} ∘{}\) {[}true, false{]}, but \(f ≠ 1_{Ω}\). So
+{[}true, false{]} is not epic. ∎}
+\answer{8.12}{}{If \(a ≅ 0\), then \(a\) is initial, so there is only one arrow
+\(a → Ω\), and \({\operatorname{true}_{a}} = \operatorname{false}_{a}\).
+Conversely, if
+\({\operatorname{true}} ∘ {!}_{a} = {\operatorname{false}} ∘ {!}_{a}\),
+then \({!}_{a}\) factors through the pullback of true along false, which
+is 0; so there is an arrow \(a → 0\), and \(a ≅ 0\) by strictness. ∎}
+\answer{8.15}{To find a preimage of \(y\), form the ``fibre of \(f\) over \(y\)'',
+which is the pullback; the problem then becomes showing that this fibre
+has an element, and the two tools for that are ``pullbacks preserve
+epics'' (so the fibre is not 0) and \xref{it-VII-8.5}{Theorem 8.5}
+(non-zero objects have elements).}{Let \(f\;{:}\;a → b\) be epic and \(y\;{:}\;1 → b\) an element. Pull
+\(f\) back along \(y\): we get an object \(c\) with \(p\;{:}\;c → 1\)
+and \(q\;{:}\;c → a\), and \(f ∘ q = y ∘ p\).
+
+By Fact 1 (\xref{it-VII-7.8}{Theorem 7.8}), \(p\) is epic. If \(c ≅ 0\),
+then \(p\;{:}\;0 → 1\) is monic (strictness) and epic, hence an
+isomorphism (\xref{it-VII-7.3}{Corollary 7.3}), so \(1 ≅ 0\) and the
+topos is degenerate, which a well-pointed topos is not. So \(c\) is
+non-zero, and by \xref{it-VII-8.5}{Theorem 8.5} it has an element
+\(z\;{:}\;1 → c\).
+
+Let \(x = q ∘ z\). Then \(f ∘ x = f ∘ q ∘ z = y ∘ p ∘ z = y\), since
+\(p ∘ z\;{:}\;1 → 1\) is the identity. So \(f\) is surjective. ∎}

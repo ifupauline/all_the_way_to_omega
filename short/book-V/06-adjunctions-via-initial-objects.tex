@@ -1,0 +1,163 @@
+\sectionpage{6}{Adjunctions via initial objects}{after Leinster, section 2.3\par\lab{You need} \xref{sec-V-4}{section 4} (adjunctions, initial objects); \xref{sec-V-5}{section 5} (units and transposes)}
+
+
+\head{The question}
+
+To prove that a functor \(G\) has a left adjoint, must we build a whole
+functor \(F\) and a natural bijection? Or can we work with one object
+\(A\) at a time?
+
+\head{The idea}
+
+We can: this is the ``universal property'' form of adjunctions, the one
+you meet most often in practice. The free group on \(S\), with the
+inclusion of \(S\) as one-letter words, is the universal way of mapping
+\(S\) into a group. In the same way, the inclusion of \(ℤ\) in \(ℚ\) is the universal way of mapping \(ℤ\) injectively into a field.
+
+\figVsixIdea
+
+\seeit{\seelink{universal-property}{Universal properties}}
+
+\Needspace{12\baselineskip}
+
+\head{The category of all ways of mapping \(A\) into \(G\)}
+
+\nexttarget{it-\bookid-6.1}\statement{Definition 6.1}{Comma category}{Leinster 2.3.1, 2.3.4}{Let \(G\;{:}\;ℬ → 𝒜\) be a functor and \(A\) an object of \(𝒜\). The
+\emph{comma category} \((A ⇒ G)\) has as objects the pairs \((B, f)\)
+with \(B\) an object of \(ℬ\) and \(f\;{:}\;A → G(B)\) a map of \(𝒜\),
+and as maps \((B, f) → (B^{\prime}, f^{\prime})\) the maps
+\(h\;{:}\;B → B^{\prime}\) of \(ℬ\) with \(G(h) ∘ f = f^{\prime}\).
+Composition and identities are those of \(ℬ\).}
+
+\figVsixComma
+
+In words: an object is a way of mapping \(A\) into an object in the
+image of \(G\), and a map is a map of \(ℬ\) that makes the triangle
+commute. Leinster defines more general comma categories of two functors;
+\xref{sec-V-18}{section 18} uses them and writes \((A ⇒ G)\) as
+\(A ↓ G\).
+
+\head{Universal arrows}
+
+An object of \((A ⇒ G)\) is a way of mapping \(A\) into
+\(G\)(something); an initial one is a \emph{universal} way, through
+which every other one factors uniquely.
+
+An initial object \((F(A), η_{A})\) of \((A ⇒ G)\) is a \emph{universal
+arrow} from \(A\) to \(G\): a map \(η_{A}\;{:}\;A → G(F(A))\) such that
+every \(f\;{:}\;A → G(B)\) factors as \(f = G(g) ∘ η_{A}\) for exactly
+one \(g\;{:}\;F(A) → B\).
+
+\figVsixUniversal
+
+\Needspace{12\baselineskip}
+
+\head{One universal arrow for each object is enough}
+
+\nexttarget{it-\bookid-6.2}\statement{Theorem 6.2}{}{Leinster 2.3.6, 2.3.7}{A functor \(G\;{:}\;ℬ → 𝒜\) has a left adjoint if and only if, for each
+object \(A\) of \(𝒜\), the category \((A ⇒ G)\) has an initial object.
+More precisely: if \(F ⊣ G\) with unit \(η\), then \((F(A), η_{A})\) is
+initial in \((A ⇒ G)\) for every \(A\) (\xref{it-V-6.3}{Lemma 6.3}
+below); and if an initial object \((F(A), η_{A})\) of \((A ⇒ G)\) is
+chosen for each \(A\), then \(F\) extends in exactly one way to a
+functor for which \(η\) is natural, and \(F ⊣ G\) with unit \(η\).}
+
+\xref{it-V-6.2}{Theorem 6.2} says that to build a left adjoint, it is
+enough to build one universal arrow for each \(A\), separately. The
+functor \(F\) then comes for free: its action on maps is forced by the
+universal property, and so is the adjunction.
+
+\head{Proof, step by step: building $F$ from universal arrows (Theorem 6.2, ‘if’)}
+
+\begin{steps}
+\step{\(F\) on objects.}{This defines \(F\) on objects, and \(η\) will be the unit.}{For each \(A\), choose an initial object of \((A ⇒ G)\) and call it
+\((F(A), η_{A})\).}
+\step{\(F\) on maps.}{This defines \(F\) on maps, and the equation is exactly the naturality
+of \(η\).}{For a map \(a\;{:}\;A → A^{\prime}\), the pair
+\((F(A^{\prime}), η_{A^{\prime}} ∘ a)\) is an object of \((A ⇒ G)\). By
+initiality there is exactly one map \(F(a)\;{:}\;F(A) → F(A^{\prime})\)
+with \(G(F(a)) ∘ η_{A} = η_{A^{\prime}} ∘ a\).
+
+\figVsixForced}
+\step{\(F\) is a functor.}{\(F(1_{A})\) and \(1_{FA}\) both satisfy the defining equation
+\(G(x) ∘ η_{A} = η_{A} ∘ 1_{A}\), and \(F(a^{\prime} ∘ a)\) and
+\(F(a^{\prime}) ∘ F(a)\) both satisfy
+\(G(x) ∘ η_{A} = η_{A^{\prime\prime}} ∘ a^{\prime} ∘ a\); in each case
+the map is unique.}{\(F\) preserves identities and composites.}
+\step{The bijection.}{}{For \(g\;{:}\;F(A) → B\), set \(\bar{g} = G(g) ∘ η_{A}\). Initiality
+says exactly that every \(f\;{:}\;A → G(B)\) is \(\bar{g}\) for a unique
+\(g\): this is a bijection \(ℬ(F(A), B) ≅ 𝒜(A, G(B))\).}
+\step{Naturality.}{These are the two equations of \xref{it-V-4.1}{Definition 4.1}, and the
+unit of this adjunction is \(G(1) ∘ η_{A} = η_{A}\).}{It is natural: \(G(b ∘ g) ∘ η_{A} = G(b) ∘ \bar{g}\), and
+\(G(g ∘ F(a)) ∘ η_{A^{\prime}} = G(g) ∘ η_{A} ∘ a = \bar{g} ∘ a\) by
+step 2. ∎}
+\end{steps}
+
+\Needspace{12\baselineskip}
+
+\head{The other direction: the unit is initial}
+
+\nexttarget{it-\bookid-6.3}\statement{Lemma 6.3}{The unit is initial}{}{If \(F ⊣ G\) with unit \(η\), then for each object \(A\) of \(𝒜\) the
+pair \((F(A), η_{A})\) is initial in \((A ⇒ G)\) (Leinster 2.3.5).}
+
+\emph{Proof.} A map \((F(A), η_{A}) → (B, f)\) in \((A ⇒ G)\) is a map
+\(g\;{:}\;F(A) → B\) with \(G(g) ∘ η_{A} = f\), that is, with
+\(\bar{g} = f\) (\xref{it-V-5.2}{Lemma 5.2}). Since transposition is a
+bijection, there is exactly one such \(g\), namely the transpose
+\(\bar{f}\). ∎
+
+\Needspace{12\baselineskip}
+
+\head{Example: free monoids}
+
+Let \(U\;{:}\;\mathbf{Mon} → \mathbf{Set}\) forget the operation. For a
+set \(S\), let \(W(S)\) be the set of finite words
+\(s_{1}s_{2}\cdots s_{n}\) of elements of \(S\), including the empty
+word \((n = 0)\), with concatenation as the operation and the empty word
+as identity, and let \(η_{S}\;{:}\;S → W(S)\) send \(s\) to the
+one-letter word \(s\).
+
+A function \(f\;{:}\;S → U(M)\) into a monoid extends to the
+homomorphism \(W(S) → M\),
+\(s_{1}\cdots s_{n} ↦ f(s_{1})\cdots f(s_{n})\), the empty word going to
+1. It is the only homomorphism \(g\) with \(g ∘ η_{S} = f\), because a
+homomorphism is determined by its values on one-letter words.
+
+\figVsixWords
+
+So \((W(S), η_{S})\) is initial in \((S ⇒ U)\), and by
+\xref{it-V-6.2}{Theorem 6.2}, \(S ↦ W(S)\) is left adjoint to \(U\). Its
+action on a function \(f\;{:}\;S → S^{\prime}\) is forced: \(W(f)\)
+replaces each letter \(s\) by \(f(s)\).
+
+\begin{mistakes}
+\mistake{Confusing an initial object of \((A ⇒ G)\) with an initial object of
+\(ℬ\).}{The free group on a non-empty set \(S\) is not initial in
+\(\mathbf{Grp}\); it is initial among groups \emph{equipped with a map
+from \(S\)}.}
+\mistake{Forgetting uniqueness.}{Every \(f\;{:}\;A → G(B)\) must factor through \(η_{A}\) in exactly one
+way; a map through which everything factors in some way is not enough.}
+\mistake{Defining \(F\) on maps by a formula and not checking functoriality.}{Functoriality follows from the uniqueness in the universal property
+(step 3 of the walkthrough), so use it.}
+\end{mistakes}
+
+\takeaway{\(G\) has a left adjoint exactly when each \(A\) has a universal arrow
+\(A → G(F(A))\); the left adjoint is then forced, up to isomorphism.}
+
+\exercisehead{Exercises}
+
+\exercise{6.2}{}{}{Show that \(ℤ\) with the element 1 is initial in \((1 ⇒ U)\), for
+\(U\;{:}\;\mathbf{Grp} → \mathbf{Set}\).}
+\exercise{6.4}{◆}{}{Use \xref{it-V-6.2}{Theorem 6.2} to show that the forgetful functor
+\(U\;{:}\;\mathbf{Ab} → \mathbf{Set}\) has a left adjoint, by finding an
+initial object of each \((S ⇒ U)\).}
+\exercise{6.6}{}{}{For an order-preserving map \(g\;{:}\;Q → P\) between ordered sets and
+\(p ∈ P\), describe \((p ⇒ g)\) and say when it has an initial object.}
+\exercise{6.7}{◆}{}{Show that the inclusion \(ℚ → ℝ\) of ordered sets has no left adjoint.}
+\exercise{6.13}{}{}{Check that concatenation of words is associative, with the empty word as
+identity.}
+
+\hinthead
+
+\hint{6.4}{Finitely supported functions \(S → ℤ\).}
+\hint{6.7}{Try \(p = \sqrt{2}\).}

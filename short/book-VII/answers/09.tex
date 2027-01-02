@@ -1,0 +1,32 @@
+\answerhead{sec-\bookid-9}{9}{Truth arrows and topos semantics}
+
+\answer{9.1}{}{The pullback of true along \(¬\) is \(\{x\;{:}\;¬x = 1\} = \{0\}\),
+which is the image of false : \(\{0\} → \{0, 1\}\). So \(¬\) is the
+character of false. ∎}
+\answer{9.2}{}{\(\{(x, y)\;{:}\;x ∧ y = 1\} = \{(1, 1)\}\), the image of ⟨true, true⟩.
+∎}
+\answer{9.3}{}{The pairs with \(x ∧ y = x\) are \((0, 0)\), \((0, 1)\) and \((1, 1)\):
+exactly the pairs with \(x ≤ y\). Its characteristic function takes the
+value 0 only at \((1, 0)\), which is the truth table of \(⊃\). ∎}
+\answer{9.5}{}{Limits and colimits in \(\mathbf{Set}^{2}\) are computed in each
+coordinate, so \(Ω =\) (\(\{0, 1\}\), \(\{0, 1\}\)) with
+\({\operatorname{true}} = (1, 1)\), and each truth arrow is the pair of
+classical truth functions, one in each coordinate: for instance
+\(¬(x, y) = (¬x, ¬y)\) and
+\((x, y) ∧ (x^{\prime}, y^{\prime}) = (x ∧ x^{\prime}, y ∧ y^{\prime})\).}
+\answer{9.9}{}{The pullback of ⟨true, true⟩ along \(⟨x, y⟩\) consists of the arrows
+\(h\;{:}\;c → 1\) with \(⟨x, y⟩ ∘ h =\) ⟨true, true⟩ \({}∘ {!}_{c}\),
+that is \(x ∘ h = {\operatorname{true}} ∘ {!}_{c}\) and
+\(y ∘ h = {\operatorname{true}} ∘ {!}_{c}\); by
+\xref{it-VII-7.1}{Lemma 7.1} these are the arrows that factor through
+\(s\) and through \(t\), so it is the pullback of \(s\) and \(t\).
+Stacking it on the square that defines \(∧\), the pullback lemma shows
+that it is the pullback of true along \({∧} ∘ ⟨x, y⟩\); so \(x ∧ y\)
+classifies it.
+
+Now true classifies \(1_{1}\) and false classifies \(0 ↣ 1\)
+(\xref{it-VII-8.4}{Definition 8.4}). The pullback of \(1_{1}\) with
+itself is \(1_{1}\), and the pullback of \(1_{1}\) with 0, or of 0 with
+0, is 0 (any object with an arrow to 0 is initial). So
+\({\operatorname{true}} ∧ {\operatorname{true}} = \operatorname{true}\),
+and the other three values are false. ∎}

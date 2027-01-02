@@ -1,0 +1,266 @@
+\sectionpage{16}{Limits and colimits of presheaves}{after Leinster, section 6.2\par\lab{You need} \xref{sec-V-10}{section 10} (the Yoneda lemma); \xref{sec-V-12}{section 12} (limits in \(\mathbf{Set}\)); \xref{sec-V-13}{section 13} (colimits); \xref{sec-V-15}{section 15} (cones, maps between limits)}
+
+
+\head{The question}
+
+How do we compute the limit or the colimit of a diagram of presheaves?
+And can every presheaf be built from the simplest ones, the
+representables?
+
+\head{The idea}
+
+Presheaves are as easy to combine as sets: to compute a limit or a
+colimit of presheaves, compute it in \(\mathbf{Set}\) at each object
+\(A\) separately. So presheaf categories have all the limits and
+colimits that \(\mathbf{Set}\) has.
+
+\figVsixteenPointwise
+
+The answer to the second question is yes, and the result is called the
+density theorem. The density theorem is the categorical version of
+``every vector is a linear combination of basis vectors''.
+
+Directed graphs show it well: every graph is glued together from single
+vertices and single edges.
+
+\note{\textbf{Example.} A directed graph is a presheaf \(X\) on the category
+with two objects \(V\) and \(E\) and two maps \(V ⇉ E\): \(X(V)\) is the
+set of vertices, \(X(E)\) the set of edges, and the two maps give the
+source and the target of an edge. The representable \(H_{V}\) is a
+single vertex, and \(H_{E}\) a single edge with its two ends.}
+
+\figVsixteenGraph
+
+The representables \(H_{A}\) play the role of the basis, and the
+\emph{category of elements} (\xref{it-V-16.8}{Definition 16.8} below)
+records how many copies of each are used (one for each element
+\(x ∈ X(A)\)) and how they are glued together.
+
+\seeit{\seelink{built-from-representables}{Built from small pieces}}
+
+\head{Representables and limits}
+
+Let \(𝒜\) be a locally small category.
+
+\nexttarget{it-\bookid-16.1}\statement{Proposition 16.1}{Representables preserve limits}{Leinster 6.2.2}{For every diagram \(D\;{:}\;\mathbf{I} → 𝒜\) with a limit and every
+object \(A\), the canonical map
+
+\display{\mathcal{A}(A, \lim D) \to \lim_{I} \mathcal{A}(A, D(I)), \qquad g \mapsto (p_I \circ g)_I}
+
+is a bijection. That is, \(H^{A} = 𝒜(A, {−})\) preserves limits.}
+
+In words: a map into a limit is a compatible family of maps into the
+objects of the diagram.
+
+\head{Proof, step by step: representables preserve limits (Proposition 16.1)}
+
+Let \((L, p)\) be a limit of \(D\;{:}\;\mathbf{I} → 𝒜\), and fix an
+object \(A\).
+
+\begin{steps}
+\step{Compute the limit in}{The elements of \(𝒜(A, D(I))\) are maps \(A → D(I)\), and the maps of
+the diagram are composition with the \(D(u)\).}{\(\mathbf{Set}\). Compute the limit of the diagram
+\(𝒜(A, D({−}))\;{:}\;\mathbf{I} → \mathbf{Set}\) by
+\xref{it-V-12.5}{Proposition 12.5}: it is the set of families
+\((f_{I}\;{:}\;A → D(I))\) with \(D(u) ∘ f_{I} = f_{J}\) for all
+\(u\;{:}\;I → J\).}
+\step{Recognise the cones.}{The condition is the cone condition of
+\xref{it-V-12.4}{Definition 12.4}.}{Such a family is exactly a cone on \(D\) with vertex \(A\).}
+\step{Use the limit in}{}{\(𝒜\). Since \((L, p)\) is a limit, cones with vertex \(A\) correspond
+to maps \(A → L\), by \(g ↦ (p_{I} ∘ g)\). This is the canonical map of
+the statement, and so it is a bijection. ∎}
+\end{steps}
+
+\head{Colimits become limits}
+
+\nexttarget{it-\bookid-16.2}\statement{Corollary 16.2}{}{Leinster 6.2.3}{Dually, for every diagram \(D\) with a colimit,
+\(𝒜(\operatorname{colim}D, A) ≅ \operatorname{lim}𝒜(D({−}), A)\), the
+limit of the diagram \(\mathbf{I}^{\mathrm{op}} → \mathbf{Set}\),
+\(I ↦ 𝒜(D(I), A)\). So the contravariant representable \(𝒜({−}, A)\)
+turns colimits in \(𝒜\) into limits in \(\mathbf{Set}\). The proof is
+\xref{ex-V-16.3}{exercise 16.3}.}
+
+\head{Limits in functor categories}
+
+\nexttarget{it-\bookid-16.3}\statement{Theorem 16.3}{Limits in functor categories}{Leinster 6.2.5}{Let \(𝒜\) and \(\mathbf{I}\) be small, and let \(𝒮\) be a locally small
+category with limits of shape \(\mathbf{I}\). Then every
+\(D\;{:}\;\mathbf{I} → [𝒜, 𝒮]\) has a limit, computed \emph{pointwise}:
+
+\nopagebreak
+
+\display{(\lim D)(A) = \lim_{I} \big( D(I)(A) \big) \qquad \text{for every object } A \text{ of } \mathcal{A}}}
+
+The same holds for colimits. \xref{it-V-16.10}{Proposition 16.10} below
+proves the case \(𝒮 = \mathbf{Set}\); the general proof is the same.
+
+\nexttarget{it-\bookid-16.4}\statement{Corollary 16.4}{}{Leinster 6.2.6}{If \(𝒮\) has all limits (or colimits) of shape \(\mathbf{I}\), so does
+\([𝒜, 𝒮]\).}
+
+\head{The order of limits does not matter}
+
+A diagram \(D\;{:}\;\mathbf{I} × \mathbf{J} → 𝒮\) is a rectangle of
+objects. We can take the limit of every column and then the limit of the
+results, or start with the rows.
+
+\nexttarget{it-\bookid-16.5}\statement{Proposition 16.5}{Limits commute with limits}{Leinster 6.2.8}{Let \(\mathbf{I}\) and \(\mathbf{J}\) be small and let \(𝒮\) have limits
+of shapes \(\mathbf{I}\) and \(\mathbf{J}\). For every
+\(D\;{:}\;\mathbf{I} × \mathbf{J} → 𝒮\),
+
+\display{\lim_{J} \lim_{I} D(I, J) \;\cong\; \lim_{\mathbf{I} \times \mathbf{J}} D \;\cong\; \lim_{I} \lim_{J} D(I, J)}
+
+and all these limits exist.}
+
+\figVsixteenGrid
+
+We only sketch the proof (Leinster deduces it from Theorem 16.3). A cone
+on \(D\) with vertex \(A\) is a family of maps
+\(f_{IJ}\;{:}\;A → D(I, J)\). For fixed \(J\), the \(f_{IJ}\) form a
+cone on \(D({−}, J)\), so they factor through
+\(\operatorname{lim}_{I}D(I, J)\); by the uniqueness of factorisations,
+these factorisations form a cone on the diagram
+\(J ↦ \operatorname{lim}_{I}D(I, J)\), whose maps are given by
+\xref{it-V-15.5}{Lemma 15.5}.
+
+This gives a bijection, natural in \(A\), between cones on \(D\) and
+cones on that diagram, so
+\(\operatorname{lim}_{J}\operatorname{lim}_{I}D(I, J)\) is a limit of
+\(D\) (\xref{it-V-15.3}{Proposition 15.3}). The other order is
+symmetric.
+
+Dually, colimits commute with colimits. Limits do \emph{not} in general
+commute with colimits (Leinster 6.2.10): in \(\mathbf{Set}\),
+\((1 + 1) × (1 + 1)\) has four elements, but \((1 × 1) + (1 × 1)\) has
+two.
+
+\head{Presheaf categories}
+
+For presheaves, \(𝒮\) is \(\mathbf{Set}\), which has all limits and
+colimits.
+
+\nexttarget{it-\bookid-16.6}\statement{Corollary 16.6}{Presheaf categories are complete and cocomplete}{Leinster 6.2.11}{For \(𝒜\) small, \([𝒜^{\mathrm{op}}, \mathbf{Set}]\) has all limits and
+colimits, and for each \(A\), evaluation at \(A\) preserves them.}
+
+\nexttarget{it-\bookid-16.7}\statement{Corollary 16.7}{}{Leinster 6.2.12}{For \(𝒜\) small, the Yoneda embedding
+\(H_{•}\;{:}\;𝒜 → [𝒜^{\mathrm{op}}, \mathbf{Set}]\) preserves limits.}
+
+\emph{Proof.} Let \((L, p)\) be a limit of \(D\). At each object \(A\),
+the cone \((H_{L}(A), H_{p}(A)) = (𝒜(A, L), (p_{I} ∘ {−}))\) is a limit
+cone in \(\mathbf{Set}\) by \xref{it-V-16.1}{Proposition 16.1}. So
+\((H_{L}, H_{p})\) is a cone of presheaves whose value at every \(A\) is
+a limit cone.
+
+The factorisation step in the proof of
+\xref{it-V-16.10}{Proposition 16.10} uses nothing more than this, so
+\((H_{L}, H_{p})\) is a limit cone. ∎
+
+\head{The category of elements}
+
+To say how a presheaf is glued together, we need a list of its elements
+and of the relations between them.
+
+\nexttarget{it-\bookid-16.8}\statement{Definition 16.8}{Category of elements}{Leinster 6.2.16}{The \emph{category of elements} \(E(X)\) of a presheaf \(X\) on \(𝒜\)
+has as objects the pairs \((A, x)\) with \(A\) an object of \(𝒜\) and
+\(x ∈ X(A)\), and as maps \((A^{\prime}, x^{\prime}) → (A, x)\) the maps
+\(f\;{:}\;A^{\prime} → A\) of \(𝒜\) with \((X\,f)(x) = x^{\prime}\). The
+\emph{projection} \(P\;{:}\;E(X) → 𝒜\) sends \((A, x)\) to \(A\) and
+\(f\) to \(f\).}
+
+\figVsixteenElements
+
+\head{Every presheaf is a colimit of representables}
+
+\nexttarget{it-\bookid-16.9}\statement{Theorem 16.9}{Density}{Leinster 6.2.17}{Let \(𝒜\) be small and \(X\) a presheaf on \(𝒜\). Then \(X\) is the
+colimit of the diagram
+
+\display{E(X) \xrightarrow{\;P\;} \mathcal{A} \xrightarrow{\;H_\bullet\;} [\mathcal{A}^{\mathrm{op}}, \mathbf{Set}], \qquad (A, x) \mapsto H_A}
+
+with the cocone whose component at \((A, x)\) is the map
+\(\tilde{x}\;{:}\;H_{A} ⇒ X\) that corresponds to \(x\) under the Yoneda
+lemma. In short, \emph{every presheaf is a colimit of representables}.
+The proof is \xref{ex-V-16.15}{exercise 16.15}.}
+
+\figVsixteenCocone
+
+\head{Example: presheaves on two points}
+
+Let \(𝒜\) be the discrete category with two objects \(a\) and \(b\).
+Presheaves on \(𝒜\) are pairs of sets:
+\([𝒜^{\mathrm{op}}, \mathbf{Set}] ≅ \mathbf{Set} × \mathbf{Set}\). The
+representables are \(H_{a} = (1, ∅)\) and \(H_{b} = (∅, 1)\).
+
+The category of elements of \(X = (X(a), X(b))\) is discrete, with one
+object for each element of \(X(a)\) or of \(X(b)\), so the density
+theorem says that \(X\) is a sum of one copy of \(H_{a}\) for each
+element of \(X(a)\) and one copy of \(H_{b}\) for each element of
+\(X(b)\).
+
+For a general \(𝒜\), the category of elements also has maps, and the
+colimit glues the copies along them.
+
+\head{Why limits of presheaves are pointwise}
+
+\nexttarget{it-\bookid-16.10}\statement{Proposition 16.10}{Limits of presheaves are computed pointwise}{}{Let \(𝒜\) and \(\mathbf{I}\) be small and
+\(D\;{:}\;\mathbf{I} → [𝒜, \mathbf{Set}]\). For each object \(A\), let
+\(L(A)\) be the limit of the sets \(D(I)(A)\), given by
+\xref{it-V-12.5}{Proposition 12.5}, and for \(f\;{:}\;A → A^{\prime}\)
+let \(L(f)\;{:}\;L(A) → L(A^{\prime})\) be the map induced by the
+\(D(I)(f)\). Then \(L\), with the projections \(π_{I}\;{:}\;L ⇒ D(I)\)
+given at \(A\) by the projections of \(L(A)\), is a limit of \(D\).}
+
+\head{Proof: limits of presheaves are pointwise (Proposition 16.10)}
+
+\begin{steps}
+\step{\(L\) is a functor.}{}{\(L(f)\) is the unique map with
+\((π_{I})_{A^{\prime}} ∘ L(f) = D(I)(f) ∘ (π_{I})_{A}\) for all \(I\)
+(\xref{it-V-15.5}{Lemma 15.5}, applied to the transformation with
+components \(D(I)(f)\)); by uniqueness, \(L\) preserves identities and
+composition, so \(L\) is a functor, and these equations say that each
+\(π_{I}\) is natural.}
+\step{A cone.}{}{The \(π_{I}\) form a cone, because each \(D(u) ∘ π_{I} = π_{J}\) holds
+at every \(A\).}
+\step{Factor a cone at each object.}{}{Now let \(α_{I}\;{:}\;X ⇒ D(I)\) be a cone of natural transformations.
+Evaluating at \(A\) gives a cone in \(\mathbf{Set}\), which factors
+through \(L(A)\) in exactly one way; call the factorisation \(β_{A}\).}
+\step{The \(β_{A}\) fit together.}{}{The \(β_{A}\) form a natural transformation: for
+\(f\;{:}\;A → A^{\prime}\), both \(L(f) ∘ β_{A}\) and
+\(β_{A^{\prime}} ∘ X(f)\) are factorisations through \(L(A^{\prime})\)
+of the same cone
+\((D(I)(f) ∘ (α_{I})_{A} = (α_{I})_{A^{\prime}} ∘ X(f))\), so they are
+equal by uniqueness.}
+\step{Uniqueness.}{}{Finally \(β\) is the only factorisation, because each \(β_{A}\) is
+unique. ∎}
+\end{steps}
+
+\begin{mistakes}
+\mistake{Thinking the Yoneda embedding preserves colimits.}{It preserves limits (\xref{it-V-16.7}{Corollary 16.7}), but in general
+not colimits.}
+\mistake{Thinking \(𝒜({−}, A)\) sends colimits to colimits.}{It sends colimits in \(𝒜\) to \emph{limits} in \(\mathbf{Set}\)
+(\xref{it-V-16.2}{Corollary 16.2}), as
+\(𝒜(X + Y, A) ≅ 𝒜(X, A) × 𝒜(Y, A)\) shows.}
+\mistake{Getting the direction of maps in \(E(X)\) wrong.}{A map \((A^{\prime}, x^{\prime}) → (A, x)\) is a map \(A^{\prime} → A\)
+of \(𝒜\), in the same direction, with \(X(f)\) taking \(x\) back to
+\(x^{\prime}\).}
+\end{mistakes}
+
+\takeaway{Representables preserve limits; limits and colimits of presheaves are
+computed pointwise; and every presheaf is a colimit of representables.}
+
+\exercisehead{Exercises}
+
+\exercise{16.3}{◆}{}{Prove \xref{it-V-16.2}{Corollary 16.2}.}
+\exercise{16.5}{}{}{Describe the terminal and the initial presheaves on \(𝒜\).}
+\exercise{16.7}{◆}{}{Show that the equaliser of \(α\), \(β\;{:}\;X ⇒ Y\) in
+\([𝒜^{\mathrm{op}}, \mathbf{Set}]\) is the subpresheaf whose value at
+\(A\) is \(\{x ∈ X(A)\;{:}\;α_{A}(x) = β_{A}(x)\}\), and check that it
+is a presheaf.}
+\exercise{16.8}{}{cf. Leinster, 6.2}{Show that the category of elements of \(H_{A}\) has a terminal object.}
+\exercise{16.15}{★}{}{Prove the density theorem.}
+
+\hinthead
+
+\hint{16.3}{A colimit in \(𝒜\) is a limit in \(𝒜^{\mathrm{op}}\).}
+\hint{16.7}{Use naturality of \(α\) and \(β\) to show that the subsets are closed
+under the maps \(X(f)\).}
+\hint{16.15}{Each \(x ∈ X(A)\) gives \(\tilde{x}\;{:}\;H_{A} ⇒ X\). For a cocone on
+\(Y\), use the Yoneda lemma to turn each of its components into an
+element of \(Y(A)\).}

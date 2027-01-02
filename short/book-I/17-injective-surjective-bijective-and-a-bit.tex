@@ -1,0 +1,221 @@
+\sectionpage{17}{Injective, surjective, bijective, and a bit about infinity}{after Houston, chapter 30\par\lab{You need} \xref{sec-I-2}{section 2} (functions, composition); \xref{sec-I-7}{section 7} (for all, there exists); \xref{sec-I-12}{section 12} (contradiction)}
+
+
+\head{The question}
+
+When can a function be undone? And how can we compare the sizes of two
+sets when we cannot count their elements?
+
+\head{The idea}
+
+Injective means no information is lost: distinct inputs give distinct
+outputs. Surjective means every target is hit. Bijective means a perfect
+matching, so the function can be undone
+(\xref{it-I-17.3}{Theorem 17.3}).
+
+\figIseventeenKinds
+
+\seeit{\seelink{cantor-diagonal}{Cantor's diagonal}, \seelink{injective-surjective}{Injective, surjective, bijective}}
+
+\head{Three properties of a function}
+
+\nexttarget{it-\bookid-17.1}\statement{Definition 17.1}{}{}{Let \(f\;{:}\;A → B\) be a function. \(f\) is \emph{injective} if
+\(f(a) = f(a^{\prime})\) implies \(a = a^{\prime}\), for all \(a\),
+\(a^{\prime} ∈ A\). \(f\) is \emph{surjective} if for every \(b ∈ B\)
+there is \(a ∈ A\) with \(f(a) = b\). \(f\) is \emph{bijective} if it is
+both.
+
+\display{\text{injective: } f(a) = f(a') \Rightarrow a = a' \qquad \text{surjective: } \forall b \in B\ \exists a \in A,\ f(a) = b}}
+
+How to prove each property:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Injective:} assume \(f(a) = f(a^{\prime})\) and deduce
+  \(a = a^{\prime}\). This is the contrapositive of ``distinct inputs
+  give distinct outputs'' (Houston's definition), and easier to use.
+\item
+  \emph{Surjective:} take an arbitrary \(y\) in the codomain and solve
+  \(f(x) = y\) for \(x\).
+\item
+  \emph{Bijective:} prove both, or write down an inverse and check both
+  compositions.
+\end{itemize}
+
+\head{Inverse functions}
+
+\nexttarget{it-\bookid-17.2}\statement{Definition 17.2}{Inverse}{}{The \emph{identity} of \(A\) is \(\operatorname{id}_{A}\;{:}\;A → A\),
+\(a ↦ a\). A function \(g\;{:}\;B → A\) is an \emph{inverse} of
+\(f\;{:}\;A → B\) if \(g ∘ f = \operatorname{id}_{A}\) and
+\(f ∘ g = \operatorname{id}_{B}\).}
+
+\nexttarget{it-\bookid-17.3}\statement{Theorem 17.3}{}{cf. Houston, Theorem 30.17}{A function \(f\;{:}\;A → B\) is bijective if and only if it has an
+inverse. The inverse is then unique, and we write it \(f^{-1}\).
+
+\display{f \text{ bijective} \iff \exists\, g : B \to A,\ g \circ f = \mathrm{id}_A \text{ and } f \circ g = \mathrm{id}_B}}
+
+\head{Proof, step by step: bijective means invertible (Theorem 17.3)}
+
+\begin{steps}
+\step{Build the inverse.}{A function must give exactly one output for each input. Surjectivity
+gives at least one, injectivity at most one.}{Let \(f\) be bijective and \(b ∈ B\). Since \(f\) is surjective, there
+is some \(a ∈ A\) with \(f(a) = b\); since \(f\) is injective, there is
+only one. Define \(g(b)\) to be this \(a\).}
+\step{First back, then forth.}{This is the definition of \(g\).}{\(f(g(b)) = b\) for every \(b ∈ B\), by the choice of \(g(b)\). So
+\(f ∘ g = \operatorname{id}_{B}\).}
+\step{First forth, then back.}{Uniqueness in step 1 is used here.}{For \(a ∈ A\), \(g(f(a))\) is the unique \(a^{\prime}\) with
+\(f(a^{\prime}) = f(a)\). Since \(a\) itself is such an element,
+\(g(f(a)) = a\). So \(g ∘ f = \operatorname{id}_{A}\).}
+\step{An inverse makes \(f\) injective.}{Apply \(g\) to both sides, and use \(g ∘ f = \operatorname{id}_{A}\).}{Conversely, let \(g\) be an inverse of \(f\). If
+\(f(a) = f(a^{\prime})\), then
+\(a = g(f(a)) = g(f(a^{\prime})) = a^{\prime}\). So \(f\) is injective.}
+\step{An inverse makes \(f\) surjective.}{\(f ∘ g = \operatorname{id}_{B}\) hands us the solution of \(f(a) = b\).}{For \(b ∈ B\), the element \(a = g(b)\) satisfies
+\(f(a) = f(g(b)) = b\). So \(f\) is surjective.}
+\step{There is only one inverse.}{Composition is associative, and the identities change nothing.}{Uniqueness: if \(g\) and \(h\) are both inverses of \(f\), then
+\(g = g ∘ {\operatorname{id}_{B}} = g ∘ (f ∘ h) = (g ∘ f) ∘ h = {\operatorname{id}_{A}} ∘ h = h\).
+∎}
+\end{steps}
+
+\head{Example: one formula, several functions}
+
+Let \(f\;{:}\;ℝ → ℝ\), \(f(x) = 3x − 5\).
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Injective:} if \(3a − 5 = 3b − 5\), then \(a = b\).
+\item
+  \emph{Surjective:} given \(y\), the number \(x = (y + 5)/3\) satisfies
+  \(f(x) = y\).
+\item
+  \emph{Inverse:} \(f^{-1}(y) = (y + 5)/3\).
+\end{itemize}
+
+By contrast, \(x ↦ x^{2}\) from \(ℝ\) to \(ℝ\) is neither:
+\(f({−}1) = f(1)\), and \({−}1\) is never reached. From {[}0, \(∞\)) to
+{[}0, \(∞\)), the same rule is a bijection. Domain and codomain matter
+(\xref{sec-I-2}{section 2}).
+
+\head{Composition, and finite sets}
+
+\nexttarget{it-\bookid-17.4}\statement{Proposition 17.4}{}{}{Let \(f\;{:}\;A → B\) and \(g\;{:}\;B → C\). If \(f\) and \(g\) are both
+injective, so is \(g ∘ f\); the same holds for surjective, and hence for
+bijective.}
+
+\emph{Proof.} Injective: \xref{ex-I-17.5}{exercise 17.5}. Surjective:
+\xref{ex-I-17.11}{exercise 17.11}. Bijective: combine the two. ∎
+
+\nexttarget{it-\bookid-17.5}\statement{Proposition 17.5}{}{}{Let \(A\) and \(B\) be finite sets with the same number of elements, and
+\(f\;{:}\;A → B\). Then \(f\) is injective if and only if \(f\) is
+surjective.}
+
+\emph{Proof.} If \(f\) is injective, distinct elements have distinct
+images, so the image \(f(A)\) has as many elements as \(A\), that is, as
+\(B\). A subset of \(B\) with as many elements as \(B\) is \(B\) itself,
+so \(f\) is surjective.
+
+If \(f\) is surjective but not injective, two elements of \(A\) share an
+image, so \(f(A)\) has fewer elements than \(A\), hence fewer than
+\(B\), which contradicts \(f(A) = B\). ∎
+
+\head{The size of an infinite set}
+
+For finite sets of the same size, injective and surjective are
+equivalent (\xref{it-I-17.5}{Proposition 17.5}). For infinite sets this
+fails: \(n ↦ n + 1\) on \(ℕ\) is injective but misses 0.
+
+\figIseventeenShift
+
+An infinite set can be matched with a proper part of itself, so
+``smaller'' cannot mean ``is a part of'': sizes of infinite sets are
+compared through bijections.
+
+\nexttarget{it-\bookid-17.6}\statement{Definition 17.6}{Cardinality}{}{Sets \(A\) and \(B\) have the same \emph{cardinality} (size) if there is
+a bijection \(A → B\). A set is \emph{countable} if it is finite or has
+the same cardinality as \(ℕ\), and \emph{uncountable} otherwise.
+(Houston uses ``countable'' only for infinite sets.)}
+
+\nexttarget{it-\bookid-17.7}\statement{Theorem 17.7}{}{}{\(ℤ\) and \(ℚ\) are countable. The interval \((0, 1)\) and \(ℝ\) are
+uncountable. (We only sketch the proofs, just below.)}
+
+\subhead{Sketch of \xref{it-I-17.7}{Theorem 17.7}}
+
+\emph{\(ℤ\):} the list 0, 1, \({−}1\), 2, \({−}2\), 3, \({−}3\),
+\(\ldots\) contains each integer exactly once
+(\full{exercise 17.13} turns it into a formula).
+
+\emph{\(ℚ\):} write all fractions \(a/b\) in a grid, walk through it
+diagonally, and skip repeats such as \(2/2\); we only sketch this.
+
+\figIseventeenWalk
+
+\emph{\((0, 1)\):} take any list \(x_{1}\), \(x_{2}\), \(x_{3}\),
+\(\ldots\) of numbers in \((0, 1)\), and write each in decimal, choosing
+the expansion that does not end in 9s. Build
+\(y = 0\).\(d_{1}d_{2}d_{3}\ldots\) with \(d_{k} = 4\) if the \(k\)-th
+digit of \(x_{k}\) is 5, and \(d_{k} = 5\) otherwise.
+
+\figIseventeenDiagonal
+
+Then \(y ∈ (0, 1)\), and \(y\) has only one decimal expansion, since it
+has no 0s or 9s. It differs from \(x_{k}\) in the \(k\)-th digit, so
+\(y ≠ x_{k}\) for every \(k\): no list contains all of \((0, 1)\). This
+is Cantor's diagonal argument.
+
+\emph{\(ℝ\):} finally, \(ℝ\) has the same cardinality as \((0, 1)\), so it is uncountable too.
+
+\head{There is no largest size}
+
+\nexttarget{it-\bookid-17.8}\statement{Theorem 17.8}{Cantor}{}{For every set \(A\), no function \(A → 𝒫(A)\) is surjective. The proof
+is \xref{ex-I-17.10}{exercise 17.10}.}
+
+Cantor's theorem (\xref{it-I-17.8}{Theorem 17.8}) says that no set is in
+bijection with its power set. So \(𝒫(ℕ)\) is uncountable, and there is
+no largest size of infinity.
+
+\begin{mistakes}
+\mistake{\emph{Proving surjectivity backwards.} ``For each \(x\) there is
+\(y = f(x)\)'' only says that \(f\) is a function.}{Start from an arbitrary \(y\) in the codomain and find an \(x\) with
+\(f(x) = y\).}
+\mistake{\emph{Ignoring domain and codomain.} ``\(x ↦ x^{2}\) is not injective''
+is false on {[}0, \(∞\)).}{Injective and surjective are properties of \(f\) together with its
+domain and codomain, not of the formula.}
+\mistake{\emph{Three meanings of \(f^{-1}\).} The preimage \(f^{-1}(S)\) exists
+for every function; the inverse function \(f^{-1}\) exists only for
+bijections; and \(\operatorname{sin}^{-1}x\) is the inverse of sin
+restricted to {[}\({−}π/2\), \(π/2\){]}, not \(1/\operatorname{sin}x\),
+although \(\sin^2 x\) means \((\sin x)^2\).}{Before writing \(f^{-1}\) as a function, check that \(f\) is bijective.}
+\mistake{\emph{Finite intuition about infinite sets.} ``A proper subset is
+smaller'' is false for infinite sets: \(n ↦ 2n\) matches \(ℤ\) with the
+even integers.}{Compare sizes only through bijections.}
+\end{mistakes}
+
+\takeaway{Injective: no two inputs collide. Surjective: nothing is missed.
+Bijective: both, which is the same as having an inverse.}
+
+\exercisehead{Exercises}
+
+\exercise{17.1}{}{}{For each function \(ℝ → ℝ\), say whether it is injective and whether it
+is surjective: \(x ↦ 2x + 1\), \(x ↦ x^{2}\), \(x ↦ x^{3}\),
+\(x ↦ e^{x}\).}
+\exercise{17.3}{}{}{Is \(g\;{:}\;ℤ → ℤ\), \(g(n) = \lfloor n/2\rfloor\) (round down),
+injective? Surjective?}
+\exercise{17.5}{}{}{Prove that the composition of two injective functions is injective.}
+\exercise{17.6}{}{}{Prove that if \(g ∘ f\) is injective, then \(f\) is injective.}
+\exercise{17.8}{}{}{How many injective functions are there from a 3-element set to a
+5-element set? How many surjective functions from a 3-element set to a
+2-element set?}
+\exercise{17.10}{★}{}{Prove that no function \(f\;{:}\;A → 𝒫(A)\) is surjective
+(\xref{it-I-17.8}{Theorem 17.8}).}
+\exercise{17.11}{}{cf. Houston, ch. 30}{Prove that the composition of two surjective functions is surjective.}
+\exercise{17.12}{◆}{}{Prove that if \(g ∘ f\) is surjective, then \(g\) is surjective. Give an
+example where \(g ∘ f\) is surjective but \(f\) is not.}
+
+\hinthead
+
+\hint{17.10}{Look at \(D = \{a ∈ A\;{:}\;a ∉ f(a)\}\), and ask which \(d\) could have
+\(f(d) = D\).}
+\hint{17.12}{If \(c = g(f(a))\), which element of \(B\) does \(g\) send to \(c\)?}

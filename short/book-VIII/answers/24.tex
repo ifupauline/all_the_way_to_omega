@@ -1,0 +1,48 @@
+\answerhead{sec-\bookid-24}{24}{The classifying topos of a geometric theory}
+
+\answer{24.1}{}{The product is the pullback over the terminal object {[} .~\(⊤\){]}. The
+arrows to {[} .~\(⊤\){]} are given by \(φ\) and by \(ψ\). By
+\xref{it-VIII-24.2}{Proposition 24.2} (b), with empty \(z\), the
+pullback is {[}\(x\), \(y\).~\(φ ∧ ψ\){]}. The projections are
+\(φ ∧ ψ ∧ x = x^{\prime}\) and \(φ ∧ ψ ∧ y = y^{\prime}\). ∎}
+\answer{24.6}{}{Up to equivalence the formulas are \(⊥\), \(P\), \(Q\) and \(⊤\), with
+\(P ∧ Q\) equivalent to \(⊥\) and \(P ∨ Q\) to \(⊤\). The
+\(\mathbf{Set}\)-models \(P = 1\), \(Q = 0\) and \(P = 0\), \(Q = 1\)
+show that they are different. As in the Example, \(𝒞_{T}\) is equivalent
+to this ordered set, with \(⊥ < P\), \(Q < ⊤\). The families covering
+\(⊤\) are those containing \(⊤\) or both \(P\) and \(Q\); \(P\) and
+\(Q\) are covered only by families containing them; \(⊥\) is covered by
+the empty family. A sheaf has \(F(⊥) = 1\) and \(F(⊤) ≅ F(P) × F(Q)\),
+as the matching condition on \(P ∧ Q\) is empty. So \(F\) is a pair of
+sets \((F(P), F(Q))\), and \(ℬ(T) ≃ \mathbf{Set} × \mathbf{Set}\). ∎}
+\answer{24.8}{}{In a commutative ring in \(\mathbf{Set}\) with \(xy = 1\) and
+\(x^{2} = 0\) we get \(1 = (xy)^{2} = x^{2}y^{2} = 0\). So the sequent
+holds in all \(\mathbf{Set}\)-models, and
+\xref{it-VIII-24.8}{Theorem 24.8} applies. \emph{Directly:} the ring
+axioms give \(⊤ ⊢ (xy)(xy) = (xx)(yy)\). The equality rules replace
+\(xy\) by 1 and \(xx\) by 0. So \(xy = 1 ∧ x^{2} = 0 ⊢ 1·1 = 0·(yy)\),
+and the ring axioms give \(0 = 1\). ∎}
+\answer{24.12}{Read \(R_{u}\) as ``the unknown sequence begins with \(u\)''. The axioms
+are the facts that everybody knows about beginnings.}{(a) Let \(F\) be the set of \(u\) with \(R_{u}\) true. It contains \(∅\)
+and is closed under initial segments. If \(u ∈ F\), then \(u0\) or
+\(u1\) is in \(F\). Two members of \(F\) are always comparable. So \(F\)
+contains exactly one sequence of each length, and each extends the
+previous one. They are the initial segments of one infinite sequence
+\(α\). Conversely, for every \(α\) the set of its finite initial
+segments satisfies all axioms.
+
+(b) Suppose \(v\) is not an initial segment of \(u\). Choose an infinite
+\(α\) that begins with \(u\) and does not begin with \(v\). This is
+possible: if \(v\) is incompatible with \(u\), any \(α\) beginning with
+\(u\) works. Otherwise \(v\) properly extends \(u\), and we let \(α\)
+leave \(v\) at the first place after \(u\). In the model of \(α\),
+\(R_{u}\) is true and \(R_{v}\) is false. By soundness \(R_{u} ⊢ R_{v}\)
+is not \(T\)-provable. ∎}
+\answer{24.13}{Write each statement as one inequality between subobjects of 1.}{In the empty context \(U_{T}(⊤) = 1\) and \(U_{T}(⊥) = 0\). By
+\xref{it-VIII-24.7}{Theorem 24.7}, \(⊤ ⊢ ⊥\) is \(T\)-provable iff
+\(1 ≤ 0\) in \(\operatorname{Sub}(1)\), iff \(0 ≅ 1\) in \(ℬ(T)\), iff
+\(ℬ(T)\) is degenerate. If \(⊤ ⊢ ⊥\) is \(T\)-provable, it holds in
+every \(\mathbf{Set}\)-model; but it fails in every
+\(\mathbf{Set}\)-model, so there is none. If there is no
+\(\mathbf{Set}\)-model, then \(⊤ ⊢ ⊥\) holds in all of them, and it is
+\(T\)-provable by \xref{it-VIII-24.8}{Theorem 24.8}. ∎}

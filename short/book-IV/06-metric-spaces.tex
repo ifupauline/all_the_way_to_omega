@@ -1,0 +1,245 @@
+\gdef\seclabel{In short}\sectionpage{6}{Metric spaces}{after Munkres, §20--§21\par\lab{You need} \xref{sec-IV-2}{section 2} (bases, comparing topologies); \xref{sec-IV-4}{section 4} (closure, convergence, Hausdorff spaces); \xref{sec-IV-5}{section 5} (continuity)}
+
+
+\head{The question}
+
+In many spaces we can say how far apart two points are. How does a
+distance define open sets, when do two distances define the same ones,
+and what do \(ε\), \(δ\) and limits of sequences become?
+
+\head{The idea}
+
+A metric measures how far apart two points are. The topology keeps only
+part of this: which sets contain a whole ball around each of their
+points.
+
+\figIVsixIdea
+
+Many metrics give the same open sets. The diamond, the disc and the
+square nest inside one another after scaling, so ``every point within
+some small distance'' means the same thing for all three norms: that is
+\xref{it-IV-6.7}{Theorem 6.7}, and it is why one speaks of \emph{the}
+topology of the plane.
+
+\figIVsixNest
+
+Distances themselves, and the notion of a bounded set, are not
+topological.
+
+\seeit{\seelink{three-distances}{Three distances, one topology}}
+
+\head{Metrics and balls}
+
+\nexttarget{it-\bookid-6.1}\statement{Definition 6.1}{Metric}{Munkres, §20}{A \emph{metric} on a set \(X\) is a function \(d\;{:}\;X × X → ℝ\) such
+that, for all \(x\), \(y\), \(z ∈ X\):
+
+\nopagebreak
+
+\begin{enumerate}
+\tightlist
+\item
+  \(d(x, y) ≥ 0\), with \(d(x, y) = 0\) if and only if \(x = y\);
+\item
+  \(d(x, y) = d(y, x)\);
+\item
+  \(d(x, z) ≤ d(x, y) + d(y, z)\) (the \emph{triangle inequality}).
+\end{enumerate}}
+
+\nexttarget{it-\bookid-6.2}\statement{Definition 6.2}{Ball}{}{For \(x ∈ X\) and \(ε > 0\), the \emph{ball} of radius \(ε\) about \(x\)
+is
+
+\display{B(x, \varepsilon) = \{\, y \in X : d(x, y) < \varepsilon \,\}}}
+
+When two metrics \(d\) and \(d^{\prime}\) are around, we write
+\(B(x, ε)\) and \(B^{\prime}(x, ε)\) for their balls.
+
+\nexttarget{it-\bookid-6.3}\statement{Lemma 6.3}{}{}{If \(y ∈ B(x, ε)\), then \(B(y, δ) ⊆ B(x, ε)\) for
+\(δ = ε − d(x, y) > 0\).}
+
+\figIVsixInside
+
+\emph{Proof.} If \(d(y, z) < δ\), then
+\(d(x, z) ≤ d(x, y) + d(y, z) < d(x, y) + δ = ε\). ∎
+
+\head{The topology of a metric}
+
+\nexttarget{it-\bookid-6.4}\statement{Theorem 6.4}{The metric topology}{Munkres, §20}{The balls \(B(x, ε)\), for \(x ∈ X\) and \(ε > 0\), form a basis for a
+topology on \(X\) (\xref{it-IV-2.1}{Definition 2.1}). A set \(U\) is
+open in this topology if and only if for every \(y ∈ U\) there is
+\(δ > 0\) with \(B(y, δ) ⊆ U\).}
+
+\emph{Proof.} Every \(x\) lies in a ball, for instance \(B(x, 1)\). If
+\(y\) lies in two balls \(B_{1}\) and \(B_{2}\),
+\xref{it-IV-6.3}{Lemma 6.3} gives balls \(B(y, δ_{1}) ⊆ B_{1}\) and
+\(B(y, δ_{2}) ⊆ B_{2}\), and the ball of radius
+\(\operatorname{min}(δ_{1}, δ_{2})\) about \(y\) lies in
+\(B_{1} ∩ B_{2}\). So the balls form a basis.
+
+If \(U\) is open and \(y ∈ U\), then \(y\) lies in a ball contained in
+\(U\), and \xref{it-IV-6.3}{Lemma 6.3} gives a ball about \(y\) inside
+that one. Conversely, if \(U\) contains a ball about each of its points,
+it is the union of these balls, so it is open. ∎
+
+\nexttarget{it-\bookid-6.5}\statement{Definition 6.5}{Metric space, metrisable space}{}{The topology of \xref{it-IV-6.4}{Theorem 6.4} is the \emph{metric
+topology} of \(d\). A \emph{metric space} is a set with a metric, given
+its metric topology. A topological space is \emph{metrisable} if its
+topology is the metric topology of some metric.}
+
+Two basic examples.
+
+\begin{itemize}
+\tightlist
+\item
+  The \emph{discrete metric}, \(d(x, y) = 1\) for \(x ≠ y\) and
+  \(d(x, x) = 0\), gives the discrete topology
+  (\xref{ex-IV-6.1}{exercise 6.1}).
+\item
+  On \(ℝ\), \(d(x, y) = | x − y|\) gives the standard topology:
+  \(B(x, ε) = (x − ε, x + ε)\), and conversely
+  \((a, b) = B((a + b)/2, (b − a)/2)\), so the balls are exactly the
+  bounded open intervals.
+\end{itemize}
+
+\head{Comparing two metrics}
+
+\nexttarget{it-\bookid-6.7}\statement{Theorem 6.7}{Three norms, one topology}{Munkres, Theorem 20.3}{The metrics \(d_{1}\), \(d_{2}\) and \(d_{∞}\) on \(ℝ^{2}\) all have the
+same metric topology, and it is the product topology of \(ℝ × ℝ\)
+(\xref{it-IV-3.5}{Definition 3.5}).}
+
+\note{The proof is in the full book.}
+
+\head{Continuity with \(ε\) and \(δ\)}
+
+In a metric space the old tools of calculus work again. Continuity is
+the \(ε\)--\(δ\) condition (\xref{it-IV-6.10}{Theorem 6.10}), closure is
+``limit of a sequence'' (\xref{it-IV-6.11}{Lemma 6.11}), and continuity
+is ``preserves limits of sequences'' (\xref{it-IV-6.14}{Theorem 6.14}).
+
+\nexttarget{it-\bookid-6.10}\statement{Theorem 6.10}{\(ε\)--\(δ\) continuity}{Munkres, Theorem 21.1}{Let \(X\) and \(Y\) be metric spaces, with metrics \(d_{X}\) and
+\(d_{Y}\). A function \(f\;{:}\;X → Y\) is continuous if and only if for
+every \(x ∈ X\) and every \(ε > 0\) there is \(δ > 0\) such that
+\(d_{X}(x, y) < δ\) implies \(d_{Y}(f(x), f(y)) < ε\); that is,
+\(f(B(x, δ)) ⊆ B(f(x), ε)\).}
+
+\figIVsixEpsilon
+
+\emph{Proof.} If \(f\) is continuous, \(f^{-1}(B(f(x), ε))\) is open and
+contains \(x\), so it contains a ball \(B(x, δ)\) by
+\xref{it-IV-6.4}{Theorem 6.4}.
+
+Conversely, assume the \(ε\)--\(δ\) condition. We check continuity at a
+point \(x\) (\xref{it-IV-5.4}{Theorem 5.4} (4)). An open \(V\)
+containing \(f(x)\) contains a ball \(B(f(x), ε)\); take the \(δ\) given
+for \(x\) and \(ε\). Then \(U = B(x, δ)\) is open, contains \(x\), and
+\(f(U) ⊆ V\). ∎
+
+\head{Closure with sequences}
+
+\nexttarget{it-\bookid-6.11}\statement{Lemma 6.11}{The sequence lemma}{Munkres, Lemma 21.2}{Let \(A\) be a subset of a space \(X\). If some sequence of points of
+\(A\) converges to \(x\), then \(x ∈ \overline{A}\). If \(X\) is
+metrisable, the converse holds: every \(x ∈ \overline{A}\) is the limit
+of a sequence of points of \(A\).}
+
+\note{The proof is in the full book.}
+
+\head{Sums, products and quotients of continuous functions}
+
+\nexttarget{it-\bookid-6.12}\statement{Lemma 6.12}{Arithmetic is continuous}{Munkres, Lemma 21.4}{Addition, subtraction and multiplication, as maps \(ℝ × ℝ → ℝ\), are
+continuous, and so is \(x ↦ 1/x\) from \(ℝ ∖ \{0\}\) to \(ℝ\).}
+
+\emph{Proof.} By \xref{it-IV-6.7}{Theorem 6.7} we may use \(d_{∞}\) on
+\(ℝ × ℝ\). For addition,
+\(| (x + y) − (x_{0} + y_{0})| ≤ | x − x_{0}| + | y − y_{0}| ≤ 2\)
+\(d_{∞}((x, y), (x_{0}, y_{0}))\), so \(δ = ε/2\) works in
+\xref{it-IV-6.10}{Theorem 6.10}.
+
+Subtraction is addition composed with \((x, y) ↦ (x, {−}y)\), which is
+continuous by \xref{it-IV-5.10}{Theorem 5.10}, its components being
+\(π_{1}\) and the composite of \(π_{2}\) with \(t ↦ {−}t\). Multiplication is
+\full{exercise 6.10}, and \(1/x\) is
+\full{exercise 6.8}. ∎
+
+\nexttarget{it-\bookid-6.13}\statement{Theorem 6.13}{Sums, products and quotients}{Munkres, Theorem 21.5}{Let \(X\) be a space and \(f\), \(g\;{:}\;X → ℝ\) continuous. Then
+\(f + g\), \(f − g\) and \(fg\) are continuous, and \(f/g\) is
+continuous if \(g(x) ≠ 0\) for every \(x\).}
+
+\emph{Proof.} The map \(h = (f, g)\;{:}\;X → ℝ × ℝ\) is continuous by
+\xref{it-IV-5.10}{Theorem 5.10}, and \(f + g\) is the composite of \(h\)
+with addition, continuous by \xref{it-IV-6.12}{Lemma 6.12}; likewise
+\(f − g\) and \(fg\). If \(g\) never vanishes, \(g\) is continuous as a
+map into the subspace \(ℝ ∖ \{0\}\) (\xref{it-IV-5.8}{Theorem 5.8} (e)),
+so \(1/g\) is continuous by \xref{it-IV-6.12}{Lemma 6.12}, and
+\(f/g = f · (1/g)\). ∎
+
+Starting from the projections \((x, y) ↦ x\) and \((x, y) ↦ y\) and the
+constants, it follows that every polynomial in \(x\) and \(y\) is
+continuous on \(ℝ^{2}\), and so is every quotient of two polynomials
+where the denominator does not vanish. The same holds on \(ℝ\).
+
+\head{Continuity with sequences}
+
+The last result of the section, \xref{it-IV-6.14}{Theorem 6.14}: in
+metric spaces, continuity can be tested with sequences.
+
+\nexttarget{it-\bookid-6.14}\statement{Theorem 6.14}{Continuity and sequences}{Munkres, Theorem 21.3}{Let \(f\;{:}\;X → Y\) be a function between spaces.
+
+(a) If \(f\) is continuous and \(x_{n} → x\) in \(X\), then
+\(f(x_{n}) → f(x)\) in \(Y\).
+
+(b) If \(X\) is metrisable and \(f(x_{n}) → f(x)\) whenever
+\(x_{n} → x\), then \(f\) is continuous.}
+
+\emph{Proof.} (a) Let \(V\) be open and contain \(f(x)\). Then
+\(f^{-1}(V)\) is open and contains \(x\), so \(x_{n} ∈ f^{-1}(V)\), that
+is \(f(x_{n}) ∈ V\), for all large \(n\).
+
+(b) We check condition (2) of \xref{it-IV-5.4}{Theorem 5.4}. Let
+\(A ⊆ X\) and \(x ∈ \overline{A}\). By the sequence lemma
+(\xref{it-IV-6.11}{Lemma 6.11}, which needs \(X\) metrisable) there are
+\(a_{n} ∈ A\) with \(a_{n} → x\). By hypothesis \(f(a_{n}) → f(x)\), and
+the \(f(a_{n})\) lie in \(f(A)\); so \(f(x)\) lies in the closure of
+\(f(A)\), by the easy half of \xref{it-IV-6.11}{Lemma 6.11}, which holds
+in every space. Hence \(f(\overline{A})\) is contained in the closure of
+\(f(A)\), and \(f\) is continuous. ∎
+
+In a general space only half of each of the two statements about
+sequences survives: limits of sequences from a set lie in its closure,
+and continuous maps preserve limits, but there are spaces in which a
+point lies in the closure of a set without being the limit of any
+sequence from it. This is one reason
+why topology is built on open sets, not on sequences.
+
+\begin{mistakes}
+\mistake{Thinking that different metrics give different topologies.}{\(d_{1}\), \(d_{2}\) and \(d_{∞}\) give the same open sets of \(ℝ^{2}\)
+(\xref{it-IV-6.7}{Theorem 6.7}).}
+\mistake{Assuming limits are unique in every space.}{They are unique in Hausdorff spaces (\xref{it-IV-4.14}{Theorem 4.14}
+(b)); in an indiscrete space every sequence converges to every point, and in \(ℤ\) with the finite
+complement topology the sequence 1, 2, 3, \(\ldots\) does.}
+\mistake{Choosing \(δ\) from \(ε\) alone.}{In \xref{it-IV-6.10}{Theorem 6.10}, \(δ\) may depend on the point \(x\)
+as well as on \(ε\). \(A\,δ\) that works for all points at once is a
+stronger property, \emph{uniform continuity}.}
+\end{mistakes}
+
+\takeaway{A metric defines open sets through balls. In a metric space, continuity can be tested with \(ε\) and \(δ\).}
+
+\exercisehead{Exercises}
+
+\exercise{6.1}{}{}{Show that the discrete metric is a metric and that its metric topology
+is the discrete topology.}
+\exercise{6.4}{}{}{Show that every finite metric space is discrete. Deduce that a finite
+space is metrisable only if it is discrete, and once more that the
+Sierpiński space is not metrisable.}
+\exercise{6.9}{}{cf. Munkres, §21, ex. 10}{Show that the circle \(S^{1} = \{(x, y)\;{:}\;x^{2} + y^{2} = 1\}\) and
+the closed disc \(\{(x, y)\;{:}\;x^{2} + y^{2} ≤ 1\}\) are closed in
+\(ℝ^{2}\), and that the open disc \(\{(x, y)\;{:}\;x^{2} + y^{2} < 1\}\)
+is open.}
+\exercise{6.14}{◆}{cf. Munkres, §18, ex. 12}{Let \(F(x, y) = xy/(x^{2} + y^{2})\) for \((x, y) ≠ (0, 0)\) and
+\(F(0, 0) = 0\). Show that for each fixed \(y_{0}\) the map
+\(x ↦ F(x, y_{0})\) is continuous, and for each fixed \(x_{0}\) the map
+\(y ↦ F(x_{0}, y)\) is continuous, but that \(F\;{:}\;ℝ^{2} → ℝ\) is not
+continuous.}
+
+\hinthead
+
+\hint{6.14}{Each partial map is a quotient of polynomials, or constant. For \(F\)
+itself, look at \(F\) along the diagonal.}

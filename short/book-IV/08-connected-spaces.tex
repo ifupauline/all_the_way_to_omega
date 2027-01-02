@@ -1,0 +1,108 @@
+\gdef\seclabel{In short}\sectionpage{8}{Connected spaces}{after Munkres, §23--§25\par\lab{You need} \xref{sec-IV-3}{section 3} (subspaces); \xref{sec-IV-4}{section 4} (closure); \xref{sec-IV-5}{section 5} (continuous maps, the pasting lemma); \xref{sec-I-18}{Book I, section 18} (equivalence relations)}
+
+
+\head{The question}
+
+When is a space in one piece? We need a definition that uses only the
+open sets, and a way to prove that a whole line, or a whole disc, is in
+one piece.
+
+\head{The idea}
+
+A connected space is one that comes in one piece: it cannot be cut into
+two parts that are each open, that is, each a union of
+``neighbourhoods'' of its points. Such a cut is called a
+\emph{separation}.
+
+\figIVeightIdea
+
+The word ``open'' is essential. The interval \([{−}1, 1]\) is the union
+of the disjoint non-empty sets \([{−}1, 0]\) and \((0, 1]\), but this is
+not a separation, since \([{−}1, 0]\) is not open in \([{−}1, 1]\):
+every interval around 0 reaches into \((0, 1]\). On the other hand, in
+the subspace \(Y = [{−}1, 0) ∪ (0, 1]\) both \([{−}1, 0)\) and
+\((0, 1]\) are open in \(Y\), though not in \(ℝ\), and \(Y\) is not
+connected.
+
+\figIVeightCut
+
+\seeit{\seelink{connected}{Connected spaces}}
+
+\head{What connected means}
+
+\nexttarget{it-\bookid-8.1}\statement{Definition 8.1}{Connected space}{Munkres, §23}{Let \(X\) be a topological space. A \emph{separation} of \(X\) is a pair
+\(U\), \(V\) of disjoint non-empty open subsets of \(X\) with
+\(U ∪ V = X\). The space \(X\) is \emph{connected} if it has no
+separation. A subset of \(X\) is \emph{connected} if it is connected as
+a subspace (\xref{sec-IV-3}{section 3}). By this definition the empty
+space and every one-point space are connected.}
+
+\nexttarget{it-\bookid-8.2}\statement{Proposition 8.2}{}{}{A space \(X\) is connected if and only if the only subsets of \(X\) that
+are both open and closed (\emph{clopen}) are \(∅\) and \(X\).}
+
+\emph{Proof.} If \(U\), \(V\) is a separation, then \(U\) is open, it is
+closed because its complement \(V\) is open, and \(U ≠ ∅\), \(X\).
+Conversely, if \(A\) is clopen and \(A ≠ ∅\), \(X\), then \(A\),
+\(X ∖ A\) is a separation. ∎
+
+\xref{it-IV-8.2}{Proposition 8.2} puts it another way. A clopen set
+describes a property that holds on an open region and fails on an open
+region, a switch that is either on or off with no transition zone. A
+space is connected exactly when every such switch is constantly on or
+constantly off. Equivalently, every continuous map from \(X\) to the
+two-point discrete space \(\{0, 1\}\) is constant
+(\xref{ex-IV-8.4}{exercise 8.4}): you cannot colour a connected space
+with two colours continuously.
+
+The theorems of this section give the standard method for proving that
+something holds everywhere on a connected space \(X\): show that the set
+of points where it holds is non-empty, open and closed. Then it is all
+of \(X\). \full{Exercise 8.15} uses this method.
+
+\head{Building connected sets}
+
+\nexttarget{it-\bookid-8.4}\statement{Theorem 8.4}{}{Munkres, Theorem 23.3}{Let $A_i$ \((i ∈ I)\) be connected subsets of \(X\) that have a point
+\(p\) in common. Then their union is connected.}
+
+\note{The proof is in the full book.}
+
+\head{The connected subsets of \(ℝ\)}
+
+\nexttarget{it-\bookid-8.8}\statement{Definition 8.8}{Interval}{}{A subset \(I ⊆ ℝ\) is an \emph{interval} if \(a\), \(b ∈ I\) and
+\(a < c < b\) imply \(c ∈ I\). Besides the intervals of the notation,
+this includes \(ℝ\), rays such as \((a, ∞)\) and \(({−}∞, a]\),
+one-point sets and \(∅\).}
+
+\nexttarget{it-\bookid-8.9}\statement{Theorem 8.9}{}{Munkres, Theorem 24.1 and Corollary 24.2}{A subset of \(ℝ\) is connected if and only if it is an interval. In
+particular \(ℝ\), every interval and every ray are connected.}
+
+The ``only if'' half is easy: if \(I\) is not an interval, there are
+\(a\), \(b ∈ I\) and \(c ∉ I\) with \(a < c < b\), and then
+\(I ∩ ({−}∞, c)\), \(I ∩ (c, ∞)\) is a separation of \(I\). The ``if''
+half is the proof walkthrough below. (Munkres proves it for every
+ordered set with the least upper bound property and no gaps; we only
+need \(ℝ\).)
+
+\begin{mistakes}
+\mistake{Separating a space into pieces that are disjoint and non-empty but not
+open.}{Both pieces must be open in the space being separated; \([{−}1, 0]\) and
+\((0, 1]\) do not separate \([{−}1, 1]\).}
+\mistake{Taking the union of connected sets without a common point.}{\(\{0\}\) and \(\{1\}\) are connected but \(\{0, 1\}\) is not.
+\xref{it-IV-8.4}{Theorem 8.4} needs a common point, or a chain of
+overlaps as in \full{exercise 8.6}.}
+\end{mistakes}
+
+\takeaway{A space is connected when it cannot be split into two disjoint non-empty open pieces. The connected subsets of \(ℝ\) are exactly the intervals.}
+
+\exercisehead{Exercises}
+
+\exercise{8.4}{}{}{Let \(\{0, 1\}\) have the discrete topology. Prove that a space \(X\) is
+connected if and only if every continuous map \(X → \{0, 1\}\) is
+constant.}
+\exercise{8.10}{◆}{cf. Munkres, §24, ex. 1}{Show that no two of the spaces \((0, 1)\), \([0, 1)\) and \([0, 1]\) are
+homeomorphic.}
+
+\hinthead
+
+\hint{8.10}{Remove one point. Which points of each space can be removed without
+disconnecting it?}

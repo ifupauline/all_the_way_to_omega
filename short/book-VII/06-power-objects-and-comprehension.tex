@@ -1,0 +1,123 @@
+\gdef\seclabel{In short}\sectionpage{6}{Power objects and comprehension}{after Goldblatt, §4.7--4.8\par\lab{You need} \xref{sec-VII-1}{section 1} (exponentials, the pullback lemma); \xref{sec-VII-2}{section 2} (the \(Ω\)-axiom, characters, membership); \xref{sec-VII-5}{section 5} (the topos \(M_{2}\))}
+
+
+\head{The question}
+
+In \(\mathbf{Set}\), the subsets of a set \(A\) form a set again, the
+power set \(𝒫(A)\), and a property \(φ\) of the elements of \(A\) cuts
+out a subset \(\{x\;{:}\;φ(x)\}\). Does every topos have such a ``set of
+all subsets'', and what does \(\{x\;{:}\;φ\}\) mean in it?
+
+\head{The idea}
+
+The exponential \(Ω^{a}\) is the ``object of all subobjects of \(a\)'',
+the internal power set. In \(\mathbf{Set}\), \(Ω^{A} = 2^{A}\), and a
+function \(A → 2\) is a subset of \(A\).
+
+A relation between \(b\) and \(a\) is then the same as a way of
+assigning to each ``element'' of \(b\) a ``subset'' of \(a\), and
+membership is evaluation: \(y ∈ U\) exactly when the characteristic
+function of \(U\) gives 1 at \(y\).
+
+\figVIIsixIdea
+
+Comprehension is Lawvere's reading of the \(Ω\)-axiom. An arrow
+\(φ\;{:}\;b → Ω\) is a \emph{property} of the elements of \(b\), and
+\(\{x\;{:}\;φ\}\) is the subobject of the elements that have it, as in
+the separation scheme of set theory, which forms
+\(\{x ∈ B\;{:}\;φ(x)\}\) from a set \(B\) and a property \(φ\).
+
+\head{Power objects}
+
+\nexttarget{it-\bookid-6.1}\statement{Definition 6.1}{Power object}{Goldblatt, §4.7}{A category \(𝒞\) with finite products \emph{has power objects} if for
+each object $a$ there are an object \(𝒫(a)\) and a monic
+${∈_a} : E_a ↣ 𝒫(a) × a$ with the following property: for every object
+\(b\) and every monic \(r\;{:}\;R ↣ b × a\) (a \emph{relation} between
+\(b\) and \(a\)) there is exactly one arrow \(f_{r}\;{:}\;b → 𝒫(a)\)
+such that \(r\) is a pullback of \({∈_{a}}\) along \(f_{r} × 1_{a}\).}
+
+\figVIIsixPower
+
+Power objects are unique up to isomorphism.
+
+\nexttarget{it-\bookid-6.2}\statement{Theorem 6.2}{}{Goldblatt, Theorem 4.7.1}{Every topos has power objects. One can take \(𝒫(a) = Ω^{a}\), with
+\({∈_{a}}\) the subobject of \(Ω^{a} × a\) whose character is ev :
+\(Ω^{a} × a → Ω\).}
+
+\head{Inside and outside: \(Ω^{a}\) and \(\operatorname{Sub}(a)\)}
+
+Two things are easy to confuse. \(Ω^{a}\) is an object of the topos,
+with its own elements, subobjects and internal logic;
+\(\operatorname{Sub}(a)\) is an ordered set outside the topos. The
+elements \(1 → Ω^{a}\) correspond to the elements of
+\(\operatorname{Sub}(a)\) (\xref{ex-VII-6.8}{exercise 6.8} with
+\(b = 1\)), but \(Ω^{a}\) can carry more information than its elements
+show, as \(Ω\) does in \(M_{2}\) (\xref{sec-VII-5}{section 5}).
+
+\head{Toposes from power objects}
+
+\nexttarget{it-\bookid-6.3}\statement{Theorem 6.3}{Kock and Mikkelsen}{Goldblatt, §4.7}{A category is a topos if and only if it is finitely complete and has
+power objects.}
+
+``Only if'' is \xref{it-VII-6.2}{Theorem 6.2}. We do not prove ``if'',
+which builds exponentials and finite colimits from power objects (Mac
+Lane and Moerdijk, chapter IV). One piece is easy and is
+\xref{it-VII-6.6}{Theorem 6.6} below: the subobject classifier is
+\(𝒫(1)\), with true given by \({∈_{1}}\).
+
+\head{Comprehension}
+
+\nexttarget{it-\bookid-6.4}\statement{Definition 6.4}{Comprehension}{Goldblatt, §4.8}{Let \(ℰ\) be a topos and \(φ\;{:}\;b → Ω\) an arrow. The subobject
+\(\{x\;{:}\;φ\} ↣ b\) is a pullback of true along \(φ\).}
+
+\figVIIsixComprehension
+
+By \xref{it-VII-2.7}{Theorem 2.7}, \(φ\) is the character of
+\(\{x\;{:}\;φ\}\); \(\{x\;{:}\;φ\} ≃ \{x\;{:}\;ψ\}\) if and only if
+\(φ = ψ\); and \(\{x\;{:}\;χ_{f}\} ≃ f\) for every subobject \(f\). In
+other words, \emph{every} subobject of \(b\) is \(\{x\;{:}\;φ\}\) for
+exactly one \(φ\;{:}\;b → Ω\).
+
+\nexttarget{it-\bookid-6.5}\statement{Proposition 6.5}{}{Goldblatt, §4.8}{For \(φ\;{:}\;b → Ω\) and an element \(y\;{:}\;1 → b\),
+\(y ∈ \{x\;{:}\;φ\}\) if and only if \(φ ∘ y = \operatorname{true}\).}
+
+\emph{Proof.} \(φ\) is the character of \(\{x\;{:}\;φ\}\), so this is
+\xref{ex-VII-2.10}{exercise 2.10}. ∎
+
+\xref{it-VII-6.5}{Proposition 6.5} is the expected rule ``\(y\) has the
+property exactly when \(φ(y)\) is true''. The \(Ω\)-axiom says more:
+every subobject arises in this way, from exactly one property.
+
+\head{\(Ω\) is the power object of 1}
+
+\nexttarget{it-\bookid-6.6}\statement{Theorem 6.6}{\(Ω\) is the power object of 1}{cf. Goldblatt, §4.7}{Let \(𝒞\) be finitely complete with power objects. Let
+\(m\;{:}\;E_{1} ↣ 𝒫(1)\) be ${∈_1} : E_1 ↣ 𝒫(1) × 1$ followed by the
+projection \(𝒫(1) × 1 → 𝒫(1)\). Then \(E_{1}\) is a terminal object, and
+\(𝒫(1)\) with \(m\) (an element of \(𝒫(1)\)) is a subobject classifier.}
+
+\note{The proof is in the full book.}
+
+\begin{mistakes}
+\mistake{Confusing \(Ω^{a}\) with \(\operatorname{Sub}(a)\).}{\(Ω^{a}\) is an object of the topos; \(\operatorname{Sub}(a)\) is an
+ordered set outside it, which corresponds only to the \emph{elements}
+\(1 → Ω^{a}\).}
+\mistake{Forgetting ``exactly one'' in the definition of power objects.}{Without uniqueness, \(𝒫(a)\) would not be determined up to isomorphism
+and \xref{it-VII-6.6}{Theorem 6.6} would fail.}
+\mistake{Writing \(y ∈ \{x\;{:}\;φ\}\) when \(φ ∘ y\) is just \emph{some} truth
+value.}{Membership means \(φ ∘ y = \operatorname{true}\); in
+\(\mathbf{Set}^{→}\) an element can have the value ``true later'', and
+it is then not a member.}
+\end{mistakes}
+
+\takeaway{In a topos, \(Ω^{a}\) is the power object of \(a\): relations from \(b\)
+to $a$ correspond to arrows \(b → Ω^{a}\), with membership given by
+evaluation. An arrow \(φ\;{:}\;b → Ω\) is a property, and
+\(\{x\;{:}\;φ\}\) is the subobject of elements that have it; every
+subobject arises in this way from exactly one property.}
+
+\exercisehead{Exercises}
+
+\exercise{6.2}{}{}{In \(\mathbf{Set}\), show that \(f_{R}\) is the only function
+\(g\;{:}\;B → 𝒫(A)\) with $R = (g × 1_A)^{-1}({∈_A})$.}
+\exercise{6.8}{}{}{In a topos, show that the subobjects of \(b × a\) correspond to the
+arrows \(b → Ω^{a}\).}

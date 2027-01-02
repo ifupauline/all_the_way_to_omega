@@ -1,0 +1,32 @@
+\answerhead{sec-\bookid-10}{10}{$\operatorname{Sub}(d)$ as a lattice}
+
+\answer{10.1}{}{\(¬(χ_{A}(x)) = 1\) if and only if \(χ_{A}(x) = 0\), if and only if
+\(x ∈ D ∖ A\). ∎}
+\answer{10.6}{}{A monic into \((A, p)\) is an injective map over \(I\), so a subobject
+is a subset \(A^{\prime} ⊆ A\), with \(p\) restricted to \(A^{\prime}\),
+and every subset gives one. Factoring through each other is inclusion,
+so \(\operatorname{Sub}(A, p) ≅ 𝒫(A)\) as ordered sets. Since meets,
+joins and complements are determined by the order,
+\(\operatorname{Sub}(A, p)\) is a Boolean algebra
+(\xref{it-VI-11.5}{Book VI, Proposition 11.5} (c)). ∎}
+\answer{10.7}{}{If \(x ≤ y\), then \(x\) is a lower bound of \(x\) and \(y\), and it is
+the greatest, since every lower bound is \(≤ x\); so \(x ∧ y = x\).
+Conversely \(x = x ∧ y ≤ y\). Dually \(x ≤ y\) if and only if
+\(x ∨ y = y\). \xref{it-VII-10.4}{Theorem 10.4} says that
+\(\operatorname{Sub}(d)\) is a lattice with meet \(∩\) and join \(∪\),
+so this applies. ∎}
+\answer{10.11}{}{Intersections in \(\mathbf{Set}^{→}\) are pullbacks, computed in each
+coordinate, so in the chain \(0 < s < 1\) the meet of two elements is
+the smaller one. The elements \(x\) with \(s ∩ x ≃ 0\) are just 0, so
+\({−}s = 0\) by \xref{it-VII-10.10}{Theorem 10.10} (b). A complement
+\(y\) of \(s\) needs \(s ∩ y = 0\), so \(y = 0\), and then
+\(s ∪ y = s ≠ 1\). So \(s\) has no complement. ∎}
+\answer{10.14}{}{By \xref{it-VII-10.10}{Theorem 10.10} (b) applied to \({−}f\),
+\(f ⊆ {−}({−}f)\) if and only if \({−}f ∩ f ≃ 0_{d}\), which is
+\xref{it-VII-10.10}{Theorem 10.10} (c).
+
+Now suppose \(f ∪ {−}f ≃ 1_{d}\). By \xref{it-VII-10.7}{Theorem 10.7},
+${−}{−}f ≃ {−}{−}f ∩ (f ∪ {−}f)$ $≃ ({−}{−}f ∩ f) ∪ ({−}{−}f ∩ {−}f)$.
+The first part is \(f\), since $f ⊆ {−}{−}f$, and the second is
+\(0_{d}\), by \xref{it-VII-10.10}{Theorem 10.10} (c) applied to
+\({−}f\). So ${−}{−}f ≃ f$. ∎}

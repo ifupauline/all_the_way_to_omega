@@ -1,0 +1,350 @@
+\sectionpage{10}{$\operatorname{Sub}(d)$ as a lattice}{after Goldblatt, §7.1--7.2\par\lab{You need} \xref{sec-VII-2}{section 2} (\(\operatorname{Sub}(d)\), characters,
+pulling back); \xref{sec-VII-7}{section 7} (images, Facts 1 and 2); \xref{sec-VII-8}{section 8} (false and disjoint monics); \xref{sec-VII-9}{section 9} (truth arrows, complements in a lattice)}
+
+
+\head{The question}
+
+Subsets of a set can be intersected, joined and complemented. Can we do
+the same with the subobjects of any object \(d\) of a topos, and which
+laws of the algebra of sets survive?
+
+\head{The idea}
+
+The subobjects of any object behave like subsets: they can be
+intersected, joined and complemented, and these operations are computed
+by the truth arrows, exactly as set operations are computed by truth
+tables.
+
+\figVIItenVenn
+
+The intersection is a pullback, as in \(\mathbf{Set}\), where \(A ∩ B\)
+is the pullback of the two inclusions. The union is the image of the
+disjoint union: put $a$ and \(b\) side by side, map them into \(d\), and
+take the part of \(d\) that is reached. The complement \({−}f\) is the
+largest subobject disjoint from \(f\)
+(\xref{it-VII-10.10}{Theorem 10.10}).
+
+One law of Boolean algebras is missing: \(f ∪ {−}f\) may be smaller than
+\(d\). With it go the laws that depend on it, such as ${−}{−}f ≃ f$;
+only $f ⊆ {−}{−}f$ always holds (\xref{ex-VII-10.14}{exercise 10.14}).
+
+The missing law is excluded middle, and whether it holds is what
+separates Boolean toposes from the others
+(\xref{sec-VII-11}{section 11}). In the topos \(M_{2}\) it already fails
+for the subobject \(⊤\) of \(Ω\) (Example).
+
+\seeit{\seelink{complements}{``Not'' in a topos}}
+
+\head{The three operations}
+
+Let \(ℰ\) be a topos and \(d\) an object. \(\operatorname{Sub}(d)\) is
+the partially ordered set of subobjects of \(d\), with \(f ⊆ g\) when
+\(f\) factors through \(g\) (\xref{sec-VII-2}{section 2}).
+
+In \(\mathbf{Set}\), the characteristic functions of \(D ∖ A\),
+\(A ∩ B\) and \(A ∪ B\) are \(¬ ∘ χ_{A}\), \({∧} ∘ ⟨χ_{A}, χ_{B}⟩\) and
+\({∨} ∘ ⟨χ_{A}, χ_{B}⟩\) (Goldblatt, Theorem 7.1.1;
+\xref{ex-VII-10.1}{exercises 10.1} and \full{10.2}). In a
+topos this becomes a definition.
+
+We use two facts from \xref{sec-VII-2}{section 2} throughout: a
+subobject is determined by its character, and if \(h\;{:}\;c → d\), the
+pullback of a subobject \(f\) of \(d\) along \(h\), written
+\(h^{*}(f) ∈ \operatorname{Sub}(c)\), has character \(χ_{f} ∘ h\).
+
+\nexttarget{it-\bookid-10.1}\statement{Definition 10.1}{Complement, intersection, union}{Goldblatt, §7.1}{For subobjects \(f\;{:}\;a ↣ d\) and \(g\;{:}\;b ↣ d\):
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  the \emph{complement} \({−}f\) is the subobject of \(d\) with
+  character \(¬ ∘ χ_{f}\);
+\item
+  the \emph{intersection} \(f ∩ g\) is the subobject of \(d\) with
+  character \({∧} ∘ ⟨χ_{f}, χ_{g}⟩\);
+\item
+  the \emph{union} \(f ∪ g\) is the subobject of \(d\) with character
+  \({∨} ∘ ⟨χ_{f}, χ_{g}⟩\).
+\end{itemize}}
+
+These operations agree with the other natural descriptions.
+
+\figVIItenDescriptions
+
+\head{Intersection is pullback}
+
+\nexttarget{it-\bookid-10.2}\statement{Theorem 10.2}{}{Goldblatt, Theorem 7.1.2}{\(f ∩ g\) is the pullback of \(f\) and \(g\), as a subobject of \(d\):
+if \(g^{\prime}\;{:}\;c → a\) and \(f^{\prime}\;{:}\;c → b\) form a
+pullback of \(f\) and \(g\), then
+\(f ∩ g ≃ f ∘ g^{\prime} = g ∘ f^{\prime}\). In particular
+\(f ∩ g ≃ f ∘ f^{*}(g)\).}
+
+\emph{Proof.} By \xref{it-VII-9.7}{Definition 9.7} and the pullback
+lemma, \(f ∩ g\) is the pullback of ⟨true, true⟩ along
+\(⟨χ_{f}, χ_{g}⟩\). So, by the pullback property, an arrow
+\(h\;{:}\;e → d\) factors through \(f ∩ g\) if and only if
+\(⟨χ_{f}, χ_{g}⟩ ∘ h =\) ⟨true, true⟩ \({}∘ {!}_{e}\), that is,
+\(χ_{f} ∘ h = \operatorname{true}_{e}\) and
+\(χ_{g} ∘ h = \operatorname{true}_{e}\); by
+\xref{it-VII-7.1}{Lemma 7.1}, if and only if \(h\) factors through \(f\)
+and through \(g\).
+
+An arrow that factors through \(f\) and \(g\) factors through their
+pullback, and conversely. So \(f ∩ g\) and \(f ∘ g^{\prime}\) are
+subobjects of \(d\) through which exactly the same arrows factor; each
+factors through the other, and \(f ∩ g ≃ f ∘ g^{\prime}\). ∎
+
+\head{Union is the image of the coproduct}
+
+\nexttarget{it-\bookid-10.3}\statement{Theorem 10.3}{}{Goldblatt, Theorem 7.1.3}{\(f ∪ g\) is the image of \([f, g]\;{:}\;a + b → d\).}
+
+The walkthrough below proves it, using Facts 1 and 2 of
+\xref{sec-VII-7}{section 7}.
+
+\head{Proof, step by step: the union is the image (Theorem 10.3)}
+
+Let
+\(q = [⟨\operatorname{true}_{Ω}, 1_{Ω}⟩, ⟨1_{Ω}, \operatorname{true}_{Ω}⟩]\;{:}\;Ω + Ω → Ω × Ω\),
+and let \(q = i ∘ e\) be its image factorisation, with \(e\) epic and
+\(i\) monic. By \xref{it-VII-9.7}{Definition 9.7}, \(∨ = χ_{i}\). Let
+\(k = ⟨χ_{f}, χ_{g}⟩\;{:}\;d → Ω × Ω\).
+
+The plan is to pull everything on the bottom row of this diagram back
+along \(k\):
+
+\nopagebreak
+
+\nopagebreak
+
+\figVIItenUnion
+
+\begin{steps}
+\step{The pullback of \(⟨\operatorname{true}_{Ω}, 1_{Ω}⟩\) along \(k\) is
+\(f\).}{The second coordinate of \(⟨\operatorname{true}_{Ω}, 1_{Ω}⟩\) is the
+identity, so it imposes no condition.}{A commuting square from \(c\) consists of \(h\;{:}\;c → d\) and
+\(w\;{:}\;c → Ω\) with \(χ_{f} ∘ h = \operatorname{true}_{c}\) and
+\(χ_{g} ∘ h = w\). The first equation says that \(h\) factors uniquely
+through \(f\) (\xref{it-VII-7.1}{Lemma 7.1}), and then \(w\) is
+determined by \(h\). So the pullback is $a$, with the legs
+\(f\;{:}\;a → d\) and \(χ_{g} ∘ f\;{:}\;a → Ω\).}
+\step{Likewise the pullback of \(⟨1_{Ω}, \operatorname{true}_{Ω}⟩\) along
+\(k\) is \(g\).}{The same argument with the coordinates exchanged.}{}
+\step{The pullback of \(q\) along \(k\) is \([f, g]\;{:}\;a + b → d\).}{\(q\) is the copairing of the two arrows of steps 1 and 2, and Fact 2
+(\xref{it-VII-7.9}{Theorem 7.9}) says that pulling back a copairing
+gives the copairing of the pullbacks.}{}
+\step{The pullback of \(i\) along \(k\) is the image of \([f, g]\).}{Images are stable under pullback; this is where Fact 1 is used.}{By \xref{it-VII-7.10}{Theorem 7.10}, applied to \(q = i ∘ e\) and the
+arrow \(k\), the pullback of \(\operatorname{im}q = i\) along \(k\) is
+the image of the pullback of \(q\) along \(k\), which is \([f, g]\) by
+step 3.}
+\step{Its character is \({∨} ∘ k\).}{A subobject is determined by its character.}{\(i\) is the pullback of true along \(∨\), so by the pullback lemma, the
+pullback of \(i\) along \(k\) is the pullback of true along
+\({∨} ∘ k = {∨} ∘ ⟨χ_{f}, χ_{g}⟩\). So it is \(f ∪ g\), and
+\(f ∪ g ≃ \operatorname{im}[f, g]\). ∎}
+\end{steps}
+
+\head{A bounded lattice}
+
+\nexttarget{it-\bookid-10.4}\statement{Theorem 10.4}{}{Goldblatt, Theorem 7.2.1}{\((\operatorname{Sub}(d), ⊆ )\) is a lattice, with meet \(f ∩ g\) and
+join \(f ∪ g\). Consequently \(f ⊆ g\) if and only if \(f ∩ g ≃ f\), if
+and only if \(f ∪ g ≃ g\) (\xref{ex-VII-10.7}{exercise 10.7}).}
+
+\emph{Proof.} \emph{Meet.} By \xref{it-VII-10.2}{Theorem 10.2},
+\(f ∩ g ≃ f ∘ g^{\prime} ≃ g ∘ f^{\prime}\), so it lies below \(f\) and
+\(g\). If \(h ⊆ f\) and \(h ⊆ g\), then \(h\) factors through \(f\) and
+\(g\), hence through \(f ∩ g\), as in the proof of
+\xref{it-VII-10.2}{Theorem 10.2}.
+
+\emph{Join.} By \xref{it-VII-10.3}{Theorem 10.3},
+\(f ∪ g = \operatorname{im}[f, g]\). Since
+\(f = [f, g] ∘ i_{a} = \operatorname{im}[f, g] ∘ (e ∘ i_{a})\), where
+\(e\) is the epic part of \([f, g]\), we get \(f ⊆ f ∪ g\); likewise
+\(g ⊆ f ∪ g\). If \(f ⊆ h\) and \(g ⊆ h\) for a monic \(h\), say
+\(f = h ∘ u\) and \(g = h ∘ v\), then \([f, g] = h ∘ [u, v]\) factors
+through \(h\), so im\([f, g] ⊆ h\) by \xref{it-VII-7.5}{Theorem 7.5}. ∎
+
+\nexttarget{it-\bookid-10.5}\statement{Theorem 10.5}{}{Goldblatt, Theorem 7.2.2}{\(\operatorname{Sub}(d)\) is bounded: its greatest element is \(1_{d}\)
+and its least element is \(0_{d}\;{:}\;0 ↣ d\).}
+
+\emph{Proof.} \(0_{d}\) is monic, since every arrow out of 0 is monic
+(\xref{it-VII-1.7}{Theorem 1.7} (d)). Every \(f = 1_{d} ∘ f\) lies below
+\(1_{d}\). For \(f\;{:}\;a ↣ d\), the composite of \(0 → a\) with \(f\)
+is an arrow \(0 → d\), hence equal to \(0_{d}\); so \(0_{d} ⊆ f\). ∎
+
+\head{Pulling back preserves everything}
+
+\nexttarget{it-\bookid-10.6}\statement{Proposition 10.6}{Pulling back preserves the operations}{}{For \(h\;{:}\;c → d\), the map
+\(h^{*}\;{:}\;\operatorname{Sub}(d) → \operatorname{Sub}(c)\) preserves
+\(⊆\), \(∩\), \(∪\), \(−\), and the elements 0 and 1.}
+
+\emph{Proof.} \(h^{*}(f)\) has character \(χ_{f} ∘ h\). So
+\(h^{*}(f ∩ g)\) has character
+\({∧} ∘ ⟨χ_{f}, χ_{g}⟩ ∘ h = {∧} ∘ ⟨χ_{f} ∘ h, χ_{g} ∘ h⟩\), which is
+the character of \(h^{*}(f) ∩ h^{*}(g)\); the cases of \(∪\) and \(−\)
+are the same.
+
+\(h^{*}(1_{d})\) has character
+\({\operatorname{true}_{d}} ∘ h = \operatorname{true}_{c}\), so it is
+\(1_{c}\); \(h^{*}(0_{d})\) has character
+\({\operatorname{false}_{d}} ∘ h = \operatorname{false}_{c}\), so it is
+\(0_{c}\) (\xref{it-VII-8.6}{Proposition 8.6}). Finally \(f ⊆ g\) if and
+only if \(f ∩ g ≃ f\), which \(h^{*}\) preserves. ∎
+
+\head{The distributive law}
+
+\nexttarget{it-\bookid-10.7}\statement{Theorem 10.7}{\(\operatorname{Sub}(d)\) is distributive}{}{For all subobjects \(f\), \(g\), \(k\) of \(d\),
+\(f ∩ (g ∪ k) ≃ (f ∩ g) ∪ (f ∩ k)\). (Goldblatt states this in §7.2 and
+proves it in §8.3; \xref{sec-VII-12}{section 12} gives his proof.)}
+
+\emph{Proof.} First, if \(f\;{:}\;a ↣ d\) is monic and \(u\),
+\(v ∈ \operatorname{Sub}(a)\), then \(f ∘ (u ∪ v) ≃ (f ∘ u) ∪ (f ∘ v)\).
+Indeed, by \xref{it-VII-10.3}{Theorem 10.3},
+\(u ∪ v = \operatorname{im}[u, v]\), and
+\([f ∘ u, f ∘ v] = f ∘ [u, v] = (f ∘ \operatorname{im}[u, v]) ∘ e\),
+where \(e\) is epic and \(f ∘ \operatorname{im}[u, v]\) is monic; by
+\xref{it-VII-7.7}{Theorem 7.7} this is the image of \([f ∘ u, f ∘ v]\).
+
+Now, using \xref{it-VII-10.2}{Theorem 10.2} and
+\xref{it-VII-10.6}{Proposition 10.6},
+
+\display{\begin{gathered} f \cap (g \cup k) \simeq f \circ f^{*}(g \cup k) \simeq f \circ \big(f^{*}(g) \cup f^{*}(k)\big) \\ \simeq \big(f \circ f^{*}(g)\big) \cup \big(f \circ f^{*}(k)\big) \simeq (f \cap g) \cup (f \cap k) \end{gathered}}
+
+∎
+
+\head{True and false as subobjects of \(Ω\)}
+
+\nexttarget{it-\bookid-10.8}\statement{Theorem 10.8}{}{Goldblatt, Theorem 7.2.4}{In \(\operatorname{Sub}(Ω)\), let \(⊤\) and \(⊥\) be the subobjects true
+: \(1 ↣ Ω\) and false : \(1 ↣ Ω\). Then \({−}⊤ ≃ ⊥\).}
+
+\emph{Proof.} The character of \(⊤\) is \(1_{Ω}\)
+(\xref{sec-VII-2}{section 2}), so \({−}⊤\) has character
+\(¬ ∘ 1_{Ω} = ¬\). The character of \(⊥\) is \(¬\), by the definition of
+\(¬\). Equal characters give equal subobjects. ∎
+
+\nexttarget{it-\bookid-10.9}\statement{Theorem 10.9}{}{Goldblatt, Theorem 7.2.5}{If \(⊤\) has a complement in \(\operatorname{Sub}(Ω)\), that complement
+is \(⊥\).}
+
+\emph{Proof.} Let \(f\;{:}\;a ↣ Ω\) be a complement of \(⊤\). By
+\xref{it-VII-10.2}{Theorem 10.2}, \(⊤ ∩ f ≃ f ∘ f^{*}(⊤)\), and
+\(⊤ ∩ f ≃ 0_{Ω}\), so the pullback of true along the arrow \(f\) is
+\(0_{a}\). So the arrow \(f\) is the character of \(0_{a}\), which is
+\({\operatorname{false}} ∘ {!}_{a}\)
+(\xref{it-VII-8.6}{Proposition 8.6}); hence \(f\) factors through false,
+that is, \(f ⊆ ⊥\).
+
+Then \(1_{Ω} ≃ ⊤ ∪ f ⊆ ⊤ ∪ ⊥\), so \(⊤ ∪ ⊥ ≃ 1_{Ω}\); and
+\(⊤ ∩ ⊥ ≃ ⊤ ∩ {−}⊤ ≃ 0_{Ω}\) by \xref{it-VII-10.8}{Theorem 10.8} and
+\xref{it-VII-10.10}{Theorem 10.10} below. So \(⊥\) is also a complement
+of \(⊤\). By \xref{it-VII-10.7}{Theorem 10.7} and
+\xref{it-VII-9.4}{Proposition 9.4} (a), complements in
+\(\operatorname{Sub}(Ω)\) are unique, so \(f ≃ ⊥\). ∎
+
+\head{The complement is the largest disjoint subobject}
+
+\nexttarget{it-\bookid-10.10}\statement{Theorem 10.10}{The complement is the largest disjoint subobject}{}{Let \(f\;{:}\;a ↣ d\). Then:
+
+\nopagebreak
+
+(a) \({−}f\) is the pullback of false along \(χ_{f}\);
+
+(b) for every subobject \(g\) of \(d\), \(g ⊆ {−}f\) if and only if
+\(f ∩ g ≃ 0_{d}\);
+
+(c) \(f ∩ {−}f ≃ 0_{d}\). (Goldblatt, Theorem 7.2.3.)}
+
+\figVIItenComplement
+
+\emph{Proof.} (a) $-f$ is the pullback of true along \(¬ ∘ χ_{f}\), and
+false is the pullback of true along \(¬\), since \(¬\) is the character
+of false. Put the pullback of false along \(χ_{f}\) to the left of the
+square that defines \(¬\); by the pullback lemma, the outer rectangle is
+a pullback of true along \(¬ ∘ χ_{f}\). So \({−}f\) is the pullback of
+false along \(χ_{f}\).
+
+(b) Let \(g\;{:}\;b ↣ d\). By (a) and the pullback property,
+\(g ⊆ {−}f\) if and only if
+\(χ_{f} ∘ g = {\operatorname{false}} ∘ {!}_{b}\). Now \(χ_{f} ∘ g\) is
+the character of \(g^{*}(f)\), and \({\operatorname{false}} ∘ {!}_{b}\)
+is the character of \(0_{b}\) (\xref{it-VII-8.6}{Proposition 8.6}); so
+\(g ⊆ {−}f\) if and only if \(g^{*}(f) ≃ 0_{b}\), that is, if and only
+if the domain of \(g^{*}(f)\) is initial.
+
+By \xref{it-VII-10.2}{Theorem 10.2}, \(f ∩ g ≃ g ∘ g^{*}(f)\) has the
+same domain, and a subobject of \(d\) is \(≃ 0_{d}\) exactly when its
+domain is initial.
+
+(c) Take \(g = {−}f\) in (b). ∎
+
+\head{Example: excluded middle fails in \(\operatorname{Sub}(Ω)\) for
+\(M_{2}\)}
+
+In \(M_{2}\), \(Ω = L = \{∅, \{0\}, \{0, 1\}\}\), where 1 acts as the
+identity and 0 sends \(∅\) to \(∅\) and both \(\{0\}\) and \(\{0, 1\}\)
+to \(\{0, 1\}\) (\xref{sec-VII-5}{section 5}). The subobjects of \(Ω\)
+are the subsets closed under the action of 0. A subset containing
+\(\{0\}\) must contain \(\{0, 1\}\), so there are six:
+
+\nopagebreak
+
+\display{\emptyset, \quad \{\emptyset\}, \quad \{\{0,1\}\}, \quad \{\emptyset, \{0,1\}\}, \quad \{\{0\}, \{0,1\}\}, \quad L}
+
+\figVIItenSix
+
+Here \(⊤ = \{\{0, 1\}\}\) (the point true) and \(⊥ = \{∅\}\) (the point
+false). By \xref{it-VII-10.10}{Theorem 10.10}, \({−}⊤\) is the largest
+of the six that does not contain \(\{0, 1\}\), which is \(\{∅\} = ⊥\),
+as \xref{it-VII-10.8}{Theorem 10.8} says.
+
+Their union is the image of \([⊤, ⊥]\), the set \(\{∅, \{0, 1\}\}\),
+which is not all of \(L\): the point \(\{0\}\) is missing. So
+\(⊤ ∪ {−}⊤ ≠ 1_{Ω}\). Moreover \(⊤\) has no complement at all: a
+complement would have to contain \(\{0\}\) (to make the union \(L\)) and
+not \(\{0, 1\}\) (to be disjoint from \(⊤\)), and no closed subset does
+both. This agrees with \xref{it-VII-10.9}{Theorem 10.9}.
+
+As a check, the character of \(⊤ ∪ {−}⊤\) is \({∨} ∘ ⟨1_{Ω}, ¬⟩\), which
+sends \(B\) to \(B ∪ ¬B\): \(\{0, 1\}\) and \(∅\) go to \(\{0, 1\}\),
+and \(\{0\}\) goes to \(\{0\}\) (\xref{sec-VII-9}{section 9}, Example);
+the pullback of true is \(\{∅, \{0, 1\}\}\), as computed.
+
+\begin{mistakes}
+\mistake{Taking the coproduct \(a + b\), with \([f, g]\), for \(f ∪ g\).}{\(a + b\) is a disjoint union and \([f, g]\) need not be monic;
+\(f ∪ g\) is its image in \(d\) (\xref{it-VII-10.3}{Theorem 10.3}).}
+\mistake{Assuming \(f ∪ {−}f ≃ 1_{d}\).}{This holds in \(\mathbf{Set}\), but fails for \(⊤\) in
+\(\operatorname{Sub}(Ω)\) in \(M_{2}\); it holds in every
+\(\operatorname{Sub}(d)\) exactly in the Boolean toposes
+(\xref{sec-VII-11}{section 11}).}
+\mistake{Confusing \({−}f\), a subobject of \(d\), with \(¬\;{:}\;Ω → Ω\), an
+arrow.}{\({−}f\) is the subobject whose character is \(¬ ∘ χ_{f}\).}
+\mistake{Proving \(f ∩ {−}f ≃ 0_{d}\) and concluding that \({−}f\) is a
+complement.}{A complement also needs \(f ∪ {−}f ≃ 1_{d}\); \({−}f\) is only the
+largest subobject disjoint from \(f\).}
+\end{mistakes}
+
+\takeaway{\(\operatorname{Sub}(d)\) is a bounded distributive lattice whose
+operations are computed by the truth arrows: intersection is pullback,
+union is the image of the coproduct, and \({−}f\) is the largest
+subobject disjoint from \(f\); \(f ∩ {−}f\) is always 0, but
+\(f ∪ {−}f\) need not be all of \(d\).}
+
+\exercisehead{Exercises}
+
+\exercise{10.1}{}{}{In \(\mathbf{Set}\), check that the characteristic function of \(D ∖ A\)
+is \(¬ ∘ χ_{A}\).}
+\exercise{10.6}{}{}{In \(\mathbf{Bn}(I)\), describe Sub of a bundle \(p\;{:}\;A → I\), and
+show that it is a Boolean algebra.}
+\exercise{10.7}{}{}{In a lattice, show that \(x ≤ y\) if and only if \(x ∧ y = x\), if and
+only if \(x ∨ y = y\). Deduce the last sentence of
+\xref{it-VII-10.4}{Theorem 10.4}.}
+\exercise{10.11}{◆}{}{In \(\mathbf{Set}^{→}\), compute \({−}s\) for the middle element \(s\)
+of \(\operatorname{Sub}(1)\), and show that \(s\) has no complement.}
+\exercise{10.14}{◆}{}{Show that $f ⊆ {−}{−}f$ for every \(f\), and that ${−}{−}f ≃ f$ whenever
+\(f ∪ {−}f ≃ 1_{d}\).}
+
+\hinthead
+
+\hint{10.11}{\(\operatorname{Sub}(1)\) is a chain; in a chain the meet is the smaller
+element.}
+\hint{10.14}{For the second part, write ${−}{−}f ≃ {−}{−}f ∩ (f ∪ {−}f)$ and
+distribute.}

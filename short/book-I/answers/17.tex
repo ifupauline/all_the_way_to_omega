@@ -1,0 +1,25 @@
+\answerhead{sec-\bookid-17}{17}{Injective, surjective, bijective, and a bit about infinity}
+
+\answer{17.1}{}{\(x ↦ 2x + 1\): both. \(x ↦ x^{2}\): neither. \(x ↦ x^{3}\): both.
+\(x ↦ e^{x}\): injective, not surjective (it never takes values
+\(≤ 0\)).}
+\answer{17.3}{}{Not injective: \(g(0) = g(1) = 0\). Surjective: \(g(2m) = m\).}
+\answer{17.5}{}{If \(g(f(a)) = g(f(a^{\prime}))\), then \(f(a) = f(a^{\prime})\) since
+\(g\) is injective, then \(a = a^{\prime}\) since \(f\) is injective. ∎}
+\answer{17.6}{}{If \(f(a) = f(a^{\prime})\), then \(g(f(a)) = g(f(a^{\prime}))\), so
+\(a = a^{\prime}\) since \(g ∘ f\) is injective. ∎}
+\answer{17.8}{}{Injective: \(5 × 4 × 3 = 60\). Surjective onto 2 elements: all
+\(2^{3} = 8\) functions minus the 2 constant ones \(= 6\).}
+\answer{17.10}{This is the diagonal argument again. \(D\) is built to differ from each
+\(f(a)\) at the element \(a\), so it cannot equal any \(f(a)\).}{Suppose \(f\) is surjective, and let \(D = \{a ∈ A\;{:}\;a ∉ f(a)\}\).
+\(D ⊆ A\), so \(D = f(d)\) for some \(d ∈ A\). If \(d ∈ D\), then by
+definition of \(D\), \(d ∉ f(d) = D\). If \(d ∉ D = f(d)\), then by
+definition of \(D\), \(d ∈ D\). Either way, a contradiction. ∎}
+\answer{17.11}{}{Let \(f\;{:}\;A → B\) and \(g\;{:}\;B → C\) be surjective, and
+\(c ∈ C\). Then \(c = g(b)\) for some \(b ∈ B\), and \(b = f(a)\) for
+some \(a ∈ A\), so \(c = g(f(a))\). ∎}
+\answer{17.12}{}{Let \(c ∈ C\). Then \(c = g(f(a))\) for some \(a\), so the element
+\(f(a)\) of \(B\) is sent to \(c\) by \(g\). ∎
+
+Example: \(A = \{1\}\), \(B = \{1, 2\}\), \(C = \{1\}\), \(f(1) = 1\),
+\(g(1) = g(2) = 1\). Then \(g ∘ f\) is surjective, but \(f\) misses 2.}

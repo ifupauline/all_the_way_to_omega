@@ -1,0 +1,60 @@
+\gdef\seclabel{In short}\sectionpage{10}{Cyclic groups}{after Pinter, chapter 11\par\lab{You need} \xref{sec-II-8}{section 8} (isomorphism); \xref{sec-II-9}{section 9} (order
+of an element, \xref{it-II-9.4}{Theorems 9.4} to 9.7)}
+
+
+\head{The question}
+
+What do the groups look like in which every element is a power of a
+single one?
+
+\head{The idea}
+
+Cyclic groups are completely understood: up to isomorphism there is
+exactly one cyclic group of each order \(n ≥ 1\), namely \(ℤ_{n}\), and
+one infinite one, \(ℤ\). Every cyclic group is abelian.
+
+\figIItenLattice
+
+\head{Only one cyclic group of each size}
+
+\nexttarget{it-\bookid-10.1}\statement{Definition 10.1}{Cyclic group}{}{A group \(G\) is \emph{cyclic} if \(G = ⟨a⟩ = \{a^{n}\;{:}\;n ∈ ℤ\}\)
+for some \(a ∈ G\), called a \emph{generator} of \(G\)
+(\xref{it-II-4.4}{Definition 4.4}).}
+
+\nexttarget{it-\bookid-10.2}\statement{Theorem 10.2}{}{Pinter, ch. 11, Theorem 1}{\(| ⟨a⟩| = \operatorname{ord}(a)\). If \(\operatorname{ord}(a) = n\),
+then \(⟨a⟩ ≅ ℤ_{n}\); if \(\operatorname{ord}(a) = ∞\), then
+\(⟨a⟩ ≅ ℤ\). In both cases the isomorphism sends \(k\) to \(a^{k}\).
+
+\display{|\langle a \rangle| = \text{ord}(a) \qquad \langle a \rangle \cong \mathbb{Z}_n \text{ if ord}(a) = n}
+
+\display{\langle a \rangle \cong \mathbb{Z} \text{ if ord}(a) = \infty}}
+
+\emph{Proof.} \emph{Finite order.} If \(\operatorname{ord}(a) = n\), the
+elements of \(⟨a⟩\) are \(e\), \(a\), \(\ldots\), \(a^{n-1}\), all
+different (\xref{it-II-9.4}{Theorem 9.4}), so \(k ↦ a^{k}\) is a
+bijection from \(ℤ_{n}\) onto \(⟨a⟩\). It respects the operations:
+\(a^{j+k} = a^{j}a^{k}\) (\xref{it-II-9.2}{Theorem 9.2}), and replacing
+\(j + k = nq + r\) by its remainder \(r\) does not change the power,
+since \(a^{j+k} = (a^{n})^{q}\,a^{r} = a^{r}\).
+
+\emph{Infinite order.} If \(\operatorname{ord}(a) = ∞\), \(k ↦ a^{k}\)
+is onto \(⟨a⟩\) by definition, injective by
+\xref{it-II-9.5}{Theorem 9.5}, and \(a^{j+k} = a^{j}a^{k}\). In both
+cases \(| ⟨a⟩| = \operatorname{ord}(a)\). ∎
+
+\begin{mistakes}
+\mistake{Assuming every abelian group is cyclic.}{\(ℤ_{2} × ℤ_{2}\) is abelian and not cyclic. Cyclic implies abelian, not
+conversely.}
+\end{mistakes}
+
+\takeaway{A cyclic group is \(ℤ\) or \(ℤ_{n}\) in disguise.}
+
+\exercisehead{Exercises}
+
+\exercise{10.2}{}{}{List the generators of \(ℤ_{10}\) and of \(ℤ_{8}\).}
+\exercise{10.5}{◆}{}{Prove that \(⟨ℚ, + ⟩\) is not cyclic.}
+\exercise{10.7}{}{}{How many elements of order 6 does \(ℤ_{18}\) have?}
+
+\hinthead
+
+\hint{10.5}{Could \(q/2\) be a multiple of \(q\)?}

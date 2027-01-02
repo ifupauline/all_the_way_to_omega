@@ -1,0 +1,36 @@
+\answerhead{sec-\bookid-5}{5}{Units and counits}
+
+\answer{5.1}{}{\(η_{S}\) sends \(s\) to the one-letter word \(s\) in the free group.
+\(ε_{G}\;{:}\;F(U(G)) → G\) evaluates a word in elements of \(G\) and
+their inverses as their product in \(G\).}
+\answer{5.3}{}{\(η_{S}\;{:}\;S → U(D(S))\) and \(ε_{X}\;{:}\;D(U(X)) → X\) are both
+identity functions; the second is continuous because \(D(U(X))\) is
+discrete.}
+\answer{5.4}{To prove an equality in an ordered set, prove \(≤\) both ways; the unit
+and the counit each give one of them.}{The unit is the transpose of \(f(p) ≤ f(p)\), which gives \(p ≤ gf(p)\);
+the counit is the transpose of \(g(q) ≤ g(q)\), which gives
+\(fg(q) ≤ q\). Applying the order-preserving \(f\) to the unit gives
+\(f(p) ≤ fgf(p)\), and the counit at \(f(p)\) gives \(fgf(p) ≤ f(p)\).
+So \(fgf = f\) by antisymmetry, and dually \(gfg = g\). ∎}
+\answer{5.12}{}{\(𝒞(F^{\prime}F(A), C) ≅ ℬ(F(A), G^{\prime}(C)) ≅ 𝒜(A, GG^{\prime}(C))\),
+and a composite of bijections natural in \(A\) and \(C\) is natural in
+\(A\) and \(C\). ∎}
+\answer{5.15}{To prove that a map is an isomorphism without knowing its inverse, show
+that composing with it is a bijection on maps, and then produce the
+inverse from that bijection; this is the Yoneda idea of
+\xref{sec-V-11}{section 11} (\xref{it-V-11.5}{Corollary 11.5}).}{For \(g\;{:}\;B → B^{\prime}\), the transpose of
+\(G(g)\;{:}\;G(B) → G(B^{\prime})\) is \(ε_{B^{\prime}} ∘ FG(g)\)
+(\xref{it-V-5.2}{Lemma 5.2}), which is \(g ∘ ε_{B}\) by naturality of
+\(ε\).
+
+So \(g ↦ g ∘ ε_{B}\) is the composite of \(g ↦ G(g)\), a bijection
+\(ℬ(B, B^{\prime}) → 𝒜(G(B), G(B^{\prime}))\) because \(G\) is full and
+faithful, and of transposition, a bijection
+\(𝒜(G(B), G(B^{\prime})) → ℬ(F(G(B)), B^{\prime})\). Hence it is a
+bijection for every \(B^{\prime}\).
+
+With \(B^{\prime} = F(G(B))\), surjectivity gives
+\(h\;{:}\;B → F(G(B))\) with \(h ∘ ε_{B} = 1\). Then
+\((ε_{B} ∘ h) ∘ ε_{B} = ε_{B} = 1 ∘ ε_{B}\), and injectivity, with
+\(B^{\prime} = B\), gives \(ε_{B} ∘ h = 1\). So \(ε_{B}\) is an
+isomorphism. ∎}

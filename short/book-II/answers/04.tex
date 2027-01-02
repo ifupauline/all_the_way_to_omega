@@ -1,0 +1,36 @@
+\answerhead{sec-\bookid-4}{4}{Subgroups}
+
+\answer{4.1}{}{Even integers: yes. Odd integers: no (\(1 + 1 = 2\), and 0 is missing).
+Multiples of 3: yes. \(\{0\}\): yes. \(ℕ\): no (\(1 ∈ ℕ\) but
+\({−}1 ∉ ℕ\)).}
+\answer{4.3}{}{\(\{0\} = ⟨0⟩\); \(\{0, 3\} = ⟨3⟩\); \(\{0, 2, 4\} = ⟨2⟩ = ⟨4⟩\);
+\(ℤ_{6} = ⟨1⟩ = ⟨5⟩\).}
+\answer{4.5}{}{If \(H\), \(K\) are subgroups, then \(e ∈ H ∩ K\); if \(a\),
+\(b ∈ H ∩ K\), then \(ab^{-1}\) lies in both, so in \(H ∩ K\). By
+\xref{it-II-4.3}{Theorem 4.3}, \(H ∩ K\) is a subgroup. ∎
+
+Union: \(2ℤ ∪ 3ℤ\) contains 2 and 3 but not 5.}
+\answer{4.6}{}{Abelian case: \(e^{2} = e\); if \(x^{2} = y^{2} = e\), then
+\((xy)^{2} = x^{2}y^{2} = e\) and \((x^{-1})^{2} = (x^{2})^{-1} = e\).
+In \(D_{4}\) the set is \(\{e, r^{2}, s, rs, r^{2}s, r^{3}s\}\), which
+is not closed: \(s · rs = r^{3}\), and \((r^{3})^{2} = r^{2} ≠ e\).}
+\answer{4.9}{}{\((ab)(ab) = a(ba)b = a(ab^{2})b = a^{2}b^{3} = e\). And
+\(b(ab) = (ba)b = ab^{2}b = ab^{3} = a\).}
+\answer{4.10}{In a finite set, the sequence \(a\), \(a^{2}\), \(a^{3}\), \(\ldots\)
+must repeat. A repetition gives a power equal to \(e\), and the power
+just before it is \(a^{-1}\).}{Let \(a ∈ H\). The powers \(a\), \(a^{2}\), \(a^{3}\), \(\ldots\) lie in
+the finite set \(H\), so \(a^{i} = a^{j}\) for some \(i < j\);
+cancelling \(a^{i}\) gives \(a^{j−i} = e\). Hence \(e ∈ H\). If
+\(j − i = 1\), then \(a = e\) and \(a^{-1} = e ∈ H\). Otherwise
+\(a · a^{j−i−1} = e\), so \(a^{-1} = a^{j−i−1}\), a product of elements
+of \(H\). So \(H\) is closed under inverses. ∎}
+\answer{4.13}{}{\(C(a) = G\) means \(xa = ax\) for every \(x ∈ G\), which is the
+definition of \(a ∈ Z(G)\). ∎}
+\answer{4.14}{}{\(e = ee ∈ HK\), and
+\((hk)(h^{\prime}k^{\prime})^{-1} = hkk^{\prime -1}h^{\prime -1} = (hh^{\prime -1})(kk^{\prime -1}) ∈ HK\),
+using commutativity. By \xref{it-II-4.3}{Theorem 4.3}, \(HK\) is a
+subgroup.
+
+In \(D_{4}\), \(H = \{e, s\}\), \(K = \{e, rs\}\):
+\(HK = \{e, rs, s, s(rs)\} = \{e, rs, s, r^{3}\}\), which is not closed
+\((r^{3} · r^{3} = r^{2})\).}

@@ -17,11 +17,17 @@ jobs:
       - uses: actions/checkout@v4
       - run: latexmk main.tex
       - run: mv main.pdf All_the_Way_to_Omega.pdf
+      - run: latexmk short.tex
+      - run: mv short.pdf The_Short_Way_to_Omega.pdf
       - uses: actions/upload-artifact@v4
         with:
           name: All_the_Way_to_Omega
-          path: All_the_Way_to_Omega.pdf
+          path: |
+            All_the_Way_to_Omega.pdf
+            The_Short_Way_to_Omega.pdf
       - if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: All_the_Way_to_Omega.pdf
+          files: |
+            All_the_Way_to_Omega.pdf
+            The_Short_Way_to_Omega.pdf

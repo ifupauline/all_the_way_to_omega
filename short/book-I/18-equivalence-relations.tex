@@ -1,0 +1,221 @@
+\sectionpage{18}{Equivalence relations}{after Houston, chapter 31\par\lab{You need} \xref{sec-I-9}{section 9} (relations); \xref{sec-I-16}{section 16} (congruence,
+\(ℤ_{n}\)); \xref{sec-I-17}{section 17} (bijections)}
+
+
+\head{The question}
+
+How can we decide to treat different objects as the same, and then
+calculate with the result?
+
+\head{The idea}
+
+An equivalence relation says ``the same, in the respect I care about'':
+same remainder, same birthday, same fraction (\(1/2\) and \(2/4\)). The
+partition theorem (\xref{it-I-18.5}{Theorem 18.5}) then lets you treat
+each class, that is, all the elements that are the same in this respect,
+as a single new object.
+
+\figIeighteenPieces
+
+This is the most powerful construction in this Book. You glue together
+the elements you want to consider equal, and work with the glued
+objects.
+
+\seeit{\seelink{equivalence-relations}{Equivalence relations and classes}}
+
+\head{What an equivalence relation is}
+
+\nexttarget{it-\bookid-18.1}\statement{Definition 18.1}{Relation; equivalence relation}{}{A \emph{relation} \(R\) on a set \(A\) is a subset of \(A × A\); we
+write \(a\,R\,b\) when \((a, b) ∈ R\). \(R\) is an \emph{equivalence
+relation} when it is reflexive, symmetric and transitive:
+
+\nopagebreak
+
+\display{\text{reflexive: } a\,R\,a \qquad \text{symmetric: } a\,R\,b \Rightarrow b\,R\,a \qquad \text{transitive: } a\,R\,b \text{ and } b\,R\,c \Rightarrow a\,R\,c}}
+
+\figIeighteenRules
+
+Two non-examples: \(≤\) on \(ℝ\) is not symmetric. ``Differ by at most
+1'' on \(ℝ\) is not transitive: 0 and 1 are related, 1 and 2 are
+related, but 0 and 2 are not.
+
+The three conditions are independent: none follows from the other two
+(the two non-examples above and \xref{ex-I-18.7}{exercise 18.7}).
+
+\head{Classes and the quotient set}
+
+\nexttarget{it-\bookid-18.2}\statement{Definition 18.2}{Class; quotient set}{}{Let \(R\) be an equivalence relation on \(A\). The \emph{equivalence
+class} of \(a ∈ A\) is the set of elements related to \(a\), and the
+\emph{quotient set} \(A/R\) is the set of all classes:
+
+\nopagebreak
+
+\display{[a] = \{x \in A : x\,R\,a\} \qquad A/R = \{[a] : a \in A\}}}
+
+For congruence modulo \(n\) on \(ℤ\), the quotient set is written
+\(ℤ_{n}\). Each class contains exactly one of 0, 1, \(\ldots\),
+\(n − 1\) (\xref{it-I-16.2}{Proposition 16.2}), so this matches the
+\(ℤ_{n}\) of \xref{sec-I-16}{section 16}.
+
+\head{Example: congruence modulo 3}
+
+Congruence modulo 3 on \(ℤ\) is an equivalence relation.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Reflexive:} \(3 \mid (a − a) = 0\).
+\item
+  \emph{Symmetric:} if \(3 \mid (a − b)\), then
+  \(3 \mid (b − a) = {−}(a − b)\).
+\item
+  \emph{Transitive:} if \(3 \mid (a − b)\) and \(3 \mid (b − c)\), then
+  \(3 \mid (a − b) + (b − c) = a − c\).
+\end{itemize}
+
+Its classes are {[}0{]} \(= \{\ldots, {−}3, 0, 3, \ldots\}\), {[}1{]}
+\(= \{\ldots, {−}2, 1, 4, \ldots\}\) and {[}2{]}
+\(= \{\ldots, {−}1, 2, 5, \ldots\}\). They partition \(ℤ\), and the
+quotient set is \(ℤ_{3}\).
+
+Faced with a new equivalence relation, always ask what its classes look
+like, and draw them when you can.
+
+\head{Classes cut the set into pieces}
+
+\nexttarget{it-\bookid-18.3}\statement{Definition 18.3}{Partition}{}{A \emph{partition} of \(A\) is a set of non-empty subsets of \(A\),
+called \emph{parts}, such that every element of \(A\) lies in exactly
+one part.}
+
+\nexttarget{it-\bookid-18.4}\statement{Lemma 18.4}{}{}{Let \(R\) be an equivalence relation on \(A\), and \(a\), \(b ∈ A\).
+Then \(a ∈\) {[}\(a\){]}, and the following are equivalent: \(a\,R\,b\);
+{[}\(a\){]} \(=\) {[}\(b\){]}; {[}\(a\){]} \(∩\) {[}\(b\){]} \(≠ ∅\).}
+
+\nexttarget{it-\bookid-18.5}\statement{Theorem 18.5}{Partition theorem}{Houston, Theorem 31.13}{If \(R\) is an equivalence relation on \(A\), its classes form a
+partition of \(A\). Conversely, if \(𝒮\) is a partition of \(A\), then
+``\(a\) and \(b\) lie in the same part'' is an equivalence relation on
+\(A\), and its classes are exactly the parts of \(𝒮\).}
+
+The converse is \xref{ex-I-18.11}{exercise 18.11}.
+
+\head{Proof, step by step: classes form a partition (Lemma 18.4 and Theorem 18.5)}
+
+\begin{steps}
+\step{Every element is in its own class.}{Reflexivity, and the definition {[}\(a\){]} \(= \{x\;{:}\;x\,R\,a\}\).
+So every class is non-empty, and every element lies in at least one
+class.}{\(a ∈\) {[}\(a\){]}, because \(a\,R\,a\).}
+\step{Related elements: one inclusion.}{Transitivity is exactly ``related to \(a\), and a related to \(b\)''.}{If \(a\,R\,b\), then {[}\(a\){]} \(⊆\) {[}\(b\){]}. Indeed, if \(x ∈\)
+{[}\(a\){]}, then \(x\,R\,a\), and with \(a\,R\,b\) transitivity gives
+\(x\,R\,b\), so \(x ∈\) {[}\(b\){]}.}
+\step{Related elements: the same class.}{Symmetry lets us run step 2 backwards.}{If \(a\,R\,b\), then also \(b\,R\,a\), and step 2 with \(a\) and \(b\)
+swapped gives {[}\(b\){]} \(⊆\) {[}\(a\){]}. So \(a\,R\,b\) implies
+{[}\(a\){]} \(=\) {[}\(b\){]}.}
+\step{Equal classes meet.}{Step 1.}{If {[}\(a\){]} \(=\) {[}\(b\){]}, then {[}\(a\){]} \(∩\) {[}\(b\){]}
+\(=\) {[}\(a\){]} contains \(a\), so it is not empty.}
+\step{Classes that meet come from related elements.}{A common element links \(a\) to \(b\).}{If \(z ∈\) {[}\(a\){]} \(∩\) {[}\(b\){]}, then \(z\,R\,a\) and
+\(z\,R\,b\). Symmetry gives \(a\,R\,z\), and transitivity then gives
+\(a\,R\,b\). This closes the circle of \xref{it-I-18.4}{Lemma 18.4}.}
+\step{The classes form a partition.}{This is \xref{it-I-18.3}{Definition 18.3}, checked condition by
+condition.}{Each \(a\) lies in exactly one class. It lies in {[}\(a\){]} by step 1,
+and if \(a ∈\) {[}\(b\){]}, then \(a ∈\) {[}\(a\){]} \(∩\) {[}\(b\){]},
+so {[}\(a\){]} \(=\) {[}\(b\){]} by steps 5 and 3. So the distinct
+classes are non-empty and every element lies in exactly one of them:
+they form a partition. ∎}
+\end{steps}
+
+\head{Working with classes: is the rule well defined?}
+
+The only care needed is to check that operations on classes do not
+depend on which representative you pick: this is ``well defined'' again
+(\xref{sec-I-2}{section 2}).
+
+\figIeighteenTwoAnswers
+
+It can genuinely fail: a rule on \(ℤ_{n}\) written in terms of a
+representative \(x\) defines a map only if equivalent representatives
+always give the same answer.
+
+\head{Maps out of a quotient}
+
+One theorem settles all these questions at once. Write
+\(q\;{:}\;A → A/R\) for the map \(q(a) =\) {[}\(a\){]} that sends each
+element to its class.
+
+\nexttarget{it-\bookid-18.6}\statement{Theorem 18.6}{Maps out of a quotient}{}{Let \(R\) be an equivalence relation on \(A\), and let \(f\;{:}\;A → B\)
+be a map that \emph{respects} \(R\): if a \(R\,a^{\prime}\), then
+\(f(a) = f(a^{\prime})\). Then there is exactly one map
+\(g\;{:}\;A/R → B\) with \(g ∘ q = f\), namely \(g\)({[}\(a\){]})
+\(= f(a)\). Conversely, \(g ∘ q\) respects \(R\) for every map
+\(g\;{:}\;A/R → B\).}
+
+\figIeighteenFactor
+
+\emph{Proof.} \emph{At most one.} Every element of \(A/R\) is a class
+{[}\(a\){]} \(= q(a)\). If \(g ∘ q = f\), then \(g\)({[}\(a\){]})
+\(= f(a)\), so \(f\) leaves no choice for \(g\).
+
+\emph{At least one.} Put \(g\)({[}\(a\){]}) \(= f(a)\). If {[}\(a\){]}
+\(=\) {[}\(a^{\prime}\){]}, then a \(R\,a^{\prime}\) by
+\xref{it-I-18.4}{Lemma 18.4}, so \(f(a) = f(a^{\prime})\). Hence the
+value does not depend on the representative, and \(g\) is a map.
+
+\emph{Conversely,} if a \(R\,a^{\prime}\), then \(q(a) = q(a^{\prime})\)
+by \xref{it-I-18.4}{Lemma 18.4}, so \(g(q(a)) = g(q(a^{\prime}))\). ∎
+
+So the maps out of \(A/R\) \emph{are} the maps out of \(A\) that respect
+\(R\). In practice: to define a map on a quotient, define it on \(A\)
+and check one condition. For example, \(f\;{:}\;ℤ → ℤ_{6}\), \(f(x) =\)
+{[}\(2x\){]}, respects congruence modulo 3, because \(3 \mid (x − y)\)
+implies \(6 \mid (2x − 2y)\). So {[}\(x\){]} \(↦\) {[}\(2x\){]} is a map
+\(ℤ_{3} → ℤ_{6}\). It does not respect congruence modulo 8, and this is
+why \(ℤ_{8} → ℤ_{6}\) failed above.
+
+The map \(g\) is injective exactly when \(f\) separates the classes,
+that is, when \(f(a) = f(a^{\prime})\) also implies a \(R\,a^{\prime}\).
+
+\begin{mistakes}
+\mistake{\emph{``Symmetric and transitive give reflexive.''} The argument
+\(a\,R\,b \Rightarrow b\,R\,a \Rightarrow a\,R\,a\) needs some \(b\)
+related to \(a\).}{Check reflexivity separately (\xref{ex-I-18.7}{exercise 18.7}).}
+\mistake{\emph{Using a rule on classes without checking it.} \(f\)({[}\(x\){]})
+\(=\) {[}\(2x\){]} from \(ℤ_{8}\) to \(ℤ_{6}\) looks fine but gives two
+answers for {[}0{]} \(=\) {[}8{]}.}{Before using a rule written with representatives, prove that equivalent
+representatives give the same result.}
+\mistake{\emph{Reading \([a] = [b]\) as \(a = b\).} In \(ℤ_{3}\), {[}1{]} \(=\)
+{[}4{]}, but \(1 ≠ 4\).}{{[}\(a\){]} \(=\) {[}\(b\){]} means \(a\,R\,b\)
+(\xref{it-I-18.4}{Lemma 18.4}).}
+\mistake{\emph{Confusing an element with its class.} \(a ∈\) {[}\(a\){]}, but
+\(a\) is an element of \(A\), and {[}\(a\){]} is a subset of \(A\) and
+an element of \(A/R\).}{Keep track of which set each object lives in.}
+\end{mistakes}
+
+\takeaway{An equivalence relation partitions a set into classes, which can be
+treated as new objects once operations on them are shown to be well
+defined. The maps out of the quotient are the maps that give equivalent
+elements the same value.}
+
+\exercisehead{Exercises}
+
+\exercise{18.2}{}{}{Prove that congruence modulo \(n\) is an equivalence relation on \(ℤ\).}
+\exercise{18.3}{}{}{On \(ℤ × (ℤ ∖ \{0\})\), let \((a, b)\) \textasciitilde{} \((c, d)\) when
+\(ad = bc\). Prove that \textasciitilde{} is transitive.}
+\exercise{18.5}{}{}{On \(ℝ^{2}\), let \((x, y)\) \textasciitilde{}
+\((x^{\prime}, y^{\prime})\) when
+\(x^{2} + y^{2} = x^{\prime 2} + y^{\prime 2}\). Describe the classes
+geometrically.}
+\exercise{18.6}{}{}{On \(ℝ\), let \(x\) \textasciitilde{} \(y\) when \(x − y ∈ ℤ\). Is it an
+equivalence relation? Describe the classes and picture the quotient.}
+\exercise{18.7}{◆}{}{Find the flaw: ``Symmetric and transitive imply reflexive: from
+\(a\,R\,b\) we get \(b\,R\,a\), and then by transitivity \(a\,R\,a\).''}
+\exercise{18.8}{}{}{How many equivalence relations are there on \(\{1, 2, 3\}\)?}
+\exercise{18.11}{◆}{cf. Houston, ch. 31}{Prove the converse half of \xref{it-I-18.5}{Theorem 18.5}: for a
+partition \(𝒮\) of \(A\), ``\(a\) and \(b\) lie in the same part'' is an
+equivalence relation whose classes are the parts.}
+\exercise{18.13}{}{cf. Houston, ch. 31}{Is \(f\;{:}\;ℤ_{3} → ℤ_{9}\), \(f\)({[}\(x\){]}) \(=\) {[}\(x^{2}\){]},
+well defined?}
+
+\hinthead
+
+\hint{18.7}{What if \(a\) is related to nothing at all?}
+\hint{18.11}{Write \(S(a)\) for the part that contains \(a\), and note that \(a\)
+\textasciitilde{} \(b\) means \(S(a) = S(b)\).}

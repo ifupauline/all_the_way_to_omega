@@ -1,0 +1,20 @@
+\answerhead{sec-\bookid-15}{15}{Limits in terms of representables and adjoints}
+
+\answer{15.12}{}{The presheaf \(A ↦ \{f\;{:}\;A → X\;{:}\;s ∘ f = t ∘ f\}\), the set of
+forks with vertex \(A\), acting on maps by precomposition. An equaliser
+\(i\;{:}\;E → X\) represents it, with universal element \(i\).}
+\answer{15.15}{The right adjoint \(R(U)\) must be the largest \(V\) with
+\(f^{-1}(V) ⊆ U\); so collect all the \(b\) whose preimages lie in
+\(U\). Reading ``\(b ∈ R(U)\)'' aloud gives ``for all \(a\) over \(b\),
+\(a ∈ U\)'': a universal quantifier.}{For ordered sets, \(F ⊣ G\) means \(F(V) ≤ U ⟺ V ≤ G(U)\)
+(\xref{sec-V-4}{section 4}).
+
+Left adjoint: \(f(V) ⊆ U ⟺ V ⊆ f^{-1}(U)\), since both say that
+\(f(v) ∈ U\) for every \(v ∈ V\).
+
+Right adjoint: let \(R(U) =\) \{\(b\) : every \(a\) with \(f(a) = b\)
+lies in \(U\)\}. If \(f^{-1}(V) ⊆ U\) and \(b ∈ V\), every \(a\) with
+\(f(a) = b\) is in \(f^{-1}(V) ⊆ U\), so \(b ∈ R(U)\). If \(V ⊆ R(U)\)
+and \(a ∈ f^{-1}(V)\), then \(f(a) ∈ V ⊆ R(U)\), and \(a\) is one of the
+preimages of \(f(a)\), so \(a ∈ U\). Hence \(f^{-1}(V) ⊆ U ⟺ V ⊆ R(U)\),
+that is, \(f^{-1} ⊣ R\). ∎}

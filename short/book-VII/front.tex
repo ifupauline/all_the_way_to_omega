@@ -1,0 +1,62 @@
+\booktitle{Book VII}{Toposes and Logic}{Worlds of sets with their own logic}{}
+A topos is a category that behaves like the category of sets. It has a special object \(Ω\), whose elements are its truth values. In many toposes there are more than two of them.
+
+This Book defines toposes, gives the main examples, and finds the logic that lives in each of them.
+
+\vspace{6pt}{\small\color{gr}Based on Robert Goldblatt, \emph{Topoi: The Categorial Analysis of Logic}, in its own words and with its own exercises.\par}
+
+\subhead{Notation}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Categories.} \(𝒞\), \(𝒟\) are categories and \(ℰ\), \(ℱ\)
+  toposes, with objects \(a\), \(b\), \(c\), \(d\). Goldblatt says
+  \emph{arrow} where Book V says \emph{map}. \(g ∘ f\) means ``\(f\)
+  first, then \(g\)'', \(1_{a}\) is the identity of \(a\), 0 and 1 are
+  the initial and the terminal object, \({!}_{a}\;{:}\;a → 1\) is the
+  unique arrow, and \(a ↣ b\) marks a monic. \(⟨f, g⟩\) is an arrow into
+  a product and \([f, g]\) an arrow out of a coproduct.
+\item
+  \emph{Subobjects.} \(Ω\) is the subobject classifier, with true :
+  \(1 → Ω\). The \emph{character} of a monic \(f\;{:}\;a ↣ d\) is
+  \(χ_{f}\;{:}\;d → Ω\), and \(\operatorname{true}_{d}\) is
+  \({\operatorname{true}} ∘ {!}_{d}\). \(\operatorname{Sub}(d)\) is the
+  ordered set of subobjects of \(d\), with operations \(∩\), \(∪\),
+  \(−\) (complement) and \(⇛\) (implication); \(f ≃ g\) means that \(f\)
+  and \(g\) are the same subobject.
+\item
+  \emph{Two kinds of connective.} Sentences are written as Goldblatt
+  writes them, with \(∼\), \(∧\), \(∨\) and \(⊃\), and \(≈\) for
+  equality in first-order formulas; Book VI wrote \(¬\) and \(→\) for
+  the first and the last of the four. The signs \(¬\) and \(⇒\) are kept
+  for the truth arrows \(¬\;{:}\;Ω → Ω\) and \(⇒ \;{:}\;Ω × Ω → Ω\) and
+  for the operations of a Heyting algebra. The signs \(∧\) and \(∨\)
+  serve for both. \(ℰ ⊨ α\) means that the sentence \(α\) is valid in
+  \(ℰ\).
+\item
+  \emph{Functor categories.} \(\mathbf{Set}^{𝒞}\) is the category of
+  \emph{covariant} functors \(𝒞 → \mathbf{Set}\), as in Goldblatt. The
+  rest of this book uses contravariant presheaves
+  \(𝒞^{\mathrm{op}} → \mathbf{Set}\); \xref{sec-VII-14}{section 14}
+  explains how the two match. For a poset \(P\) and \(p ∈ P\),
+  \([p) = \{q\;{:}\;p ≤ q\}\), and \(P^{+}\) is the set of hereditary
+  (upward closed) subsets of \(P\).
+\item
+  \emph{Inverse and direct images.} For an arrow \(f\), \(f^{*}\) is
+  pulling back along \(f\); on subobjects it is also written \(f^{-1}\),
+  and \(∃_{f}\) and \(∀_{f}\) are its left and right adjoints. For a
+  geometric morphism \(f\), \(f^{*}\) is the inverse image functor and
+  \(f_{*}\) the direct image functor.
+\item
+  \emph{Particular toposes.} \(\mathbf{Bn}(I)\) is the topos of bundles
+  over a set \(I\), \(\mathbf{Top}(I)\) and \(\operatorname{Sh}(I)\) are
+  two equivalent descriptions of the sheaves over a space \(I\),
+  \(M\)-\(\mathbf{Set}\) is the topos of sets with an action of a monoid
+  \(M\), and \(M_{2}\) is both the monoid \(\{0, 1\}\) under
+  multiplication and its topos.
+\item
+  \emph{Numbers.} As in the whole book, \(ℕ = \{0, 1, 2, \ldots\}\). As
+  an ordered set of stages it is written \(ω\).
+\end{itemize}
+\clearpage

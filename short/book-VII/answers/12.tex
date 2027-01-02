@@ -1,0 +1,41 @@
+\answerhead{sec-\bookid-12}{12}{Implication and extensionality}
+
+\answer{12.1}{}{\(C ⊆ (D ∖ A) ∪ B\) if and only if every \(c ∈ C\) is outside \(A\) or
+in \(B\), if and only if every \(c ∈ C ∩ A\) is in \(B\), that is,
+\(A ∩ C ⊆ B\). ∎}
+\answer{12.2}{}{(2) If \(f ⊆ g\), then \(f ∩ 1_{d} ≃ f ⊆ g\), so \(1_{d} ⊆ f ⇛ g\) by
+(1), and \(f ⇛ g ≃ 1_{d}\). Conversely, if \(f ⇛ g ≃ 1_{d}\), then
+\(f ⊆ f ⇛ g\), so \(f ≃ f ∩ f ⊆ g\) by (1).
+
+(3) \(f ⇛ g ≃ 1_{d}\) if and only if the two subobjects have the same
+character, that is, \({⇒} ∘ ⟨χ_{f}, χ_{g}⟩ = \operatorname{true}_{d}\);
+combine with (2). ∎}
+\answer{12.7}{}{The elements of \(Ω\) are the fixed points of the action, \(\{0, 1\}\)
+and \(∅\) (\xref{sec-VII-8}{section 8}). An element \(x\) lies in a
+sub-\(M_{2}\)-set exactly when the point it picks lies in it. The
+subobjects \(\{\{0, 1\}\}\) and \(\{\{0\}, \{0, 1\}\}\) of \(Ω\)
+(\xref{sec-VII-10}{section 10}, Example) both contain the fixed point
+\(\{0, 1\}\) and not \(∅\), so they have the same elements, but they are
+different. This does not contradict \xref{it-VII-12.10}{Theorem 12.10}:
+\(M_{2}\) is not well-pointed (\xref{sec-VII-8}{section 8}), so the
+theorem predicts that it is not extensional.}
+\answer{12.10}{}{For every subobject \(m\): \(f ∩ (g ∪ k) ⊆ m\) if and only if
+\(g ∪ k ⊆ f ⇛ m\) (\xref{it-VII-12.3}{Theorem 12.3} (1)), if and only if
+\(g ⊆ f ⇛ m\) and \(k ⊆ f ⇛ m\) (\(∪\) is the join), if and only if
+\(f ∩ g ⊆ m\) and \(f ∩ k ⊆ m\) (\xref{it-VII-12.3}{Theorem 12.3} (1)
+again), if and only if \((f ∩ g) ∪ (f ∩ k) ⊆ m\). Two elements with the
+same upper bounds are equal. ∎
+
+This is the general fact that a left adjoint preserves joins
+(\xref{it-V-17.1}{Book V, Theorem 17.1}).}
+\answer{12.13}{}{Let \(i_{0} ∈ I\) and \(S = \{i_{0}\}\). \(\operatorname{Sub}(1)\) in
+\(\mathbf{Bn}(I)\) is the set of subsets of \(I\) (sub-bundles of the
+identity of \(I\)), with union as join; the truth values correspond to
+them, with \(I\) for true and \(∅\) for false. Let \(f ↔ S\) and
+\(g ↔ I ∖ S\). Neither is \(I\), since \(I\) has a second point and
+\(S ≠ ∅\); so neither truth value is true.
+
+But \(f ∪ g ↔ S ∪ (I ∖ S) = I\), so their join is true. So
+\(\mathbf{Bn}(I)\) is not disjunctive. The element \(x = 1_{1}\) of 1
+lies in \(f ∪ g ≃ 1_{1}\), but not in \(f\) or \(g\), since \(x ∈ f\)
+would mean \(f ≃ 1_{1}\). ∎}

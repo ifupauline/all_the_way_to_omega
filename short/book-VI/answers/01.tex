@@ -1,0 +1,25 @@
+\answerhead{sec-\bookid-1}{1}{Propositions and induction on formulas}
+
+\answer{1.1}{}{(a) \((((p_{0} → ⊥) ∨ p_{1}) → p_{2})\).
+
+(b) \(((p_{0} → ⊥) → ⊥)\).
+
+(c) \((((p_{0} ∧ p_{1}) → p_{1}) ∧ (p_{1} → (p_{0} ∧ p_{1})))\).}
+\answer{1.5}{}{For an atom, \(a = 1\) and \(c = 0\). For \((φ\,□\,ψ)\),
+\(a((φ\,□\,ψ)) = a(φ) + a(ψ) = c(φ) + 1 + c(ψ) + 1 = c((φ\,□\,ψ)) + 1\),
+because \(c((φ\,□\,ψ)) = c(φ) + c(ψ) + 1\). ∎}
+\answer{1.7}{}{\(φ[p_{1} ∨ ⊥/p_{0}] = ((p_{1} ∨ ⊥) ∧ p_{1}) → (p_{1} ∨ ⊥)\) and
+\(φ[p_{0}/p_{1}] = (p_{0} ∧ p_{0}) → p_{0}\).}
+\answer{1.8}{}{Induction on \(φ\). If \(φ\) is an atom other than \(p\), \(φ[ψ/p] = φ\)
+by definition (\(φ = p\) is excluded, since \(p\) does not occur in
+\(φ\)). If \(p\) does not occur in \((φ_{1}\,□\,φ_{2})\), it does not
+occur in \(φ_{1}\) or \(φ_{2}\), so
+\((φ_{1}\,□\,φ_{2})[ψ/p] = (φ_{1}[ψ/p]\,□\,φ_{2}[ψ/p]) = (φ_{1}\,□\,φ_{2})\)
+by the induction hypothesis. ∎}
+\answer{1.14}{The bracket count that rules out initial segments also rules out final
+ones, because \(e\) is additive.}{Let \(s\) be a formula and \(s = tu\) with \(t\) and \(u\) non-empty
+(the empty string is not a formula). Then \(t\) is a non-empty proper
+initial segment of \(s\), so \(e(t) ≥ 1\) by \xref{it-VI-1.5}{Lemma 1.5}
+(c). Since \(e(s) = e(t) + e(u) = 0\) by \xref{it-VI-1.5}{Lemma 1.5}
+(b), \(e(u) ≤ {−}1\). Every formula has \(e = 0\), so \(u\) is not a
+formula. ∎}

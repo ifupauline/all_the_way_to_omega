@@ -1,0 +1,177 @@
+\sectionpage{13}{Colimits}{after Leinster, section 5.2\par\lab{You need} \xref{sec-V-7}{section 7} (quotient sets); \xref{sec-V-12}{section 12} (limits); \xref{sec-V-4}{section 4} (free groups)}
+
+
+\head{The question}
+
+How can several objects be put together into one: placed side by side,
+or glued along what they have in common?
+
+\head{The idea}
+
+Colimits glue things together, where limits cut out compatible families.
+Sums put objects side by side, coequalisers force two maps to agree, and
+pushouts glue two objects along a common part.
+
+\figVthirteenShapes
+
+\seeit{\seelink{colimits}{Colimits}}
+
+\head{Cocones and colimits}
+
+Colimits are the dual of limits: everything is the same with the maps
+turned round.
+
+A cone has a vertex above the diagram, with maps down to it; a cocone
+has a vertex below, with maps into it.
+
+\note{\textbf{Recall.} A diagram of shape \(\mathbf{I}\) in \(𝒜\) is a functor
+\(D\;{:}\;\mathbf{I} → 𝒜\), with \(\mathbf{I}\) small. A cone on \(D\)
+has maps \emph{from} its vertex to the objects \(D(I)\)
+(\xref{it-V-12.4}{Definition 12.4}).}
+
+\nexttarget{it-\bookid-13.1}\statement{Definition 13.1}{Cocone and colimit}{Leinster 5.2.1}{Let \(D\;{:}\;\mathbf{I} → 𝒜\) be a diagram. A \emph{cocone} on \(D\)
+with vertex \(A\) is a family of maps \(f_{I}\;{:}\;D(I) → A\) with
+\(f_{J} ∘ D(u) = f_{I}\) for every \(u\;{:}\;I → J\).
+
+A \emph{colimit} of \(D\) is a cocone \((C, q)\) such that every cocone
+\((A, f)\) factors as \(f_{I} = \bar{f} ∘ q_{I}\) (for all \(I\)) for
+exactly one map \(\bar{f}\;{:}\;C → A\). We write
+\(C = \operatorname{colim}D\).
+
+Equivalently, a colimit of \(D\) in \(𝒜\) is a limit of the
+corresponding diagram in \(𝒜^{\mathrm{op}}\). \emph{Having colimits of shape}
+\(\mathbf{I}\), \emph{being cocomplete} and \emph{having finite
+colimits} are defined as in \xref{it-V-12.6}{Definition 12.6}.}
+
+\figVthirteenColimit
+
+The next three definitions are the three basic shapes, in the order of
+the drawing above.
+
+\head{Sums}
+
+\nexttarget{it-\bookid-13.2}\statement{Definition 13.2}{Sum}{Leinster 5.2.2, 5.2.3}{A \emph{sum} or \emph{coproduct} is a colimit of a diagram of discrete
+shape. For two objects, a sum \(X + Y\) comes with \emph{inclusions}
+\(X → X + Y ← Y\), and maps \(X + Y → A\) correspond to pairs of maps
+\(X → A\), \(Y → A\). The sum of the empty family is an initial object.}
+
+\figVthirteenSum
+
+\head{Coequalisers}
+
+\nexttarget{it-\bookid-13.3}\statement{Definition 13.3}{Coequaliser}{Leinster 5.2.7}{A \emph{coequaliser} of \(s\), \(t\;{:}\;X → Y\) is a map
+\(q\;{:}\;Y → C\) with \(q ∘ s = q ∘ t\), through which every map
+\(g\;{:}\;Y → A\) with \(g ∘ s = g ∘ t\) factors as \(g = \bar{g} ∘ q\)
+for exactly one \(\bar{g}\;{:}\;C → A\).}
+
+\figVthirteenCoequaliser
+
+The quotient constructions of algebra are colimits: a quotient group
+\(G/N\) is the coequaliser of the inclusion \(N → G\) and the trivial
+homomorphism (\xref{sec-II-14}{Book II, section 14}).
+
+\head{Pushouts}
+
+\nexttarget{it-\bookid-13.4}\statement{Definition 13.4}{Pushout}{Leinster 5.2.11}{A \emph{pushout} is a colimit of a diagram of shape \(Y ← X → Z\).}
+
+\figVthirteenPushout
+
+\emph{Example: gluing.} In \(\mathbf{Set}\), let \(X\) and \(Y\) be
+subsets of some set, and take the inclusions \(X ∩ Y → X\) and
+\(X ∩ Y → Y\). Their pushout is \(X ∪ Y\) with its inclusions: a pair of
+functions on \(X\) and on \(Y\) that agree on \(X ∩ Y\) glues to exactly
+one function on \(X ∪ Y\).
+
+In \(\mathbf{Top}\) the same construction glues spaces. For instance,
+take two copies of \([0, 1]\) and the two maps from the two-point space
+\(\{0, 1\}\) into them; the pushout glues the copies at both ends, and
+gives a circle.
+
+\figVthirteenCircle
+
+\head{Epic maps}
+
+The dual of a monic map (\xref{it-V-12.8}{Definition 12.8}) is an epic
+map: it can be cancelled on the other side.
+
+\nexttarget{it-\bookid-13.5}\statement{Definition 13.5}{Epic}{Leinster 5.2.17}{A map \(e\;{:}\;A → B\) is \emph{epic} if, for every object \(C\) and
+all maps \(x\), \(y\;{:}\;B → C\), \(x ∘ e = y ∘ e\) implies \(x = y\).}
+
+\head{Colimits in \(\mathbf{Set}\)}
+
+In \(\mathbf{Set}\), forcing \(s\) and \(t\) to agree means dividing
+\(Y\) by an equivalence relation.
+
+\nexttarget{it-\bookid-13.6}\statement{Proposition 13.6}{Coequalisers in Set}{Leinster 5.2.9}{Let \(s\), \(t\;{:}\;X → Y\) be functions, \(∼\) the equivalence
+relation on \(Y\) \emph{generated} by the pairs \(s(x) ∼ t(x)\) for
+\(x ∈ X\) (the smallest equivalence relation containing them), and
+\(q\;{:}\;Y → Y/{∼}\) the quotient map. Then \(q\) is a coequaliser of
+\(s\) and \(t\).}
+
+\figVthirteenGenerated
+
+\nexttarget{it-\bookid-13.7}\statement{Proposition 13.7}{Colimits in Set}{Leinster 5.2.16}{Every diagram \(D\;{:}\;\mathbf{I} → \mathbf{Set}\) has a colimit:
+
+\nopagebreak
+
+\display{\mathrm{colim}\, D = \Big( \coprod_{I} D(I) \Big) \Big/ {\sim}\,, \qquad x \sim D(u)(x) \text{ for } x \in D(I),\ u : I \to J}
+
+where \(∼\) is the equivalence relation generated by these pairs, and
+\(q_{I}\) sends \(x ∈ D(I)\) to its class. The proof is
+\xref{ex-V-13.13}{exercise 13.13}.}
+
+So a colimit of sets is built in two moves: put all the sets side by
+side, then identify.
+
+\head{Proof, step by step: coequalisers in Set (Proposition 13.6)}
+
+\begin{steps}
+\step{\(q\) makes the two maps agree.}{\(s(x) ∼ t(x)\) for every \(x\), so they have the same class.}{\(q ∘ s = q ∘ t\).}
+\step{A map \(g\) that makes them agree gives a relation on \(Y\).}{Equality is reflexive, symmetric and transitive, and
+\(g(s(x)) = g(t(x))\) is the hypothesis.}{Let \(g\;{:}\;Y → A\) with \(g ∘ s = g ∘ t\). The relation
+``\(g(y) = g(y^{\prime})\)'' is an equivalence relation on \(Y\) and
+contains every pair \((s(x), t(x))\).}
+\step{\(g\) is constant on the classes of \(∼\).}{}{Since \(∼\) is the \emph{smallest} equivalence relation containing these
+pairs, \(y ∼ y^{\prime}\) implies \(g(y) = g(y^{\prime})\): \(g\) is
+constant on classes.}
+\step{So \(g\) factors through \(q\).}{}{By the universal property of quotient sets
+(\xref{it-V-7.11}{Theorem 7.11}), \(g = \bar{g} ∘ q\) for exactly one
+\(\bar{g}\;{:}\;(Y/{{∼}}) → A\). ∎}
+\end{steps}
+
+\begin{mistakes}
+\mistake{Taking only the pairs \((s(x), t(x))\) in a coequaliser.}{Divide by the equivalence relation they \emph{generate}. In
+\xref{ex-V-13.7}{exercise 13.7}, the relation \(\{(a, b)\}\) alone is
+not even reflexive.}
+\mistake{Thinking that the sum of two groups is their direct product.}{In \(\mathbf{Grp}\) the sum is the free product, which for \(ℤ\) and
+\(ℤ\) is the free group on two generators
+(\xref{ex-V-13.12}{exercise 13.12}); it is in \(\mathbf{Ab}\) and
+\(\mathbf{Vect}_{k}\) that the sum is the direct sum.}
+\mistake{Thinking epic means surjective.}{It does in \(\mathbf{Set}\) (\xref{ex-V-13.9}{exercise 13.9}), and in
+\(\mathbf{Grp}\) (a harder fact that we do not prove), but not in
+\(\mathbf{Ring}\), where \(ℤ → ℚ\) is epic
+(\xref{ex-V-13.10}{exercise 13.10}).}
+\end{mistakes}
+
+\takeaway{Colimits are dual to limits: sums, coequalisers and pushouts glue and
+identify, and in \(\mathbf{Set}\) a colimit is a disjoint union divided
+by a generated equivalence relation.}
+
+\exercisehead{Exercises}
+
+\exercise{13.7}{}{}{Compute the coequaliser in \(\mathbf{Set}\) of \(s\),
+\(t\;{:}\;\{1\} → \{a, b, c\}\), where \(s(1) = a\) and \(t(1) = b\).}
+\exercise{13.9}{}{}{Show that in \(\mathbf{Set}\), a map is epic if and only if it is
+surjective.}
+\exercise{13.10}{◆}{cf. Leinster, 5.2}{Show that the inclusion \(ℤ → ℚ\) is epic in \(\mathbf{Ring}\), although
+it is not surjective.}
+\exercise{13.12}{◆}{}{Show that the free group on \(\{a, b\}\) is a sum of \(ℤ\) and \(ℤ\) in
+\(\mathbf{Grp}\), and that \(ℤ × ℤ\) is not.}
+\exercise{13.13}{◆}{}{Prove \xref{it-V-13.7}{Proposition 13.7}.}
+
+\hinthead
+
+\hint{13.10}{A ring homomorphism must send \(1/n\) to the inverse of the image of
+\(n\).}
+\hint{13.12}{For \(ℤ × ℤ\), use two elements of \(S_{3}\) that do not commute.}
+\hint{13.13}{Follow the walkthrough on coequalisers.}

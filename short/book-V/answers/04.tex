@@ -1,0 +1,28 @@
+\answerhead{sec-\bookid-4}{4}{Adjunctions: definition and examples}
+
+\answer{4.3}{}{\(\mathbf{Set}\): \(∅\) is initial, and the one-element sets are
+terminal. \(\mathbf{Grp}\) and \(\mathbf{Vect}_{k}\): the trivial group
+and \(\{0\}\) are both initial and terminal. \(\mathbf{Ring}\): \(ℤ\) is
+initial (the only homomorphism to \(R\) is \(n ↦ n · 1\)) and the zero
+ring \(\{0\}\) is terminal.}
+\answer{4.5}{}{Both hom-sets \(Q(f(p), q)\) and \(P(p, g(q))\) have at most one
+element, so a bijection between them says exactly that one is non-empty
+when the other is: \(f(p) ≤ q ⟺ p ≤ g(q)\). Naturality is automatic,
+since any two maps with the same domain and codomain are equal. ∎}
+\answer{4.6}{}{Both maps are order-preserving, and for an integer \(n\) and a real
+\(x\), \(\lceil x\rceil ≤ n ⟺ x ≤ n\) and
+\(n ≤ x ⟺ n ≤ \lfloor x\rfloor\). By \xref{ex-V-4.5}{exercise 4.5},
+these say \(\lceil {−}\rceil ⊣\) inclusion and inclusion
+\(⊣ \lfloor {−}\rfloor\). ∎}
+\answer{4.8}{}{Every function \(S → U(X)\) is continuous as a map \(D(S) → X\), since
+every subset of \(D(S)\) is open; so
+\(\mathbf{Top}(D(S), X) = \mathbf{Set}(S, U(X))\). Every function
+\(U(X) → S\) is continuous as a map \(X → I(S)\), since the only open
+sets of \(I(S)\) are \(∅\) and \(S\); so
+\(\mathbf{Top}(X, I(S)) = \mathbf{Set}(U(X), S)\). Both bijections leave
+the functions unchanged, so they are natural. ∎}
+\answer{4.9}{}{A map \((A, B) → (C, C)\) is a pair of functions \(A → C\) and
+\(B → C\), which is the same as one function \(A ⊔ B → C\). A map
+\((C, C) → (A, B)\) is a pair of functions \(C → A\) and \(C → B\),
+which is the same as one function \(C → A × B\). Both bijections commute
+with composing on either side, so they are natural. ∎}

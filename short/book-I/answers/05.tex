@@ -1,0 +1,32 @@
+\answerhead{sec-\bookid-5}{5}{Statements and connectives}
+
+\answer{5.2}{}{For \((P, Q) = (T, T)\), \((T, F)\), \((F, T)\), \((F, F)\): \(T\),
+\(F\), \(T\), \(T\).}
+\answer{5.3}{}{For the same four rows, both columns read \(F\), \(F\), \(F\), \(T\).}
+\answer{5.4}{}{``The function is not continuous or not bounded.''}
+\answer{5.5}{}{``\(x ≥ 0\) and \(x ≤ 5\)'', that is, \(0 ≤ x ≤ 5\).}
+\answer{5.8}{Say in words when it is true (``at least one, and not both''), then
+translate each phrase.}{\((P ∨ Q) ∧ ¬(P ∧ Q)\). Another answer: \((P ∧ ¬Q) ∨ (¬P ∧ Q)\).}
+\answer{5.12}{}{\(¬(A ∧ (B ∨ C)) ≡ ¬A ∨ ¬(B ∨ C) ≡ ¬A ∨ (¬B ∧ ¬C)\), by De Morgan twice.
+So the negation is ``\(x < 0\), or \(1 ≤ y ≤ 4\)''. Check with
+\(x = 1\), \(y = 2\): the original is false and the negation true.}
+\answer{5.13}{Split on a letter that settles a lot when it is true; here \(P\) sits
+inside every ``or''.}{If \(P\) is true, then \(P ∨ (Q ∧ R)\) is true, and \(P ∨ Q\) and
+\(P ∨ R\) are both true, so the right side is true too.
+
+If \(P\) is false, then \(P ∨ (Q ∧ R)\) has the same value as \(Q ∧ R\);
+also \(P ∨ Q\) has the value of \(Q\) and \(P ∨ R\) the value of \(R\),
+so the right side has the value of \(Q ∧ R\) as well. In both cases the
+two sides agree. ∎}
+\answer{5.15}{Solve the simplest case first, a column with a single \(T\); then notice
+that ``or'' combines rows.}{(a) 16. The table has 4 rows, and each entry of the column is \(T\) or
+\(F\), so there are \(2^{4} = 16\) possible columns.
+
+(b) Each row is described by an expression that is true in that row
+only: \(P ∧ Q\) for \textit{TT}, \(P ∧ ¬Q\) for \textit{TF}, \(¬P ∧ Q\)
+for \textit{FT}, \(¬P ∧ ¬Q\) for \textit{FF}. Given a column, join with
+\(∨\) the expressions of the rows where it has \(T\). The result is true
+exactly in those rows, since an ``or'' is true when one of its parts is.
+If the column has no \(T\) at all, use \(P ∧ ¬P\). For example, the
+column \(T\), \(F\), \(F\), \(T\) is the column of
+\((P ∧ Q) ∨ (¬P ∧ ¬Q)\). ∎}

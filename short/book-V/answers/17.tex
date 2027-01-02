@@ -1,0 +1,35 @@
+\answerhead{sec-\bookid-17}{17}{Interactions between adjoint functors and limits}
+
+\answer{17.1}{}{\(U\) has a left adjoint, the free group functor
+(\xref{sec-V-4}{section 4}), so it preserves limits by
+\xref{it-V-17.1}{Theorem 17.1}. ∎}
+\answer{17.5}{}{\(A × {−} ≅ {−} × A\) (swap the factors), and \({−} × A\) has a right
+adjoint, so \(A × −\) is a left adjoint and preserves colimits, in
+particular the colimit of the empty diagram. So \(A × 0\) is initial,
+and \(0 × A ≅ A × 0 ≅ 0\). ∎}
+\answer{17.8}{An order-preserving map on a complete ordered set that preserves all
+meets and all joins has adjoints on both sides; the adjunction condition
+then says what they must be.}{Power sets, ordered by \(⊆\), are complete, and \(f^{-1}\) is
+order-preserving. It preserves all intersections, so it has a left
+adjoint by \xref{it-V-17.6}{Proposition 17.6}. It also preserves all
+unions, so by the dual statement it has a right adjoint.
+
+For the projection, let \(S ⊆ A × B\). The left adjoint \(L\) satisfies
+\(L(S) ⊆ T ⟺ S ⊆ f^{-1}(T)\), that is, whenever \((a, b) ∈ S\), then
+\(b ∈ T\). The least such \(T\) is \(L(S) =\) \{\(b\;{:}\;(a, b) ∈ S\)
+for some \(a\)\}.
+
+The right adjoint \(R\) satisfies \(T ⊆ R(S) ⟺ f^{-1}(T) ⊆ S\), that is,
+if \(b ∈ T\), then \((a, b) ∈ S\) for every \(a\). The greatest such
+\(T\) is \(R(S) =\) \{\(b\;{:}\;(a, b) ∈ S\) for all \(a\)\}. ∎
+
+So ``there is'' is a left adjoint and ``for all'' is a right adjoint of
+the same functor; \xref{sec-VII-27}{Book VII, section 27} does this in
+every topos.}
+\answer{17.14}{}{For \(𝒜 = \mathbf{1}\), presheaves are sets and \(H_{⋆} = 1\), so the
+value of \(Y^{X}\) is the set of maps \(1 × X → Y\), which is in
+bijection with \(\mathbf{Set}(X, Y) = Y^{X}\). ∎}
+\answer{17.15}{}{By the Yoneda lemma, \((Y^{X})(A)\) is in bijection with the set of
+natural transformations \(H_{A} ⇒ Y^{X}\), and by the exponential
+adjunction (\xref{it-V-17.4}{Definition 17.4}, with \({−} × X\)) these
+are in bijection with the natural transformations \(H_{A} × X ⇒ Y\). ∎}

@@ -1,0 +1,52 @@
+\answerhead{sec-\bookid-5}{5}{Grothendieck topologies}
+
+\answer{5.1}{}{(i) The maximal sieve on \(U\) contains \(U\).
+
+(ii) Let \(S\) cover \(U\) and \(V ⊆ U\). The members of \(S\) contained
+in \(V\) include \(V ∩ W\) for each \(W ∈ S\), and the union of these is
+\(V ∩ U = V\).
+
+(iii) Let \(S\) cover \(U\), and for each \(W ∈ S\) let the members of
+\(R\) contained in \(W\) cover \(W\). Then every point of \(U\) lies in
+some \(W ∈ S\), hence in some member of \(R\). ∎}
+\answer{5.2}{}{\emph{Trivial:}
+
+(i) is clear;
+
+(ii) \(h^{*}(t_{C}) = t_{D}\);
+
+(iii) the only \(S\) is \(t_{C}\), and it contains \(1_{C}\), so
+\(R = (1_{C})^{*}(R)\) is maximal.
+
+\emph{All sieves:} nothing to check. \emph{Empty sieve:} every sieve on
+\(C\) contains \(∅\), so it covers by
+\xref{it-VIII-5.7}{Proposition 5.7} (a). ∎}
+\answer{5.4}{}{If \(f\;{:}\;D → C\) is in \(S\), then \(f^{*}(S) = t_{D}\) covers
+\(D\). If \(f^{*}(S)\) covers \(D\) and \(g\;{:}\;E → D\), then
+\((f ∘ g)^{*}(S) = g^{*}(f^{*}(S))\) covers \(E\) by (ii). For the last
+one, let \(g ∈ f^{*}(S)\). Then \(f ∘ g ∈ S\), so \(R\) covers
+\(f ∘ g\), that is \(g^{*}(f^{*}(R)) = (f ∘ g)^{*}(R)\) covers. This
+holds for all \(g\) in the covering sieve \(f^{*}(S)\), so \(f^{*}(R)\)
+covers \(D\) by (iii). ∎}
+\answer{5.8}{}{(a) Yes: every string \(r\) has the extension \(r101\).
+
+(b) Yes: extend \(r\) by enough 1s.
+
+(c) Yes: the set contains every string with at least one 0, and every
+string can be extended by 0.}
+\answer{5.9}{Each axiom relates \(J(1)\) to \(J(0)\) through the single non-identity
+arrow; go through the two cases for \(J(0)\).}{Write \(0 → 1\) for the arrow. The sieves on 0 are \(∅\) and \(t_{0}\);
+those on 1 are \(∅\), \(S = \{0 → 1\}\) and \(t_{1}\). Pulling back
+along \(0 → 1\) sends \(∅\) to \(∅\), and \(S\) and \(t_{1}\) to
+\(t_{0}\). \(J(0)\) contains \(t_{0}\) and \(J(1)\) contains \(t_{1}\).
+
+\emph{If \(∅\) does not cover 0:} by stability \(∅\) does not cover 1.
+Then \(J(1)\) is \(\{t_{1}\}\) or \(\{S, t_{1}\}\). Both work: for (iii)
+with \(S\) covering, \(R\) must satisfy \(R ∩ \{0 → 1\} ≠ ∅\), so
+\(R ⊇ S\).
+
+\emph{If \(∅\) covers 0:} if \(S\) covers 1, then \(∅\) covers 1 by
+(iii), since the pullback of \(∅\) along the only arrow of \(S\) is
+\(∅ ∈ J(0)\). So \(J(1)\) is \(\{t_{1}\}\) or \(\{∅, S, t_{1}\}\) (by
+\xref{it-VIII-5.7}{Proposition 5.7} (a), \(J(1)\) cannot contain \(∅\)
+without \(S\)). Both work. So there are four topologies. ∎}

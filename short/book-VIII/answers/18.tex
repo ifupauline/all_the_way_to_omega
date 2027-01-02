@@ -1,0 +1,56 @@
+\answerhead{sec-\bookid-18}{18}{Torsors, classifying toposes and the object classifier}
+
+\answer{18.2}{}{Let \(φ\;{:}\;T → T^{\prime}\) respect the actions and let \(t ∈ T\).
+Every element of \(T\) is \(g·t\) for exactly one \(g\), and every
+element of \(T^{\prime}\) is \(g·φ(t)\) for exactly one \(g\). Since
+\(φ(g·t) = g·φ(t)\), \(φ\) is a bijection. Its inverse respects the
+action too. ∎}
+\answer{18.4}{}{The composite \(ℱ → ℰ → \mathbf{Set}\) is the unique geometric morphism
+\(ℱ → \mathbf{Set}\), so \(f^{*}(γ^{*}(G))\) is the group object for
+\(ℱ\). The functor \(f^{*}\) preserves 1, products, epic arrows and
+isomorphisms. So \(f^{*}(T) → 1\) is epic and
+\(f^{*}(μ, π_{2}) = (f^{*}(μ), π_{2})\) is an isomorphism. ∎}
+\answer{18.9}{In \(\mathbf{Set}\), choosing an element \(t\) of \(T\) identifies \(T\)
+with \(G\); an arrow \(1 → T\) is exactly such a choice.}{\(γ^{*}(G)\) has the arrow \(1 → γ^{*}(G)\) given by the summand of the
+unit element. Conversely, let \(x\;{:}\;1 → T\). The isomorphism
+\((μ, π_{2})\;{:}\;γ^{*}(G) × T → T × T\) is an arrow over \(T\), for
+the second projections. Pulling it back along \(x\) gives an isomorphism
+\(γ^{*}(G) × 1 → T × 1\), which is ``\(g ↦ g·x\)''. It respects the
+action, since \((gh)·x = g·(h·x)\). ∎}
+\answer{18.12}{The generic subobject of 1 should live over the simplest space with an
+open set that is neither empty nor everything.}{\(𝒪(Σ)\) is the chain \(∅ < \{1\} < Σ\). The empty sieve covers \(∅\). A
+sieve on \(\{1\}\) or on \(Σ\) with union \(\{1\}\) or \(Σ\) must
+contain this set, so it is the maximal sieve. By
+\xref{it-VIII-17.7}{Theorem 17.7},
+\(\operatorname{Hom}(ℰ, \operatorname{Sh}(Σ))\) is the category of left
+exact \(A\;{:}\;𝒪(Σ) → ℰ\) with \(A(∅) = 0\) (the empty family is
+epimorphic into \(A(∅)\)).
+
+Left exact means \(A(Σ) = 1\) and that binary meets are preserved. Since
+the arrow \(\{1\} → Σ\) is monic, \(A(\{1\}) = W\) is a subobject of 1.
+Conversely every \(W ∈ \operatorname{Sub}(1)\) gives such a functor,
+since the only meets are those of a chain. Natural transformations are
+inclusions \(W ≤ W^{\prime}\). So
+\(\operatorname{Hom}(ℰ, \operatorname{Sh}(Σ)) ≃ \operatorname{Sub}(1)\).
+∎
+
+For \(ℰ = \operatorname{Sh}(X)\), \(\operatorname{Sub}(1) = 𝒪(X)\), and
+this is \xref{it-IV-11.9}{Book IV, Theorem 11.9}: open sets of \(X\) are
+continuous maps \(X → Σ\).}
+\answer{18.13}{In a presheaf topos, exponentials by representables are computed by the
+Yoneda lemma. The generic object has no maps to itself except the
+identity and the constants, since nothing else can be said about it.}{By the Yoneda lemma, \(U^{U}(n)\) is the set of natural transformations
+from \(\mathbf{Fin}(n, {−}) × U\) to \(U\).
+
+Now \(U = \mathbf{Fin}(1, {−})\), and
+\(\mathbf{Fin}(n, {−}) × \mathbf{Fin}(1, {−}) ≅ \mathbf{Fin}(n + 1, {−})\),
+because a pair of functions \(n → k\), \(1 → k\) is a function
+\(n + 1 → k\). By the Yoneda lemma again,
+\(U^{U}(n) ≅ U(n + 1) = n + 1\), naturally in \(n\): the first \(n\)
+elements come from the constants, that is from the variables of \(n\),
+and the last one is the identity of \(U\). So \(U^{U} ≅ U + 1\). ∎
+
+Let \(f\) be the point that corresponds to a set \(S\) with two
+elements. By \full{exercise 18.6}, \(f^{*}(U^{U})\) has 3
+elements, while \(f^{*}(U) = S\) and the set of functions \(S → S\) has
+4. So \(f^{*}\) does not preserve this exponential. ∎}

@@ -1,0 +1,15 @@
+\answerhead{sec-\bookid-1}{1}{Presheaf toposes}
+
+\answer{1.2}{}{A sieve is a set \(S ⊆ G\) with \(g ∈ S ⇒ gh ∈ S\) for all \(h\). If
+\(S\) contains some \(g\), it contains \(g(g^{-1}h) = h\) for every
+\(h\). So \(S = ∅\) or \(S = G\), and \(h^{*}(∅) = ∅\),
+\(h^{*}(G) = G\): the action is trivial. By
+\xref{it-VIII-1.6}{Proposition 1.6}, \(¬S =\) \{\(x\;{:}\;x·g ∉ S\) for
+all \(g\)\}. If \(x ∉ S\), then \(x·g ∉ S\) for every \(g\), since
+otherwise \(x = (x·g)·g^{-1} ∈ S\). If \(x ∈ S\), then \(x·1 ∈ S\). So
+\(¬S = X ∖ S\). ∎}
+\answer{1.5}{}{If \(h ∈ S\), then \(h ∘ g ∈ S\) for every \(g\) with codomain \(D\), so
+\(h^{*}(S) = t_{D}\). If \(h^{*}(S) = t_{D}\), then
+\(1_{D} ∈ h^{*}(S)\), that is \(h = h ∘ 1_{D} ∈ S\). For \(g\) with
+codomain \(E\): \(g ∈ (h ∘ k)^{*}(S)\) iff \(h ∘ k ∘ g ∈ S\) iff
+\(k ∘ g ∈ h^{*}(S)\) iff \(g ∈ k^{*}(h^{*}(S))\). ∎}

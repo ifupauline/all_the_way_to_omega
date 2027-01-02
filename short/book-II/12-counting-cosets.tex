@@ -1,0 +1,142 @@
+\sectionpage{12}{Counting cosets}{after Pinter, chapter 13\par\lab{You need} \xref{sec-II-4}{section 4} (subgroups); \xref{sec-II-10}{section 10} (cyclic
+groups); \xref{sec-II-11}{section 11} (equivalence classes)}
+
+
+\head{The question}
+
+If \(H\) is a subgroup of a finite group \(G\), what can we say about
+the number of elements of \(H\)?
+
+\head{The idea}
+
+The cosets of \(H\) partition \(G\), and they all have the size of
+\(H\). So \(G\) is chopped into equal pieces, and if \(G\) is finite,
+\(| H|\) must divide \(| G|\). This is Lagrange's theorem: a great
+theorem in Pinter's sense, because nothing in the definition of a group
+suggests it.
+
+\figIItwelveSlices
+
+Its consequences are immediate. A group of 7 elements has no subgroups
+except \(\{e\}\) and itself. Every group of prime order \(p\) is cyclic,
+so up to isomorphism there is only one, \(ℤ_{p}\). And in a finite
+group, every element's order divides the order of the group.
+
+\seeit{\seelink{quotient-group}{Quotient group}}
+
+\head{Cosets}
+
+\nexttarget{it-\bookid-12.1}\statement{Definition 12.1}{Coset}{Pinter, ch. 13}{Let \(H\) be a subgroup of \(G\) and \(a ∈ G\). The \emph{right coset}
+of \(H\) containing \(a\) is $Ha = \{ha : h \in H\}$, and the \emph{left
+coset} is $aH = \{ah : h \in H\}$. Like Pinter, we work with right
+cosets, and ``coset'' means right coset. In additive notation we write
+\(H + a\).}
+
+\nexttarget{it-\bookid-12.2}\statement{Lemma 12.2}{When two cosets are equal}{Pinter, ch. 13, property (1)}{(i) If \(a ∈ Hb\), then \(Ha = Hb\). (ii) \(Ha = Hb\) if and only if
+\(ab^{-1} ∈ H\). The proof of (ii) is \xref{ex-II-12.7}{exercise 12.7}.}
+
+\head{The slices are equal}
+
+\nexttarget{it-\bookid-12.3}\statement{Theorem 12.3}{}{Pinter, ch. 13, Theorem 1}{The cosets of \(H\) form a partition of \(G\). Indeed, they are the
+classes of congruence modulo \(H\) (\xref{it-II-11.5}{Definition 11.5}),
+so this is \xref{it-II-11.4}{Theorem 11.4}.}
+
+\nexttarget{it-\bookid-12.4}\statement{Theorem 12.4}{}{Pinter, ch. 13, Theorem 2}{For every coset $Ha$, the map \(h ↦\) $ha$ is a bijection from \(H\) to
+$Ha$. So every coset has as many elements as \(H\).}
+
+\figIItwelveShift
+
+\head{Example: the cosets of \(\{e, s\}\) in the square}
+
+Take \(H = \{e, s\}\) in \(D_{4}\). Its cosets are $He$ \(= \{e, s\}\),
+\(Hr = \{r, sr\} = \{r, r^{3}s\}\), \(Hr^{2} = \{r^{2}, r^{2}s\}\) and
+\(Hr^{3} = \{r^{3}, rs\}\): four cosets of size 2, and \(4 × 2 = 8\).
+
+The left cosets are different: \(rH = \{r, rs\}\), for instance. Left
+and right cosets coincide exactly for the normal subgroups of
+\xref{sec-II-13}{section 13} (\xref{it-II-13.8}{Proposition 13.8}), and
+\(\{e, s\}\) is not one.
+
+\figIItwelveSquare
+
+\head{Lagrange's theorem}
+
+\nexttarget{it-\bookid-12.5}\statement{Definition 12.5}{Index}{}{The \emph{index} \((G\;{:}\;H)\) of \(H\) in \(G\) is the number of
+cosets of \(H\).}
+
+\nexttarget{it-\bookid-12.6}\statement{Theorem 12.6}{Lagrange}{Pinter, ch. 13, Theorem 3}{If \(G\) is finite and \(H\) is a subgroup of \(G\), then
+
+\display{|G| = |H| \cdot (G : H)}}
+
+In particular, the order of every subgroup divides the order of the
+group.
+
+\head{Proof, step by step: Lagrange's theorem (Theorem 12.6)}
+
+\begin{steps}
+\step{The cosets cut \(G\) into pieces.}{\xref{ex-II-11.4}{Exercise 11.4} and \xref{it-II-11.4}{Theorem 11.4};
+this is \xref{it-II-12.3}{Theorem 12.3}.}{The cosets of \(H\) are the classes of the equivalence relation
+\(a ∼ b ⟺ ab^{-1} ∈ H\), so they partition \(G\).}
+\step{The pieces have the same size.}{Cancellation of \(a\) on the right (\xref{sec-II-3}{section 3}); this is
+\xref{it-II-12.4}{Theorem 12.4}.}{Every coset has exactly \(| H|\) elements: the map \(h ↦\) $ha$ from
+\(H\) to $Ha$ is onto by definition of $Ha$, and injective because
+$h_1a = h_2a$ implies \(h_{1} = h_{2}\).}
+\step{Count.}{The size of a finite disjoint union is the sum of the sizes.}{So \(G\) is a disjoint union of \((G\;{:}\;H)\) pieces, each with
+\(| H|\) elements, and \(| G| = | H| · (G\;{:}\;H)\). ∎}
+\end{steps}
+
+The proof uses almost nothing: the subgroup axioms (for step 1) and
+cancellation (for step 2). That is why the theorem holds in every finite
+group.
+
+The converse of Lagrange is false: a divisor of \(| G|\) need not be the
+order of a subgroup. (\(A_{4}\), of order 12, has no subgroup of order
+6; we do not prove this here.) Lagrange's theorem gives a necessary
+condition, not a sufficient one.
+
+\head{Consequences for elements}
+
+\nexttarget{it-\bookid-12.7}\statement{Corollary 12.7}{}{Pinter, ch. 13, Theorem 5}{In a finite group, the order of every element divides \(| G|\), because
+\(\operatorname{ord}(a) = | ⟨a⟩|\) (\xref{sec-II-10}{section 10}). Hence
+\(a^{|G|} = e\) for every \(a ∈ G\) (\xref{ex-II-12.6}{exercise 12.6}).}
+
+\nexttarget{it-\bookid-12.8}\statement{Corollary 12.8}{}{Pinter, ch. 13, Theorem 4}{A group of prime order \(p\) is cyclic, and every element other than
+\(e\) generates it (\xref{ex-II-12.5}{exercise 12.5}). So up to
+isomorphism \(ℤ_{p}\) is the only group of order \(p\).}
+
+\begin{mistakes}
+\mistake{Using the converse of Lagrange.}{A divisor of \(| G|\) need not be the order of a subgroup (\(A_{4}\) has
+no subgroup of order 6). To produce a subgroup of a given order, exhibit
+it, for instance as \(⟨g⟩\) for an element \(g\) of that order.}
+\mistake{Mixing left and right cosets in one computation.}{Pick one side and stay on it; in a non-abelian group, $aH$ and $Ha$ can
+differ.}
+\mistake{Thinking a coset $Ha$ is a subgroup.}{It is one only when \(a ∈ H\), that is, when \(Ha = H\).}
+\end{mistakes}
+
+\takeaway{Cosets of \(H\) partition \(G\) into pieces of the same size as \(H\),
+so \(| H|\) divides \(| G|\) when \(G\) is finite.}
+
+\exercisehead{Exercises}
+
+\exercise{12.1}{}{cf. Pinter, ch. 13}{List the cosets of \(⟨4⟩ = \{0, 4, 8\}\) in \(ℤ_{12}\).}
+\exercise{12.3}{}{}{What are the cosets of the rotation subgroup \(⟨r⟩\) in \(D_{4}\)?}
+\exercise{12.5}{◆}{}{Prove that every group of prime order is cyclic, and that every element
+other than \(e\) generates it.}
+\exercise{12.6}{◆}{cf. Pinter, ch. 13}{Prove that \(a^{|G|} = e\) for every element of a finite group. Apply it
+to the group of non-zero residues modulo a prime \(p\) under
+multiplication to deduce Fermat's little theorem.}
+\exercise{12.7}{}{cf. Pinter, ch. 13}{Prove that \(Ha = Hb\) if and only if \(ab^{-1} ∈ H\).}
+\exercise{12.8}{◆}{cf. Pinter, ch. 13}{If \(H\) and \(K\) are subgroups of \(G\) with \(| H| = 4\) and
+\(| K| = 9\), prove that \(H ∩ K = \{e\}\).}
+\exercise{12.9}{}{cf. Pinter, ch. 13}{Compute the indices \((ℤ\;{:}\;5ℤ)\) and \((D_{4}\;{:}\;⟨s⟩)\).}
+\exercise{12.14}{◆}{cf. Pinter, ch. 13}{Show that \(Ha ↦ a^{-1}H\) is a well-defined bijection from right cosets
+to left cosets, even when \(G\) is infinite.}
+
+\hinthead
+
+\hint{12.5}{Take \(a ≠ e\) and look at \(⟨a⟩\).}
+\hint{12.6}{\(\operatorname{ord}(a)\) divides \(| G|\). For Fermat, apply it to the
+non-zero residues modulo \(p\).}
+\hint{12.8}{\(H ∩ K\) is a subgroup of both.}
+\hint{12.14}{Well defined: \(Ha = Hb ⟺ ab^{-1} ∈ H\). What does \(a^{-1}H = b^{-1}H\)
+mean?}

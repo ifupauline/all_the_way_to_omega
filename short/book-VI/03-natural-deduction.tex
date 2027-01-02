@@ -1,0 +1,350 @@
+\sectionpage{3}{Natural deduction}{after van Dalen, §2.4 and §2.6\par\lab{You need} \xref{sec-VI-1}{section 1} (formulas, inductive definitions); \xref{sec-I-10}{Book I, section 10} (direct proof); \xref{sec-I-11}{Book I, section 11} (proof by cases); \xref{sec-I-12}{Book I, section 12} (contradiction)}
+
+
+\head{The question}
+
+\xref{sec-VI-2}{Section 2} judged formulas by truth. This section judges
+them by \emph{proof}. What exactly is a proof, and which steps may it
+take?
+
+\head{The idea}
+
+Natural deduction writes down the moves of ordinary proofs
+(\xref{sec-I-10}{Book I, sections 10}--\xref{sec-I-12}{12}). ``Assume
+\(φ\); \(\ldots\) ; so \(ψ\). Hence \(φ → ψ\)'' is \({→}\mathrm{I}\),
+and the moment we write ``hence'', the assumption \(φ\) is no longer in
+force: it is cancelled.
+
+\note{\textbf{The names of the rules.} I stands for \emph{introduction}: how
+to prove a formula with this connective. E stands for
+\emph{elimination}: how to use one.}
+
+\figVIthreeRoom
+
+``Either \(φ\) or \(ψ\); in the first case \(\ldots\); in the second
+case \(\ldots\); so \(σ\) in both cases'' is \({∨}\mathrm{E}\). Using a
+lemma \(φ → ψ\) on a known \(φ\) is \({→}\mathrm{E}\).
+
+\seeit{\seelink{natural-deduction}{Natural deduction}}
+
+\head{Trees, hypotheses, conclusion}
+
+A derivation is a tree of formulas. Its leaves are \emph{hypotheses},
+its root is the \emph{conclusion}, and each inner step follows one of
+the rules below.
+
+Some rules \emph{cancel} (or \emph{discharge}) a hypothesis: they end
+the part of the argument in which that hypothesis was assumed. A
+cancelled hypothesis is written in square brackets, \([φ]\), with a
+number that also labels the rule that cancels it.
+
+Van Dalen's §2.4 uses only \(∧\), \(→\) and \(⊥\), and adds \(∨\) with
+its rules in §2.6. We take \(∨\) as a basic connective from the start,
+because in intuitionistic logic (\xref{sec-VI-9}{section 9}) it cannot
+be defined from the others. As before, \(¬φ\) is \(φ → ⊥\).
+
+\head{The rules}
+
+\nexttarget{it-\bookid-3.1}\statement{Definition 3.1}{The rules of natural deduction}{}{For each connective there are \emph{introduction} rules (I), which
+conclude a formula with that connective, and \emph{elimination} rules
+(E), which use one. Premises stand above the line and the conclusion
+below it.
+
+\subhead{Conjunction}
+
+\display{\dfrac{\varphi \quad \psi}{\varphi \wedge \psi}\,{\wedge}\mathrm{I} \qquad\qquad \dfrac{\varphi \wedge \psi}{\varphi}\,{\wedge}\mathrm{E} \qquad\qquad \dfrac{\varphi \wedge \psi}{\psi}\,{\wedge}\mathrm{E}}
+
+\emph{Implication.} In \({→}\mathrm{I}\), a derivation of \(ψ\) from the
+hypothesis \(φ\) (and perhaps others) gives \(φ → ψ\), and the
+hypothesis \(φ\) is cancelled. \({→}\mathrm{E}\) is \emph{modus ponens}.
+
+\display{\dfrac{\begin{matrix} [\varphi] \\ \vdots \\ \psi \end{matrix}}{\varphi \to \psi}\,{\to}\mathrm{I} \qquad\qquad \dfrac{\varphi \quad \varphi \to \psi}{\psi}\,{\to}\mathrm{E}}
+
+\emph{Disjunction.} \({∨}\mathrm{E}\) is proof by cases: if \(σ\)
+follows from \(φ\) and also from \(ψ\), then \(σ\) follows from
+\(φ ∨ ψ\). The hypothesis \(φ\) is cancelled in the first subderivation
+and \(ψ\) in the second.
+
+\display{\dfrac{\varphi}{\varphi \vee \psi}\,{\vee}\mathrm{I} \qquad \dfrac{\psi}{\varphi \vee \psi}\,{\vee}\mathrm{I} \qquad\qquad \dfrac{\varphi \vee \psi \quad \begin{array}[b]{c} [\varphi] \\ \vdots \\ \sigma \end{array} \quad \begin{array}[b]{c} [\psi] \\ \vdots \\ \sigma \end{array}}{\sigma}\,{\vee}\mathrm{E}}
+
+\emph{Falsum.} The rule \(⊥\) (\emph{ex falso}) concludes any formula
+from \(⊥\). The rule RAA (\emph{reductio ad absurdum}) concludes \(φ\)
+from a derivation of \(⊥\) from the hypothesis \(¬φ\), which is
+cancelled.
+
+\display{\dfrac{\bot}{\varphi}\,\bot \qquad\qquad \dfrac{\begin{matrix} [\neg\varphi] \\ \vdots \\ \bot \end{matrix}}{\varphi}\,\mathrm{RAA}}}
+
+Each introduction rule says what it takes to establish a connective, and
+the elimination rules use no more than that: from \(φ ∧ ψ\) you get back
+exactly \(φ\) and \(ψ\).
+
+\textbf{RAA is the classical rule.} All other rules are accepted in
+intuitionistic logic; dropping RAA, and keeping everything else
+including ex falso, gives intuitionistic logic
+(\xref{sec-VI-9}{section 9}).
+
+Since \(¬φ\) is \(φ → ⊥\), the rules for \(¬\) are special cases:
+\emph{\({¬}\mathrm{I}\)} is \({→}\mathrm{I}\) with conclusion \(¬φ\)
+(from a derivation of \(⊥\) from \(φ\)), and \emph{\({¬}\mathrm{E}\)} is
+\({→}\mathrm{E}\) with premises \(φ\) and \(¬φ\) and conclusion \(⊥\).
+Since \(φ ↔ ψ\) is \((φ → ψ) ∧ (ψ → φ)\), it is derived by
+\({∧}\mathrm{I}\) from derivations of the two implications.
+
+\head{\({¬}\mathrm{I}\) and RAA are not the same}
+
+Two rules end with a cancelled hypothesis that led to \(⊥\), and they
+are easy to confuse.
+
+\figVIthreeTwoRules
+
+In \({¬}\mathrm{I}\), the hypothesis \(φ\) leads to \(⊥\), and we
+conclude \(¬φ\): this is just what \(¬φ = φ → ⊥\) means. In RAA, the
+hypothesis \(¬φ\) leads to \(⊥\), and we conclude \(φ\) itself.
+\({¬}\mathrm{I}\) alone would give only \(¬¬φ\). RAA is the extra step
+from \(¬¬φ\) to \(φ\), which is ``proof by contradiction'' of a positive
+statement (\xref{sec-I-12}{Book I, section 12}).
+
+A constructive mathematician accepts \({¬}\mathrm{I}\) but not RAA:
+refuting ``\(φ\) is false'' does not, for them, produce \(φ\).
+
+\head{Derivations and derivability}
+
+\nexttarget{it-\bookid-3.2}\statement{Definition 3.2}{Derivation}{van Dalen, Definition 2.4.1}{\emph{Derivations} are trees of formulas, each with a conclusion (its
+root) and a finite set \(\operatorname{Hyp}(D)\) of \emph{open}
+(uncancelled) hypotheses, defined inductively:
+
+\nopagebreak
+
+\begin{itemize}
+\tightlist
+\item
+  for every formula \(φ\), the one-node tree \(φ\) is a derivation with
+  conclusion \(φ\) and \({\operatorname{Hyp}} = \{φ\}\);
+\item
+  if \(D_{1}\), \(\ldots\), \(D_{k}\) are derivations whose conclusions
+  are the premises of a rule, then putting them side by side above that
+  rule's conclusion gives a derivation. Its open hypotheses are those of
+  \(D_{1}\), \(\ldots\), \(D_{k}\), except that the rule cancels: \(φ\)
+  in the derivation of \(ψ\), for \({→}\mathrm{I}\); \(φ\) in the second
+  and \(ψ\) in the third derivation, for \({∨}\mathrm{E}\); \(¬φ\), for
+  RAA. Every open occurrence of the cancelled formula in the relevant
+  subderivation is cancelled.
+\end{itemize}}
+
+A rule may cancel a hypothesis that does not occur at all: from \(ψ\)
+alone, \({→}\mathrm{I}\) gives \(φ → ψ\). Van Dalen also allows
+cancelling only some of the occurrences of a hypothesis; this never
+changes what can be derived, so we always cancel all of them.
+
+\nexttarget{it-\bookid-3.3}\statement{Definition 3.3}{Derivability}{van Dalen, Definition 2.4.2}{\(Γ ⊢ φ\) (\emph{\(φ\) is derivable from \(Γ\)}) if there is a
+derivation \(D\) with conclusion \(φ\) and
+\(\operatorname{Hyp}(D) ⊆ Γ\). If \(∅ ⊢ φ\), we write \(⊢ φ\) and call
+\(φ\) a \emph{theorem}. We write \(Γ\), \(φ\) for \(Γ ∪ \{φ\}\), and
+\(Γ ⊬ φ\) when \(Γ ⊢ φ\) fails.}
+
+For example, this tree shows \(φ → ψ ⊢ φ → φ ∧ ψ\):
+
+\nopagebreak
+
+\figVIthreeAnatomy
+
+\nexttarget{it-\bookid-3.4}\statement{Lemma 3.4}{Basic properties}{van Dalen, Lemma 2.4.3 and §2.4, ex. 5 and 10}{For all sets \(Γ\), \(Δ\) and formulas \(φ\), \(ψ\):
+
+\nopagebreak
+
+(a) if \(φ ∈ Γ\), then \(Γ ⊢ φ\);
+
+(b) if \(Γ ⊢ φ\) and \(Γ ⊆ Δ\), then \(Δ ⊢ φ\);
+
+(c) (\emph{deduction}) \(Γ\), \(φ ⊢ ψ\) if and only if \(Γ ⊢ φ → ψ\);
+
+(d) (\emph{cut}) if \(Γ ⊢ φ\) and \(Δ\), \(φ ⊢ ψ\), then \(Γ ∪ Δ ⊢ ψ\);
+
+(e) (\emph{finiteness}) if \(Γ ⊢ φ\), then \(Δ ⊢ φ\) for some finite
+\(Δ ⊆ Γ\).}
+
+Each rule also gives a closure property of \(⊢\); for instance,
+\(Γ ⊢ φ\) and \(Γ ⊢ ψ\) give \(Γ ⊢ φ ∧ ψ\), and \(Γ\), \(¬φ ⊢ ⊥\) gives
+\(Γ ⊢ φ\) (by RAA).
+
+\emph{Proof.} (a) The one-node derivation \(φ\).
+
+(b) The same derivation, as \(\operatorname{Hyp}(D) ⊆ Γ ⊆ Δ\).
+
+(c) From a derivation of \(ψ\) with hypotheses in \(Γ ∪ \{φ\}\),
+\({→}\mathrm{I}\) gives \(φ → ψ\) with hypotheses in \(Γ\). Conversely,
+put a derivation of \(φ → ψ\) and the one-node derivation \(φ\) above
+\({→}\mathrm{E}\).
+
+(d) By (c), \(Δ ⊢ φ → ψ\). Put this derivation and a derivation of \(φ\)
+from \(Γ\) above \({→}\mathrm{E}\).
+
+(e) Take \(Δ = \operatorname{Hyp}(D)\), which is finite. ∎
+
+\head{How to find a derivation}
+
+How to find a derivation: work upwards from the goal with introduction
+rules (to prove \(φ → ψ\), assume \(φ\) and aim for \(ψ\)), and
+downwards from the hypotheses with elimination rules (from \(φ ∧ ψ\),
+take out \(φ\)). When the two ends meet, you are done.
+
+\figVIthreeSearch
+
+If the goal is an atom or a disjunction and nothing fits, try RAA:
+assume the negation of the goal and aim for \(⊥\).
+
+\head{Some theorems}
+
+\nexttarget{it-\bookid-3.5}\statement{Theorem 3.5}{Some theorems}{van Dalen, Theorem 2.4.4 and §2.6}{For all formulas \(φ\), \(ψ\):
+
+\nopagebreak
+
+(a) \(⊢ φ ∧ ψ → ψ ∧ φ\);
+
+(b) \(⊢ φ → (ψ → φ)\);
+
+(c) \(⊢ φ ∨ ψ → ψ ∨ φ\);
+
+(d) \(⊢ (φ → ψ) → (¬ψ → ¬φ)\);
+
+(e) \(⊢ φ → ¬¬φ\);
+
+(f) \(⊢ ¬(φ ∨ ψ) ↔ ¬φ ∧ ¬ψ\);
+
+(g) \(⊢ ¬¬φ → φ\);
+
+(h) \(⊢ φ ∨ ¬φ\).}
+
+Parts (a)--(f) are derived without RAA; (g) and (h) use it. Here are the
+derivations of (a)--(e) and (g); (f) is the Example below and (h) is the
+walkthrough.
+
+\subhead{(a) Take the conjunction apart, then put it together in the other order}
+
+\display{\dfrac{\dfrac{\dfrac{[\varphi \wedge \psi]^1}{\psi}\,{\wedge}\mathrm{E} \qquad \dfrac{[\varphi \wedge \psi]^1}{\varphi}\,{\wedge}\mathrm{E}}{\psi \wedge \varphi}\,{\wedge}\mathrm{I}}{\varphi \wedge \psi \to \psi \wedge \varphi}\,{\to}\mathrm{I}_1}
+
+\subhead{(b) The upper \({→}\mathrm{I}\) cancels no hypothesis, since \(ψ\) does
+not occur}
+
+\display{\dfrac{\dfrac{[\varphi]^1}{\psi \to \varphi}\,{\to}\mathrm{I}}{\varphi \to (\psi \to \varphi)}\,{\to}\mathrm{I}_1}
+
+\subhead{(c) Proof by cases}
+
+\({∨}\mathrm{E}\) cancels the hypotheses 1 and 2, and \({→}\mathrm{I}\)
+cancels 3.
+
+\display{\dfrac{\dfrac{[\varphi \vee \psi]^3 \qquad \dfrac{[\varphi]^1}{\psi \vee \varphi}\,{\vee}\mathrm{I} \qquad \dfrac{[\psi]^2}{\psi \vee \varphi}\,{\vee}\mathrm{I}}{\psi \vee \varphi}\,{\vee}\mathrm{E}_{1,2}}{\varphi \vee \psi \to \psi \vee \varphi}\,{\to}\mathrm{I}_3}
+
+\subhead{(d) To prove \(¬φ\), assume \(φ\) and derive \(⊥\)}
+
+\display{\dfrac{\dfrac{\dfrac{\dfrac{\dfrac{[\varphi]^1 \quad [\varphi \to \psi]^3}{\psi}\,{\to}\mathrm{E} \qquad [\neg\psi]^2}{\bot}\,{\to}\mathrm{E}}{\neg\varphi}\,{\to}\mathrm{I}_1}{\neg\psi \to \neg\varphi}\,{\to}\mathrm{I}_2}{(\varphi \to \psi) \to (\neg\psi \to \neg\varphi)}\,{\to}\mathrm{I}_3}
+
+A derivation also records which hypotheses are still open. In (d), all
+three hypotheses are cancelled, so \((φ → ψ) → (¬ψ → ¬φ)\) is a theorem,
+derived from nothing. Stop the tree one step earlier and you have
+\(φ → ψ ⊢ ¬ψ → ¬φ\).
+
+\subhead{(e) and (g) side by side: the first ends with \({→}\mathrm{I}\), the
+second needs RAA}
+
+\display{\dfrac{\dfrac{\dfrac{[\varphi]^2 \quad [\neg\varphi]^1}{\bot}\,{\to}\mathrm{E}}{\neg\neg\varphi}\,{\to}\mathrm{I}_1}{\varphi \to \neg\neg\varphi}\,{\to}\mathrm{I}_2 \qquad\qquad \dfrac{\dfrac{\dfrac{[\neg\varphi]^1 \quad [\neg\neg\varphi]^2}{\bot}\,{\to}\mathrm{E}}{\varphi}\,\mathrm{RAA}_1}{\neg\neg\varphi \to \varphi}\,{\to}\mathrm{I}_2}
+
+In (e), \({→}\mathrm{E}\) is applied to \(φ\) and \(φ → ⊥\); in (g), to
+\(¬φ\) and \(¬φ → ⊥\), which is what \(¬¬φ\) is.
+
+\head{Proof, step by step: excluded middle (Theorem 3.5)}
+
+We derive \(φ ∨ ¬φ\) for an arbitrary formula \(φ\).
+
+\begin{steps}
+\step{Plan.}{This is the rule of thumb above, for a disjunction where neither side
+can be proved.}{Neither \({∨}\mathrm{I}\) can start: we cannot derive \(φ\), or \(¬φ\),
+from nothing. So we use RAA: assume \(¬(φ ∨ ¬φ)\), hypothesis 2, and aim
+for \(⊥\).}
+\step{First, derive \(¬φ\).}{If \(φ\) held, the disjunction would hold, contradicting hypothesis 2;
+this is \({¬}\mathrm{I}\), not RAA.}{Assume \(φ\), hypothesis 1. \({∨}\mathrm{I}\) gives \(φ ∨ ¬φ\), and
+\({→}\mathrm{E}\) with hypothesis 2 gives \(⊥\). Then \({→}\mathrm{I}\)
+cancels hypothesis 1 and gives \(¬φ\).}
+\step{Then reach \(⊥\).}{Hypothesis 2 can be used twice; both occurrences are open until step 4.}{From \(¬φ\), \({∨}\mathrm{I}\) gives \(φ ∨ ¬φ\) again, and
+\({→}\mathrm{E}\) with hypothesis 2 gives \(⊥\).}
+\step{Conclude.}{The derivation of \(⊥\) from \(¬(φ ∨ ¬φ)\) is exactly the premise RAA
+needs.}{RAA cancels both occurrences of hypothesis 2 and gives \(φ ∨ ¬φ\), with
+no open hypotheses. ∎}
+\end{steps}
+
+As one tree:
+
+\nopagebreak
+
+\nopagebreak
+
+\display{\dfrac{\dfrac{\dfrac{\dfrac{\dfrac{\dfrac{[\varphi]^1}{\varphi \vee \neg\varphi}\,{\vee}\mathrm{I} \qquad [\neg(\varphi \vee \neg\varphi)]^2}{\bot}\,{\to}\mathrm{E}}{\neg\varphi}\,{\to}\mathrm{I}_1}{\varphi \vee \neg\varphi}\,{\vee}\mathrm{I} \qquad [\neg(\varphi \vee \neg\varphi)]^2}{\bot}\,{\to}\mathrm{E}}{\varphi \vee \neg\varphi}\,\mathrm{RAA}_2}
+
+Read it from the top: the first three lines are step 2, the next two are
+step 3, and the last one is step 4.
+
+Without the last step the same tree, ending with \({→}\mathrm{I}_{2}\)
+instead of \(\mathrm{RAA}_{2}\), is a derivation of \(¬¬(φ ∨ ¬φ)\) that
+does not use RAA. So even constructively, excluded middle cannot be
+refuted; it just cannot be proved.
+
+\head{Example: De Morgan for \(∨\) (Theorem 3.5 (f))}
+
+We derive \(¬(φ ∨ ψ) ⊢ ¬φ ∧ ¬ψ\) and \(¬φ ∧ ¬ψ ⊢ ¬(φ ∨ ψ)\), without
+RAA.
+
+\emph{From left to right.} The goal \(¬φ ∧ ¬ψ\) asks for
+\({∧}\mathrm{I}\), so we need \(¬φ\) and \(¬ψ\). For \(¬φ\), assume
+\(φ\), aim for \(⊥\): by \({∨}\mathrm{I}\), \(φ ∨ ψ\), which clashes
+with the hypothesis.
+
+\display{\dfrac{\dfrac{\dfrac{\dfrac{[\varphi]^1}{\varphi \vee \psi}\,{\vee}\mathrm{I} \quad \neg(\varphi \vee \psi)}{\bot}\,{\to}\mathrm{E}}{\neg\varphi}\,{\to}\mathrm{I}_1 \qquad \dfrac{\dfrac{\dfrac{[\psi]^2}{\varphi \vee \psi}\,{\vee}\mathrm{I} \quad \neg(\varphi \vee \psi)}{\bot}\,{\to}\mathrm{E}}{\neg\psi}\,{\to}\mathrm{I}_2}{\neg\varphi \wedge \neg\psi}\,{\wedge}\mathrm{I}}
+
+\emph{From right to left.} The goal \(¬(φ ∨ ψ)\) asks for
+\({¬}\mathrm{I}\): assume \(φ ∨ ψ\) (hypothesis 3) and aim for \(⊥\). A
+disjunction is used by \({∨}\mathrm{E}\), with \(⊥\) as the common
+conclusion of the two cases.
+
+\display{\dfrac{\dfrac{[\varphi \vee \psi]^3 \qquad \dfrac{[\varphi]^1 \quad \dfrac{\neg\varphi \wedge \neg\psi}{\neg\varphi}\,{\wedge}\mathrm{E}}{\bot}\,{\to}\mathrm{E} \qquad \dfrac{[\psi]^2 \quad \dfrac{\neg\varphi \wedge \neg\psi}{\neg\psi}\,{\wedge}\mathrm{E}}{\bot}\,{\to}\mathrm{E}}{\bot}\,{\vee}\mathrm{E}_{1,2}}{\neg(\varphi \vee \psi)}\,{\to}\mathrm{I}_3}
+
+In each tree the hypothesis written without brackets stays open.
+Applying \({→}\mathrm{I}\) to it turns each tree into a derivation of an
+implication from no hypotheses, and \({∧}\mathrm{I}\) on the two
+implications gives \(⊢ ¬(φ ∨ ψ) ↔ ¬φ ∧ ¬ψ\).
+
+The other De Morgan law is different: \(¬φ ∨ ¬ψ ⊢ ¬(φ ∧ ψ)\) needs no
+RAA, but the converse does (\xref{ex-VI-3.13}{exercise 3.13}).
+
+\begin{mistakes}
+\mistake{Using a hypothesis after it has been cancelled, or cancelling one that
+is not above the rule.}{A rule cancels only open occurrences in its own subderivations; in
+\({∨}\mathrm{E}\), \(φ\) is cancelled only in the subderivation for the
+first case.}
+\mistake{Ending the two cases of \({∨}\mathrm{E}\) with different formulas.}{Both subderivations must have the same conclusion \(σ\), which is then
+the conclusion of \({∨}\mathrm{E}\).}
+\mistake{Calling every step that ends a contradiction ``RAA''.}{From a derivation of \(⊥\) from \(φ\), \({→}\mathrm{I}\) gives \(¬φ\);
+RAA is only the step from a derivation of \(⊥\) from \(¬φ\) to \(φ\).}
+\mistake{Thinking \(⊢ φ ∨ ψ\) requires \(⊢ φ\) or \(⊢ ψ\).}{\(⊢ p_{0} ∨ ¬p_{0}\), but neither \(p_{0}\) nor \(¬p_{0}\) is a theorem
+(\xref{sec-VI-4}{section 4}, \full{exercise 4.2}).}
+\end{mistakes}
+
+\takeaway{A derivation is a tree built by introduction and elimination rules for
+\(∧\), \(∨\), \(→\), plus ex falso and RAA, in which some hypotheses are
+cancelled; \(Γ ⊢ φ\) means some derivation reaches \(φ\) from open
+hypotheses in \(Γ\). RAA is the one classical rule: without it,
+\(φ ∨ ¬φ\) and \(¬¬φ → φ\) are out of reach.}
+
+\exercisehead{Exercises}
+
+\exercise{3.8}{}{cf. van Dalen, §2.4, ex. 2}{Derive \(⊢ (φ → ψ) ∧ (φ → ¬ψ) → ¬φ\) without RAA.}
+\exercise{3.9}{}{}{Show \(φ ∨ ψ\), \(¬φ ⊢ ψ\).}
+\exercise{3.11}{◆}{}{Derive \(⊢ ¬¬¬φ → ¬φ\) without RAA.}
+\exercise{3.12}{◆}{cf. van Dalen, §2.4, ex. 4}{Derive Peirce's law \(⊢ ((φ → ψ) → φ) → φ\).}
+\exercise{3.13}{◆}{}{Derive \(⊢ ¬(φ ∧ ψ) → ¬φ ∨ ¬ψ\).}
+
+\hinthead
+
+\hint{3.11}{Assume \(φ\) and derive \(¬¬φ\) as in \xref{it-VI-3.5}{Theorem 3.5} (e).}
+\hint{3.12}{Use RAA with hypothesis \(¬φ\); from it and ex falso you can derive
+\(φ → ψ\).}
+\hint{3.13}{Use RAA three times: for the goal, and to derive \(φ\) and \(ψ\).}

@@ -1,0 +1,50 @@
+\answerhead{sec-\bookid-12}{12}{Points from open sets: sober spaces and local homeomorphisms}
+
+\answer{12.2}{}{No open set contains \(u\) and not \(v\), or \(v\) and not \(u\), so
+\(Z\) is not \(T_{0}\). The only non-empty closed set is \(Z\), and it
+is irreducible. \(\bar{u} = \bar{v} = Z\), so \(Z\) is the closure of
+two points: \(Z\) is not sober (as \xref{it-IV-12.4}{Proposition 12.4}
+also shows). A point of \(𝒪(Z)\) must send \(∅\) to \(∅\) and \(Z\) to
+1, so there is exactly one, and \(ε_{u} = ε_{v}\).}
+\answer{12.6}{}{\(i\) is continuous, and for \(e ∈ U\) take \(V = U\): \(i(U) = U\) is
+open and \(i\) is a homeomorphism from \(U\) onto \(U\). A section over
+\(W\) is a continuous \(s\;{:}\;W → U\) with \(s(x) = x\) for all
+\(x ∈ W\); this exists only if \(W ⊆ U\), and then \(s\) is the
+inclusion of \(W\) in \(U\), which is continuous. So \(Γ(W)\) has one
+element if \(W ⊆ U\) and none otherwise. ∎}
+\answer{12.7}{}{For \((x, d) ∈ X × D\), take \(V = X × \{d\}\), open since \(\{d\}\) is
+open. The projection maps \(V\) bijectively onto \(X\); it is
+continuous, and its inverse \(x ↦ (x, d)\) is continuous because both
+components are. A section over \(U\) has the form \(s(x) = (x, g(x))\),
+and it is continuous iff \(g\;{:}\;U → D\) is
+(\xref{it-IV-5.10}{Theorem 5.10}). If \(g\) is continuous,
+\(g^{-1}(\{g(x)\})\) is an open set around \(x\) on which \(g\) is
+constant. Conversely, if \(g\) is constant near each point, then
+\(g^{-1}(A)\) is a union of such open sets for every \(A ⊆ D\), so \(g\)
+is continuous. ∎}
+\answer{12.8}{}{On \(({−}m, m) ∩ ({−}n, n)\) both \(f_{m}\) and \(f_{n}\) are the
+identity, so they agree. The identity of \(ℝ\) restricts to each
+\(f_{n}\) and is continuous, so by the uniqueness in
+\xref{it-IV-12.15}{Corollary 12.15} it is the only continuous function
+that does. It is not bounded. So the \(f_{n}\) are bounded continuous
+functions that agree on overlaps but do not glue to a bounded one. ∎
+
+Boundedness is a property of the whole function, not a local one.}
+\answer{12.11}{In this space every non-empty open set is ``almost everything'', so
+declare all of them true.}{Each \(X ∖ \{x\}\) is open, so \(\{x\}\) is closed and \(X\) is
+\(T_{1}\); in particular \(\bar{x} = \{x\}\). The closed sets are \(X\)
+and the finite sets. If \(X ⊆ F_{1} ∪ F_{2}\) with \(F_{1}\), \(F_{2}\)
+closed and both different from \(X\), then \(X\) is a union of two
+finite sets, which is impossible. So \(X\) is irreducible.
+
+It is not the closure of a point, as \(\bar{x} = \{x\} ≠ X\). So \(X\)
+is not sober. For \(p\): \(p(X) = 1\); if \(U\), \(V\) are non-empty
+open sets, their complements are finite, so the complement of \(U ∩ V\)
+is finite and \(U ∩ V ≠ ∅\), which gives \(p(U ∩ V) = p(U) ∩ p(V)\); and
+a union is non-empty iff some member is, so \(p\) preserves all joins.
+
+\(p\) is not \(ε_{x}\), because \(X ∖ \{x\}\) is a non-empty open set
+not containing \(x\): \(p(X ∖ \{x\}) = 1\) but \(ε_{x}(X ∖ \{x\}) = ∅\).
+∎
+
+Its closed set \(F_{p}\) is \(X\), the ``missing generic point''.}

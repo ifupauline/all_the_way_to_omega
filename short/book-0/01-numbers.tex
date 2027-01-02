@@ -1,0 +1,231 @@
+\sectionpage{1}{Numbers}{}
+
+
+\head{The question}
+
+Which kinds of numbers are there, and how do we calculate with them
+safely?
+
+\head{The idea}
+
+All these numbers live on one line. We fill the line in four steps:
+first the numbers for counting, then the negatives, then the fractions,
+and at the end every point.
+
+\figOoneLine
+
+\head{Four sets of numbers}
+
+\begin{itemize}
+\tightlist
+\item
+  \(ℕ = \{0, 1, 2, 3, \ldots\}\), the \emph{natural numbers}: the
+  numbers for counting.
+\item
+  \(ℤ = \{\ldots, {−}2, {−}1, 0, 1, 2, \ldots\}\), the \emph{integers}:
+  the natural numbers and their negatives.
+\item
+  \(ℚ\), the \emph{rational numbers}: all fractions \(p/q\) with \(p\),
+  \(q ∈ ℤ\) and \(q ≠ 0\). Decimals that stop, such as \(0.25 = 1/4\),
+  are rational.
+\item
+  \(ℝ\), the \emph{real numbers}: all points of the number line. Besides
+  the fractions, they include \emph{irrational} numbers such as
+  \(\sqrt{2}\) and \(π\), which are not fractions.
+\end{itemize}
+
+Each set contains the one before it; the symbol \(⊂\) means ``is
+contained in'':
+
+\nopagebreak
+
+\display{\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}}
+
+Each set repairs a gap in the one before. In \(ℕ\) you cannot always
+subtract (\(3 − 5\) is not in \(ℕ\)), so we add the negatives and get
+\(ℤ\). In \(ℤ\) you cannot always divide (\(1 ÷ 3\) is not an integer),
+so we add the fractions and get \(ℚ\). Some lengths are still missing:
+the diagonal of a square of side 1 has length \(\sqrt{2}\), which is not
+a fraction. Filling the whole line gives \(ℝ\).
+
+\head{Fractions}
+
+Only pieces of the same size can be added. For \(1/2 + 1/3\), cut both
+into sixths: \(3/6 + 2/6 = 5/6\).
+
+\figOoneBars
+
+\statement{Rules}{for fractions}{}{
+
+For numbers \(a\), \(b\), \(c\), \(d\) with \(b ≠ 0\) and \(d ≠ 0\):
+
+\nopagebreak
+
+\display{\begin{aligned} \frac{a}{b} + \frac{c}{d} &= \frac{ad + bc}{bd} & \qquad \frac{a}{b} \cdot \frac{c}{d} &= \frac{ac}{bd} \\[5pt] \frac{ak}{bk} &= \frac{a}{b} \ \ (k \neq 0) & \qquad \frac{a}{b} \div \frac{c}{d} &= \frac{a}{b} \cdot \frac{d}{c} \ \ (c \neq 0) \end{aligned}}
+
+}
+
+Here is why they hold.
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Same amount, smaller pieces.} Multiplying top and bottom by the
+  same whole number \(k ≥ 1\) cuts every piece into \(k\) equal ones,
+  which does not change the amount; that is why \((ak)/(bk) = a/b\) (a
+  rule that holds for every \(k ≠ 0\)), and why we may simplify.
+\item
+  \emph{Adding.} The rule \((ad + bc)/(bd)\) does exactly this with the
+  common bottom \(bd\).
+\item
+  \emph{Multiplying.} Half of a third is a sixth, which is the
+  multiplication rule: \((1/2) · (1/3) = 1/6\).
+\item
+  \emph{Dividing.} Dividing \(a/b\) by \(c/d\) asks for the number that,
+  multiplied by \(c/d\), gives \(a/b\). The number \((a/b) · (d/c)\)
+  does it, since multiplying it by \(c/d\) gives back \(a/b\).
+\end{itemize}
+
+Subtraction works like addition, with \(−\) in place of \(+\). Two
+fractions are equal, \(a/b = c/d\), exactly when \(ad = bc\).
+
+A fraction of integers is in \emph{lowest terms} when its top and bottom
+have no common factor except 1 and \({−}1\); to get there, divide both
+by their largest common factor. An integer \(n\) is the fraction
+\(n/1\), and \({−}(a/b) = ({−}a)/b = a/({−}b)\).
+
+Division by 0 is not defined. Why is \(1/0\) not a number? If \(1/0\)
+were a number \(x\), then \(0 · x = 1\); but 0 times any number is 0.
+
+\head{The order of operations}
+
+First brackets, then powers, then multiplication and division from left
+to right, then addition and subtraction from left to right. So
+\(2 + 3 · 4 = 14\) but \((2 + 3) · 4 = 20\), and \(12 ÷ 6 ÷ 2 = 1\). A
+minus sign in front of a power is applied after the power:
+\({−}3^{2} = {−}9\), but \(({−}3)^{2} = 9\).
+
+\head{Signs}
+
+For all real \(a\) and \(b\): \(({−}a) · b = {−}(ab)\),
+\(({−}a)({−}b) = ab\) and \({−}({−}a) = a\).
+
+Why is \(({−}1)({−}1) = 1\)? The distributive law
+(\xref{sec-0-2}{section 2}) forces it:
+\(0 = ({−}1) · 0 = ({−}1)(1 + ({−}1)) = {−}1 + ({−}1)({−}1)\), so
+\(({−}1)({−}1) = 1\).
+
+\head{Even, odd and divisible}
+
+\statement{Definition}{Even and odd}{}{
+
+An integer \(n\) is \emph{even} if \(n = 2k\) for some integer \(k\),
+and \emph{odd} if \(n = 2k + 1\) for some integer \(k\). Every integer
+is either even or odd, and never both.
+
+}
+
+In \(2k + 1\), the number \(k\) counts pairs: an odd number is ``\(k\)
+pairs and one left over''.
+
+\figOonePairs
+
+The formula lets you compute with a number you do not know: to show that
+something holds for every odd \(n\), compute with \(2k + 1\). It covers
+negative numbers too: \({−}3 = 2 · ({−}2) + 1\) is odd, and
+\(0 = 2 · 0\) is even.
+
+\statement{Definition}{Divisibility}{}{
+
+For integers \(a\) and \(b\), \emph{\(a\) divides \(b\)} if \(b = ak\)
+for some integer \(k\); then \(b\) is a \emph{multiple} of \(a\). For
+example, 3 divides 12 since \(12 = 3 · 4\), and \(n\) is even exactly
+when 2 divides \(n\).
+
+}
+
+\head{Example: a claim about every odd number}
+
+\emph{Claim:} if \(n\) is odd, then \(3n + 5\) is even.
+
+Let \(n\) be odd, so \(n = 2k + 1\) for some integer \(k\). Then
+\(3n + 5 = 3(2k + 1) + 5 = 6k + 8 = 2(3k + 4)\). Since \(3k + 4\) is an
+integer, \(3n + 5\) is even. ∎
+
+Check on numbers: \(n = 1\) gives 8, and \(n = {−}3\) gives \({−}4\),
+both even. The check catches slips; the computation with \(k\) covers
+every odd \(n\) at once.
+
+\begin{mistakes}
+\mistake{Adding tops and bottoms: \(1/2 + 1/3 = 2/5\).}{\(1/2 + 1/3 = 3/6 + 2/6 = 5/6\). (With this ``rule'', \(1/2 + 1/2\)
+would be \(2/4 = 1/2\).)}
+\mistake{Reading \({−}3^{2}\) as \(({−}3)^{2}\).}{The power comes first: \({−}3^{2} = {−}(3^{2}) = {−}9\), while
+\(({−}3)^{2} = 9\).}
+\mistake{Dividing by zero.}{\(0/5 = 0\) is fine; \(5/0\) is not a number.}
+\mistake{One letter for two numbers.}{``\(m\) and \(n\) are odd, so \(m = 2k + 1\) and \(n = 2k + 1\)''
+silently assumes \(m = n\). Write \(m = 2k + 1\) and \(n = 2l + 1\),
+with two letters \(k\) and \(l\).}
+\end{mistakes}
+
+\takeaway{\(ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ\). Fractions are added over a common bottom. ``Even''
+and ``odd'' mean the formulas \(2k\) and \(2k + 1\), and you prove
+things about them by computing with \(k\).}
+
+\exercisehead{Exercises}
+
+\exercise{1.1}{}{}{Compute:
+
+(a) \(2 + 3 · 4 − 6 ÷ 2\);
+
+(b) \((2 + 3)(4 − 6) ÷ 2\);
+
+(c) \({−}2^{2} + ({−}2)^{2}\);
+
+(d) \(10 − 4 − 3\).}
+\exercise{1.2}{}{}{Compute, in lowest terms:
+
+(a) \(18/24\);
+
+(b) \(1/4 + 2/3\);
+
+(c) \(5/6 − 3/4\);
+
+(d) \(2 − 3/5\).}
+\exercise{1.3}{}{}{Compute, in lowest terms:
+
+(a) \((3/4) · (8/9)\);
+
+(b) \((5/6) ÷ (10/3)\);
+
+(c) \((2/3) ÷ 4\);
+
+(d) \((1/2 + 1/3) ÷ (1/2 − 1/3)\).}
+\exercise{1.4}{}{}{For each number, say which of \(ℕ\), \(ℤ\), \(ℚ\) and \(ℝ\) it belongs
+to: \({−}4\), 7, \(3/5\), \(12/4\), \(\sqrt{2}\), 0, \({−}0.25\).}
+\exercise{1.5}{}{}{Write each number in the form \(2k\) or \(2k + 1\) with \(k\) an
+integer: 14, 15, 0, \({−}7\), \({−}10\).}
+\exercise{1.6}{}{}{True or false?
+
+(a) 4 divides 28.
+
+(b) 6 divides 15.
+
+(c) 5 divides 0.
+
+(d) 1 divides every integer.
+
+(e) \({−}3\) divides 12.}
+\exercise{1.7}{}{}{Let \(n\) be even. Show that \(n^{2}\) and \(3n + 2\) are even.}
+\exercise{1.8}{◆}{}{Show that the sum of three consecutive integers is always divisible by
+3. Is the sum of four consecutive integers always divisible by 4?}
+\exercise{1.9}{◆}{}{Is \(n^{2} + n\) even for every integer \(n\)? Justify your answer.}
+\exercise{1.10}{◆}{}{Which is larger, \(5/8\) or \(7/11\)? Then find a fraction strictly
+between them.}
+
+\hinthead
+
+\hint{1.8}{Call the integers \(n\), \(n + 1\) and \(n + 2\), and add.}
+\hint{1.9}{Treat the two cases \(n = 2k\) and \(n = 2k + 1\) separately;
+factorising \(n^{2} + n\) first makes both cases short.}
+\hint{1.10}{Write both fractions over the common bottom 88. For a number between two
+others, take their average.}

@@ -1,0 +1,68 @@
+\answerhead{sec-\bookid-14}{14}{Kripke–Joyal and sheaf semantics}
+
+\answer{14.2}{}{By clause (e), \(U ⊩ ¬¬φ(α)\) if and only if every \(p\;{:}\;V → U\)
+with \(V ⊩ ¬φ(α ∘ p)\) has \(V ≅ 0\). So for \(V\) not 0, \(V\) does not
+force \(¬φ(α ∘ p)\), which means that some \(q\;{:}\;W → V\) has
+\(W ⊩ φ(α ∘ p ∘ q)\) and \(W\) not 0. ∎}
+\answer{14.5}{}{At stage 1, the last stage, forcing is classical, so every element of
+\(X(1) = \{u, v\}\) belongs to \(D(X)\). At stage 0, \(x ∈ D(X)\) if and
+only if \(x·f ∈ D(X)\) at stage 1, which holds, and for every
+\(x^{\prime} ∈ \{1, 2, 3\}\): \(x = x^{\prime}\), or
+\(0 ⊩ ¬(x = x^{\prime})\). The latter means that \(x = x^{\prime}\) is
+not forced at 0 or at 1, that is \(r(x) ≠ r(x^{\prime})\). For \(x = 1\)
+this fails with \(x^{\prime} = 2\), and for \(x = 2\) with
+\(x^{\prime} = 1\). For \(x = 3\) it holds. So \(D(X)\) is \(\{3\}\) at
+stage 0. ∎}
+\answer{14.9}{Internally there may be ``new'' natural numbers, such as locally
+constant functions, but locally each is an ordinary number.}{For every \(β ∈ N(D)\) there is a cover \(\{g_{i}\;{:}\;D_{i} → D\}\)
+with \(β·g_{i} = n_{i}\) for some \(n_{i} ∈ ℕ\), because \(N\) is the
+sheaf associated with the constant presheaf \(Δ(ℕ)\)
+(\xref{sec-VIII-6}{section 6}).
+
+\emph{Universal quantifier.} If \(C ⊩ ∀n\,φ(n)\), take \(f = 1_{C}\) and
+\(β = n\). Conversely, let \(C ⊩ φ(n)\) for every \(n ∈ ℕ\), and let
+\(f\;{:}\;D → C\) and \(β ∈ N(D)\). With \(g_{i}\) and \(n_{i}\) as
+above, \(D_{i} ⊩ φ(n_{i})\) by monotonicity, that is
+\(D_{i} ⊩ φ(β·g_{i})\). By local character \(D ⊩ φ(β)\).
+
+\emph{Existence.} If \(C\) has a cover with witnesses
+\(β_{i} ∈ N(C_{i})\), refine it so that the witnesses are numbers. A
+cover of the members of a cover gives a cover, and forcing is monotone.
+The converse is clause (e). ∎}
+\answer{14.11}{Translate each symbol; the only choice is to name the largest open sets
+that force \(¬W\) and \(¬¬W\).}{An element of \(Ω(U)\) is an open set \(W ⊆ U\), and \(V ⊩ W\) for
+\(V ⊆ U\) if and only if \(V ⊆ W\). So \(U ⊩ ¬W\) if and only if
+\(U ∩ W = ∅\). And \(U ⊩ ¬¬W\) if and only if every non-empty open
+\(V ⊆ U\) meets \(W\), that is \(U ⊆ \operatorname{cl}(W)\). So the
+sentence is valid if and only if, for all open \(W ⊆ U\), \(U\) is
+covered by open sets \(V\) with \(V ∩ W = ∅\) or
+\(V ⊆ \operatorname{cl}(W)\). This says that
+\(U ⊆ (X ∖ \operatorname{cl}(W)) ∪ \operatorname{int}(\operatorname{cl}(W))\).
+
+Suppose it holds for \(U = X\). A point of \(\operatorname{cl}(W)\) is
+not in the first set, so it is in the second: \(\operatorname{cl}(W)\)
+is open. Conversely, if \(\operatorname{cl}(W)\) is open for every open
+\(W\), then the union is \(X\), and the condition holds for every \(U\).
+∎}
+\answer{14.14}{Each single choice can be made locally, but infinitely many choices need
+smaller and smaller neighbourhoods, and nothing is left in the end.}{\emph{The sentence is valid.} Every point of \(ℝ\) lies in an interval
+of length 1\(/(n + 1)\). So \(ℝ\) is covered by such intervals \(I\),
+and over \(I\) the inclusion of \(I\) is a section, an element of
+\(F_{n}(I) ⊆ F(I)\). So \(ℝ ⊩ ∃x\,(q(x) = n)\) for every \(n ∈ ℕ\). By
+\xref{ex-VIII-14.9}{exercise 14.9} the sentence is valid.
+
+\emph{No choice function.} Suppose a non-empty open set forces
+\(∃s ∈ F^{N}\,∀n\,(q(s(n)) = n)\). By clause (e) there are a non-empty
+open set \(V\) and an element \(s\) of \(F^{N}\) over \(V\) with
+\(V ⊩ ∀n\,(q(s(n)) = n)\). By monotonicity we may take \(V\) to be an
+open interval. For each \(n ∈ ℕ\), \(s(n)\) is an element of \(F(V)\)
+with \(q(s(n)) = n\). So \(s(n)\) is an element of the pullback of \(q\)
+along \(n\;{:}\;1 → N\) at \(V\), which is \(F_{n}(V)\), as coproducts
+are disjoint and stable.
+
+Hence \(s(n)\) is a continuous section over \(V\) of \(∐I → ℝ\). The
+inverse images of the pieces \(I\) under this section are disjoint open
+sets that cover \(V\). As \(V\) is connected, it is mapped into one
+piece \(I\), so \(V ⊆ I\). Hence the length of \(V\) is at most
+1\(/(n + 1)\), for every \(n ∈ ℕ\). This is impossible for a non-empty
+open interval. ∎}

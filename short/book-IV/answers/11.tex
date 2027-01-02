@@ -1,0 +1,31 @@
+\answerhead{sec-\bookid-11}{11}{Open sets as truth values}
+
+\answer{11.2}{}{For \(U = (0, 1)\): \(¬U = (({−}∞, 0] ∪ [1, ∞))\)°
+\(= ({−}∞, 0) ∪ (1, ∞)\), and \(¬¬U = [0, 1]\)° \(= (0, 1) = U\). For
+\(U = (0, 1) ∪ (1, 2)\): \(X ∖ U = ({−}∞, 0] ∪ \{1\} ∪ [2, ∞)\), whose
+interior is \(¬U = ({−}∞, 0) ∪ (2, ∞)\); then \(¬¬U = [0, 2]\)°
+\(= (0, 2) ≠ U\). The missing point 1 comes back.}
+\answer{11.5}{}{\(¬a ≤ a ⇒ ⊥\) gives \(¬a ∧ a ≤ ⊥\), that is, \(a ∧ ¬a = ⊥\). Next,
+\(a ≤ ¬a ⇒ ⊥ = ¬¬a\) iff \(a ∧ ¬a ≤ ⊥\), which we just proved. Finally
+\(⊤ ≤ (a ⇒ b)\) iff \(⊤ ∧ a ≤ b\) iff \(a ≤ b\). ∎}
+\answer{11.7}{}{In a Hausdorff space one-point sets are closed
+(\xref{it-IV-4.14}{Theorem 4.14}), so \(\bar{y} = \{y\}\), and
+\(x ∈ \bar{y}\) iff \(x = y\). ∎}
+\answer{11.13}{To make ``\(f^{-1}(V) ⊆ U\)'' equivalent to ``\(V ⊆\) something'', the
+something must be the largest \(V\) that works, and joins exist and are
+preserved by \(f^{-1}\).}{By \xref{it-IV-11.8}{Theorem 11.8}, \(f^{-1}(f_{*}(U))\) is the union of
+the sets \(f^{-1}(V)\) with \(f^{-1}(V) ⊆ U\), so
+\(f^{-1}(f_{*}(U)) ⊆ U\). If \(V ⊆ f_{*}(U)\), then
+\(f^{-1}(V) ⊆ f^{-1}(f_{*}(U)) ⊆ U\). Conversely, if \(f^{-1}(V) ⊆ U\),
+then \(V\) is one of the sets in the union defining \(f_{*}(U)\), so
+\(V ⊆ f_{*}(U)\). ∎}
+\answer{11.14}{\(a ⇒ b\) must be the largest \(c\) with \(c ∧ a ≤ b\); in a frame, take
+the join of all such \(c\), and check with the distributive law that it
+is still one of them.}{Let \(h = ⋁\{c\;{:}\;c ∧ a ≤ b\}\). If \(c ∧ a ≤ b\), then \(c\) is one
+of the elements in the join, so \(c ≤ h\). Conversely, if \(c ≤ h\),
+then \(c ∧ a ≤ h ∧ a\), and by the distributive law
+\(h ∧ a = ⋁\{c^{\prime} ∧ a\;{:}\;c^{\prime} ∧ a ≤ b\}\), a join of
+elements \(≤ b\), so it is \(≤ b\). Hence \(c ≤ h\) iff \(c ∧ a ≤ b\).
+
+A frame has \(⊥\) (the empty join), \(⊤\), and binary meets and joins,
+so it is a Heyting algebra with \(a ⇒ b = h\). ∎}

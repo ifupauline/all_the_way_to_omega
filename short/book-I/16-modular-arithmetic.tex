@@ -1,0 +1,74 @@
+\gdef\seclabel{In short}\sectionpage{16}{Modular arithmetic}{after Houston, chapter 29\par\lab{You need} \xref{sec-I-14}{section 14} (remainders)}
+
+
+\head{The question}
+
+Which calculations can we do if we keep only the remainders on division
+by \(n\), and what can go wrong?
+
+\head{The idea}
+
+Modular arithmetic is clock arithmetic: you keep only the remainder
+after division by \(n\). On a 12-hour clock, \(10 + 5 = 3\).
+
+\figIsixteenClock
+
+Not everything carries over from ordinary arithmetic. Cancellation can
+fail (see Common mistakes).
+
+\seeit{\seelink{clock-arithmetic}{Arithmetic on a clock}}
+
+\head{Congruence}
+
+\nexttarget{it-\bookid-16.1}\statement{Definition 16.1}{Congruence}{}{Let \(n ≥ 1\). Integers \(a\) and \(b\) are \emph{congruent modulo
+\(n\)}, written \(a ≡ b\) (mod \(n\)), if \(n \mid (a − b)\).
+
+\display{a \equiv b \pmod{n} \iff n \mid (a - b)}}
+
+\figIsixteenSteps
+
+\nexttarget{it-\bookid-16.2}\statement{Proposition 16.2}{}{Houston, Theorem 29.6}{\(a ≡ b\) (mod \(n\)) if and only if \(a\) and \(b\) leave the same
+remainder on division by \(n\).}
+
+Two definitions of congruence are in use: same remainder (Houston's), or
+\(n \mid (a − b)\) (ours). \xref{it-I-16.2}{Proposition 16.2} says they
+agree, so use whichever is easier at the moment.
+
+\emph{Proof.} Write \(a = qn + r\) and \(b = q^{\prime}n + r^{\prime}\)
+with \(0 ≤ r\), \(r^{\prime} < n\) (\xref{it-I-14.3}{Theorem 14.3}).
+Then \(a − b = (q − q^{\prime})n + (r − r^{\prime})\). If
+\(r = r^{\prime}\), then \(n \mid a − b\).
+
+Conversely, if \(n \mid a − b\), then \(n\) divides
+\((a − b) − (q − q^{\prime})n = r − r^{\prime}\)
+(\xref{it-I-14.2}{Proposition 14.2}). But \({−}n < r − r^{\prime} < n\),
+and the only multiple of \(n\) in that range is 0. So
+\(r = r^{\prime}\). ∎
+
+\head{Calculating with remainders}
+
+\nexttarget{it-\bookid-16.3}\statement{Theorem 16.3}{}{Houston, Theorem 29.9}{If \(a ≡ a^{\prime}\) and \(b ≡ b^{\prime}\) (mod \(n\)), then
+
+\display{a + b \equiv a' + b' \qquad ab \equiv a'b' \qquad a^k \equiv a'^k \ (k \in \mathbb{N}) \pmod{n}}}
+
+\emph{Proof.}
+\((a + b) − (a^{\prime} + b^{\prime}) = (a − a^{\prime}) + (b − b^{\prime})\)
+is a sum of two multiples of \(n\). Products are
+\xref{ex-I-16.7}{exercise 16.7}, and powers follow by induction on \(k\). ∎
+
+\xref{it-I-16.3}{Theorem 16.3} is the key fact. Sums, products and
+powers depend only on the remainders, so you can reduce at every step of
+a calculation.
+
+\emph{A first use:} the last two digits of \(3^{20}\). Working modulo
+100: \(3^{5} = 243 ≡ 43\), then \(3^{10} ≡ 43^{2} = 1849 ≡ 49\), then
+\(3^{20} ≡ 49^{2} = 2401 ≡ 1\). So \(3^{20}\) ends in 01.
+
+\takeaway{Two integers are congruent modulo \(n\) when \(n\) divides their difference. Sums and products respect this, so you may reduce modulo \(n\) at every step.}
+
+\exercisehead{Exercises}
+
+\exercise{16.3}{}{}{Find the last digit of \(3^{2026}\).}
+\exercise{16.6}{}{}{Solve \(4x ≡ 2\) (mod 6). Does \(4x ≡ 1\) (mod 6) have a solution?}
+\exercise{16.7}{}{}{Prove that if \(a ≡ a^{\prime}\) and \(b ≡ b^{\prime}\) (mod \(n\)),
+then \(ab ≡ a^{\prime}b^{\prime}\) (mod \(n\)).}

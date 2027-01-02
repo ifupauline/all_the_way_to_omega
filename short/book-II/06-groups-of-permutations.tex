@@ -1,0 +1,80 @@
+\gdef\seclabel{In short}\sectionpage{6}{Groups of permutations}{after Pinter, chapter 7\par\lab{You need} \xref{sec-II-4}{section 4} (subgroups)}
+
+
+\head{The question}
+
+Symmetries, shuffles and rearrangements all move the points of a set
+around. Do such movements always form a group, and how large is it?
+
+\head{The idea}
+
+Composition of functions is always associative, the identity function is
+neutral, and bijections have inverse bijections: so the permutations of
+any set form a group, with no calculation needed. This is the original
+source of group theory; historically, ``group'' meant a group of
+permutations.
+
+A symmetry of a polygon is determined by where it sends the vertices, so
+the symmetry group of a polygon is a group of permutations of its
+vertices.
+
+\figIIsixVertices
+
+\head{The symmetric group}
+
+\nexttarget{it-\bookid-6.1}\statement{Definition 6.1}{Permutation; symmetric group}{}{A \emph{permutation} of a set \(A\) is a bijection \(A → A\). \(S_{A}\)
+denotes the set of all permutations of \(A\), with composition as the
+operation. For \(A = \{1, \ldots, n\}\) we write \(S_{n}\).}
+
+\nexttarget{it-\bookid-6.2}\statement{Theorem 6.2}{}{}{\(S_{A}\) is a group, called the \emph{symmetric group} on \(A\).}
+
+\head{How to write permutations}
+
+\emph{Notation.} We write \(fg\) for \(f ∘ g\), so \(fg\) means ``apply
+\(g\) first, then \(f\)''.
+
+\display{(f \circ g)(x) = f(g(x)) \ \text{(apply } g \text{ first)}}
+
+A permutation of \(\{1, \ldots, n\}\) can be written in two rows, with
+1, \(\ldots\), \(n\) on top and their images below. Shorter is
+\emph{cycle notation}: $(1\;2\;3\;4)$ is the permutation
+\(1 ↦ 2 ↦ 3 ↦ 4 ↦ 1\), and $(1\;2)(3\;4)$ swaps 1 with 2 and 3 with 4.
+
+
+\figIIsixSix
+
+\(S_{3}\) is the smallest non-abelian group.
+
+\head{Example: the square inside \(S_{4}\)}
+
+Number the vertices of the square anticlockwise, 1 at the top right,
+then 2, 3, 4. The rotation \(r\) sends each vertex to the next: \(r =\)
+$(1\;2\;3\;4)$. The reflection \(s\) in the vertical axis swaps
+\(1 ↔ 2\) and \(3 ↔ 4\): \(s =\) $(1\;2)(3\;4)$.
+
+Composing (\(s\) first, then \(r\)) gives \(rs =\) $(1\;3)$, the
+reflection in the diagonal through 2 and 4, while \(sr =\) $(2\;4)$.
+
+\figIIsixCompose
+
+So \(D_{4}\) is a subgroup of \(S_{4}\) with 8 of its 24 elements.
+
+\begin{mistakes}
+\mistake{Composing in the wrong order.}{In this Book, \(fg\) means ``apply \(g\) first'', so
+\((fg)(x) = f(g(x))\). Check one point by hand whenever in doubt.}
+\mistake{Treating a permutation as a list.}{A permutation is a function; the list 3 1 2 is only the bottom row of
+its two-row notation, the images of 1, 2, 3.}
+\mistake{Expecting \(S_{A}\) to be abelian.}{\(S_{A}\) is abelian only when \(A\) has at most 2 elements.}
+\end{mistakes}
+
+\takeaway{Permutations of any set form a group under composition; symmetry groups
+are groups of permutations of points.}
+
+\exercisehead{Exercises}
+
+\exercise{6.2}{}{}{In \(S_{3}\), let \(α =\) $(1\;2)$ and \(β =\) $(1\;2\;3)$. Compute
+\(αβ\) and \(βα\) (right factor first).}
+\exercise{6.5}{}{}{Show that the 6 symmetries of an equilateral triangle give all 6
+permutations of its vertices, so that \(D_{3}\) is \(S_{3}\).}
+\exercise{6.9}{}{cf. Pinter, ch. 7}{List the symmetries of a rectangle that is not a square. Is this group
+cyclic?}
