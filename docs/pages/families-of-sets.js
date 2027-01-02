@@ -1,0 +1,40 @@
+{
+let F = [2, 1, 3, 2], f = [0, 0, 1, 1], k = [0, 0, 2], pick1 = [0, 0, 0, 0], mode = 'fam'; const seen = new Set(), IN = ['i₁', 'i₂', 'i₃', 'i₄'], JN = ['j₁', 'j₂', 'j₃'], KN = ['k₁', 'k₂', 'k₃'], K = ['c0', 'c1', 'c2', 'c3'];
+const tower = (x, y, n, c, on = -1, key = '') => range(n).map(q => key ? PT(`${key}${q}`, x, y - q * 30, '', { r: 11, f: c, ring: q === on ? 'you' : '', label: 'element' }) : C(x, y - q * 30, 11, c, q === on ? 'you' : 'soft', q === on ? 4 : 1.5)).join('');
+function draw() {
+  let s = '', live = '', tools = '', h = 300; const ix = i => 70 + i * 100;
+  if (mode === 'fam') { s += LN(30, 176, 410, 176, 'soft', 3); F.forEach((n, i) => { s += tower(ix(i), 146, n, K[i]) + C(ix(i), 176, 5, 'ink', 'ink') + T(ix(i), 200, IN[i], { i: 1 }); }); s += AR(424, 90, 424, 168, 'math', 2.5, { r1: 0, r2: 0 }) + T(412, 76, 'p', { i: 1, f: 'math' }); tools = btns(F.flatMap((n, i) => [['-' + i, `<i>${IN[i]}</i>: fewer`], ['+' + i, `<i>${IN[i]}</i>: more`]])); const t = F.reduce((a, b) => a + b, 0); live = `<p>Fibres: ${F.map((n, i) => `over ${I(IN[i])}: ${Y(n)}`).join(', ')}</p><p>All together above: ${B(rep(t, 'element'))}. The map <i>p</i> says over which point each element stands.</p>`; h = 214; }
+  if (mode === 'pull') { const kx = i => 110 + i * 110; KN.forEach((_, i) => s += tower(kx(i), 86, F[k[i]], K[k[i]]) + T(kx(i), 126, KN[i], { i: 1 }) + C(kx(i), 106, 4, 'ink', 'ink')); s += LN(50, 106, 390, 106, 'soft', 3) + LN(30, 276, 410, 276, 'soft', 3); KN.forEach((_, i) => s += AR(kx(i), 132, ix(k[i]), 176, 'you', 2.5, { r1: 2, r2: 2 })); F.forEach((n, i) => { s += tower(ix(i), 256, n, K[i]) + C(ix(i), 276, 4, 'ink', 'ink') + T(ix(i), 298, IN[i], { i: 1 }); }); tools = KN.map((a, i) => `<div><p class="hint"><i>${a}</i> goes to</p>${btns(IN.map((b, q) => [`k${i}${q}`, I(b), k[i] === q]))}</div>`).join(''); const t = k.reduce((a, b) => a + F[b], 0); live = `<p>New fibres: ${KN.map((a, i) => `over ${I(a)}: ${B(F[k[i]])}`).join(', ')}</p><p>All together: ${B(rep(t, 'element'))}</p>`; seen.add('t' + t); h = 308; }
+  if (mode === 'sum' || mode === 'prod') { const jx = j => 90 + j * 130, pr = mode === 'prod'; F.forEach((n, i) => s += tower(ix(i), 100, n, K[i], pr ? pick1[i] : -1, pr && n ? 'e' + i : '') + C(ix(i), 124, 4, 'ink', 'ink') + T(ix(i) + 17, 142, IN[i], { i: 1, s: 15 })); s += LN(30, 124, 410, 124, 'soft', 3) + LN(40, 230, 400, 230, 'soft', 3); f.forEach((j, i) => s += AR(ix(i), 130, jx(j), 226, 'you', 2.5, { r1: 2, r2: 4 })); JN.forEach((a, j) => s += C(jx(j), 230, 6, 'ink', 'ink') + T(jx(j), 254, a, { i: 1 }));
+    const fib = j => range(4).filter(i => f[i] === j), S1 = j => fib(j).reduce((t, i) => t + F[i], 0), P1 = j => fib(j).reduce((t, i) => t * F[i], 1); JN.forEach((_, j) => { const v = pr ? P1(j) : S1(j); s += BX(jx(j) - 42, 264, 84, 34, { r: 12, f: 'mathbg', st: 'math' }) + T(jx(j), 287, `${pr ? (fib(j).length === 2 ? fib(j).map(i => F[i]).join('·') + ' = ' : '') : fib(j).length === 2 ? fib(j).map(i => F[i]).join('+') + ' = ' : ''}${v}`, { s: 15, f: 'math' }); if (pr && !v && S1(j)) seen.add('zero'); if (pr && !fib(j).length) seen.add('empty'); if (!pr && !v) seen.add('sum0'); if (!pr && v === 8) seen.add('sum8'); });
+    tools = `<div><p class="hint">Sizes of the fibres</p>${btns(F.flatMap((n, i) => [['-' + i, `<i>${IN[i]}</i> −`], ['+' + i, `<i>${IN[i]}</i> +`]]))}</div><div><p class="hint">The map: click to send a point elsewhere</p>${btns(IN.map((a, i) => ['f' + i, `<i>${a}</i> → <i>${JN[f[i]]}</i>`]))}</div>`;
+    live = pr ? `<p>One element over ${I('j')} = <b>one choice in every fibre</b> that lies over it. Your choice now has an orange ring.</p><p>Number of choices: ${JN.map((a, j) => `${I(a)}: ${B(P1(j))}`).join(', ')}</p>` : `<p>One element over ${I('j')} = <b>one element in one of the fibres</b> over it.</p><p>Numbers: ${JN.map((a, j) => `${I(a)}: ${B(S1(j))}`).join(', ')}</p>`; h = 306; }
+  return { h, svg: s, tools, live };
+}
+page({ draw, pick(q) { if (q[0] === '-') F[+q[1]] = Math.max(0, F[+q[1]] - 1); else if (q[0] === '+') F[+q[1]] = Math.min(3, F[+q[1]] + 1); else if (q[0] === 'k') k[+q[1]] = +q[2]; else if (q[0] === 'f') f[+q[1]] = (f[+q[1]] + 1) % 3; else if (q[0] === 'e') pick1[+q[1]] = +q[2]; },
+steps: [
+ { name: 'A family', title: 'A family is a map, seen from below', enter() { mode = 'fam'; F = [2, 1, 3, 2]; },
+   ask: 'Over each point of the base stands a small set, its <b>fibre</b>. You can see this as 4 separate sets, or as one large set with a map <i>p</i> down to the base. Is something lost if you keep only the map?',
+   options: ['Yes', 'No, the map knows the whole family'], right: 1, hint: 'Change the fibres with the buttons.',
+   tasks: [{ t: 'Make a family with 9 elements in which one fibre is empty.', ok: () => mode === 'fam' && F.includes(0) && F.reduce((a, b) => a + b, 0) === 9, show() { F = [3, 0, 3, 3]; } }],
+   found: 'The fibre over <i>i</i> is the inverse image of <i>i</i> under <i>p</i>. So a family of sets over <i>I</i> is the same as a map to <i>I</i>. This works in every topos, where you cannot list the points.',
+   remember: 'A family over <i>I</i> = a map to <i>I</i>.' },
+ { name: 'Copy', title: 'Pull the family back along a map', enter() { mode = 'pull'; F = [2, 1, 3, 2]; k = [0, 1, 2]; seen.clear(); },
+   ask: 'A new base <i>k</i>₁, <i>k</i>₂, <i>k</i>₃ has arrows to the old base. Each new point takes a copy of the fibre at the end of its arrow. Can one old fibre be copied twice?',
+   options: ['Yes', 'No'], right: 0, hint: 'Change the arrows.',
+   tasks: [{ t: 'Make a new family with 9 elements.', ok: () => mode === 'pull' && k.reduce((a, b) => a + F[b], 0) === 9, show() { k = [2, 2, 2]; } }],
+   found: 'This is the pullback of <i>p</i> along the new map. It is also what happens when you put a term into a formula: in place of <i>i</i> you write something that depends on <i>k</i>. So it is called <b>substitution</b>.',
+   remember: 'Pullback: the fibre over <i>k</i> is the old fibre over the place where <i>k</i> goes.' },
+ { name: 'Add', title: 'Push forward by adding: Σ', enter() { mode = 'sum'; F = [2, 1, 3, 2]; f = [0, 0, 1, 1]; seen.clear(); },
+   ask: 'Now the base itself has a map to a smaller base <i>j</i>₁, <i>j</i>₂, <i>j</i>₃. Put over each <i>j</i> all the elements that stand over points going to <i>j</i>. What does one get over <i>j</i>₃, if no point goes there?',
+   options: ['Nothing: 0 elements', 'One element'], right: 0, hint: 'Change the map and the sizes.',
+   tasks: [{ t: 'Collect all 8 elements over one point.', ok: () => mode === 'sum' && seen.has('sum8'), show() { f = [0, 0, 0, 0]; } }],
+   found: 'This family is the sum along the map, written Σ. If all fibres have 0 or 1 element, they are “false” or “true”, and the sum answers: “is there a point over <i>j</i> where it is true?”. So Σ is the big brother of “there is”.',
+   remember: 'Σ: one element in one of the fibres.' },
+ { name: 'Choose', title: 'Push forward by choosing: Π', enter() { mode = 'prod'; F = [2, 1, 3, 2]; f = [0, 0, 1, 2]; pick1 = [0, 0, 0, 0]; seen.clear(); },
+   ask: 'Instead of one element from one fibre, take one element from <b>every</b> fibre over <i>j</i>. How many such choices are there over a point <i>j</i> to which nothing goes?',
+   options: ['0', '1'], right: 1, hint: 'Click elements to change your choice. Change the sizes and the map.',
+   tasks: [{ t: 'Make the number of choices over some <i>j</i> equal to 0, although there are elements over it.', ok: () => mode === 'prod' && seen.has('zero'), show() { F = [2, 0, 3, 2]; } }, { t: 'Look at a point <i>j</i> without any fibre over it.', ok: () => mode === 'prod' && seen.has('empty'), show() { f = [0, 0, 1, 1]; } }],
+   found: 'One empty fibre is enough to make all choices impossible. And if there is no fibre at all, there is exactly one way to choose: do nothing. With fibres of size 0 or 1 this says “for all”; and “for all” over nothing is true. So Π is the big brother of “for all”.',
+   remember: 'Π: one element in every fibre. Sizes are multiplied.' }] });
+}

@@ -1,0 +1,37 @@
+{
+const CN = ['a', 'b', 'a′', 'b′', 'a'], X = i => 52 + i * 84, Yy = v => 176 - v * 104, all4 = ['00', '01', '10', '11']; let T4, mode = 'all', path = [0], ext = null; const seen = new Set();
+/* T4[i]: possible results for the pair (column i, column i+1) */
+const MODELS = { same: [['00', '11'], ['00', '11'], ['00', '11'], ['00', '11']], pr: [['00', '11'], ['00', '11'], ['00', '11'], ['01', '10']], hardy: [[...all4], ['01', '10', '11'], ['00', '01', '10'], ['01', '10', '11']] };
+const globals = () => range(16).map(m => range(4).map(i => m >> i & 1)).filter(v => range(4).every(i => has(T4[i], '' + v[i] + v[(i + 1) % 4])));
+function draw() {
+  let s = ''; const G = globals(), full = path.length === 5, closed = full && path[0] === path[4]; for (let i = 0; i < 5; i++) s += BX(X(i) - 22, 44, 44, 160, { r: 22 }) + T(X(i), 228, CN[i], { i: 1, s: 19 }); s += T(X(4), 248, 'again', { s: 13, f: 'soft' });
+  for (let i = 0; i < 4; i++) for (const e of all4) { const on = has(T4[i], e), [u, v] = e.split('').map(Number), me = path.length > i + 1 && path[i] === u && path[i + 1] === v; if (mode === 'own') s += `<g role="button" tabindex="0" data-k="e${i}${e}" aria-label="${CN[i]} = ${u}, ${CN[i + 1]} = ${v}" aria-pressed="${on}">` + S('path', { d: `M${X(i) + 24} ${Yy(u)}L${X(i + 1) - 24} ${Yy(v)}`, stroke: 'transparent', 'stroke-width': 18 }) + LN(X(i) + 17, Yy(u), X(i + 1) - 17, Yy(v), on ? 'you' : 'line', on ? 3.5 : 1.2, on ? '' : '3 6') + '</g>'; else if (on) s += LN(X(i), Yy(u), X(i + 1), Yy(v), me ? 'math' : 'soft', me ? 7 : 2); }
+  for (let i = 0; i < 5; i++) for (const v of [0, 1]) { const mine = path[i] === v && path.length > i, can = i === 0 || (path.length >= i && path[i - 1] !== undefined && has(T4[i - 1], '' + path[i - 1] + v)); s += PT(mode === 'own' ? '' : `p${i}${v}`, X(i), Yy(v), '' + v, { f: mine && mode !== 'own' ? 'math' : 'card', r: 15, ring: '', label: `${CN[i]} = ${v}` }); }
+  if (full && mode !== 'own') { seen.add((closed ? 'c' : 'o') + path.join('')); seen.add('s' + path[0]); } const sec = e => G.some(v => '' + v[0] + v[1] === e);
+  return { h: 256, svg: s, tools: mode === 'own' ? btns([['mpr', 'The twisted example'], ['msame', 'The untwisted example'], ['mhardy', 'Hardy’s example']]) : btns([['clear', 'New walk']]), live: (mode === 'own' ? '' : `<p>${full ? (closed ? B('Your walk closes: it gives one value to each of the four questions.') : Y(`Your walk does not close: a was ${path[0]}, and now it is ${path[4]}.`)) : 'Click a result in each column, from left to right. Follow the lines.'}</p>`) + (mode === 'all' || mode === 'own' ? `<p>Walks that close: ${B(G.length)}${mode === 'own' ? `. ${G.length ? (range(4).every(i => T4[i].every(e => G.some(v => '' + v[i] + v[(i + 1) % 4] === e))) ? 'Every line lies on such a walk.' : Y('Some line lies on no such walk.')) : Y('There is no global choice at all.')}` : ''}</p>` : '') };
+}
+const ns = () => range(4).every(i => { const j = (i + 1) % 4; return [0, 1].every(v => T4[i].some(e => +e[1] === v) === T4[j].some(e => +e[0] === v)); });
+const step = (i, v) => { if (i === 0) path = [v]; else if (path.length >= i && has(T4[i - 1], '' + path[i - 1] + v)) path = [...path.slice(0, i), v]; };
+page({ draw, pick(k) { if (k === 'clear') path = []; else if (k[0] === 'm') T4 = MODELS[k.slice(1)].map(x => [...x]); else if (k[0] === 'e') T4[+k[1]] = flip(T4[+k[1]], k.slice(2)); else step(+k[1], +k[2]); },
+steps: [
+ { name: 'Untwisted', title: 'Questions that are asked in pairs', enter() { mode = 'all'; T4 = MODELS.same; path = []; seen.clear(); },
+   ask: 'There are four questions <i>a, b, a′, b′</i>, each with the answer 0 or 1. You can only ask two neighbours at the same time. A line shows a pair of answers that is possible. The last column is the first one again. Can you give all four questions an answer, so that every pair is possible?',
+   options: ['Yes', 'No'], right: 0, hint: 'Walk from left to right along the lines. At the end you must come back to the value that you began with.',
+   tasks: [{ t: 'Find a walk that closes.', ok: () => mode === 'all' && [...seen].some(x => x[0] === 'c'), show() { path = [0, 0, 0, 0, 0]; } }],
+   found: 'Here neighbours always give the same answer. “All 0” and “all 1” are two global choices. So you may imagine that the answers were there before anybody asked.', remember: 'A global choice = a walk that closes.' },
+ { name: 'Twisted', title: 'One pair is turned round', enter() { mode = 'twist'; T4 = MODELS.pr; path = []; seen.clear(); },
+   ask: 'Now the last pair always gives <b>different</b> answers. Everything else is as before. Is there still a walk that closes?',
+   options: ['Yes', 'No'], right: 1, hint: 'Try both starting values.',
+   tasks: [{ t: 'Walk from 0 and from 1.', ok: () => mode === 'twist' && seen.has('s0') && seen.has('s1'), show() { path = [1, 1, 1, 1, 0]; seen.add('s0'); } }],
+   found: 'Each pair of questions has possible answers, and neighbouring pairs fit together. But nobody can have answers to all four questions. It is the twisted covering of the circle again: local sections, no global one. This example is called the PR box; it is stronger than what quantum physics allows.', remember: 'Every local choice is possible, and no global one: this is contextuality.' },
+ { name: 'Hardy', title: 'An example from quantum physics', enter() { mode = 'hardy'; T4 = MODELS.hardy; path = []; seen.clear(); },
+   ask: 'These possible answers come from a real quantum system (found by Lucien Hardy). The answers <i>a</i> = 0 and <i>b</i> = 0 are possible together. Can you extend them to a walk that closes?',
+   options: ['Yes', 'No'], right: 1, hint: 'Begin with 0 and 0. Then begin in another way.',
+   tasks: [{ t: 'Begin with <i>a</i> = 0, <i>b</i> = 0 and go to the end.', ok: () => mode === 'hardy' && [...seen].some(x => /^o00/.test(x)), show() { path = [0, 0, 1, 0, 1]; } }, { t: 'Find another walk that closes.', ok: () => mode === 'hardy' && [...seen].some(x => x[0] === 'c'), show() { path = [1, 1, 0, 0, 1]; } }],
+   found: 'Some global choices exist, but none of them contains <i>a</i> = 0, <i>b</i> = 0. And this pair does happen in the experiment. So we cannot imagine that all four answers were simply there before the questions. The language of sheaves says it in one line: this local section is not the restriction of a global one.', remember: 'One local section that cannot be extended is enough.' },
+ { name: 'Your own', title: 'Make your own example', enter() { mode = 'own'; T4 = MODELS.same.map(x => [...x]); path = []; seen.clear(); },
+   ask: 'Now you decide which pairs of answers are possible. Each pair of neighbours must keep at least one line. What is the smallest number of lines that you must move to go from “2 global choices” to “no global choice”?',
+   options: ['The 2 lines of one pair', 'All 8 lines'], right: 0, hint: 'Click lines to add them or to take them away.',
+   tasks: [{ t: 'Make an example without any global choice, in which every pair has exactly 2 lines and every answer is used.', ok: () => mode === 'own' && !globals().length && T4.every(x => x.length === 2 && new Set(x.map(e => e[0])).size === 2 && new Set(x.map(e => e[1])).size === 2), show() { T4 = MODELS.pr.map(x => [...x]); } }],
+   found: 'It is enough to cross the two lines of one pair, or of three pairs. With an even number of crossings, the walk closes again. It is the same counting as for the Möbius band on the page about descent.', remember: 'The obstacle is in no single pair. It is in the way round.' }] });
+}
