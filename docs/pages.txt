@@ -1,32 +1,77 @@
 # book | section | file | title | question | more (footer)
 I | section 2 | image-and-inverse-image | Image and inverse image | What does a map make of a whole set, forwards and backwards? |
+I | section 5 | and-or-not | And, or, not | Paint a sentence. What does “not” do to “and” and to “or”? | 
+I | section 6 | if-then | If, then | When is a promise broken? And which sentence says the same? | 
 I | section 7 | for-every-there-is | “For every” and “there is” | The same words in another order: who chooses first, and who can win? | The order of the two words is also the difference between continuity and uniform continuity in Book IV, and between “in each piece” and “everywhere at once” in Book VIII.
+I | section 13 | induction | Induction | A row of dominoes: what must you know, so that all of them fall? | 
+I | section 15 | euclid | Euclid’s algorithm | Fill a rectangle with squares. What does the last one tell you? | 
+I | section 16 | clock-arithmetic | Arithmetic on a clock | Equal steps round a clock: do you visit every hour? | 
+I | section 17 | cantor-diagonal | Cantor’s diagonal | A list that says it is complete, and a row that is never in it. | The argument returns in Book V, section 8.
+I | section 17 | injective-surjective | Injective, surjective, bijective | What does a map lose, and what does it miss? | 
 I | section 18 | equivalence-relations | Equivalence relations and classes | Three small rules on pairs of points. Why do they cut the whole set into blocks? | The same cut gives cosets (Book II, section 12), quotient spaces (Book IV, section 7) and colimits (Book V, section 13).
+II | sections 2 and 3 | symmetries-of-a-square | The motions of a square | Turn and flip a card. Does the order of the moves matter? | 
+II | section 4 | generated-subgroup | Generated subgroups | Choose one or two elements. What else is forced to come? | 
+II | section 7 | permutation-cycles | Permutations | A shuffle falls into circles. What can you read from them? | 
+II | section 8 | isomorphism | Isomorphism | Two tables with different names. Are they the same group? | 
 II | sections 12 to 14 | quotient-group | Quotient group | When can whole pieces of a group be multiplied like single elements? |
 II | sections 13 and 15 | homomorphism-theorem | The homomorphism theorem | A homomorphism forgets something. What does it forget, and what is left? | The same theorem holds for sets (Book V, section 7), vector spaces (Book III, section 10) and, as image factorisation, in every topos (Book VII, section 7).
+II | sections 16 to 18 | ideals-and-zero-divisors | Ideals and zero divisors | Two numbers that are not 0, and their product is 0. | 
+III | sections 3 to 5 | span-and-basis | Span, basis, coordinates | What can you reach with two vectors, and in how many ways? | 
 III | sections 8 and 10 | null-space-and-quotient | Null space, range and quotient | A linear map flattens the plane. What is lost, and what are the new points? | Theorem: V/null T and range T are the same space (section 10).
 III | section 11 | dual-map | Functionals and the dual map | A measurement travels too, but against the arrow. Why? | This is the first contravariant functor that you meet; presheaves (Book V, section 9) work in the same way.
 IV | sections 1 and 4 | topology-interior-closure | Topology, interior and closure | You decide which sets are open. What does this do to all the other sets? | Interior and closure come back as “necessarily” and “not not” in Books VI and VII.
 IV | section 5 | continuity | Continuity | Move an open set in the target. When does its inverse image stay open? | In Book IV this is the definition of continuity; for metric spaces it is the same as the definition with ε and δ.
+IV | section 6 | three-distances | Three distances, one topology | The balls look different. Why are the open sets the same? | 
+IV | section 7 | quotient-space | Quotient spaces | Glue the sides of a square. What does “near” mean afterwards? | 
+IV | section 8 | connected | Connected spaces | Try to cut a space into two open parts. | 
 IV | section 9 | compactness | Compactness | Infinitely many open sets cover your space. Are finitely many of them enough? | 
 IV | section 11 | open-implication | “U implies V” for open sets | The largest open set that does a job. And why “not not U” can be larger than U. | This is the logic of a topos in its simplest form: see Book VI, section 11, and Book VII, sections 9 to 13.
+IV | section 12 | filters-and-points | Points from open sets | You only know in which open sets a point lies. Do you know the point? | This is the door to locales: Book VIII, sections 17, 20 and 21.
+V | sections 1 and 2 | categories-and-functors | Categories and functors | Arrows one after the other, and a picture of them made of sets. | 
 V | section 3 | naturality | Naturality | Change first and translate later, or translate first and change later: when is it the same? | This square is used on almost every page from here on.
 V | sections 4 and 5 | adjunction | Adjunctions | The best approximation from above, and the best from below. | Rounding is exercise 4.6 of Book V. “There is” and “for all” are treated in Book VII, section 27.
+V | section 6 | universal-property | Universal properties | “There is exactly one map such that …”: what does each word do? | 
 V | sections 9 and 10 | yoneda | The Yoneda lemma | You choose one image. Everything else is forced. | For presheaves, the same statement holds with the arrows turned round: the maps from 𝒜(−, A) to X correspond to the elements of X(A).
 V | section 12 | limits | Limits | Choose one element in each set, so that all the arrows agree. | Limits return as equations on pieces: a sheaf (Book VIII, section 2) turns gluing into a limit.
 V | section 13 | colimits | Colimits | Put sets side by side, then glue points together. How many points are left? | Quotient groups, quotient spaces and unions are all colimits.
+V | sections 14 and 17 | preserving-limits | Functors that respect limits | First multiply, then apply; or first apply, then multiply? | 
+V | section 16 | built-from-representables | Built from small pieces | Take a graph apart into single points and single edges. What is needed to put it together? | 
 V | section 18 | families-of-sets | Families of sets | Sets that stand over a base: add them, copy them, or choose one element from each. | The three operations come back in Book VIII, sections 9, 27 and 30, as sum, substitution and product of types.
+V | section 19 | filtered-colimits | Filtered colimits | Two elements may become equal later. Where do you look? | 
+V | section 20 | monads | Monads and algebras | Lists of lists of lists: does the order of unpacking matter? | 
+V | section 22 | kan-extension | Kan extensions | A function is known at a few places. What is the best way to extend it? | 
+VI | sections 1 and 2 | formulas-and-valuations | Formulas and truth | A formula is a tree, and truth climbs up. | 
+VI | section 3 | natural-deduction | Natural deduction | Assume, derive, close: build three short proofs by hand. | 
+VI | section 6 | truth-in-a-structure | Truth in a structure | Draw arrows, and watch sentences become true or false. | 
 VI | section 10 | kripke-models | Kripke models | Knowledge grows with time. What is true now, if “not yet” is also possible? | The same picture, with sets in place of facts, is a topos: Book VII, sections 15 to 18.
+VI | section 11 | heyting-algebra | Heyting algebras | “If p then q” as the highest point that is allowed. | 
+VI | section 12 | generic-filter | Dense sets and generic paths | A path that fulfils every condition that can wait. | The same picture is used for the Cohen topos in Book VIII, section 12.
+VII | sections 1 and 8 | objects-without-elements | Objects without elements | Something is there, and yet it has no element. How is this possible? | 
 VII | sections 2, 3 and 14 | omega | Ω, the object of truth values | What if “is it in the part?” has more answers than yes and no? |
+VII | section 9 | truth-tables | Truth tables of a topos | Fill in “not” and “if, then” when there are three truth values. | 
 VII | sections 10 and 11 | complements | “Not” in a topos | The largest part outside a given part. Together, do they make everything? | A topos in which a part and its complement always make everything is called Boolean (section 11).
 VII | sections 13 and 16 | logic-of-a-poset | The logic of an order | Draw another order of states, and other laws of logic become true. | The topos behind this picture is Set^P, for the ordered set P.
+VII | section 15 | truth-from-when-on | True from when on? | A truth value as a moment: what do “and”, “not” and “if” do to it? | 
+VII | section 18 | growing-domains | “For all” in a growing world | Everybody here has it. But somebody else may still come. | 
 VII | sections 19 and 26 | degrees-of-equality | Equal by degrees | Two functions are equal on some open set. Take this set as the answer to “are they equal?”. | This is the idea of an Ω-set (Definition 19.7).
 VII | section 20 | choice | Choice and coverings | You can choose on every small piece. Why not all the way round? | The axiom of choice says that every surjective map has such a choice. In many toposes it is false.
+VII | sections 24 and 25 | locally-operator | “Locally true” as an operator | A rule that fills in, and the objects that obey it. | 
 VII | section 27 | quantifiers-along-a-map | “There is” and “for all” along a map | Two shadows of one set: one that touches, one that fills. | The same pattern gives Σ and Π (Book V, section 18, and Book VIII, section 9).
+VII | section 29 | geometric-formulas | Geometric formulas | Travel from one topos to another. Which sentences stay true? | 
 VIII | sections 1, 2 and 5 | sieves | Sieves and covers | A set of arrows that swallows everything below it. When does it cover? | In this Book the arrows go into the object, and sieves are closed downwards. In Book VII it is the other way round.
 VIII | section 2 | sheaves | Presheaf and sheaf | Pieces that agree where they meet. Do they always come from one whole? | For a cover in general, the same condition is Definition 6.1.
 VIII | section 3 | germs | Germs and stalks | What is left of a function when you look only very near one point? | All germs together make the étale space of the sheaf.
+VIII | section 4 | geometric-morphisms | Geometric morphisms | A map between two spaces moves sheaves in both directions. | 
+VIII | sections 5 and 7 | grothendieck-topology | Grothendieck topologies | You say which sieves cover. What do the rules ask for? | 
 VIII | section 6 | sheafification | Sheafification | A presheaf can have two faults. Repair them one after the other. | In general the repair is the plus construction, done twice (Theorem 6.9).
 VIII | section 14 | local-truth | Local truth | “Or” and “there is” may be true on every small piece, and not on the whole. | These are the rules of the Kripke–Joyal semantics.
+VIII | sections 16 and 17 | points-of-a-topos | Points of a topos | A place from which you look at a topos. Is there one behind all the steps? | 
+VIII | section 18 | torsors | Torsors | A group that has forgotten its zero. | In the book a torsor is a left action of the group; for this small group, left and right are the same.
+VIII | sections 18 and 24 | classifying-topos | Classifying toposes | One model, and every other one is a pull-back of it. | 
+VIII | section 20 | space-without-points | A space without points | Take away any point, and nothing is missing. | 
+VIII | section 26 | pasting | Pasting and strings | Beads on strings: calculations that you only have to look at. | 
 VIII | section 28 | descent | Gluing spaces: descent | The pieces are the same. Only the way of gluing is different. | This is the simplest case of descent: objects are glued along isomorphisms, not along equalities.
+VIII | section 29 | inside-and-outside | Inside and outside | The same sentence, spoken inside a topos and read from outside. | 
+C | sections 10 and 11 | which-topos | Which topos says no? | Plausible sentences, and the topos that refutes them. | 
 C | section 13 | contextuality | Contextuality | Every local choice is possible, and no global one. | After S. Abramsky and A. Brandenburger, “The sheaf-theoretic structure of non-locality and contextuality” (2011). The drawing in columns is our own version of their pictures.
+C | section 14 | topos-of-trees | The topos of trees | A definition that uses itself. When is this allowed? | After L. Birkedal, R. E. Møgelberg, J. Schwinghammer and K. Støvring, “First steps in synthetic guarded domain theory” (2012).
